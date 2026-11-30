@@ -52,8 +52,8 @@ describe('renderIssuerMd', () => {
 
   it('prints the AAS reference as the conventional short citation, and nothing without one', () => {
     const cited: DocumentRecord = {
-      ...docs[0]!, id: 'mag:francis-i/laudate-deum-2023', title: 'Laudate Deum', incipit: 'Laudate Deum',
-      genre: 'apostolic-exhortation', issuerId: 'rp:francis-i', date: '2023-10-04',
+      ...docs[0]!, id: 'mag:franciscus-i/laudate-deum-2023', title: 'Laudate Deum', incipit: 'Laudate Deum',
+      genre: 'apostolic-exhortation', issuerId: 'rp:franciscus-i', date: '2023-10-04',
       acta: { series: 'AAS', volume: 115, year: 2023, page: 1041 },
     };
     const out = renderIssuerMd('francis-i', [cited]);
@@ -84,8 +84,8 @@ describe('renderGenreMd', () => {
 
 describe('renderKeywordMd', () => {
   const tagged: DocumentRecord = {
-    id: 'mag:john-paul-ii/usbekistaniae-2005', title: 'Usbekistaniae', incipit: 'Usbekistaniae',
-    idStatus: 'minted', genre: 'papal-bull', issuerId: 'rp:john-paul-ii', issuerType: 'pope',
+    id: 'mag:ioannes-paulus-ii/usbekistaniae-2005', title: 'Usbekistaniae', incipit: 'Usbekistaniae',
+    idStatus: 'minted', genre: 'papal-bull', issuerId: 'rp:ioannes-paulus-ii', issuerType: 'pope',
     date: '2005-04-01', keywords: ['circumscription-erection'],
   };
   const md = renderKeywordMd('circumscription-erection', [tagged]);
@@ -105,7 +105,7 @@ describe('renderKeywordMd', () => {
 
   it('emits one row per document, sorted chronologically', () => {
     const other: DocumentRecord = {
-      ...tagged, id: 'mag:john-paul-ii/gambomensis-2000', incipit: 'Gambomensis',
+      ...tagged, id: 'mag:ioannes-paulus-ii/gambomensis-2000', incipit: 'Gambomensis',
       date: '2000-01-01',
     };
     const two = renderKeywordMd('circumscription-erection', [tagged, other]);
@@ -186,7 +186,7 @@ describe('renderIndexMd', () => {
 
   it('adds a By keyword section, linking the view, only when a document carries one', () => {
     const keyworded: DocumentRecord = {
-      ...docs[0]!, id: 'mag:john-paul-ii/usbekistaniae-2005', issuerId: 'rp:john-paul-ii',
+      ...docs[0]!, id: 'mag:ioannes-paulus-ii/usbekistaniae-2005', issuerId: 'rp:ioannes-paulus-ii',
       date: '2005-04-01', keywords: ['circumscription-erection'],
     };
     const withKw = renderIndexMd([...docs, keyworded]);
@@ -197,13 +197,13 @@ describe('renderIndexMd', () => {
 
   it('marks an issuer with AAS-only documents in the shelves column and counts them in Coverage, from the data', () => {
     const born: DocumentRecord = {
-      ...docs[0]!, id: 'mag:francis-i/ius-nativum-2023', title: 'Ius nativum. De patrimonio Sedis Apostolicae',
-      incipit: 'Ius nativum', issuerId: 'rp:francis-i', date: '2023-02-20', genre: 'apostolic-letter',
+      ...docs[0]!, id: 'mag:franciscus-i/ius-nativum-2023', title: 'Ius nativum. De patrimonio Sedis Apostolicae',
+      incipit: 'Ius nativum', issuerId: 'rp:franciscus-i', date: '2023-02-20', genre: 'apostolic-letter',
       source: { url: null, shelf: 'aas/2023', retrieved: '2026-09-12' },
       acta: { series: 'AAS', volume: 115, year: 2023, page: 263 },
     };
     const withBorn = renderIndexMd([...docs, born]);
-    expect(withBorn).toMatch(/rp:francis-i.*; AAS index 2023–2023 \(1 AAS-only\) \|/);
+    expect(withBorn).toMatch(/rp:franciscus-i.*; AAS index 2023–2023 \(1 AAS-only\) \|/);
     expect(withBorn).toMatch(/1 documents are created from the annual \*Acta Apostolicae Sedis\* index/);
     const none = renderIndexMd(docs);
     expect(none).not.toMatch(/AAS-only\)/);
@@ -215,8 +215,8 @@ describe('renderIndexMd', () => {
     // tagged, and which carries no keyword yet, is exactly what the harvest itself flags
     // as an unconfirmed candidate (keywords.ts, isErectionCandidate) -- the same shape here.
     const candidate: DocumentRecord = {
-      ...docs[0]!, id: 'mag:john-paul-ii/gambomensis-2000', title: 'Gambomensis',
-      incipit: 'Gambomensis', issuerId: 'rp:john-paul-ii', date: '2000-01-01',
+      ...docs[0]!, id: 'mag:ioannes-paulus-ii/gambomensis-2000', title: 'Gambomensis',
+      incipit: 'Gambomensis', issuerId: 'rp:ioannes-paulus-ii', date: '2000-01-01',
       characteristics: ['apostolic-constitution'],
       source: { url: null, shelf: 'apost_constitutions', languages: [], retrieved: '2026-09-07' },
     };

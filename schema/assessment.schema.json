@@ -10,7 +10,7 @@
     "id": {
       "type": "string",
       "pattern": "^mag:[a-z0-9-]+/[^#]+#(\\*|[^#]+)$",
-      "description": "Locus id: '{document.id}#{section}' (e.g. 'mag:john-paul-ii/evangelium-vitae-1995#62'), or '{document.id}#*' for a document-wide assessment."
+      "description": "Locus id: '{document.id}#{section}' (e.g. 'mag:ioannes-paulus-ii/evangelium-vitae-1995#62'), or '{document.id}#*' for a document-wide assessment."
     },
     "document": {
       "type": "string",

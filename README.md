@@ -248,8 +248,8 @@ chancery-shelves note above, these are a vocabulary of **occasions**, not of gen
 whichever day it is for, and `series` says only where it stands in a sequence. It is discovery metadata with **no bearing on
 register, ceiling or assent**. The discussion is in [#16](https://github.com/CatholicOS/cmddr/issues/16).
 
-A document in a series is keyed by its occasion, not by its first words: `mag:francis-i/world-day-of-peace-2025`,
-`mag:paul-vi/world-day-of-peace-1968`, `mag:francis-i/lent-2015`. The year in the id is the **occasion year** the title prints
+A document in a series is keyed by its occasion, not by its first words: `mag:franciscus-i/world-day-of-peace-2025`,
+`mag:paulus-vi/world-day-of-peace-1968`, `mag:franciscus-i/lent-2015`. The year in the id is the **occasion year** the title prints
 (`series.year`), not the year of `date`, because the two routinely disagree — the message for the LVIII World Day of Peace,
 1 January 2025, is signed *Dal Vaticano, 8 dicembre 2024*, and the Peace messages are dated 8 December of the preceding year as
 a rule; the 1976 message is dated 18 October 1975. Under the incipit rule "the 2025 Peace message" would have been minted as
@@ -526,7 +526,7 @@ AAS prints them in AAS 56–58 (1964–1966) under `ACTA SS. OECUMENICI CONCILII
 part — `PART_HEADING_RE` matches any heading opening `ACTA` — and then skips as it skips the dicasteries', `POPE_PART_RE`
 failing on `SS.`. They are cited on the owner's ruling of 2026-09-26, the one that gave Vatican I its two ASS references:
 a conciliar act printed under the pope who promulgated it is the same document, and every one of the sixteen carries
-`promulgatedBy: rp:paul-vi`, the registry asserting as much itself. **The references are sixteen curated rows and the
+`promulgatedBy: rp:paulus-vi`, the registry asserting as much itself. **The references are sixteen curated rows and the
 pipeline is unchanged**, because a reader for that part was refused on its measured reach: over the 116 non-ASS sources the
 parser records **107 distinct skipped part headings**, of which **three are the council's over four sources** — `II - ACTA
 SS. OECUMENICI CONCILII` serving both 1965 and 1966, beside AAS 54's `ACTA PATRUM S. CONCILII OECUMENICI VATICANI II`, the
@@ -568,10 +568,10 @@ is the supreme magisterium).*
 | Locus | Mode exercised | Intent | Object | Assent owed | Reformability | Source / status |
 |---|---|---|---|---|---|---|
 | `mag:vatican-ii/lumen-gentium-1964#*` | Authentic Ordinary | Non-definitive | — | *religiosum obsequium* | Reformable | Vatican II defined nothing “even in the two documents which it called ‘dogmatic constitutions’.” |
-| `mag:john-paul-ii/evangelium-vitae-1995#57` (murder) | Ordinary Universal | Definitive | Revealed | *fides divina et catholica* | Irreformable | Taught “by the ordinary and universal magisterium.” |
-| `mag:john-paul-ii/evangelium-vitae-1995#62` (abortion) | Ordinary Universal | Definitive | Revealed / connected | *fides divina et catholica* | Irreformable | idem; object primary-vs-secondary debated. |
-| `mag:john-paul-ii/evangelium-vitae-1995#65` (euthanasia) | Ordinary Universal | Definitive | Secondary / connected | firmly hold (*fides ecclesiastica*) | Irreformable | idem; secondary object — “in harmony with … my Predecessors”; classification debated. |
-| `mag:john-paul-ii/ordinatio-sacerdotalis-1994#4` | Ordinary Universal | Definitive | Secondary / connected | firmly hold (*fides ecclesiastica*) | Irreformable | “to be definitively held”; not *ex cathedra* per Ratzinger — status debated. |
+| `mag:ioannes-paulus-ii/evangelium-vitae-1995#57` (murder) | Ordinary Universal | Definitive | Revealed | *fides divina et catholica* | Irreformable | Taught “by the ordinary and universal magisterium.” |
+| `mag:ioannes-paulus-ii/evangelium-vitae-1995#62` (abortion) | Ordinary Universal | Definitive | Revealed / connected | *fides divina et catholica* | Irreformable | idem; object primary-vs-secondary debated. |
+| `mag:ioannes-paulus-ii/evangelium-vitae-1995#65` (euthanasia) | Ordinary Universal | Definitive | Secondary / connected | firmly hold (*fides ecclesiastica*) | Irreformable | idem; secondary object — “in harmony with … my Predecessors”; classification debated. |
+| `mag:ioannes-paulus-ii/ordinatio-sacerdotalis-1994#4` | Ordinary Universal | Definitive | Secondary / connected | firmly hold (*fides ecclesiastica*) | Irreformable | “to be definitively held”; not *ex cathedra* per Ratzinger — status debated. |
 
 Note the four-rung **Assent** scale used above and in the schema: *fides divina et catholica* (revealed dogma) → **firmly hold**
 (*fides ecclesiastica*, a definitively-taught truth not itself revealed but connected to revelation) → *religiosum obsequium*

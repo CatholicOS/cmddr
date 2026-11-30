@@ -63,8 +63,8 @@ describe('checkDocuments', () => {
 
   it('accepts a well-formed provisional record', () => {
     expect(checkDocuments([{
-      ...good, id: 'mag:francis-i/angelus-2015-03-22', idStatus: 'provisional',
-      issuerId: 'rp:francis-i', date: '2015-03-22',
+      ...good, id: 'mag:franciscus-i/angelus-2015-03-22', idStatus: 'provisional',
+      issuerId: 'rp:franciscus-i', date: '2015-03-22',
       genre: null, sourceGenreLabel: 'Angelus',
     }], GENRES)).toEqual([]);
   });
@@ -198,10 +198,10 @@ describe('invariant 20: provisional ordinals are dense and 1-based', () => {
 });
 
 describe('checkAssessments', () => {
-  const DOCS = new Set(['mag:john-paul-ii/evangelium-vitae-1995']);
+  const DOCS = new Set(['mag:ioannes-paulus-ii/evangelium-vitae-1995']);
   const ok = {
-    id: 'mag:john-paul-ii/evangelium-vitae-1995#62',
-    document: 'mag:john-paul-ii/evangelium-vitae-1995',
+    id: 'mag:ioannes-paulus-ii/evangelium-vitae-1995#62',
+    document: 'mag:ioannes-paulus-ii/evangelium-vitae-1995',
     section: '62',
   };
 
@@ -211,8 +211,8 @@ describe('checkAssessments', () => {
 
   it('passes a document-wide locus', () => {
     expect(checkAssessments([{
-      id: 'mag:john-paul-ii/evangelium-vitae-1995#*',
-      document: 'mag:john-paul-ii/evangelium-vitae-1995', section: '*',
+      id: 'mag:ioannes-paulus-ii/evangelium-vitae-1995#*',
+      document: 'mag:ioannes-paulus-ii/evangelium-vitae-1995', section: '*',
     }], DOCS)).toEqual([]);
   });
 
@@ -326,9 +326,9 @@ const MESSAGE_GENRES: GenreLike[] = [
 
 /** A well-formed series-form record: the 2025 Peace message, signed 8 December 2024. */
 const peace: DocumentRecord = {
-  id: 'mag:francis-i/world-day-of-peace-2025',
+  id: 'mag:franciscus-i/world-day-of-peace-2025',
   title: 'LVIII Giornata Mondiale della Pace 2025 - “Rimetti a noi i nostri debiti, concedici la tua pace”',
-  idStatus: 'minted', genre: 'message', issuerId: 'rp:francis-i', issuerType: 'pope',
+  idStatus: 'minted', genre: 'message', issuerId: 'rp:franciscus-i', issuerType: 'pope',
   date: '2024-12-08', series: { id: 'world-day-of-peace', year: 2025, ordinal: 58 },
 };
 const seriesRules = (docs: DocumentRecord[]) =>
@@ -338,14 +338,14 @@ describe('invariant 23: series.id resolves against the vocabulary', () => {
   it('accepts a known series, numbered or dated', () => {
     const v = checkDocuments([
       peace,
-      { ...peace, id: 'mag:francis-i/lent-2015', series: { id: 'lent', year: 2015 } },
+      { ...peace, id: 'mag:franciscus-i/lent-2015', series: { id: 'lent', year: 2015 } },
     ], MESSAGE_GENRES, keywords, series);
     expect(v).toEqual([]);
   });
 
   it('rejects an unknown series', () => {
     const v = checkDocuments([
-      { ...peace, id: 'mag:francis-i/peace-2025', series: { id: 'peace', year: 2025 } },
+      { ...peace, id: 'mag:franciscus-i/peace-2025', series: { id: 'peace', year: 2025 } },
     ], MESSAGE_GENRES, keywords, series);
     expect(v.map((x) => x.rule)).toContain(23);
     expect(v.find((x) => x.rule === 23)!.message).toMatch(/peace/);
@@ -367,18 +367,18 @@ describe('invariant 23: series.id resolves against the vocabulary', () => {
 describe('invariant 25: one page of the Acta opens one act', () => {
   const cited = (id: string, page: number, date = '2023-10-04'): DocumentRecord => ({
     ...good, id, title: id, incipit: id.split('/')[1]!.replace(/-\d{4}$/, '').replace(/-/g, ' '),
-    issuerId: 'rp:francis-i', date, acta: { series: 'AAS', volume: 115, year: 2023, page },
+    issuerId: 'rp:franciscus-i', date, acta: { series: 'AAS', volume: 115, year: 2023, page },
   });
 
   it('accepts distinct pages, and the same page in another volume or series', () => {
-    expect(rules([cited('mag:francis-i/laudate-deum-2023', 1041), cited('mag:francis-i/c-est-la-confiance-2023', 1191)])).toEqual([]);
-    const other: DocumentRecord = { ...cited('mag:francis-i/ius-nativum-2023', 1041), acta: { series: 'AAS', volume: 114, year: 2022, page: 1041 } };
-    expect(rules([cited('mag:francis-i/laudate-deum-2023', 1041), other])).toEqual([]);
+    expect(rules([cited('mag:franciscus-i/laudate-deum-2023', 1041), cited('mag:franciscus-i/c-est-la-confiance-2023', 1191)])).toEqual([]);
+    const other: DocumentRecord = { ...cited('mag:franciscus-i/ius-nativum-2023', 1041), acta: { series: 'AAS', volume: 114, year: 2022, page: 1041 } };
+    expect(rules([cited('mag:franciscus-i/laudate-deum-2023', 1041), other])).toEqual([]);
   });
 
   it('rejects two documents sharing (series, volume, page), naming both', () => {
     const out = checkDocuments([
-      cited('mag:francis-i/laudate-deum-2023', 1041), cited('mag:francis-i/c-est-la-confiance-2023', 1041),
+      cited('mag:franciscus-i/laudate-deum-2023', 1041), cited('mag:franciscus-i/c-est-la-confiance-2023', 1041),
     ], GENRES);
     expect(out.map((v) => v.rule)).toEqual([25, 25]);
     expect(out[0]!.message).toContain('AAS 115 1041');
@@ -386,10 +386,10 @@ describe('invariant 25: one page of the Acta opens one act', () => {
 
   it('keeps the two parts of a double volume apart: Part I and Part II each restart at page 1', () => {
     const inPart = (id: string, part: 'I' | 'II'): DocumentRecord => ({
-      ...cited(id, 41, '1917-05-27'), issuerId: 'rp:benedict-xv', acta: { series: 'AAS', volume: 9, year: 1917, page: 41, part },
+      ...cited(id, 41, '1917-05-27'), issuerId: 'rp:benedictus-xv', acta: { series: 'AAS', volume: 9, year: 1917, page: 41, part },
     });
-    expect(rules([inPart('mag:benedict-xv/providentissima-mater-1917', 'I'), inPart('mag:benedict-xv/dei-providentis-1917', 'II')])).toEqual([]);
-    const out = checkDocuments([inPart('mag:benedict-xv/providentissima-mater-1917', 'I'), inPart('mag:benedict-xv/dei-providentis-1917', 'I')], GENRES);
+    expect(rules([inPart('mag:benedictus-xv/providentissima-mater-1917', 'I'), inPart('mag:benedictus-xv/dei-providentis-1917', 'II')])).toEqual([]);
+    const out = checkDocuments([inPart('mag:benedictus-xv/providentissima-mater-1917', 'I'), inPart('mag:benedictus-xv/dei-providentis-1917', 'I')], GENRES);
     expect(out.map((v) => v.rule)).toEqual([25, 25]);
     expect(out[0]!.message).toContain('AAS 9-I 41');
   });
@@ -401,11 +401,11 @@ describe('invariant 25: one page of the Acta opens one act', () => {
   it('lets exactly the documents a curated shared page names share it (ACTA_SHARED_PAGES), and no other', () => {
     // AAS 70 (1978) p. 150 prints two short apostolic letters; the row quotes the page.
     const on150 = (id: string): DocumentRecord => ({
-      ...cited(id, 150, '1978-01-09'), issuerId: 'rp:paul-vi', acta: { series: 'AAS', volume: 70, year: 1978, page: 150 },
+      ...cited(id, 150, '1978-01-09'), issuerId: 'rp:paulus-vi', acta: { series: 'AAS', volume: 70, year: 1978, page: 150 },
     });
-    expect(rules([on150('mag:paul-vi/sacra-illa-1978'), on150('mag:paul-vi/quoniam-beatissima-1978')])).toEqual([]);
-    expect(rules([on150('mag:paul-vi/sacra-illa-1978'), on150('mag:paul-vi/quoniam-beatissima-1978'), on150('mag:paul-vi/alia-1978')])).toEqual([25, 25, 25]);
-    expect(rules([on150('mag:paul-vi/sacra-illa-1978'), on150('mag:paul-vi/alia-1978')])).toEqual([25, 25]);
+    expect(rules([on150('mag:paulus-vi/sacra-illa-1978'), on150('mag:paulus-vi/quoniam-beatissima-1978')])).toEqual([]);
+    expect(rules([on150('mag:paulus-vi/sacra-illa-1978'), on150('mag:paulus-vi/quoniam-beatissima-1978'), on150('mag:paulus-vi/alia-1978')])).toEqual([25, 25, 25]);
+    expect(rules([on150('mag:paulus-vi/sacra-illa-1978'), on150('mag:paulus-vi/alia-1978')])).toEqual([25, 25]);
   });
 });
 
@@ -418,7 +418,7 @@ describe('the series form of a minted id (messages spec §3)', () => {
     // The occasion year (2025) differs from the signing year (2024) and is the one the id
     // must carry; an id built from the date year is the very error the series form exists to avoid.
     expect(seriesRules([peace])).not.toContain(10);
-    expect(seriesRules([{ ...peace, id: 'mag:francis-i/world-day-of-peace-2024' }])).toContain(10);
+    expect(seriesRules([{ ...peace, id: 'mag:franciscus-i/world-day-of-peace-2024' }])).toContain(10);
     expect(seriesRules([{ ...peace, series: { ...peace.series!, year: 2024 } }])).toContain(10);
   });
 
@@ -427,7 +427,7 @@ describe('the series form of a minted id (messages spec §3)', () => {
   });
 
   it('12: takes the slug from series.id when series is set, whatever the incipit', () => {
-    expect(seriesRules([{ ...peace, id: 'mag:francis-i/lviii-giornata-mondiale-della-pace-2025' }]))
+    expect(seriesRules([{ ...peace, id: 'mag:franciscus-i/lviii-giornata-mondiale-della-pace-2025' }]))
       .toContain(12);
     // A printed incipit is recorded as a fact and does not drive the id (§3.2.3).
     expect(seriesRules([{ ...peace, incipit: "All'inizio del nuovo anno" }])).not.toContain(12);
@@ -448,11 +448,11 @@ describe('the series form of a minted id (messages spec §3)', () => {
       .not.toContain(24);
     // No verified first year on the row: youth's shelf opens at II, so nothing to check against.
     expect(seriesRules([{
-      ...peace, id: 'mag:francis-i/world-youth-day-2024',
+      ...peace, id: 'mag:franciscus-i/world-youth-day-2024',
       series: { id: 'world-youth-day', year: 2024, ordinal: 39 },
     }])).not.toContain(24);
     expect(seriesRules([{
-      ...peace, id: 'mag:francis-i/world-youth-day-2024',
+      ...peace, id: 'mag:franciscus-i/world-youth-day-2024',
       series: { id: 'world-youth-day', year: 2024, ordinal: 3 },
     }])).not.toContain(24);
   });
@@ -507,11 +507,11 @@ describe('the series form of a minted id (messages spec §3)', () => {
     // Two Urbi et Orbi with an identical title in one year (Christmas and Easter) are not an
     // incipit collision: their ids are keyed by series, not by title.
     const easter = {
-      ...peace, id: 'mag:francis-i/urbi-et-orbi-easter-2024', genre: 'urbi-et-orbi',
+      ...peace, id: 'mag:franciscus-i/urbi-et-orbi-easter-2024', genre: 'urbi-et-orbi',
       title: '"Urbi et Orbi"', date: '2024-03-31', actKind: 'liturgical' as const,
       series: { id: 'urbi-et-orbi-easter', year: 2024 },
     };
-    const lent = { ...easter, id: 'mag:francis-i/lent-2024', genre: 'message', actKind: undefined,
+    const lent = { ...easter, id: 'mag:franciscus-i/lent-2024', genre: 'message', actKind: undefined,
       series: { id: 'lent', year: 2024 } };
     expect(seriesRules([easter, lent])).not.toContain(11);
   });

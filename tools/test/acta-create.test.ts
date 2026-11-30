@@ -16,7 +16,7 @@ const entry = (over: Partial<ActaEntry>): ActaEntry => ({
   raw: '20 Feb. 2023 Ius nativum. De patrimonio Sedis Apostolicae   .  .  .  .  .  .  263', ...over,
 });
 const doc = (over: Partial<DocumentRecord> & { id: string }): DocumentRecord => ({
-  title: over.id, idStatus: 'minted', genre: 'apostolic-letter', issuerId: 'rp:francis-i',
+  title: over.id, idStatus: 'minted', genre: 'apostolic-letter', issuerId: 'rp:franciscus-i',
   issuerType: 'pope', date: '2023-02-20', ...over,
 });
 /** Match then create, as the orchestrator does. */
@@ -28,11 +28,11 @@ describe('createFromActa: what is created (spec §2, §4)', () => {
     expect(r.held).toEqual([]);
     expect(r.created).toHaveLength(1);
     expect(r.created[0]!.record).toEqual({
-      id: 'mag:francis-i/ius-nativum-2023',
+      id: 'mag:franciscus-i/ius-nativum-2023',
       title: 'Ius nativum. De patrimonio Sedis Apostolicae',
       idStatus: 'minted',
       genre: 'apostolic-letter',
-      issuerId: 'rp:francis-i',
+      issuerId: 'rp:franciscus-i',
       issuerType: 'pope',
       date: '2023-02-20',
       source: { url: null, shelf: 'aas/2023', retrieved: '2026-09-12' },
@@ -48,7 +48,7 @@ describe('createFromActa: what is created (spec §2, §4)', () => {
       description: 'De personis iuridicis instrumentalibus Curiae Romanae', date: '2022-12-05',
     })], []);
     const d = r.created[0]!.record;
-    expect(d.id).toBe('mag:francis-i/chi-e-fedele-2022');
+    expect(d.id).toBe('mag:franciscus-i/chi-e-fedele-2022');
     expect(d.characteristics).toEqual(['motu-proprio']);
     expect(d.incipitLang).toBeUndefined();
     expect(run([entry({})], []).created[0]!.record.incipitLang).toBeUndefined();
@@ -65,7 +65,7 @@ describe('createFromActa: what is created (spec §2, §4)', () => {
       date: '2022-12-14', page: 265,
     })], []);
     const d = r.created[0]!.record;
-    expect(d.id).toBe('mag:francis-i/papal-bull-2022-12-14');
+    expect(d.id).toBe('mag:franciscus-i/papal-bull-2022-12-14');
     expect(d.idStatus).toBe('provisional');
     expect(d.genre).toBe('papal-bull');
     expect(d.characteristics).toEqual(['apostolic-constitution']);
@@ -85,7 +85,7 @@ describe('createFromActa: what is created (spec §2, §4)', () => {
 
   it('creates for Benedict XVI, whose apost_letters shelf is harvested, under his own issuer', () => {
     const r = run([entry({ pope: 'Benedictus XVI', incipit: 'Testes christianae', quoted: true, date: '2010-06-06', year: 2020, volume: 112, page: 673 })], []);
-    expect(r.created[0]!.record.id).toBe('mag:benedict-xvi/testes-christianae-2010');
+    expect(r.created[0]!.record.id).toBe('mag:benedictus-xvi/testes-christianae-2010');
     expect(r.created[0]!.record.source!.shelf).toBe('aas/2020');
   });
 
@@ -94,15 +94,15 @@ describe('createFromActa: what is created (spec §2, §4)', () => {
       entry({ incipit: 'Venite benedicti', date: '2013-04-07', page: 1246 }),
       entry({ incipit: 'Venite, benedicti', date: '2013-11-10', page: 747 }),
     ], []);
-    expect(r.created.map((c) => c.record.id)).toEqual(['mag:francis-i/venite-benedicti-2013', 'mag:francis-i/venite-benedicti-2013']);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:franciscus-i/venite-benedicti-2013', 'mag:franciscus-i/venite-benedicti-2013']);
     expect(r.held).toEqual([]);
   });
 
   it('notes, without holding, an incipit-less shelf record of the genre a day off', () => {
     const r = run([entry({ incipit: 'Et dabo vobis', date: '2015-05-16' })],
-      [doc({ id: 'mag:francis-i/apostolic-letter-2015-05-17', idStatus: 'provisional', date: '2015-05-17' })]);
+      [doc({ id: 'mag:franciscus-i/apostolic-letter-2015-05-17', idStatus: 'provisional', date: '2015-05-17' })]);
     expect(r.created).toHaveLength(1);
-    expect(r.created[0]!.notes).toEqual(['a provisional shelf record of the genre stands a day off: mag:francis-i/apostolic-letter-2015-05-17 (2015-05-17)']);
+    expect(r.created[0]!.notes).toEqual(['a provisional shelf record of the genre stands a day off: mag:franciscus-i/apostolic-letter-2015-05-17 (2015-05-17)']);
   });
 });
 
@@ -110,7 +110,7 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
   const reasons = (r: ReturnType<typeof run>) => r.held.map((h) => [h.reason, h.candidates.map((c) => c.id)]);
 
   it('does not create a matched entry', () => {
-    const r = run([entry({})], [doc({ id: 'mag:francis-i/ius-nativum-2023', incipit: 'Ius nativum' })]);
+    const r = run([entry({})], [doc({ id: 'mag:franciscus-i/ius-nativum-2023', incipit: 'Ius nativum' })]);
     expect(r.created).toEqual([]);
     expect(r.held).toEqual([]);
   });
@@ -138,8 +138,8 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
 
   it('holds an ambiguous entry and both entries claiming one document, with the candidates', () => {
     const tarragona = [
-      doc({ id: 'mag:francis-i/apostolic-letter-2013-10-13-1', idStatus: 'provisional', date: '2013-10-13' }),
-      doc({ id: 'mag:francis-i/apostolic-letter-2013-10-13-2', idStatus: 'provisional', date: '2013-10-13' }),
+      doc({ id: 'mag:franciscus-i/apostolic-letter-2013-10-13-1', idStatus: 'provisional', date: '2013-10-13' }),
+      doc({ id: 'mag:franciscus-i/apostolic-letter-2013-10-13-2', idStatus: 'provisional', date: '2013-10-13' }),
     ];
     const a = run([entry({ incipit: 'Spiritus Domini', quoted: true, date: '2013-10-13' })], tarragona);
     expect(a.created).toEqual([]);
@@ -148,78 +148,78 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
     const c = run([
       entry({ category: 'LITTERAE APOSTOLICAE MOTU PROPRIO DATAE', incipit: 'Sedula Mater', date: '2016-08-15', page: 963 }),
       entry({ category: 'LITTERAE APOSTOLICAE MOTU PROPRIO DATAE', incipit: 'Humanam progressionem', date: '2016-08-15', page: 968 }),
-    ], [doc({ id: 'mag:francis-i/apostolic-letter-2016-08-15', idStatus: 'provisional', date: '2016-08-15', characteristics: ['motu-proprio'] })]);
+    ], [doc({ id: 'mag:franciscus-i/apostolic-letter-2016-08-15', idStatus: 'provisional', date: '2016-08-15', characteristics: ['motu-proprio'] })]);
     expect(c.created).toEqual([]);
     expect(reasons(c)).toEqual([
-      ['claimed-twice', ['mag:francis-i/apostolic-letter-2016-08-15']],
-      ['claimed-twice', ['mag:francis-i/apostolic-letter-2016-08-15']],
+      ['claimed-twice', ['mag:franciscus-i/apostolic-letter-2016-08-15']],
+      ['claimed-twice', ['mag:franciscus-i/apostolic-letter-2016-08-15']],
     ]);
   });
 
   it('holds a class mismatch: a same-date record whose title carries the incipit (the discussion #30 shape)', () => {
     const shelf = doc({
-      id: 'mag:francis-i/apostolic-letter-2015-05-28', idStatus: 'provisional', date: '2015-05-28',
+      id: 'mag:franciscus-i/apostolic-letter-2015-05-28', idStatus: 'provisional', date: '2015-05-28',
       title: 'Lettera Apostolica in forma di “Motu Proprio” sulla Revisione dello Statuto del Fondo Pensioni Vaticano',
     });
     const r = run([entry({ category: 'LITTERAE APOSTOLICAE MOTU PROPRIO DATAE', incipit: 'Fondo Pensioni', quoted: true, date: '2015-05-28' })], [shelf]);
     expect(r.created).toEqual([]);
-    expect(reasons(r)).toEqual([['class-mismatch', ['mag:francis-i/apostolic-letter-2015-05-28']]]);
+    expect(reasons(r)).toEqual([['class-mismatch', ['mag:franciscus-i/apostolic-letter-2015-05-28']]]);
   });
 
   it('holds a class mismatch by incipit slug, and by toponym in the title', () => {
     const bySlug = run([entry({ category: 'LITTERAE DECRETALES', incipit: 'Nihil per contentionem', date: '2015-05-17' })],
-      [doc({ id: 'mag:francis-i/nihil-per-contentionem-2015', incipit: 'Nihil per contentionem', date: '2015-05-17' })]);
-    expect(reasons(bySlug)).toEqual([['class-mismatch', ['mag:francis-i/nihil-per-contentionem-2015']]]);
+      [doc({ id: 'mag:franciscus-i/nihil-per-contentionem-2015', incipit: 'Nihil per contentionem', date: '2015-05-17' })]);
+    expect(reasons(bySlug)).toEqual([['class-mismatch', ['mag:franciscus-i/nihil-per-contentionem-2015']]]);
     const byToponym = run([entry({ category: 'CONSTITUTIONES APOSTOLICAE', incipit: null, toponym: 'VuCArien.', description: 'dioecesis Vucariensis conditur', date: '2022-12-14' })],
-      [doc({ id: 'mag:francis-i/x-2022', incipit: 'X', date: '2022-12-14', title: 'Lettera Apostolica: eretta la Diocesi di Vucariensis' })]);
-    expect(reasons(byToponym)).toEqual([['class-mismatch', ['mag:francis-i/x-2022']]]);
+      [doc({ id: 'mag:franciscus-i/x-2022', incipit: 'X', date: '2022-12-14', title: 'Lettera Apostolica: eretta la Diocesi di Vucariensis' })]);
+    expect(reasons(byToponym)).toEqual([['class-mismatch', ['mag:franciscus-i/x-2022']]]);
   });
 
   it('holds a possible identity: a same-date record with no incipit, whatever its genre', () => {
     // vatican.va files a canonisation decretal on apost_letters as a Lettera Decretale
     // with no incipit; the Acta file it as Litterae Decretales with one.
     const r = run([entry({ category: 'LITTERAE DECRETALES', incipit: 'Nihil per contentionem', quoted: true, date: '2015-05-17' })],
-      [doc({ id: 'mag:francis-i/apostolic-letter-2015-05-17', idStatus: 'provisional', date: '2015-05-17', title: 'Lettera Decretale con la quale …' })]);
+      [doc({ id: 'mag:franciscus-i/apostolic-letter-2015-05-17', idStatus: 'provisional', date: '2015-05-17', title: 'Lettera Decretale con la quale …' })]);
     expect(r.created).toEqual([]);
-    expect(reasons(r)).toEqual([['possible-identity', ['mag:francis-i/apostolic-letter-2015-05-17']]]);
+    expect(reasons(r)).toEqual([['possible-identity', ['mag:franciscus-i/apostolic-letter-2015-05-17']]]);
     // A series message on the date, keyed by occasion and carrying no incipit, holds too.
     const s = run([entry({ incipit: 'Condividendo con l’amato fratello', quoted: true, date: '2015-08-06' })],
-      [doc({ id: 'mag:francis-i/world-day-of-prayer-for-the-care-of-creation-2015', genre: 'message', date: '2015-08-06', series: { id: 'world-day-of-prayer-for-the-care-of-creation', year: 2015 } })]);
-    expect(reasons(s)).toEqual([['possible-identity', ['mag:francis-i/world-day-of-prayer-for-the-care-of-creation-2015']]]);
+      [doc({ id: 'mag:franciscus-i/world-day-of-prayer-for-the-care-of-creation-2015', genre: 'message', date: '2015-08-06', series: { id: 'world-day-of-prayer-for-the-care-of-creation', year: 2015 } })]);
+    expect(reasons(s)).toEqual([['possible-identity', ['mag:franciscus-i/world-day-of-prayer-for-the-care-of-creation-2015']]]);
   });
 
   it('holds a near-miss: a record of the genre a day off with the same incipit', () => {
     const r = run([entry({ incipit: 'Calicem quidem', date: '2022-01-22' })],
-      [doc({ id: 'mag:francis-i/calicem-quidem-2022', incipit: 'Calicem quidem', date: '2022-01-21' })]);
+      [doc({ id: 'mag:franciscus-i/calicem-quidem-2022', incipit: 'Calicem quidem', date: '2022-01-21' })]);
     expect(r.created).toEqual([]);
-    expect(reasons(r)).toEqual([['near-miss', ['mag:francis-i/calicem-quidem-2022']]]);
+    expect(reasons(r)).toEqual([['near-miss', ['mag:franciscus-i/calicem-quidem-2022']]]);
   });
 
   it('holds the same incipit elsewhere in the pontificate: same genre on any date, or any genre in the year', () => {
     const genre = run([entry({ category: 'CONSTITUTIONES APOSTOLICAE', incipit: 'Quo firmiores', date: '2017-05-04' })],
-      [doc({ id: 'mag:francis-i/quo-firmiores-2013', incipit: 'Quo firmiores', genre: 'papal-bull', characteristics: ['apostolic-constitution'], date: '2013-05-01' })]);
-    expect(reasons(genre)).toEqual([['same-incipit-elsewhere', ['mag:francis-i/quo-firmiores-2013']]]);
+      [doc({ id: 'mag:franciscus-i/quo-firmiores-2013', incipit: 'Quo firmiores', genre: 'papal-bull', characteristics: ['apostolic-constitution'], date: '2013-05-01' })]);
+    expect(reasons(genre)).toEqual([['same-incipit-elsewhere', ['mag:franciscus-i/quo-firmiores-2013']]]);
     // Another genre, another date, same year: the collision rule would re-mint the shelf id.
     const year = run([entry({ category: 'LITTERAE DECRETALES', incipit: 'Venite benedicti', date: '2022-05-15' })],
-      [doc({ id: 'mag:francis-i/venite-benedicti-2022', incipit: 'Venite benedicti', date: '2022-11-06' })]);
-    expect(reasons(year)).toEqual([['same-incipit-elsewhere', ['mag:francis-i/venite-benedicti-2022']]]);
+      [doc({ id: 'mag:franciscus-i/venite-benedicti-2022', incipit: 'Venite benedicti', date: '2022-11-06' })]);
+    expect(reasons(year)).toEqual([['same-incipit-elsewhere', ['mag:franciscus-i/venite-benedicti-2022']]]);
     // Another genre, another year: two acts can share an incipit; created.
     const other = run([entry({ category: 'LITTERAE DECRETALES', incipit: 'Venite benedicti', date: '2022-05-15' })],
-      [doc({ id: 'mag:francis-i/venite-benedicti-2013', incipit: 'Venite benedicti', date: '2013-11-10' })]);
+      [doc({ id: 'mag:franciscus-i/venite-benedicti-2013', incipit: 'Venite benedicti', date: '2013-11-10' })]);
     expect(other.created).toHaveLength(1);
   });
 
   it('counts a brief as another genre for the guards, as it was before in-forma-brevis replaced the brief genre', () => {
     // Romanorum Pontificum (Benedict XV): the 1916 brief of the briefs shelf holds neither the
     // 1914 nor the 1921 apostolic letter the AAS index prints under the same common incipit.
-    const brief = doc({ id: 'mag:benedict-xv/romanorum-pontificum-1916', incipit: 'Romanorum Pontificum', characteristics: ['in-forma-brevis'], date: '1916-02-25', issuerId: 'rp:benedict-xv' });
+    const brief = doc({ id: 'mag:benedictus-xv/romanorum-pontificum-1916', incipit: 'Romanorum Pontificum', characteristics: ['in-forma-brevis'], date: '1916-02-25', issuerId: 'rp:benedictus-xv' });
     const r = run([entry({ series: 'AAS', volume: 7, year: 1915, pope: 'Benedictus XV', incipit: 'Romanorum Pontificum', date: '1914-12-31' })], [brief]);
     expect(r.held).toEqual([]);
-    expect(r.created.map((c) => c.record.id)).toEqual(['mag:benedict-xv/romanorum-pontificum-1914']);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:benedictus-xv/romanorum-pontificum-1914']);
     // Without the characteristic it is a record of the genre, and the guard holds.
     const letter = run([entry({ series: 'AAS', volume: 7, year: 1915, pope: 'Benedictus XV', incipit: 'Romanorum Pontificum', date: '1914-12-31' })],
       [{ ...brief, characteristics: undefined }]);
-    expect(reasons(letter)).toEqual([['same-incipit-elsewhere', ['mag:benedict-xv/romanorum-pontificum-1916']]]);
+    expect(reasons(letter)).toEqual([['same-incipit-elsewhere', ['mag:benedictus-xv/romanorum-pontificum-1916']]]);
   });
 
   it('holds both of two entries of one date with one incipit: the id scheme cannot tell them apart', () => {
@@ -248,9 +248,9 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
     const row = ACTA_INDEX_CORRECTIONS[key]!;
     const e = entry({ category: 'LITTERAE APOSTOLICAE MOTU PROPRIO DATAE', incipit: 'De Concordia inter Codices', quoted: true,
       date: row.printed, year: 2016, volume: 108, page: 602 });
-    const shelf = doc({ id: 'mag:francis-i/de-concordia-inter-codices-2016', incipit: 'De Concordia inter Codices', date: row.date, characteristics: ['motu-proprio'] });
+    const shelf = doc({ id: 'mag:franciscus-i/de-concordia-inter-codices-2016', incipit: 'De Concordia inter Codices', date: row.date, characteristics: ['motu-proprio'] });
     const m = matchActa([e], [shelf]);
-    expect(m.matches.map((x) => [x.documentId, x.entry.date])).toEqual([['mag:francis-i/de-concordia-inter-codices-2016', '2016-05-31']]);
+    expect(m.matches.map((x) => [x.documentId, x.entry.date])).toEqual([['mag:franciscus-i/de-concordia-inter-codices-2016', '2016-05-31']]);
     expect(m.matches[0]!.entry.raw).toBe(e.raw);
     const r = createFromActa(m, [shelf], '2026-09-12');
     expect(r.created).toEqual([]);
@@ -266,9 +266,9 @@ describe('the curated match override', () => {
   const row = ACTA_MATCH_OVERRIDES[key]!;
   const finis = entry({ category: 'LITTERAE APOSTOLICAE MOTU PROPRIO DATAE', incipit: 'Finis et modus', quoted: true,
     description: 'De limitibus et de rationibus administrationis ordinariae', date: '2024-01-16', year: 2024, volume: 116, page: 189 });
-  const decree = doc({ id: 'mag:francis-i/apostolic-letter-2024-01-16-1', idStatus: 'provisional', date: '2024-01-16',
+  const decree = doc({ id: 'mag:franciscus-i/apostolic-letter-2024-01-16-1', idStatus: 'provisional', date: '2024-01-16',
     characteristics: ['motu-proprio'], title: 'Decreto del Sommo Pontefice Francesco relativo alla pubblicazione di provvedimenti normativi' });
-  const letter = doc({ id: 'mag:francis-i/apostolic-letter-2024-01-16-2', idStatus: 'provisional', date: '2024-01-16',
+  const letter = doc({ id: 'mag:franciscus-i/apostolic-letter-2024-01-16-2', idStatus: 'provisional', date: '2024-01-16',
     title: "Lettera Apostolica in forma di Motu Proprio circa i limiti e le modalità dell'ordinaria amministrazione" });
 
   it('sends the entry to the document the row names, before and without the class rule', () => {
@@ -333,7 +333,7 @@ describe('createFromActa on the volumes (acta volumes spec §5)', () => {
   it('holds an entry whose page a matched document or another entry already cites, the note agreeing in number', () => {
     const notes = (r: ReturnType<typeof run>) => r.held.map((h) => [h.reason, h.note.replace(/ the same page .*$/, '')]);
     // A matched shelf document alone on the page: singular.
-    const shelf = doc({ id: 'mag:francis-i/ius-nativum-2023', incipit: 'Ius nativum', date: '2023-02-20' });
+    const shelf = doc({ id: 'mag:franciscus-i/ius-nativum-2023', incipit: 'Ius nativum', date: '2023-02-20' });
     const one = run([entry({ page: 263 }), entry({ incipit: 'Alterum opus', date: '2023-02-21', page: 263 })], [shelf]);
     expect(notes(one)).toEqual([['page-shared', 'a matched shelf document cites']]);
     // Two other entries of the index and no match: plural.
@@ -388,12 +388,12 @@ describe('createFromActa on the volumes of 1979-2002 and the index PDFs of 2010-
     toponym: 'SAMOA-PAGOPAGENSIS', incipit: 'Studiose quidem', description: 'Regio civili ratione «Samoa Americana» appellata a dioecesi Samoa-Apiana et Tokelauana distrahitur',
     raw: '1982 Sept. 10 SAMOA-PAGOPAGENSIS. Studiose quidem. - Regio civili ratione / «Samoa Americana» appellata … 5', page: 5, ...over,
   });
-  const jdoc = (over: Partial<DocumentRecord> & { id: string }) => doc({ issuerId: 'rp:john-paul-ii', ...over });
+  const jdoc = (over: Partial<DocumentRecord> & { id: string }) => doc({ issuerId: 'rp:ioannes-paulus-ii', ...over });
 
   it('cites the 1983 part-I PDF by the name the index page gives it, with part I on the reference', () => {
     const r = run([jp2({})], []);
     expect(r.created[0]!.record).toMatchObject({
-      id: 'mag:john-paul-ii/studiose-quidem-1982', title: 'Samoa-Pagopagensis. Studiose quidem. Regio civili ratione «Samoa Americana» appellata a dioecesi Samoa-Apiana et Tokelauana distrahitur',
+      id: 'mag:ioannes-paulus-ii/studiose-quidem-1982', title: 'Samoa-Pagopagensis. Studiose quidem. Regio civili ratione «Samoa Americana» appellata a dioecesi Samoa-Apiana et Tokelauana distrahitur',
       source: { url: 'https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf', shelf: 'aas/1983', retrieved: '2026-09-12' },
       acta: { series: 'AAS', volume: 75, year: 1983, part: 'I', page: 5 },
     });
@@ -416,7 +416,7 @@ describe('createFromActa on the volumes of 1979-2002 and the index PDFs of 2010-
     ], []);
     expect(r.held.map((h) => [h.entry.page, h.reason])).toEqual([[905, 'ocr-damaged'], [597, 'ocr-damaged'], [221, 'ocr-damaged'], [649, 'ocr-damaged']]);
     expect(r.created.map((c) => c.record.id)).toEqual([
-      'mag:benedict-xvi/a-domino-est-2011', 'mag:john-paul-ii/e-supremi-1982', 'mag:john-paul-ii/e-certo-ben-noto-1982', 'mag:john-paul-ii/i-rapidi-progressi-1982',
+      'mag:benedictus-xvi/a-domino-est-2011', 'mag:ioannes-paulus-ii/e-supremi-1982', 'mag:ioannes-paulus-ii/e-certo-ben-noto-1982', 'mag:ioannes-paulus-ii/i-rapidi-progressi-1982',
     ]);
   });
 
@@ -427,7 +427,7 @@ describe('createFromActa on the volumes of 1979-2002 and the index PDFs of 2010-
       entry({ pope: 'Benedictus XVI', year: 2020, volume: 112, page: 479, date: '2011-07-03', incipit: 'Ibi vacabimus', quoted: true, description: 'Venerabili Servo Dei Ioanni Scheffler Beatorum honores decernuntur' }),
     ];
     const r = run(twice, []);
-    expect(r.created.map((c) => [c.record.id, c.record.acta!.year, c.record.acta!.page])).toEqual([['mag:benedict-xvi/ibi-vacabimus-2011', 2012, 482]]);
+    expect(r.created.map((c) => [c.record.id, c.record.acta!.year, c.record.acta!.page])).toEqual([['mag:benedictus-xvi/ibi-vacabimus-2011', 2012, 482]]);
     expect(r.held.map((h) => [h.entry.page, h.reason, h.note.slice(0, 70)])).toEqual([[479, 'reprint', 'the later printing of an act the Acta print twice; the citation of rec']]);
     // *Deus caritas* at `138, 261` (the 2014 index): created at 138 because the row keys 261 to 138; the same
     // entry with a page no row settles is held.
@@ -441,12 +441,12 @@ describe('createFromActa on the volumes of 1979-2002 and the index PDFs of 2010-
   it('holds a possible identity for an entry printing neither incipit nor toponym beside a same-date record of the genre', () => {
     // AAS 91 (1999) 849, `Nova statuta Academiarum theologicarum approbantur`, beside the shelf's *Inter munera academiarum*.
     const r = run([jp2({ year: 1999, volume: 91, part: undefined, page: 849, category: 'LITTERAE APOSTOLICAE MOTU PROPRIO DATAE', date: '1999-01-28', incipit: null, toponym: null, description: 'Nova statuta Academiarum theologicarum approbantur' })],
-      [jdoc({ id: 'mag:john-paul-ii/inter-munera-academiarum-1999', date: '1999-01-28', incipit: 'Inter Munera Academiarum', title: 'Inter Munera Academiarum' })]);
+      [jdoc({ id: 'mag:ioannes-paulus-ii/inter-munera-academiarum-1999', date: '1999-01-28', incipit: 'Inter Munera Academiarum', title: 'Inter Munera Academiarum' })]);
     expect(r.created).toEqual([]);
-    expect(r.held.map((h) => [h.reason, h.candidates.map((c) => c.id)])).toEqual([['possible-identity', ['mag:john-paul-ii/inter-munera-academiarum-1999']]]);
+    expect(r.held.map((h) => [h.reason, h.candidates.map((c) => c.id)])).toEqual([['possible-identity', ['mag:ioannes-paulus-ii/inter-munera-academiarum-1999']]]);
     // With an incipit, the same shelf record is an ordinary class mismatch or nothing.
     const withIncipit = run([jp2({ year: 1999, volume: 91, part: undefined, page: 849, category: 'LITTERAE APOSTOLICAE MOTU PROPRIO DATAE', date: '1999-01-28', incipit: 'Inter munera', toponym: null, description: 'Nova statuta' })],
-      [jdoc({ id: 'mag:john-paul-ii/alia-1999', date: '1999-01-28', incipit: 'Alia res', title: 'Alia res' })]);
+      [jdoc({ id: 'mag:ioannes-paulus-ii/alia-1999', date: '1999-01-28', incipit: 'Alia res', title: 'Alia res' })]);
     expect(withIncipit.created).toHaveLength(1);
   });
 
@@ -454,7 +454,7 @@ describe('createFromActa on the volumes of 1979-2002 and the index PDFs of 2010-
     // The shelf's `Constat Christifideles (Sanctus Franciscus Assisiensis)` of 2 August 1982 against the index's
     // *Constat Christifideles* of 11 August 1982 (AAS 74 (1982) 1105).
     const r = run([jp2({ year: 1982, volume: 74, part: undefined, page: 1105, category: 'LITTERAE APOSTOLICAE', date: '1982-08-11', incipit: 'Constat Christifideles', toponym: null, description: 'Beata Maria Virgo Regina' })],
-      [jdoc({ id: 'mag:john-paul-ii/constat-christifideles-sanctus-franciscus-assisiensis-1982', date: '1982-08-02', incipit: 'Constat Christifideles (Sanctus Franciscus Assisiensis)', title: 'Constat Christifideles (Sanctus Franciscus Assisiensis)' })]);
+      [jdoc({ id: 'mag:ioannes-paulus-ii/constat-christifideles-sanctus-franciscus-assisiensis-1982', date: '1982-08-02', incipit: 'Constat Christifideles (Sanctus Franciscus Assisiensis)', title: 'Constat Christifideles (Sanctus Franciscus Assisiensis)' })]);
     expect(r.created).toEqual([]);
     expect(r.held.map((h) => h.reason)).toEqual(['same-incipit-elsewhere']);
   });
@@ -465,7 +465,7 @@ describe('createFromActa on the volumes of 1979-2002 and the index PDFs of 2010-
       jp2({ year: 1994, volume: 86, part: undefined, page: 305, category: 'LITTERAE DECRETALES', date: '1992-05-31', incipit: 'Notum feci vobis', quoted: true, toponym: null, description: 'Beatus Claudius La Colombière Sanctus renuntiatur' }),
       jp2({ year: 1980, volume: 72, part: undefined, page: 5, category: 'EPISTULAE', date: '1980-01-02', incipit: null, toponym: null, description: 'Ad Patriarchas' }),
     ], []);
-    expect(r.created.map((c) => c.record.id)).toEqual(['mag:john-paul-ii/notum-feci-vobis-1992']);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:ioannes-paulus-ii/notum-feci-vobis-1992']);
     expect(r.held.map((h) => [h.entry.page, h.reason])).toEqual([[168, 'shelf-not-harvested'], [5, 'shelf-not-harvested']]);
   });
 });
@@ -541,7 +541,7 @@ describe('helpers', () => {
   });
 
   it('toActaDocument stamps the retrieval date it is given', () => {
-    const d = toActaDocument(entry({}), 'rp:francis-i', { genre: 'apostolic-letter' }, categoryForHeading('LITTERAE APOSTOLICAE')!, '2030-01-01');
+    const d = toActaDocument(entry({}), 'rp:franciscus-i', { genre: 'apostolic-letter' }, categoryForHeading('LITTERAE APOSTOLICAE')!, '2030-01-01');
     expect(d.source!.retrieved).toBe('2030-01-01');
   });
 });

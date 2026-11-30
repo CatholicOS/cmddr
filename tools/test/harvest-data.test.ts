@@ -40,7 +40,7 @@ const series = JSON.parse(readFileSync('data/series.json', 'utf8')) as
 /** The date every pope fixture was fetched (FIXTURES_RETRIEVED in harvest/run.ts). */
 const POPE_FIXTURES_RETRIEVED = '2026-09-12';
 
-const all = [...load('benedict-xiv'), ...load('pius-ix'), ...load('leo-xiii'), ...load('vatican-i')];
+const all = [...load('benedictus-xiv'), ...load('pius-ix'), ...load('leo-xiii'), ...load('vatican-i')];
 
 describe('the harvested pilot corpus', () => {
   it('holds the whole pilot corpus', () => {
@@ -103,7 +103,7 @@ describe('the harvested pilot corpus', () => {
     expect(ids.sort()).toEqual([
       'mag:leo-xiii/ubi-primum-1898',
       'mag:leo-xiii/ubi-primum-1878',
-      'mag:benedict-xiv/ubi-primum-1740',
+      'mag:benedictus-xiv/ubi-primum-1740',
       'mag:pius-ix/ubi-primum-1847',
       'mag:pius-ix/ubi-primum-1849',
     ].sort());
@@ -410,7 +410,7 @@ describe('the Pius XI and Pius XII corpora', () => {
 });
 
 describe('the Benedict XV corpus', () => {
-  const bxv = load('benedict-xv');
+  const bxv = load('benedictus-xv');
 
   it('holds every formal-shelf document', () => {
     // 68 raw items across seven shelves (12 encyclicals + 4 bulls + 9 briefs + 5
@@ -438,8 +438,8 @@ describe('the Benedict XV corpus', () => {
   });
 
   it('files them all under the right issuer', () => {
-    expect(bxv.every((d) => d.issuerId === 'rp:benedict-xv')).toBe(true);
-    expect(bxv.every((d) => d.id.startsWith('mag:benedict-xv/'))).toBe(true);
+    expect(bxv.every((d) => d.issuerId === 'rp:benedictus-xv')).toBe(true);
+    expect(bxv.every((d) => d.id.startsWith('mag:benedictus-xv/'))).toBe(true);
   });
 
   it('gives every document a title', () => {
@@ -545,7 +545,7 @@ describe('the Benedict XV corpus', () => {
 });
 
 describe('the John XXIII corpus', () => {
-  const docs = load('john-xxiii');
+  const docs = load('ioannes-xxiii');
 
   it('holds every formal-shelf document, including the year-partitioned shelves', () => {
     // 178 raw items across five shelves: 8 encyclicals + 3 apost_exhortations +
@@ -563,8 +563,8 @@ describe('the John XXIII corpus', () => {
   });
 
   it('files them all under the right issuer', () => {
-    expect(docs.every((d) => d.issuerId === 'rp:john-xxiii')).toBe(true);
-    expect(docs.every((d) => d.id.startsWith('mag:john-xxiii/'))).toBe(true);
+    expect(docs.every((d) => d.issuerId === 'rp:ioannes-xxiii')).toBe(true);
+    expect(docs.every((d) => d.id.startsWith('mag:ioannes-xxiii/'))).toBe(true);
   });
 
   it('gives every document a title', () => {
@@ -678,7 +678,7 @@ describe('the John XXIII corpus', () => {
     // Ateneo...' were an address salutation, which it is not.
     const d = docs.find((doc) => doc.incipit === 'Cum inde')!;
     expect(d).toBeDefined();
-    expect(d.id).toBe('mag:john-xxiii/cum-inde-1959');
+    expect(d.id).toBe('mag:ioannes-xxiii/cum-inde-1959');
   });
 
   it('recovers a genuine incipit that would otherwise be silently minted with its gloss baked in, or wrongly nulled (Task 13 review)', () => {
@@ -690,14 +690,14 @@ describe('the John XXIII corpus', () => {
     // incipit.
     const se = docs.find((doc) => doc.incipit === 'Sacrarum expeditionum')!;
     expect(se).toBeDefined();
-    expect(se.id).toBe('mag:john-xxiii/sacrarum-expeditionum-1961');
+    expect(se.id).toBe('mag:ioannes-xxiii/sacrarum-expeditionum-1961');
 
     // 'Iam in Pontificatus, la Sacra Gerarchia istituita nel Vietnam' (docSlug
     // iam-in-pontificatus): the same connector, nine words, correctly provisional before
     // the fix but minted correctly after it.
     const ip = docs.find((doc) => doc.incipit === 'Iam in Pontificatus')!;
     expect(ip).toBeDefined();
-    expect(ip.id).toBe('mag:john-xxiii/iam-in-pontificatus-1961');
+    expect(ip.id).toBe('mag:ioannes-xxiii/iam-in-pontificatus-1961');
 
     // 'Quotiescumque Nobis, lo sviluppo della Sacra Gerarchia nell'Isola di Formosa'
     // (docSlug quotiescumque, confirmed against the document's own printed title
@@ -705,7 +705,7 @@ describe('the John XXIII corpus', () => {
     // noviter erectas'): the sibling ', lo sviluppo della Sacra Gerarchia' connector.
     const qn = docs.find((doc) => doc.incipit === 'Quotiescumque nobis')!;
     expect(qn).toBeDefined();
-    expect(qn.id).toBe('mag:john-xxiii/quotiescumque-nobis-1961');
+    expect(qn.id).toBe('mag:ioannes-xxiii/quotiescumque-nobis-1961');
   });
 
   it('recovers eleven one-word-before-the-comma incipits via CUT_GUARD_EXEMPT (Task 13 review)', () => {
@@ -735,7 +735,7 @@ describe('the John XXIII corpus', () => {
     // addressee-based -- proves it is a real incipit.
     const qd = docs.find((doc) => doc.incipit === 'Quod Dilectum');
     expect(qd).toBeDefined();
-    expect(qd!.id).toBe('mag:john-xxiii/quod-dilectum-1960');
+    expect(qd!.id).toBe('mag:ioannes-xxiii/quod-dilectum-1960');
 
     // Pin the boundary in the other direction too: Pius XI's 'Lettera Avendo Noi
     // creduto, al Card. Eugenio Pacelli...' (docSlug card-pacelli, addressee-based --
@@ -756,12 +756,12 @@ describe('the John XXIII corpus', () => {
     expect(load('pius-x')).toHaveLength(306);
     expect(load('pius-xi')).toHaveLength(158);
     expect(load('pius-xii')).toHaveLength(253);
-    expect(load('benedict-xv')).toHaveLength(63);
+    expect(load('benedictus-xv')).toHaveLength(63);
   });
 });
 
 describe('the Paul VI corpus', () => {
-  const docs = load('paul-vi');
+  const docs = load('paulus-vi');
 
   it('holds every formal-shelf document', () => {
     // 692 raw items across five shelves: 7 encyclicals + 354 apost_constitutions +
@@ -778,8 +778,8 @@ describe('the Paul VI corpus', () => {
   });
 
   it('files them all under the right issuer', () => {
-    expect(docs.every((d) => d.issuerId === 'rp:paul-vi')).toBe(true);
-    expect(docs.every((d) => d.id.startsWith('mag:paul-vi/'))).toBe(true);
+    expect(docs.every((d) => d.issuerId === 'rp:paulus-vi')).toBe(true);
+    expect(docs.every((d) => d.id.startsWith('mag:paulus-vi/'))).toBe(true);
   });
 
   it('gives every document a title', () => {
@@ -809,7 +809,7 @@ describe('the Paul VI corpus', () => {
     // genuinely prints no incipit (see task-14-report.md).
     // Two were recovered into RECOVERED_INCIPITS on AAS evidence -- In Spiritu Sancto (AAS 58)
     // and Positum est (AAS 65) -- and a third left the shelf entirely when the twice-published
-    // 1968 beatification letter merged into mag:paul-vi/quem-ad-modum-1968 (see its own tests).
+    // 1968 beatification letter merged into mag:paulus-vi/quem-ad-modum-1968 (see its own tests).
     expect(docs.filter((d) => d.idStatus === 'provisional')).toHaveLength(5);
   });
 
@@ -849,11 +849,11 @@ describe('the Paul VI corpus', () => {
     const qu = docs.filter((d) => d.incipit === 'Quantum utilitatis');
     expect(qu).toHaveLength(5);
     expect(qu.map((d) => d.id).sort()).toEqual([
-      'mag:paul-vi/quantum-utilitatis-1966',
-      'mag:paul-vi/quantum-utilitatis-1967-07-27',
-      'mag:paul-vi/quantum-utilitatis-1967-08-19',
-      'mag:paul-vi/quantum-utilitatis-1967-10-31',
-      'mag:paul-vi/quantum-utilitatis-1971',
+      'mag:paulus-vi/quantum-utilitatis-1966',
+      'mag:paulus-vi/quantum-utilitatis-1967-07-27',
+      'mag:paulus-vi/quantum-utilitatis-1967-08-19',
+      'mag:paulus-vi/quantum-utilitatis-1967-10-31',
+      'mag:paulus-vi/quantum-utilitatis-1971',
     ]);
   });
 
@@ -906,7 +906,7 @@ describe('the Paul VI corpus', () => {
     // than from the heading this test was written to distrust.
     expect(d.title.includes('Positum est')).toBe(false);
     expect(d.incipit).toBe('Positum est');
-    expect(d.id).toBe('mag:paul-vi/positum-est-1973');
+    expect(d.id).toBe('mag:paulus-vi/positum-est-1973');
   });
 
   it('satisfies every invariant', () => {
@@ -918,13 +918,13 @@ describe('the Paul VI corpus', () => {
     expect(load('pius-x')).toHaveLength(306);
     expect(load('pius-xi')).toHaveLength(158);
     expect(load('pius-xii')).toHaveLength(253);
-    expect(load('benedict-xv')).toHaveLength(63);
-    expect(load('john-xxiii')).toHaveLength(178);
+    expect(load('benedictus-xv')).toHaveLength(63);
+    expect(load('ioannes-xxiii')).toHaveLength(178);
   });
 });
 
 describe('the John Paul I corpus', () => {
-  const docs = load('john-paul-i');
+  const docs = load('ioannes-paulus-i');
 
   it('holds every formal-shelf document', () => {
     // 7 raw items across two shelves (3 apost_letters + 4 letters -- both fixtures'
@@ -939,8 +939,8 @@ describe('the John Paul I corpus', () => {
   });
 
   it('files them all under the right issuer', () => {
-    expect(docs.every((d) => d.issuerId === 'rp:john-paul-i')).toBe(true);
-    expect(docs.every((d) => d.id.startsWith('mag:john-paul-i/'))).toBe(true);
+    expect(docs.every((d) => d.issuerId === 'rp:ioannes-paulus-i')).toBe(true);
+    expect(docs.every((d) => d.id.startsWith('mag:ioannes-paulus-i/'))).toBe(true);
   });
 
   it('gives every document a title', () => {
@@ -1014,14 +1014,14 @@ describe('the John Paul I corpus', () => {
     expect(load('pius-x')).toHaveLength(306);
     expect(load('pius-xi')).toHaveLength(158);
     expect(load('pius-xii')).toHaveLength(253);
-    expect(load('benedict-xv')).toHaveLength(63);
-    expect(load('john-xxiii')).toHaveLength(178);
-    expect(load('paul-vi')).toHaveLength(687);
+    expect(load('benedictus-xv')).toHaveLength(63);
+    expect(load('ioannes-xxiii')).toHaveLength(178);
+    expect(load('paulus-vi')).toHaveLength(687);
   });
 });
 
 describe('the John Paul II corpus', () => {
-  const docs = load('john-paul-ii');
+  const docs = load('ioannes-paulus-ii');
 
   it('holds every formal-shelf document', () => {
     // 1804 raw items across six shelves: 14 encyclicals + 2 bulls + 613 apost_constitutions
@@ -1040,8 +1040,8 @@ describe('the John Paul II corpus', () => {
   });
 
   it('files them all under the right issuer', () => {
-    expect(docs.every((d) => d.issuerId === 'rp:john-paul-ii')).toBe(true);
-    expect(docs.every((d) => d.id.startsWith('mag:john-paul-ii/'))).toBe(true);
+    expect(docs.every((d) => d.issuerId === 'rp:ioannes-paulus-ii')).toBe(true);
+    expect(docs.every((d) => d.id.startsWith('mag:ioannes-paulus-ii/'))).toBe(true);
   });
 
   it('gives every document a title', () => {
@@ -1070,16 +1070,16 @@ describe('the John Paul II corpus', () => {
     // opener rule, and 'Vicario sulla terra' (Leo XIII) is structurally immune since
     // ' sul ' with a trailing space is not a substring of 'sulla '.
     const kumbo = docs.find((d) => d.incipit === 'Kumboënsis');
-    expect(kumbo?.id).toBe('mag:john-paul-ii/kumboensis-1982');
+    expect(kumbo?.id).toBe('mag:ioannes-paulus-ii/kumboensis-1982');
 
-    const sanNicola = docs.find((d) => d.id === 'mag:john-paul-ii/papal-bull-1989-05-08');
+    const sanNicola = docs.find((d) => d.id === 'mag:ioannes-paulus-ii/papal-bull-1989-05-08');
     expect(sanNicola?.title).toBe(
       'Nuovo ordinamento giuridico della Basilica di San Nicola di Bari',
     );
     expect(sanNicola?.idStatus).toBe('provisional');
 
     const rosarium = docs.find((d) => d.incipit === 'Rosarium Virginis Mariae');
-    expect(rosarium?.id).toBe('mag:john-paul-ii/rosarium-virginis-mariae-2002');
+    expect(rosarium?.id).toBe('mag:ioannes-paulus-ii/rosarium-virginis-mariae-2002');
   });
 
   it('reads the 28 year pages of the apostolic letters shelf', () => {
@@ -1205,15 +1205,15 @@ describe('the John Paul II corpus', () => {
     expect(load('pius-x')).toHaveLength(306);
     expect(load('pius-xi')).toHaveLength(158);
     expect(load('pius-xii')).toHaveLength(253);
-    expect(load('benedict-xv')).toHaveLength(63);
-    expect(load('john-xxiii')).toHaveLength(178);
-    expect(load('paul-vi')).toHaveLength(687);
-    expect(load('john-paul-i')).toHaveLength(7);
+    expect(load('benedictus-xv')).toHaveLength(63);
+    expect(load('ioannes-xxiii')).toHaveLength(178);
+    expect(load('paulus-vi')).toHaveLength(687);
+    expect(load('ioannes-paulus-i')).toHaveLength(7);
   });
 });
 
 describe('the Benedict XVI corpus', () => {
-  const docs = load('benedict-xvi');
+  const docs = load('benedictus-xvi');
 
   it('holds every formal-shelf document', () => {
     // 3 encyclicals + 126 apost_constitutions + 68 apost_letters + 4 apost_exhortations
@@ -1227,8 +1227,8 @@ describe('the Benedict XVI corpus', () => {
   });
 
   it('files them all under the right issuer', () => {
-    expect(docs.every((d) => d.issuerId === 'rp:benedict-xvi')).toBe(true);
-    expect(docs.every((d) => d.id.startsWith('mag:benedict-xvi/'))).toBe(true);
+    expect(docs.every((d) => d.issuerId === 'rp:benedictus-xvi')).toBe(true);
+    expect(docs.every((d) => d.id.startsWith('mag:benedictus-xvi/'))).toBe(true);
   });
 
   it('gives every document a title', () => {
@@ -1291,7 +1291,7 @@ describe('the Benedict XVI corpus', () => {
     const d = docs.find((x) => x.incipit === 'Kayangana');
     expect(d).toBeDefined();
     expect(d!.idStatus).toBe('minted');
-    expect(d!.id).toBe('mag:benedict-xvi/kayangana-2008');
+    expect(d!.id).toBe('mag:benedictus-xvi/kayangana-2008');
   });
 
   it('carries no compact date-range shape in any heading parenthetical', () => {
@@ -1377,16 +1377,16 @@ describe('the Benedict XVI corpus', () => {
     expect(load('pius-x')).toHaveLength(306);
     expect(load('pius-xi')).toHaveLength(158);
     expect(load('pius-xii')).toHaveLength(253);
-    expect(load('benedict-xv')).toHaveLength(63);
-    expect(load('john-xxiii')).toHaveLength(178);
-    expect(load('paul-vi')).toHaveLength(687);
-    expect(load('john-paul-i')).toHaveLength(7);
-    expect(load('john-paul-ii')).toHaveLength(1801);
+    expect(load('benedictus-xv')).toHaveLength(63);
+    expect(load('ioannes-xxiii')).toHaveLength(178);
+    expect(load('paulus-vi')).toHaveLength(687);
+    expect(load('ioannes-paulus-i')).toHaveLength(7);
+    expect(load('ioannes-paulus-ii')).toHaveLength(1801);
   });
 });
 
 describe('the Francis corpus', () => {
-  const docs = load('francis-i');
+  const docs = load('franciscus-i');
 
   it('holds every formal-shelf document', () => {
     // 4 encyclicals + 2 bulls + 49 apost_constitutions + 114 apost_letters
@@ -1400,13 +1400,13 @@ describe('the Francis corpus', () => {
   });
 
   it('files them all under the right issuer', () => {
-    expect(docs.every((d) => d.issuerId === 'rp:francis-i')).toBe(true);
+    expect(docs.every((d) => d.issuerId === 'rp:franciscus-i')).toBe(true);
   });
 
   it('namespaces ids under the CRPDR id, not the vatican.va slug', () => {
-    // The vatican.va page slug is Italian ('francesco'); the CRPDR id is 'rp:francis-i'
+    // The vatican.va page slug is Italian ('francesco'); the CRPDR id is 'rp:franciscus-i'
     // (see pontiffs.ts). Every minted id must bridge through issuerId, never the slug.
-    expect(docs.every((d) => d.id.startsWith('mag:francis-i/'))).toBe(true);
+    expect(docs.every((d) => d.id.startsWith('mag:franciscus-i/'))).toBe(true);
     expect(docs.some((d) => d.id.startsWith('mag:francesco/'))).toBe(false);
   });
 
@@ -1557,12 +1557,12 @@ describe('the Francis corpus', () => {
     expect(load('pius-x')).toHaveLength(306);
     expect(load('pius-xi')).toHaveLength(158);
     expect(load('pius-xii')).toHaveLength(253);
-    expect(load('benedict-xv')).toHaveLength(63);
-    expect(load('john-xxiii')).toHaveLength(178);
-    expect(load('paul-vi')).toHaveLength(687);
-    expect(load('john-paul-i')).toHaveLength(7);
-    expect(load('john-paul-ii')).toHaveLength(1801);
-    expect(load('benedict-xvi')).toHaveLength(214);
+    expect(load('benedictus-xv')).toHaveLength(63);
+    expect(load('ioannes-xxiii')).toHaveLength(178);
+    expect(load('paulus-vi')).toHaveLength(687);
+    expect(load('ioannes-paulus-i')).toHaveLength(7);
+    expect(load('ioannes-paulus-ii')).toHaveLength(1801);
+    expect(load('benedictus-xvi')).toHaveLength(214);
   });
 });
 
@@ -1694,13 +1694,13 @@ describe('the Leo XIV corpus', () => {
     expect(load('pius-x')).toHaveLength(306);
     expect(load('pius-xi')).toHaveLength(158);
     expect(load('pius-xii')).toHaveLength(253);
-    expect(load('benedict-xv')).toHaveLength(63);
-    expect(load('john-xxiii')).toHaveLength(178);
-    expect(load('paul-vi')).toHaveLength(687);
-    expect(load('john-paul-i')).toHaveLength(7);
-    expect(load('john-paul-ii')).toHaveLength(1801);
-    expect(load('benedict-xvi')).toHaveLength(214);
-    expect(load('francis-i')).toHaveLength(198);
+    expect(load('benedictus-xv')).toHaveLength(63);
+    expect(load('ioannes-xxiii')).toHaveLength(178);
+    expect(load('paulus-vi')).toHaveLength(687);
+    expect(load('ioannes-paulus-i')).toHaveLength(7);
+    expect(load('ioannes-paulus-ii')).toHaveLength(1801);
+    expect(load('benedictus-xvi')).toHaveLength(214);
+    expect(load('franciscus-i')).toHaveLength(198);
   });
 });
 
@@ -1742,7 +1742,7 @@ describe('the Second Vatican Council', () => {
     for (const d of vaticanII) {
       expect(d.issuerId).toBe('oec:vatican-ii');
       expect(d.issuerType).toBe('ecumenical-council');
-      expect(d.promulgatedBy).toBe('rp:paul-vi');
+      expect(d.promulgatedBy).toBe('rp:paulus-vi');
       expect(d.source!.shelf).toBeNull();
     }
   });
@@ -1876,8 +1876,8 @@ describe('the whole corpus', () => {
     expect(bearers).toHaveLength(210 + 66 + 2 + 21 + 1 + 2 + 6 + 4 + 5 + 3 + 1 + 2);
     const bornBearers = bearers.filter((d) => isActaShelf(d.source?.shelf));
     expect(bornBearers).toHaveLength(47);
-    expect(bornBearers.map((d) => d.id)).toEqual(expect.arrayContaining(['mag:pius-xi/apostolicae-litterae-1931', 'mag:pius-xi/praecipua-sane-1931', 'mag:paul-vi/ad-summi-pontificatus-1963']));
-    expect(bornBearers.every((d) => d.sourceGenreLabel === 'Litterae Apostolicae Motu proprio datae' && ['rp:pius-x', 'rp:benedict-xv', 'rp:pius-xi', 'rp:pius-xii', 'rp:paul-vi', 'rp:john-paul-ii', 'rp:benedict-xvi'].includes(d.issuerId))).toBe(true);
+    expect(bornBearers.map((d) => d.id)).toEqual(expect.arrayContaining(['mag:pius-xi/apostolicae-litterae-1931', 'mag:pius-xi/praecipua-sane-1931', 'mag:paulus-vi/ad-summi-pontificatus-1963']));
+    expect(bornBearers.every((d) => d.sourceGenreLabel === 'Litterae Apostolicae Motu proprio datae' && ['rp:pius-x', 'rp:benedictus-xv', 'rp:pius-xi', 'rp:pius-xii', 'rp:paulus-vi', 'rp:ioannes-paulus-ii', 'rp:benedictus-xvi'].includes(d.issuerId))).toBe(true);
   });
 
   it('keeps the 383 pilot identifiers exactly as first minted', () => {
@@ -1888,28 +1888,28 @@ describe('the whole corpus', () => {
     // future re-mint must update this list deliberately, with the id change enumerated
     // in the commit, not slip through unnoticed.
     const FROZEN_PILOT_IDS: readonly string[] = [
-    "mag:benedict-xiv/a-quo-primum-1751", "mag:benedict-xiv/accepimus-praestantium-1746",
-    "mag:benedict-xiv/allatae-sunt-1755", "mag:benedict-xiv/annus-qui-hunc-1749",
-    "mag:benedict-xiv/apostolica-constitutio-1749", "mag:benedict-xiv/benedictus-deus-1750",
-    "mag:benedict-xiv/celebrationem-magni-1751", "mag:benedict-xiv/certiores-effecti-1742",
-    "mag:benedict-xiv/cum-illud-semper-1742", "mag:benedict-xiv/cum-multorum-charitate-1745",
-    "mag:benedict-xiv/cum-religiosi-aeque-1754", "mag:benedict-xiv/cum-semper-oblatas-1744",
-    "mag:benedict-xiv/elapso-proxime-anno-1751", "mag:benedict-xiv/etsi-minime-1742",
-    "mag:benedict-xiv/ex-omnibus-christiani-1756", "mag:benedict-xiv/ex-quo-primum-1756",
-    "mag:benedict-xiv/gravissimo-animi-1749", "mag:benedict-xiv/gravissimum-supremi-1745",
-    "mag:benedict-xiv/in-suprema-catholicae-1744", "mag:benedict-xiv/in-suprema-universalis-1741",
-    "mag:benedict-xiv/inter-caetera-1748", "mag:benedict-xiv/inter-omnigenas-1744",
-    "mag:benedict-xiv/inter-praeteritos-1749", "mag:benedict-xiv/libentissime-quidem-1745",
-    "mag:benedict-xiv/magnae-nobis-1748", "mag:benedict-xiv/magno-cum-animi-1751",
-    "mag:benedict-xiv/nimiam-licentiam-1743", "mag:benedict-xiv/non-ambigimus-1741",
-    "mag:benedict-xiv/officii-nostri-1749", "mag:benedict-xiv/peregrinantes-a-domino-1749",
-    "mag:benedict-xiv/pro-eximia-tua-1741", "mag:benedict-xiv/prodiit-jamdudum-1751",
-    "mag:benedict-xiv/providas-romanorum-1751", "mag:benedict-xiv/quam-ex-sublimi-1755",
-    "mag:benedict-xiv/quam-grave-1757", "mag:benedict-xiv/quamvis-paternae-1741",
-    "mag:benedict-xiv/quanta-cura-1741", "mag:benedict-xiv/quemadmodum-nihil-1746",
-    "mag:benedict-xiv/quemadmodum-preces-1743", "mag:benedict-xiv/quod-provinciale-1754",
-    "mag:benedict-xiv/satis-vobis-compertum-1741", "mag:benedict-xiv/ubi-primum-1740",
-    "mag:benedict-xiv/vix-pervenit-1745", "mag:leo-xiii/ad-catholicorum-conventum-1900",
+    "mag:benedictus-xiv/a-quo-primum-1751", "mag:benedictus-xiv/accepimus-praestantium-1746",
+    "mag:benedictus-xiv/allatae-sunt-1755", "mag:benedictus-xiv/annus-qui-hunc-1749",
+    "mag:benedictus-xiv/apostolica-constitutio-1749", "mag:benedictus-xiv/benedictus-deus-1750",
+    "mag:benedictus-xiv/celebrationem-magni-1751", "mag:benedictus-xiv/certiores-effecti-1742",
+    "mag:benedictus-xiv/cum-illud-semper-1742", "mag:benedictus-xiv/cum-multorum-charitate-1745",
+    "mag:benedictus-xiv/cum-religiosi-aeque-1754", "mag:benedictus-xiv/cum-semper-oblatas-1744",
+    "mag:benedictus-xiv/elapso-proxime-anno-1751", "mag:benedictus-xiv/etsi-minime-1742",
+    "mag:benedictus-xiv/ex-omnibus-christiani-1756", "mag:benedictus-xiv/ex-quo-primum-1756",
+    "mag:benedictus-xiv/gravissimo-animi-1749", "mag:benedictus-xiv/gravissimum-supremi-1745",
+    "mag:benedictus-xiv/in-suprema-catholicae-1744", "mag:benedictus-xiv/in-suprema-universalis-1741",
+    "mag:benedictus-xiv/inter-caetera-1748", "mag:benedictus-xiv/inter-omnigenas-1744",
+    "mag:benedictus-xiv/inter-praeteritos-1749", "mag:benedictus-xiv/libentissime-quidem-1745",
+    "mag:benedictus-xiv/magnae-nobis-1748", "mag:benedictus-xiv/magno-cum-animi-1751",
+    "mag:benedictus-xiv/nimiam-licentiam-1743", "mag:benedictus-xiv/non-ambigimus-1741",
+    "mag:benedictus-xiv/officii-nostri-1749", "mag:benedictus-xiv/peregrinantes-a-domino-1749",
+    "mag:benedictus-xiv/pro-eximia-tua-1741", "mag:benedictus-xiv/prodiit-jamdudum-1751",
+    "mag:benedictus-xiv/providas-romanorum-1751", "mag:benedictus-xiv/quam-ex-sublimi-1755",
+    "mag:benedictus-xiv/quam-grave-1757", "mag:benedictus-xiv/quamvis-paternae-1741",
+    "mag:benedictus-xiv/quanta-cura-1741", "mag:benedictus-xiv/quemadmodum-nihil-1746",
+    "mag:benedictus-xiv/quemadmodum-preces-1743", "mag:benedictus-xiv/quod-provinciale-1754",
+    "mag:benedictus-xiv/satis-vobis-compertum-1741", "mag:benedictus-xiv/ubi-primum-1740",
+    "mag:benedictus-xiv/vix-pervenit-1745", "mag:leo-xiii/ad-catholicorum-conventum-1900",
     "mag:leo-xiii/ad-extremas-1893", "mag:leo-xiii/ad-pastoralem-1902",
     "mag:leo-xiii/ad-universam-1888", "mag:leo-xiii/adiutricem-populi-1895",
     "mag:leo-xiii/adnitentibus-nobis-1895", "mag:leo-xiii/aeterni-pastoris-1899",
@@ -2080,7 +2080,7 @@ describe('the whole corpus', () => {
     "mag:pius-ix/vix-dum-a-nobis-1874", "mag:vatican-i/dei-filius-1870",
     "mag:vatican-i/pastor-aeternus-1870"
     ];
-    const pilot = [...load('benedict-xiv'), ...load('pius-ix'),
+    const pilot = [...load('benedictus-xiv'), ...load('pius-ix'),
                    ...load('leo-xiii'), ...load('vatican-i')];
     expect(pilot).toHaveLength(383);
     expect(pilot.map((d) => d.id).sort()).toEqual([...FROZEN_PILOT_IDS].sort());
@@ -2124,14 +2124,14 @@ describe('the whole corpus', () => {
     // silently moving the set. Nine radio, two video at the time of writing.
     const byMedium = (m: string) => everything.filter((d) => d.medium === m).map((d) => d.id).sort();
     expect(byMedium('radio')).toEqual([
-      'mag:john-xxiii/message-1960-12-22', 'mag:john-xxiii/message-1961-09-10',
-      'mag:john-xxiii/message-1961-12-21', 'mag:john-xxiii/message-1962-08-12',
-      'mag:john-xxiii/message-1963-02-27', 'mag:john-xxiii/message-1963-04-13',
-      'mag:john-xxiii/urbi-et-orbi-christmas-1961', 'mag:john-xxiii/urbi-et-orbi-easter-1960',
-      'mag:john-xxiii/urbi-et-orbi-easter-1961',
+      'mag:ioannes-xxiii/message-1960-12-22', 'mag:ioannes-xxiii/message-1961-09-10',
+      'mag:ioannes-xxiii/message-1961-12-21', 'mag:ioannes-xxiii/message-1962-08-12',
+      'mag:ioannes-xxiii/message-1963-02-27', 'mag:ioannes-xxiii/message-1963-04-13',
+      'mag:ioannes-xxiii/urbi-et-orbi-christmas-1961', 'mag:ioannes-xxiii/urbi-et-orbi-easter-1960',
+      'mag:ioannes-xxiii/urbi-et-orbi-easter-1961',
     ]);
     expect(byMedium('video')).toEqual([
-      'mag:francis-i/world-youth-day-2019', 'mag:leo-xiv/world-mission-day-2025',
+      'mag:franciscus-i/world-youth-day-2019', 'mag:leo-xiv/world-mission-day-2025',
     ]);
     for (const d of everything) {
       const named = /radiomessagg/i.test(d.title) ? 'radio' : /videomessagg/i.test(d.title) ? 'video' : undefined;
@@ -2175,136 +2175,136 @@ describe('the whole corpus', () => {
     // rather than by heading.
     const elevated = everything.filter((d) => d.keywords?.includes('circumscription-elevation'));
     expect(elevated.map((d) => d.id).sort()).toEqual([
-      'mag:benedict-xvi/cassoviensis-2008',
-      'mag:benedict-xvi/galapagensis-2008',
-      'mag:benedict-xvi/gimaensis-bongana-2009',
-      'mag:benedict-xvi/huariensis-2008',
-      'mag:benedict-xvi/impfondensis-2011',
-      'mag:benedict-xvi/ipilensis-2010',
-      'mag:benedict-xvi/kyrgyzstaniae-2006',
-      'mag:benedict-xvi/machiquesensis-2011',
-      'mag:benedict-xvi/mongensis-2009',
-      'mag:benedict-xvi/obidensis-2011',
-      'mag:benedict-xvi/quettensis-2010',
-      'mag:francis-i/attenta-deliberatione-2014',
-      'mag:francis-i/de-spiritali-itinere-2015',
-      'mag:francis-i/qui-successimus-2015',
-      'mag:francis-i/undecim-abhinc-annos-2014',
-      'mag:john-paul-ii/abaetiensis-ad-tocantinsum-et-aliarum-1981',
-      'mag:john-paul-ii/abuiensis-1989',
-      'mag:john-paul-ii/aguaricoensis-1984',
-      'mag:john-paul-ii/antioquiensis-1988',
-      'mag:john-paul-ii/anuradhapurensis-1982',
-      'mag:john-paul-ii/araucensis-1984',
-      'mag:john-paul-ii/argentoratensis-1988',
-      'mag:john-paul-ii/ariariensis-1987',
-      'mag:john-paul-ii/aricensis-1986',
-      'mag:john-paul-ii/balasorensis-1989',
-      'mag:john-paul-ii/bomadiensis-1995',
-      'mag:john-paul-ii/candimendensis-1983',
-      'mag:john-paul-ii/chinhoyiensis-1985',
-      'mag:john-paul-ii/chiquitosensis-seu-sancti-ignatii-velascani-1994',
-      'mag:john-paul-ii/chisinauensis-2001',
-      'mag:john-paul-ii/cholutecensis-1979',
-      'mag:john-paul-ii/chulucanensis-1988',
-      'mag:john-paul-ii/coloratensis-1996',
-      'mag:john-paul-ii/coroicensis-1983',
-      'mag:john-paul-ii/coxinensis-2002',
-      'mag:john-paul-ii/cuauhtemocensis-materiensis-1995',
-      'mag:john-paul-ii/escuintlensis-in-guatimala-1994',
-      'mag:john-paul-ii/garissaensis-1984',
-      'mag:john-paul-ii/guaiaramirensis-1979',
-      'mag:john-paul-ii/guamensis-1979',
-      'mag:john-paul-ii/guapiensis-2001',
-      'mag:john-paul-ii/guiratingensis-et-aliarum-1981',
-      'mag:john-paul-ii/iammuensis-srinagarensis-1986',
-      'mag:john-paul-ii/ingvavumensis-1989',
-      'mag:john-paul-ii/iuigalpensis-1990',
-      'mag:john-paul-ii/iuticalpensis-1987',
-      'mag:john-paul-ii/izabalensis-1988',
-      'mag:john-paul-ii/kanensis-1995',
-      'mag:john-paul-ii/kankanensis-1993',
-      'mag:john-paul-ii/keetmanshoopensis-1994',
-      'mag:john-paul-ii/limonensis-1994',
-      'mag:john-paul-ii/luxemburgensis-1988',
-      'mag:john-paul-ii/lyciensis-1980',
-      'mag:john-paul-ii/mandevillensis-1997',
-      'mag:john-paul-ii/mekiensis-1991',
-      'mag:john-paul-ii/mercedensis-luianensis-1997',
-      'mag:john-paul-ii/mituensis-1989',
-      'mag:john-paul-ii/monoecensis-1981',
-      'mag:john-paul-ii/mvanzaensis-1987',
-      'mag:john-paul-ii/neograndicasensis-2000',
-      'mag:john-paul-ii/paciensis-in-california-infer-merid-1988',
-      'mag:john-paul-ii/pietersburgensis-1988',
-      'mag:john-paul-ii/pinnensis-piscariensis-1982',
-      'mag:john-paul-ii/premisliensis-varsaviensis-1996',
-      'mag:john-paul-ii/riviascianensis-1988',
-      'mag:john-paul-ii/rustenburgensis-1987',
-      'mag:john-paul-ii/santaremensis-et-aliae-1979',
-      'mag:john-paul-ii/sibolgaensis-1980',
-      'mag:john-paul-ii/tarahumarensis-1993',
-      'mag:john-paul-ii/tarmensis-1985',
-      'mag:john-paul-ii/tiranensis-dyrracena-2005',
-      'mag:john-paul-ii/trudensis-1979',
-      'mag:john-paul-ii/villaricensis-2002',
-      'mag:john-paul-ii/zanzibarensis-1980',
-      'mag:john-xxiii/changanacherrensis-et-aliarum-1959',
-      'mag:john-xxiii/hiroshimaensis-1959',
-      'mag:john-xxiii/lagosensis-kadunaensis-1959',
-      'mag:john-xxiii/munduensis-1959',
-      'mag:john-xxiii/nagasakiensis-qui-cotidie-1959',
-      'mag:john-xxiii/nzerekoreensis-1959',
-      'mag:john-xxiii/oturkpoensis-1959',
+      'mag:benedictus-xvi/cassoviensis-2008',
+      'mag:benedictus-xvi/galapagensis-2008',
+      'mag:benedictus-xvi/gimaensis-bongana-2009',
+      'mag:benedictus-xvi/huariensis-2008',
+      'mag:benedictus-xvi/impfondensis-2011',
+      'mag:benedictus-xvi/ipilensis-2010',
+      'mag:benedictus-xvi/kyrgyzstaniae-2006',
+      'mag:benedictus-xvi/machiquesensis-2011',
+      'mag:benedictus-xvi/mongensis-2009',
+      'mag:benedictus-xvi/obidensis-2011',
+      'mag:benedictus-xvi/quettensis-2010',
+      'mag:franciscus-i/attenta-deliberatione-2014',
+      'mag:franciscus-i/de-spiritali-itinere-2015',
+      'mag:franciscus-i/qui-successimus-2015',
+      'mag:franciscus-i/undecim-abhinc-annos-2014',
+      'mag:ioannes-paulus-ii/abaetiensis-ad-tocantinsum-et-aliarum-1981',
+      'mag:ioannes-paulus-ii/abuiensis-1989',
+      'mag:ioannes-paulus-ii/aguaricoensis-1984',
+      'mag:ioannes-paulus-ii/antioquiensis-1988',
+      'mag:ioannes-paulus-ii/anuradhapurensis-1982',
+      'mag:ioannes-paulus-ii/araucensis-1984',
+      'mag:ioannes-paulus-ii/argentoratensis-1988',
+      'mag:ioannes-paulus-ii/ariariensis-1987',
+      'mag:ioannes-paulus-ii/aricensis-1986',
+      'mag:ioannes-paulus-ii/balasorensis-1989',
+      'mag:ioannes-paulus-ii/bomadiensis-1995',
+      'mag:ioannes-paulus-ii/candimendensis-1983',
+      'mag:ioannes-paulus-ii/chinhoyiensis-1985',
+      'mag:ioannes-paulus-ii/chiquitosensis-seu-sancti-ignatii-velascani-1994',
+      'mag:ioannes-paulus-ii/chisinauensis-2001',
+      'mag:ioannes-paulus-ii/cholutecensis-1979',
+      'mag:ioannes-paulus-ii/chulucanensis-1988',
+      'mag:ioannes-paulus-ii/coloratensis-1996',
+      'mag:ioannes-paulus-ii/coroicensis-1983',
+      'mag:ioannes-paulus-ii/coxinensis-2002',
+      'mag:ioannes-paulus-ii/cuauhtemocensis-materiensis-1995',
+      'mag:ioannes-paulus-ii/escuintlensis-in-guatimala-1994',
+      'mag:ioannes-paulus-ii/garissaensis-1984',
+      'mag:ioannes-paulus-ii/guaiaramirensis-1979',
+      'mag:ioannes-paulus-ii/guamensis-1979',
+      'mag:ioannes-paulus-ii/guapiensis-2001',
+      'mag:ioannes-paulus-ii/guiratingensis-et-aliarum-1981',
+      'mag:ioannes-paulus-ii/iammuensis-srinagarensis-1986',
+      'mag:ioannes-paulus-ii/ingvavumensis-1989',
+      'mag:ioannes-paulus-ii/iuigalpensis-1990',
+      'mag:ioannes-paulus-ii/iuticalpensis-1987',
+      'mag:ioannes-paulus-ii/izabalensis-1988',
+      'mag:ioannes-paulus-ii/kanensis-1995',
+      'mag:ioannes-paulus-ii/kankanensis-1993',
+      'mag:ioannes-paulus-ii/keetmanshoopensis-1994',
+      'mag:ioannes-paulus-ii/limonensis-1994',
+      'mag:ioannes-paulus-ii/luxemburgensis-1988',
+      'mag:ioannes-paulus-ii/lyciensis-1980',
+      'mag:ioannes-paulus-ii/mandevillensis-1997',
+      'mag:ioannes-paulus-ii/mekiensis-1991',
+      'mag:ioannes-paulus-ii/mercedensis-luianensis-1997',
+      'mag:ioannes-paulus-ii/mituensis-1989',
+      'mag:ioannes-paulus-ii/monoecensis-1981',
+      'mag:ioannes-paulus-ii/mvanzaensis-1987',
+      'mag:ioannes-paulus-ii/neograndicasensis-2000',
+      'mag:ioannes-paulus-ii/paciensis-in-california-infer-merid-1988',
+      'mag:ioannes-paulus-ii/pietersburgensis-1988',
+      'mag:ioannes-paulus-ii/pinnensis-piscariensis-1982',
+      'mag:ioannes-paulus-ii/premisliensis-varsaviensis-1996',
+      'mag:ioannes-paulus-ii/riviascianensis-1988',
+      'mag:ioannes-paulus-ii/rustenburgensis-1987',
+      'mag:ioannes-paulus-ii/santaremensis-et-aliae-1979',
+      'mag:ioannes-paulus-ii/sibolgaensis-1980',
+      'mag:ioannes-paulus-ii/tarahumarensis-1993',
+      'mag:ioannes-paulus-ii/tarmensis-1985',
+      'mag:ioannes-paulus-ii/tiranensis-dyrracena-2005',
+      'mag:ioannes-paulus-ii/trudensis-1979',
+      'mag:ioannes-paulus-ii/villaricensis-2002',
+      'mag:ioannes-paulus-ii/zanzibarensis-1980',
+      'mag:ioannes-xxiii/changanacherrensis-et-aliarum-1959',
+      'mag:ioannes-xxiii/hiroshimaensis-1959',
+      'mag:ioannes-xxiii/lagosensis-kadunaensis-1959',
+      'mag:ioannes-xxiii/munduensis-1959',
+      'mag:ioannes-xxiii/nagasakiensis-qui-cotidie-1959',
+      'mag:ioannes-xxiii/nzerekoreensis-1959',
+      'mag:ioannes-xxiii/oturkpoensis-1959',
       'mag:leo-xiv/verba-christi-2025',
-      'mag:paul-vi/aganensis-1965',
-      'mag:paul-vi/amidensis-chaldaeorum-1966',
-      'mag:paul-vi/araucensis-1970',
-      'mag:paul-vi/banarensis-1970',
-      'mag:paul-vi/bangassuensis-1964',
-      'mag:paul-vi/barcinonensis-1964',
-      'mag:paul-vi/bataensis-1966',
-      'mag:paul-vi/bhagalpurensis-1965',
-      'mag:paul-vi/bossangoaensis-1964',
-      'mag:paul-vi/broomensis-1966',
-      'mag:paul-vi/caacupensis-1967',
-      'mag:paul-vi/canelosensis-1964',
-      'mag:paul-vi/dapagoensis-1965',
-      'mag:paul-vi/davaensis-1966',
-      'mag:paul-vi/deaarensis-1967',
-      'mag:paul-vi/dorumaensis-1967',
-      'mag:paul-vi/gaberonensis-1966',
-      'mag:paul-vi/hamiltonensis-1967',
-      'mag:paul-vi/hermosillensis-1963',
-      'mag:paul-vi/ilorinensis-1969',
-      'mag:paul-vi/iullundurensis-1971',
-      'mag:paul-vi/kabbaensis-1964',
-      'mag:paul-vi/kaolackensis-1965',
-      'mag:paul-vi/kasamaensis-et-aliarum-1967',
-      'mag:paul-vi/kayensis-1963',
-      'mag:paul-vi/kengensis-1963',
-      'mag:paul-vi/kituiensis-1963',
-      'mag:paul-vi/kolensis-1967',
-      'mag:paul-vi/machalensis-1969',
-      'mag:paul-vi/maidugurensis-1966',
-      'mag:paul-vi/matritensis-1964',
-      'mag:paul-vi/mendiensis-1965',
-      'mag:paul-vi/moptiensis-1964',
-      'mag:paul-vi/mvekaensis-1964',
-      'mag:paul-vi/palaensis-1964',
-      'mag:paul-vi/parakuensis-1964',
-      'mag:paul-vi/piurensis-et-aliarum-1966',
-      'mag:paul-vi/ptolemaidensis-melchitarum-1964',
-      'mag:paul-vi/reykjavikensis-1968',
-      'mag:paul-vi/rosariensis-1963',
-      'mag:paul-vi/sanensis-1964',
-      'mag:paul-vi/shikokuensis-1963',
-      'mag:paul-vi/sikassensis-1963',
-      'mag:paul-vi/sokotoensis-1964',
-      'mag:paul-vi/tigiuanaensis-1963',
-      'mag:paul-vi/valleduparensis-1969',
-      'mag:paul-vi/villavicentiensis-1964',
-      'mag:paul-vi/weetebulaensis-1969',
+      'mag:paulus-vi/aganensis-1965',
+      'mag:paulus-vi/amidensis-chaldaeorum-1966',
+      'mag:paulus-vi/araucensis-1970',
+      'mag:paulus-vi/banarensis-1970',
+      'mag:paulus-vi/bangassuensis-1964',
+      'mag:paulus-vi/barcinonensis-1964',
+      'mag:paulus-vi/bataensis-1966',
+      'mag:paulus-vi/bhagalpurensis-1965',
+      'mag:paulus-vi/bossangoaensis-1964',
+      'mag:paulus-vi/broomensis-1966',
+      'mag:paulus-vi/caacupensis-1967',
+      'mag:paulus-vi/canelosensis-1964',
+      'mag:paulus-vi/dapagoensis-1965',
+      'mag:paulus-vi/davaensis-1966',
+      'mag:paulus-vi/deaarensis-1967',
+      'mag:paulus-vi/dorumaensis-1967',
+      'mag:paulus-vi/gaberonensis-1966',
+      'mag:paulus-vi/hamiltonensis-1967',
+      'mag:paulus-vi/hermosillensis-1963',
+      'mag:paulus-vi/ilorinensis-1969',
+      'mag:paulus-vi/iullundurensis-1971',
+      'mag:paulus-vi/kabbaensis-1964',
+      'mag:paulus-vi/kaolackensis-1965',
+      'mag:paulus-vi/kasamaensis-et-aliarum-1967',
+      'mag:paulus-vi/kayensis-1963',
+      'mag:paulus-vi/kengensis-1963',
+      'mag:paulus-vi/kituiensis-1963',
+      'mag:paulus-vi/kolensis-1967',
+      'mag:paulus-vi/machalensis-1969',
+      'mag:paulus-vi/maidugurensis-1966',
+      'mag:paulus-vi/matritensis-1964',
+      'mag:paulus-vi/mendiensis-1965',
+      'mag:paulus-vi/moptiensis-1964',
+      'mag:paulus-vi/mvekaensis-1964',
+      'mag:paulus-vi/palaensis-1964',
+      'mag:paulus-vi/parakuensis-1964',
+      'mag:paulus-vi/piurensis-et-aliarum-1966',
+      'mag:paulus-vi/ptolemaidensis-melchitarum-1964',
+      'mag:paulus-vi/reykjavikensis-1968',
+      'mag:paulus-vi/rosariensis-1963',
+      'mag:paulus-vi/sanensis-1964',
+      'mag:paulus-vi/shikokuensis-1963',
+      'mag:paulus-vi/sikassensis-1963',
+      'mag:paulus-vi/sokotoensis-1964',
+      'mag:paulus-vi/tigiuanaensis-1963',
+      'mag:paulus-vi/valleduparensis-1969',
+      'mag:paulus-vi/villavicentiensis-1964',
+      'mag:paulus-vi/weetebulaensis-1969',
       'mag:pius-xii/bathurstensis-in-gambia-1957',
       'mag:pius-xii/bikoroensis-1957',
       'mag:pius-xii/copiapoensis-1957',
@@ -2340,18 +2340,18 @@ describe('the recovered-incipit shelf', () => {
       .map((row) => everything.find((d) => d.incipit === row.incipit)!.id)
       .sort();
     expect(ids).toEqual([
-      'mag:john-paul-i/cum-probe-1978',
-      'mag:john-paul-i/progredientibus-iam-1978',
-      'mag:john-paul-i/propterea-maxime-1978',
-      'mag:john-xxiii/celebrandi-concilii-oecumenici-1961',
-      'mag:john-xxiii/centesimo-vertente-anno-1961',
-      'mag:john-xxiii/il-religioso-convegno-1961',
-      'mag:john-xxiii/le-voci-1961',
-      'mag:john-xxiii/maiora-in-dies-1959',
-      'mag:john-xxiii/superno-dei-1960',
+      'mag:ioannes-paulus-i/cum-probe-1978',
+      'mag:ioannes-paulus-i/progredientibus-iam-1978',
+      'mag:ioannes-paulus-i/propterea-maxime-1978',
+      'mag:ioannes-xxiii/celebrandi-concilii-oecumenici-1961',
+      'mag:ioannes-xxiii/centesimo-vertente-anno-1961',
+      'mag:ioannes-xxiii/il-religioso-convegno-1961',
+      'mag:ioannes-xxiii/le-voci-1961',
+      'mag:ioannes-xxiii/maiora-in-dies-1959',
+      'mag:ioannes-xxiii/superno-dei-1960',
       'mag:leo-xiv/confirma-fratres-tuos-2026',
-      'mag:paul-vi/in-spiritu-sancto-1965',
-      'mag:paul-vi/positum-est-1973',
+      'mag:paulus-vi/in-spiritu-sancto-1965',
+      'mag:paulus-vi/positum-est-1973',
       'mag:pius-xi/ci-si-e-domandato-1929',
       'mag:pius-xii/clarius-explendescit-1958',
       'mag:pius-xii/haud-mediocrem-1941',
@@ -2365,10 +2365,10 @@ describe('the recovered-incipit shelf', () => {
     // incipits remove the collision that made the ordinals necessary.
     // Filtered to apostolic letters: a plain `letter` to Cardinal Ratzinger shares the date
     // and is untouched by this work.
-    const jpi = everything.filter((d) => d.issuerId === 'rp:john-paul-i'
+    const jpi = everything.filter((d) => d.issuerId === 'rp:ioannes-paulus-i'
       && d.date === '1978-09-01' && d.genre === 'apostolic-letter');
     expect(jpi.map((d) => d.id).sort()).toEqual([
-      'mag:john-paul-i/progredientibus-iam-1978', 'mag:john-paul-i/propterea-maxime-1978',
+      'mag:ioannes-paulus-i/progredientibus-iam-1978', 'mag:ioannes-paulus-i/propterea-maxime-1978',
     ]);
   });
 
@@ -2411,7 +2411,7 @@ describe('the recovered-incipit shelf', () => {
 });
 
 describe('the twice-published 1968 beatification letter', () => {
-  const pvi = load('paul-vi');
+  const pvi = load('paulus-vi');
 
   it('holds the act once, not twice', () => {
     // vatican.va publishes one act on two pages: _19681013_quem-ad-modum (which prints the
@@ -2427,7 +2427,7 @@ describe('the twice-published 1968 beatification letter', () => {
     // agrees with the document (Oct. 13, pp. 673-680).
     const d = pvi.find((r) => r.incipit === 'Quem ad modum')!;
     expect(d.date).toBe('1968-10-13');
-    expect(d.id).toBe('mag:paul-vi/quem-ad-modum-1968');
+    expect(d.id).toBe('mag:paulus-vi/quem-ad-modum-1968');
     expect(pvi.filter((r) => r.date === '1968-10-30')).toHaveLength(0);
   });
 
@@ -2438,7 +2438,7 @@ describe('the twice-published 1968 beatification letter', () => {
 });
 
 describe('the 1961 Rosary letter and the meditation published with it', () => {
-  const jx = load('john-xxiii');
+  const jx = load('ioannes-xxiii');
   // Three documents share 29 September 1961; the third, 'In colle' for the Tibidabo
   // sanctuary, is unrelated to this pair and untouched by the pass-2 change.
   const sameDay = jx.filter((d) => d.date === '1961-09-29'
@@ -2466,7 +2466,7 @@ describe('the 1961 Rosary letter and the meditation published with it', () => {
     // so invariant 17 is satisfied. The provisional id follows the genre, as it does everywhere.
     const meditation = sameDay.find((d) => d.title.startsWith('Piccolo saggio'))!;
     expect(meditation.genre).toBe('prayer');
-    expect(meditation.id).toBe('mag:john-xxiii/prayer-1961-09-29');
+    expect(meditation.id).toBe('mag:ioannes-xxiii/prayer-1961-09-29');
     // The shelf label is still recorded verbatim, so the override stays auditable.
     expect(meditation.sourceGenreLabel).toBe('apost_letters');
   });
@@ -2515,11 +2515,12 @@ describe('the Messaggi shelves (messages spec)', () => {
     // a silently dropped sub-shelf fails here rather than vanishing.
     expect(messages).toHaveLength(690);
     const perPope = Object.fromEntries(
-      ['pius-xii', 'john-xxiii', 'paul-vi', 'john-paul-ii', 'benedict-xvi', 'francis-i', 'leo-xiv']
+      ['pius-xii', 'ioannes-xxiii', 'paulus-vi', 'ioannes-paulus-ii', 'benedictus-xvi',
+        'franciscus-i', 'leo-xiv']
         .map((p) => [p, messages.filter((d) => d.issuerId === `rp:${p}`).length]));
     expect(perPope).toEqual({
-      'pius-xii': 7, 'john-xxiii': 15, 'paul-vi': 90, 'john-paul-ii': 304,
-      'benedict-xvi': 87, 'francis-i': 168, 'leo-xiv': 19,
+      'pius-xii': 7, 'ioannes-xxiii': 15, 'paulus-vi': 90, 'ioannes-paulus-ii': 304,
+      'benedictus-xvi': 87, 'franciscus-i': 168, 'leo-xiv': 19,
     });
   });
 
@@ -2556,7 +2557,7 @@ describe('the Messaggi shelves (messages spec)', () => {
     const homilies = messages.filter((d) => /omelia/.test(d.source?.url ?? ''));
     expect(homilies.map((d) => d.id).sort()).toEqual([
       2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2024, 2025,
-    ].map((y) => `mag:francis-i/world-day-for-consecrated-life-${y}`));
+    ].map((y) => `mag:franciscus-i/world-day-for-consecrated-life-${y}`));
     for (const d of messages) {
       const shelf = seriesForShelf(d.source!.shelf);
       expect(shelf, d.id).not.toBeNull();
@@ -2581,16 +2582,16 @@ describe('the Messaggi shelves (messages spec)', () => {
     expect(plain).toHaveLength(538 - 11 + 7);
     const excluded = plain.filter((d) => !d.series);
     expect(excluded.map((d) => d.id).sort()).toEqual([
-      'mag:john-xxiii/message-1960-12-22', 'mag:john-xxiii/message-1961-09-10',
-      'mag:john-xxiii/message-1961-12-21', 'mag:john-xxiii/message-1962-04-21',
-      'mag:john-xxiii/message-1962-08-12', 'mag:john-xxiii/message-1963-02-27',
-      'mag:john-xxiii/message-1963-04-13', 'mag:paul-vi/message-1975-09-16',
+      'mag:ioannes-xxiii/message-1960-12-22', 'mag:ioannes-xxiii/message-1961-09-10',
+      'mag:ioannes-xxiii/message-1961-12-21', 'mag:ioannes-xxiii/message-1962-04-21',
+      'mag:ioannes-xxiii/message-1962-08-12', 'mag:ioannes-xxiii/message-1963-02-27',
+      'mag:ioannes-xxiii/message-1963-04-13', 'mag:paulus-vi/message-1975-09-16',
     ]);
     for (const d of excluded) {
       expect(d.idStatus, d.id).toBe('provisional');
       expect(d.actKind, d.id).toBeUndefined();
     }
-    expect(excluded.find((d) => d.id === 'mag:paul-vi/message-1975-09-16')!.source!.shelf).toBe('messages/sick');
+    expect(excluded.find((d) => d.id === 'mag:paulus-vi/message-1975-09-16')!.source!.shelf).toBe('messages/sick');
     for (const d of plain) {
       if (excluded.includes(d)) continue;
       expect(d.series, d.id).toBeDefined();
@@ -2629,16 +2630,16 @@ describe('the Messaggi shelves (messages spec)', () => {
       }
     }
     expect(neither.sort()).toEqual([
-      'mag:benedict-xvi/urbi-et-orbi-2005-04-20',
-      'mag:francis-i/urbi-et-orbi-2020-03-27',
-      'mag:john-paul-ii/urbi-et-orbi-1999-12-31',
-      'mag:john-paul-ii/urbi-et-orbi-2000-12-31',
+      'mag:benedictus-xvi/urbi-et-orbi-2005-04-20',
+      'mag:franciscus-i/urbi-et-orbi-2020-03-27',
+      'mag:ioannes-paulus-ii/urbi-et-orbi-1999-12-31',
+      'mag:ioannes-paulus-ii/urbi-et-orbi-2000-12-31',
       'mag:leo-xiv/urbi-et-orbi-2025-05-08',
     ]);
     // The one curated occasion: the shelf's only Christmas 1962 item, headed 'Santo Natale
     // (25 dicembre 1962)' but dated 22 December by the document (SERIES_URBI_OCCASIONS).
     expect(Object.keys(SERIES_URBI_OCCASIONS)).toEqual(['john-xxiii|messages/urbi_et_orbi|santo-natale|1962-12-22']);
-    const natale = urbi.find((d) => d.id === 'mag:john-xxiii/urbi-et-orbi-christmas-1962')!;
+    const natale = urbi.find((d) => d.id === 'mag:ioannes-xxiii/urbi-et-orbi-christmas-1962')!;
     expect(natale.date).toBe('1962-12-22');
     expect(natale.idStatus).toBe('minted');
   });
@@ -2657,31 +2658,31 @@ describe('the Messaggi shelves (messages spec)', () => {
 
   it('reads the ordinal in both scripts, and takes the year from the title, never from date', () => {
     const by = Object.fromEntries(seriesDocs.map((d) => [d.id, d]));
-    expect(by['mag:francis-i/world-day-of-peace-2025']!.series).toEqual(
+    expect(by['mag:franciscus-i/world-day-of-peace-2025']!.series).toEqual(
       { id: 'world-day-of-peace', year: 2025, ordinal: 58 });
-    expect(by['mag:francis-i/world-day-of-peace-2025']!.date).toBe('2024-12-08');
-    expect(by['mag:paul-vi/world-day-of-peace-1968']!.series).toEqual(
+    expect(by['mag:franciscus-i/world-day-of-peace-2025']!.date).toBe('2024-12-08');
+    expect(by['mag:paulus-vi/world-day-of-peace-1968']!.series).toEqual(
       { id: 'world-day-of-peace', year: 1968, ordinal: 1 });
-    expect(by['mag:francis-i/world-day-of-migrants-and-refugees-2024']!.series!.ordinal).toBe(110);
-    expect(by['mag:francis-i/world-day-of-prayer-for-vocations-2025']!.series!.ordinal).toBe(62);
+    expect(by['mag:franciscus-i/world-day-of-migrants-and-refugees-2024']!.series!.ordinal).toBe(110);
+    expect(by['mag:franciscus-i/world-day-of-prayer-for-vocations-2025']!.series!.ordinal).toBe(62);
     expect(by['mag:leo-xiv/world-mission-day-2026']!.series!.ordinal).toBe(100);
-    expect(by['mag:francis-i/lent-2015']!.series).toEqual({ id: 'lent', year: 2015 });
-    expect(by['mag:francis-i/lent-2015']!.title).toBe('Quaresima 2015: Rinfrancate i vostri cuori (Gc 5,8)');
+    expect(by['mag:franciscus-i/lent-2015']!.series).toEqual({ id: 'lent', year: 2015 });
+    expect(by['mag:franciscus-i/lent-2015']!.title).toBe('Quaresima 2015: Rinfrancate i vostri cuori (Gc 5,8)');
     // The consecrated-life 2023 entry is titled without an ordinal inside a numbered series.
-    expect(by['mag:francis-i/world-day-for-consecrated-life-2023']!.series)
+    expect(by['mag:franciscus-i/world-day-for-consecrated-life-2023']!.series)
       .toEqual({ id: 'world-day-for-consecrated-life', year: 2023 });
   });
 
   it("resolves Leo XIV's renamed sub-shelves to the same series as their predecessors'", () => {
     const by = Object.fromEntries(seriesDocs.map((d) => [d.id, d]));
     expect(by['mag:leo-xiv/world-mission-day-2026']!.source!.shelf).toBe('messages/mission');
-    expect(by['mag:francis-i/world-mission-day-2025']!.source!.shelf).toBe('messages/missions');
+    expect(by['mag:franciscus-i/world-mission-day-2025']!.source!.shelf).toBe('messages/missions');
     expect(by['mag:leo-xiv/world-day-of-the-poor-2025']!.source!.shelf).toBe('messages/poor');
     expect(by['mag:leo-xiv/world-day-of-grandparents-and-the-elderly-2025']!.source!.shelf)
       .toBe('messages/grandparents');
     expect(by['mag:leo-xiv/world-day-of-prayer-for-the-care-of-creation-2025']!.source!.shelf)
       .toBe('messages/creation');
-    expect(by['mag:john-xxiii/urbi-et-orbi-easter-1963']!.source!.shelf).toBe('messages/urbi_et_orbi');
+    expect(by['mag:ioannes-xxiii/urbi-et-orbi-easter-1963']!.source!.shelf).toBe('messages/urbi_et_orbi');
   });
 
   it('lands every curated occasion-year and ordinal row on exactly one record (closed set)', () => {
@@ -2736,7 +2737,7 @@ describe('the Messaggi shelves (messages spec)', () => {
   it('applies the 2025 reset of the Care of Creation numbering: X in 2025 repeats X, 2026 is XI', () => {
     const by = Object.fromEntries(seriesDocs.map((d) => [d.id, d]));
     const s = 'world-day-of-prayer-for-the-care-of-creation';
-    expect(by[`mag:francis-i/${s}-2020`]!.series!.ordinal).toBe(6);
+    expect(by[`mag:franciscus-i/${s}-2020`]!.series!.ordinal).toBe(6);
     expect(by[`mag:leo-xiv/${s}-2025`]!.series!.ordinal).toBe(10);
     expect(by[`mag:leo-xiv/${s}-2026`]!.series!.ordinal).toBe(11);
   });
@@ -2900,7 +2901,7 @@ describe('the AAS reference (acta reference spec)', () => {
     });
     const francisOnly = cited.filter((d) => d.acta!.year >= 2015);
     expect(francisOnly).toHaveLength(225);
-    expect(francisOnly.every((d) => d.issuerId === 'rp:francis-i')).toBe(true);
+    expect(francisOnly.every((d) => d.issuerId === 'rp:franciscus-i')).toBe(true);
   });
 
   it('pins the sample\'s references per pope, and the part of every 1917 reference (acta volumes spec §5)', () => {
@@ -2929,15 +2930,15 @@ describe('the AAS reference (acta reference spec)', () => {
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
       // Phase 2d (spec §12): the sixteen conciliar documents, all with `acta.year` before 2015.
       'oec:vatican-ii': 16,
-      'rp:benedict-xv': 35, 'rp:benedict-xvi': 179, 'rp:francis-i': 33, 'rp:john-paul-i': 6, 'rp:john-paul-ii': 1423, 'rp:john-xxiii': 170,
-      'rp:paul-vi': 655, 'rp:pius-x': 56, 'rp:pius-xi': 104, 'rp:pius-xii': 203,
+      'rp:benedictus-xv': 35, 'rp:benedictus-xvi': 179, 'rp:franciscus-i': 33, 'rp:ioannes-paulus-i': 6, 'rp:ioannes-paulus-ii': 1423, 'rp:ioannes-xxiii': 170,
+      'rp:paulus-vi': 655, 'rp:pius-x': 56, 'rp:pius-xi': 104, 'rp:pius-xii': 203,
     });
     // Every reference into AAS 9 (1917) and AAS 75 (1983) names part I -- part II is the Code
     // of 1917 and of 1983, and neither has a chronological index -- except the one curated
     // reference (ACTA_CURATED_REFERENCES): *Providentissima Mater Ecclesia*, the constitution
     // that opens the Code of 1917 at AAS 9-II p. 5. No other reference carries a part.
     for (const d of everything.filter((d) => d.acta !== undefined)) {
-      if (d.id === 'mag:benedict-xv/providentissima-mater-1917') expect(d.acta!.part, d.id).toBe('II');
+      if (d.id === 'mag:benedictus-xv/providentissima-mater-1917') expect(d.acta!.part, d.id).toBe('II');
       else if (d.acta!.year === 1917 || d.acta!.year === 1983) expect(d.acta!.part, d.id).toBe('I');
       else expect(d.acta!.part, d.id).toBeUndefined();
     }
@@ -2950,11 +2951,11 @@ describe('the AAS reference (acta reference spec)', () => {
     expect(by['mag:pius-xi/non-abbiamo-bisogno-1931']).toEqual({ series: 'AAS', volume: 23, year: 1931, page: 285 });
     expect(by['mag:pius-xii/ad-apostolorum-principis-1958']).toEqual({ series: 'AAS', volume: 50, year: 1958, page: 601 });
     expect(by['mag:pius-xii/urbi-et-orbi-easter-1958']).toEqual({ series: 'AAS', volume: 50, year: 1958, page: 261 });
-    expect(by['mag:paul-vi/world-day-of-peace-1978']).toEqual({ series: 'AAS', volume: 70, year: 1978, page: 49 });
-    expect(by['mag:paul-vi/urbi-et-orbi-christmas-1977']).toEqual({ series: 'AAS', volume: 70, year: 1978, page: 15 });
-    expect(by['mag:benedict-xv/des-le-debut-1917']).toEqual({ series: 'AAS', volume: 9, year: 1917, part: 'I', page: 417 });
+    expect(by['mag:paulus-vi/world-day-of-peace-1978']).toEqual({ series: 'AAS', volume: 70, year: 1978, page: 49 });
+    expect(by['mag:paulus-vi/urbi-et-orbi-christmas-1977']).toEqual({ series: 'AAS', volume: 70, year: 1978, page: 15 });
+    expect(by['mag:benedictus-xv/des-le-debut-1917']).toEqual({ series: 'AAS', volume: 9, year: 1917, part: 'I', page: 417 });
     // Resolved among three claims by the toponym the shelf record carries (match.ts).
-    expect(by['mag:paul-vi/avkaensis-1977']).toEqual({ series: 'AAS', volume: 70, year: 1978, page: 8 });
+    expect(by['mag:paulus-vi/avkaensis-1977']).toEqual({ series: 'AAS', volume: 70, year: 1978, page: 8 });
   });
 
   it('cites the acts of Pius XI and Pius XII the era report names (acta volumes spec §9, phase 2b-ii-a)', () => {
@@ -2993,40 +2994,40 @@ describe('the AAS reference (acta reference spec)', () => {
 
   it('cites the acts of John XXIII and Paul VI the era report names (acta volumes spec §9, phase 2b-ii-b)', () => {
     const by = Object.fromEntries(cited.map((d) => [d.id, d.acta!]));
-    expect(by['mag:john-xxiii/mater-et-magistra-1961']).toEqual({ series: 'AAS', volume: 53, year: 1961, page: 401 });
-    expect(by['mag:john-xxiii/pacem-in-terris-1963']).toEqual({ series: 'AAS', volume: 55, year: 1963, page: 257 });
-    expect(by['mag:john-xxiii/veterum-sapientia-1962']).toEqual({ series: 'AAS', volume: 54, year: 1962, page: 129 });
-    expect(by['mag:paul-vi/ecclesiam-suam-1964']).toEqual({ series: 'AAS', volume: 56, year: 1964, page: 609 });
-    expect(by['mag:paul-vi/mysterium-fidei-1965']).toEqual({ series: 'AAS', volume: 57, year: 1965, page: 753 });
-    expect(by['mag:paul-vi/humanae-vitae-1968']).toEqual({ series: 'AAS', volume: 60, year: 1968, page: 481 });
-    expect(by['mag:paul-vi/regimini-ecclesiae-universae-1967']).toEqual({ series: 'AAS', volume: 59, year: 1967, page: 885 });
-    expect(by['mag:paul-vi/missale-romanum-1969']).toEqual({ series: 'AAS', volume: 61, year: 1969, page: 217 });
-    expect(by['mag:paul-vi/romano-pontifici-eligendo-1975']).toEqual({ series: 'AAS', volume: 67, year: 1975, page: 609 });
+    expect(by['mag:ioannes-xxiii/mater-et-magistra-1961']).toEqual({ series: 'AAS', volume: 53, year: 1961, page: 401 });
+    expect(by['mag:ioannes-xxiii/pacem-in-terris-1963']).toEqual({ series: 'AAS', volume: 55, year: 1963, page: 257 });
+    expect(by['mag:ioannes-xxiii/veterum-sapientia-1962']).toEqual({ series: 'AAS', volume: 54, year: 1962, page: 129 });
+    expect(by['mag:paulus-vi/ecclesiam-suam-1964']).toEqual({ series: 'AAS', volume: 56, year: 1964, page: 609 });
+    expect(by['mag:paulus-vi/mysterium-fidei-1965']).toEqual({ series: 'AAS', volume: 57, year: 1965, page: 753 });
+    expect(by['mag:paulus-vi/humanae-vitae-1968']).toEqual({ series: 'AAS', volume: 60, year: 1968, page: 481 });
+    expect(by['mag:paulus-vi/regimini-ecclesiae-universae-1967']).toEqual({ series: 'AAS', volume: 59, year: 1967, page: 885 });
+    expect(by['mag:paulus-vi/missale-romanum-1969']).toEqual({ series: 'AAS', volume: 61, year: 1969, page: 217 });
+    expect(by['mag:paulus-vi/romano-pontifici-eligendo-1975']).toEqual({ series: 'AAS', volume: 67, year: 1975, page: 609 });
     // A December act in the next year's volume.
-    expect(by['mag:paul-vi/evangelii-nuntiandi-1975']).toEqual({ series: 'AAS', volume: 68, year: 1976, page: 5 });
+    expect(by['mag:paulus-vi/evangelii-nuntiandi-1975']).toEqual({ series: 'AAS', volume: 68, year: 1976, page: 5 });
     // Two index misprints corrected by curated rows quoting the acts' dating formulae (curation.ts):
     // *Populorum progressio* (`Maii` for `Mart.`), *Sacrae laudis* (`Ian. 5` for the Epiphany).
-    expect(by['mag:paul-vi/populorum-progressio-1967']).toEqual({ series: 'AAS', volume: 59, year: 1967, page: 257 });
-    expect(by['mag:john-xxiii/sacrae-laudis-1962']).toEqual({ series: 'AAS', volume: 54, year: 1962, page: 66 });
+    expect(by['mag:paulus-vi/populorum-progressio-1967']).toEqual({ series: 'AAS', volume: 59, year: 1967, page: 257 });
+    expect(by['mag:ioannes-xxiii/sacrae-laudis-1962']).toEqual({ series: 'AAS', volume: 54, year: 1962, page: 66 });
     // A year the OCR broke (`196S`), supplied by a curated row.
-    expect(by['mag:paul-vi/summi-dei-verbum-1963']).toEqual({ series: 'AAS', volume: 55, year: 1963, page: 979 });
+    expect(by['mag:paulus-vi/summi-dei-verbum-1963']).toEqual({ series: 'AAS', volume: 55, year: 1963, page: 979 });
     // The Credo of the People of God, under its own heading *Sollemnis professio fidei*, by a curated override
     // against the other motu proprio of the day.
-    expect(by['mag:paul-vi/credo-del-popolo-di-dio-1968']).toEqual({ series: 'AAS', volume: 60, year: 1968, page: 433 });
+    expect(by['mag:paulus-vi/credo-del-popolo-di-dio-1968']).toEqual({ series: 'AAS', volume: 60, year: 1968, page: 433 });
     // Two erections from one mother see on one day, told apart by the new see in parentheses (match.ts).
-    expect(by['mag:john-xxiii/durangensis-chihuahuensis-1958']).toEqual({ series: 'AAS', volume: 51, year: 1959, page: 408 });
-    expect(by['mag:john-xxiii/papal-bull-1958-11-22']).toEqual({ series: 'AAS', volume: 51, year: 1959, page: 406 });
+    expect(by['mag:ioannes-xxiii/durangensis-chihuahuensis-1958']).toEqual({ series: 'AAS', volume: 51, year: 1959, page: 408 });
+    expect(by['mag:ioannes-xxiii/papal-bull-1958-11-22']).toEqual({ series: 'AAS', volume: 51, year: 1959, page: 406 });
     // Paul VI's shelf titles an erection by the mother see to 1964 and by the new see from 1965: both read.
-    expect(by['mag:paul-vi/cordubensis-1963']).toEqual({ series: 'AAS', volume: 56, year: 1964, page: 504 });
-    expect(by['mag:paul-vi/voniuensis-1965']).toEqual({ series: 'AAS', volume: 58, year: 1966, page: 126 });
+    expect(by['mag:paulus-vi/cordubensis-1963']).toEqual({ series: 'AAS', volume: 56, year: 1964, page: 504 });
+    expect(by['mag:paulus-vi/voniuensis-1965']).toEqual({ series: 'AAS', volume: 58, year: 1966, page: 126 });
     // Two pages that open two shelf acts each, curated (ACTA_SHARED_PAGES).
-    expect(by['mag:paul-vi/quantum-utilitatis-1967-08-19']).toEqual({ series: 'AAS', volume: 60, year: 1968, page: 10 });
-    expect(by['mag:paul-vi/recte-asseverat-1967']).toEqual({ series: 'AAS', volume: 60, year: 1968, page: 10 });
-    expect(by['mag:paul-vi/cum-sit-1972']).toEqual({ series: 'AAS', volume: 64, year: 1972, page: 471 });
-    expect(by['mag:paul-vi/quantopere-aestimanda-1972']).toEqual({ series: 'AAS', volume: 64, year: 1972, page: 471 });
+    expect(by['mag:paulus-vi/quantum-utilitatis-1967-08-19']).toEqual({ series: 'AAS', volume: 60, year: 1968, page: 10 });
+    expect(by['mag:paulus-vi/recte-asseverat-1967']).toEqual({ series: 'AAS', volume: 60, year: 1968, page: 10 });
+    expect(by['mag:paulus-vi/cum-sit-1972']).toEqual({ series: 'AAS', volume: 64, year: 1972, page: 471 });
+    expect(by['mag:paulus-vi/quantopere-aestimanda-1972']).toEqual({ series: 'AAS', volume: 64, year: 1972, page: 471 });
     // *Ingravescentem aetatem*: the index and the act say 21 November 1970, the shelf record 20 November;
     // a near-miss the guard holds, since the shelf's date is what needs correcting (report §6).
-    expect(by['mag:paul-vi/ingravescentem-aetatem-1970']).toBeUndefined();
+    expect(by['mag:paulus-vi/ingravescentem-aetatem-1970']).toBeUndefined();
     // Phase 2d (spec §12): the sixteen conciliar documents are in the volumes' *Acta Ss.
     // Oecumenici Concilii Vaticani II* part, which the parser reads as a part and skips, so each
     // carries a curated reference (ACTA_CURATED_REFERENCES) and none a match.
@@ -3057,17 +3058,17 @@ describe('the AAS reference (acta reference spec)', () => {
   it('matches the three phase-1 misreadings by their corrected dates', () => {
     const by = Object.fromEntries(cited.map((d) => [d.id, d.acta!]));
     // Two curated index corrections (curation.ts), each quoting the act's dating formula.
-    expect(by['mag:francis-i/de-concordia-inter-codices-2016']).toEqual({ series: 'AAS', volume: 108, year: 2016, page: 602 });
-    expect(by['mag:francis-i/vultum-dei-quaerere-2016']).toEqual({ series: 'AAS', volume: 108, year: 2016, page: 835 });
+    expect(by['mag:franciscus-i/de-concordia-inter-codices-2016']).toEqual({ series: 'AAS', volume: 108, year: 2016, page: 602 });
+    expect(by['mag:franciscus-i/vultum-dei-quaerere-2016']).toEqual({ series: 'AAS', volume: 108, year: 2016, page: 835 });
     // Not a misprint but a day-less date line the parser skipped (index.ts): read from the
     // fixture as printed, the ditto months after `Sept. » Chengden.:` are September.
-    expect(by['mag:francis-i/episcopalis-communio-2018']).toEqual({ series: 'AAS', volume: 110, year: 2018, page: 1359 });
+    expect(by['mag:franciscus-i/episcopalis-communio-2018']).toEqual({ series: 'AAS', volume: 110, year: 2018, page: 1359 });
   });
 
   it('writes Finis et modus on the letter it names, by the curated override, not on the decree of the date', () => {
     const by = Object.fromEntries(cited.map((d) => [d.id, d.acta!]));
-    expect(by['mag:francis-i/apostolic-letter-2024-01-16-2']).toEqual({ series: 'AAS', volume: 116, year: 2024, page: 189 });
-    expect(by['mag:francis-i/apostolic-letter-2024-01-16-1']).toBeUndefined();
+    expect(by['mag:franciscus-i/apostolic-letter-2024-01-16-2']).toEqual({ series: 'AAS', volume: 116, year: 2024, page: 189 });
+    expect(by['mag:franciscus-i/apostolic-letter-2024-01-16-1']).toBeUndefined();
   });
 
   it('keeps every curated match override live: each row names a parsed entry and an existing shelf document', () => {
@@ -3129,19 +3130,19 @@ describe('the AAS reference (acta reference spec)', () => {
 
   it('cites every Francis encyclical and exhortation the ten volumes carry', () => {
     const by = Object.fromEntries(cited.map((d) => [d.id, d.acta!]));
-    expect(by['mag:francis-i/laudato-si-2015']).toEqual({ series: 'AAS', volume: 107, year: 2015, page: 847 });
-    expect(by['mag:francis-i/fratelli-tutti-2020']).toEqual({ series: 'AAS', volume: 112, year: 2020, page: 969 });
-    expect(by['mag:francis-i/dilexit-nos-2024']).toEqual({ series: 'AAS', volume: 116, year: 2024, page: 1369 });
-    expect(by['mag:francis-i/laudate-deum-2023']).toEqual({ series: 'AAS', volume: 115, year: 2023, page: 1041 });
-    expect(by['mag:francis-i/amoris-laetitia-2016']!.page).toBe(351);
-    expect(by['mag:francis-i/christus-vivit-2019']!.page).toBe(391);
-    expect(by['mag:francis-i/querida-amazonia-2020']!.page).toBe(231);
-    expect(by['mag:francis-i/gaudete-et-exsultate-2018']!.page).toBe(1111);
-    expect(by['mag:francis-i/c-est-la-confiance-2023']!.page).toBe(1191);
+    expect(by['mag:franciscus-i/laudato-si-2015']).toEqual({ series: 'AAS', volume: 107, year: 2015, page: 847 });
+    expect(by['mag:franciscus-i/fratelli-tutti-2020']).toEqual({ series: 'AAS', volume: 112, year: 2020, page: 969 });
+    expect(by['mag:franciscus-i/dilexit-nos-2024']).toEqual({ series: 'AAS', volume: 116, year: 2024, page: 1369 });
+    expect(by['mag:franciscus-i/laudate-deum-2023']).toEqual({ series: 'AAS', volume: 115, year: 2023, page: 1041 });
+    expect(by['mag:franciscus-i/amoris-laetitia-2016']!.page).toBe(351);
+    expect(by['mag:franciscus-i/christus-vivit-2019']!.page).toBe(391);
+    expect(by['mag:franciscus-i/querida-amazonia-2020']!.page).toBe(231);
+    expect(by['mag:franciscus-i/gaudete-et-exsultate-2018']!.page).toBe(1111);
+    expect(by['mag:franciscus-i/c-est-la-confiance-2023']!.page).toBe(1191);
     // A December act is published in the next year's volume: the volume year is not the year of date.
-    expect(by['mag:francis-i/world-day-of-peace-2023']).toEqual({ series: 'AAS', volume: 115, year: 2023, page: 90 });
-    expect(by['mag:francis-i/urbi-et-orbi-christmas-2022']).toEqual({ series: 'AAS', volume: 115, year: 2023, page: 95 });
-    expect(by['mag:francis-i/urbi-et-orbi-easter-2023']).toEqual({ series: 'AAS', volume: 115, year: 2023, page: 515 });
+    expect(by['mag:franciscus-i/world-day-of-peace-2023']).toEqual({ series: 'AAS', volume: 115, year: 2023, page: 90 });
+    expect(by['mag:franciscus-i/urbi-et-orbi-christmas-2022']).toEqual({ series: 'AAS', volume: 115, year: 2023, page: 95 });
+    expect(by['mag:franciscus-i/urbi-et-orbi-easter-2023']).toEqual({ series: 'AAS', volume: 115, year: 2023, page: 515 });
   });
 
   it('writes no reference on a document the join reports rather than evidences', () => {
@@ -3150,9 +3151,9 @@ describe('the AAS reference (acta reference spec)', () => {
     // on the date of one series message. Class mismatch: an act the index files as Motu
     // proprio datae that the shelf did not file on motu_proprio.
     const ids = new Set(cited.map((d) => d.id));
-    expect([...ids].filter((id) => id.startsWith('mag:francis-i/apostolic-letter-2013-10-13'))).toEqual([]);
-    expect(ids.has('mag:francis-i/world-communications-day-2016')).toBe(false);
-    expect(ids.has('mag:francis-i/apostolic-letter-2023-11-27')).toBe(false);
+    expect([...ids].filter((id) => id.startsWith('mag:franciscus-i/apostolic-letter-2013-10-13'))).toEqual([]);
+    expect(ids.has('mag:franciscus-i/world-communications-day-2016')).toBe(false);
+    expect(ids.has('mag:franciscus-i/apostolic-letter-2023-11-27')).toBe(false);
   });
 
   it('satisfies invariant 25 across the whole corpus', () => {
@@ -3307,7 +3308,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // Phase 2b' (spec §11) adds Benedict XVI's 65 and John Paul II's 14 from the index PDFs
     // of 2003-2009; no other pope moves.
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedict-xv': 112, 'rp:benedict-xvi': 134, 'rp:francis-i': 260, 'rp:john-paul-ii': 57, 'rp:john-xxiii': 294, 'rp:paul-vi': 349, 'rp:pius-x': 159, 'rp:pius-xi': 1000, 'rp:pius-xii': 1229,
+      'rp:benedictus-xv': 112, 'rp:benedictus-xvi': 134, 'rp:franciscus-i': 260, 'rp:ioannes-paulus-ii': 57, 'rp:ioannes-xxiii': 294, 'rp:paulus-vi': 349, 'rp:pius-x': 159, 'rp:pius-xi': 1000, 'rp:pius-xii': 1229,
     });
     expect(born.every((d) => d.issuerId in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.issuerId]!)).toBe(true);
     // The *Epistulae* are created only where the letters shelf is harvested (Pius X, Pius XI,
@@ -3376,17 +3377,17 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     expect(by['mag:pius-xi/quoniam-annus-1930']).toMatchObject({ genre: 'letter', sourceGenreLabel: 'Epistulae', acta: { page: 49 } });
     // 1978: the two constitutions released to the creator by the evidence rule, printing
     // toponym and incipit both -- minted from the incipit, the toponym in the title.
-    expect(by['mag:paul-vi/ut-fert-creditum-1977']).toMatchObject({
+    expect(by['mag:paulus-vi/ut-fert-creditum-1977']).toMatchObject({
       date: '1977-11-10', acta: { page: 81 }, title: expect.stringMatching(/^Mohaleshoekensis\. Ut fert creditum\. /),
     });
-    expect(by['mag:paul-vi/votis-concedere-1977']).toMatchObject({ date: '1977-11-10', acta: { page: 82 } });
+    expect(by['mag:paulus-vi/votis-concedere-1977']).toMatchObject({ date: '1977-11-10', acta: { page: 82 } });
     // 1978: the page two short letters share, both created (ACTA_SHARED_PAGES exempts
     // exactly these two from invariant 25).
-    expect(by['mag:paul-vi/sacra-illa-1978']).toMatchObject({ date: '1978-01-09', acta: { series: 'AAS', volume: 70, year: 1978, page: 150 } });
-    expect(by['mag:paul-vi/quoniam-beatissima-1978']).toMatchObject({ date: '1978-01-11', acta: { page: 150 } });
+    expect(by['mag:paulus-vi/sacra-illa-1978']).toMatchObject({ date: '1978-01-09', acta: { series: 'AAS', volume: 70, year: 1978, page: 150 } });
+    expect(by['mag:paulus-vi/quoniam-beatissima-1978']).toMatchObject({ date: '1978-01-11', acta: { page: 150 } });
     // 1917: a letter of Benedict XV with part I on its reference and in its URL. Phase
     // 2b-iii-b re-extracted 1917-I on 2026-09-20 with the interleaving fallback of 2b-ii-b.
-    expect(by['mag:benedict-xv/benigne-annuentes-1915']).toMatchObject({
+    expect(by['mag:benedictus-xv/benigne-annuentes-1915']).toMatchObject({
       date: '1915-08-11', acta: { series: 'AAS', volume: 9, year: 1917, part: 'I', page: 53 },
       source: { url: 'https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf', shelf: 'aas/1917', retrieved: '2026-09-20' },
     });
@@ -3395,7 +3396,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // *Ibi vacabimus*, printed twice (AAS 104 (2012) 482 and AAS 112 (2020) 479), is created from the 2012 index
     // since phase 2b-ii-c decided the citation of record (ACTA_REPRINTS: the first printing); held, not created:
     // B (IARENSIS (OCR-damaged), the 1917 letters dated 1910 (an OCR year before the pontificate).
-    expect(by['mag:benedict-xvi/ibi-vacabimus-2011']).toMatchObject({ date: '2011-07-03', acta: { series: 'AAS', volume: 104, year: 2012, page: 482 }, source: { url: null, shelf: 'aas/2012' } });
+    expect(by['mag:benedictus-xvi/ibi-vacabimus-2011']).toMatchObject({ date: '2011-07-03', acta: { series: 'AAS', volume: 104, year: 2012, page: 482 }, source: { url: null, shelf: 'aas/2012' } });
     expect(born.filter((d) => d.acta!.year === 2020 && d.acta!.page === 479)).toEqual([]);
     // Scoped to AAS 9-I (1917): AAS 2 (1910, phase 2b-iii-b) genuinely dates several
     // created letters in 1910, none of them an OCR-damaged year before the pontificate.
@@ -3414,22 +3415,22 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // (Phase 2b-iii-b adds Benedict XV's four *sub plumbo* letters of 1915-1917 from AAS 8 and
     // 10, minted from their incipits: *Apostolatus officium*, *Catholicae Ecclesiae cura*,
     // *Episcopalis Carnutensis Ecclesia*, *Postquam, sexaginta*.)
-    expect(born.filter((d) => d.sourceGenreLabel === 'Litterae Apostolicae sub plumbo datae' && d.issuerId === 'rp:francis-i').map((d) => d.id).sort())
-      .toEqual([1, 2, 3, 4].map((n) => `mag:francis-i/papal-bull-2020-11-28-${n}`));
-    expect(born.filter((d) => d.sourceGenreLabel === 'Litterae Apostolicae sub plumbo datae' && d.issuerId === 'rp:benedict-xv').map((d) => d.id).sort())
-      .toEqual(['mag:benedict-xv/apostolatus-officium-1915', 'mag:benedict-xv/catholicae-ecclesiae-cura-1916', 'mag:benedict-xv/episcopalis-carnutensis-ecclesia-1917', 'mag:benedict-xv/postquam-sexaginta-1917']);
+    expect(born.filter((d) => d.sourceGenreLabel === 'Litterae Apostolicae sub plumbo datae' && d.issuerId === 'rp:franciscus-i').map((d) => d.id).sort())
+      .toEqual([1, 2, 3, 4].map((n) => `mag:franciscus-i/papal-bull-2020-11-28-${n}`));
+    expect(born.filter((d) => d.sourceGenreLabel === 'Litterae Apostolicae sub plumbo datae' && d.issuerId === 'rp:benedictus-xv').map((d) => d.id).sort())
+      .toEqual(['mag:benedictus-xv/apostolatus-officium-1915', 'mag:benedictus-xv/catholicae-ecclesiae-cura-1916', 'mag:benedictus-xv/episcopalis-carnutensis-ecclesia-1917', 'mag:benedictus-xv/postquam-sexaginta-1917']);
     // Prisrensis-Priscensis, 5 September 2018, dated by the day-less `Sept. »` line before it.
     const prizren = born.find((d) => d.title.startsWith('Prisrensis-Priscensis'));
     expect(prizren?.date).toBe('2018-09-05');
-    expect(prizren?.id).toBe('mag:francis-i/papal-bull-2018-09-05');
+    expect(prizren?.id).toBe('mag:franciscus-i/papal-bull-2018-09-05');
     // A 2017 constitution printing both toponym and incipit mints from the incipit.
-    expect(by['mag:francis-i/insita-humanae-naturae-2017']?.title)
+    expect(by['mag:franciscus-i/insita-humanae-naturae-2017']?.title)
       .toBe('Danliensis. « Insita humanae naturae ». In Honduria, dismembratis quibusdam territoriis ecclesiasticae circumscriptionis Tegucigalpensis, dioecesis Danliensis conditur');
     // Two beatification letters of one year sharing an incipit take the full-date form (invariant 11).
-    expect(by['mag:francis-i/venite-benedicti-2013-04-07']).toBeDefined();
-    expect(by['mag:francis-i/venite-benedicti-2013-11-10']).toBeDefined();
+    expect(by['mag:franciscus-i/venite-benedicti-2013-04-07']).toBeDefined();
+    expect(by['mag:franciscus-i/venite-benedicti-2013-11-10']).toBeDefined();
     // Benedict XVI's letters, read through the `[Benedictus PP. XVI: 6 Iun. 2010]` bracket.
-    expect(by['mag:benedict-xvi/testes-christianae-2010']?.date).toBe('2010-06-06');
+    expect(by['mag:benedictus-xvi/testes-christianae-2010']?.date).toBe('2010-06-06');
   });
 
   const by1957 = (docs: DocumentRecord[], id: string) => docs.find((d) => d.id === id);
@@ -3491,7 +3492,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // volume prints one (page-shared), *Ut Pater* of 1978 (an OCR lower-case initial).
     expect(born.filter((d) => d.issuerId === 'rp:pius-xi' && d.genre === 'encyclical')).toEqual([]);
     expect(born.filter((d) => d.acta!.year === 1950 && [37, 42].includes(d.acta!.page))).toEqual([]);
-    expect(by['mag:paul-vi/ut-pater-1978']).toBeUndefined();
+    expect(by['mag:paulus-vi/ut-pater-1978']).toBeUndefined();
     // No Nuntii radiophonici is created: the category is counted for #27, never created.
     expect(born.filter((d) => d.sourceGenreLabel === 'Nuntii radiophonici')).toEqual([]);
   });
@@ -3501,7 +3502,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // 655 on PR #35; -6 since phase 2b-ii-c's OCR-damage rule holds the incipits the OCR set in capitals or fused with
     // the see (`QUO gravius`, `EX quo Dei`, `URBIS Augescentibus in dies`, `PEREIRENSIS DE EÇA. Quoniam apprime` …).
     expect(era).toHaveLength(649);
-    expect(era.find((d) => d.id === 'mag:paul-vi/quo-gravius-1975')).toBeUndefined();
+    expect(era.find((d) => d.id === 'mag:paulus-vi/quo-gravius-1975')).toBeUndefined();
     // Every AAS-born record of the era cites the whole-volume PDF of its volume, whose
     // number the year implies, and belongs to Pius XII (his last acts, AAS 51-52), John XXIII or Paul VI.
     for (const d of era) {
@@ -3510,7 +3511,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(d.source!.url, d.id).toBe(`https://www.vatican.va/archive/aas/documents/AAS-${d.acta!.volume}-${d.acta!.year}-ocr.pdf`);
       expect(d.source!.shelf, d.id).toBe(`aas/${d.acta!.year}`);
       expect(d.source!.retrieved, d.id).toBe('2026-09-13');
-      expect(['rp:pius-xii', 'rp:john-xxiii', 'rp:paul-vi'].includes(d.issuerId), d.id).toBe(true);
+      expect(['rp:pius-xii', 'rp:ioannes-xxiii', 'rp:paulus-vi'].includes(d.issuerId), d.id).toBe(true);
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
     }
     // The *Epistulae* and *Litterae Decretales* are held for John XXIII and Paul VI, whose letters and bulls
@@ -3525,23 +3526,23 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     expect(born.filter((d) => d.acta!.year === 1959 && [101, 21, 23].includes(d.acta!.page))).toEqual([]);
     expect(born.filter((d) => d.date.startsWith('????'))).toEqual([]);
     // Paul VI's exhortation of 14 September 1963, whose year the OCR broke (`196S`), by a curated row.
-    expect(by['mag:paul-vi/cum-proximus-1963']).toMatchObject({ genre: 'apostolic-exhortation', date: '1963-09-14', acta: { volume: 55, year: 1963, page: 729 } });
+    expect(by['mag:paulus-vi/cum-proximus-1963']).toMatchObject({ genre: 'apostolic-exhortation', date: '1963-09-14', acta: { volume: 55, year: 1963, page: 729 } });
     // The pages two created letters share, each read in the volume (ACTA_SHARED_PAGES).
-    expect(by['mag:paul-vi/quoniam-universae-1973']).toMatchObject({ date: '1973-03-05', acta: { volume: 65, year: 1973, page: 237 } });
-    expect(by['mag:paul-vi/quam-ardens-1973']).toMatchObject({ date: '1973-03-08', acta: { volume: 65, page: 237 } });
-    expect(by['mag:paul-vi/verba-domini-1975']).toMatchObject({ acta: { volume: 68, year: 1976, page: 256 } });
-    expect(by['mag:paul-vi/omnia-et-in-omnibus-1976']).toMatchObject({ acta: { volume: 69, year: 1977, page: 252 } });
+    expect(by['mag:paulus-vi/quoniam-universae-1973']).toMatchObject({ date: '1973-03-05', acta: { volume: 65, year: 1973, page: 237 } });
+    expect(by['mag:paulus-vi/quam-ardens-1973']).toMatchObject({ date: '1973-03-08', acta: { volume: 65, page: 237 } });
+    expect(by['mag:paulus-vi/verba-domini-1975']).toMatchObject({ acta: { volume: 68, year: 1976, page: 256 } });
+    expect(by['mag:paulus-vi/omnia-et-in-omnibus-1976']).toMatchObject({ acta: { volume: 69, year: 1977, page: 252 } });
     // … and the page the OCR misdrew onto another act's (Sagar's onto Jagdalpur's, AAS 69 (1977) 245): both held.
     expect(born.filter((d) => d.acta!.year === 1977 && d.acta!.page === 245)).toEqual([]);
     // The shelves of Paul VI stop at 1972: the constitutions and letters of 1973-1977 are created from the Acta.
-    expect(era.filter((d) => d.issuerId === 'rp:paul-vi' && d.acta!.year >= 1973)).toHaveLength(249);
+    expect(era.filter((d) => d.issuerId === 'rp:paulus-vi' && d.acta!.year >= 1973)).toHaveLength(249);
     expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970)).toEqual([]);
     // Three constitutions *Qui divino* of 1977 (Ujjain, Chiquinquirá, Trnava): every id takes the full-date form
-    // (invariant 11), and the sample's `mag:paul-vi/qui-divino-1977` (AAS 70 (1978) 275) is re-minted with it.
-    expect(by['mag:paul-vi/qui-divino-1977']).toBeUndefined();
-    expect(by['mag:paul-vi/qui-divino-1977-12-30']).toMatchObject({ acta: { volume: 70, year: 1978, page: 275 } });
-    expect(by['mag:paul-vi/qui-divino-1977-02-26']).toMatchObject({ acta: { volume: 69, year: 1977 } });
-    expect(by['mag:paul-vi/qui-divino-1977-04-26']).toMatchObject({ acta: { volume: 69, year: 1977 } });
+    // (invariant 11), and the sample's `mag:paulus-vi/qui-divino-1977` (AAS 70 (1978) 275) is re-minted with it.
+    expect(by['mag:paulus-vi/qui-divino-1977']).toBeUndefined();
+    expect(by['mag:paulus-vi/qui-divino-1977-12-30']).toMatchObject({ acta: { volume: 70, year: 1978, page: 275 } });
+    expect(by['mag:paulus-vi/qui-divino-1977-02-26']).toMatchObject({ acta: { volume: 69, year: 1977 } });
+    expect(by['mag:paulus-vi/qui-divino-1977-04-26']).toMatchObject({ acta: { volume: 69, year: 1977 } });
     // No Nuntii radiophonici, no conciliar document, nothing of the council's rites is created.
     expect(era.filter((d) => ['Nuntii radiophonici', 'Nuntii', 'Sollemnis professio fidei'].includes(d.sourceGenreLabel ?? ''))).toEqual([]);
     expect(era.filter((d) => /Constitutio dogmatica|Decretum de|Declaratio de/.test(d.title))).toEqual([]);
@@ -3567,59 +3568,59 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
         expect(d.source!.url, d.id).toBeNull();
         expect(d.acta!.part, d.id).toBeUndefined();
       }
-      expect(['rp:john-paul-ii', 'rp:benedict-xvi'].includes(d.issuerId), d.id).toBe(true);
+      expect(['rp:ioannes-paulus-ii', 'rp:benedictus-xvi'].includes(d.issuerId), d.id).toBe(true);
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
     }
     for (const d of everything.filter((d) => d.acta?.year === 1983)) expect(d.acta!.part, d.id).toBe('I');
     // The *Epistulae* are held for both popes (no letters shelf), Benedict XVI's decretals too (no bulls shelf); John Paul
     // II's decretals are created where the guard does not hold them (vatican.va files most on apost_letters, #30).
     expect(era.filter((d) => d.genre === 'letter')).toEqual([]);
-    expect(era.filter((d) => d.issuerId === 'rp:benedict-xvi' && d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toEqual([]);
-    expect(era.filter((d) => d.issuerId === 'rp:john-paul-ii' && d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toHaveLength(6);
+    expect(era.filter((d) => d.issuerId === 'rp:benedictus-xvi' && d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toEqual([]);
+    expect(era.filter((d) => d.issuerId === 'rp:ioannes-paulus-ii' && d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toHaveLength(6);
     const by = Object.fromEntries(everything.map((d) => [d.id, d]));
     // John Paul II's constitutions of 1982-1983 (AAS 75, part I) and 1989, minted from the incipit beside the toponym.
-    expect(by['mag:john-paul-ii/studiose-quidem-1982']).toMatchObject({ date: '1982-09-10', acta: { series: 'AAS', volume: 75, year: 1983, part: 'I', page: 5 }, title: expect.stringMatching(/^Samoa-Pagopagensis\. Studiose quidem\. /) });
-    expect(by['mag:john-paul-ii/tum-novas-1989']).toMatchObject({ date: '1989-01-19', acta: { volume: 81, year: 1989, page: 721 } });
+    expect(by['mag:ioannes-paulus-ii/studiose-quidem-1982']).toMatchObject({ date: '1982-09-10', acta: { series: 'AAS', volume: 75, year: 1983, part: 'I', page: 5 }, title: expect.stringMatching(/^Samoa-Pagopagensis\. Studiose quidem\. /) });
+    expect(by['mag:ioannes-paulus-ii/tum-novas-1989']).toMatchObject({ date: '1989-01-19', acta: { volume: 81, year: 1989, page: 721 } });
     // Leopold Mandić's canonisation decretal, whose year the OCR reads `1988` in a 1984 volume: a curated row supplies
     // the act's date (16 October 1983), and the index prints no incipit, so the id is provisional.
-    expect(by['mag:john-paul-ii/papal-bull-1983-10-16']).toMatchObject({ date: '1983-10-16', acta: { volume: 76, year: 1984, page: 937 }, sourceGenreLabel: 'Litterae Decretales' });
+    expect(by['mag:ioannes-paulus-ii/papal-bull-1983-10-16']).toMatchObject({ date: '1983-10-16', acta: { volume: 76, year: 1984, page: 937 }, sourceGenreLabel: 'Litterae Decretales' });
     // Benedict XVI's beatification letters the 2010-2014 indexes print and his shelf lacks.
-    expect(by['mag:benedict-xvi/coniuges-christiani-2008']).toMatchObject({ date: '2008-10-19', acta: { volume: 102, year: 2010, page: 205 }, source: { url: null, shelf: 'aas/2010' } });
-    expect(by['mag:benedict-xvi/salutate-episcopum-2011']).toMatchObject({ acta: { volume: 105, year: 2013, page: 258 } });
+    expect(by['mag:benedictus-xvi/coniuges-christiani-2008']).toMatchObject({ date: '2008-10-19', acta: { volume: 102, year: 2010, page: 205 }, source: { url: null, shelf: 'aas/2010' } });
+    expect(by['mag:benedictus-xvi/salutate-episcopum-2011']).toMatchObject({ acta: { volume: 105, year: 2013, page: 258 } });
     // *Deus caritas*, printed twice in AAS 106 (2014) and cited by the index at `138, 261`: created at the first page,
     // the second being a curated re-issue (ACTA_REPRINTS).
-    expect(by['mag:benedict-xvi/deus-caritas-2011']).toMatchObject({ date: '2011-10-08', acta: { volume: 106, year: 2014, page: 138 } });
+    expect(by['mag:benedictus-xvi/deus-caritas-2011']).toMatchObject({ date: '2011-10-08', acta: { volume: 106, year: 2014, page: 138 } });
     expect(born.filter((d) => d.acta!.year === 2014 && d.acta!.page === 261)).toEqual([]);
     // Matched by curated corrections: *Lumen fidei* (the 2013 index prints `Iun. 28`), *Europae Orientalis* (AAS 85 prints `1992`).
-    expect(by['mag:francis-i/lumen-fidei-2013']).toMatchObject({ acta: { volume: 105, year: 2013, page: 555 } });
-    expect(by['mag:john-paul-ii/europae-orientalis-1993']).toMatchObject({ acta: { volume: 85, year: 1993, page: 309 } });
+    expect(by['mag:franciscus-i/lumen-fidei-2013']).toMatchObject({ acta: { volume: 105, year: 2013, page: 555 } });
+    expect(by['mag:ioannes-paulus-ii/europae-orientalis-1993']).toMatchObject({ acta: { volume: 85, year: 1993, page: 309 } });
     expect(born.filter((d) => d.title.startsWith('Lumen Fidei') || d.title.includes('Pro Russia'))).toEqual([]);
     // Matched by the incipit rule reading the shelf's incipit without its parenthesis (match.ts, `incipitSlug`).
-    expect(by['mag:john-paul-ii/tanta-est-episcopus-ipialensis-1981']).toMatchObject({ acta: { volume: 73, year: 1981 } });
-    expect(by['mag:john-paul-ii/quamdiu-fecistis-columbae-gabriel-1993']).toMatchObject({ acta: { volume: 86, year: 1994, page: 23 } });
+    expect(by['mag:ioannes-paulus-ii/tanta-est-episcopus-ipialensis-1981']).toMatchObject({ acta: { volume: 73, year: 1981 } });
+    expect(by['mag:ioannes-paulus-ii/quamdiu-fecistis-columbae-gabriel-1993']).toMatchObject({ acta: { volume: 86, year: 1994, page: 23 } });
     // Paul VI's letter at the end of John Paul II's part (`EX ACTIBUS PAULI PP. VI`, AAS 71).
-    expect(by['mag:paul-vi/quae-per-caritatem-1978']).toMatchObject({ acta: { volume: 71, year: 1979, page: 1617 } });
+    expect(by['mag:paulus-vi/quae-per-caritatem-1978']).toMatchObject({ acta: { volume: 71, year: 1979, page: 1617 } });
     // Two apostolic letters to a page, both on the shelf, eighteen times: curated (ACTA_SHARED_PAGES) and both cited.
-    expect(by['mag:john-paul-ii/pro-nostro-1979']).toMatchObject({ acta: { volume: 71, year: 1979, page: 920 } });
-    expect(by['mag:john-paul-ii/qui-a-pueris-1979']).toMatchObject({ acta: { volume: 71, year: 1979, page: 920 } });
-    expect(by['mag:john-paul-ii/praeclarum-confert-1998']).toMatchObject({ acta: { volume: 90, year: 1998, page: 385 } });
+    expect(by['mag:ioannes-paulus-ii/pro-nostro-1979']).toMatchObject({ acta: { volume: 71, year: 1979, page: 920 } });
+    expect(by['mag:ioannes-paulus-ii/qui-a-pueris-1979']).toMatchObject({ acta: { volume: 71, year: 1979, page: 920 } });
+    expect(by['mag:ioannes-paulus-ii/praeclarum-confert-1998']).toMatchObject({ acta: { volume: 90, year: 1998, page: 385 } });
     // … and two pages the OCR or the index misdrew, corrected by ACTA_PAGE_CORRECTIONS (2026-09-21): Cabinda opens at 947,
     // *Fidelem populum* at 42, and the four documents cite their pages.
-    expect(by['mag:john-paul-ii/portus-blairensis-1984']!.acta).toMatchObject({ volume: 76, year: 1984, page: 946 });
-    expect(by['mag:john-paul-ii/cabindana-1984']!.acta).toMatchObject({ volume: 76, year: 1984, page: 947 });
-    expect(by['mag:john-paul-ii/fidelem-populum-1989']!.acta).toMatchObject({ volume: 82, year: 1990, page: 42 });
-    expect(by['mag:john-paul-ii/inter-sacras-ouidah-1989']!.acta).toMatchObject({ volume: 82, year: 1990, page: 43 });
+    expect(by['mag:ioannes-paulus-ii/portus-blairensis-1984']!.acta).toMatchObject({ volume: 76, year: 1984, page: 946 });
+    expect(by['mag:ioannes-paulus-ii/cabindana-1984']!.acta).toMatchObject({ volume: 76, year: 1984, page: 947 });
+    expect(by['mag:ioannes-paulus-ii/fidelem-populum-1989']!.acta).toMatchObject({ volume: 82, year: 1990, page: 42 });
+    expect(by['mag:ioannes-paulus-ii/inter-sacras-ouidah-1989']!.acta).toMatchObject({ volume: 82, year: 1990, page: 43 });
     // Held, not created: the OCR-damaged incipits (`Jn vita eorum`, `M ementote sermonis` -- decretals the shelf holds
     // as *In vita eorum* and *Mementote sermonis*), the curated *Bomenorum multitudo* (AAS 75 p. 541 opens *Romenorum*)
     // and the statute of the ULSA (AAS 86 p. 843), the annexes and the annexed decree (AAS 91 p. 144).
     expect(born.filter((d) => d.incipit !== undefined && /^(Jn |M ementote|Bomenorum|QUO |POMESANIEN)/.test(d.incipit))).toEqual([]);
     expect(born.filter((d) => d.acta!.year === 1994 && [213, 388, 843, 851, 853].includes(d.acta!.page))).toEqual([]);
     expect(born.filter((d) => d.acta!.year === 1999 && d.acta!.page === 144)).toEqual([]);
-    expect(by['mag:john-paul-ii/in-vita-eorum-1991']!.acta).toBeUndefined();
+    expect(by['mag:ioannes-paulus-ii/in-vita-eorum-1991']!.acta).toBeUndefined();
     // No entry of the era mints a record beside the shelf's *Inter munera academiarum* (an incipit-less entry of the date, #31).
-    expect(born.filter((d) => d.issuerId === 'rp:john-paul-ii' && d.date === '1999-01-28')).toEqual([]);
+    expect(born.filter((d) => d.issuerId === 'rp:ioannes-paulus-ii' && d.date === '1999-01-28')).toEqual([]);
     // The reprint rule: the 2020 entry of *Ibi vacabimus* is a reprint, the 2012 one the record.
-    expect(by['mag:benedict-xvi/ibi-vacabimus-2011']!.acta).toEqual({ series: 'AAS', volume: 104, year: 2012, page: 482 });
+    expect(by['mag:benedictus-xvi/ibi-vacabimus-2011']!.acta).toEqual({ series: 'AAS', volume: 104, year: 2012, page: 482 });
   });
 
   it('joins and creates from the volumes of 1926-1930 as the era report says (acta volumes spec §10, phase 2b-iii-a)', () => {
@@ -3689,7 +3690,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(d.source!.retrieved, d.id).toBe('2026-09-21');
       // An index PDF names no fascicle: no URL (spec §11.3).
       expect(d.source!.url, d.id).toBeNull();
-      expect(['rp:john-paul-ii', 'rp:benedict-xvi'], d.id).toContain(d.issuerId);
+      expect(['rp:ioannes-paulus-ii', 'rp:benedictus-xvi'], d.id).toContain(d.issuerId);
     }
     // Neither pope's *Epistulae* shelf is harvested, so no letter is created from these seven.
     expect(era.filter((d) => d.genre === 'letter')).toEqual([]);
@@ -3705,16 +3706,16 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // salvi facti sumus » … 985` (2007, l. 148-150) and `2009 Iun. 29 Caritas in Veritate … 641`
     // (2009, l. 149-152). All four encyclicals of the era carry a reference; none is held.
     const by = Object.fromEntries(everything.map((d) => [d.id, d]));
-    expect(by['mag:john-paul-ii/ecclesia-de-eucharistia-2003']?.acta).toEqual({ series: 'AAS', volume: 95, year: 2003, page: 433 });
-    expect(by['mag:benedict-xvi/deus-caritas-est-2005']?.acta).toEqual({ series: 'AAS', volume: 98, year: 2006, page: 217 });
-    expect(by['mag:benedict-xvi/spe-salvi-2007']?.acta).toEqual({ series: 'AAS', volume: 99, year: 2007, page: 985 });
-    expect(by['mag:benedict-xvi/caritas-in-veritate-2009']?.acta).toEqual({ series: 'AAS', volume: 101, year: 2009, page: 641 });
+    expect(by['mag:ioannes-paulus-ii/ecclesia-de-eucharistia-2003']?.acta).toEqual({ series: 'AAS', volume: 95, year: 2003, page: 433 });
+    expect(by['mag:benedictus-xvi/deus-caritas-est-2005']?.acta).toEqual({ series: 'AAS', volume: 98, year: 2006, page: 217 });
+    expect(by['mag:benedictus-xvi/spe-salvi-2007']?.acta).toEqual({ series: 'AAS', volume: 99, year: 2007, page: 985 });
+    expect(by['mag:benedictus-xvi/caritas-in-veritate-2009']?.acta).toEqual({ series: 'AAS', volume: 101, year: 2009, page: 641 });
     // John Paul II's post-synodal exhortation *Pastores gregis*: the 2004 index dates it
     // `2003 Oct. 5` (AAS 96 (2004) 825), a misprint -- the act's own dating formula at AAS 96
     // (2004) 924 reads 16 October 2003, the date of the shelf record. Without a row the join
     // missed it and the duplicate guard held the entry `same-incipit-elsewhere`; the curated
     // index correction `2004:825` (curation.ts, #44) matches it to the shelf record instead.
-    expect(by['mag:john-paul-ii/pastores-gregis-2003']?.acta).toEqual({ series: 'AAS', volume: 96, year: 2004, page: 825 });
+    expect(by['mag:ioannes-paulus-ii/pastores-gregis-2003']?.acta).toEqual({ series: 'AAS', volume: 96, year: 2004, page: 825 });
   });
 
   it('joins and creates from the volumes of 1909-1925 with their recovered pages as the era report says (acta volumes spec §10, phase 2b-iii-b)', () => {
@@ -3729,10 +3730,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(d.acta!.part, d.id).toBe(d.acta!.year === 1917 ? 'I' : undefined);
       expect(d.source!.shelf, d.id).toBe(`aas/${d.acta!.year}`);
       expect(d.source!.retrieved, d.id).toBe('2026-09-20');
-      expect(['rp:pius-x', 'rp:benedict-xv', 'rp:pius-xi'].includes(d.issuerId), d.id).toBe(true);
+      expect(['rp:pius-x', 'rp:benedictus-xv', 'rp:pius-xi'].includes(d.issuerId), d.id).toBe(true);
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
     }
-    expect(era.filter((d) => d.genre === 'letter').map((d) => d.issuerId)).not.toContain('rp:benedict-xv');
+    expect(era.filter((d) => d.genre === 'letter').map((d) => d.issuerId)).not.toContain('rp:benedictus-xv');
     const by = Object.fromEntries(everything.map((d) => [d.id, d]));
     // Three pages recovered from the body of AAS 13 (1921), one by each rule (the era report §1b; the sidecar
     // aas-13-1921.pages.json quotes the body line each rests on): *Christi Domini* (10 December 1920) by the only hit in
@@ -3741,24 +3742,24 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // p. 191, `die xx Octobris MCMXXI` at p. 493, the roman year after the month with no `anno`), so the three carry the
     // full-date id form -- and *Cathedralis ecclesiae* (21 April 1921) by the only hit within one OCR character (the
     // body's *Cathedralis ecclesia*).
-    expect(by['mag:benedict-xv/christi-domini-1920']).toMatchObject({ date: '1920-12-10', acta: { volume: 13, year: 1921, page: 249 } });
-    expect(by['mag:benedict-xv/constat-apprime-1921']).toBeUndefined();
-    expect(by['mag:benedict-xv/constat-apprime-1921-04-16']).toMatchObject({ date: '1921-04-16', acta: { volume: 13, year: 1921, page: 298 } });
-    expect(by['mag:benedict-xv/constat-apprime-1921-01-25']).toMatchObject({ date: '1921-01-25', acta: { volume: 13, year: 1921, page: 191 } });
-    expect(by['mag:benedict-xv/constat-apprime-1921-10-20']).toMatchObject({ date: '1921-10-20', acta: { volume: 13, year: 1921, page: 493 } });
-    expect(by['mag:benedict-xv/cathedralis-ecclesiae-1921']).toMatchObject({ date: '1921-04-21', acta: { volume: 13, year: 1921, page: 339 } });
+    expect(by['mag:benedictus-xv/christi-domini-1920']).toMatchObject({ date: '1920-12-10', acta: { volume: 13, year: 1921, page: 249 } });
+    expect(by['mag:benedictus-xv/constat-apprime-1921']).toBeUndefined();
+    expect(by['mag:benedictus-xv/constat-apprime-1921-04-16']).toMatchObject({ date: '1921-04-16', acta: { volume: 13, year: 1921, page: 298 } });
+    expect(by['mag:benedictus-xv/constat-apprime-1921-01-25']).toMatchObject({ date: '1921-01-25', acta: { volume: 13, year: 1921, page: 191 } });
+    expect(by['mag:benedictus-xv/constat-apprime-1921-10-20']).toMatchObject({ date: '1921-10-20', acta: { volume: 13, year: 1921, page: 493 } });
+    expect(by['mag:benedictus-xv/cathedralis-ecclesiae-1921']).toMatchObject({ date: '1921-04-21', acta: { volume: 13, year: 1921, page: 339 } });
     // A shelf record cited through a recovered page: the encyclical *Sacra propediem* (6 January 1921), AAS 13 (1921) 33.
-    expect(by['mag:benedict-xv/sacra-propediem-1921']).toMatchObject({ acta: { volume: 13, year: 1921, page: 33 } });
+    expect(by['mag:benedictus-xv/sacra-propediem-1921']).toMatchObject({ acta: { volume: 13, year: 1921, page: 33 } });
     // *Quae catholico nomini* opens three pages of AAS 13 (185, 294, 553): the 12 November 1920 entry is settled at 185 by
     // the formula `die XII novembris MCMXX` inside its span and created there; the other two entries stay `several`, so
     // nothing of the volume cites 294 or 553.
-    expect(by['mag:benedict-xv/quae-catholico-nomini-1920']).toMatchObject({ date: '1920-11-12', acta: { volume: 13, year: 1921, page: 185 } });
+    expect(by['mag:benedictus-xv/quae-catholico-nomini-1920']).toMatchObject({ date: '1920-11-12', acta: { volume: 13, year: 1921, page: 185 } });
     expect(everything.filter((d) => d.acta?.volume === 13 && [294, 553].includes(d.acta.page))).toEqual([]);
     // The nine letters of 1916 the OCR of AAS 9-I (1917) dates 1910, re-dated by curated rows from their own formulae:
     // eight created (two provisional, their opening words not read as an incipit), the ninth held by the class guard.
-    expect(by['mag:benedict-xv/eximia-fidelium-1916']).toMatchObject({ date: '1916-01-13', acta: { volume: 9, year: 1917, part: 'I', page: 57 } });
-    expect(by['mag:benedict-xv/apostolic-letter-1916-05-20']).toMatchObject({ date: '1916-05-20', idStatus: 'provisional', acta: { volume: 9, year: 1917, part: 'I', page: 69 } });
-    expect(by['mag:benedict-xv/romanorum-pontificum-1916']!.acta).toBeUndefined();
+    expect(by['mag:benedictus-xv/eximia-fidelium-1916']).toMatchObject({ date: '1916-01-13', acta: { volume: 9, year: 1917, part: 'I', page: 57 } });
+    expect(by['mag:benedictus-xv/apostolic-letter-1916-05-20']).toMatchObject({ date: '1916-05-20', idStatus: 'provisional', acta: { volume: 9, year: 1917, part: 'I', page: 69 } });
+    expect(by['mag:benedictus-xv/romanorum-pontificum-1916']!.acta).toBeUndefined();
     expect(everything.filter((d) => d.acta?.volume === 9 && d.acta.page === 61)).toEqual([]);
     // The ten letters of Pius X whose year AAS 3 (1911) reads `191Í`, nine re-dated by curated rows and created at the
     // recovered page; *Ubi accepimus* (September, p. 565) has no row, its page being *Societatem Goerresianam*'s.
@@ -3775,7 +3776,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // dittoes 13: the page-keyed tables cannot re-date one of two acts on a page, so both stay held (the era report §1).
     expect(everything.filter((d) => d.acta?.volume === 2 && d.acta.page === 905)).toEqual([]);
     // An incipit the OCR misspells into a well-formed word the body contradicts is held by a curated row, not minted.
-    expect(by['mag:benedict-xv/placet-oculog-1921']).toBeUndefined();
+    expect(by['mag:benedictus-xv/placet-oculog-1921']).toBeUndefined();
     expect(everything.filter((d) => d.acta?.volume === 13 && d.acta.page === 194)).toEqual([]);
     // The two pages the first sidecars gave wrongly and the rule tightened (the era report §1.3): *Promulgandi* at AAS 1
     // (1909) 5, not 71; *Solertiae* (12 September 1910) left without a page, AAS 2 (1910) 562 being a Secretariat letter.
@@ -3793,19 +3794,19 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // Phase 2c-i: the reading at p. 7 and the correction to 29 June 1908 still apply to the 1909 entry, but the act's citation
     // of record is its first printing, ASS 41 (1908) 425, AAS 1's being the reprint (ACTA_REPRINTS 'AAS:1:7'); the reference moved there.
     expect(by['mag:pius-x/sapienti-consilio-1908']).toMatchObject({ date: '1908-06-29', acta: { series: 'ASS', volume: 41, year: 1908, page: 425 } });
-    expect(by['mag:benedict-xv/ad-beatissimi-apostolorum-1914']).toMatchObject({ acta: { volume: 6, year: 1914, page: 565 } });
-    expect(by['mag:benedict-xv/quod-iam-diu-1918']).toMatchObject({ acta: { volume: 10, year: 1918, page: 473 } });
-    expect(by['mag:benedict-xv/principi-apostolorum-petro-1920']).toMatchObject({ acta: { volume: 12, year: 1920, page: 457 } });
-    expect(by['mag:benedict-xv/annus-iam-plenus-1920']).toMatchObject({ acta: { volume: 12, year: 1920, page: 553 } });
+    expect(by['mag:benedictus-xv/ad-beatissimi-apostolorum-1914']).toMatchObject({ acta: { volume: 6, year: 1914, page: 565 } });
+    expect(by['mag:benedictus-xv/quod-iam-diu-1918']).toMatchObject({ acta: { volume: 10, year: 1918, page: 473 } });
+    expect(by['mag:benedictus-xv/principi-apostolorum-petro-1920']).toMatchObject({ acta: { volume: 12, year: 1920, page: 457 } });
+    expect(by['mag:benedictus-xv/annus-iam-plenus-1920']).toMatchObject({ acta: { volume: 12, year: 1920, page: 553 } });
     expect(by['mag:pius-xi/post-datam-1923']).toMatchObject({ acta: { volume: 15, year: 1923, page: 193 } });
     expect(by['mag:pius-xi/latinarum-litterarum-1924']).toMatchObject({ acta: { volume: 16, year: 1924, page: 417 } });
     // Eleven created at a read page: among them *Tribus abhinc annis* (1 July 1918, the day from its formula), the two
     // constitutions the parser reads as a toponym alone (provisional), the two *Apostolica Sedes* for Aversa and Chiavari
     // (the first dated 16 July 1922 by its formula, under the index's ditto of 1923) and *Romani Pontifices* for Aversa,
     // which the same correction (15 July 1922) frees from the same-incipit guard beside `romani-pontifices-1923`.
-    expect(by['mag:benedict-xv/tribus-abhinc-annis-1918']).toMatchObject({ date: '1918-07-01', acta: { volume: 10, year: 1918, page: 305 } });
-    expect(by['mag:benedict-xv/papal-bull-1915-03-21']).toMatchObject({ idStatus: 'provisional', title: 'Coenobium Sublacense. De Abbatia Sublacensi', acta: { volume: 7, year: 1915, page: 197 } });
-    expect(by['mag:benedict-xv/papal-bull-1918-08-02']).toMatchObject({ idStatus: 'provisional', acta: { volume: 13, year: 1921, page: 463 } });
+    expect(by['mag:benedictus-xv/tribus-abhinc-annis-1918']).toMatchObject({ date: '1918-07-01', acta: { volume: 10, year: 1918, page: 305 } });
+    expect(by['mag:benedictus-xv/papal-bull-1915-03-21']).toMatchObject({ idStatus: 'provisional', title: 'Coenobium Sublacense. De Abbatia Sublacensi', acta: { volume: 7, year: 1915, page: 197 } });
+    expect(by['mag:benedictus-xv/papal-bull-1918-08-02']).toMatchObject({ idStatus: 'provisional', acta: { volume: 13, year: 1921, page: 463 } });
     expect(by['mag:pius-xi/apostolica-sedes-1922']).toMatchObject({ date: '1922-07-16', acta: { volume: 15, year: 1923, page: 141 } });
     expect(by['mag:pius-xi/apostolica-sedes-1923']).toMatchObject({ date: '1923-02-18', acta: { volume: 15, year: 1923, page: 258 } });
     expect(by['mag:pius-xi/romani-pontifices-1922']).toMatchObject({ date: '1922-07-15', acta: { volume: 15, year: 1923, page: 137 } });
@@ -3827,12 +3828,12 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The twelve ids of discussion #30; a twin would be an AAS-born record of the same
     // pope on the same date (the shelf records print no incipit to compare by).
     const thirty = [
-      'mag:francis-i/apostolic-letter-2015-05-28', 'mag:francis-i/apostolic-letter-2023-11-27',
-      'mag:francis-i/apostolic-letter-2024-06-29', 'mag:francis-i/apostolic-letter-2024-01-16-2',
-      'mag:benedict-xvi/totius-orbis-2005', 'mag:benedict-xvi/antiqua-ordinatione-2008',
-      'mag:benedict-xvi/ecclesiae-unitatem-2009', 'mag:benedict-xvi/apostolic-letter-2009-07-07',
-      'mag:benedict-xvi/omnium-in-mentem-2009', 'mag:benedict-xvi/ubicumque-et-semper-2010',
-      'mag:john-xxiii/maiora-in-dies-1959', 'mag:john-xxiii/superno-dei-1960',
+      'mag:franciscus-i/apostolic-letter-2015-05-28', 'mag:franciscus-i/apostolic-letter-2023-11-27',
+      'mag:franciscus-i/apostolic-letter-2024-06-29', 'mag:franciscus-i/apostolic-letter-2024-01-16-2',
+      'mag:benedictus-xvi/totius-orbis-2005', 'mag:benedictus-xvi/antiqua-ordinatione-2008',
+      'mag:benedictus-xvi/ecclesiae-unitatem-2009', 'mag:benedictus-xvi/apostolic-letter-2009-07-07',
+      'mag:benedictus-xvi/omnium-in-mentem-2009', 'mag:benedictus-xvi/ubicumque-et-semper-2010',
+      'mag:ioannes-xxiii/maiora-in-dies-1959', 'mag:ioannes-xxiii/superno-dei-1960',
     ];
     const byId = new Map(shelf.map((d) => [d.id, d]));
     for (const id of thirty) {
@@ -3842,11 +3843,11 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
         && (b.incipit === undefined || d!.incipit === undefined || slugify(b.incipit) === slugify(d!.incipit)));
       expect(twins.map((t) => t.id), id).toEqual([]);
     }
-    expect(born.filter((d) => d.issuerId === 'rp:francis-i' && d.date === '2013-10-13')).toEqual([]);
+    expect(born.filter((d) => d.issuerId === 'rp:franciscus-i' && d.date === '2013-10-13')).toEqual([]);
     // The decretals vatican.va filed on apost_letters as *Lettera Decretale* (2013-05-12,
     // 2014-04-03, 2014-04-27, 2014-11-23, 2015-05-17, 2022-05-15) are held, not doubled.
     for (const date of ['2013-05-12', '2014-04-03', '2014-04-27', '2014-11-23', '2015-05-17', '2022-05-15']) {
-      expect(born.filter((d) => d.issuerId === 'rp:francis-i' && d.date === date), date).toEqual([]);
+      expect(born.filter((d) => d.issuerId === 'rp:franciscus-i' && d.date === date), date).toEqual([]);
     }
   });
 

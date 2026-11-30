@@ -77,7 +77,7 @@ describe('loadActaIndexes with the sidecars (spec §10.3)', () => {
     // Phase 2d (acta volumes spec §12): the sixteen conciliar documents, whose entries stand in
     // `ACTA SS. OECUMENICI CONCILII VATICANI II`, a part index.ts reads as a part and skips.
     expect(Object.keys(ACTA_CURATED_REFERENCES).sort()).toEqual([
-      'mag:benedict-xv/providentissima-mater-1917',
+      'mag:benedictus-xv/providentissima-mater-1917',
       'mag:pius-xi/ubi-arcano-dei-consilio-1922',
       'mag:vatican-ii/ad-gentes-1965',
       'mag:vatican-ii/apostolicam-actuositatem-1965',
@@ -96,8 +96,8 @@ describe('loadActaIndexes with the sidecars (spec §10.3)', () => {
       'mag:vatican-ii/sacrosanctum-concilium-1963',
       'mag:vatican-ii/unitatis-redintegratio-1964',
     ]);
-    expect(by['mag:benedict-xv/providentissima-mater-1917']!.acta).toEqual({ series: 'AAS', volume: 9, year: 1917, part: 'II', page: 5 });
-    expect(by['mag:john-paul-ii/sacrae-disciplinae-leges-1983']!.acta).toBeUndefined();
+    expect(by['mag:benedictus-xv/providentissima-mater-1917']!.acta).toEqual({ series: 'AAS', volume: 9, year: 1917, part: 'II', page: 5 });
+    expect(by['mag:ioannes-paulus-ii/sacrae-disciplinae-leges-1983']!.acta).toBeUndefined();
     // Controller ruling 15: the Latin printing, not the Italian one the 1923 index's entry matched (AAS 15 (1923) 5).
     expect(by['mag:pius-xi/ubi-arcano-dei-consilio-1922']!.acta).toEqual({ series: 'AAS', volume: 14, year: 1922, page: 673 });
     expect(docs.filter((d) => d.acta?.volume === 15 && d.acta.page === 5)).toEqual([]);
@@ -205,7 +205,7 @@ describe('applyCuratedReferences (controller ruling 15: a curated reference may 
   });
   const doc = (id: string, date: string): DocumentRecord => ({ id, title: id, idStatus: 'minted', genre: 'encyclical', issuerId: 'rp:pius-xi', issuerType: 'pope', date });
   const empty = (): ActaMatchResult => ({ matches: [], ambiguous: [], unmatched: [], skipped: [], unknownPope: [], conflicts: [], reprints: [], sharedPages: [], superseded: [] });
-  const both = () => [doc('mag:benedict-xv/providentissima-mater-1917', '1917-05-27'), doc('mag:pius-xi/ubi-arcano-dei-consilio-1922', '1922-12-23')];
+  const both = () => [doc('mag:benedictus-xv/providentissima-mater-1917', '1917-05-27'), doc('mag:pius-xi/ubi-arcano-dei-consilio-1922', '1922-12-23')];
   const italian = (): ActaMatch => ({ entry: entry({}), documentId: 'mag:pius-xi/ubi-arcano-dei-consilio-1922', by: 'unique' });
   // The two rows these unit tests exercise, taken from the real table. Phase 2d added sixteen
   // conciliar rows (spec §12), and the guard that refuses `an id no document carries` fires on
@@ -231,9 +231,9 @@ describe('applyCuratedReferences (controller ruling 15: a curated reference may 
     expect(() => applyCuratedReferences(result, both(), twoRows())).toThrow(/stale row/);
   });
   it('refuses a `supersedes` on a row that cites a part or names a two-part volume: overrideKey carries no part, so the displaced match cannot be named (Task 9 review)', () => {
-    const sacrae = doc('mag:john-paul-ii/sacrae-disciplinae-leges-1983', '1983-01-25');
-    const partRow = { 'mag:john-paul-ii/sacrae-disciplinae-leges-1983': { acta: { series: 'AAS' as const, volume: 75, year: 1983, part: 'II' as const, page: 7 }, supersedes: 'AAS:75:7', evidence: 'test' } };
-    const volumeRow = { 'mag:john-paul-ii/sacrae-disciplinae-leges-1983': { acta: { series: 'AAS' as const, volume: 76, year: 1984, page: 7 }, supersedes: 'AAS:9:7', evidence: 'test' } };
+    const sacrae = doc('mag:ioannes-paulus-ii/sacrae-disciplinae-leges-1983', '1983-01-25');
+    const partRow = { 'mag:ioannes-paulus-ii/sacrae-disciplinae-leges-1983': { acta: { series: 'AAS' as const, volume: 75, year: 1983, part: 'II' as const, page: 7 }, supersedes: 'AAS:75:7', evidence: 'test' } };
+    const volumeRow = { 'mag:ioannes-paulus-ii/sacrae-disciplinae-leges-1983': { acta: { series: 'AAS' as const, volume: 76, year: 1984, page: 7 }, supersedes: 'AAS:9:7', evidence: 'test' } };
     for (const rows of [partRow, volumeRow]) {
       const result = { ...empty(), matches: [{ entry: entry({ volume: 75, year: 1983, part: 'II', page: 7 }), documentId: sacrae.id, by: 'unique' as const }] };
       expect(() => applyCuratedReferences(result, [sacrae], rows)).toThrow(/overrideKey carries no part/);
@@ -246,7 +246,7 @@ describe('applyCuratedReferences (controller ruling 15: a curated reference may 
     result.matches.push(italian(), { entry: entry({ volume: 14, year: 1922, page: 673, incipit: 'Ubi arcano Dei consilio' }), documentId: 'mag:pius-xi/ubi-arcano-dei-consilio-1922', by: 'incipit' });
     expect(() => applyCuratedReferences(result, both(), twoRows())).toThrow(/which the join also matched/);
     const r2 = empty();
-    r2.matches.push(italian(), { entry: entry({ volume: 9, year: 1917, part: 'I', page: 5, date: '1917-05-27' }), documentId: 'mag:benedict-xv/providentissima-mater-1917', by: 'unique' });
+    r2.matches.push(italian(), { entry: entry({ volume: 9, year: 1917, part: 'I', page: 5, date: '1917-05-27' }), documentId: 'mag:benedictus-xv/providentissima-mater-1917', by: 'unique' });
     expect(() => applyCuratedReferences(r2, both(), twoRows())).toThrow(/providentissima-mater-1917, which the join also matched/);
     expect(() => applyCuratedReferences(empty(), [doc('mag:pius-xi/ubi-arcano-dei-consilio-1922', '1922-12-23')], twoRows())).toThrow(/no document carries/);
   });

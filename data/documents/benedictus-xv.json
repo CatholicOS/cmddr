@@ -1,10 +1,10 @@
 [
   {
-    "id": "mag:benedict-xv/ubi-primum-1914",
+    "id": "mag:benedictus-xv/ubi-primum-1914",
     "title": "Ubi Primum a tutti i cattolici del mondo",
     "idStatus": "minted",
     "genre": "apostolic-exhortation",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1914-09-08",
     "source": {
@@ -19,11 +19,11 @@
     "sourceGenreLabel": "apost_exhortations"
   },
   {
-    "id": "mag:benedict-xv/templa-huius-almae-urbis-1914",
+    "id": "mag:benedictus-xv/templa-huius-almae-urbis-1914",
     "title": "Templa huius almae Urbis. Canonici pro tempore ecclesiae Ss. Celsi et Iuliani de Urbe « Capellani secreti honoris » in perpetuum renuntiantur.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1914-10-16",
     "source": {
@@ -42,11 +42,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ad-beatissimi-apostolorum-1914",
+    "id": "mag:benedictus-xv/ad-beatissimi-apostolorum-1914",
     "title": "Ad Beatissimi Apostolorum",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1914-11-01",
     "source": {
@@ -70,11 +70,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/consilium-a-decessore-1914",
+    "id": "mag:benedictus-xv/consilium-a-decessore-1914",
     "title": "Consilium a Decessore con il quale la Commissione per la revisione della versione «Vulgata » dei Libri Sacri viene onorata del titolo di « Pontificia »",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1914-11-23",
     "source": {
@@ -99,11 +99,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/sacrae-theologiae-1914",
+    "id": "mag:benedictus-xv/sacrae-theologiae-1914",
     "title": "Sacrae theologiae. De Bononiensi theologorum collegio",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1914-12-03",
     "source": {
@@ -124,11 +124,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/templa-dei-1914",
+    "id": "mag:benedictus-xv/templa-dei-1914",
     "title": "Templa Dei. Ecclesia S. Michaelis Archangeli civitatis « Piano di Sorrento » titulo simplicis Basilicae decoratur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1914-12-10",
     "source": {
@@ -147,11 +147,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/non-multo-post-1914",
+    "id": "mag:benedictus-xv/non-multo-post-1914",
     "title": "Non multo post con il quale vengono impartite nuove regole relative agli studi ed agli esami di dottrina che gli alunni dovranno sostenere per conseguire la laurea di dottore e l’iscrizione fra i membri dell’Accademia romana di San Tommaso d’Aquino",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1914-12-31",
     "source": {
@@ -176,11 +176,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/romanorum-pontificum-1914",
+    "id": "mag:benedictus-xv/romanorum-pontificum-1914",
     "title": "Romanorum Pontificum. Cruciatae Bulla ad decem annos pro locis Lusitanae ditioni subiectis renovatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1914-12-31",
     "source": {
@@ -198,11 +198,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ex-actis-tempore-1915",
+    "id": "mag:benedictus-xv/ex-actis-tempore-1915",
     "title": "Ex actis tempore. De Dioecesibus Suburbicariis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-02-01",
     "source": {
@@ -223,11 +223,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/papal-bull-1915-03-21",
+    "id": "mag:benedictus-xv/papal-bull-1915-03-21",
     "title": "Coenobium Sublacense. De Abbatia Sublacensi",
     "idStatus": "provisional",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-03-21",
     "source": {
@@ -247,11 +247,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quum-iampridem-1915",
+    "id": "mag:benedictus-xv/quum-iampridem-1915",
     "title": "Quum iampridem. De capellanis seu cantoribus choralibus Basilicae Liberianae",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-07-11",
     "source": {
@@ -272,11 +272,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/allorche-fummo-chiamati-1915",
+    "id": "mag:benedictus-xv/allorche-fummo-chiamati-1915",
     "title": "Allorché fummo chiamati, ai popoli belligeranti e ai loro reggitori nel primo anniversario dello scoppio della guerra",
     "idStatus": "minted",
     "genre": "apostolic-exhortation",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-07-28",
     "source": {
@@ -300,11 +300,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/incruentum-altaris-1915",
+    "id": "mag:benedictus-xv/incruentum-altaris-1915",
     "title": "Incruentum Altaris",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-08-10",
     "source": {
@@ -331,11 +331,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/benigne-annuentes-1915",
+    "id": "mag:benedictus-xv/benigne-annuentes-1915",
     "title": "Benigne annuentes. Plenaria indulgentia conceditur pro festo Bb. Agathangeli et Cassiani",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-08-11",
     "source": {
@@ -354,11 +354,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ut-praesens-periculum-1915",
+    "id": "mag:benedictus-xv/ut-praesens-periculum-1915",
     "title": "Ut praesens periculum. Renovatio Bullae Cruciatae ad duodecim annos pro locis Hispanicae ditioni subiectis",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-08-12",
     "source": {
@@ -376,11 +376,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-in-sancta-1915",
+    "id": "mag:benedictus-xv/cum-in-sancta-1915",
     "title": "Cum in sancta. Conceduntur plenariae et partiales indulgentiae sodalitatibus sub titulo « Foedus Missae quotidianae » in Hibernia erectis vel erigendis. robis antiquius.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-09-16",
     "source": {
@@ -399,11 +399,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quandoquidem-in-iis-1915",
+    "id": "mag:benedictus-xv/quandoquidem-in-iis-1915",
     "title": "Quandoquidem in iis con il quale si ribadisce che dovranno essere sottoposti all’esame della Suprema Congregazione del Santo Ufficio soltanto i documenti relativi alle Indulgenze che siano concesse ai fedeli di tutto il mondo cattolico",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-09-16",
     "source": {
@@ -428,11 +428,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/seminaria-clericorum-1915",
+    "id": "mag:benedictus-xv/seminaria-clericorum-1915",
     "title": "Seminaria Clericorum con il quale si dispone la nascita della Sacra Congregazione dei Seminari e delle Università degli studi",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-11-04",
     "source": {
@@ -451,11 +451,11 @@
     "sourceGenreLabel": "motu_proprio"
   },
   {
-    "id": "mag:benedict-xv/apostolatus-officium-1915",
+    "id": "mag:benedictus-xv/apostolatus-officium-1915",
     "title": "Apostolatus officium. De erectione novae dioecesis « Portus Nationalis » ,",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-12-20",
     "source": {
@@ -473,11 +473,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/divinum-praeceptum-1915",
+    "id": "mag:benedictus-xv/divinum-praeceptum-1915",
     "title": "Divinum Praeceptum con il quale si concede al Seminario Arcivescovile di Buenos Aires il potere di conferire titoli accademici in Filosofia e Sacra Teologia",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1915-12-23",
     "source": {
@@ -495,11 +495,11 @@
     "sourceGenreLabel": "briefs"
   },
   {
-    "id": "mag:benedict-xv/eximia-fidelium-1916",
+    "id": "mag:benedictus-xv/eximia-fidelium-1916",
     "title": "Eximia fidelium. Templum B. M. V. vulgo « del Pino » in Urbe « Las Palmas », Canariensis dioeceseos, ad Basilicae minoris dignitatem in perpetuum evehitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-01-13",
     "source": {
@@ -518,11 +518,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/romani-pontifices-1916",
+    "id": "mag:benedictus-xv/romani-pontifices-1916",
     "title": "Romani Pontifices. «Parvum sanctuarium Mariae Virginis perdolentis vulgo \" Al Fiumícello „ », quod Neapoli exstat, pontificio cognomine perpetuo decoratur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-01-18",
     "source": {
@@ -541,11 +541,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/nihil-est-profecto-1916",
+    "id": "mag:benedictus-xv/nihil-est-profecto-1916",
     "title": "Nihil est profecto. Confraternitas sub titulo « Ligue de l'Evangile », in oppido « Montmagny », dioeceseos Versaliensis constituta, in archisodalitatem perpetuo erigitur, cum facultate aggregandi ubique terrarum.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-02-16",
     "source": {
@@ -564,11 +564,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/romanorum-pontificum-1916",
+    "id": "mag:benedictus-xv/romanorum-pontificum-1916",
     "title": "Romanorum Pontificum con il quale vengono concesse particolari indulgenze ai fedeli che, nell’ambito di specifiche pratiche di pietà, invocheranno da Dio la concordia dei Governanti Cristiani, l’estirpazione delle eresie e la conversione dei peccatori",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-02-25",
     "source": {
@@ -586,11 +586,11 @@
     "sourceGenreLabel": "briefs"
   },
   {
-    "id": "mag:benedict-xv/catholicae-ecclesiae-cura-1916",
+    "id": "mag:benedictus-xv/catholicae-ecclesiae-cura-1916",
     "title": "Catholicae Ecclesiae cura. De erectione novae dioecesis Penedensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-04-03",
     "source": {
@@ -608,11 +608,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-catholicae-ecclesiae-1916",
+    "id": "mag:benedictus-xv/cum-catholicae-ecclesiae-1916",
     "title": "Cum Catholicae Ecclesiae con il quale si intende agevolare l’unione dei Cristiani d’Oriente alla Chiesa di Roma",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-04-15",
     "source": {
@@ -630,11 +630,11 @@
     "sourceGenreLabel": "briefs"
   },
   {
-    "id": "mag:benedict-xv/conspicua-dei-templa-1916",
+    "id": "mag:benedictus-xv/conspicua-dei-templa-1916",
     "title": "Conspicua Dei templa. Titulus Basilicae minoris pro parochiali ecclesia Rhedonensi S. Albino Ep. et",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-04-27",
     "source": {
@@ -653,11 +653,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-divinus-redemptor-1916",
+    "id": "mag:benedictus-xv/cum-divinus-redemptor-1916",
     "title": "Cum divinus Redemptor. Oratio quaedam ad S. Petrum, Apostolorum Principem, indulgentia ditatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-04-27",
     "source": {
@@ -675,11 +675,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/rhedonensi-in-urbe-1916",
+    "id": "mag:benedictus-xv/rhedonensi-in-urbe-1916",
     "title": "Rhedonensi in Urbe. Curiale templum Rhedonense, sub titulo SSmi Salvatoris et B. M. V. de miraculis et virtutibus, Basilicae minoris dignitate in perpetuum cohonestatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-04-27",
     "source": {
@@ -698,11 +698,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/dilectus-filius-noster-1916",
+    "id": "mag:benedictus-xv/dilectus-filius-noster-1916",
     "title": "Dilectus filius Noster. Sodalitio a catholica veritate, vulgo « Catholic truth society »,'in Anglia instituto, partiales ac plenariae indulgentiae conceduntur, additis peculiaribus privilegiis pro sociis sacerdotibus",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-05-02",
     "source": {
@@ -721,11 +721,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/apostolic-letter-1916-05-13",
+    "id": "mag:benedictus-xv/apostolic-letter-1916-05-13",
     "title": "Rector Ecclesiae B. M. V. - Christifidelibus loci « Perth », dioecesis Dunkeldensis, ter salutationem angelicam pro Scotiae conversione recitantibus, nonnullae indulgentiae conceduntur",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-05-13",
     "source": {
@@ -743,11 +743,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/apostolic-letter-1916-05-20",
+    "id": "mag:benedictus-xv/apostolic-letter-1916-05-20",
     "title": "Basilica B. M. V. - Sanctuarium B. M. V. Montis Berici indulgentiis ac privilegiis ditatur",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-05-20",
     "source": {
@@ -765,11 +765,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-biblia-sacra-1916",
+    "id": "mag:benedictus-xv/cum-biblia-sacra-1916",
     "title": "Cum Biblia Sacra con il quale vengono promulgate le norme che debbono regolare il funzionamento dei tre Istituti di studi biblici operanti in Roma, e i rapporti fra loro intercorrenti",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-08-15",
     "source": {
@@ -787,11 +787,11 @@
     "sourceGenreLabel": "briefs"
   },
   {
-    "id": "mag:benedict-xv/sanctae-mariae-ad-rupes-1916",
+    "id": "mag:benedictus-xv/sanctae-mariae-ad-rupes-1916",
     "title": "Sanctae Mariae ad Rupes. Dé sanctuariis S. Mariae ad Rupes et S. Bernardini Senensis quod Aquilae est, Ministri Generalis Fratrum Minorum iurisdictioni immediate subiciendis",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-09-19",
     "source": {
@@ -812,11 +812,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/summa-afficimur-laetitia-1916",
+    "id": "mag:benedictus-xv/summa-afficimur-laetitia-1916",
     "title": "Summa afficimur laetitia. Erectio novi Vicariatus Apostolici Ho-nan Orientalis",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-09-21",
     "source": {
@@ -834,11 +834,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/centesimo-hodie-1916",
+    "id": "mag:benedictus-xv/centesimo-hodie-1916",
     "title": "Centesimo Hodie in occasione del primo centenario della fondazione della Milizia Pontificia con il quale il Pontefice onora il vessillo del Corpo decorandolo di due medaglie d’oro",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-10-22",
     "source": {
@@ -856,11 +856,11 @@
     "sourceGenreLabel": "briefs"
   },
   {
-    "id": "mag:benedict-xv/cum-centesimus-1916",
+    "id": "mag:benedictus-xv/cum-centesimus-1916",
     "title": "Cum Centesimus in occasione del primo centenario della fondazione della Milizia Pontificia",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-10-22",
     "source": {
@@ -878,11 +878,11 @@
     "sourceGenreLabel": "briefs"
   },
   {
-    "id": "mag:benedict-xv/compertum-nobis-est-1916",
+    "id": "mag:benedictus-xv/compertum-nobis-est-1916",
     "title": "Compertum Nobis est. Consociatio cleri consortialis in civitate Bononiensi indulgentiis in perpetuum ditatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-12-10",
     "source": {
@@ -901,11 +901,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quum-anno-1916",
+    "id": "mag:benedictus-xv/quum-anno-1916",
     "title": "Quum anno. Ecclesia S. Antonii Abbatis, Neapoli, ad sacrum militarem Ordinem Constantinianum restituitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-12-13",
     "source": {
@@ -924,11 +924,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/exstat-granatae-1916",
+    "id": "mag:benedictus-xv/exstat-granatae-1916",
     "title": "Exstat Granatae. Templum S. Ioannis de Deo, quod Granatae exstat, titulo Basilicae minoris cohonestatur. ,",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1916-12-20",
     "source": {
@@ -947,11 +947,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quod-catholicae-religionis-1917",
+    "id": "mag:benedictus-xv/quod-catholicae-religionis-1917",
     "title": "Quod catholicae religionis. Dismembrato territorio ex dioecesi Antioquiensi et Iericoènsi, invicem aeque principaliter unitis, creatur nova dioecesis S. Rosae de Osos in Columbia. .......",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-02-05",
     "source": {
@@ -972,11 +972,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/refert-ad-nos-1917",
+    "id": "mag:benedictus-xv/refert-ad-nos-1917",
     "title": "Refert ad Nos. Primaria Ssmae Crucis Associatio in \"Sessoriana Basilica erecta indulgentiis ditatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-03-24",
     "source": {
@@ -995,11 +995,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/alloquentes-proxime-1917",
+    "id": "mag:benedictus-xv/alloquentes-proxime-1917",
     "title": "Alloquentes Proxime con il quale si decide la fusione delle Sacre Congregazioni dell’Indice e del Sant’Uffizio e affidata alla Penitenzieria Apostolica la materia riguardante le Indulgenze",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-03-25",
     "source": {
@@ -1025,11 +1025,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/nobilissimam-sacrarum-1917",
+    "id": "mag:benedictus-xv/nobilissimam-sacrarum-1917",
     "title": "Nobilissimam Sacrarum con il quale si dispone l’assegnazione dell’Almo Collegio Capranicense di Roma alla Patriarcale Basilica Liberiana",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-04-08",
     "source": {
@@ -1048,11 +1048,11 @@
     "sourceGenreLabel": "motu_proprio"
   },
   {
-    "id": "mag:benedict-xv/quod-ioannes-1917",
+    "id": "mag:benedictus-xv/quod-ioannes-1917",
     "title": "Quod Ioannes con il quale viene dichiarata Beata la venerabile serva di Dio Anna di San Bartolomeo",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-04-10",
     "source": {
@@ -1070,11 +1070,11 @@
     "sourceGenreLabel": "briefs"
   },
   {
-    "id": "mag:benedict-xv/beati-petri-apostolorum-principis-1917",
+    "id": "mag:benedictus-xv/beati-petri-apostolorum-principis-1917",
     "title": "Beati Petri Apostolorum Principis. Sodalitati veritatis catholicae in Hibernia constitutae indulgentiae et privilegia in perpetuum conceduntur.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-04-12",
     "source": {
@@ -1093,11 +1093,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/dei-providentis-1917",
+    "id": "mag:benedictus-xv/dei-providentis-1917",
     "title": "Dei Providentis con il quale viene istituita la Sacra Congregazione per la Chiesa Orientale",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-05-01",
     "source": {
@@ -1123,11 +1123,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/providentissima-mater-1917",
+    "id": "mag:benedictus-xv/providentissima-mater-1917",
     "title": "Providentissima Mater",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-05-27",
     "source": {
@@ -1149,11 +1149,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/supplices-ad-nos-1917",
+    "id": "mag:benedictus-xv/supplices-ad-nos-1917",
     "title": "Supplices ad Nos. Conceditur ut Ordinis Praedicatorum fratres, sorores et tertiarii in communi viventes accipere possint absolutionem generalem cum indulgentia plenaria die festo B. M. V. a Rosario, addita facultate absolutionem huic festo aliisque adnexam accipiendi intra octiduum ....",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-06-11",
     "source": {
@@ -1172,11 +1172,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-ssma-virgo-maria-1917",
+    "id": "mag:benedictus-xv/cum-ssma-virgo-maria-1917",
     "title": "Cum Ssma Virgo Maria. Ecclesia Tarvisina Assumptionis B. M. V., vulgo « La Madonna grande», titulo et privilegiis Basilicae minoris decoratur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-06-12",
     "source": {
@@ -1195,11 +1195,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/extat-granatae-1917",
+    "id": "mag:benedictus-xv/extat-granatae-1917",
     "title": "Extat Granatae. Indulgentia plenaria quotidiana Basilicae Granatensi S. Ioannis de Deo in perpetuum conceditur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-06-12",
     "source": {
@@ -1218,11 +1218,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quae-catholici-nomini-1917",
+    "id": "mag:benedictus-xv/quae-catholici-nomini-1917",
     "title": "Quae catholici nomini. Praefectura apostolica de Kassai Superiore, Congi Belgici, in Vicariatum erigitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-06-13",
     "source": {
@@ -1241,11 +1241,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ut-mature-1917",
+    "id": "mag:benedictus-xv/ut-mature-1917",
     "title": "Ut mature. Praefectura apostolica de « Bahr-el-Gazal » in Vicariatum apostolicum erigitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-06-13",
     "source": {
@@ -1264,11 +1264,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-deipara-virgo-1917",
+    "id": "mag:benedictus-xv/cum-deipara-virgo-1917",
     "title": "Cum Deipara Virgo. Sodalibus et monialibus Congregationis Ssmi Redemptoris quandam precem recitantibus indulgentia ccc dierum in perpetuum conceditur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-06-15",
     "source": {
@@ -1287,11 +1287,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/humani-generis-redemptionem-1917",
+    "id": "mag:benedictus-xv/humani-generis-redemptionem-1917",
     "title": "Humani Generis Redemptionem",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-06-15",
     "source": {
@@ -1316,11 +1316,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/dilectus-filius-himerius-a-iesu-1917",
+    "id": "mag:benedictus-xv/dilectus-filius-himerius-a-iesu-1917",
     "title": "Dilectus filius Himerius a Iesu. Sodalibus instituti Scholarum Christianarum quandam precem recitantibus indulgentia partialis ac plenaria in perpetuum conceditur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-06-16",
     "source": {
@@ -1339,11 +1339,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ad-augendam-fidelium-religionem-1917",
+    "id": "mag:benedictus-xv/ad-augendam-fidelium-religionem-1917",
     "title": "Ad augendam fidelium religionem. Visitantibus, certis diebus, ecclesiam parochialem S. Vincentii a Paulo in civitate Nanceyensi indulgentia plenaria in perpetuum conceditur, .v",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-07-10",
     "source": {
@@ -1362,11 +1362,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quae-catholico-nomini-1917",
+    "id": "mag:benedictus-xv/quae-catholico-nomini-1917",
     "title": "Quae catholico nomini. Duodecim districtus paroeciales ab archidioecesi Sydneyensi disiunguntur et dioecesi Goulbournensi adiiciuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-07-10",
     "source": {
@@ -1385,11 +1385,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ut-aucto-pastorum-numero-1917",
+    "id": "mag:benedictus-xv/ut-aucto-pastorum-numero-1917",
     "title": "Ut, aucto Pastorum numero. Erigitur nova dioecesis de Wagga-Wagga in Australia. .......",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-07-10",
     "source": {
@@ -1408,11 +1408,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/des-le-debut-1917",
+    "id": "mag:benedictus-xv/des-le-debut-1917",
     "title": "Dès le début ai Capi dei popoli belligeranti invitandoli a trovare la via per una pace «giusta e duratura»",
     "idStatus": "minted",
     "genre": "apostolic-exhortation",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-08-01",
     "source": {
@@ -1435,11 +1435,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-iuris-canonici-1917",
+    "id": "mag:benedictus-xv/cum-iuris-canonici-1917",
     "title": "Cum Iuris Canonici con il quale viene istituita una Commissione di Cardinali alla quale spetta il diritto di pronunciarsi sull’interpretazione autentica dei canoni",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-09-15",
     "source": {
@@ -1465,11 +1465,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/orientis-catholici-1917",
+    "id": "mag:benedictus-xv/orientis-catholici-1917",
     "title": "Orientis Catholici con il quale viene istituito in Roma un Istituto culturale pontificio per l’approfondimento e lo sviluppo degli studi orientali",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-10-15",
     "source": {
@@ -1495,11 +1495,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/episcopalis-carnutensis-ecclesia-1917",
+    "id": "mag:benedictus-xv/episcopalis-carnutensis-ecclesia-1917",
     "title": "Episcopalis Carnutensis Ecclesia. De privilegii sacri pallii cathedrali Ecclesiae Carnutensi concessione.",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-11-15",
     "source": {
@@ -1517,11 +1517,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/decessor-noster-1917",
+    "id": "mag:benedictus-xv/decessor-noster-1917",
     "title": "Decessor Noster. De ecclesia S. Mariae Angelorum in Portiuncula Apostolicae Sedi immediate subiecta",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-11-21",
     "source": {
@@ -1543,11 +1543,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/postquam-sexaginta-1917",
+    "id": "mag:benedictus-xv/postquam-sexaginta-1917",
     "title": "Postquam, sexaginta. De privilegii sacri pallii cathedrali Tarbiensi et Lourdensi concessione.",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-12-08",
     "source": {
@@ -1565,11 +1565,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/apostolicis-litteris-1917",
+    "id": "mag:benedictus-xv/apostolicis-litteris-1917",
     "title": "Apostolicis litteris. Paroecia Ss. Cordis pro animabus igne purgatorio expiandis in Urbe instituitur",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-12-10",
     "source": {
@@ -1590,11 +1590,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/pias-fidelium-1917",
+    "id": "mag:benedictus-xv/pias-fidelium-1917",
     "title": "Pias fidelium. Sodalitas Filiarum Mariae, sub titulo Praesentationis, ad S. Ambrosii in civitate Cuneensi, in archisodalitatem erigitur et indulgentiis ditatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-12-14",
     "source": {
@@ -1612,11 +1612,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/tempia-dei-1917",
+    "id": "mag:benedictus-xv/tempia-dei-1917",
     "title": "Tempia Dei. Templum vulgo « del Carmine Maggiore » nuncupatum civitatis Neapolitanae in basilicam minorem erigitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1917-12-18",
     "source": {
@@ -1634,11 +1634,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/a-multis-1918",
+    "id": "mag:benedictus-xv/a-multis-1918",
     "title": "A multis. Dismembrationis et erectionis dioecesis Lafayettensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-01-11",
     "source": {
@@ -1659,11 +1659,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/in-senario-monte-1918",
+    "id": "mag:benedictus-xv/in-senario-monte-1918",
     "title": "In Senario Monte. Ecclesia Montis Senarii, Ordinis Servorum B. Mariae Virginis, titulo ac privilegiis basilicae minoris augetur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-01-15",
     "source": {
@@ -1681,11 +1681,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/dilectus-filius-1918",
+    "id": "mag:benedictus-xv/dilectus-filius-1918",
     "title": "Dilectus filius. Consociatio a S. Gerardo Maiella, canonice erecta in ecclesia Matris Domini in oppido vulgo « Caposele », in archisodalitatem erigitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-01-28",
     "source": {
@@ -1703,11 +1703,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-sicuti-1918-03-01",
+    "id": "mag:benedictus-xv/cum-sicuti-1918-03-01",
     "title": "Cum, sicuti. Archisodalitas S. Laurentii levitae et martyris, in templo metropolitano Edimburgensi erecta, indulgentiis augetur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-03-01",
     "source": {
@@ -1725,11 +1725,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/inter-sodalicia-1918",
+    "id": "mag:benedictus-xv/inter-sodalicia-1918",
     "title": "Inter sodalicia. Sodalitati Nostrae Dominae a Bona Morte, diebus quibusdam festis et christifidelibus omnibus certas quasdam preces ad sanctam mortem assequendam recitantibus, indulgentiae plenariae ac partiales conceduntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-03-13",
     "source": {
@@ -1747,11 +1747,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/pietatis-honorisque-1918",
+    "id": "mag:benedictus-xv/pietatis-honorisque-1918",
     "title": "Pietatis honorisque. Templum Sacratissimi Cordis Iesu in urbe Rothomagensi titulo ac privilegiis basilicae minoris honestatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-03-23",
     "source": {
@@ -1769,11 +1769,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quartus-iam-annus-1918",
+    "id": "mag:benedictus-xv/quartus-iam-annus-1918",
     "title": "Quartus Iam Annus con il quale viene disposto che in tutto il mondo il 29 giugno 1918, festa dei Santi Pietro e Paolo, i sacerdoti celebrino la Messa chiedendo espressamente la pace",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-05-09",
     "source": {
@@ -1798,11 +1798,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/compertum-est-1918",
+    "id": "mag:benedictus-xv/compertum-est-1918",
     "title": "Compertum est. Conceduntur indulgentiae et privilegia Operi piaculari vulgo « de Montligeon » in dioecesi Sagiensi",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-05-10",
     "source": {
@@ -1820,11 +1820,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-grata-1918",
+    "id": "mag:benedictus-xv/cum-grata-1918",
     "title": "Cum grata. Foederi Missae quotidianae erecto in archidioecesi Birmingamiensi conceduntur indulgentiae et privilegia iam eidem operi alibi concessa",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-05-13",
     "source": {
@@ -1842,11 +1842,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-sicuti-1918-06-08",
+    "id": "mag:benedictus-xv/cum-sicuti-1918-06-08",
     "title": "Cum, sicuti. Foedus internationale « Pro Pontifice et Ecclesia » Camberii institutum indulgentiis augetur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-06-08",
     "source": {
@@ -1864,11 +1864,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/tribus-abhinc-annis-1918",
+    "id": "mag:benedictus-xv/tribus-abhinc-annis-1918",
     "title": "Tribus abhinc annis. Sodalium Ssmi Crucifixi ad S. Marcelli novas constitutiones ratas habet.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-07-01",
     "source": {
@@ -1889,11 +1889,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/papal-bull-1918-08-02",
+    "id": "mag:benedictus-xv/papal-bull-1918-08-02",
     "title": "Archidioecesis Olindensis-Recifensis. Creantur novae dioeceses Nazarensis et Garanhunensis in Brasilia, et transfertur sedes episcopalis Florestensis",
     "idStatus": "provisional",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-08-02",
     "source": {
@@ -1913,11 +1913,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/molis-amplitudine-1918",
+    "id": "mag:benedictus-xv/molis-amplitudine-1918",
     "title": "Molis amplitudine",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-08-19",
     "source": {
@@ -1932,11 +1932,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/affert-ad-nos-1918",
+    "id": "mag:benedictus-xv/affert-ad-nos-1918",
     "title": "Affert ad Nos",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-10-02",
     "source": {
@@ -1951,11 +1951,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/quod-iam-diu-1918",
+    "id": "mag:benedictus-xv/quod-iam-diu-1918",
     "title": "Quod Iam Diu",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-12-01",
     "source": {
@@ -1979,11 +1979,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/exponendum-curavit-1918",
+    "id": "mag:benedictus-xv/exponendum-curavit-1918",
     "title": "Exponendum curavit. Abbatia Arianensis O. S. B. in Bavaria restituitur in abbatiam sui iuris, commissa exsecutione Abbati Primati O. S. B",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-12-10",
     "source": {
@@ -2001,11 +2001,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/exstat-derthusensi-1918",
+    "id": "mag:benedictus-xv/exstat-derthusensi-1918",
     "title": "Exstat, Derthusensi. Conceditur in perpetuum indulgentia plenaria toties quoties lucranda die festo titulari Societatis regalis á cingulo Nostrae Dominae ad cathedralis ecclesiae Derthusensis....",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1918-12-19",
     "source": {
@@ -2023,11 +2023,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/dilectus-filius-1919",
+    "id": "mag:benedictus-xv/dilectus-filius-1919",
     "title": "Dilectus filius. Consociationi Dominae Nostrae a salute Parisiis canonice erectae indulgentiae et spiritualia privilegia conceduntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-01-23",
     "source": {
@@ -2045,11 +2045,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/catholici-fideles-1919",
+    "id": "mag:benedictus-xv/catholici-fideles-1919",
     "title": "Catholici fideles. Erectio novae dioecesis graeci ritus « Lungrensis » nuncupatae",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-02-13",
     "source": {
@@ -2070,11 +2070,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quae-catholici-orbis-1919",
+    "id": "mag:benedictus-xv/quae-catholici-orbis-1919",
     "title": "Quae catholici orbis. Ecclesia metropolitana S. Iacobi Maioris in Urbe Marianopoli titulo ac privilegiis basilicae minoris honestatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-04-29",
     "source": {
@@ -2092,11 +2092,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/bracarensis-1919",
+    "id": "mag:benedictus-xv/bracarensis-1919",
     "title": "Bracarensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-05-14",
     "source": {
@@ -2120,11 +2120,11 @@
     "sourceGenreLabel": "apost-constitutions"
   },
   {
-    "id": "mag:benedict-xv/in-hac-tanta-1919",
+    "id": "mag:benedictus-xv/in-hac-tanta-1919",
     "title": "In Hac Tanta",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-05-14",
     "source": {
@@ -2141,11 +2141,11 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
-    "id": "mag:benedict-xv/legitimis-litteris-1919",
+    "id": "mag:benedictus-xv/legitimis-litteris-1919",
     "title": "Legitimis litteris. S. Sebastiani Fluminis Ianuarii. De erectione insignis collegiatae ecclesiae",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-05-16",
     "source": {
@@ -2166,11 +2166,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/diuturni-1919",
+    "id": "mag:benedictus-xv/diuturni-1919",
     "title": "Diuturni. Ad Germaniae Episcopos: pace tandem sancita, opportuna monita profert quibus, Catholicae Ecclesiae opera, quamprimum belli damna resarciantur. • . . . . . . . . • . . . ...",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-07-15",
     "source": {
@@ -2188,11 +2188,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/inter-potiores-1919",
+    "id": "mag:benedictus-xv/inter-potiores-1919",
     "title": "Inter potiores",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-11-10",
     "source": {
@@ -2207,11 +2207,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/nobis-supremum-1919",
+    "id": "mag:benedictus-xv/nobis-supremum-1919",
     "title": "Nobis supremum",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-11-19",
     "source": {
@@ -2226,11 +2226,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/paterno-iam-diu-1919",
+    "id": "mag:benedictus-xv/paterno-iam-diu-1919",
     "title": "Paterno Iam Diu",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-11-24",
     "source": {
@@ -2253,11 +2253,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quae-catholico-1919",
+    "id": "mag:benedictus-xv/quae-catholico-1919",
     "title": "Quae catholico",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-11-26",
     "source": {
@@ -2272,11 +2272,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/maximum-illud-1919",
+    "id": "mag:benedictus-xv/maximum-illud-1919",
     "title": "Maximum illud",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1919-11-30",
     "source": {
@@ -2303,11 +2303,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/inter-varias-1920",
+    "id": "mag:benedictus-xv/inter-varias-1920",
     "title": "Inter varias. Erectionis novae Provinciae ecclesiasticae",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-02-13",
     "source": {
@@ -2328,11 +2328,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ordo-a-divo-1920",
+    "id": "mag:benedictus-xv/ordo-a-divo-1920",
     "title": "Ordo a divo",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-02-20",
     "source": {
@@ -2347,11 +2347,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/treiensis-1920",
+    "id": "mag:benedictus-xv/treiensis-1920",
     "title": "Treiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-02-20",
     "source": {
@@ -2379,11 +2379,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cracoviae-in-polonia-1920",
+    "id": "mag:benedictus-xv/cracoviae-in-polonia-1920",
     "title": "Cracoviae in Polonia",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-02-23",
     "source": {
@@ -2398,11 +2398,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/inter-potiora-1920",
+    "id": "mag:benedictus-xv/inter-potiora-1920",
     "title": "Inter potiora",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-02-24",
     "source": {
@@ -2423,11 +2423,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/apostolic-letter-1920-03-16",
+    "id": "mag:benedictus-xv/apostolic-letter-1920-03-16",
     "title": "J Guineae Gallicae in Africa occidentali in Vicariatum Apostolicum erigitur",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-03-16",
     "source": {
@@ -2444,11 +2444,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/exstat-in-civitate-1920",
+    "id": "mag:benedictus-xv/exstat-in-civitate-1920",
     "title": "Exstat in civitate",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-03-20",
     "source": {
@@ -2469,11 +2469,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/praeclara-gesta-1920",
+    "id": "mag:benedictus-xv/praeclara-gesta-1920",
     "title": "Praeclara gesta. Erectio novae Abbatiae",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-03-21",
     "source": {
@@ -2494,11 +2494,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quae-catholico-1920",
+    "id": "mag:benedictus-xv/quae-catholico-1920",
     "title": "Quae catholico",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-04-16",
     "source": {
@@ -2513,11 +2513,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/supremi-apostolatus-1920",
+    "id": "mag:benedictus-xv/supremi-apostolatus-1920",
     "title": "Supremi Apostolatus",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-04-17",
     "source": {
@@ -2532,11 +2532,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/religiosas-inter-familias-1920",
+    "id": "mag:benedictus-xv/religiosas-inter-familias-1920",
     "title": "Religiosas inter familias",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-05-09",
     "source": {
@@ -2557,11 +2557,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ecclesiae-consuetudo-1920",
+    "id": "mag:benedictus-xv/ecclesiae-consuetudo-1920",
     "title": "Ecclesiae consuetudo. B. Margaritae Mariae Alacoque, virgini, moniali a Visitatione sanctae Mariae, sanctorum honores decernuntur",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-05-13",
     "source": {
@@ -2579,11 +2579,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/sedis-huius-apostolicae-1920",
+    "id": "mag:benedictus-xv/sedis-huius-apostolicae-1920",
     "title": "Sedis huius Apostolicae. Revisio et approbatio novi breviarii",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-05-14",
     "source": {
@@ -2604,11 +2604,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/semper-romani-pontifices-1920",
+    "id": "mag:benedictus-xv/semper-romani-pontifices-1920",
     "title": "Semper Romani Pontifices. De dismembratione territorii « de los Andes » a dioecesi Catamarcensi ac de eius unione dioecesi Saltensi",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-05-14",
     "source": {
@@ -2629,11 +2629,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/divina-disponente-1920",
+    "id": "mag:benedictus-xv/divina-disponente-1920",
     "title": "Divina disponente",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-05-16",
     "source": {
@@ -2652,11 +2652,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/catamarcensis-saltensis-1920",
+    "id": "mag:benedictus-xv/catamarcensis-saltensis-1920",
     "title": "Catamarcensis-Saltensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-05-22",
     "source": {
@@ -2678,11 +2678,11 @@
     "sourceGenreLabel": "apost-constitutions"
   },
   {
-    "id": "mag:benedict-xv/ex-quo-ecclesia-1920",
+    "id": "mag:benedictus-xv/ex-quo-ecclesia-1920",
     "title": "Ex quo Ecclesia",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-05-23",
     "source": {
@@ -2697,11 +2697,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/pacem-dei-munus-pulcherrimum-1920",
+    "id": "mag:benedictus-xv/pacem-dei-munus-pulcherrimum-1920",
     "title": "Pacem, Dei Munus Pulcherrimum",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-05-23",
     "source": {
@@ -2725,11 +2725,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quod-habetur-1920",
+    "id": "mag:benedictus-xv/quod-habetur-1920",
     "title": "Quod habetur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-05-30",
     "source": {
@@ -2750,11 +2750,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/in-africam-1920",
+    "id": "mag:benedictus-xv/in-africam-1920",
     "title": "In Africam",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-06-06",
     "source": {
@@ -2775,11 +2775,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/maxime-interest-1920",
+    "id": "mag:benedictus-xv/maxime-interest-1920",
     "title": "Maxime interest. De finium dioecesanorum commu-",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-06-09",
     "source": {
@@ -2800,11 +2800,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/martyrum-rigata-1920",
+    "id": "mag:benedictus-xv/martyrum-rigata-1920",
     "title": "Martyrum rigata",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-06-13",
     "source": {
@@ -2825,11 +2825,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/inter-americae-1920",
+    "id": "mag:benedictus-xv/inter-americae-1920",
     "title": "Inter Americae",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-06-14",
     "source": {
@@ -2844,11 +2844,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/inter-suebiae-1920",
+    "id": "mag:benedictus-xv/inter-suebiae-1920",
     "title": "Inter Suebiae",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-06-14",
     "source": {
@@ -2863,11 +2863,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/praestantiores-inter-1920",
+    "id": "mag:benedictus-xv/praestantiores-inter-1920",
     "title": "Praestantiores inter. Ecclesia curialis sanctae Mariae Magdalenae in oppido Vezelay, dioecesis Senonensis, titulo basilicae minoris decoratur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-06-28",
     "source": {
@@ -2885,11 +2885,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-primum-1920",
+    "id": "mag:benedictus-xv/cum-primum-1920",
     "title": "Cum primum. De Maronitarum in Urbe collegio re-Oct. stituendo",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-07-10",
     "source": {
@@ -2910,11 +2910,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/romanos-pontifices-1920",
+    "id": "mag:benedictus-xv/romanos-pontifices-1920",
     "title": "Romanos Pontifices. Venetiarum. Erectio capituli ad honorem in ecclesia Ss. Martyrum Donati et",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-07-10",
     "source": {
@@ -2935,11 +2935,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quod-inclytus-1920",
+    "id": "mag:benedictus-xv/quod-inclytus-1920",
     "title": "Quod inclytus. Templum Carmelitarum, beatae Mariae Virgini de Monte Carmelo sacrum, in urbe Recifensi, e Statu Pernambuco, in Brasilia, titulo ac privilegiis basilicae minoris decoratur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-07-16",
     "source": {
@@ -2957,11 +2957,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/titulum-sancti-1920",
+    "id": "mag:benedictus-xv/titulum-sancti-1920",
     "title": "Titulum sancti",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-07-20",
     "source": {
@@ -2982,11 +2982,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/bonum-sane-1920",
+    "id": "mag:benedictus-xv/bonum-sane-1920",
     "title": "Bonum Sane, sulla devozione a San Giuseppe da mezzo secolo Patrono della Chiesa cattolica",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-07-25",
     "source": {
@@ -3011,11 +3011,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/inter-officia-1920",
+    "id": "mag:benedictus-xv/inter-officia-1920",
     "title": "Inter officia. Erectio novae parochiae sub titulo beatae Mariae Virginis Boni Consilii, in loco « Quatrarium », vulgo «il Quadraro », nuncupato",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-07-26",
     "source": {
@@ -3036,11 +3036,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/tot-inter-1920",
+    "id": "mag:benedictus-xv/tot-inter-1920",
     "title": "Tot inter",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-08-05",
     "source": {
@@ -3055,11 +3055,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xv/christiani-gregis-sollicitudo-1920",
+    "id": "mag:benedictus-xv/christiani-gregis-sollicitudo-1920",
     "title": "Christiani gregis sollicitudo. Praefectura Apostolica Novae Guineae Hollandiae in Vicariatum Apostolicum erigitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-08-29",
     "source": {
@@ -3077,11 +3077,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-in-honorem-1920",
+    "id": "mag:benedictus-xv/cum-in-honorem-1920",
     "title": "Cum in honorem",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-09-15",
     "source": {
@@ -3102,11 +3102,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/spiritus-paraclitus-1920",
+    "id": "mag:benedictus-xv/spiritus-paraclitus-1920",
     "title": "Spiritus Paraclitus",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-09-15",
     "source": {
@@ -3130,11 +3130,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quod-nobis-1920",
+    "id": "mag:benedictus-xv/quod-nobis-1920",
     "title": "Quod nobis",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-09-25",
     "source": {
@@ -3161,11 +3161,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ecclesiae-universae-regimen-1920",
+    "id": "mag:benedictus-xv/ecclesiae-universae-regimen-1920",
     "title": "Ecclesiae universae regimen. Acrensis et Puruensis. Erectio Praelaturae Nullius",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-10-04",
     "source": {
@@ -3186,11 +3186,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/principi-apostolorum-petro-1920",
+    "id": "mag:benedictus-xv/principi-apostolorum-petro-1920",
     "title": "Principi Apostolorum Petro",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-10-05",
     "source": {
@@ -3213,11 +3213,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quae-catholico-nomini-1920",
+    "id": "mag:benedictus-xv/quae-catholico-nomini-1920",
     "title": "Quae catholico nomini. Erigitur Delegatio Apostolica in Albania",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-11-12",
     "source": {
@@ -3235,11 +3235,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/neminem-latet-1920",
+    "id": "mag:benedictus-xv/neminem-latet-1920",
     "title": "Neminem latet. Florentinum templum « S. Maria No-' velia » ad dignitatem basilicae minoris evehitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-11-13",
     "source": {
@@ -3257,11 +3257,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/annus-iam-plenus-1920",
+    "id": "mag:benedictus-xv/annus-iam-plenus-1920",
     "title": "Annus Iam Plenus",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-12-01",
     "source": {
@@ -3284,11 +3284,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/dilectus-filius-1920",
+    "id": "mag:benedictus-xv/dilectus-filius-1920",
     "title": "Dilectus filius. Ecclesia beatae Mariae Virginis de Mercede sub titulo « Libératricis a terraemotu » in Civitate Quitensi erigitur in basilicam minorem",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-12-02",
     "source": {
@@ -3306,11 +3306,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/christi-domini-1920",
+    "id": "mag:benedictus-xv/christi-domini-1920",
     "title": "Christi Domini. Divisionis et creationis novae dioecesis Lodzensis .......",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-12-10",
     "source": {
@@ -3331,11 +3331,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/venerabilis-frater-1920",
+    "id": "mag:benedictus-xv/venerabilis-frater-1920",
     "title": "Venerabilis, frater. Ecclesia Ssmi Cordis Iesu in civitate Adamantina titulo et privilegiis basilicae minoris honestatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-12-10",
     "source": {
@@ -3353,11 +3353,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-ex-parte-1920",
+    "id": "mag:benedictus-xv/cum-ex-parte-1920",
     "title": "Cum ex parte. Sanctuarium beatae Mariae Virginis vulgo « dei Pilastrello » in abbatiam Ordinis Olivetani erigitur et primus abbas in persona R. D. Caelestia Mariae Colombo nominatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1920-12-15",
     "source": {
@@ -3375,11 +3375,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/sacra-propediem-1921",
+    "id": "mag:benedictus-xv/sacra-propediem-1921",
     "title": "Sacra Propediem",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-01-06",
     "source": {
@@ -3401,11 +3401,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ad-perennandam-memoriam-1921",
+    "id": "mag:benedictus-xv/ad-perennandam-memoriam-1921",
     "title": "Ad perennandam memoriam. Ecclesia Nativitatis beatae Mariae Virginis in civitate Senglea, insulae Melitensis, in basilicam minorem erigitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-01-13",
     "source": {
@@ -3423,11 +3423,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/constat-apprime-1921-01-25",
+    "id": "mag:benedictus-xv/constat-apprime-1921-01-25",
     "title": "Constat apprime. Ecclesia sancti Ignatii Lojolaei in oppido Azpeitia, in Hispania, titulo et privilegiis basilicae minoris augetur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-01-25",
     "source": {
@@ -3445,11 +3445,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/pastoralis-sollicitudo-1921",
+    "id": "mag:benedictus-xv/pastoralis-sollicitudo-1921",
     "title": "Pastoralis sollicitudo. Dismembrationis et erectionis dioecesis Bellohorizontinae",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-02-11",
     "source": {
@@ -3470,11 +3470,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/pia-societas-1921",
+    "id": "mag:benedictus-xv/pia-societas-1921",
     "title": "Pia Societas. Ecclesia parochialis Sacratissimi Cordis Iesu ad Castrum Praetorium in Urbe titulo et privilegiis basilicae minoris decoratur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-02-11",
     "source": {
@@ -3492,11 +3492,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/praedecessorum-nostrorum-1921",
+    "id": "mag:benedictus-xv/praedecessorum-nostrorum-1921",
     "title": "Praedecessorum nostrorum. Erectionis novae provinciae ecclesiasticae S. Iosephi Costaricensis, novae dioecesis Alajuelensis, novique vicariatus apostolici Limonensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-02-16",
     "source": {
@@ -3517,11 +3517,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/in-sublimi-1921",
+    "id": "mag:benedictus-xv/in-sublimi-1921",
     "title": "In sublimi. Nova Praefectura Apostolica a S. Gabriele a Virgine Perdolente de Marañon, erigitur.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-02-27",
     "source": {
@@ -3539,11 +3539,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/sedis-apostolicae-1921",
+    "id": "mag:benedictus-xv/sedis-apostolicae-1921",
     "title": "Sedis Apostolicae. Dismembrationis et aggregationis oppidi « Vallecorsa »",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-03-21",
     "source": {
@@ -3564,11 +3564,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/constat-apprime-1921-04-16",
+    "id": "mag:benedictus-xv/constat-apprime-1921-04-16",
     "title": "Constat apprime. Indulgentia plenaria toties quoties in sacello Portiunculae prope Asisium lucranda ad omnes et singulos anni dies extenditur ....",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-04-16",
     "source": {
@@ -3586,11 +3586,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/romanorum-pontificum-1921",
+    "id": "mag:benedictus-xv/romanorum-pontificum-1921",
     "title": "Romanorum Pontificum. Unio Apostolica sacerdotum Parisiis instituta in Primariam erigitur seu confirmatur, atque indulgentiis et gratiis spiritualibus ditatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-04-17",
     "source": {
@@ -3608,11 +3608,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/anno-domini-1921",
+    "id": "mag:benedictus-xv/anno-domini-1921",
     "title": "Anno Domini. Sanctuarium beatae Mariae Virginis de Misericordia in dioecesi Maceratensi titulo ac privilegiis basilicae minoris honestatur ....",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-04-21",
     "source": {
@@ -3630,11 +3630,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cathedralis-ecclesiae-1921",
+    "id": "mag:benedictus-xv/cathedralis-ecclesiae-1921",
     "title": "Cathedralis ecclesiae. Cathedrale templum Samogitiense titulo ac privilegiis basilicae minoris donatur.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-04-21",
     "source": {
@@ -3652,11 +3652,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/in-praeclara-summorum-1921",
+    "id": "mag:benedictus-xv/in-praeclara-summorum-1921",
     "title": "In Praeclara Summorum, Lettera Enciclica in occasione del VI centenario della morte di Dante Alighieri",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-04-30",
     "source": {
@@ -3680,11 +3680,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/eximia-benedictini-ordinis-1921",
+    "id": "mag:benedictus-xv/eximia-benedictini-ordinis-1921",
     "title": "Eximia Benedictini Ordinis. Dismembrationis et erectionis in abbatiam nullius S. Petri de Muenster.",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-05-06",
     "source": {
@@ -3705,11 +3705,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/cum-in-archidioecesi-1921",
+    "id": "mag:benedictus-xv/cum-in-archidioecesi-1921",
     "title": "Cum in archidioecesi. Erigitur nova Praefectura Apostolica « de Tierradentro », in Columbia, parte territorii distracta ex archidioecesi Popayanensi",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-05-13",
     "source": {
@@ -3727,11 +3727,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/romani-pontifices-1921",
+    "id": "mag:benedictus-xv/romani-pontifices-1921",
     "title": "Romani Pontifices. Praelatura nullius de Rio Branco abbatiae Beatae Mariae Virginis de Monteserrato Fluminis Ianuarii aggregatur",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-05-13",
     "source": {
@@ -3752,11 +3752,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/constat-nobis-1921",
+    "id": "mag:benedictus-xv/constat-nobis-1921",
     "title": "Constat nobis. Metropolitanum templum Limanum ad basilicae minoris dignitatem promovetur.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-05-16",
     "source": {
@@ -3774,11 +3774,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/inter-sacras-aedes-1921",
+    "id": "mag:benedictus-xv/inter-sacras-aedes-1921",
     "title": "Inter sacras aedes. Titulus basilicae minoris confertur archipresbyterali et collegiatae ecclesiae sancti Stephani civitatis Lavaniensis, in dioecesi Clavarensi",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-05-16",
     "source": {
@@ -3796,11 +3796,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/sodalitatem-1921",
+    "id": "mag:benedictus-xv/sodalitatem-1921",
     "title": "Sodalitatem. Sodalibus nostrae Dominae a bona morte quandam recitantibus preculam et sacrum litandum curantibus ad gratiam pii obitus sibi aliisve impetrandam, indulgentiae plenariae et partiales conceduntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-05-31",
     "source": {
@@ -3818,11 +3818,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/quo-maiori-1921",
+    "id": "mag:benedictus-xv/quo-maiori-1921",
     "title": "Quo maiori. Erectionis Capituli metropolitani Montis videi",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-06-17",
     "source": {
@@ -3843,11 +3843,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/pro-benedictione-1921",
+    "id": "mag:benedictus-xv/pro-benedictione-1921",
     "title": "Pro benedictione. Generale seu commune mandatum apostolicum fit semel pro semper locorum Ordinariis pro benedictione Abbatum Ordinis Sancti Benedicti.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-06-19",
     "source": {
@@ -3865,11 +3865,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/sollicitudo-omnium-1921",
+    "id": "mag:benedictus-xv/sollicitudo-omnium-1921",
     "title": "Sollicitudo omnium. Suppressis Vicariatu Apostolico Saxoniae et Praefectura Apostolica Lusatiae, eorum territorio restituitur dioecesis Misnensis ....",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-06-24",
     "source": {
@@ -3890,11 +3890,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/fausto-appetente-die-1921",
+    "id": "mag:benedictus-xv/fausto-appetente-die-1921",
     "title": "Fausto Appetente Die",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-06-29",
     "source": {
@@ -3917,11 +3917,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ecclesiae-universae-1921",
+    "id": "mag:benedictus-xv/ecclesiae-universae-1921",
     "title": "Ecclesiae universae. Dismembrato territorio ex archidioecesi Coloniensi, creatur dioecesis Eupensis et Malmediensis, ac aeque principaliter unitur dioecesi Leodiensi",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-07-30",
     "source": {
@@ -3942,11 +3942,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/nihil-magis-acceptum-1921",
+    "id": "mag:benedictus-xv/nihil-magis-acceptum-1921",
     "title": "Nihil magis acceptum. Erigitur in Primariam Associatio a ter repetita angelica salutatione vulgo «Œuvre de propagande des trois Ave Maria », Blesii instituta, cum facultate aggregandi ubique terrarum, additis indulgentiis ac privilegiis",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-07-30",
     "source": {
@@ -3964,11 +3964,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ampla-ac-pervetusta-1921",
+    "id": "mag:benedictus-xv/ampla-ac-pervetusta-1921",
     "title": "Ampla ac pervetusta. Titulus basilicae minoris confertur ecclesiae seu sanctuario Annunciationis B. M. V. oppidi « Follina », dioecesis Cenetensis",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-08-10",
     "source": {
@@ -3986,11 +3986,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/beatus-franciscus-1921",
+    "id": "mag:benedictus-xv/beatus-franciscus-1921",
     "title": "Beatus Franciscus. Sanctuarium B. M. V. in caelos assumptae, in Monte Alverna, O. F. M., dignitate ac titulo basilicae minoris cohonestatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-08-10",
     "source": {
@@ -4008,11 +4008,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/ad-christifidelium-bonum-1921",
+    "id": "mag:benedictus-xv/ad-christifidelium-bonum-1921",
     "title": "Ad christifidelium bonum",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-09-30",
     "source": {
@@ -4036,11 +4036,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/constat-apprime-1921-10-20",
+    "id": "mag:benedictus-xv/constat-apprime-1921-10-20",
     "title": "Constat apprime. Ecclesia Nostrae Dominae a miraculis in civitate Mauriac, dioecesis Sancti Fiori, exstans, ad titulum et dignitatem basilicae minoris evehitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-10-20",
     "source": {
@@ -4058,11 +4058,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/curavit-exponendum-1921",
+    "id": "mag:benedictus-xv/curavit-exponendum-1921",
     "title": "Curavit exponendum. Facultas perpetua benedictionem abbatialem reliquis Congregationis Hungaricae O. S. B. Abbatibus conferendi conceditur Archiabbati pro tempore nullius Sancti Martini de Sacro Monte Pannoniae",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-12-13",
     "source": {
@@ -4080,11 +4080,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/antiquius-nijiil-1921",
+    "id": "mag:benedictus-xv/antiquius-nijiil-1921",
     "title": "Antiquius nijiil. Facultas perpetua regendi et admia nistrandi Seminari a conceditur Societati Presbyterorum a Sancto Sulpitio",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-12-15",
     "source": {
@@ -4102,11 +4102,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/befert-ad-nos-1921",
+    "id": "mag:benedictus-xv/befert-ad-nos-1921",
     "title": "Befert ad Nos. Indulgentiis augetur pium Sodalitium Sanctae Unionis Eucharisticae reparatricis in civitate Mediolanensi -",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-12-15",
     "source": {
@@ -4124,11 +4124,11 @@
     }
   },
   {
-    "id": "mag:benedict-xv/in-cantabris-montibus-1921",
+    "id": "mag:benedictus-xv/in-cantabris-montibus-1921",
     "title": "In Cantabris montibus. Sanctuarium B. M. V. de Aránzazu, dioecesis Victoriensis, titulo ac dignitate Basilicae minoris cohonestatur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xv",
+    "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
     "date": "1921-12-15",
     "source": {

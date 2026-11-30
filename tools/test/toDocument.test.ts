@@ -52,7 +52,7 @@ describe('toDocument', () => {
     expect(d.genre).toBe('apostolic-letter');
     expect(d.characteristics).toEqual(['motu-proprio']);
     expect(d.sourceGenreLabel).toBe('motu_proprio');
-    expect(d.id).toBe('mag:benedict-xvi/summorum-pontificum-2007');
+    expect(d.id).toBe('mag:benedictus-xvi/summorum-pontificum-2007');
   });
 
   it('adds the motu-proprio characteristic when the second shelf was motu_proprio (#10)', () => {
@@ -115,7 +115,7 @@ describe('toDocument', () => {
         title: 'Radiomessaggio nella Solennità di Pasqua,', incipit: null, date: '1960-04-17',
         sourceGenreLabel: 'messages/urbi_et_orbi', shelf: 'messages/urbi_et_orbi', pageSlug: 'john-xxiii',
       }), '2026-09-12');
-      expect(d.id).toBe('mag:john-xxiii/urbi-et-orbi-easter-1960');
+      expect(d.id).toBe('mag:ioannes-xxiii/urbi-et-orbi-easter-1960');
       expect(d.genre).toBe('urbi-et-orbi');
       expect(d.actKind).toBe('liturgical');
       expect(d.series).toEqual({ id: 'urbi-et-orbi-easter', year: 1960 });
@@ -128,7 +128,7 @@ describe('toDocument', () => {
         date: '1960-12-22', sourceGenreLabel: 'messages/urbi_et_orbi', shelf: 'messages/urbi_et_orbi',
         pageSlug: 'john-xxiii',
       }), '2026-09-12');
-      expect(d.id).toBe('mag:john-xxiii/message-1960-12-22');
+      expect(d.id).toBe('mag:ioannes-xxiii/message-1960-12-22');
       expect(d.genre).toBe('message');
       expect(d.actKind).toBeUndefined();
       expect(d.medium).toBe('radio');
@@ -207,11 +207,11 @@ describe('toDocument', () => {
   });
 
   it('records Paul VI as the promulgator of every Vatican II document', () => {
-    expect(toDocument(conciliarItem({}), '2026-09-08').promulgatedBy).toBe('rp:paul-vi');
+    expect(toDocument(conciliarItem({}), '2026-09-08').promulgatedBy).toBe('rp:paulus-vi');
     expect(toDocument(conciliarItem({
       title: 'Inter Mirifica', incipit: 'Inter Mirifica', date: '1963-12-04',
       sourceGenreLabel: 'Decreto',
-    }), '2026-09-08').promulgatedBy).toBe('rp:paul-vi');
+    }), '2026-09-08').promulgatedBy).toBe('rp:paulus-vi');
   });
 
   it('maps a conciliar decree to the decree genre', () => {
@@ -329,7 +329,7 @@ describe('toDocument on the Messaggi series shelves (messages spec §5.2)', () =
 
   it('mints a Peace message by occasion: series id, year and ordinal from the title, id from those', () => {
     const d = toDocument(msg({}), '2026-09-12');
-    expect(d.id).toBe('mag:francis-i/world-day-of-peace-2025');
+    expect(d.id).toBe('mag:franciscus-i/world-day-of-peace-2025');
     expect(d.idStatus).toBe('minted');
     expect(d.genre).toBe('message');
     expect(d.series).toEqual({ id: 'world-day-of-peace', year: 2025, ordinal: 58 });
@@ -347,7 +347,7 @@ describe('toDocument on the Messaggi series shelves (messages spec §5.2)', () =
       title: 'Quaresima 2015: Rinfrancate i vostri cuori (Gc 5,8)', date: '2014-10-04',
       sourceGenreLabel: 'messages/lent', shelf: 'messages/lent',
     }), '2026-09-12');
-    expect(d.id).toBe('mag:francis-i/lent-2015');
+    expect(d.id).toBe('mag:franciscus-i/lent-2015');
     expect(d.series).toEqual({ id: 'lent', year: 2015 });
   });
 
@@ -371,7 +371,7 @@ describe('toDocument on the Messaggi series shelves (messages spec §5.2)', () =
     expect(leo.series!.id).toBe('world-mission-day');
     expect(francis.series!.id).toBe('world-mission-day');
     expect(leo.id).toBe('mag:leo-xiv/world-mission-day-2025');
-    expect(francis.id).toBe('mag:francis-i/world-mission-day-2025');
+    expect(francis.id).toBe('mag:franciscus-i/world-mission-day-2025');
     expect(leo.sourceGenreLabel).toBe('messages/mission');
   });
 
@@ -419,7 +419,7 @@ describe('toDocument on the Messaggi series shelves (messages spec §5.2)', () =
       sourceGenreLabel: 'messages/sick', shelf: 'messages/sick',
       url: 'https://www.vatican.va/content/paul-vi/it/messages/sick/documents/hf_p-vi_mes_19750916_world-day-of-the-sick-1975.html',
     }), '2026-09-12');
-    expect(d.id).toBe('mag:paul-vi/message-1975-09-16');
+    expect(d.id).toBe('mag:paulus-vi/message-1975-09-16');
     expect(d.idStatus).toBe('provisional');
     expect(d.genre).toBe('message');
     expect(d.series).toBeUndefined();
@@ -433,7 +433,7 @@ describe('toDocument on the Messaggi series shelves (messages spec §5.2)', () =
       url: 'https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/20250201-omelia-presentazione-del-signore.html',
     }), '2026-09-12');
     expect(d.genre).toBe('homily');
-    expect(d.id).toBe('mag:francis-i/world-day-for-consecrated-life-2025');
+    expect(d.id).toBe('mag:franciscus-i/world-day-for-consecrated-life-2025');
     expect(d.series).toEqual({ id: 'world-day-for-consecrated-life', year: 2025, ordinal: 29 });
     expect(d.sourceGenreLabel).toBe('messages/consecrated_life');
   });
@@ -453,7 +453,7 @@ describe('toDocument on the Urbi et Orbi shelf (messages spec §2.4, §3.2.7)', 
 
   it('files a 25 December item in the Christmas series, minted and liturgical', () => {
     const d = toDocument(urbi({}), '2026-09-12');
-    expect(d.id).toBe('mag:francis-i/urbi-et-orbi-christmas-2024');
+    expect(d.id).toBe('mag:franciscus-i/urbi-et-orbi-christmas-2024');
     expect(d.idStatus).toBe('minted');
     expect(d.genre).toBe('urbi-et-orbi');
     expect(d.actKind).toBe('liturgical');
@@ -463,7 +463,7 @@ describe('toDocument on the Urbi et Orbi shelf (messages spec §2.4, §3.2.7)', 
 
   it('files an Easter Sunday item in the Easter series by the computus, whatever the title says', () => {
     const d = toDocument(urbi({ title: 'Messaggio Urbi et Orbi - 1975', date: '2005-03-27', pageSlug: 'john-paul-ii' }), '2026-09-12');
-    expect(d.id).toBe('mag:john-paul-ii/urbi-et-orbi-easter-2005');
+    expect(d.id).toBe('mag:ioannes-paulus-ii/urbi-et-orbi-easter-2005');
     expect(d.series).toEqual({ id: 'urbi-et-orbi-easter', year: 2005 });
     expect(d.actKind).toBe('liturgical');
   });
@@ -472,7 +472,7 @@ describe('toDocument on the Urbi et Orbi shelf (messages spec §2.4, §3.2.7)', 
     const d = toDocument(urbi({
       title: '"Urbi et Orbi" - Momento straordinario di preghiera presieduto dal Santo Padre', date: '2020-03-27',
     }), '2026-09-12');
-    expect(d.id).toBe('mag:francis-i/urbi-et-orbi-2020-03-27');
+    expect(d.id).toBe('mag:franciscus-i/urbi-et-orbi-2020-03-27');
     expect(d.idStatus).toBe('provisional');
     expect(d.genre).toBe('urbi-et-orbi');
     expect(d.series).toBeUndefined();
@@ -486,7 +486,7 @@ describe('toDocument on the Urbi et Orbi shelf (messages spec §2.4, §3.2.7)', 
       title: 'Santo Natale', date: '1962-12-22', pageSlug: 'john-xxiii',
       sourceGenreLabel: 'messages/urbi_et_orbi', shelf: 'messages/urbi_et_orbi',
     }), '2026-09-12');
-    expect(d.id).toBe('mag:john-xxiii/urbi-et-orbi-christmas-1962');
+    expect(d.id).toBe('mag:ioannes-xxiii/urbi-et-orbi-christmas-1962');
     expect(d.idStatus).toBe('minted');
     expect(d.date).toBe('1962-12-22');
     expect(d.series).toEqual({ id: 'urbi-et-orbi-christmas', year: 1962 });
@@ -498,7 +498,7 @@ describe('toDocument on the Urbi et Orbi shelf (messages spec §2.4, §3.2.7)', 
       title: 'Radiomessaggio ai fedeli e ai popoli del mondo intero, 22 dicembre 1960', date: '1960-12-22',
       pageSlug: 'john-xxiii', sourceGenreLabel: 'messages/urbi_et_orbi', shelf: 'messages/urbi_et_orbi',
     }), '2026-09-12');
-    expect(d.id).toBe('mag:john-xxiii/message-1960-12-22');
+    expect(d.id).toBe('mag:ioannes-xxiii/message-1960-12-22');
     expect(d.idStatus).toBe('provisional');
     expect(d.genre).toBe('message');
     expect(d.series).toBeUndefined();
@@ -511,7 +511,7 @@ describe('toDocument on the Urbi et Orbi shelf (messages spec §2.4, §3.2.7)', 
       title: 'Urbi et Orbi - Pasqua 1978', date: '1978-03-26', pageSlug: 'paul-vi',
       sourceGenreLabel: 'messages/urbi_et_orbi', shelf: 'messages/urbi_et_orbi',
     }), '2026-09-12');
-    expect(d.id).toBe('mag:paul-vi/urbi-et-orbi-easter-1978');
+    expect(d.id).toBe('mag:paulus-vi/urbi-et-orbi-easter-1978');
     expect(d.sourceGenreLabel).toBe('messages/urbi_et_orbi');
   });
 });

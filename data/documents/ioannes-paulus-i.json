@@ -1,10 +1,10 @@
 [
   {
-    "id": "mag:john-paul-i/letter-1978-09-01",
+    "id": "mag:ioannes-paulus-i/letter-1978-09-01",
     "title": "Lettera al Card. Joseph Ratzinger, Legato Pontificio al Congresso Mariano dell'Ecuador",
     "idStatus": "provisional",
     "genre": "letter",
-    "issuerId": "rp:john-paul-i",
+    "issuerId": "rp:ioannes-paulus-i",
     "issuerType": "pope",
     "date": "1978-09-01",
     "source": {
@@ -28,11 +28,11 @@
     }
   },
   {
-    "id": "mag:john-paul-i/progredientibus-iam-1978",
+    "id": "mag:ioannes-paulus-i/progredientibus-iam-1978",
     "title": "Lettera Apostolica in occasione dell'elevazione del Santuario di Nostra Signora della Consolazione al titolo di Basilica Minore, Piacenza",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:john-paul-i",
+    "issuerId": "rp:ioannes-paulus-i",
     "issuerType": "pope",
     "date": "1978-09-01",
     "source": {
@@ -53,11 +53,11 @@
     }
   },
   {
-    "id": "mag:john-paul-i/propterea-maxime-1978",
+    "id": "mag:ioannes-paulus-i/propterea-maxime-1978",
     "title": "Lettera Apostolica in occasione della proclamazione di Nostra Signora del Buon Viaggio a patrona di Itabirito, Brasile",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:john-paul-i",
+    "issuerId": "rp:ioannes-paulus-i",
     "issuerType": "pope",
     "date": "1978-09-01",
     "source": {
@@ -78,11 +78,11 @@
     }
   },
   {
-    "id": "mag:john-paul-i/cum-probe-1978",
+    "id": "mag:ioannes-paulus-i/cum-probe-1978",
     "title": "Lettera Apostolica per la costituzione della Nunziatura Apostolica nelle Isole Fiji",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:john-paul-i",
+    "issuerId": "rp:ioannes-paulus-i",
     "issuerType": "pope",
     "date": "1978-09-12",
     "source": {
@@ -103,11 +103,11 @@
     }
   },
   {
-    "id": "mag:john-paul-i/letter-1978-09-17",
+    "id": "mag:ioannes-paulus-i/letter-1978-09-17",
     "title": "Lettera in occasione dell' 85° Katholikentag tedesco",
     "idStatus": "provisional",
     "genre": "letter",
-    "issuerId": "rp:john-paul-i",
+    "issuerId": "rp:ioannes-paulus-i",
     "issuerType": "pope",
     "date": "1978-09-17",
     "source": {
@@ -123,11 +123,11 @@
     "sourceGenreLabel": "letters"
   },
   {
-    "id": "mag:john-paul-i/letter-1978-09-20",
+    "id": "mag:ioannes-paulus-i/letter-1978-09-20",
     "title": "Lettera ai Vescovi della Conferenza Episcopale di Argentina e Cile",
     "idStatus": "provisional",
     "genre": "letter",
-    "issuerId": "rp:john-paul-i",
+    "issuerId": "rp:ioannes-paulus-i",
     "issuerType": "pope",
     "date": "1978-09-20",
     "source": {
@@ -148,11 +148,11 @@
     }
   },
   {
-    "id": "mag:john-paul-i/letter-1978-09-28",
+    "id": "mag:ioannes-paulus-i/letter-1978-09-28",
     "title": "Lettera a Mons. Hugo Aufderbeck nel VII centenario della Chiesa di S. Severo",
     "idStatus": "provisional",
     "genre": "letter",
-    "issuerId": "rp:john-paul-i",
+    "issuerId": "rp:ioannes-paulus-i",
     "issuerType": "pope",
     "date": "1978-09-28",
     "source": {

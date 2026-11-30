@@ -20,7 +20,7 @@
     "issuerId": {
       "type": "string",
       "pattern": "^(rp|oec):[a-z0-9-]+$",
-      "description": "Prefixed registry id of the concrete issuer, e.g. 'rp:john-paul-ii', 'oec:vatican-ii'."
+      "description": "Prefixed registry id of the concrete issuer, e.g. 'rp:ioannes-paulus-ii', 'oec:vatican-ii'."
     },
     "issuerType": {
       "enum": ["ecumenical-council", "pope", "bishop"],
