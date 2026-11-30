@@ -8,7 +8,7 @@ export const KNOWN_COUNCIL_IDS = new Set<string>(councils as string[]);
 export interface PopeSource {
   /** The vatican.va URL slug, e.g. 'benedictus-xiv'. Not the CRPDR id. */
   pageSlug: string;
-  /** The CRPDR id, e.g. 'rp:benedict-xiv'. */
+  /** The CRPDR id, e.g. 'rp:benedictus-xiv'. */
   issuerId: string;
   /** 'flat' pages carry one reverse-chronological list; 'shelf' pages carry per-genre indexes. */
   era: 'flat' | 'shelf';
@@ -30,7 +30,7 @@ export interface PopeSource {
 }
 
 export const POPES: readonly PopeSource[] = [
-  { pageSlug: 'benedictus-xiv', issuerId: 'rp:benedict-xiv', era: 'flat', shelves: [] },
+  { pageSlug: 'benedictus-xiv', issuerId: 'rp:benedictus-xiv', era: 'flat', shelves: [] },
   { pageSlug: 'pius-ix', issuerId: 'rp:pius-ix', era: 'flat', shelves: [] },
   {
     pageSlug: 'leo-xiii', issuerId: 'rp:leo-xiii', era: 'shelf',
@@ -76,7 +76,7 @@ export const POPES: readonly PopeSource[] = [
     ],
   },
   {
-    pageSlug: 'benedict-xv', issuerId: 'rp:benedict-xv', era: 'shelf',
+    pageSlug: 'benedict-xv', issuerId: 'rp:benedictus-xv', era: 'shelf',
     // Note the hyphen: Benedict XV is the only pope who spells this shelf
     // 'apost-constitutions' rather than 'apost_constitutions' (spec §2.5).
     // `letters` is year-partitioned here and so is out of scope (spec §2.7).
@@ -86,7 +86,7 @@ export const POPES: readonly PopeSource[] = [
     ],
   },
   {
-    pageSlug: 'john-xxiii', issuerId: 'rp:john-xxiii', era: 'shelf',
+    pageSlug: 'john-xxiii', issuerId: 'rp:ioannes-xxiii', era: 'shelf',
     // apost_constitutions and apost_letters are year-partitioned (1958-1963) and are
     // read through resolveShelfPages; the shelf list does not distinguish them. The
     // *Messaggi* page links `urbi_et_orbi` (spelled so here and for Paul VI; `urbi` from
@@ -97,7 +97,7 @@ export const POPES: readonly PopeSource[] = [
     ],
   },
   {
-    pageSlug: 'paul-vi', issuerId: 'rp:paul-vi', era: 'shelf',
+    pageSlug: 'paul-vi', issuerId: 'rp:paulus-vi', era: 'shelf',
     // `letters` and `speeches` are year-partitioned and out of scope (spec §2.7). The
     // remaining five aggregate pages carry every item directly, unlike John XXIII's
     // year-partitioned apost_constitutions/apost_letters. apost_constitutions (354) is
@@ -114,7 +114,7 @@ export const POPES: readonly PopeSource[] = [
     ],
   },
   {
-    pageSlug: 'john-paul-i', issuerId: 'rp:john-paul-i', era: 'shelf',
+    pageSlug: 'john-paul-i', issuerId: 'rp:ioannes-paulus-i', era: 'shelf',
     // The shortest pontificate (26 August - 28 September 1978, 33 days). Unlike Benedict
     // XV and Paul VI, this pope's `letters` shelf is an aggregate page carrying its own
     // four items directly (not year-partitioned), so it is in scope here (spec §2.7).
@@ -128,7 +128,7 @@ export const POPES: readonly PopeSource[] = [
     shelves: ['apost_letters', 'letters'],
   },
   {
-    pageSlug: 'john-paul-ii', issuerId: 'rp:john-paul-ii', era: 'shelf',
+    pageSlug: 'john-paul-ii', issuerId: 'rp:ioannes-paulus-ii', era: 'shelf',
     // The largest pontificate in scope (elected 16 October 1978). apost_letters is
     // year-partitioned across 1978-2005 and is read through resolveShelfPages; the shelf
     // list does not distinguish it from the five aggregate shelves. `books` and `jubilee`
@@ -149,7 +149,7 @@ export const POPES: readonly PopeSource[] = [
     ],
   },
   {
-    pageSlug: 'benedict-xvi', issuerId: 'rp:benedict-xvi', era: 'shelf',
+    pageSlug: 'benedict-xvi', issuerId: 'rp:benedictus-xvi', era: 'shelf',
     // Elected 19 April 2005. `elezione` is linked from the landing page but is not a
     // document shelf (spec §2.5). `letters` and `speeches` are year-partitioned and out of
     // scope (spec §2.7). apost_constitutions (126) is dominated by circumscription
@@ -166,7 +166,7 @@ export const POPES: readonly PopeSource[] = [
     ],
   },
   {
-    // The vatican.va slug is Italian ('francesco'); the CRPDR id is 'rp:francis-i'. Elected
+    // The vatican.va slug is Italian ('francesco'); the CRPDR id is 'rp:franciscus-i'. Elected
     // 13 March 2013. The first pontificate whose circumscription erections are tagged
     // textually rather than flagged for curation -- the heading itself states the act
     // ('Il Santo Padre ha eretto...', 'Il Santo Padre ha istituito...'), so `francesco` sits
@@ -176,7 +176,7 @@ export const POPES: readonly PopeSource[] = [
     // in forma di «Motu Proprio»" and are filed on both shelves, so pass 1's same-incipit/
     // same-date merge does real work here. Fourteen *Messaggi* series sub-shelves plus
     // `urbi`; four of them (poveri, nonni, bambini, cura-creato) are this pontificate's own.
-    pageSlug: 'francesco', issuerId: 'rp:francis-i', era: 'shelf',
+    pageSlug: 'francesco', issuerId: 'rp:franciscus-i', era: 'shelf',
     shelves: [
       'apost_constitutions', 'apost_exhortations', 'apost_letters',
       'bulls', 'encyclicals', 'motu_proprio',

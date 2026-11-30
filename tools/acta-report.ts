@@ -36,7 +36,7 @@ const allDocs = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
 const docs = allDocs.filter((d) => !isActaShelf(d.source?.shelf));
 /** The records the harvest created from the index, as the data carries them. */
 const bornInDataAll = allDocs.filter((d) => isActaShelf(d.source?.shelf));
-const francis = docs.filter((d) => d.issuerId === 'rp:francis-i');
+const francis = docs.filter((d) => d.issuerId === 'rp:franciscus-i');
 const { parsed: parsedAll, missing: missingAll } = loadActaIndexes();
 const allEntries = [...parsedAll.values()].flatMap((p) => p.entries);
 const resultAll = matchActa(allEntries, docs);
@@ -96,7 +96,7 @@ const READINGS: Readonly<Record<string, string>> = {
   // Phase 1 carried three more rows here -- De concordia inter Codices, Vultum Dei
   // quaerere, Episcopalis communio -- which now match: the first two by a curated index
   // correction (curation.ts), the third by the parser's day-less-date fix.
-  '2017:697': '**shelf gap**: a second act with this incipit (the Myanmar nunciature, 4 May 2017); the shelf\'s *Quo firmiores* of 1 May 2013 (`mag:francis-i/quo-firmiores-2013`) erects the South Sudan nunciature, a different act -- held by the guard (§9, same incipit elsewhere) for the owner to release',
+  '2017:697': '**shelf gap**: a second act with this incipit (the Myanmar nunciature, 4 May 2017); the shelf\'s *Quo firmiores* of 1 May 2013 (`mag:franciscus-i/quo-firmiores-2013`) erects the South Sudan nunciature, a different act -- held by the guard (§9, same incipit elsewhere) for the owner to release',
 };
 
 /** Francis documents whose printed incipit slugs equal to the entry's, on any date. */

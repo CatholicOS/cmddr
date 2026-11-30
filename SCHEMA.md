@@ -23,7 +23,7 @@ assessed per statement, exactly as anywhere else.
 
 ## Controlled vocabularies
 
-**`issuerType`** (role/capacity) — `ecumenical-council` · `pope` · `bishop`. Used by `document.issuerType` (the role that issued it) and by `genre.issuerTypes` (the roles that may issue the genre). The issuer's *identity* (e.g. `rp:john-paul-ii`) is carried separately in `document.issuerId`. When a pope promulgates a document issued by another authority — chiefly a conciliar constitution — the promulgating pope is recorded in the optional `document.promulgatedBy` (e.g. `rp:paul-vi`), which does not change `issuerType`.
+**`issuerType`** (role/capacity) — `ecumenical-council` · `pope` · `bishop`. Used by `document.issuerType` (the role that issued it) and by `genre.issuerTypes` (the roles that may issue the genre). The issuer's *identity* (e.g. `rp:ioannes-paulus-ii`) is carried separately in `document.issuerId`. When a pope promulgates a document issued by another authority — chiefly a conciliar constitution — the promulgating pope is recorded in the optional `document.promulgatedBy` (e.g. `rp:paulus-vi`), which does not change `issuerType`.
 
 **`scope`** — `universal` · `local`. Juridical reach of the act (whom it binds), not its addressee: *Ordinatio Sacerdotalis* is addressed to the bishops and universal in scope, while the *Letter to Artists* is addressed to everyone and binds no one. `document.scope` overrides `genre.defaultScope`; an omitted `scope` is not materialised — it means the genre default applies, and the harvester never writes one because vatican.va gives it no evidence for it. For an `apostolic-letter`, whose genre spans universal teaching and local governance, it is expected to be set per document rather than inherited. A non-juridical scope is **not representable**: the vocabulary allows only `universal` and `local`, so the *Letter to Artists* currently inherits `letter`'s default and reads as `local`. That is a known limitation of the model, not a claim about the document; representing it, recording the addressee, and a possible `regional` value are all deferred to [#4](https://github.com/CatholicOS/cmddr/issues/4).
 
@@ -76,7 +76,7 @@ assessed per statement, exactly as anywhere else.
 
 An assessment is keyed to a passage by `document` + `section`:
 
-- `id` = `{document.id}#{section}` (e.g. `mag:john-paul-ii/evangelium-vitae-1995#62`).
+- `id` = `{document.id}#{section}` (e.g. `mag:ioannes-paulus-ii/evangelium-vitae-1995#62`).
 - `document` = the parent Document `id` (foreign key).
 - `section` = the citation unit *as the document itself numbers it* (paragraph number, canon number,
   chapter+number). Store it as a string so ranges (`57-66`) and non-numeric units (`can.9`) are
@@ -96,17 +96,17 @@ constitution is `mag:vatican-ii/gaudium-et-spes-1965`, with the promulgating pop
 issued two encyclicals titled *Ubi Primum*, in 1847 and 1849), and a discriminator added only on
 collision would force existing identifiers to change. A document in an annual series is keyed by
 its occasion rather than its first words — the **series form** `mag:{issuer}/{series-id}-{occasion-year}`
-(`mag:francis-i/world-day-of-peace-2025`, `mag:john-paul-ii/urbi-et-orbi-easter-2005`), minted, with
+(`mag:franciscus-i/world-day-of-peace-2025`, `mag:ioannes-paulus-ii/urbi-et-orbi-easter-2005`), minted, with
 `series.id` as the slug and `series.year` as the year; the signing date routinely falls in the year
 before the occasion, which is why the id does not carry the year of `date`. Documents with no
 conventional incipit and no series take a `provisional` id of the form
 `mag:{issuer}/{genre-slug}-{YYYY}-{MM}-{DD}[-{n}]` (an Urbi et Orbi dated neither 25 December nor
-Easter Sunday: `mag:francis-i/urbi-et-orbi-2020-03-27`), marked by `idStatus`. An incipit read from
-the *Acta Apostolicae Sedis* index mints **exactly as a shelf incipit does** — `mag:francis-i/ius-nativum-2023`
+Easter Sunday: `mag:franciscus-i/urbi-et-orbi-2020-03-27`), marked by `idStatus`. An incipit read from
+the *Acta Apostolicae Sedis* index mints **exactly as a shelf incipit does** — `mag:franciscus-i/ius-nativum-2023`
 whether the act was read on vatican.va or in AAS 115 (2023) 263 — with the same collision rule (two
 beatification letters of one year sharing an incipit both take the full date:
-`mag:francis-i/venite-benedicti-2013-04-07`, `…-2013-11-10`) and the same provisional form where the
-index names a constitution by its toponym alone (`mag:francis-i/papal-bull-2022-12-14`); two acts of one
+`mag:franciscus-i/venite-benedicti-2013-04-07`, `…-2013-11-10`) and the same provisional form where the
+index names a constitution by its toponym alone (`mag:franciscus-i/papal-bull-2022-12-14`); two acts of one
 date with one incipit, which no form of the id tells apart, are held rather than minted. Full rules are in
 [the identifiers spec](docs/superpowers/specs/2026-09-07-document-registry-identifiers-design.md)
 and, for the series form, [the messages spec](docs/superpowers/specs/2026-09-12-messages-harvest-design.md).
@@ -200,13 +200,13 @@ to refuse.
 }
 ```
 
-**Document** (`mag:john-paul-ii/evangelium-vitae-1995`)
+**Document** (`mag:ioannes-paulus-ii/evangelium-vitae-1995`)
 ```json
 {
-  "id": "mag:john-paul-ii/evangelium-vitae-1995",
+  "id": "mag:ioannes-paulus-ii/evangelium-vitae-1995",
   "title": "Evangelium Vitae",
   "genre": "encyclical",
-  "issuerId": "rp:john-paul-ii",
+  "issuerId": "rp:ioannes-paulus-ii",
   "issuerType": "pope",
   "date": "1995-03-25",
   "scope": "universal",
@@ -217,11 +217,11 @@ to refuse.
 }
 ```
 
-**Assessment** (`mag:john-paul-ii/evangelium-vitae-1995#62`)
+**Assessment** (`mag:ioannes-paulus-ii/evangelium-vitae-1995#62`)
 ```json
 {
-  "id": "mag:john-paul-ii/evangelium-vitae-1995#62",
-  "document": "mag:john-paul-ii/evangelium-vitae-1995",
+  "id": "mag:ioannes-paulus-ii/evangelium-vitae-1995#62",
+  "document": "mag:ioannes-paulus-ii/evangelium-vitae-1995",
   "section": "62",
   "topic": "The direct abortion of an innocent human being is gravely immoral.",
   "register": "ordinary-universal",

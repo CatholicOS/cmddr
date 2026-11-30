@@ -45,7 +45,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + '…/motu_proprio/documents/papa-francesco-motu-proprio_20160531_de-concordia-inter-codices.html, '
       + 'read 2026-09-12) -- 31 May 2016, the fourth year of a pontificate begun 13 March 2013. '
       + 'The index prints `Mart.` for `Maii`; the shelf record is '
-      + '`mag:francis-i/de-concordia-inter-codices-2016`, dated 2016-05-31.',
+      + '`mag:franciscus-i/de-concordia-inter-codices-2016`, dated 2016-05-31.',
   },
   '2016:835': {
     printed: '2016-07-29',
@@ -57,7 +57,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + '…/apost_constitutions/documents/papa-francesco_costituzione-ap_20160629_vultum-dei-quaerere.html, '
       + 'read 2026-09-12) -- 29 June 2016. The index enters it after the constitution of 20 '
       + 'July 2016 (*Brasiliensium fidelium*) with a ditto month, so it reads 29 July; the '
-      + 'shelf record is `mag:francis-i/vultum-dei-quaerere-2016`, dated 2016-06-29.',
+      + 'shelf record is `mag:franciscus-i/vultum-dei-quaerere-2016`, dated 2016-06-29.',
   },
   // Phase 2b-ii-a (AAS 24-49): dates the OCR of the volumes' text layer misread inside
   // the century, which the parser never repairs (index.ts: AAS 41 prints `1919` for 1948
@@ -423,7 +423,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
     evidence: "The letter's own dating formula reads 'Datum Romae, apud S. Petrum, in festo S. Caroli Borromaei, die iv mensis Novembris anno "
       + "MDCCCCLXIII, Pontificatus Nostri primo' (AAS 55 (1963) 995, PDF page 995 of AAS-55-1963-ocr.pdf, read 2026-09-13; the act opens at p. 979 "
       + "under 'EPISTULA APOSTOLICA' with 'Summi Dei Verbum, lux vera quae illuminat omnem hominem') -- 4 November 1963, the first year of a "
-      + 'pontificate begun 21 June 1963. The OCR reads the year as `196S`; the shelf record is `mag:paul-vi/summi-dei-verbum-1963`, dated 1963-11-04.',
+      + 'pontificate begun 21 June 1963. The OCR reads the year as `196S`; the shelf record is `mag:paulus-vi/summi-dei-verbum-1963`, dated 1963-11-04.',
   },
   '1963:729': {
     printed: '????-09-14',
@@ -445,7 +445,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + "anno MDCCCCLXVII, Pontificatus Nostri quarto' (AAS 59 (1967) 299, PDF page 299 of AAS-59-1967-ocr.pdf, read 2026-09-13; the act opens at "
       + "p. 257, the first page of the fascicle of 15 April 1967, under 'ACTA PAULI PP. VI / LITTERAE ENCYCLICAE') -- 26 March 1967, Easter Sunday, "
       + 'the fourth year of a pontificate begun 21 June 1963. The index prints `Maii` for `Mart.`; the shelf record is '
-      + '`mag:paul-vi/populorum-progressio-1967`, dated 1967-03-26.',
+      + '`mag:paulus-vi/populorum-progressio-1967`, dated 1967-03-26.',
   },
   // Phase 2b-ii-c (AAS 71-94): the volumes of John Paul II.
   '1984:937': {
@@ -468,7 +468,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + "p. 309 under 'LITTERAE APOSTOLICAE MOTU PROPRIO DATAE / Pontificia Commissio « Pro Russia » in Commissionem Interdicasterialem "
       + "Stabilem pro Ecclesia in Europa Orientali immutatur' and begins 'Europae Orientalis fidelium solliciti') -- 15 January 1993, "
       + 'the fifteenth year of a pontificate begun 16 October 1978. The index prints `1992`; the shelf record is '
-      + '`mag:john-paul-ii/europae-orientalis-1993`, dated 1993-01-15.',
+      + '`mag:ioannes-paulus-ii/europae-orientalis-1993`, dated 1993-01-15.',
   },
   // The 2013 index prints Francis's first encyclical a day early.
   '2013:555': {
@@ -479,7 +479,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + "sollemnitate Apostolorum Petri et Pauli, anno Domini bis millesimo tertio decimo, ipso Anno Fidei, Pontificatus Nostri primo' "
       + '(AAS 105 (2013) 596, the July 2013 fascicle actaluglio2013.pdf, which opens at p. 555 with \'ACTA FRANCISCI PP. / LITTERAE '
       + "ENCYCLICAE / LUMEN FIDEI', read 2026-09-13) -- 29 June 2013, the solemnity of Peter and Paul. The index prints `Iun. 28`; the "
-      + 'shelf record is `mag:francis-i/lumen-fidei-2013`, dated 2013-06-29.',
+      + 'shelf record is `mag:franciscus-i/lumen-fidei-2013`, dated 2013-06-29.',
   },
   // Phase 2b′ (the annual index PDFs of 2003-2009): the 2004 index dates *Pastores gregis* to
   // a canonisation day, and the creation guard held it `same-incipit-elsewhere` (#44).
@@ -493,7 +493,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + "POST-SYNODALIS / DE EPISCOPO MINISTRO EVANGELII IESU CHRISTI PRO MUNDI SPE') -- 16 October 2003, the twenty-fifth anniversary of the "
       + 'election. The index prints `Oct. 5` as the volume\'s own index does too (AAS 96 (2004), PDF page 980, read in the page image), the day of '
       + 'the two canonisation decretals it enters on the same page (*De cetero, fratres*, 617; *Caritas Christi urget*, 713); the shelf record is '
-      + '`mag:john-paul-ii/pastores-gregis-2003`, dated 2003-10-16.',
+      + '`mag:ioannes-paulus-ii/pastores-gregis-2003`, dated 2003-10-16.',
   },
   '1962:66': {
     printed: '1962-01-05',
@@ -503,7 +503,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
     evidence: "The exhortation's own dating formula reads 'Datum Romae, apud S. Petrum, die vi mensis Ianuarii, in festo Epiphaniae N. D. I. C., anno "
       + "MDCCCCLXII, Pontificatus Nostri quarto' (AAS 54 (1962) 75, PDF page 75 of AAS-54-1962-ocr.pdf, read 2026-09-13; the act opens at p. 66 under "
       + "'ADHORTATIO APOSTOLICA … IOANNES PP. XXIII … SACRAE LAUDIS concentum gratiarumque actiones') -- 6 January 1962, the Epiphany. The index "
-      + 'prints `Ian. 5`; the shelf record is `mag:john-xxiii/sacrae-laudis-1962`, dated 1962-01-06.',
+      + 'prints `Ian. 5`; the shelf record is `mag:ioannes-xxiii/sacrae-laudis-1962`, dated 1962-01-06.',
   },
   // Phase 2b-iii-a: AAS 22 (1930), whose OCR reads the printed `1930` at the head of three
   // sections as `1J30`, `1030` and `1@30`. The parser repairs `1030` and notes it (the
@@ -710,7 +710,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + 'Episcopos, aliosque locorum Ordinarios pacem et / communionem cum Apostolica Sede habentes . .',
     evidence: "The encyclical's own dating formula reads 'Datum Romae apud S. Petrum die festo Sanctorum omnium, i Novembris mcmxiv, "
       + "Pontificatus Nostri anno primo' (AAS 6 (1914) 581, PDF page 581 of AAS-06-1914-ocr.pdf, read 2026-09-21) -- 1 November 1914. "
-      + 'The index prints the month with no day; the shelf record is `mag:benedict-xv/ad-beatissimi-apostolorum-1914`, dated 1914-11-01.',
+      + 'The index prints the month with no day; the shelf record is `mag:benedictus-xv/ad-beatissimi-apostolorum-1914`, dated 1914-11-01.',
   },
   '1918:305': {
     printed: '1918-07',
@@ -727,7 +727,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
     evidence: "The encyclical's own dating formula reads 'Datum Romae apud S. Petrum die i mensis decembris MDCCCCXVIII, Pontificatus "
       + "Nostri anno quinto' (AAS 10 (1918) 474, PDF page 474 of AAS-10-1918-ocr.pdf, read 2026-09-21) -- 1 December 1918; its incipit, "
       + "which the index does not print, is *Quod iam diu* (p. 473). The index prints the month with no day; the shelf record is "
-      + '`mag:benedict-xv/quod-iam-diu-1918`, dated 1918-12-01.',
+      + '`mag:benedictus-xv/quod-iam-diu-1918`, dated 1918-12-01.',
   },
   '1920:457': {
     printed: '1920-10',
@@ -736,7 +736,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + 'Ordinarios, pacem et communionem cum Aposto­ / lica Sede habentes : de sancto Ephrem Syro, monaco / Edesseno, doctore Ecclesiae renuntiando ....',
     evidence: "The encyclical's own dating formula reads 'Datum Romae apud Sanctum Petrum die v mensis Octobris anno MDCGCCXX, "
       + "Pontificatus Nostri septimo' (AAS 12 (1920) 471, PDF page 471 of AAS-12-1920-ocr.pdf, read 2026-09-21; the OCR's `MDCGCCXX`) "
-      + '-- 5 October 1920. The index prints the month with no day; the shelf record is `mag:benedict-xv/principi-apostolorum-petro-1920`, '
+      + '-- 5 October 1920. The index prints the month with no day; the shelf record is `mag:benedictus-xv/principi-apostolorum-petro-1920`, '
       + 'dated 1920-10-05.',
   },
   '1920:553': {
@@ -746,7 +746,7 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + 'pacem et communionem cum Apostolica Sede ha­ / bentes: de pueris ex bello egentioribus iterum / . adiuvandis .',
     evidence: "The encyclical's own dating formula reads 'Datum Romae apud Sanctum Petrum die i mensis Decembris anno MDCCCCXX, "
       + "Pontificatus Nostri septimo' (AAS 12 (1920) 556, PDF page 556 of AAS-12-1920-ocr.pdf, read 2026-09-21) -- 1 December 1920. "
-      + 'The index prints the month with no day; the shelf record is `mag:benedict-xv/annus-iam-plenus-1920`, dated 1920-12-01.',
+      + 'The index prints the month with no day; the shelf record is `mag:benedictus-xv/annus-iam-plenus-1920`, dated 1920-12-01.',
   },
   '1923:137': {
     printed: '1923-07-15',
@@ -916,17 +916,17 @@ export const ACTA_MATCH_OVERRIDES: Readonly<Record<string, MatchOverride>> = {
     evidence: "ASS 40 (1907) 130 heads the act 'EPISTOLA / Pii PP. X ad Directionem Unionis oeconomicae socialis pro / catholicis Italiae.', opening 'Diletti figli, salute e Apostolica benedizione. Per la'. The volume prints a second act of the same date at p. 193, 'EPISTOLA / Pii PP. X ad Legatum Apostolicum Vallis Pompeianae.', opening 'Ut te deligeremus, qui Nobis a largitionibus esses,'. The shelf holds one record for 20 January 1907, the provisional mag:pius-x/letter-1907-01-20, titled 'Ai componenti la direzione provvisoria dell' Unione economico sociale per i cattolici italiani' -- the act of p. 130, not of p. 193. Both entries claimed it and neither reference was written; this row gives it to p. 130. The act of p. 193 has no shelf record at all and stays unmatched, a gap of the shelf rather than of the scan.",
   },
   'AAS:116:189': {
-    documentId: 'mag:francis-i/apostolic-letter-2024-01-16-2',
+    documentId: 'mag:franciscus-i/apostolic-letter-2024-01-16-2',
     indexLine: ' 16 Ian. 2024 « Finis et modus ». De limitibus et de rationibus administratio- / '
       + 'nis ordinariae.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  189',
     evidence: "The act is vatican.va's 'Lettera Apostolica in forma di Motu Proprio circa i limiti e le "
       + "modalità dell'ordinaria amministrazione' (apost_letters, 16 January 2024, "
-      + '`mag:francis-i/apostolic-letter-2024-01-16-2`): the same subject as the index\'s *De limitibus '
+      + '`mag:franciscus-i/apostolic-letter-2024-01-16-2`): the same subject as the index\'s *De limitibus '
       + 'et de rationibus administrationis ordinariae*, and the heading itself says motu proprio. The '
       + 'shelf files it on apost_letters alone, so the record carries no `motu-proprio` characteristic '
       + "(discussion #30), and the class rule found one candidate of the class on the date instead -- the "
       + "'Decreto del Sommo Pontefice Francesco relativo alla pubblicazione di provvedimenti normativi "
-      + "nello Stato della Città del Vaticano' (motu_proprio, `mag:francis-i/apostolic-letter-2024-01-16-1`), "
+      + "nello Stato della Città del Vaticano' (motu_proprio, `mag:franciscus-i/apostolic-letter-2024-01-16-1`), "
       + 'which the index lists separately under *Decreta* (AAS 116 (2024) 194, *Res quae pertinent ad '
       + 'promulgationem provisionum normarum Status Civitatis Vaticanae*). Phase 1 wrote the reference on '
       + 'the decree; this row sends it to the letter.',
@@ -984,14 +984,14 @@ export const ACTA_MATCH_OVERRIDES: Readonly<Record<string, MatchOverride>> = {
   // `A Paulo VI Pont. Max. pronuntiata …`), so the class rule leaves the entry ambiguous.
   // The volume page names the act.
   'AAS:60:433': {
-    documentId: 'mag:paul-vi/credo-del-popolo-di-dio-1968',
+    documentId: 'mag:paulus-vi/credo-del-popolo-di-dio-1968',
     indexLine: '1968 Iun. 30 A Paulo VT Pont. Max. pronuntiata ante Basilicam Petrianam / die XXX mensis Iunii anno MCMLXVIII, anno a fide vo­ / '
       + 'cato, et saec. xix a martyrio SS. Petri et Pauli App. com­ / pletis 433',
     evidence: "AAS 60 (1968) p. 433 (PDF page 433 of AAS-60-1968-ocr.pdf, read 2026-09-13), the first page of the fascicle of 10 August 1968, "
       + "opens 'ACTA PAULI PP. VI / SOLLEMNIS PROFESSIO FIDEI / A Paulo VI Pont. Max. pronuntiata ante Basilicam Petrianam die XXX mensis Iunii "
       + "anno MCMLXVIII, anno a fide vocato, et saec. XIX a martyrio SS. Petri et Pauli App. completis. / Venerabiles Fratres ac dilecti Filii, / 1. "
       + "Sollemni hac Liturgia concludimus …', the act vatican.va's motu_proprio shelf files as 'Credo del Popolo di Dio - Solenne Professione di "
-      + "fede' (`mag:paul-vi/credo-del-popolo-di-dio-1968`, 1968-06-30, …/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html). "
+      + "fede' (`mag:paulus-vi/credo-del-popolo-di-dio-1968`, 1968-06-30, …/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html). "
       + 'The other motu proprio of the day, *Romanae dioecesis* (…/hf_p-vi_motu-proprio_19680630_romanae-dioecesis.html), is a different act.',
   },
 };
@@ -1064,7 +1064,7 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
     indexLine: '  » » » Officii Laboris Apostolicae Sedis ordinatio . 843',
     reason: 'not an act: AAS 86 (1994) 843 (PDF page 843 of AAS-86-1994-ocr.pdf, read 2026-09-13) prints \'Officii Laboris apud Sedem '
       + "Apostolicam ordinatio. / STATUTO DELL'UFFICIO DEL LAVORO DELLA SEDE APOSTOLICA / Art. 1', the statute the motu proprio *La "
-      + "sollecitudine* of 30 September 1994 (p. 841, `mag:john-paul-ii/la-sollecitudine-1994`) gives, which the index lists under the "
+      + "sollecitudine* of 30 September 1994 (p. 841, `mag:ioannes-paulus-ii/la-sollecitudine-1994`) gives, which the index lists under the "
       + 'act with the same ditto date as its two *Adnexa* at 851 and 853 (consumed as sub-items, index.ts); this line alone is not headed '
       + '*Adnexum*, so it is held by row.',
   },
@@ -1270,7 +1270,7 @@ export const ACTA_PAGE_READINGS: Readonly<Record<string, PageReading>> = {
       + "omnium, i Novembris mcmxiv, Pontificatus Nostri anno primo' -- 1 November 1914 (ACTA_INDEX_CORRECTIONS `1914:565`; the index "
       + "prints the month only). The recovery found the incipit at pp. 565 and 585 both: p. 585 (the fascicle of 25 November) heads the "
       + "'VERSIONES AUTHENTICAE' of the same encyclical (`« AD BEATISSIMI APOSTOLORUM PRINCIPIS », DIEI 1 NOVEMBRIS 1914`). The shelf "
-      + 'record is `mag:benedict-xv/ad-beatissimi-apostolorum-1914`.',
+      + 'record is `mag:benedictus-xv/ad-beatissimi-apostolorum-1914`.',
   },
   '1915|1915-03-21|CONSTITUTIONES APOSTOLICAE||De Abbatia Sublacensi': {
     page: 197,
@@ -1293,7 +1293,7 @@ export const ACTA_PAGE_READINGS: Readonly<Record<string, PageReading>> = {
       + "dated at p. 474 'Datum Romae apud S. Petrum die i mensis decembris MDCCCCXVIII, Pontificatus Nostri anno quinto' -- 1 December "
       + "1918 (ACTA_INDEX_CORRECTIONS `1918:473`; the index prints the month only). The index describes the act by its heading and "
       + "prints no incipit, so the recovery had nothing to search for; the act is found by the heading's words. The shelf record is "
-      + '`mag:benedict-xv/quod-iam-diu-1918`.',
+      + '`mag:benedictus-xv/quod-iam-diu-1918`.',
   },
   '1918|1918-07|MOTU PROPRIO|Tribus abhinc annis|Sodalium Ssmi Crucifixi ad S. Marcelli novas constitutiones ': {
     page: 305,
@@ -1316,7 +1316,7 @@ export const ACTA_PAGE_READINGS: Readonly<Record<string, PageReading>> = {
       + "dated at p. 471 'Datum Romae apud Sanctum Petrum die v mensis Octobris anno MDCGCCXX, Pontificatus Nostri septimo' (the OCR's "
       + "`MDCGCCXX`) -- 5 October 1920 (ACTA_INDEX_CORRECTIONS `1920:457`; the index prints the month only). The index OCR reads the "
       + "incipit as `Apostolomtm`, which the body does not print, so the recovery found nothing. The shelf record is "
-      + '`mag:benedict-xv/principi-apostolorum-petro-1920`.',
+      + '`mag:benedictus-xv/principi-apostolorum-petro-1920`.',
   },
   '1920|1920-12|LITTERAE ENCYCLICAE|Annus iam plenus|Ad Patriarchas, Primates, Archiepiscopos, Episcopos aliosque': {
     page: 553,
@@ -1328,7 +1328,7 @@ export const ACTA_PAGE_READINGS: Readonly<Record<string, PageReading>> = {
       + "BENEDICTUS PP. XV / … / Annus iam plenus est, cum, recenti adhuc bello'; dated at p. 556 'Datum Romae apud Sanctum Petrum die i "
       + "mensis Decembris anno MDCCCCXX, Pontificatus Nostri septimo' -- 1 December 1920 (ACTA_INDEX_CORRECTIONS `1920:553`; the index "
       + "prints the month only). The recovery found the incipit at p. 553 and refused it because the OCR of the running header reads "
-      + "'Annus XII • Vol. XII 1 Decembris 1920 Nun. 13'. The shelf record is `mag:benedict-xv/annus-iam-plenus-1920`.",
+      + "'Annus XII • Vol. XII 1 Decembris 1920 Nun. 13'. The shelf record is `mag:benedictus-xv/annus-iam-plenus-1920`.",
   },
   '1921|1918-08-02|CONSTITUTIONES APOSTOLICAE||Creantur novae dioeceses Nazarensis et Garanhunensis in Bras': {
     page: 463,
@@ -1485,7 +1485,7 @@ export interface CuratedReference {
  * the row names that match in `supersedes`.
  */
 export const ACTA_CURATED_REFERENCES: Readonly<Record<string, CuratedReference>> = {
-  'mag:benedict-xv/providentissima-mater-1917': {
+  'mag:benedictus-xv/providentissima-mater-1917': {
     acta: { series: 'AAS', volume: 9, year: 1917, part: 'II', page: 5 },
     evidence: "AAS 9 (1917) part II (AAS-09-II-1917-ocr.pdf, 594 pages, PDF page 5 read with pypdf on 2026-09-21) opens at p. 5 with "
       + "'VENERABILIBVS FRATRIBVS ET DILECTIS FILIIS PATRIARCHIS, PRIMATIBVS, ARCHIEPISCOPIS, EPISCOPIS ALIISQVE ORDINARIIS AC PRAETEREA "
@@ -2321,7 +2321,7 @@ export interface SharedPage {
  */
 export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
   'AAS:70:150': {
-    documentIds: ['mag:paul-vi/sacra-illa-1978', 'mag:paul-vi/quoniam-beatissima-1978'],
+    documentIds: ['mag:paulus-vi/sacra-illa-1978', 'mag:paulus-vi/quoniam-beatissima-1978'],
     evidence: 'AAS 70 (1978) p. 150 (PDF page 150 of AAS-70-1978-ocr.pdf, read 2026-09-13) prints two '
       + "apostolic letters under one running header: 'Ad perpetuam rei memoriam. — Sacra illa aedes, "
       + "quae, Beatae Ma-' (9 January 1978, the parish church of Nicaea a minor basilica) and, lower on "
@@ -2375,14 +2375,14 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
   // Phase 2b-ii-b (AAS 51-69): Paul VI's apostolic letters of 1973-1977, two to a page,
   // numbered under one heading. Every page below was read in the volume PDF on 2026-09-13.
   'AAS:65:237': {
-    documentIds: ['mag:paul-vi/quoniam-universae-1973', 'mag:paul-vi/quam-ardens-1973'],
+    documentIds: ['mag:paulus-vi/quoniam-universae-1973', 'mag:paulus-vi/quam-ardens-1973'],
     evidence: "AAS 65 (1973) p. 237 (PDF page 237 of AAS-65-1973-ocr.pdf) prints 'IV / Nuntiatura Apostolica in Australia conditur. / PAULUS PP. VI / "
       + "Ad perpetuam rei memoriam. — Quoniam universae Ecclesiae regendae …' (dated 'die v mensis Martii, anno MDCCCCLXXIII') and, lower on the "
       + "same page, 'V / Beata Maria Virgo Perdolens patrona Congregationis Passionis Iesu Christi declaratur. / PAULUS PP. VI / Ad perpetuam rei "
       + "memoriam. — Quam ardens usque fuerit …'. The index cites both at 237 (`1973 Mart. 5 Quoniam universae … 237`, `» » 8 Quam ardens … 237`).",
   },
   'AAS:68:256': {
-    documentIds: ['mag:paul-vi/summae-ac-paene-1975', 'mag:paul-vi/verba-domini-1975'],
+    documentIds: ['mag:paulus-vi/summae-ac-paene-1975', 'mag:paulus-vi/verba-domini-1975'],
     evidence: "AAS 68 (1976) p. 256 (PDF page 256 of AAS-68-1976-ocr.pdf) carries the end of the letter beatifying Giovanna Francesca Michelotti "
       + "(begun on p. 254 under 'V', dated 'die i mensis Novembris, anno MDCCCCLXXV, Pontificatus Nostri tertio decimo') and, at its foot, 'VI / "
       + "Venerabilis Dei Famulus Gaspar Bertoni, sacerdos et legifer pater Congregationis a Sacris Stigmatibus D.N.I.Ch., Beatorum Caelitum honoribus "
@@ -2390,7 +2390,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + 'paene … 256`, `» » » Verba Domini … 256`): the first letter opens earlier in the volume and the index cites its last page, which the second opens on.',
   },
   'AAS:68:400': {
-    documentIds: ['mag:paul-vi/usu-iamdudum-1976', 'mag:paul-vi/peculiare-et-assiduum-1976'],
+    documentIds: ['mag:paulus-vi/usu-iamdudum-1976', 'mag:paulus-vi/peculiare-et-assiduum-1976'],
     evidence: "AAS 68 (1976) p. 400 (PDF page 400 of AAS-68-1976-ocr.pdf) prints 'III / Nuntiatura Apostolica in Nigeria constituitur. / PAULUS PP. VI / "
       + "Ad perpetuam rei memoriam. — Usu iam dudum est comprobatum …' (dated 'die XXIX mensis Aprilis, anno MCMLXXVI') and, lower on the same page, "
       + "'IV / Beata Maria Virgo sub titulo Matris Divini Pastoris principalis confirmatur apud Deum Patrona dioecesis S. Caroli in Venetiola. / PAULUS "
@@ -2398,7 +2398,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + '400`, `» Maii 26 Peculiare et assiduum … 400`), the incipits as it spells them.',
   },
   'AAS:69:252': {
-    documentIds: ['mag:paul-vi/quo-expeditius-1976', 'mag:paul-vi/omnia-et-in-omnibus-1976'],
+    documentIds: ['mag:paulus-vi/quo-expeditius-1976', 'mag:paulus-vi/omnia-et-in-omnibus-1976'],
     evidence: "AAS 69 (1977) p. 252 (PDF page 252 of AAS-69-1977-ocr.pdf) is headed 'LITTERAE APOSTOLICAE' and prints 'I / In Republica Capitis Viridis "
       + "Nuntiatura Apostolica conditur. / PAULUS PP. VI / Ad perpetuam rei memoriam. — Quo expeditius regimini provideatur …' (dated 'die xiii mensis "
       + "Maii, anno MCMLXXVI') and, lower on the same page, 'II / Beatae Caelitis honores tribuuntur Venerabili Servae Dei Mariae a Iesu López de Rivas "
@@ -2406,7 +2406,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + 'at 252 (`1976 Maii 13 Quo expeditius … 252`, `» Nov. 14 Omnia et in omnibus … 252`).',
   },
   'AAS:69:198': {
-    documentIds: ['mag:paul-vi/vehementi-flagrantes-1977', 'mag:paul-vi/quam-altas-1977'],
+    documentIds: ['mag:paulus-vi/vehementi-flagrantes-1977', 'mag:paulus-vi/quam-altas-1977'],
     evidence: "AAS 69 (1977) p. 198 (PDF page 198 of AAS-69-1977-ocr.pdf) is headed 'LITTERAE APOSTOLICAE' and prints 'I / In Republica Populari "
       + "Congensi Nuntiatura Apostolica constituitur. / PAULUS PP. VI / Ad perpetuam rei memoriam. — Vehementi flagrantes amore …' (dated 'die XXXI "
       + "mensis Ianuarii, anno MCMLXXVII') and, lower on the same page, 'II / Beata Maria Virgo sub titulo Dominae Nostrae a Salute principalis dioecesis "
@@ -2416,7 +2416,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
   // Two pages of the era that open two acts the shelves *both* hold: the matcher cites
   // each shelf record at the page the index gives it, and invariant 25 admits the pair.
   'AAS:60:10': {
-    documentIds: ['mag:paul-vi/quantum-utilitatis-1967-08-19', 'mag:paul-vi/recte-asseverat-1967'],
+    documentIds: ['mag:paulus-vi/quantum-utilitatis-1967-08-19', 'mag:paulus-vi/recte-asseverat-1967'],
     evidence: "AAS 60 (1968) p. 10 (PDF page 10 of AAS-60-1968-ocr.pdf, read 2026-09-13) prints 'V / Nuntiatura Apostolica in Regno Lesothiano "
       + "erigitur / PAULUS PP. VI / Ad perpetuam rei memoriam. — Quantum utilitatis e publicis officiorum rationibus …' (dated 'die xix mensis "
       + "Augusti, anno MCMLXVII') and, lower on the same page, 'VI / Titulo ac privilegiis Basilicae Minoris ecclesia S. Udalrici in oppido "
@@ -2424,7 +2424,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "…'. The index cites both at 10 (`1967 Aug. 19 Quantum utilitatis … 10`, `» » 21 Recte asseverat … 10`); both are on the apost_letters shelf.",
   },
   'AAS:64:471': {
-    documentIds: ['mag:paul-vi/cum-sit-1972', 'mag:paul-vi/quantopere-aestimanda-1972'],
+    documentIds: ['mag:paulus-vi/cum-sit-1972', 'mag:paulus-vi/quantopere-aestimanda-1972'],
     evidence: "AAS 64 (1972) p. 471 (PDF page 471 of AAS-64-1972-ocr.pdf, read 2026-09-13) prints 'II / Nuntiatura Apostolica Reipublicae "
       + "Algeriensis constituitur. / PAULUS PP. VI / Ad perpetuam rei memoriam. — Cum sit e maioribus apostolici officii Nostri munus …' (dated "
       + "'die xiii mensis Aprilis, anno MDCCCCLXXII') and, lower on the same page, 'III / In Republica Tunetana Apostolica Nuntiatura constituitur, "
@@ -2442,7 +2442,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
   // the join (match.ts, `sharedPages`) for a curated page correction this phase does not
   // attempt.
   'AAS:71:920': {
-    documentIds: ['mag:john-paul-ii/pro-nostro-1979', 'mag:john-paul-ii/qui-a-pueris-1979'],
+    documentIds: ['mag:ioannes-paulus-ii/pro-nostro-1979', 'mag:ioannes-paulus-ii/qui-a-pueris-1979'],
     evidence: "AAS 71 (1979) p. 920 (PDF page 920 of AAS-71-1979-ocr.pdf, read 2026-09-13) prints 'V / Regiones Civitatis Beninensis et "
       + "Toganae seiunguntur ab Apostolica Nuntiatura Abidianensi et ad Accraè'nsem adiciuntur. / IOANNES PAULUS PP. II / Ad "
       + "perpetuam rei memoriam. — Pro Nostro munere Patris et Pastoris universae Ecclesiae, intenti quidem ad singulas etiam…' "
@@ -2453,7 +2453,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "shelf.",
   },
   'AAS:71:975': {
-    documentIds: ['mag:john-paul-ii/cum-cathedrale-1979', 'mag:john-paul-ii/innumera-fere-1979'],
+    documentIds: ['mag:ioannes-paulus-ii/cum-cathedrale-1979', 'mag:ioannes-paulus-ii/innumera-fere-1979'],
     evidence: "AAS 71 (1979) p. 975 (PDF page 975 of AAS-71-1979-ocr.pdf, read 2026-09-13) prints 'IV / Templum cathedrale dioecesis "
       + "Galvestoniensis-Houstoniensis ad gradum Basilicae Minoris evehitur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — "
       + "Cum cathedrale dioecesis Galvestoniensis-Houstoniensis templum ut ad Basilicae Minoris g…' (dated 'Datum Romae, apud S. "
@@ -2464,7 +2464,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "index cites both at 975; both are on the apost_letters shelf.",
   },
   'AAS:72:384': {
-    documentIds: ['mag:john-paul-ii/beatam-ac-semper-episcopo-plocensi-1980', 'mag:john-paul-ii/amor-noster-1980'],
+    documentIds: ['mag:ioannes-paulus-ii/beatam-ac-semper-episcopo-plocensi-1980', 'mag:ioannes-paulus-ii/amor-noster-1980'],
     evidence: "AAS 72 (1980) p. 384 (PDF page 384 of AAS-72-1980-ocr.pdf, read 2026-09-13) prints 'III / Episcopo Plocensi conceditur ut "
       + "possit imaginem B. M. V. coronare pretioso diademate, in loco Sierpe, in finibus suae ipsius dioecesis veneratam. / IOANNES "
       + "PAULUS PP. II / Ad perpetuam rei memoriam. — Beatam ac semper Virginem Mariam, Christi Matrem sanctissimam, eandemque "
@@ -2475,7 +2475,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "both at 384; both are on the apost_letters shelf.",
   },
   'AAS:72:592': {
-    documentIds: ['mag:john-paul-ii/vigilem-curam-1980', 'mag:john-paul-ii/ecclesia-sancta-1980'],
+    documentIds: ['mag:ioannes-paulus-ii/vigilem-curam-1980', 'mag:ioannes-paulus-ii/ecclesia-sancta-1980'],
     evidence: "AAS 72 (1980) p. 592 (PDF page 592 of AAS-72-1980-ocr.pdf, read 2026-09-13) prints 'IV / In Republica Maliana Nuntiatura "
       + "Apostolica constituitur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Vigilem curam agentes de Christi Ecclesia, "
       + "quae divino mandato omnes populos invitat ad Ev…' (dated 'Datum Romae, apud Sanctum Petrum, sub anulo Piscatoris, die III "
@@ -2485,7 +2485,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "both at 592; both are on the apost_letters shelf.",
   },
   'AAS:73:477': {
-    documentIds: ['mag:john-paul-ii/quandoquidem-publicae-1980', 'mag:john-paul-ii/in-variis-vitae-1980'],
+    documentIds: ['mag:ioannes-paulus-ii/quandoquidem-publicae-1980', 'mag:ioannes-paulus-ii/in-variis-vitae-1980'],
     evidence: "AAS 73 (1981) p. 477 (PDF page 477 of AAS-73-1981-ocr.pdf, read 2026-09-13) prints 'I / In Re publica Zimbabuae constituitur "
       + "Apostolica Nuntiatura. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Quandoquidem publicae nuper necessitudinis "
       + "ratione inter Apostolicam Sedem et Civitatem…' (dated 'Datum Romae, apud Sanctum Petrum, sub anulo Piscatoris, die xxvii "
@@ -2495,7 +2495,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "shelf.",
   },
   'AAS:75-I:877': {
-    documentIds: ['mag:john-paul-ii/magnopere-curae-1982', 'mag:john-paul-ii/quantum-denique-suetiae-natione-1982'],
+    documentIds: ['mag:ioannes-paulus-ii/magnopere-curae-1982', 'mag:ioannes-paulus-ii/quantum-denique-suetiae-natione-1982'],
     evidence: "AAS 75-I (1983) p. 877 (PDF page 877 of AAS-75-1983-I-ocr.pdf, read 2026-09-13) prints 'III / In Norvegia Nuntiatura "
       + "Apostolica constituitur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Magnopere curae est Nobis ad effectum "
       + "consilia adducere, quibus putamus commune religionis…' (dated 'Datum, apud Sanctum Petrum, sub anulo Piscatoris, die i "
@@ -2505,7 +2505,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "shelf.",
   },
   'AAS:75-I:17': {
-    documentIds: ['mag:john-paul-ii/quecumque-domus-1982', 'mag:john-paul-ii/quantum-denique-santa-rita-de-cascia-1982'],
+    documentIds: ['mag:ioannes-paulus-ii/quecumque-domus-1982', 'mag:ioannes-paulus-ii/quantum-denique-santa-rita-de-cascia-1982'],
     evidence: "AAS 75-I (1983) p. 17 (PDF page 17 of AAS-75-1983-I-ocr.pdf, read 2026-09-13) prints 'II / In Italia templum cathedrale "
       + "Calliense, Beatae Mariae Virgini in caelum Assumptae sacrum, ad honorem Basilicae Minoris evehitur. / IOANNES PAULUS PP. II "
       + "/ Ad perpetuam rei memoriam. — Quaecumque Domus Dei decorem Nobis augere videntur, ea libenti animo studemus comparare. Q…' "
@@ -2516,7 +2516,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "both at 17; both are on the apost_letters shelf.",
   },
   'AAS:77:931': {
-    documentIds: ['mag:john-paul-ii/qui-dei-consilio-1983', 'mag:john-paul-ii/sacerdotalis-usquequaque-1984'],
+    documentIds: ['mag:ioannes-paulus-ii/qui-dei-consilio-1983', 'mag:ioannes-paulus-ii/sacerdotalis-usquequaque-1984'],
     evidence: "AAS 77 (1985) p. 931 (PDF page 931 of AAS-77-1985-ocr.pdf, read 2026-09-13) prints 'I / Nuntiatura Apostolica in Regno "
       + "Nepaliae conditur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Qui Dei consilio universae Ecclesiae praesumus, "
       + "sicut in eius negotiis expediendis usum…' (dated 'Datum Romae, apud Sanctum Petrum, sub anulo Piscatoris, die x mensis "
@@ -2526,7 +2526,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "the apost_letters shelf.",
   },
   'AAS:76:262': {
-    documentIds: ['mag:john-paul-ii/ex-quo-1983', 'mag:john-paul-ii/ipsum-quo-1983'],
+    documentIds: ['mag:ioannes-paulus-ii/ex-quo-1983', 'mag:ioannes-paulus-ii/ipsum-quo-1983'],
     evidence: "AAS 76 (1984) p. 262 (PDF page 262 of AAS-76-1984-ocr.pdf, read 2026-09-13) prints 'III / Delegationis Apostolicae in "
       + "Malaysia nomen mutatur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Ipsum quo fungimur munus Christi Ecclesiam "
       + "regendi postulat ut quae sint animarum bono uti…' (dated 'Datum Romae, apud S. Petrum, sub anulo Piscatoris, die VII mensis "
@@ -2535,7 +2535,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "Principi, in regimen totius Ecclesiae su…'. The index cites both at 262; both are on the apost_letters shelf.",
   },
   'AAS:77:281': {
-    documentIds: ['mag:john-paul-ii/ut-ecclesiae-ipsius-1984', 'mag:john-paul-ii/inspicienti-cuique-1984'],
+    documentIds: ['mag:ioannes-paulus-ii/ut-ecclesiae-ipsius-1984', 'mag:ioannes-paulus-ii/inspicienti-cuique-1984'],
     evidence: "AAS 77 (1985) p. 281 (PDF page 281 of AAS-77-1985-ocr.pdf, read 2026-09-13) prints 'II / Nuntiatura Apostolica in Insulis "
       + "Seicellensibus constituitur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Ut Ecclesiae ipsius, quae Christi "
       + "caritate nullam non prosequitur per orbem gentem, regimi…' (dated 'Datum Romae, apud Sanctum Petrum, sub anulo Piscatoris, "
@@ -2545,7 +2545,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "the apost_letters shelf.",
   },
   'AAS:83:18': {
-    documentIds: ['mag:john-paul-ii/quo-aptius-1990', 'mag:john-paul-ii/templum-beatae-mariae-virgini-1990'],
+    documentIds: ['mag:ioannes-paulus-ii/quo-aptius-1990', 'mag:ioannes-paulus-ii/templum-beatae-mariae-virgini-1990'],
     evidence: "AAS 83 (1991) p. 18 (PDF page 18 of AAS-83-1991-ocr.pdf, read 2026-09-13) prints 'IV / In Republica « Myanmar » nuncupata "
       + "Delegatio Apostolica constituitur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Quo aptius Evangelizationis operi "
       + "necnon Ecclesiae regimini in Republica « Myanmar » nuncu…' (dated 'Datum Romae, apud Sanctum Petrum, sub anulo Piscatoris, "
@@ -2555,7 +2555,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "dei Miracoli » vulgo appellatae dicatum, quod in l…'. The index cites both at 18; both are on the apost_letters shelf.",
   },
   'AAS:92:312': {
-    documentIds: ['mag:john-paul-ii/armeniam-nationem-1992', 'mag:john-paul-ii/nos-vos-1998'],
+    documentIds: ['mag:ioannes-paulus-ii/armeniam-nationem-1992', 'mag:ioannes-paulus-ii/nos-vos-1998'],
     evidence: "AAS 92 (2000) p. 312 (PDF page 312 of AAS-92-2000-ocr.pdf, read 2026-09-13) prints 'III / In Republica Armenia Nuntiatura "
       + "Apostolica conditur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Armeniam Nationem Romani Pontifices singulari "
       + "prorsus cogitatione curaque per saeculorum…' (dated 'Datum Romae, apud Sanctum Petrum, sub anulo Piscatoris, die xxiv mensis "
@@ -2565,7 +2565,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "the apost_letters shelf.",
   },
   'AAS:85:127': {
-    documentIds: ['mag:john-paul-ii/qui-pro-nostro-1992', 'mag:john-paul-ii/in-florenti-et-clarissima-1992'],
+    documentIds: ['mag:ioannes-paulus-ii/qui-pro-nostro-1992', 'mag:ioannes-paulus-ii/in-florenti-et-clarissima-1992'],
     evidence: "AAS 85 (1993) p. 127 (PDF page 127 of AAS-85-1993-ocr.pdf, read 2026-09-13) prints 'III / In Foederatis Civitatibus "
       + "Mexicanis conditur Nuntiatura Apostolica. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Qui pro Nostro munere de "
       + "universa Ecclesia solliciti sumus, etiam in Nuntiaturas in Gentib…' (dated 'Datum Romae, apud Sanctum Petrum, sub anulo "
@@ -2576,7 +2576,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "apost_letters shelf.",
   },
   'AAS:86:394': {
-    documentIds: ['mag:john-paul-ii/ad-plenius-1993', 'mag:john-paul-ii/est-quidem-1994'],
+    documentIds: ['mag:ioannes-paulus-ii/ad-plenius-1993', 'mag:ioannes-paulus-ii/est-quidem-1994'],
     evidence: "AAS 86 (1994) p. 394 (PDF page 394 of AAS-86-1994-ocr.pdf, read 2026-09-13) prints 'I / In Republica Insularum "
       + "Marshallensium Nuntiatura Apostolica conditur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Ad plenius "
       + "confirmandas necessitudinis rationes, quae inter hanc Apostolicam Sedem et Re…' (dated 'Datum Romae, apud Sanctum Petrum, "
@@ -2587,7 +2587,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "apost_letters shelf.",
   },
   'AAS:86:571': {
-    documentIds: ['mag:john-paul-ii/ad-firmiores-republica-africae-australis-1994', 'mag:john-paul-ii/fideles-ecclesialis-de-guadalupe-1994'],
+    documentIds: ['mag:ioannes-paulus-ii/ad-firmiores-republica-africae-australis-1994', 'mag:ioannes-paulus-ii/fideles-ecclesialis-de-guadalupe-1994'],
     evidence: "AAS 86 (1994) p. 571 (PDF page 571 of AAS-86-1994-ocr.pdf, read 2026-09-13) prints 'VI / Nuntiatura in Republica Africae "
       + "Australie erigitur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Ad firmiores magisque frugiferas reddendas "
       + "publicae necessitudinis rationes, quae inter…' (dated 'Datum Romae, apud Sanctum Petrum, sub anulo Piscatoris, die v mensis "
@@ -2597,7 +2597,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "both are on the apost_letters shelf.",
   },
   'AAS:86:791': {
-    documentIds: ['mag:john-paul-ii/sacra-illa-loco-podgorze-1994', 'mag:john-paul-ii/notae-sunt-dioecesis-coatzacoalsensis-1994'],
+    documentIds: ['mag:ioannes-paulus-ii/sacra-illa-loco-podgorze-1994', 'mag:ioannes-paulus-ii/notae-sunt-dioecesis-coatzacoalsensis-1994'],
     evidence: "AAS 86 (1994) p. 791 (PDF page 791 of AAS-86-1994-ocr.pdf, read 2026-09-13) prints 'III / Imago Beatae Mariae Virginis de "
       + "Perpetuo Succursu, pie servata in ecclesia paroeciali Sanctissimo Redemptori dicata, loco Podgórze, Cracoviae in regione, "
       + "pretioso diademate redimiri sinitur « nomine et auctoritate Summi Pontificis ». / IOANNES PAULUS PP. II / Ad perpetuam rei "
@@ -2608,7 +2608,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "sanctus Ioseph, Beatae Mariae Virginis Sponsus, coli…'. The index cites both at 791; both are on the apost_letters shelf.",
   },
   'AAS:89:607': {
-    documentIds: ['mag:john-paul-ii/evangelii-disseminationem-1997', 'mag:john-paul-ii/inter-sacras-rengo-1997'],
+    documentIds: ['mag:ioannes-paulus-ii/evangelii-disseminationem-1997', 'mag:ioannes-paulus-ii/inter-sacras-rengo-1997'],
     evidence: "AAS 89 (1997) p. 607 (PDF page 607 of AAS-89-1997-ocr.pdf, read 2026-09-13) prints 'II / Templum cathedrale Deo dicatum in "
       + "honorem S. Ioannis Baptistae in dioecesi Saltensi in Uruguay ad gradum Basilicae Minoris evehitur. / IOANNES PAULUS PP. II / "
       + "Ad perpetuam rei memoriam. — Evangelii disseminationem dum prospicimus per orbem terrarum, singulari ratione communit…' "
@@ -2619,7 +2619,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "both at 607; both are on the apost_letters shelf.",
   },
   'AAS:90:385': {
-    documentIds: ['mag:john-paul-ii/praeclarum-confert-1998', 'mag:john-paul-ii/universos-cohortamur-1998'],
+    documentIds: ['mag:ioannes-paulus-ii/praeclarum-confert-1998', 'mag:ioannes-paulus-ii/universos-cohortamur-1998'],
     evidence: "AAS 90 (1998) p. 385 (PDF page 385 of AAS-90-1998-ocr.pdf, read 2026-09-13) prints 'III / Imago Beatae Mariae Virginis sub "
       + "titulo « Nuestra Señora del Remedio », quae in Lucentina ecclesia concathedrali pie colitur, pretioso diademate redimitur. / "
       + "IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Praeclarum confert donum christifidelibus diligens Deiparae cultus. "
@@ -2683,7 +2683,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + 'read back (`aas-05-1913.pages.json`, rule `unique`).',
   },
   'AAS:9-I:53': {
-    documentIds: ['mag:benedict-xv/benigne-annuentes-1915', 'mag:benedict-xv/cum-in-sancta-1915'],
+    documentIds: ['mag:benedictus-xv/benigne-annuentes-1915', 'mag:benedictus-xv/cum-in-sancta-1915'],
     evidence: "AAS 9-I (1917) p. 53 (PDF page 53 of AAS-09-I-1917-ocr.pdf, read 2026-09-21) prints 'IV / PLENARIA INDULGENTIA CONCEDITUR PRO "
       + "FESTO BB. AGATHANGELI ET CASSIANI. / BENEDICTUS PP. XV / Ad perpetuam rei memoriam. — Benigne annuentes piis precibus nobis "
       + "porrectis a Procuratore Generali Ordinis Minorum …', dated 'Datum Romae apud S. Petrum, sub annulo Piscatoris, die xi augusti MCMXV, "
@@ -2696,7 +2696,7 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + 'rule `unique`).',
   },
   'AAS:9-I:424': {
-    documentIds: ['mag:benedict-xv/ad-augendam-fidelium-religionem-1917', 'mag:benedict-xv/ut-aucto-pastorum-numero-1917'],
+    documentIds: ['mag:benedictus-xv/ad-augendam-fidelium-religionem-1917', 'mag:benedictus-xv/ut-aucto-pastorum-numero-1917'],
     evidence: "AAS 9-I (1917) p. 424 (PDF page 424 of AAS-09-I-1917-ocr.pdf, read 2026-09-21) prints 'LITTERAE APOSTOLICAE / I / VISITANTIBUS, "
       + "CERTIS DIEBUS, ECCLESIAM PAROCHIALEM S. VINCENTII A PAULO IN CIVITATE NANCEYENSI INDULGENTIA PLENARIA IN PERPETUUM CONCEDITUR. / "
       + "BENEDICTUS PP. XV / Ad perpetuam rei memoriam. — Ad augendam fidelium religionem animarumque salutem procurandam …', dated 'Datum "

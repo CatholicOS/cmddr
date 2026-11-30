@@ -37,7 +37,7 @@ export const ACTA_POPES: readonly ActaPope[] = [
   // `I. — ACTA PII PP. X.` (AAS 1, 1909). Elected 4 August 1903.
   { genitive: 'PII X', pope: 'Pius X', issuerId: 'rp:pius-x', began: '1903-08-04' },
   // `I. - ACTA BENEDICTI PP. XV` (AAS 9-I, 1917). Elected 3 September 1914.
-  { genitive: 'BENEDICTI XV', pope: 'Benedictus XV', issuerId: 'rp:benedict-xv', began: '1914-09-03' },
+  { genitive: 'BENEDICTI XV', pope: 'Benedictus XV', issuerId: 'rp:benedictus-xv', began: '1914-09-03' },
   // `I. - ACTA PII PP. XI` (AAS 23, 1931; AAS 24-31, 1932-1939, with the OCR's `L - ACTA
   // PII PP. XI` in 1935 and 1937). Elected 6 February 1922.
   { genitive: 'PII XI', pope: 'Pius XI', issuerId: 'rp:pius-xi', began: '1922-02-06' },
@@ -53,22 +53,22 @@ export const ACTA_POPES: readonly ActaPope[] = [
   // The OCR of AAS 51 (1959) reads the name as `I0A1OTS` (`II - ACTA I0A1OTS PP. XXIII`,
   // p. 933, the part that carries every act of his first full year): listed as an OCR
   // spelling, since no other pope of the AAS bears the numeral XXIII. Elected 28 October 1958.
-  { genitive: 'IOANNIS XXIII', pope: 'Ioannes XXIII', issuerId: 'rp:john-xxiii', began: '1958-10-28', ocr: ['I0A1OTS XXIII'] },
+  { genitive: 'IOANNIS XXIII', pope: 'Ioannes XXIII', issuerId: 'rp:ioannes-xxiii', began: '1958-10-28', ocr: ['I0A1OTS XXIII'] },
   // `I - ACTA PAULI PP. VI` (AAS 70, 1978; AAS 57-69, 1965-1977), `IV - ACTA PAULI PP. VI`
   // (AAS 55, 1963, after *Acta in morte Ioannis PP. XXIII* and *Acta Conclavis*), `II -
   // ACTA PAULI PP. VI` (AAS 56, 1964); AAS 67 (1975) prints `I - ACTA. PAULI PP. VI`, the
   // full stop dropped by the parser. Elected 21 June 1963.
-  { genitive: 'PAULI VI', pope: 'Paulus VI', issuerId: 'rp:paul-vi', began: '1963-06-21' },
+  { genitive: 'PAULI VI', pope: 'Paulus VI', issuerId: 'rp:paulus-vi', began: '1963-06-21' },
   // `II - ACTA IOANNIS PAULI PP. I` (AAS 70, 1978). Elected 26 August 1978.
-  { genitive: 'IOANNIS PAULI I', pope: 'Ioannes Paulus I', issuerId: 'rp:john-paul-i', began: '1978-08-26' },
+  { genitive: 'IOANNIS PAULI I', pope: 'Ioannes Paulus I', issuerId: 'rp:ioannes-paulus-i', began: '1978-08-26' },
   // `III - ACTA IOANNIS PAULI PP. II` (AAS 70, 1978). Elected 16 October 1978.
-  { genitive: 'IOANNIS PAULI II', pope: 'Ioannes Paulus II', issuerId: 'rp:john-paul-ii', began: '1978-10-16' },
+  { genitive: 'IOANNIS PAULI II', pope: 'Ioannes Paulus II', issuerId: 'rp:ioannes-paulus-ii', began: '1978-10-16' },
   // `I – ACTA BENEDICTI XVI` (the 2012 index, and the 2020 index's second part; the 2018,
   // 2020 and 2021 indexes also name him in brackets before an entry, `[Benedictus PP.
   // XVI: 6 Iun. 2010]`, which the parser renders with the same label). Elected 19 April 2005.
-  { genitive: 'BENEDICTI XVI', pope: 'Benedictus XVI', issuerId: 'rp:benedict-xvi', began: '2005-04-19' },
+  { genitive: 'BENEDICTI XVI', pope: 'Benedictus XVI', issuerId: 'rp:benedictus-xvi', began: '2005-04-19' },
   // `I – ACTA FRANCISCI PP.` (2015-2024). Elected 13 March 2013.
-  { genitive: 'FRANCISCI', pope: 'Franciscus', issuerId: 'rp:francis-i', began: '2013-03-13' },
+  { genitive: 'FRANCISCI', pope: 'Franciscus', issuerId: 'rp:franciscus-i', began: '2013-03-13' },
 ];
 
 const BY_GENITIVE = new Map(ACTA_POPES.flatMap((p) => [[p.genitive, p] as const, ...(p.ocr ?? []).map((g) => [g, p] as const)]));

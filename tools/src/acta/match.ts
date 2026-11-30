@@ -39,7 +39,7 @@ import type { DocumentRecord } from '../types.js';
 /**
  * The index's pope heading (nominative, as the parser renders it) to the CRPDR issuer,
  * from the popes table (popes.ts): 'Pius X' -> 'rp:pius-x', 'Franciscus' ->
- * 'rp:francis-i'. The bracketed pope of the 2018-2021 indexes (`[Benedictus PP. XVI: …]`)
+ * 'rp:franciscus-i'. The bracketed pope of the 2018-2021 indexes (`[Benedictus PP. XVI: …]`)
  * renders to the same label as the 2012 and 2020 part heading.
  */
 export const POPE_ISSUERS: Readonly<Record<string, string>> =

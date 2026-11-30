@@ -9,7 +9,7 @@ const entry = (over: Partial<ActaEntry>): ActaEntry => ({
   incipit: null, quoted: false, toponym: null, description: '', raw: '', ...over,
 });
 const doc = (over: Partial<DocumentRecord> & { id: string }): DocumentRecord => ({
-  title: over.id, idStatus: 'minted', genre: 'apostolic-letter', issuerId: 'rp:francis-i',
+  title: over.id, idStatus: 'minted', genre: 'apostolic-letter', issuerId: 'rp:franciscus-i',
   issuerType: 'pope', date: '2023-02-20', characteristics: ['motu-proprio'], ...over,
 });
 
@@ -17,9 +17,9 @@ describe('matchActa', () => {
   it('matches the only candidate of the class on the date, whatever the incipits say', () => {
     const r = matchActa(
       [entry({ incipit: 'Ius nativum', page: 263 })],
-      [doc({ id: 'mag:francis-i/il-diritto-nativo-2023', incipit: 'Il Diritto Nativo' })],
+      [doc({ id: 'mag:franciscus-i/il-diritto-nativo-2023', incipit: 'Il Diritto Nativo' })],
     );
-    expect(r.matches).toEqual([expect.objectContaining({ documentId: 'mag:francis-i/il-diritto-nativo-2023', by: 'unique' })]);
+    expect(r.matches).toEqual([expect.objectContaining({ documentId: 'mag:franciscus-i/il-diritto-nativo-2023', by: 'unique' })]);
     expect(r.matches[0]!.entry.raw).toBeDefined();
     expect(r.unmatched).toEqual([]);
   });
@@ -27,43 +27,43 @@ describe('matchActa', () => {
   it('requires the class: same genre without the characteristic is a class mismatch, reported with the candidate', () => {
     const r = matchActa(
       [entry({ incipit: 'Fondo Pensioni' })],
-      [doc({ id: 'mag:francis-i/apostolic-letter-2023-02-20', idStatus: 'provisional', characteristics: [] })],
+      [doc({ id: 'mag:franciscus-i/apostolic-letter-2023-02-20', idStatus: 'provisional', characteristics: [] })],
     );
     expect(r.matches).toEqual([]);
     expect(r.unmatched).toHaveLength(1);
-    expect(r.unmatched[0]!.sameDate.map((c) => c.id)).toEqual(['mag:francis-i/apostolic-letter-2023-02-20']);
+    expect(r.unmatched[0]!.sameDate.map((c) => c.id)).toEqual(['mag:franciscus-i/apostolic-letter-2023-02-20']);
   });
 
   it('tells several candidates apart by the incipit slug', () => {
     const docs = [
-      doc({ id: 'mag:francis-i/mitis-iudex-dominus-iesus-2015', incipit: 'Mitis Iudex Dominus Iesus', date: '2015-08-15' }),
-      doc({ id: 'mag:francis-i/mitis-et-misericors-iesus-2015', incipit: 'Mitis et misericors Iesus', date: '2015-08-15' }),
+      doc({ id: 'mag:franciscus-i/mitis-iudex-dominus-iesus-2015', incipit: 'Mitis Iudex Dominus Iesus', date: '2015-08-15' }),
+      doc({ id: 'mag:franciscus-i/mitis-et-misericors-iesus-2015', incipit: 'Mitis et misericors Iesus', date: '2015-08-15' }),
     ];
     const r = matchActa([
       entry({ incipit: 'Mitis et misericors Iesus', date: '2015-08-15', page: 946 }),
       entry({ incipit: 'Mitis Iudex Dominus Iesus', date: '2015-08-15', page: 958 }),
     ], docs);
     expect(r.matches.map((m) => [m.entry.page, m.documentId, m.by])).toEqual([
-      [946, 'mag:francis-i/mitis-et-misericors-iesus-2015', 'incipit'],
-      [958, 'mag:francis-i/mitis-iudex-dominus-iesus-2015', 'incipit'],
+      [946, 'mag:franciscus-i/mitis-et-misericors-iesus-2015', 'incipit'],
+      [958, 'mag:franciscus-i/mitis-iudex-dominus-iesus-2015', 'incipit'],
     ]);
   });
 
   it('tells several constitutions apart by the toponym against the title', () => {
     const docs = [
-      doc({ id: 'mag:francis-i/cum-mirabilia-2022', genre: 'papal-bull', characteristics: ['apostolic-constitution'],
+      doc({ id: 'mag:franciscus-i/cum-mirabilia-2022', genre: 'papal-bull', characteristics: ['apostolic-constitution'],
         date: '2022-12-14', title: 'Il Santo Padre ha eretto la Diocesi di Vucariensis (Nigeria)' }),
-      doc({ id: 'mag:francis-i/alia-2022', genre: 'papal-bull', characteristics: ['apostolic-constitution'],
+      doc({ id: 'mag:franciscus-i/alia-2022', genre: 'papal-bull', characteristics: ['apostolic-constitution'],
         date: '2022-12-14', title: 'Il Santo Padre ha eretto la Diocesi di Katsina (Nigeria)' }),
     ];
     const r = matchActa([entry({ category: 'CONSTITUTIONES APOSTOLICAE', toponym: 'VuCArien.', date: '2022-12-14' })], docs);
-    expect(r.matches.map((m) => [m.documentId, m.by])).toEqual([['mag:francis-i/cum-mirabilia-2022', 'toponym']]);
+    expect(r.matches.map((m) => [m.documentId, m.by])).toEqual([['mag:franciscus-i/cum-mirabilia-2022', 'toponym']]);
   });
 
   it('reports what neither the incipit nor the toponym can separate as ambiguous, with every candidate', () => {
     const docs = [
-      doc({ id: 'mag:francis-i/apostolic-letter-2013-10-13-1', idStatus: 'provisional', characteristics: [], date: '2013-10-13' }),
-      doc({ id: 'mag:francis-i/apostolic-letter-2013-10-13-2', idStatus: 'provisional', characteristics: [], date: '2013-10-13' }),
+      doc({ id: 'mag:franciscus-i/apostolic-letter-2013-10-13-1', idStatus: 'provisional', characteristics: [], date: '2013-10-13' }),
+      doc({ id: 'mag:franciscus-i/apostolic-letter-2013-10-13-2', idStatus: 'provisional', characteristics: [], date: '2013-10-13' }),
     ];
     const r = matchActa([entry({ category: 'LITTERAE APOSTOLICAE', incipit: 'Spiritus Domini', date: '2013-10-13' })], docs);
     expect(r.matches).toEqual([]);
@@ -74,11 +74,11 @@ describe('matchActa', () => {
   it('reports a candidate a day off as a near-miss and never matches it', () => {
     const r = matchActa(
       [entry({ incipit: 'Ius nativum', date: '2023-02-20' })],
-      [doc({ id: 'mag:francis-i/ius-nativum-2023', incipit: 'Ius nativum', date: '2023-02-21' })],
+      [doc({ id: 'mag:franciscus-i/ius-nativum-2023', incipit: 'Ius nativum', date: '2023-02-21' })],
     );
     expect(r.matches).toEqual([]);
     expect(r.unmatched[0]!.sameDate).toEqual([]);
-    expect(r.unmatched[0]!.nearMisses.map((c) => [c.id, c.date])).toEqual([['mag:francis-i/ius-nativum-2023', '2023-02-21']]);
+    expect(r.unmatched[0]!.nearMisses.map((c) => [c.id, c.date])).toEqual([['mag:franciscus-i/ius-nativum-2023', '2023-02-21']]);
   });
 
   it('does not attempt a category the registry does not harvest, nor an unknown pope', () => {
@@ -86,7 +86,7 @@ describe('matchActa', () => {
       entry({ category: 'HOMILIAE', date: '2023-01-01' }),
       entry({ category: 'CONSISTORIA', date: '2023-01-01' }),
       entry({ pope: 'Leo XIV', date: '2025-05-09' }),
-    ], [doc({ id: 'mag:francis-i/x-2023', genre: 'homily', characteristics: [], date: '2023-01-01' })]);
+    ], [doc({ id: 'mag:franciscus-i/x-2023', genre: 'homily', characteristics: [], date: '2023-01-01' })]);
     expect(r.matches).toEqual([]);
     expect(r.skipped).toHaveLength(2);
     expect(r.unknownPope.map((e) => e.pope)).toEqual(['Leo XIV']);
@@ -95,15 +95,15 @@ describe('matchActa', () => {
   it('matches an Urbi et Orbi filed under Nuntii, the one category with two registry classes', () => {
     const r = matchActa(
       [entry({ category: 'NUNTII', date: '2022-12-25', description: 'Nuntius et Benedictio « Urbi et Orbi » in sollemnitate Nativitatis Domini' })],
-      [doc({ id: 'mag:francis-i/urbi-et-orbi-christmas-2022', genre: 'urbi-et-orbi', characteristics: [], date: '2022-12-25' })],
+      [doc({ id: 'mag:franciscus-i/urbi-et-orbi-christmas-2022', genre: 'urbi-et-orbi', characteristics: [], date: '2022-12-25' })],
     );
-    expect(r.matches.map((m) => m.documentId)).toEqual(['mag:francis-i/urbi-et-orbi-christmas-2022']);
+    expect(r.matches.map((m) => m.documentId)).toEqual(['mag:franciscus-i/urbi-et-orbi-christmas-2022']);
   });
 
   it('matches only the issuer the pope heading names', () => {
     const r = matchActa(
       [entry({ pope: 'Benedictus XVI', category: 'LITTERAE APOSTOLICAE', date: '2010-05-30' })],
-      [doc({ id: 'mag:francis-i/x-2010', characteristics: [], date: '2010-05-30' })],
+      [doc({ id: 'mag:franciscus-i/x-2010', characteristics: [], date: '2010-05-30' })],
     );
     expect(r.matches).toEqual([]);
     expect(r.unmatched).toHaveLength(1);
@@ -113,10 +113,10 @@ describe('matchActa', () => {
     const r = matchActa([
       entry({ category: 'NUNTII', date: '2016-01-24', page: 157 }),
       entry({ category: 'NUNTII', date: '2016-01-24', page: 165 }),
-    ], [doc({ id: 'mag:francis-i/world-communications-day-2016', genre: 'message', characteristics: [], date: '2016-01-24' })]);
+    ], [doc({ id: 'mag:franciscus-i/world-communications-day-2016', genre: 'message', characteristics: [], date: '2016-01-24' })]);
     expect(r.matches).toEqual([]);
     expect(r.conflicts).toEqual([{
-      documentId: 'mag:francis-i/world-communications-day-2016',
+      documentId: 'mag:franciscus-i/world-communications-day-2016',
       entries: [expect.objectContaining({ page: 157 }), expect.objectContaining({ page: 165 })],
     }]);
   });
@@ -127,7 +127,7 @@ describe('matchActa', () => {
       pope: 'Paulus VI', category: 'CONSTITUTIONES APOSTOLICAE', date: '1977-11-10', year: 1978, volume: 70, ...over,
     });
     const shelf = doc({
-      id: 'mag:paul-vi/avkaensis-1977', issuerId: 'rp:paul-vi', genre: 'papal-bull', characteristics: ['apostolic-constitution'],
+      id: 'mag:paulus-vi/avkaensis-1977', issuerId: 'rp:paulus-vi', genre: 'papal-bull', characteristics: ['apostolic-constitution'],
       date: '1977-11-10', title: 'Avkaensis', incipit: 'Avkaensis',
     });
     const r = matchActa([
@@ -135,13 +135,13 @@ describe('matchActa', () => {
       constitution({ page: 8, toponym: 'AVKAËNSIS', incipit: 'Verba Christi' }),
       constitution({ page: 82, toponym: 'AMBIKAPURENSIS', incipit: 'Votis concedere' }),
     ], [shelf]);
-    expect(r.matches.map((m) => [m.entry.page, m.documentId, m.by])).toEqual([[8, 'mag:paul-vi/avkaensis-1977', 'toponym']]);
+    expect(r.matches.map((m) => [m.entry.page, m.documentId, m.by])).toEqual([[8, 'mag:paulus-vi/avkaensis-1977', 'toponym']]);
     expect(r.conflicts).toEqual([]);
     expect(r.unmatched.map((u) => [u.entry.page, u.sameDate.map((c) => c.id)])).toEqual([
-      [81, ['mag:paul-vi/avkaensis-1977']], [82, ['mag:paul-vi/avkaensis-1977']],
+      [81, ['mag:paulus-vi/avkaensis-1977']], [82, ['mag:paulus-vi/avkaensis-1977']],
     ]);
     // The incipit slug is evidence too; two evidenced claims, or none, keep neither.
-    const letter = doc({ id: 'mag:paul-vi/plus-nongentos-1978', issuerId: 'rp:paul-vi', characteristics: [], date: '1978-03-11', incipit: 'Plus nongentos' });
+    const letter = doc({ id: 'mag:paulus-vi/plus-nongentos-1978', issuerId: 'rp:paulus-vi', characteristics: [], date: '1978-03-11', incipit: 'Plus nongentos' });
     const l = matchActa([
       entry({ pope: 'Paulus VI', category: 'LITTERAE APOSTOLICAE', date: '1978-03-11', page: 284, incipit: 'Plus nongentos' }),
       entry({ pope: 'Paulus VI', category: 'LITTERAE APOSTOLICAE', date: '1978-03-11', page: 321, incipit: 'Valentinae archidioecesis' }),
@@ -157,9 +157,9 @@ describe('matchActa', () => {
 
   it('matches a month-only entry by incipit within the month, and nothing else (acta volumes spec §4)', () => {
     const shelf = [
-      doc({ id: 'mag:benedict-xv/alloquentes-proxime-1917', issuerId: 'rp:benedict-xv', date: '1917-03-25', incipit: 'Alloquentes proxime' }),
-      doc({ id: 'mag:benedict-xv/nobilissimam-sacrarum-1917', issuerId: 'rp:benedict-xv', date: '1917-04-08', incipit: 'Nobilissimam sacrarum' }),
-      doc({ id: 'mag:benedict-xv/alia-1917', issuerId: 'rp:benedict-xv', date: '1917-04-20', incipit: 'Alia' }),
+      doc({ id: 'mag:benedictus-xv/alloquentes-proxime-1917', issuerId: 'rp:benedictus-xv', date: '1917-03-25', incipit: 'Alloquentes proxime' }),
+      doc({ id: 'mag:benedictus-xv/nobilissimam-sacrarum-1917', issuerId: 'rp:benedictus-xv', date: '1917-04-08', incipit: 'Nobilissimam sacrarum' }),
+      doc({ id: 'mag:benedictus-xv/alia-1917', issuerId: 'rp:benedictus-xv', date: '1917-04-20', incipit: 'Alia' }),
     ];
     const mp = (over: Partial<ActaEntry>) => entry({ pope: 'Benedictus XV', year: 1917, volume: 9, part: 'I', ...over });
     const r = matchActa([
@@ -170,8 +170,8 @@ describe('matchActa', () => {
       mp({ date: '1917-04', incipit: null, description: 'De clericorum Collegio', page: 210 }),
       // Two documents of the class with the incipit in the month: ambiguous.
       mp({ date: '1917-04', incipit: 'Alia', page: 211 }),
-    ], [...shelf, doc({ id: 'mag:benedict-xv/alia-1917-04-30', issuerId: 'rp:benedict-xv', date: '1917-04-30', incipit: 'Alia' })]);
-    expect(r.matches.map((m) => [m.entry.page, m.documentId, m.by])).toEqual([[167, 'mag:benedict-xv/alloquentes-proxime-1917', 'incipit-month']]);
+    ], [...shelf, doc({ id: 'mag:benedictus-xv/alia-1917-04-30', issuerId: 'rp:benedictus-xv', date: '1917-04-30', incipit: 'Alia' })]);
+    expect(r.matches.map((m) => [m.entry.page, m.documentId, m.by])).toEqual([[167, 'mag:benedictus-xv/alloquentes-proxime-1917', 'incipit-month']]);
     expect(r.unmatched.map((u) => [u.entry.page, u.sameDate.length, u.nearMisses.length])).toEqual([[209, 3, 0], [210, 3, 0]]);
     expect(r.ambiguous.map((a) => a.entry.page)).toEqual([211]);
   });
@@ -193,11 +193,11 @@ describe('matchActa on the volumes of 1979-2002 (phase 2b-ii-c)', () => {
     expect(incipitSlug('Caritas Christi (Ludovico a Casaurea)')).toBe('caritas-christi');
     expect(incipitSlug('Qui a pueris')).toBe('qui-a-pueris');
     const docs = [
-      doc({ id: 'mag:john-paul-ii/tanta-est-episcopus-ipialensis-1981', issuerId: 'rp:john-paul-ii', incipit: 'Tanta est (Episcopus Ipialensis)', title: 'Tanta est (Episcopus Ipialensis)', date: '1981-02-18', characteristics: [] }),
-      doc({ id: 'mag:john-paul-ii/quod-ait-1981', issuerId: 'rp:john-paul-ii', incipit: 'Quod ait', title: 'Quod ait', date: '1981-02-18', characteristics: [] }),
+      doc({ id: 'mag:ioannes-paulus-ii/tanta-est-episcopus-ipialensis-1981', issuerId: 'rp:ioannes-paulus-ii', incipit: 'Tanta est (Episcopus Ipialensis)', title: 'Tanta est (Episcopus Ipialensis)', date: '1981-02-18', characteristics: [] }),
+      doc({ id: 'mag:ioannes-paulus-ii/quod-ait-1981', issuerId: 'rp:ioannes-paulus-ii', incipit: 'Quod ait', title: 'Quod ait', date: '1981-02-18', characteristics: [] }),
     ];
     const r = matchActa([entry({ pope: 'Ioannes Paulus II', category: 'LITTERAE APOSTOLICAE', incipit: 'Tanta est', date: '1981-02-18', year: 1981, volume: 73, page: 4 })], docs);
-    expect(r.matches.map((m) => [m.documentId, m.by])).toEqual([['mag:john-paul-ii/tanta-est-episcopus-ipialensis-1981', 'incipit']]);
+    expect(r.matches.map((m) => [m.documentId, m.by])).toEqual([['mag:ioannes-paulus-ii/tanta-est-episcopus-ipialensis-1981', 'incipit']]);
   });
 
   it('re-points a two-page entry to the page a corrigendum keyed by its first page cites, instead of holding it (citedAt)', () => {
@@ -216,22 +216,22 @@ describe('matchActa on the volumes of 1979-2002 (phase 2b-ii-c)', () => {
   });
 
   it('lists the later printing of an act printed twice as a reprint, never a claim', () => {
-    const docs = [doc({ id: 'mag:benedict-xvi/ibi-vacabimus-2011', issuerId: 'rp:benedict-xvi', incipit: 'Ibi vacabimus', date: '2011-07-03', characteristics: [] })];
+    const docs = [doc({ id: 'mag:benedictus-xvi/ibi-vacabimus-2011', issuerId: 'rp:benedictus-xvi', incipit: 'Ibi vacabimus', date: '2011-07-03', characteristics: [] })];
     const r = matchActa([
       entry({ pope: 'Benedictus XVI', category: 'LITTERAE APOSTOLICAE', incipit: 'Ibi vacabimus', date: '2011-07-03', year: 2012, volume: 104, page: 482 }),
       entry({ pope: 'Benedictus XVI', category: 'LITTERAE APOSTOLICAE', incipit: 'Ibi vacabimus', date: '2011-07-03', year: 2020, volume: 112, page: 479 }),
     ], docs);
-    expect(r.matches.map((m) => [m.entry.year, m.documentId])).toEqual([[2012, 'mag:benedict-xvi/ibi-vacabimus-2011']]);
+    expect(r.matches.map((m) => [m.entry.year, m.documentId])).toEqual([[2012, 'mag:benedictus-xvi/ibi-vacabimus-2011']]);
     expect(r.reprints.map((e) => e.year)).toEqual([2020]);
     expect(r.conflicts).toEqual([]);
   });
 
   it('withholds both references of a page two matched documents cite unless ACTA_SHARED_PAGES lists the pair', () => {
     const docs = [
-      doc({ id: 'mag:john-paul-ii/pro-nostro-1979', issuerId: 'rp:john-paul-ii', incipit: 'Pro Nostro', date: '1979-05-02', characteristics: [] }),
-      doc({ id: 'mag:john-paul-ii/qui-a-pueris-1979', issuerId: 'rp:john-paul-ii', incipit: 'Qui a pueris', date: '1979-05-05', characteristics: [] }),
-      doc({ id: 'mag:john-paul-ii/portus-blairensis-1984', issuerId: 'rp:john-paul-ii', title: 'Portus Blairensis', date: '1984-06-22', genre: 'papal-bull', characteristics: ['apostolic-constitution'] }),
-      doc({ id: 'mag:john-paul-ii/cabindana-1984', issuerId: 'rp:john-paul-ii', title: 'Cabindana', date: '1984-07-02', genre: 'papal-bull', characteristics: ['apostolic-constitution'] }),
+      doc({ id: 'mag:ioannes-paulus-ii/pro-nostro-1979', issuerId: 'rp:ioannes-paulus-ii', incipit: 'Pro Nostro', date: '1979-05-02', characteristics: [] }),
+      doc({ id: 'mag:ioannes-paulus-ii/qui-a-pueris-1979', issuerId: 'rp:ioannes-paulus-ii', incipit: 'Qui a pueris', date: '1979-05-05', characteristics: [] }),
+      doc({ id: 'mag:ioannes-paulus-ii/portus-blairensis-1984', issuerId: 'rp:ioannes-paulus-ii', title: 'Portus Blairensis', date: '1984-06-22', genre: 'papal-bull', characteristics: ['apostolic-constitution'] }),
+      doc({ id: 'mag:ioannes-paulus-ii/cabindana-1984', issuerId: 'rp:ioannes-paulus-ii', title: 'Cabindana', date: '1984-07-02', genre: 'papal-bull', characteristics: ['apostolic-constitution'] }),
     ];
     const jp2 = (over: Partial<ActaEntry>) => entry({ pope: 'Ioannes Paulus II', category: 'LITTERAE APOSTOLICAE', ...over });
     const r = matchActa([
@@ -242,8 +242,8 @@ describe('matchActa on the volumes of 1979-2002 (phase 2b-ii-c)', () => {
       jp2({ category: 'CONSTITUTIONES APOSTOLICAE', incipit: 'EX quo', toponym: 'PORTUS BLAIRENSIS', date: '1984-06-22', year: 1984, volume: 76, page: 946 }),
       jp2({ category: 'CONSTITUTIONES APOSTOLICAE', incipit: 'Catholicae prosperitas', toponym: 'CABINDANA', date: '1984-07-02', year: 1984, volume: 76, page: 946 }),
     ], docs);
-    expect(r.matches.map((m) => m.documentId).sort()).toEqual(['mag:john-paul-ii/pro-nostro-1979', 'mag:john-paul-ii/qui-a-pueris-1979']);
-    expect(r.sharedPages.map((sp) => [sp.page, sp.matches.map((m) => m.documentId)])).toEqual([['AAS:76:946', ['mag:john-paul-ii/portus-blairensis-1984', 'mag:john-paul-ii/cabindana-1984']]]);
+    expect(r.matches.map((m) => m.documentId).sort()).toEqual(['mag:ioannes-paulus-ii/pro-nostro-1979', 'mag:ioannes-paulus-ii/qui-a-pueris-1979']);
+    expect(r.sharedPages.map((sp) => [sp.page, sp.matches.map((m) => m.documentId)])).toEqual([['AAS:76:946', ['mag:ioannes-paulus-ii/portus-blairensis-1984', 'mag:ioannes-paulus-ii/cabindana-1984']]]);
   });
 });
 
@@ -278,15 +278,15 @@ describe('titleHasToponym (the volumes of 1959-1977)', () => {
     expect(titleIsToponym('Liberopolitanae (Muilaënsis)', 'LIBEROPOLITANAE')).toBe(false);
     // Durango, 22 November 1958: two erections from one mother see, told apart in the matcher.
     const docs = [
-      doc({ id: 'mag:john-xxiii/durangensis-chihuahuensis-1958', title: 'Durangensis (Chihuahuensis), con la quale …', issuerId: 'rp:john-xxiii', genre: 'papal-bull', characteristics: ['apostolic-constitution'], date: '1958-11-22', incipit: 'Durangensis (Chihuahuensis)' }),
-      doc({ id: 'mag:john-xxiii/papal-bull-1958-11-22', title: 'Durangensis - Sinaloensis (Mazatlanensis), con la quale …', idStatus: 'provisional', issuerId: 'rp:john-xxiii', genre: 'papal-bull', characteristics: ['apostolic-constitution'], date: '1958-11-22' }),
+      doc({ id: 'mag:ioannes-xxiii/durangensis-chihuahuensis-1958', title: 'Durangensis (Chihuahuensis), con la quale …', issuerId: 'rp:ioannes-xxiii', genre: 'papal-bull', characteristics: ['apostolic-constitution'], date: '1958-11-22', incipit: 'Durangensis (Chihuahuensis)' }),
+      doc({ id: 'mag:ioannes-xxiii/papal-bull-1958-11-22', title: 'Durangensis - Sinaloensis (Mazatlanensis), con la quale …', idStatus: 'provisional', issuerId: 'rp:ioannes-xxiii', genre: 'papal-bull', characteristics: ['apostolic-constitution'], date: '1958-11-22' }),
     ];
     const r = matchActa([
       entry({ pope: 'Ioannes XXIII', year: 1959, volume: 51, page: 406, category: 'CONSTITUTIONES APOSTOLICAE', date: '1958-11-22', toponym: 'DURANGENSIS-SINALOENSIS (Mazatlanensis)', incipit: 'Qui hominum' }),
       entry({ pope: 'Ioannes XXIII', year: 1959, volume: 51, page: 400, category: 'CONSTITUTIONES APOSTOLICAE', date: '1958-11-22', toponym: 'DURANGENSIS (Chihuahuensis)', incipit: 'Ex quo' }),
     ], docs);
     expect(r.matches.map((m) => [m.entry.page, m.documentId, m.by])).toEqual([
-      [406, 'mag:john-xxiii/papal-bull-1958-11-22', 'toponym'], [400, 'mag:john-xxiii/durangensis-chihuahuensis-1958', 'toponym'],
+      [406, 'mag:ioannes-xxiii/papal-bull-1958-11-22', 'toponym'], [400, 'mag:ioannes-xxiii/durangensis-chihuahuensis-1958', 'toponym'],
     ]);
   });
 });

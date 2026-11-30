@@ -9,14 +9,14 @@ A keyword is a descriptive subject tag. It makes no claim about the document's a
 
 | ID | Title | Incipit | Genre | Issuer | Date |
 | --- | --- | --- | --- | --- | --- |
-| `mag:benedict-xv/treiensis-1920` | Treiensis | Treiensis | papal-bull | `rp:benedict-xv` | 1920-02-20 |
-| `mag:benedict-xv/catamarcensis-saltensis-1920` | Catamarcensis-Saltensis | Catamarcensis-Saltensis | papal-bull | `rp:benedict-xv` | 1920-05-22 |
-| `mag:paul-vi/chamberiensis-et-aliarum-1966` | Chamberiensis et aliarum | Chamberiensis et aliarum | papal-bull | `rp:paul-vi` | 1966-04-26 |
-| `mag:paul-vi/spalatensis-et-macarscensis-1969` | Spalatensis et Macarscensis | Spalatensis et Macarscensis | papal-bull | `rp:paul-vi` | 1969-07-27 |
-| `mag:john-paul-ii/interamnensis-narniensis-et-amerina-1983` | Interamnensis- Narniensis et Amerina | Interamnensis- Narniensis et Amerina | papal-bull | `rp:john-paul-ii` | 1983-09-13 |
-| `mag:john-paul-ii/pampilonensis-tudelensis-1984` | Pampilonensis-Tudelensis | Pampilonensis-Tudelensis | papal-bull | `rp:john-paul-ii` | 1984-08-11 |
-| `mag:john-paul-ii/terulensis-albarraciensis-1984` | Terulensis-Albarraciensis | Terulensis-Albarraciensis | papal-bull | `rp:john-paul-ii` | 1984-08-11 |
-| `mag:john-paul-ii/viterbiensis-1986` | Viterbiensis | Viterbiensis | papal-bull | `rp:john-paul-ii` | 1986-03-27 |
-| `mag:john-paul-ii/telsensis-1991` | Telsensis | Telsensis | papal-bull | `rp:john-paul-ii` | 1991-12-24 |
+| `mag:benedictus-xv/treiensis-1920` | Treiensis | Treiensis | papal-bull | `rp:benedictus-xv` | 1920-02-20 |
+| `mag:benedictus-xv/catamarcensis-saltensis-1920` | Catamarcensis-Saltensis | Catamarcensis-Saltensis | papal-bull | `rp:benedictus-xv` | 1920-05-22 |
+| `mag:paulus-vi/chamberiensis-et-aliarum-1966` | Chamberiensis et aliarum | Chamberiensis et aliarum | papal-bull | `rp:paulus-vi` | 1966-04-26 |
+| `mag:paulus-vi/spalatensis-et-macarscensis-1969` | Spalatensis et Macarscensis | Spalatensis et Macarscensis | papal-bull | `rp:paulus-vi` | 1969-07-27 |
+| `mag:ioannes-paulus-ii/interamnensis-narniensis-et-amerina-1983` | Interamnensis- Narniensis et Amerina | Interamnensis- Narniensis et Amerina | papal-bull | `rp:ioannes-paulus-ii` | 1983-09-13 |
+| `mag:ioannes-paulus-ii/pampilonensis-tudelensis-1984` | Pampilonensis-Tudelensis | Pampilonensis-Tudelensis | papal-bull | `rp:ioannes-paulus-ii` | 1984-08-11 |
+| `mag:ioannes-paulus-ii/terulensis-albarraciensis-1984` | Terulensis-Albarraciensis | Terulensis-Albarraciensis | papal-bull | `rp:ioannes-paulus-ii` | 1984-08-11 |
+| `mag:ioannes-paulus-ii/viterbiensis-1986` | Viterbiensis | Viterbiensis | papal-bull | `rp:ioannes-paulus-ii` | 1986-03-27 |
+| `mag:ioannes-paulus-ii/telsensis-1991` | Telsensis | Telsensis | papal-bull | `rp:ioannes-paulus-ii` | 1991-12-24 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

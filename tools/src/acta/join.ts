@@ -81,7 +81,7 @@ const ass = (volume: number, year: number, file: string, retrieved: string, year
  * precede the ten annual index PDFs of phase 1.
  * AAS 9 (1917) part II is the *Codex Iuris Canonici* itself and carries no chronological
  * index (its one papal act, *Providentissima Mater Ecclesia*, is on the bulls shelf as
- * `mag:benedict-xv/providentissima-mater-1917`), so only part I has a fixture.
+ * `mag:benedictus-xv/providentissima-mater-1917`), so only part I has a fixture.
  * The five ASS volumes of phase 2c-i (ass volumes spec §2) come first, keyed by volume.
  */
 export const ACTA_SOURCES: readonly ActaSource[] = [
