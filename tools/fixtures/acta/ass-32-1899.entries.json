@@ -1,6 +1,6 @@
 {
   "source": "ass-32",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-32-1899.txt (768 pages)",
   "volume": 32,
   "year": 1899,
@@ -19,14 +19,15 @@
       "toponym": null,
       "description": "SS. D. N. Leonis PP. XIII ad Archiepiscopos, Episcopos et Clerum Galliae.",
       "raw": "EPISTOLA ENCYCLICA SS. D. N. Leonis PP. XIII ad Archiepiscopos, / Episcopos et Clerum Galliae.",
-      "opening": "Vénérables Frères, très chers Fils. Depuis le jour",
+      "opening": "Depuis le jour où Nous avons été élevé",
       "anchor": "dateline",
       "evidence": {
         "heading": "EPISTOLA ENCYCLICA SS. D. N. Leonis PP. XIII ad Archiepiscopos, / Episcopos et Clerum Galliae.",
         "salutation": null,
-        "opening": "Vénérables Frères, très chers Fils.",
+        "opening": "Depuis le jour où Nous avons été élevé à la Chaire pon­",
         "dateline": "Donné à Rome, près Saint Pierre, le 8 Septembre de l'année 1899, de Notre Pontificat la vingt-deuxième.",
-        "header": "193"
+        "header": "193",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Auspicandae celebritatis sacrae, quam mense Maio per apo­",
         "dateline": null,
-        "header": "EX ACTIS CONSISTORIALIBUS"
+        "header": "EX ACTIS CONSISTORIALIBUS",
+        "subscription": null
       }
     },
     {
@@ -65,14 +67,15 @@
       "toponym": null,
       "description": "Cum vero eadem Sacra Rituum Congregatio, die 23 Mar­ tii 1900, rescripserit: « Quoad Sanctos nihil obstat ; quoad Bea­ tos vero, attentis peculiaribus rei adiunctis, de speciali gratia concedi potest»; Sanctitas Sua benigne annuit per sequens Breve:",
       "raw": "Cum vero eadem Sacra Rituum Congregatio, die 23 Mar­ / tii 1900, rescripserit: « Quoad Sanctos nihil obstat ; quoad Bea­ / tos vero, attentis peculiaribus rei adiunctis, de speciali gratia / concedi potest»; Sanctitas Sua benigne annuit per sequens / Breve:",
-      "opening": "Ad perpetuam rei memoriam. Inter subsidia religionis, quae",
+      "opening": "Inter subsidia religionis, quae Venerabiles Fratres Americae Latinae",
       "anchor": "dateline",
       "evidence": {
         "heading": "Cum vero eadem Sacra Rituum Congregatio, die 23 Mar­ / tii 1900, rescripserit: « Quoad Sanctos nihil obstat ; quoad Bea­ / tos vero, attentis peculiaribus rei adiunctis, de speciali gratia / concedi potest»; Sanctitas Sua benigne annuit per sequens / Breve:",
         "salutation": "LEO PP. XIII.",
         "opening": "Ad perpetuam rei memoriam. Inter subsidia religionis,",
         "dateline": "pensione indulgentiarum hoc anno Iubilaei. Datum Romae apud S. Petrum sub Annulo Piscatoris die III Aprilis MDCCCC , Pontificatus Nostri Anno Vigesimo tertio.",
-        "header": "700 EX S. G. NEG. ECCL. EXTRA ORD. PRAEPOSITA"
+        "header": "700 EX S. G. NEG. ECCL. EXTRA ORD. PRAEPOSITA",
+        "subscription": "Pro Dno Card. MACCHI"
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Oblatis Nobis precibus a dilecto filio Caesare Cagherò pro­",
         "dateline": "laei. Datum Romae apud S. Petrum sub Annulo Piscatoris die X Martii MCM, Pontificatus Nostri Anno Vigesimotertio.",
-        "header": "EX S. C. RITUUM 757"
+        "header": "EX S. C. RITUUM 757",
+        "subscription": "Pro Dno Card. MACCHI"
       }
     }
   ],
@@ -219,6 +223,17 @@
     "omitted": [
       700,
       757
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve quo conceditur indulgentia tercentum dierum recitantibus orationem in calce relatam, in honorem Mariae SSmae Auxiliatricis",
+          "page": 757,
+          "raw": "Breve quo conceditur indulgentia / tercentum dierum recitantibus / orationem in calce relatam, in / honorem Mariae SSmae Auxilia­ / tricis 757",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

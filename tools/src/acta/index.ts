@@ -199,7 +199,7 @@ export interface ActaEntry {
   /** How an ASS entry was found: from the act's dateline, from an allocution's heading, or from a curated reading (ASS_READINGS). */
   anchor?: 'dateline' | 'heading' | 'reading';
   /** The lines an ASS entry's fields were read from, as extracted (ass.ts, AssEvidence). */
-  evidence?: { heading: string; salutation: string | null; opening: string; dateline: string | null; header: string };
+  evidence?: { heading: string; salutation: string | null; opening: string; dateline: string | null; header: string; subscription: string | null };
 }
 
 /** An entry the index opened whose page the OCR lost: everything the line prints but the page (spec §10.3). */

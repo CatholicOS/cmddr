@@ -27,6 +27,8 @@ export interface SummaCheck {
   unclaimed: SummaRow[];
   /** Pages of scanned acts the summa does not list. */
   omitted: number[];
+  /** The brief rows outside the papal part (`parseSummaBriefRows`), by whether a scanned act sits on their page. */
+  briefs: { claimed: SummaRow[]; unclaimed: SummaRow[] };
 }
 
 const SUMMA_HEAD_RE = /^[\s\S]{0,60}?(SUMMA\s+A[CGO]TO[RKT]?[UTJ]*M|INDEX\s+ANALYTICUS)/;
@@ -257,7 +259,7 @@ export function splitColumns(page: string): string[] {
  * a genuine digit within its first four characters, so a short Latin word made entirely of
  * OCR-digit-letters (`iis`, `sis`) never reads as a page and closes a row.
  */
-const ROW_END_RE = /^(.*?)(?:\s*(?:pag\.|»|>|\*|·|\.+|\s))\s*(?=[\dOoiIlSsgB]{0,3}\d)([\dOoiIlSsgB][\dOoiIlSsgB]{0,3}(?:\s\d{1,2})?)(?:\s+et\s+(\d[\dOoiIlSsgB]{0,3}))?\s*\.?\s*$/;
+export const ROW_END_RE = /^(.*?)(?:\s*(?:pag\.|»|>|\*|·|\.+|\s))\s*(?=[\dOoiIlSsgB]{0,3}\d)([\dOoiIlSsgB][\dOoiIlSsgB]{0,3}(?:\s\d{1,2})?)(?:\s+et\s+(\d[\dOoiIlSsgB]{0,3}))?\s*\.?\s*$/;
 
 /**
  * The rows of the papal part: from the papal heading (or the summa's first line, when the
@@ -358,14 +360,85 @@ export function parseSummaPapalPart(text: string): { rows: SummaRow[]; heading: 
   return { rows, heading, end, reopened };
 }
 
-export function checkSumma(entries: readonly { page: number }[], summa: { pages: { from: number; to: number } | null; rows: SummaRow[] }): SummaCheck {
+/**
+ * A row that opens a brief: `Breve` or `Brevia` (the plural, ASS 1-26's `Brevia` rows), `Litterae
+ * in forma brevis`, or `Litterae decretales` (a canonisation's decretal letters).
+ */
+const BRIEF_ROW_RE = /^(?:Brev(?:e|ia)\b|Litterae\s+in\s+forma\s+[Bb]revis|Litterae\s+decretales)/i;
+/** A section heading of the summa that is not itself a dicastery regex match: `EX ...`, `ACTA ...`, `S. C. ...`, `LITTERAE ...`, `SECRETARIA ...`, in capitals. */
+const SECTION_HEAD_RE = /^\s*(?:EX\s|ACTA\s|S{1,2}\.\s?C|LITTERAE\b|SECRETARIA\b)/;
+const CAPS_ONLY_RE = /^[^a-z]*[A-Z]{2}[^a-z]*$/;
+
+/**
+ * The brief rows of the summa that lie outside the papal part: the rows of any section whose
+ * description opens `Breve`/`Brevia`, `Litterae in forma brevis` or `Litterae decretales`,
+ * each with the capitalised section heading last seen above it (`EX SECRETARIA BREVIUM`;
+ * beatification briefs are listed there, and once, in ASS 38 (1905), the heading a right
+ * column's row carries is the left column's last -- `EX SACRO CONSISTORIO` -- since
+ * `splitColumns` reads the left column whole before the right). A row accumulates lines
+ * until one ends in a page token, as in `parseSummaPapalPart`, which this function does not
+ * touch: it has its own loop, never pauses at a heading, and drops the rows the papal part
+ * already holds (matched by page and description). A page token the OCR leaves a stray dash
+ * on (`ag- 133-`, ASS 38 (1905) 133) is read with the dash removed.
+ */
+export function parseSummaBriefRows(text: string): (SummaRow & { heading: string })[] {
+  return briefRowsOf(text).filter((r): r is SummaRow & { heading: string } => r.page !== null);
+}
+
+/**
+ * The brief rows whose page token the summa prints but `normalisePage` rejects (ASS 40 (1907):
+ * `Breve solemnis beatificationis Ven. Bonaventurae a Barcinone . . » 3st5`, the OCR's `t` for a
+ * digit): a row that ends in a leader or sign and a short token holding a digit, though
+ * `ROW_END_RE` reads no page from it. It is closed there, not run into the next row, which would
+ * take the next row's page and make an act no scanned entry sits on look claimed.
+ */
+export function parseSummaUnreadBriefRows(text: string): (Omit<SummaRow, 'page'> & { heading: string })[] {
+  return briefRowsOf(text).filter((r) => r.page === null).map(({ description, raw, heading }) => ({ description, raw, heading }));
+}
+
+/** A row end `ROW_END_RE` does not read: a leader or sign, then a token of up to six characters with a digit in it. */
+const UNREAD_END_RE = /^(.*?)(?:\s*(?:pag\.|»|>|\*|·|\.+))\s*(?=\S{0,5}\d)\S{1,6}\s*\.?\s*$/;
+
+function briefRowsOf(text: string): (Omit<SummaRow, 'page'> & { page: number | null; heading: string })[] {
+  // The brief row's description loses its trailing leaders and signs (below); the papal part's
+  // keeps them (`... sui sacerdotii .`, ASS 21 (1888) 65), so both are keyed tidied, or the
+  // papal row is counted again as a brief row.
+  const tidy = (d: string): string => d.replace(/­\s*/g, '').replace(/(?:\s*[.»>*·])+\s*$/, '').replace(/\s+/g, ' ').trim();
+  const papal = new Set(parseSummaPapalPart(text).rows.map((r) => `${r.page}|${tidy(r.description)}`));
+  const out: (Omit<SummaRow, 'page'> & { page: number | null; heading: string })[] = [];
+  let heading = '(before any heading)';
+  let acc: string[] = [];
+  for (const lineRaw of text.split('\f').flatMap(splitColumns)) {
+    const line = lineRaw.replace(/(\d)-\s*$/, '$1');
+    // A line of OCR digit-letters only (`II`, what is left of the running head's `27II`, ASS 38
+    // (1905) 417) is a page number's residue: left in, it opens the next row (`II Breve ...`)
+    // and the row no longer begins with `Breve`.
+    if (line.trim() === '' || /^\s*ACTA\s+S\.\s*SEDIS,\s*VOL\./.test(line) || /^\s*[iIlOo]{1,4}\s*$/.test(line) || HEADER_LINE_RE.test(line.replace(/\s+/g, ' '))) continue;
+    const m = line.match(ROW_END_RE);
+    if (!m && SECTION_HEAD_RE.test(line) && CAPS_ONLY_RE.test(line.trim().replace(/\(\w{1,2}\)/g, ''))) { heading = line.replace(/\s+/g, ' ').trim(); acc = []; continue; }
+    acc.push(line.trim());
+    const u = m ? null : line.match(UNREAD_END_RE);
+    if (!m && !u) continue;
+    const page = m ? normalisePage(m[2]!) : null;
+    const raw = acc.join(' / ');
+    const description = tidy(acc.slice(0, -1).concat((m ?? u)![1]!.trim()).join(' '));
+    acc = [];
+    if (!BRIEF_ROW_RE.test(description) || (page !== null && papal.has(`${page}|${description}`))) continue;
+    out.push({ description, page, raw, heading });
+  }
+  return out;
+}
+
+export function checkSumma(entries: readonly { page: number }[], summa: { pages: { from: number; to: number } | null; rows: SummaRow[]; briefs?: SummaRow[] }): SummaCheck {
   const actPages = new Set(entries.map((e) => e.page));
   const rowPages = new Set(summa.rows.map((r) => r.page));
+  const briefs = summa.briefs ?? [];
   return {
     pages: summa.pages,
     rows: summa.rows,
     claimed: [...new Set(summa.rows.filter((r) => actPages.has(r.page)).map((r) => r.page))],
     unclaimed: summa.rows.filter((r) => !actPages.has(r.page)),
     omitted: [...new Set(entries.filter((e) => !rowPages.has(e.page)).map((e) => e.page))],
+    briefs: { claimed: briefs.filter((r) => actPages.has(r.page)), unclaimed: briefs.filter((r) => !actPages.has(r.page)) },
   };
 }

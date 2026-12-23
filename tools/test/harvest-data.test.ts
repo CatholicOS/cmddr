@@ -4021,19 +4021,21 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     const perVolume = Object.fromEntries(sources.map((s) => [s.key, cited.filter((d) => d.acta!.volume === s.volume).length]));
     expect(perVolume).toEqual({
       // 2c-i's five sampled volumes, 2c-ii-b's five of Pius X, 2c-ii-c's twenty-one of
-      // Leo XIII and 2c-ii-d's ten of Pius IX -- the whole series. ASS 1, 14, 15 and 17 carry
-      // none: ASS 1 scans nothing by rule, and the other three scan 3, 1 and 4 acts whose
-      // shelf records do not exist (the reverse gap). Of Pius IX's ten, ASS 2, 9 and 10
+      // Leo XIII and 2c-ii-d's ten of Pius IX -- the whole series. ASS 1 and 14 carry
+      // none: ASS 1 scans nothing by rule, and ASS 14 scans acts whose shelf records do not
+      // exist (the reverse gap). ASS 15 carried none until the final review of 2c-iii PR 1
+      // gave *Cum multa* its own reading (`ASS:15:241`, `mag:leo-xiii/cum-multa-sint-1882`). Of Pius IX's ten, ASS 2, 9 and 10
       // carry none for the same reason (ASS 4 carried none until Task 4b's two overrides).
       'ass-1': 0, 'ass-2': 0, 'ass-3': 2, 'ass-4': 2, 'ass-5': 3, 'ass-6': 3, 'ass-7': 2,
       'ass-8': 3, 'ass-9': 0, 'ass-10': 0, 'ass-11': 3,
-      'ass-12': 5, 'ass-13': 2, 'ass-14': 0, 'ass-15': 0, 'ass-16': 2, 'ass-17': 1,
+      'ass-12': 5, 'ass-13': 2, 'ass-14': 0, 'ass-15': 1, 'ass-16': 2, 'ass-17': 1,
       'ass-18': 5, 'ass-19': 4, 'ass-20': 5, 'ass-21': 7, 'ass-22': 3, 'ass-23': 9, 'ass-24': 5,
-      'ass-25': 8, 'ass-26': 3, 'ass-27': 8, 'ass-28': 8, 'ass-29': 5, 'ass-30': 5, 'ass-31': 10,
+      'ass-25': 8, 'ass-26': 4, 'ass-27': 8, 'ass-28': 8, 'ass-29': 5, 'ass-30': 5, 'ass-31': 10,
       'ass-32': 2, 'ass-33': 21, 'ass-34': 7, 'ass-35': 8, 'ass-36': 7, 'ass-37': 19, 'ass-38': 9,
       'ass-39': 50, 'ass-40': 27, 'ass-41': 29,
     });
-    expect(cited).toHaveLength(292);
+    // The final review of 2c-iii PR 1 adds one, *Cum multa* (ASS 15 (1882) 241, an encyclical of Leo XIII).
+    expect(cited).toHaveLength(294);
     // By issuer and genre, from the harvest's own output. Phase 2c-ii-d adds the 16 of
     // ASS 2-11 and with them the first references Pius IX has ever carried (11) and the first
     // any council has (2, the dogmatic constitutions of Vatican I, whose genre is
@@ -4054,12 +4056,12 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     const byIssuer = new Map<string, number>();
     for (const d of cited) byIssuer.set(d.issuerId, (byIssuer.get(d.issuerId) ?? 0) + 1);
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'oec:vatican-i': 2, 'rp:leo-xiii': 136, 'rp:pius-ix': 13, 'rp:pius-x': 141,
+      'oec:vatican-i': 2, 'rp:leo-xiii': 138, 'rp:pius-ix': 13, 'rp:pius-x': 141,
     });
     const byGenre = new Map<string, number>();
     for (const d of cited) byGenre.set(d.genre ?? 'none', (byGenre.get(d.genre ?? 'none') ?? 0) + 1);
     expect(Object.fromEntries([...byGenre].sort())).toEqual({
-      'apostolic-exhortation': 1, 'apostolic-letter': 49, constitution: 2, encyclical: 52,
+      'apostolic-exhortation': 1, 'apostolic-letter': 50, constitution: 2, encyclical: 53,
       letter: 182, 'papal-bull': 6,
     });
   });
@@ -4164,7 +4166,11 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // #56 §2 adds one: the *Mella* brief of ASS 8, read at printed p. 623 across the file's two
     // exchanged leaves, which no shelf record of Pius IX can match (his shelf holds two records
     // dated 1875, neither in June), so it is held like every other ASS entry the shelves lack.
-    expect(creation.held.filter((h) => h.entry.series === 'ASS' && h.reason === 'series-not-created')).toHaveLength(197);
+    // 218 since phase 2c-iii Task 5 read the 23 briefs (22, and fix round 1's ASS:40:325) the summa lists outside its papal part and no
+    // scanned entry sits on (ASS_READINGS, 'ASS:9:513' ... 'ASS:40:203'): one of them (ASS 26 p. 440,
+    // Leo XIII's brief of 23 January 1894) is a record the briefs shelf already holds and matches, the
+    // other 21 are held.
+    expect(creation.held.filter((h) => h.entry.series === 'ASS' && h.reason === 'series-not-created')).toHaveLength(219);
     // Phase 2c-ii-b raised the series' first holds of another kind -- six `ambiguous` and two
     // `claimed-twice` -- and the curation round answered every one, so the reason map is again
     // a single entry. Four of the six were the greeting rule: `Nostr\w+` did not read the
@@ -4179,8 +4185,8 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // curated readings of that phase, so before ACTA_REPRINTS keyed the later one the join
     // claimed the document twice and wrote neither reference.
     // #56 §2: +1 `series-not-created`, the *Mella* brief of ASS 8 read at printed p. 623.
-    expect(Object.fromEntries([...reasons].sort())).toEqual({ reprint: 1, 'series-not-created': 197 });
-    expect(creation.held).toHaveLength(198);
+    expect(Object.fromEntries([...reasons].sort())).toEqual({ reprint: 1, 'series-not-created': 219 });
+    expect(creation.held).toHaveLength(220);
   });
 
   it('pins the scan and the summa check per volume as the era report §2 says', () => {
@@ -4328,13 +4334,18 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // #56 §2 adds two to ASS 8: the *Credente Cattolico* letter at printed 622, replacing the
     // scanned entry whose date the exchanged leaves had made the *Mella* brief's, and the brief
     // itself at printed 623, which the scan could not reach.
-    expect(Object.keys(ASS_READINGS)).toHaveLength(57);
+    // Phase 2c-iii Task 5 adds 23 (22, and ASS:40:325 in fix round 1): the briefs of the summa's non-papal sections no scan entry sits on
+    // (ASS 9 two, 11, 12, 13, 15 three, 25, 26, 27 two, 29, 30 two, 33, 35 two, 37, 38, 40 two).
+    // The final review of 2c-iii PR 1 adds two: ASS:13:385 (*Militans Iesu*, whose own-line
+    // address the scan kept as its opening) and ASS:15:241 (*Cum multa*, whose dateline the
+    // scan gave to the motu proprio at p. 193).
+    expect(Object.keys(ASS_READINGS)).toHaveLength(90);
     const byVolume = new Map<string, number>();
     for (const k of Object.keys(ASS_READINGS)) {
       const v = `ass-${k.split(':')[1]}`;
       byVolume.set(v, (byVolume.get(v) ?? 0) + 1);
     }
-    expect(Object.fromEntries([...byVolume].sort())).toEqual({ 'ass-1': 3, 'ass-2': 4, 'ass-3': 2, 'ass-5': 3, 'ass-6': 2, 'ass-8': 6, 'ass-12': 1, 'ass-14': 2, 'ass-15': 1, 'ass-17': 3, 'ass-19': 1, 'ass-23': 5, 'ass-28': 1, 'ass-29': 3, 'ass-30': 2, 'ass-31': 1, 'ass-32': 1, 'ass-33': 6, 'ass-39': 1, 'ass-41': 9 });
+    expect(Object.fromEntries([...byVolume].sort())).toEqual({ 'ass-1': 3, 'ass-2': 4, 'ass-3': 2, 'ass-5': 3, 'ass-6': 2, 'ass-8': 6, 'ass-9': 2, 'ass-11': 1, 'ass-12': 2, 'ass-13': 2, 'ass-14': 2, 'ass-15': 6, 'ass-17': 3, 'ass-18': 1, 'ass-19': 1, 'ass-20': 2, 'ass-23': 5, 'ass-25': 1, 'ass-26': 1, 'ass-27': 2, 'ass-28': 2, 'ass-29': 5, 'ass-30': 4, 'ass-31': 3, 'ass-32': 1, 'ass-33': 7, 'ass-35': 2, 'ass-37': 1, 'ass-38': 1, 'ass-39': 1, 'ass-40': 3, 'ass-41': 9 });
   });
 
   it('writes no reference the era\'s own hazards would falsify: not into a page-offset range, not on Pius IX after his death or in a year his shelf is empty, not on Leo XIII before his election', () => {

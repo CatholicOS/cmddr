@@ -1,6 +1,6 @@
 {
   "source": "ass-10",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-10-1877.txt (768 pages)",
   "volume": 10,
   "year": 1877,
@@ -19,14 +19,15 @@
       "toponym": null,
       "description": "OCCASIONE SUI QUINQUAGESIMI ANNI EPISCOPALIS HONORIS.",
       "raw": "OCCASIONE SUI QUINQUAGESIMI ANNI EPISCOPALIS HONORIS.",
-      "opening": "Universis Christifidelibus praesentes Litteras inspecturis salutem et Apostolicam",
+      "opening": "Quandoquidem Catholica Iuventutis Italicae Societas, praeter alia permulta",
       "anchor": "dateline",
       "evidence": {
         "heading": "OCCASIONE SUI QUINQUAGESIMI ANNI EPISCOPALIS HONORIS.",
         "salutation": "PIUS PP. IX.",
         "opening": "Universis Christifidelibus praesentes Litteras inspecturis",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XXVII Februarii MDCCCLXXVII. Pontificatus Nostri anno trigesimo primo.",
-        "header": "69"
+        "header": "69",
+        "subscription": "PRO D. CARD. ASQUINIO"
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Gratissimum est Nobis hodie conspectu frui frequentiaque",
         "dateline": null,
-        "header": "Í6Í"
+        "header": "Í6Í",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "PIUS PP. IX",
         "opening": "Pium sane et gloriae Deiparae et Immaculatae opportu­",
         "dateline": "Datum Romae, apud S. Petrum, die 24 Martii An. 1877. Pontificatus Nostri Anno Trigesimoprimo.",
-        "header": "Ì09"
+        "header": "Ì09",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Frequentia et conspectus vester iucundissimam Nobis op­",
         "dateline": null,
-        "header": "iii"
+        "header": "iii",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Ubi primum superiori mense, Vobis suffragia ferentibus,",
         "dateline": null,
-        "header": "877"
+        "header": "877",
+        "subscription": null
       }
     }
   ],
@@ -300,6 +305,17 @@
     "omitted": [
       69,
       209
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve Sanctissimi D. N. concedens plenariam indulgentiam occasione sui quinquagesimi anni Episcopalis honoris",
+          "page": 69,
+          "raw": "Breve Sanctissimi D. N. concedens / plenariam indulgentiam occasio­ / ne sui quinquagesimi anni Epi­ / scopalis honoris. . . » 69",
+          "heading": "EX ACTIS CONCISTORIALIBUS"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

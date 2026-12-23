@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { checkSumma, locateSumma, normalisePage, PAPAL_HEAD_FORMS, parseSummaPapalPart, splitColumns } from '../src/acta/summa.js';
+import { readdirSync, readFileSync } from 'node:fs';
+import { checkSumma, locateSumma, normalisePage, PAPAL_HEAD_FORMS, parseSummaBriefRows, parseSummaUnreadBriefRows, parseSummaPapalPart, splitColumns } from '../src/acta/summa.js';
 
 describe('normalisePage (spec §4): the OCR of a page number in the summa', () => {
   it('reads the digits and the letters the OCR puts for them: ig3 → 193, 3oo → 300, 3oi → 301, i3o → 130, 6 19 → 619, 5 80 → 580', () => {
@@ -299,7 +300,12 @@ describe('checkSumma (spec §4): every summa page must be a scanned act\'s page,
   it('splits the rows into claimed and unclaimed and lists the acts the summa omits', () => {
     const rows = [{ description: 'a', page: 427, raw: 'a 427' }, { description: 'b', page: 619, raw: 'b 619' }, { description: 'c', page: 193, raw: 'c 193' }];
     const check = checkSumma([{ page: 427 }, { page: 619 }, { page: 21 }], { pages: { from: 799, to: 809 }, rows });
-    expect(check).toEqual({ pages: { from: 799, to: 809 }, rows, claimed: [427, 619], unclaimed: [rows[2]], omitted: [21] });
+    expect(check).toEqual({ pages: { from: 799, to: 809 }, rows, claimed: [427, 619], unclaimed: [rows[2]], omitted: [21], briefs: { claimed: [], unclaimed: [] } });
+  });
+  it('splits the brief rows the same way, by the page a scanned act sits on', () => {
+    const briefs = [{ description: 'Breve a', page: 195, raw: 'x' }, { description: 'Breve b', page: 203, raw: 'y' }];
+    const check = checkSumma([{ page: 203 }], { pages: null, rows: [], briefs });
+    expect(check.briefs).toEqual({ claimed: [briefs[1]], unclaimed: [briefs[0]] });
   });
 });
 
@@ -360,5 +366,48 @@ describe('the first curation round (phase 2c-i, Task 4): the summa shapes the fi
     expect(heading).toBe('LITTERAE ET ACTA ROM. PONTIFICIS');
     expect(end).toBe('EX ACTIS CONSISTORIALIBUS');
     expect(rows.map((r) => r.page)).toEqual([3]);
+  });
+});
+
+describe('parseSummaBriefRows (phase 2c-iii): the brief rows outside the papal part', () => {
+  const fixture = (n: number) => readFileSync(new URL(`../fixtures/acta/ass-${n}-${n === 38 ? 1905 : n === 40 ? 1907 : 1890}.summa.txt`, import.meta.url), 'utf8');
+  it('ASS 40: the beatification briefs under EX SECRETARIA BREVIUM at pages 195, 203 and 457; the fourth, whose page the OCR prints `3st5`, is an unread row and does not take the next row\'s page (394)', () => {
+    const rows = parseSummaBriefRows(fixture(40));
+    expect(rows.map((r) => r.page)).toEqual([195, 203, 457]);
+    expect(rows.every((r) => r.heading === 'EX SECRETARIA BREVIUM')).toBe(true);
+    expect(rows[0]!.description).toMatch(/^Breve solemnis beatificationis Ven\. Iuliae Billiart/);
+    const unread = parseSummaUnreadBriefRows(fixture(40));
+    expect(unread).toHaveLength(1);
+    expect(unread[0]!.description).toBe('Breve solemnis beatificationis Ven. Bonaventurae a Barcinone');
+    expect(unread[0]!.heading).toBe('EX SECRETARIA BREVIUM');
+  });
+  it('sweeps every volume: the only unread brief rows of the series are ASS 40 Bonaventura (3st5) and ASS 41 Barat (7$7)', () => {
+    const found: string[] = [];
+    for (const f of readdirSync(new URL('../fixtures/acta/', import.meta.url)).filter((x) => x.endsWith('.summa.txt'))) {
+      for (const r of parseSummaUnreadBriefRows(readFileSync(new URL(`../fixtures/acta/${f}`, import.meta.url), 'utf8'))) found.push(`${f.slice(0, 6)} ${r.description.slice(0, 40)}`);
+    }
+    expect(found).toEqual(['ass-40 Breve solemnis beatificationis Ven. Bona', 'ass-41 Breve beatificationis Ven. Servae Dei Ma']);
+  });
+  it('sweeps every volume: no brief row has a page and description the papal part already lists (ASS 21 (1888) 65, whose papal row ends in a leader, `... sui sacerdotii .`)', () => {
+    // Letters only, so a trailing leader, sign or space on either side cannot hide a duplicate.
+    const fold = (d: string) => d.toLowerCase().replace(/[^a-z]/g, '');
+    const dupes: string[] = [];
+    for (const f of readdirSync(new URL('../fixtures/acta/', import.meta.url)).filter((x) => x.endsWith('.summa.txt'))) {
+      const text = readFileSync(new URL(`../fixtures/acta/${f}`, import.meta.url), 'utf8');
+      const papal = new Set(parseSummaPapalPart(text).rows.map((r) => `${r.page}|${fold(r.description)}`));
+      for (const r of parseSummaBriefRows(text)) if (papal.has(`${r.page}|${fold(r.description)}`)) dupes.push(`${f.slice(0, 6)} p. ${r.page} ${r.heading}`);
+    }
+    expect(dupes).toEqual([]);
+  });
+  it("ASS 38: Vianney's row (page 133, past the OCR's stray dash) and Agathangelus's (197), both filed under EX SACRO CONSISTORIO by column-read order, past the running head's `II` residue", () => {
+    const rows = parseSummaBriefRows(fixture(38));
+    expect(rows.map((r) => [r.page, r.heading])).toEqual([[133, 'EX SACRO CONSISTORIO'], [197, 'EX SACRO CONSISTORIO']]);
+  });
+  it('ASS 23: none -- its one `Litterae in forma brevis` row is in the papal part', () => {
+    expect(parseSummaBriefRows(fixture(23))).toEqual([]);
+  });
+  it('reads Brevia as well as Breve, and Litterae decretales, under any heading, and never a row the papal part holds', () => {
+    const text = 'SUMMA ACTORUM\nACTA ROMANI PONTIFICIS\nBreve ad quendam . . 5\nEX SECRETARIA BREVIUM\nBrevia duo de re . . 9\nLitterae decretales de Beato . . 12\nPiae preces . . 20\n';
+    expect(parseSummaBriefRows(text).map((r) => [r.page, r.heading])).toEqual([[9, 'EX SECRETARIA BREVIUM'], [12, 'EX SECRETARIA BREVIUM']]);
   });
 });

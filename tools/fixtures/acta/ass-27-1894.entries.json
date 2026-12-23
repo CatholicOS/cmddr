@@ -1,6 +1,6 @@
 {
   "source": "ass-27",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-27-1894.txt (768 pages)",
   "volume": 27,
   "year": 1894,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Litteras a vobis superiore anno accepimus, communis lae­",
         "dateline": "Datum Romae apud S. Petrum die II Iulii an. MDCCCXCIIII, Pontificatus Nostri decimo septimo.",
-        "header": "a"
+        "header": "a",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Plane",
         "dateline": "Datum Romae apud S. Petrum die 12 Iulii anno 1894, Pontificatus Nostri decimo septimo.",
-        "header": "LITTERAE 7"
+        "header": "LITTERAE 7",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Rem",
         "dateline": "Datum Romae apud S. Petrum die xxv iulii anno MDCCCXCIV, Pontificatus Nostri decimo septimo.",
-        "header": "74"
+        "header": "74",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Iucunda semper expectatione erectâque spe Octobrem men­",
         "dateline": "Datum Romae apud S. Petrum die VIII Sept. an. MDCCCXCIV, Pontificatus Nostri decimo septimo.",
-        "header": "177"
+        "header": "177",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Moerore sapientium omnium, desiderio autem Nostro haud",
         "dateline": "Datum Romae apud S. Petrum die iv Dec. MDCCCXCIV, Pontificatus nostri anno decimoséptimo.",
-        "header": "265"
+        "header": "265",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Christi nomen et regnum in gentibus quotidie latius proferre,",
         "dateline": "Datum Romae apud S. Petrum die 24 decembris anno 1894, Pontificatus Nostri decimo septimo. LEO PP. XIII",
-        "header": "385"
+        "header": "385",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "Longinqua oceani spatia animo et cogitatione traiicimus: et",
         "dateline": "Datum Romae apud S. Petrum die vi Ianuarii; Epiphania Domini, an. MDCCCXCV, Pontificatus Nostri decimo septimo.",
-        "header": "EPISTOLA ENCYCLICA 387"
+        "header": "EPISTOLA ENCYCLICA 387",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "Amantissimae voluntatis significationem sibi quoque a Nobis",
         "dateline": "Datum Romae apud Sanctum Petrum, die xiv aprilis anno MDCCCLXXXXV, Pontificatus Nostri decimo octavo.",
-        "header": "583"
+        "header": "583",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "Quod plurimorum pietas romanorum agere saecularia so­",
         "dateline": "Datum Romae apud S. Petrum die xxv Maii, a. MDCCCLXXXXV. Pontificatus Nostri decimo octavo.",
-        "header": "EPISTOLA SSmi D. N. Leonis XIII ad Praepositum sodalium Philippinorum,"
+        "header": "EPISTOLA SSmi D. N. Leonis XIII ad Praepositum sodalium Philippinorum,",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": null,
         "opening": "Provida matris caritate dignum maxime est votum, quod",
         "dateline": "Datum Romae apud Sanctum Petrum sub anulo Piscatoris die v Maii anno MDCCCXCV, Pontificatus Nostri decimo octavo.",
-        "header": "64S"
+        "header": "64S",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": null,
         "opening": "Unitatis christianae propositum, instaurandae per Orientem",
         "dateline": "Dat. Romae apud Sanctum Petrum die xi Iun. an. MDCCCXCV, Pontificatus Nostri decimo octavo.",
-        "header": "705"
+        "header": "705",
+        "subscription": null
       }
     },
     {
@@ -279,7 +290,8 @@
         "salutation": null,
         "opening": "Benevolentiae testandae curaeque Nostrae erga Universitatem",
         "dateline": "Datum Romae apud S. Petrum die 29 iunii anno 1895, Pontificatus Nostri decimo octavo. LEO PP. XIII.",
-        "header": "752"
+        "header": "752",
+        "subscription": null
       }
     }
   ],
@@ -794,6 +806,30 @@
       265,
       387,
       645
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve SSmi. D. N. Leonis XIII, quo Catholicis commendantur peculiares preces per solemnia sacrae Pentecostes",
+          "page": 645,
+          "raw": "Breve SSmi. D. N. Leonis XIII, quo / Catholicis commendantur pecu­ / liares preces per solemnia sacrae / Pentecostes 645",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Litterae in forma brevis, quibus in Borussia instituitur dies pro precibus solemnibus agendis",
+          "page": 58,
+          "raw": "Litterae in forma brevis, quibus in / Borussia instituitur dies pro pre­ / cibus solemnibus agendis . 58",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve, quo indulgetur tuto procedi posse ad solemnem beatificationem ven. servi Dei Ioannis de Avila",
+          "page": 75,
+          "raw": "Breve, quo indulgetur tuto pro­ / cedi posse ad solemnem beati­ / ficationem ven. servi Dei Ioannis / de Avila 75",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

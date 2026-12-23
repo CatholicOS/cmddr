@@ -1,6 +1,6 @@
 {
   "source": "ass-16",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-16-1883.txt (656 pages)",
   "volume": 16,
   "year": 1883,
@@ -26,7 +26,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Supremi Apostolatus officio quo fungimur et longe difficili horum",
         "dateline": "Datum Romae apud s. Petrum die i Septembris A. MDCCCLXXXIII. Pontificatus Nostri Anno Sexto.",
-        "header": "iti"
+        "header": "iti",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Post excitatus seditionum fluctus, quorum immanes impetus in",
         "dateline": null,
-        "header": "EX ACTIS CONSISTORIALIBUS"
+        "header": "EX ACTIS CONSISTORIALIBUS",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Humanum genus, postea quam a creatore, munerumque caele­",
         "dateline": "Datum Romae apud S. Petrum die xx Aprilis an. MDCCCLXXXIV, Pontificatus Nostri Anno Septimo.",
-        "header": "417"
+        "header": "417",
+        "subscription": null
       }
     },
     {
@@ -88,14 +91,15 @@
       "toponym": null,
       "description": "SSmi D. N. LEONIS XIII ad R. P. Iosephum Pothier, Monachum Congregationis Benedictinae Solesmensis quoad librum Gradualem cantus Gregoriani ab eodem exaratum. (1)",
       "raw": "LITTERAE in forma Brevis SSmi D. N. LEONIS XIII ad R. P. Iosephum / Pothier, Monachum Congregationis Benedictinae Solesmensis quoad / librum Gradualem cantus Gregoriani ab eodem exaratum. (1)",
-      "opening": "Dilecte Fili Religiose Vir, Salutem et Apostolicam Benedictionem.",
+      "opening": "Redditum fuit Nobis a Ven. Fratre Nostro Iohanne",
       "anchor": "dateline",
       "evidence": {
         "heading": "LITTERAE in forma Brevis SSmi D. N. LEONIS XIII ad R. P. Iosephum / Pothier, Monachum Congregationis Benedictinae Solesmensis quoad / librum Gradualem cantus Gregoriani ab eodem exaratum. (1)",
         "salutation": "LEO PP. XIII.",
         "opening": "Dilecte Fili Religiose Vir,",
         "dateline": "Datum Romae apud S. Petrum die 8 Martii an. 1884, Pontificatus Nostri Anno Septimo.",
-        "header": "LITTERAE in forma Brevis SSmi D. N. LEONIS XIII ad R. P. Iosephum"
+        "header": "LITTERAE in forma Brevis SSmi D. N. LEONIS XIII ad R. P. Iosephum",
+        "subscription": null
       }
     }
   ],
@@ -217,6 +221,10 @@
     "omitted": [
       113,
       353
-    ]
+    ],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": []
+    }
   }
 }

@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { assDate, findAnchors, headerAgreesASS, scanVolume } from '../src/acta/ass.js';
+import { isOwnLineAddress, stripFormula } from '../src/acta/ass-headings.js';
+import { ASS_READINGS } from '../src/acta/curation.js';
+import { DATUM_RE, assDate, findAnchors, headerAgreesASS, scanVolume } from '../src/acta/ass.js';
 import { headerAgrees } from '../src/acta/recover.js';
-import { ACTA_SOURCES } from '../src/acta/join.js';
-import { checkSumma, locateSumma, parseSummaPapalPart } from '../src/acta/summa.js';
+import { ACTA_SOURCES, applyAssReadings } from '../src/acta/join.js';
+import { checkSumma, locateSumma, parseSummaBriefRows, parseSummaPapalPart } from '../src/acta/summa.js';
 
 const SPAN = { from: 1900, to: 1901 };
 
@@ -84,6 +86,14 @@ describe('findAnchors (spec §3): the pope\'s dateline, not a dicastery\'s; an a
     const anchors = findAnchors([page]);
     expect(anchors).toEqual([{ page: 1, line: 2, kind: 'heading', text: 'ALLOCUTIO' }]);
   });
+  it('does not anchor a dicastery\'s dateline given at Rome', () => {
+    const rit = ['Datum Romae ex Secretaria S. Rituum Congregationis die 3 Maii 1906.', 'A. Card. TRIPEPI Praefectus.'].join('\n');
+    expect(findAnchors([rit])).toEqual([]);
+  });
+  it('holds the one papal act dated away from Rome by a curated reading, not by widening DATUM_RE (2c-iii Task 3: the widening added 0 acts and 1 false anchor, ASS 5:42)', () => {
+    expect(DATUM_RE.test('Datum Bononiae die XV Iunii anno MDCCCLVII')).toBe(false);
+    expect(ASS_READINGS['ASS:8:445']).toBeDefined();
+  });
   it('anchors an Italian letter on `Del Nostro Pontificato`', () => {
     const page = ['Signor Cardinale,', 'I luttuosi avvenimenti ...', '   Dal Vaticano, 20 Settembre 1900.', '   Del Nostro Pontificato l\'anno XXIII.', '                     LEONE PP. XIII'].join('\n');
     expect(findAnchors([page])).toMatchObject([{ page: 1, line: 2, kind: 'dateline' }]);
@@ -109,6 +119,7 @@ describe('scanVolume (spec §3): an act read from its dateline back to its headi
       opening: 'Tametsi futura prospicientibus, vacuo a sollicitudine animo',
       dateline: 'Datum Romae apud S. Petrum die i Novembris An. MDCGCC, Pontificatus Nostri vicesimo tertio.',
       header: '2',
+      subscription: null,
     });
     expect(e.raw).toBe('EPISTOLA ENCYCLICA Sanctissimi Domini Nostri LEONIS PAPAE XIII. / DE IESU CHRISTO REDEMPTORE.');
   });
@@ -426,10 +437,10 @@ describe('the first curation round: the heading shapes the five volumes print', 
     ];
     const { entries, defects } = scanVolume(atPage(12, lines), { volume: 41, year: 1908, yearTo: 1908, lastBodyPage: 12 });
     expect(defects).toEqual([]);
-    // The scanner stops at the greeting's first line, so the opening it records is the
-    // greeting; ASS_READINGS `ASS:41:12` supplies the act's own first words (spec §6).
+    // The greeting is broken before its `salutem`; stripFormula (spec §4.1) skips it once
+    // the opening's lines are joined, so the opening is the act's own first words.
     expect(entries.map((e) => [e.category, e.date, e.opening])).toEqual([[
-      'EPISTOLA', '1905-06-08', 'Augustissime et potentissime Imperator, salutem et prosperitatem.',
+      'EPISTOLA', '1905-06-08', 'Quibus Nos litteris septuagesimum aetatis annum faustum et',
     ]]);
   });
   it('never opens an act on a running head with a trailing page number, whatever the body names (ASS 33 (1900) 201: `LITTERAE 201` over `Benedictus XIII Pontifex Maximus`; ASS 1 (1865) 195: `ALLOCUTIO SS. D. N. PII PAPAE IX. 195`)', () => {
@@ -639,7 +650,7 @@ describe('the entries fixtures are what the scanner writes from the store text (
       expect(readFileSync(s.summaFile!, 'utf8')).toBe(summaText);
       expect(entries).toEqual(fixture.entries);
       expect(defects).toEqual(fixture.defects);
-      expect(checkSumma(entries, { pages: summaPages, rows: parseSummaPapalPart(summaText).rows })).toEqual(fixture.summa);
+      expect(checkSumma(entries, { pages: summaPages, rows: parseSummaPapalPart(summaText).rows, briefs: parseSummaBriefRows(summaText) })).toEqual(fixture.summa);
     });
   }
 });
@@ -667,11 +678,119 @@ describe('the entries fixtures are well-formed (runs offline)', () => {
         expect(e.opening.split(' ').length).toBeGreaterThanOrEqual(3);
         expect(e.opening.split(' ').length).toBeLessThanOrEqual(8);
         expect(['dateline', 'heading']).toContain(e.anchor);
-        expect(Object.keys(e.evidence).sort()).toEqual(['dateline', 'header', 'heading', 'opening', 'salutation']);
+        expect(e.evidence.subscription === null || typeof e.evidence.subscription === 'string').toBe(true);
+        expect(Object.keys(e.evidence).sort()).toEqual(['dateline', 'header', 'heading', 'opening', 'salutation', 'subscription']);
       }
       // One page opens one act -- except the pages two short letters share, which the join's shared-page check reports.
       const pages = fixture.entries.map((e: { page: number }) => e.page);
       expect(new Set(pages).size).toBeGreaterThanOrEqual(pages.length - 6);
     });
   }
+});
+
+describe('formula openings are salutations (2c-iii spec §4.1)', () => {
+  it.each([
+    ['Ad perpetuam rei memoriam. Iam alias ab hac', 'Iam alias ab hac'],
+    ['Ad futuram rei memoriam. Cum sicuti', 'Cum sicuti'],
+    ['Universis Christifidelibus praesentes Litteras inspecturis salutem et Apostolicam Benedictionem. Quo frequentius', 'Quo frequentius'],
+    ['Dilecte Fili Noster, Venerabiles Fratres, salutem et Apostolicam Benedictionem. Ex quo', 'Ex quo'],
+    ['Vénérables Frères, très chers Fils, salut et Bénédiction Apostolique. Nous avons', 'Nous avons'],
+    ['Ad futurum rei memoriam. Die trigesimo', 'Die trigesimo'],
+    ['Venerabilis Frater, quas ad Nos', 'Venerabilis Frater, quas ad Nos'],
+    ['Dilectus filius Bonaventura Marrani', 'Dilectus filius Bonaventura Marrani'],
+    ['Nunquam certe fore putavissemus', 'Nunquam certe fore putavissemus'],
+  ])('stripFormula(%j) is %j', (input, out) => {
+    expect(stripFormula(input)).toBe(out);
+  });
+
+  it('no fixture opening begins with a perpetuity clause or Universis Christifidelibus, or carries the greeting in its first eight words', () => {
+    for (const s of ACTA_SOURCES.filter((x) => x.kind === 'ass')) {
+      for (const e of JSON.parse(readFileSync(s.file, 'utf8')).entries) {
+        const first8 = e.opening.split(' ').slice(0, 8).join(' ');
+        expect(e.opening, `${s.key} p. ${e.page}`).not.toMatch(/^(Ad (perpetuam|futuram) rei memoriam|Universis Christifidelibus)/i);
+        expect(first8, `${s.key} p. ${e.page}`).not.toMatch(/salutem et Apostolicam/i);
+      }
+    }
+  });
+});
+
+describe('an address set on a line of its own is skipped (2c-iii spec §4.1, controller ruling)', () => {
+  it.each([
+    'Vénérables Frères, Très Chers Fils,',
+    'Vénérables Frères, très chers Fils.',
+    'Diletto figlio.',
+    'Dilecte Fili Noster et Venerabiles Fratres,',
+  ])('%j is an own-line address', (line) => {
+    expect(isOwnLineAddress(`      ${line}`)).toBe(true);
+  });
+  it.each([
+    'Venerabilis Frater, quas ad Nos',
+    'Dilectus filius Bonaventura Marrani, Ordinis Fratrum Minorum Procurator',
+    'Dilectus Filius Noster Georgius S. R. E. Presbyter Cardi\u00ad',
+    'Au milieu des sollicitudes de l\'Eglise universelle,',
+    '',
+  ])('%j is not', (line) => {
+    expect(isOwnLineAddress(line)).toBe(false);
+  });
+  const atPage = (page: number, lines: string[]): string[] => [...Array.from({ length: page - 1 }, () => ''), lines.join('\n')];
+  it('scanVolume reads the text from the line after an own-line address, and keeps a run-on vocative', () => {
+    const body = (first: string[]) => [
+      'LITTERAE Sanctissimi D. N. Leonis XIII ad omnes Antistites.', '',
+      ...first, '',
+      '           Au milieu des sollicitudes de l\'Eglise universelle, bien des fois,',
+      'dans le cours de Notre Pontificat, Nous Nous sommes plu.', '',
+      '   Datum Romae apud S. Petrum, die XX Maii MDCCCXCI, Pontificatus Nostri anno quarto decimo.',
+    ];
+    const run = (first: string[]) => scanVolume(atPage(519, body(first)), { volume: 24, year: 1891, yearTo: 1891, lastBodyPage: 519 }).entries.map((e) => e.opening);
+    expect(run(['    V\u00e9n\u00e9rables Fr\u00e8res, Tr\u00e8s Chers Fils,'])).toEqual(["Au milieu des sollicitudes de l'Eglise universelle, bien"]);
+    expect(run(['    V\u00e9n\u00e9rables Fr\u00e8res, Tr\u00e8s Chers Fils, Au milieu des sollicitudes de l\'Eglise'])[0]).toMatch(/^V\u00e9n\u00e9rables Fr\u00e8res/);
+  });
+});
+
+describe('the subscription (2c-iii spec §4.4): the first line within four after the dateline that names an office or a cardinal', () => {
+  const opts = { volume: 33, year: 1900, yearTo: 1901, lastBodyPage: 3 };
+  /** PAGES with the closing page's lines after the dateline replaced by `tail`. */
+  const withTail = (tail: string[]) => [PAGES[0]!, PAGES[1]!, [PAGES[2]!.split('\n').slice(0, 4).join('\n'), ...tail].join('\n')];
+  it('reads a cardinal\'s countersignature, trimmed, past the blank line that follows the dateline', () => {
+    const { entries } = scanVolume(withTail(['', '                          F. CARD. ASQUINIUS', '']), opts);
+    expect(entries[0]!.evidence.subscription).toBe('F. CARD. ASQUINIUS');
+  });
+  it('reads the Secretariat of Briefs\' office phrase, the OCR-split name joined to its line (`FRANCISCUS MER­` over `CURIALI SS. D. N. a Brev. ad Pr.`)', () => {
+    const { entries } = scanVolume(withTail(['', 'Addictis. Famulus FRANCISCUS MER\u00AD', 'CURIALI SS. D. N. a Brev. ad Pr. \u2014 Perillustribus']), opts);
+    expect(entries[0]!.evidence.subscription).toContain('a Brev. ad Pr.');
+    expect(entries[0]!.evidence.subscription).toContain('FRANCISCUS MERCURIALI');
+  });
+  it('is null for an act the pope alone signs, and for a signature beyond the four lines', () => {
+    expect(scanVolume(PAGES, opts).entries[0]!.evidence.subscription).toBeNull();
+    expect(scanVolume(withTail(['', '', '', '', 'F. CARD. ASQUINIUS']), opts).entries[0]!.evidence.subscription).toBeNull();
+  });
+  it('stops at the next act\'s heading: a cardinal addressed under it is not the previous act\'s subscriber (CodeRabbit, PR #70)', () => {
+    expect(scanVolume(withTail(['', 'LITTERAE Sanctissimi D. N. Leonis XIII', 'AD EMUM CARD. NINA']), opts).entries[0]!.evidence.subscription).toBeNull();
+    expect(scanVolume(withTail(['', 'F. CARD. ASQUINIUS', 'LITTERAE Sanctissimi D. N. Leonis XIII', 'AD EMUM CARD. NINA']), opts).entries[0]!.evidence.subscription).toBe('F. CARD. ASQUINIUS');
+  });
+  it('reads a signature set right under a two-line dateline, with no blank between them (the dateline\'s end is not quotedLines\' length; CodeRabbit, PR #70)', () => {
+    expect(scanVolume(withTail(['FRANCISCUS MERCURIALI SS. D. N. a Brev. ad Pr.']), opts).entries[0]!.evidence.subscription).toBe('FRANCISCUS MERCURIALI SS. D. N. a Brev. ad Pr.');
+  });
+  it('counts the year of a `Pontificatus Nostri` that ends its line as the dateline\'s, so the four lines start after it (CodeRabbit, PR #70 round 2)', () => {
+    const page = (tail: string[]) => [PAGES[0]!, PAGES[1]!, [...PAGES[2]!.split('\n').slice(0, 2), '         Datum Romae apud S. Petrum die i Novembris An. MDCGCC, Pontificatus Nostri', 'vicesimo tertio.', ...tail].join('\n')];
+    expect(scanVolume(page(['', '', '', 'F. CARD. ASQUINIUS']), opts).entries[0]!.evidence.subscription).toBe('F. CARD. ASQUINIUS');
+    expect(scanVolume(page(['', '', '', '', 'F. CARD. ASQUINIUS']), opts).entries[0]!.evidence.subscription).toBeNull();
+    expect(scanVolume(page(['F. CARD. ASQUINIUS']), opts).entries[0]!.evidence.subscription).toBe('F. CARD. ASQUINIUS');
+  });
+  it('is null for an allocution (heading-anchored: no dateline to read from)', () => {
+    const page = ['  la', '', '  ALLOCUTIO', '', '  SANCTISSIMI DOMINI NOSTRI LEONIS XIII', '', '  Ingenti sane laetitia suavique animi iucunditate hodie per-', '  fundimur ex conspectu, Card. X.'].join('\n');
+    expect(scanVolume([page], { volume: 12, year: 1879, yearTo: 1879, lastBodyPage: 1 }).entries[0]!.evidence.subscription).toBeNull();
+  });
+  it('a curated reading takes it from the quotation in its evidence, null when none is quoted', () => {
+    const base = { pope: 'Leo XIII', category: 'LITTERAE', date: '1900-01-01', opening: 'a b c', description: 'd' };
+    const scan = { entries: [], defects: [], summa: { pages: null, rows: [], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [] } } };
+    const [a] = applyAssReadings(scan, 33, 1900, { 'ASS:33:3': { ...base, evidence: "p. 3 l. 15 countersigned 'L. Card. NINA.', l. 16 'Pro Dno'" } });
+    const [b] = applyAssReadings(scan, 33, 1900, { 'ASS:33:3': { ...base, evidence: "p. 3 l. 2 'PIUS PP. X.' signed alone" } });
+    expect(a!.evidence.subscription).toBe('L. Card. NINA.');
+    expect(b!.evidence.subscription).toBeNull();
+  });
+  it.skipIf(!existsSync(`${process.env['ACTA_SOURCES'] ?? `${homedir()}/development/sources/ASS`}/txt/ass-08-1874.txt`))('ASS 8 p. 622, read from the store: the Cardinal Secretary of Briefs\' signature', () => {
+    const fixture = JSON.parse(readFileSync(ACTA_SOURCES.find((x) => x.key === 'ass-8')!.file, 'utf8'));
+    expect(fixture.entries.find((e: { page: number }) => e.page === 622).evidence.subscription).toBe('F. CARD. ASQUINIUS.');
+  });
 });

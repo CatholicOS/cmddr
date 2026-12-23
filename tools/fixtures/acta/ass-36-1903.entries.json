@@ -1,6 +1,6 @@
 {
   "source": "ass-36",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-36-1903.txt (768 pages)",
   "volume": 36,
   "year": 1903,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "L'éclatant exemple de foi et de piété donné publiquement,",
         "dateline": "Datum Romae apud S. Petrum die x Iunii MCMIII, Pontificatus Nostri vigesimo sexto.",
-        "header": "10"
+        "header": "10",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Quas nuper ad Nos misisti litteras nomine Coetus conventui",
         "dateline": "Datum Romae, die XVII Augusti Anno MCMIII, Pontificatus Nostri anno I.",
-        "header": "LITTERAE APOSTOLICAE"
+        "header": "LITTERAE APOSTOLICAE",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Cum sicut accepimus in parochiali ecclesia loci dicti « Plessé»",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die XVI Februarii MDCCCCIII, Pontificatus Nostri anno vigesimo quinto.",
-        "header": "14"
+        "header": "14",
+        "subscription": "Pro Domino Card. MACCHI"
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Opera non minus cultu quam arte insignia quaeque Chri­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die v Maii MDCCCCIII, Pontificatus Nostri anno vigesimo sexto.",
-        "header": "EX SEGRETARIA BREVIUM 15"
+        "header": "EX SEGRETARIA BREVIUM 15",
+        "subscription": "ALOIS. CARD. MACCHI."
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Cum sicuti accepimus in ecclesia S. Vincentii, martyris ci­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die 1 Iulii 1903, Pontificatus Nostri anno vigesimo sexto.",
-        "header": "16 EX SECRETARIA BREVIUM"
+        "header": "16 EX SECRETARIA BREVIUM",
+        "subscription": "A. CARD. MACCHI."
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": "PIUS PP. x",
         "opening": "E supremi apostolatus cathedra, ad quam, consilio Dei in­",
         "dateline": "Datum Romae apud S. Petrum, die iv octobris MCMIII, Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "129"
+        "header": "129",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Singulare studium ac paterna charitas, qua catholicam Bra-",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die 28 Novembris 1902, Pontificatus Nostri anno vigesimoquinto.",
-        "header": "198                                EX ACTIS CONSISTORIALIBUS"
+        "header": "198                                EX ACTIS CONSISTORIALIBUS",
+        "subscription": "ALOIS. CARD. MACCHI."
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "Sacerdoti e chierici dilettissimi,",
         "dateline": null,
-        "header": "268 LITTERAE APOSTOLICAE"
+        "header": "268 LITTERAE APOSTOLICAE",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "Volentieri benedico la Società di S. Girolamo per la diffu­",
         "dateline": null,
-        "header": "ALLOCUTIO                                                                                 273"
+        "header": "ALLOCUTIO                                                                                 273",
+        "subscription": null
       }
     },
     {
@@ -226,14 +235,15 @@
       "toponym": null,
       "description": "Pii PP. X ad XIX Conventum Catholicum Italiae (I).",
       "raw": "BREVE Pii PP. X ad XIX Conventum Catholicum Italiae (I).",
-      "opening": "Diletto Figlio, salute ed Apostolica Benedizione. Mentre Ci",
+      "opening": "Mentre Ci accingiamo a restaurare Turnan genere in",
       "anchor": "dateline",
       "evidence": {
         "heading": "BREVE Pii PP. X ad XIX Conventum Catholicum Italiae (I).",
         "salutation": "PIO PP. X.",
         "opening": "Diletto Figlio, salute ed Apostolica Benedizione.",
         "dateline": "Dato a Roma presso S. Pietro, addì 6 Novembre 1903, anno primo del Nostro Pontificato.",
-        "header": "EX SEGRETARIA BREVIUM                                                              285"
+        "header": "EX SEGRETARIA BREVIUM                                                              285",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": null,
         "opening": "Con lieto animo accettiamo, Signor Cardinale, gli augurii,",
         "dateline": null,
-        "header": "321"
+        "header": "321",
+        "subscription": null
       }
     },
     {
@@ -279,7 +290,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Fin dalla prima Nostra Enciclica all'Episcopato dell'Orbe,",
         "dateline": "Dato in Roma presso S. Pietro il 18 Décembre 1903, anno primo del Nostro Pontificato. PIUS PP. X",
-        "header": "MOTU PROPRIO 339"
+        "header": "MOTU PROPRIO 339",
+        "subscription": null
       }
     },
     {
@@ -295,14 +307,15 @@
       "toponym": null,
       "description": "(Versio fidelis)",
       "raw": "(Versio fidelis)",
-      "opening": "Universis Christifidelibus praesentes litteras inspecturis salutem et Apostolicam",
+      "opening": "Quidquid boni, utilitatis et felicitatis catholico nomini ac",
       "anchor": "dateline",
       "evidence": {
         "heading": "(Versio fidelis)",
         "salutation": "PIUS PP. X",
         "opening": "Universis Christifidelibus praesentes litteras inspecturis sa­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die 8 Decembris 1903, Pontificatus Nostri Anno Primo.",
-        "header": "EX SEGRETARIA BREVIUM 347"
+        "header": "EX SEGRETARIA BREVIUM 347",
+        "subscription": "L. * S.                                                AL. Card. MACCHI."
       }
     },
     {
@@ -325,7 +338,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Pietate Nos studioque adducti, quo beatissimam Dei Ma­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die VIII Decembris MDCCCCIII, Pontificatus Nostri anno primo.",
-        "header": "349"
+        "header": "349",
+        "subscription": "L. & S. A. CARD. MACCHI."
       }
     },
     {
@@ -348,7 +362,8 @@
         "salutation": "PIUS PP. X.",
         "opening": "Valde gratum est quod nunciasti nuper, istic ad aedem,",
         "dateline": "Datum Romae apud S. Petrum, die 14 Septembris 1903, Pontificatus Nostri anno primo.",
-        "header": "399"
+        "header": "399",
+        "subscription": null
       }
     },
     {
@@ -371,7 +386,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Vetustis sacris aedibus Deo in honorem Deiparae Virginis",
         "dateline": "Datum Romae apud *S. Petrum sub annulo Piscatoris die 20 Decembris 1902, Pontificatus Nostri anno vigesimoquinto.",
-        "header": "400 EX SEGRETARIA BREVIUM"
+        "header": "400 EX SEGRETARIA BREVIUM",
+        "subscription": "A. CARD. MACCHI."
       }
     },
     {
@@ -394,7 +410,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Aedes Deo Sacras, arte non minus quam cultu ac fidelium",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die 28 Aprilis 1903, Pontificatus Nostri anno vigesimo sexto.",
-        "header": "EX SEGRETARIA BREVIUM 401"
+        "header": "EX SEGRETARIA BREVIUM 401",
+        "subscription": "A. CARD. MACCHI."
       }
     },
     {
@@ -417,7 +434,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Ad diem illum laetissimum, brevi mensium intervallo, aetas",
         "dateline": "Datum Romae apud S. Petrum, die n februarii MCMIV, Pontificatus Nostri anno primo.",
-        "header": "449"
+        "header": "449",
+        "subscription": null
       }
     },
     {
@@ -440,7 +458,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Societatem Caecilianam iamdudum apud vos ex instituto id",
         "dateline": "Datum Romae apud S. Petrum die i Decembris MDCCCCIII, Pontificatus Nostri anno primo.",
-        "header": "463"
+        "header": "463",
+        "subscription": null
       }
     },
     {
@@ -463,7 +482,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Decessor Noster fel. rec. Ioannes XXI, per Litteras : « Vi-",
         "dateline": "Datum Romae apud Sanctum Petrum, die xxxi Ianuarii MCMIV, Pontificatus Nostri anno primo.",
-        "header": "466"
+        "header": "466",
+        "subscription": null
       }
     },
     {
@@ -486,7 +506,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Quod iam inde ab initio Nostri Pontificatus Nos a scientia",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die IX mensis Maii MDCCCXCV, Pontificatus Nostri anno decimooctavo.",
-        "header": "EX SECRETARÍA BREVIUM                                            471"
+        "header": "EX SECRETARÍA BREVIUM                                            471",
+        "subscription": "C. CARD. DE RUGGIERO."
       }
     },
     {
@@ -509,7 +530,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Scripturae Sanctae magis magisque in Clero promovere",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XXIII Februarii, festo S. Petri Damiani, an. MDCGCCIV, Pontificatus Nostri anno primo.",
-        "header": "530"
+        "header": "530",
+        "subscription": "A. CARD. MACCHI."
       }
     },
     {
@@ -525,14 +547,15 @@
       "toponym": null,
       "description": "IN FORMA BREVIS SS.mi D. N. Pii PP. X, quibus amplissimae facultates pro Apostolica Visitatione in Urbe peragenda conceduntur.",
       "raw": "LITTERAE IN FORMA BREVIS / SS.mi D. N. Pii PP. X, quibus amplissimae facultates pro Apostolica Visitatione / in Urbe peragenda conceduntur.",
-      "opening": "Dilecte Fili Noster, Venerabiles Fratres ac dilecti Filii,",
+      "opening": "Quae Nostra fuerit mens in indicenda Sacra Visitatione",
       "anchor": "dateline",
       "evidence": {
         "heading": "LITTERAE IN FORMA BREVIS / SS.mi D. N. Pii PP. X, quibus amplissimae facultates pro Apostolica Visitatione / in Urbe peragenda conceduntur.",
         "salutation": "PIUS PAPA X",
         "opening": "Dilecte Fili Noster, Venerabiles Fratres ac dilecti Filii,",
         "dateline": "Datum Romae apud Sanctum Petrum sub annulo Piscatoris die III Martii MCMIV, Pontificatus Nostri anno primo.",
-        "header": "LITTERAE IN FORMA BREVIS 535"
+        "header": "LITTERAE IN FORMA BREVIS 535",
+        "subscription": "A. CARD. MACCHI."
       }
     },
     {
@@ -555,7 +578,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Accogliamo con viva soddisfazione i felici augura che il",
         "dateline": null,
-        "header": "544"
+        "header": "544",
+        "subscription": null
       }
     },
     {
@@ -578,7 +602,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Curavit exponendum Nobis Venerabilis Frater Iosephus",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die I Martii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "552"
+        "header": "552",
+        "subscription": null
       }
     },
     {
@@ -601,7 +626,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Quae de Washingtoniensis Lycei magni fortuna, minus",
         "dateline": "Datum Romae apud S. Petrum, die IX Septembris MCMIII, Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "577"
+        "header": "577",
+        "subscription": "Iacobo Tit. S. Mariae trans Tiberini S. R. E. Presb. Card. Gibbons"
       }
     },
     {
@@ -617,14 +643,15 @@
       "toponym": null,
       "description": "Sanctissimi Pii PP. X de actione populari christiana moderanda.",
       "raw": "LITTERAE APOSTOLICAE / Sanctissimi Pii PP. X de actione populari christiana moderanda.",
-      "opening": "Diletto figlio. Fra le tante dimostrazioni di affetto",
+      "opening": "Fra le tante dimostrazioni di affetto alla Nostra",
       "anchor": "dateline",
       "evidence": {
         "heading": "LITTERAE APOSTOLICAE / Sanctissimi Pii PP. X de actione populari christiana moderanda.",
         "salutation": "PIUS PP. X",
-        "opening": "Diletto figlio.",
+        "opening": "Fra le tante dimostrazioni di affetto alla Nostra persona e",
         "dateline": "Dal Vaticano, 19 Marzo 1904.",
-        "header": "578"
+        "header": "578",
+        "subscription": null
       }
     },
     {
@@ -647,7 +674,8 @@
         "salutation": "PIUS PP. X",
         "opening": "In Apostolicum subiecti munus atque in ipso christiani sa­",
         "dateline": "Datum Romae apud S, Petrum sub annulo Piscatoris die XXV Martii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "o 80"
+        "header": "o 80",
+        "subscription": "ALOIS. CARD. MACCHI."
       }
     },
     {
@@ -670,7 +698,8 @@
         "salutation": null,
         "opening": "Supremi pastoralis muneris, quo in Christo fungimur, pars",
         "dateline": "Datum Romae apud S. Petrum die XIX Aprilis a. MCMIV, Pontificatus Nostri anno primo.",
-        "header": "583"
+        "header": "583",
+        "subscription": null
       }
     },
     {
@@ -693,7 +722,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Col Nostro Motu proprio dei 22 Novembre 1903 (1) e col",
         "dateline": "Dato in Roma presso S. Pietro, il 25 Aprile 1904, festa di S. Marco Evangelista, del Nostro Pontificato 1' anno primo.",
-        "header": "586 MOTU PROPRIO"
+        "header": "586 MOTU PROPRIO",
+        "subscription": null
       }
     },
     {
@@ -716,7 +746,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Extat intra fines Parmensis dioeceseos in oppido, cui no­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die 26 septembris 1903, Pontificatus Nostri anno primo.",
-        "header": "591"
+        "header": "591",
+        "subscription": "A. CARD. MACCHI"
       }
     },
     {
@@ -739,7 +770,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Scriptio hebdomadalis quam sub titulo « Missionum catho­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die XII Decembris MCMIII, Pontificatus Nostri anno primo.",
-        "header": "EX SEGRETARIA BREVIUM                                            593"
+        "header": "EX SEGRETARIA BREVIUM                                            593",
+        "subscription": "A. CARD. MACCHI"
       }
     },
     {
@@ -762,7 +794,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Cum Nobis nihil antiquius sit quam ut viri in sortem Do­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XXVIII Decembris MCMIII, Pontificatus Nostri anno primo.",
-        "header": "594 EX SEGRETARIA BREVIUM"
+        "header": "594 EX SEGRETARIA BREVIUM",
+        "subscription": "A. CARD. MACCHI"
       }
     },
     {
@@ -785,7 +818,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Suffragiis votisque annuentes Ministri Generalis Ordinis",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XXVIII Februarii MCMIV, Pontificatus Nostri anno primo.",
-        "header": "EX SEGRETARIA BREVIUM                                         599"
+        "header": "EX SEGRETARIA BREVIUM                                         599",
+        "subscription": "Pro Dno CARD. MACCHI"
       }
     },
     {
@@ -808,7 +842,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Doctoris Seraphici sapientiam, Ecclesiae Catholicae non mi­",
         "dateline": "Datum Romae apud S. Petrum die XI Aprilis an. MCMIV, Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "654"
+        "header": "654",
+        "subscription": null
       }
     },
     {
@@ -831,7 +866,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Romani Pontifices ad quos, utpote supremum Ecclesiae",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XVI Aprilis MCMIV, Pontificatus Nostri anno primo.",
-        "header": "659"
+        "header": "659",
+        "subscription": "A. CARD. MACCHI."
       }
     },
     {
@@ -854,7 +890,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Praeclarum et sane grande opus a te nuperrime editum,",
         "dateline": "Datum Romae, apud S. Petrum, die 24 Maii 1904, Pontificatus Nostri anno primo.",
-        "header": "710 LITTERAE"
+        "header": "710 LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -870,14 +907,15 @@
       "toponym": null,
       "description": "quibus Pius PP. X gratulatur Comitatu i internationali pro monumento operario Leo­ nis XIII.",
       "raw": "LITTERAE / quibus Pius PP. X gratulatur Comitatu i internationali pro monumento operario Leo­ / nis XIII.",
-      "opening": "Diletto Figlio Nostro, salute ed Apostolica Benedizione. Non",
+      "opening": "Non paghi di tributare per Noi stessi, siccome",
       "anchor": "dateline",
       "evidence": {
         "heading": "LITTERAE / quibus Pius PP. X gratulatur Comitatu i internationali pro monumento operario Leo­ / nis XIII.",
         "salutation": "PIO PP.X",
         "opening": "Diletto Figlio Nostro, salute ed Apostolica Benedizione.",
         "dateline": "Dato a Roma presso S. Pietro il giorno 17 giugno 1904, del Nostro Pontificato l'anno primo.",
-        "header": "LITTERAE. 711"
+        "header": "LITTERAE. 711",
+        "subscription": null
       }
     }
   ],
@@ -1341,6 +1379,17 @@
       594,
       599,
       659
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve Pii PP. X ad ephemerides Les Missions Catholiques",
+          "page": 593,
+          "raw": "Breve Pii PP. X ad ephemerides Les / Missions Catholiques . . 593",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "source": "ass-6",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-06-1870.txt (776 pages)",
   "volume": 6,
   "year": 1870,
@@ -26,7 +26,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "« Postquam Dei munere oecumenici Vaticani Concilii cele­",
         "dateline": "» Datum Romae apud S. Petrum sub annulo Piscatoris die 20 Octobris anno 1870. Pontificatus Nostri anno vicesimoquinto. »",
-        "header": "65"
+        "header": "65",
+        "subscription": null
       }
     },
     {
@@ -42,14 +43,15 @@
       "toponym": null,
       "description": "QUIBUS INDULGENTIIS AUGENTUR INFRASCRIPTAE PIAE PRECES PRAESENTI RERUM STATU DURANTE",
       "raw": "LITTERAE APOSTOLICAE / QUIBUS INDULGENTIIS AUGENTUR INFRASCRIPTAE PIAE PRECES / PRAESENTI RERUM STATU DURANTE",
-      "opening": "Universis Christifidelibus praesentes Litteras inspecturis Salutem et Apostolicam",
+      "opening": "In tot tantisque rerum asperitatibus atque angustiis temporum,",
       "anchor": "dateline",
       "evidence": {
         "heading": "LITTERAE APOSTOLICAE / QUIBUS INDULGENTIIS AUGENTUR INFRASCRIPTAE PIAE PRECES / PRAESENTI RERUM STATU DURANTE",
         "salutation": "PIUS PAPA NONUS.",
         "opening": "« Universis Christifidelibus praesentes Litteras inspecturis Sa­",
         "dateline": "batum (1). Datum Romae apud S. Petrum sub annulo piscatoris die 29 Novembris 1870. Pontificatus Nostri Anno Vicesimoquinto.» Loco ^ Signi",
-        "header": "129"
+        "header": "129",
+        "subscription": "N. CARD. PARACCIAISI CLARELLI."
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "« Qui Ecclesiae suae numquam se defuturum spopondit Chri­",
         "dateline": "» Datum Romae, apud S. Petrum sub annulo Piscatoris, die VII Iulii MDCCCLXXI. Pontificatus Nostri anno vicesimosexto.» Pro Dno CARD. PARACCIANI CLARELLI.",
-        "header": "320 URBIS ET ORBIS."
+        "header": "320 URBIS ET ORBIS.",
+        "subscription": "Pro Dno CARD. PARACCIANI CLARELLI."
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "« Inclytum Patriarcham Beatum Iosephum, quem Deus Omni­",
         "dateline": "beretur ipsis praesentibus si forent exhibitae vel ostensae. Datum Romae apud S. Petrum sub annulo Piscatoris die vii Iulii MDCCCLXXI. Pontificatus Nostri Anno Vicesimosexto.»",
-        "header": "S£4 LITTERAE APOSTOLICAE."
+        "header": "S£4 LITTERAE APOSTOLICAE.",
+        "subscription": "Pro DOMINO CARD. PARACCIANI CLARELLI."
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "PIUS PAPA IX.",
         "opening": "« Saepe, Venerabiles Fratres, in hoc diuturno Pontificatu ad",
         "dateline": "» Datum Romae apud S. Petrum die v Augusti festo S. Mariae in Exquiliis Anno Domini MDCCCLXXI. Pontificatus Nostri Anno Vicesimosexto.",
-        "header": "387"
+        "header": "387",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "« Ordinem Vestrum amplissimum, usitati ritus solemnitate in­",
         "dateline": null,
-        "header": "3G9"
+        "header": "3G9",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "« Maximas sine intermissione in humilitate nostra reddimus",
         "dateline": "» Datum Romae apud S. Petrum sub annulo Piscatoris die XXIII Februarii 1872. Pontificatus nostri anno vicesimosexto.»",
-        "header": "4SI"
+        "header": "4SI",
+        "subscription": "Card. PA R ACCIAISI CLARELLI."
       }
     }
   ],
@@ -562,6 +569,10 @@
     ],
     "omitted": [
       129
-    ]
+    ],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": []
+    }
   }
 }

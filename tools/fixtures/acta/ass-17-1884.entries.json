@@ -1,6 +1,6 @@
 {
   "source": "ass-17",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-17-1884.txt (624 pages)",
   "volume": 17,
   "year": 1884,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Quam aspera in Ecclesiam saevire procella pergat, quam crebrae",
         "dateline": null,
-        "header": "216"
+        "header": "216",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Litteras legentes a Te datas nobilissimis tui obsequii et devotae",
         "dateline": "Datum Romae, apud s. Petrum die 18 Decembris 1884. Pontificatus Nostri Anno Septimo.",
-        "header": "260                                                     LITTERAE"
+        "header": "260                                                     LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Commotum nuper bellum in quibusdam Imperii Tui regionibus",
         "dateline": "Datum Romae apud S. Petrum die 1 februarii 1885. Pontificatus Nostri anno VII.",
-        "header": "417"
+        "header": "417",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "LEO EPISCOPUS",
         "opening": "Plane quidem intelligis, quod saepe Nos et non sine caussa di­",
         "dateline": "Datum Romae apud S. Petrum die xx Maii Anno MDCCCLXXXV. Pontificatus Nostri Octavo.",
-        "header": "S13"
+        "header": "S13",
+        "subscription": null
       }
     }
   ],
@@ -234,6 +238,10 @@
     ],
     "omitted": [
       216
-    ]
+    ],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": []
+    }
   }
 }

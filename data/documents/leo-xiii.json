@@ -524,7 +524,13 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Cum Multa Sint",
-    "sourceGenreLabel": "encyclicals"
+    "sourceGenreLabel": "encyclicals",
+    "acta": {
+      "series": "ASS",
+      "volume": 15,
+      "year": 1882,
+      "page": 241
+    }
   },
   {
     "id": "mag:leo-xiii/misericors-dei-filius-1883",
@@ -3147,7 +3153,13 @@
     "characteristics": [
       "in-forma-brevis"
     ],
-    "sourceGenreLabel": "briefs"
+    "sourceGenreLabel": "briefs",
+    "acta": {
+      "series": "ASS",
+      "volume": 26,
+      "year": 1893,
+      "page": 440
+    }
   },
   {
     "id": "mag:leo-xiii/sullo-scorcio-1894",

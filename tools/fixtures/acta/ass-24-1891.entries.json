@@ -1,6 +1,6 @@
 {
   "source": "ass-24",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-24-1891.txt (768 pages)",
   "volume": 24,
   "year": 1891,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "In supremo, quo fungimur, ministerio, nihil rei christianae opportu­",
         "dateline": "quibuscumque non obstantibus. Datum Romae apud S. Petrum, sub Annulo Piscatoris, die XV. Decembris MDCCCXC. Pontificatus Nostri Anno decimotertio.",
-        "header": "3"
+        "header": "3",
+        "subscription": "M. CARD. LEDÒCHOWSKI."
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Pastoralis vigilantiae, qua ad tuendam fovendamque religio­",
         "dateline": "Datum Romae apud S. Petrum die xxv Iunii anno MDCCCLXXXXI,,. Pontificatus Nostri decimo quarto.",
-        "header": "65"
+        "header": "65",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Octobri mense adventante, qui sacer Virgini beatissimae a",
         "dateline": "Datum Romae apud S. Petrum die XXII Septembris anno MDCCCXCI, Pontificatus Nostri Decimoquarto.",
-        "header": "193"
+        "header": "193",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Pastoralis officii conscientia et proximorum caritate per­",
         "dateline": "Datum Romae apud S. Petrum die XXII Septembris anno MDCCCXCI, Pontificatus Nostri Decimoquarto.",
-        "header": "EPISTOLA 203"
+        "header": "EPISTOLA 203",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Sapienter olim et feliciter mens provida Decessoris Nostri",
         "dateline": "Datum Romae apud S. Petrum sub anulo Piscatoris die xxx Novembris an. MDGGGXCI, Pontificatus Nostri decimoquarto.",
-        "header": "264                                                          LITTERAE"
+        "header": "264                                                          LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -134,14 +139,15 @@
       "toponym": null,
       "description": "SSmi D. N. Leonis XIII ad omnes Antistites et ca­ tholicos Galliae.",
       "raw": "LITTERAE Encyclicae SSmi D. N. Leonis XIII ad omnes Antistites et ca­ / tholicos Galliae.",
-      "opening": "Vénérables Frères, Très Chers Fils,",
+      "opening": "Au milieu des sollicitudes de l'Eglise universelle, bien",
       "anchor": "dateline",
       "evidence": {
         "heading": "LITTERAE Encyclicae SSmi D. N. Leonis XIII ad omnes Antistites et ca­ / tholicos Galliae.",
         "salutation": null,
-        "opening": "Vénérables Frères, Très Chers Fils,",
+        "opening": "Au milieu des sollicitudes de l'Eglise universelle, bien des fois, dans",
         "dateline": "Donné à Rome, le 16 Février de l'année 1892, de Notre pontificat la quatorzième.",
-        "header": "519"
+        "header": "519",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "FLORIAN CARD. DESPREZ, Aren, de Toulouse.",
         "dateline": "Donné à Rome, le 3 Mai de l'année 1892, de Notre Pontificat la quinzième.",
-        "header": "641"
+        "header": "641",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "Quae coniunctim a vobis perscriptae sunt litterae ex aede Ar­",
         "dateline": "Datum Romae apud S. Petrum, die XXIII Maii anno MDCCCXCII. Pontificatus Nostri decimo quinto.",
-        "header": "654                                                            LITTERAE"
+        "header": "654                                                            LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Quo magis fidelium erga Bmam Virginem Karmelitidem de­",
         "dateline": "Datum Romae apud S. Petrum, sub annulo Piscatoris die xvi Maii anno MDGGGXGII. Pontificatus Nostri anno decimo quinto. L. S.",
-        "header": "EX S. C. RITUUM 741"
+        "header": "EX S. C. RITUUM 741",
+        "subscription": "S. CARD. VANNUTELLI."
       }
     }
   ],
@@ -357,6 +366,10 @@
     ],
     "omitted": [
       203
-    ]
+    ],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": []
+    }
   }
 }
