@@ -715,6 +715,55 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
   const entries = new Map([...parsed.values()].flatMap((p) => p.entries).map((e) => [overrideKey(e), e as AssEntry]));
   const entryOf = (d: DocumentRecord) => entries.get(overrideKey(d.acta!))!;
 
+  // The ids below are PERMANENT. tools/fixtures/acta/ass-born-ids.json lists every ASS-born
+  // record of data/documents with its ASS reference. The harvest re-derives these records on
+  // every run, so a later shelf, reading or curation change could silently drop one; this
+  // test is the tripwire. REGENERATE THE FIXTURE ONLY BY HAND, and only to ADD ids a reviewed
+  // change created: a pinned id that disappears (or moves) is a permanent-id regression, never
+  // to be "fixed" by editing the fixture without the owner's ruling.
+  it('every pinned ASS-born id is still in data/ with its ASS reference, and every ASS-born record is pinned', () => {
+    const pinned = JSON.parse(readFileSync('tools/fixtures/acta/ass-born-ids.json', 'utf8')) as Array<{ id: string; acta: { volume: number; year: number; page: number } }>;
+    const ids = pinned.map((p) => p.id);
+    expect(ids, 'the fixture is sorted and has no duplicate').toEqual([...new Set(ids)].sort());
+    const byId = new Map(everything.map((d) => [d.id, d]));
+    for (const p of pinned) {
+      const d = byId.get(p.id);
+      expect(d, `${p.id} left data/ (a permanent-id regression)`).toBeDefined();
+      expect(d!.acta, p.id).toMatchObject({ series: 'ASS', ...p.acta });
+      expect(isAssShelf(d!.source?.shelf), `${p.id} is no longer ASS-born`).toBe(true);
+    }
+    const pinnedIds = new Set(ids);
+    expect(born.map((d) => d.id).filter((id) => !pinnedIds.has(id)), 'ASS-born records not yet pinned (add them by hand, with the review that minted them)').toEqual([]);
+  });
+
+  // The guard reads an entry's incipit only as a PREFIX of a record's opening. The other
+  // direction (the entry's two words as the start of a record's LONGER incipit, same issuer)
+  // is not guarded, so these pairs are pinned with the verdict read in the store: all distinct
+  // acts, of other dates. A new pair fails here until someone reads it and adds it.
+  it('the ASS-born two-word incipits that begin a longer incipit of the same issuer are the seven read pairs, all distinct acts', () => {
+    const slug = (id: string) => id.split('/')[1]!.replace(/-\d{4}(-\d\d-\d\d)?$/, '');
+    const pairs: string[] = [];
+    for (const d of born) {
+      for (const r of everything) {
+        if (r.id !== d.id && r.issuerId === d.issuerId && slug(r.id).startsWith(`${slug(d.id)}-`)) pairs.push(`${d.id} ~ ${r.id}`);
+      }
+    }
+    expect(pairs.sort()).toEqual([
+      'mag:leo-xiii/cum-multa-1885 ~ mag:leo-xiii/cum-multa-sint-1882',
+      'mag:pius-ix/quae-in-1876 ~ mag:pius-ix/quae-in-patriarchatu-1876',
+      'mag:pius-x/in-hac-1907 ~ mag:pius-x/in-hac-beatissimi-petri-1910',
+      'mag:pius-x/opus-a-1905 ~ mag:pius-x/opus-a-catechismis-1903',
+      'mag:pius-x/per-similes-1906 ~ mag:pius-x/per-similes-litteras-1913',
+      'mag:pius-x/quae-de-1903 ~ mag:pius-x/quae-de-coloniensi-1909',
+      'mag:pius-x/quae-de-1903 ~ mag:pius-x/quae-de-istius-1904',
+    ]);
+    // The verdict, distinct: no pair shares a date.
+    for (const p of pairs) {
+      const [a, b] = p.split(' ~ ').map((id) => everything.find((d) => d.id === id)!);
+      expect(a!.date, p).not.toBe(b!.date);
+    }
+  });
+
   it('the registry carries ASS-born documents, each with its entry', () => {
     expect(born.length).toBeGreaterThan(0);
     for (const d of born) {
@@ -847,13 +896,15 @@ describe('Task 9b: the curated rows that release the held ASS acts', () => {
     }
   });
 
-  it('every ASS_DISTINCT row names registered records of the entry\'s own issuer and date, and the entry is created beside them', () => {
+  it('every ASS_DISTINCT row names registered records of the entry\'s own issuer and date, and the entry is created or held, never joined, beside them', () => {
     const { parsed } = loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind === 'ass'));
     const entries = new Map([...parsed.values()].flatMap((p) => p.entries).map((e) => [overrideKey(e), e]));
     for (const [key, row] of Object.entries(ASS_DISTINCT)) {
       const e = entries.get(key);
       expect(e, key).toBeDefined();
       expect(row.distinctFrom.length, key).toBeGreaterThan(0);
+      // created (an ASS-born record cites it) or held (none does, e.g. ASS:39:531, same-incipit-elsewhere): never joined to a shelf record
+      expect(shelf.some((x) => x.acta !== undefined && overrideKey(x.acta) === key), key).toBe(false);
       for (const id of row.distinctFrom) {
         const d = shelf.find((x) => x.id === id);
         expect(d, `${key} ${id}`).toBeDefined();

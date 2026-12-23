@@ -221,7 +221,7 @@ Of the 98 rows, 10 are answered by a curated reading at the same page (§5.1). T
 
 By genre: apostolic-letter 38, letter 7.
 
-### 3.5 Reclassified (#66's rulings, `ASS_BRIEF_FORM`)
+### 3.5 Reclassified (`ASS_BRIEF_FORM`, `GENRE_OVERRIDES`)
 
 None.
 

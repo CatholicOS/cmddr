@@ -90,7 +90,7 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    quoted here, and the shelf has never carried it. None is the `LITTERAE IN FORMA BREVIS` of ASS 23 and 33 (finding 9),
    none is held by the class rule against an encyclical (finding 7), and 0 is the Latin printing whose one candidate the
    Italian printing already claimed (finding 8). The creator makes a document of each the guards let through, and holds the rest (§4):
-   **23 documents were created** from the entries no shelf record carries (ASS-born documents spec §6).
+   **22 documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2). This sample run alone creates 23: the full run holds 1 of them (ASS 33 p. 404, *Oblatis Nobis* of 10 March 1900, which it also sees printed in ASS 32: an id-collision on both printings), so it is not among the 22 listed.
 7. **The two acts the class rule held are both resolved, and neither needed a match override.**
    *Catholicae Ecclesiae* of 20 November 1890, on the slave trade in Africa, is headed `LITTERAE circulares` at ASS 23
    p. 257 and shelved as an encyclical (`mag:leo-xiii/catholicae-ecclesiae-1890`). The join refused it while *letter* and
@@ -637,13 +637,19 @@ reading with a narrower correction. That is a curation decision for the era that
 
 By genre: apostolic-letter 19, letter 3.
 
-### 4.3 Reclassified (#66's rulings, `ASS_BRIEF_FORM`)
+### 4.3 Reclassified (`ASS_BRIEF_FORM`, `GENRE_OVERRIDES`)
 
-1 matched shelf record became `apostolic-letter` + `in-forma-brevis` by #66's rulings (`ASS_BRIEF_FORM`, applied after the join), whatever the volume's class heading. The genre after is read from `data/documents/`.
+7 matched shelf records have a genre or characteristics the curation set against the shelf's: #66's rulings make a brief (`ASS_BRIEF_FORM`, applied after the join, whatever the volume's class heading), and `GENRE_OVERRIDES` rows correct what the shelf misfiled on the ASS's own evidence. The Table column names which did it; the genre after is read from `data/documents/`. Before is the genre the shelf filed (`ASS_BRIEF_FORM` rows) or its `sourceGenreLabel` (`GENRE_OVERRIDES` rows).
 
-| Key | Document | Genre before → after | Evidence | Line |
-|---|---|---|---|---|
-| ASS:33:286 | `mag:leo-xiii/rei-catholicae-1900` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum, sub anulo Piscatoris, die 20 octobris anno 1900, Pontificatus Nostri vicesimo tertio.* |
+| Key | Document | Table | Genre before → after | Evidence | Line |
+|---|---|---|---|---|---|
+| ASS:23:437 | `mag:leo-xiii/opportune-quidem-1891` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | ring | *exhibitae vel ostensae. Datum Romae apud S. Petrum sub annulo Piscatoris die I Ianuarii MDCCCXCI. Pontificatus Nostri anno XIII.* |
+| ASS:33:129 | `mag:leo-xiii/ad-catholicorum-conventum-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | — | ** |
+| ASS:33:198 | `mag:leo-xiii/venerabilis-frater-augustinus-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub annulo Piscatoris die XIV Septembris MCM. Pontificatus Nostri Anno Vigesimo tertio. De speciali mandato SSmi.* |
+| ASS:33:286 | `mag:leo-xiii/rei-catholicae-1900` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum, sub anulo Piscatoris, die 20 octobris anno 1900, Pontificatus Nostri vicesimo tertio.* |
+| ASS:33:3 | `mag:leo-xiii/quas-tu-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | — | ** |
+| ASS:33:577 | `mag:leo-xiii/saecularis-eventus-1901` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | ring | *trariis quibuscumque. Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die 11 maii 1901. Pontificatus Nostri Anno Vicesimo quarto.* |
+| ASS:33:65 | `mag:leo-xiii/omnibus-compertum-1900` | `GENRE_OVERRIDES` | encyclicals → letter | — | ** |
 
 ## 5. Shelf documents of the volume years with no reference (the reverse gap)
 

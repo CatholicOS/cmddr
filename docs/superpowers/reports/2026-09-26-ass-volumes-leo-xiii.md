@@ -437,22 +437,33 @@ Of the 144 rows, 22 are answered by a curated reading at the same page (§5.1).
 
 By genre: apostolic-letter 52, letter 12, papal-bull 1.
 
-### 3.5 Reclassified (#66's rulings, `ASS_BRIEF_FORM`)
+### 3.5 Reclassified (`ASS_BRIEF_FORM`, `GENRE_OVERRIDES`)
 
-10 matched shelf records became `apostolic-letter` + `in-forma-brevis` by #66's rulings (`ASS_BRIEF_FORM`, applied after the join), whatever the volume's class heading. The genre after is read from `data/documents/`.
+21 matched shelf records have a genre or characteristics the curation set against the shelf's: #66's rulings make a brief (`ASS_BRIEF_FORM`, applied after the join, whatever the volume's class heading), and `GENRE_OVERRIDES` rows correct what the shelf misfiled on the ASS's own evidence. The Table column names which did it; the genre after is read from `data/documents/`. Before is the genre the shelf filed (`ASS_BRIEF_FORM` rows) or its `sourceGenreLabel` (`GENRE_OVERRIDES` rows).
 
-| Key | Document | Genre before → after | Evidence | Line |
-|---|---|---|---|---|
-| ASS:20:419 | `mag:leo-xiii/vicario-sulla-terra-1887` | letter → apostolic-letter + in-forma-brevis | ring | *Dat. Romae ad S. Petri sub annulo Piscatoris die 26 Decembris anno 1887 Pontificatus nostri X.* |
-| ASS:21:577 | `mag:leo-xiii/libentes-intelleximus-1889` | letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub Annulo Piscatoris die 19 Aprilis Anno 1889, Pontificatus Nostri duodecimo.* |
-| ASS:24:264 | `mag:leo-xiii/sapienter-olim-1891` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die xxx Novembris an. MDGGGXCI, Pontificatus Nostri decimoquarto.* |
-| ASS:26:449 | `mag:leo-xiii/illud-est-1894` | letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub Annulo Piscatoris die xxix Ianuarii MDCCCXCIV. Pontificatus Nostri Anno Decimosexto.* |
-| ASS:28:204 | `mag:leo-xiii/universis-christi-1895` | letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum sub annulo Piscatoris die xxiv Septembris MDCCCXCV, Pontificatus Nostri anno decimo octavo.* |
-| ASS:33:286 | `mag:leo-xiii/rei-catholicae-1900` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum, sub anulo Piscatoris, die 20 octobris anno 1900, Pontificatus Nostri vicesimo tertio.* |
-| ASS:34:193 | `mag:leo-xiii/parta-humano-generi-1901` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum sub annulo Piscatoris, die 8 Sept. 1901, Pontificatus Nostri anno vicesimo quarto. A. CARD. MACCHI.* |
-| ASS:34:196 | `mag:leo-xiii/slavorum-gentem-1901` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub annulo Piscatoris, die 1 Augusti 1901, Pontificatus Nostri anno vicesimo quarto.* |
-| ASS:35:234 | `mag:leo-xiii/vigilantiae-studiique-1902` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die 30 Octobris anno 1902, Pontificatus Nostri vicesimo quinto.* |
-| ASS:35:385 | `mag:leo-xiii/non-mediocri-1902` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die XXX Iulii MDCCCCII, Pontificatus Nostri Anno xxv.* |
+| Key | Document | Table | Genre before → after | Evidence | Line |
+|---|---|---|---|---|---|
+| ASS:20:215 | `mag:leo-xiii/quod-primo-1887` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum, sub Annulo Piscatoris, die 1 Octobris MDCCCLXXXVII, Pontificatus Nostri anno x.* |
+| ASS:20:419 | `mag:leo-xiii/vicario-sulla-terra-1887` | `ASS_BRIEF_FORM` | letter → apostolic-letter + in-forma-brevis | ring | *Dat. Romae ad S. Petri sub annulo Piscatoris die 26 Decembris anno 1887 Pontificatus nostri X.* |
+| ASS:21:577 | `mag:leo-xiii/libentes-intelleximus-1889` | `ASS_BRIEF_FORM` | letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub Annulo Piscatoris die 19 Aprilis Anno 1889, Pontificatus Nostri duodecimo.* |
+| ASS:23:437 | `mag:leo-xiii/opportune-quidem-1891` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | ring | *exhibitae vel ostensae. Datum Romae apud S. Petrum sub annulo Piscatoris die I Ianuarii MDCCCXCI. Pontificatus Nostri anno XIII.* |
+| ASS:24:264 | `mag:leo-xiii/sapienter-olim-1891` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die xxx Novembris an. MDGGGXCI, Pontificatus Nostri decimoquarto.* |
+| ASS:26:449 | `mag:leo-xiii/illud-est-1894` | `ASS_BRIEF_FORM` | letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub Annulo Piscatoris die xxix Ianuarii MDCCCXCIV. Pontificatus Nostri Anno Decimosexto.* |
+| ASS:28:204 | `mag:leo-xiii/universis-christi-1895` | `ASS_BRIEF_FORM` | letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum sub annulo Piscatoris die xxiv Septembris MDCCCXCV, Pontificatus Nostri anno decimo octavo.* |
+| ASS:28:4 | `mag:leo-xiii/permoti-nos-1895` | `GENRE_OVERRIDES` | encyclicals → letter | — | ** |
+| ASS:33:129 | `mag:leo-xiii/ad-catholicorum-conventum-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | — | ** |
+| ASS:33:198 | `mag:leo-xiii/venerabilis-frater-augustinus-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub annulo Piscatoris die XIV Septembris MCM. Pontificatus Nostri Anno Vigesimo tertio. De speciali mandato SSmi.* |
+| ASS:33:286 | `mag:leo-xiii/rei-catholicae-1900` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum, sub anulo Piscatoris, die 20 octobris anno 1900, Pontificatus Nostri vicesimo tertio.* |
+| ASS:33:3 | `mag:leo-xiii/quas-tu-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | — | ** |
+| ASS:33:577 | `mag:leo-xiii/saecularis-eventus-1901` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | ring | *trariis quibuscumque. Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die 11 maii 1901. Pontificatus Nostri Anno Vicesimo quarto.* |
+| ASS:33:65 | `mag:leo-xiii/omnibus-compertum-1900` | `GENRE_OVERRIDES` | encyclicals → letter | — | ** |
+| ASS:34:193 | `mag:leo-xiii/parta-humano-generi-1901` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum sub annulo Piscatoris, die 8 Sept. 1901, Pontificatus Nostri anno vicesimo quarto. A. CARD. MACCHI.* |
+| ASS:34:196 | `mag:leo-xiii/slavorum-gentem-1901` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub annulo Piscatoris, die 1 Augusti 1901, Pontificatus Nostri anno vicesimo quarto.* |
+| ASS:34:257 | `mag:leo-xiii/urbanitatis-veteris-1901` | `GENRE_OVERRIDES` | encyclicals → letter | — | ** |
+| ASS:34:321 | `mag:leo-xiii/reputantibus-1901` | `GENRE_OVERRIDES` | encyclicals → letter | — | ** |
+| ASS:34:623 | `mag:leo-xiii/in-amplissimo-1902` | `GENRE_OVERRIDES` | encyclicals → letter | — | ** |
+| ASS:35:234 | `mag:leo-xiii/vigilantiae-studiique-1902` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die 30 Octobris anno 1902, Pontificatus Nostri vicesimo quinto.* |
+| ASS:35:385 | `mag:leo-xiii/non-mediocri-1902` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die XXX Iulii MDCCCCII, Pontificatus Nostri Anno xxv.* |
 
 ## 4. The references written
 

@@ -5,8 +5,8 @@
  *  - *Created*: the documents the ASS minted, read from data/documents (never re-derived),
  *    each with the entry that opens it.
  *  - *Held*: what did not mint, by reason, with the keys.
- *  - *Reclassified*: one row per ASS_BRIEF_FORM row, with the genre before and after and the
- *    evidence that fired.
+ *  - *Reclassified*: one row per matched record the ASS curation reclassifies (ASS_BRIEF_FORM or
+ *    an ASS GENRE_OVERRIDES row), with the table, the genre before and after and the evidence.
  *
  * The reports' joins keep excluding every Acta-born record (isActaShelf); these sections read
  * the ASS-born records separately and so do not disturb the join's figures.
@@ -16,6 +16,7 @@ import type { ActaHoldRow } from './create.js';
 import { assIncipit } from './ass-incipit.js';
 import { briefEvidence, firedLine } from './ass-rulings.js';
 import { ASS_BRIEF_FORM, overrideKey } from './curation.js';
+import { GENRE_OVERRIDES } from '../mappings/genre-overrides.js';
 import type { AssEntry } from './ass.js';
 import type { DocumentRecord } from '../types.js';
 
@@ -63,18 +64,40 @@ export function heldSection(heading: string, held: readonly ActaHoldRow[]): stri
   return out;
 }
 
-/** The *Reclassified* section: the rows of ASS_BRIEF_FORM keyed inside the volumes, read against the data. */
+/**
+ * The *Reclassified* section: every matched shelf record this repository's ASS curation gives
+ * a genre or characteristics the shelf did not, read against the data, each row naming the
+ * table that did it: the rows of `ASS_BRIEF_FORM` (#66's rulings, applied after the join) and
+ * the rows of `GENRE_OVERRIDES` whose record carries an ASS reference inside the volumes.
+ * A record in both tables is listed once, under both.
+ */
 export function reclassifiedSection(heading: string, allDocs: readonly DocumentRecord[], entries: readonly AssEntry[], inRange: (volume: number) => boolean): string[] {
-  const rows = Object.entries(ASS_BRIEF_FORM).filter(([k]) => inRange(Number(k.split(':')[1])));
+  type Row = { k: string; id: string; before: string; tables: string[] };
+  const byId = new Map<string, Row>();
+  const add = (k: string, id: string, before: string, table: string) => {
+    const r = byId.get(id);
+    if (r === undefined) byId.set(id, { k, id, before, tables: [table] });
+    else if (!r.tables.includes(table)) r.tables.push(table);
+  };
+  for (const [k, row] of Object.entries(ASS_BRIEF_FORM)) {
+    if (inRange(Number(k.split(':')[1]))) add(k, row.documentId, row.was, '`ASS_BRIEF_FORM`');
+  }
+  for (const gk of Object.keys(GENRE_OVERRIDES)) {
+    const [page, slug, date] = gk.split('|');
+    const d = allDocs.find((x) => x.date === date && x.id.startsWith(`mag:${page}/${slug}-`) && !isAssShelf(x.source?.shelf));
+    if (d?.acta?.series !== 'ASS' || !inRange(d.acta.volume)) continue;
+    add(key(d.acta), d.id, d.sourceGenreLabel ?? '—', '`GENRE_OVERRIDES`');
+  }
+  const rows = [...byId.values()].sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : 0));
   const out: string[] = [heading, ''];
   if (rows.length === 0) { out.push('None.', ''); return out; }
-  out.push(`${rows.length} matched shelf record${rows.length === 1 ? '' : 's'} became \`apostolic-letter\` + \`in-forma-brevis\` by #66's rulings (\`ASS_BRIEF_FORM\`, applied after the join), whatever the volume's class heading. The genre after is read from \`data/documents/\`.`, '');
-  out.push('| Key | Document | Genre before → after | Evidence | Line |', '|---|---|---|---|---|');
-  for (const [k, row] of rows) {
-    const d = allDocs.find((x) => x.id === row.documentId);
-    const e = entries.find((x) => key(x) === k);
+  out.push(`${rows.length} matched shelf record${rows.length === 1 ? '' : 's'} have a genre or characteristics the curation set against the shelf's: #66's rulings make a brief (\`ASS_BRIEF_FORM\`, applied after the join, whatever the volume's class heading), and \`GENRE_OVERRIDES\` rows correct what the shelf misfiled on the ASS's own evidence. The Table column names which did it; the genre after is read from \`data/documents/\`. Before is the genre the shelf filed (\`ASS_BRIEF_FORM\` rows) or its \`sourceGenreLabel\` (\`GENRE_OVERRIDES\` rows).`, '');
+  out.push('| Key | Document | Table | Genre before → after | Evidence | Line |', '|---|---|---|---|---|---|');
+  for (const r of rows) {
+    const d = allDocs.find((x) => x.id === r.id);
+    const e = entries.find((x) => key(x) === r.k);
     const after = d === undefined ? '?' : `${d.genre}${(d.characteristics ?? []).includes('in-forma-brevis') ? ' + in-forma-brevis' : ''}`;
-    out.push(`| ${k} | \`${row.documentId}\` | ${row.was} → ${after} | ${e === undefined ? '—' : briefEvidence(e) ?? '—'} | ${e === undefined ? '—' : `*${md(firedLine(e) ?? '')}*`} |`);
+    out.push(`| ${r.k} | \`${r.id}\` | ${r.tables.join(' + ')} | ${r.before} → ${after} | ${e === undefined ? '—' : briefEvidence(e) ?? '—'} | ${e === undefined ? '—' : `*${md(firedLine(e) ?? '')}*`} |`);
   }
   out.push('');
   return out;

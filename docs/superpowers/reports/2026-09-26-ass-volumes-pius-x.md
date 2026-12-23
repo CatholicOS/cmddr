@@ -299,15 +299,15 @@ Of the 57 rows, 0 are answered by a curated reading at the same page (§5.1).
 
 By genre: apostolic-letter 39, letter 5.
 
-### 3.5 Reclassified (#66's rulings, `ASS_BRIEF_FORM`)
+### 3.5 Reclassified (`ASS_BRIEF_FORM`, `GENRE_OVERRIDES`)
 
-3 matched shelf records became `apostolic-letter` + `in-forma-brevis` by #66's rulings (`ASS_BRIEF_FORM`, applied after the join), whatever the volume's class heading. The genre after is read from `data/documents/`.
+3 matched shelf records have a genre or characteristics the curation set against the shelf's: #66's rulings make a brief (`ASS_BRIEF_FORM`, applied after the join, whatever the volume's class heading), and `GENRE_OVERRIDES` rows correct what the shelf misfiled on the ASS's own evidence. The Table column names which did it; the genre after is read from `data/documents/`. Before is the genre the shelf filed (`ASS_BRIEF_FORM` rows) or its `sourceGenreLabel` (`GENRE_OVERRIDES` rows).
 
-| Key | Document | Genre before → after | Evidence | Line |
-|---|---|---|---|---|
-| ASS:36:530 | `mag:pius-x/scripturae-sanctae-1904` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub annulo Piscatoris die XXIII Februarii, festo S. Petri Damiani, an. MDCGCCIV, Pontificatus Nostri anno primo.* |
-| ASS:36:580 | `mag:pius-x/in-apostolicum-1904` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S, Petrum sub annulo Piscatoris die XXV Martii MDCCCCIV, Pontificatus Nostri anno primo.* |
-| ASS:39:77 | `mag:pius-x/quoniam-in-re-1906` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die xxvii Martii anno MDCCCCVI, Pontificatus Nostri tertio. L. «f* S. A. Card. MACCHI* |
+| Key | Document | Table | Genre before → after | Evidence | Line |
+|---|---|---|---|---|---|
+| ASS:36:530 | `mag:pius-x/scripturae-sanctae-1904` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub annulo Piscatoris die XXIII Februarii, festo S. Petri Damiani, an. MDCGCCIV, Pontificatus Nostri anno primo.* |
+| ASS:36:580 | `mag:pius-x/in-apostolicum-1904` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S, Petrum sub annulo Piscatoris die XXV Martii MDCCCCIV, Pontificatus Nostri anno primo.* |
+| ASS:39:77 | `mag:pius-x/quoniam-in-re-1906` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die xxvii Martii anno MDCCCCVI, Pontificatus Nostri tertio. L. «f* S. A. Card. MACCHI* |
 
 ## 4. The references written
 

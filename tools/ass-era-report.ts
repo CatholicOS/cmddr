@@ -395,7 +395,7 @@ p(creation.created.length === 0
   : `**${creation.created.length} documents were created** from the entries no shelf record carries (ASS-born documents spec §6); the rest are held, each for the reason above.`);
 p();
 for (const l of createdSection('### 3.4 Created (ASS-born documents)', assBorn(allDocs, inRange), entries)) p(l);
-for (const l of reclassifiedSection('### 3.5 Reclassified (#66\'s rulings, `ASS_BRIEF_FORM`)', allDocs, entries, inRange)) p(l);
+for (const l of reclassifiedSection('### 3.5 Reclassified (`ASS_BRIEF_FORM`, `GENRE_OVERRIDES`)', allDocs, entries, inRange)) p(l);
 
 p('## 4. The references written');
 p();
