@@ -835,7 +835,10 @@ export function createFromActa(
       hold(c.entry, 'id-collision', `an AAS-born record of the run carries the slug of *${c.record.incipit}* in ${c.record.date.slice(0, 4)} (${group.filter((g) => g.entry.series !== 'ASS').map((g) => g.record.id).join(', ')}); minting both would re-mint each to the full date`);
     }
   }
-  for (const group of byId.values()) {
+  for (const all of byId.values()) {
+    // A candidate already rejected above (page-shared, or an ASS one held against an AAS-born
+    // record) is out of the same-date group, so the surviving record is not dragged down with it.
+    const group = all.filter((c) => !collided.has(c));
     if (group.length < 2) continue;
     for (const c of group) {
       collided.add(c);

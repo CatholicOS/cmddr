@@ -598,6 +598,16 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     expect(r.held).toMatchObject([{ reason: 'id-collision', entry: { series: 'ASS', page: 5 } }]);
   });
 
+  it('keeps the AAS-born record when the rejected ASS candidate shares its exact date', () => {
+    const aas = entry({ pope: 'Pius X', category: 'LITTERAE APOSTOLICAE', incipit: 'Christiani nominis', date: '1908-11-30', year: 1909, volume: 1, page: 9 });
+    const e = ass({ volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-11-30', opening: 'Christiani nominis dum nullo quidem tempore' });
+    const r = run([aas, e], []);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-x/christiani-nominis-1908']);
+    expect(r.created[0]!.entry.series).toBe('AAS');
+    expect(r.held).toMatchObject([{ reason: 'id-collision', entry: { series: 'ASS', page: 5 } }]);
+    expect(r.held).toHaveLength(1);
+  });
+
   it('creates two entries of one year with one slug, and the collision pass gives both the full-date form', () => {
     const r = run([
       ass({ volume: 35, year: 1902, page: 39, pope: 'Leo XIII', date: '1902-06-10', opening: 'Oblatis Nobis precibus annuentes a dilecto filio Petro' }),

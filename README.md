@@ -461,7 +461,7 @@ The curation round was three rows for 181 entries — the thinnest any ASS phase
 taught what the series prints — and it left **no ambiguity at all**: the corpus totals for ambiguity and double claiming are the ones
 they were before the era joined. Its one rule was a blind spot the sample could not have shown: `GREETING_RE` read `Nostri` and
 `Nostra` but not the nominative `Noster`, so `Dilecte Fili Noster et Venerabiles Fratres,` stood unstripped as four acts' opening and
-told them apart from nothing. **50 entries are held**, every one `series-not-created`, and 36 of them are briefs with nowhere to go:
+told them apart from nothing. **50 entries were held** (before the ASS-born creator of 2c-iii), every one `series-not-created`, and 36 of them are briefs with nowhere to go:
 Pius X has neither a briefs nor a bulls shelf, so the *Secretaria Brevium* acts these volumes print are the registry's gap and not the
 scanner's. ASS 38's bound-in `Supplementum` at pp. 433–702 hides no papal act — no page of it carries `Pontificatus Nostri`. The
 remaining volumes were 2c-ii-c (Leo XIII) and 2c-ii-d (Pius IX).
@@ -496,7 +496,7 @@ the era report's §6.1 counts the ceiling: the registry holds **37** records dat
 Leo XIII 4, Vatican I 2 — and 14 of them now carry a reference, while 1866, 1869 and 1878 hold no record of Pius IX at all, so no reference of his can
 ever be written on a date in one of them — which is not to say a volume of those years can match nothing of his, since the volumes reprint older acts:
 ASS 11 (1878) prints two acts of Pius IX, of 17 August 1877 and 26 October 1865, both of them `no-date` defects and neither day on his shelf. He is a flat-era pope (`pontiffs.ts`) publishing as one reverse-chronological list with no shelves, so every
-record of his carries `source.shelf: null` and the class the join matches on is the genre alone; **44 entries are held**, every one `series-not-created`,
+record of his carries `source.shelf: null` and the class the join matches on is the genre alone; **44 entries were held** (before the ASS-born creator of 2c-iii), every one `series-not-created`,
 10 of them briefs against a briefs shelf of 5 records — thin rather than absent, as under Leo XIII. Two rules did the era's work, each measured over all 41
 volumes before it was accepted. `ALLOCVTIO`, the V the earliest volumes set for U, is repaired in `HEADING_OCR`, and its movement is confined to ASS 1 and
 ASS 2 with no running header opening an act; **not one reference came of it**, since all 17 allocutions the era's volumes print are skipped before the

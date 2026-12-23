@@ -644,12 +644,12 @@ By genre: apostolic-letter 19, letter 3.
 | Key | Document | Table | Genre before → after | Evidence | Line |
 |---|---|---|---|---|---|
 | ASS:23:437 | `mag:leo-xiii/opportune-quidem-1891` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | ring | *exhibitae vel ostensae. Datum Romae apud S. Petrum sub annulo Piscatoris die I Ianuarii MDCCCXCI. Pontificatus Nostri anno XIII.* |
-| ASS:33:129 | `mag:leo-xiii/ad-catholicorum-conventum-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | — | ** |
+| ASS:33:129 | `mag:leo-xiii/ad-catholicorum-conventum-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | heading | *LITTERAE in forma Brevis SSmi. O. N. Leonis XIII, quae mittebantur ad XVII Con­ / ventum catholicorum, Romae habitum.* |
 | ASS:33:198 | `mag:leo-xiii/venerabilis-frater-augustinus-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub annulo Piscatoris die XIV Septembris MCM. Pontificatus Nostri Anno Vigesimo tertio. De speciali mandato SSmi.* |
 | ASS:33:286 | `mag:leo-xiii/rei-catholicae-1900` | `ASS_BRIEF_FORM` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum, sub anulo Piscatoris, die 20 octobris anno 1900, Pontificatus Nostri vicesimo tertio.* |
-| ASS:33:3 | `mag:leo-xiii/quas-tu-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | — | ** |
+| ASS:33:3 | `mag:leo-xiii/quas-tu-1900` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | heading | *IITTERAE in forma Brevis SSmi. D. N. Leonis XIII ad Emum. Archiepiscopum Me­ / diolanensem quoad interessentiam comitiis ad oratores populi eligendos (1).* |
 | ASS:33:577 | `mag:leo-xiii/saecularis-eventus-1901` | `GENRE_OVERRIDES` | letters → apostolic-letter + in-forma-brevis | ring | *trariis quibuscumque. Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die 11 maii 1901. Pontificatus Nostri Anno Vicesimo quarto.* |
-| ASS:33:65 | `mag:leo-xiii/omnibus-compertum-1900` | `GENRE_OVERRIDES` | encyclicals → letter | — | ** |
+| ASS:33:65 | `mag:leo-xiii/omnibus-compertum-1900` | `GENRE_OVERRIDES` | encyclicals → letter | heading | *LITTERAE SSmi D. N. Leonis XIII ad Patriarcham, Archiepiscopos et Episcopos / Graeco Melchitas, ut magis firmentur spiritu concordiae, compositis inter eos­ / dem levibus dissidiis.* |
 
 ## 5. Shelf documents of the volume years with no reference (the reverse gap)
 

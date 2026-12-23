@@ -86,7 +86,7 @@ The owner chose A and this order on 2026-12-23.
 
 ## 4. Decisions
 
-### 4.1 The incipit: the first two words of the opening
+### 4.1 The incipit: the first two words of the opening, run on past a word that cannot end a phrase
 
 The ASS print **no index with incipits**. The summae give a description and a page. The
 *Index alphabeticus* of ASS 38–39 is a subject index whose BEATIFICATIONES and

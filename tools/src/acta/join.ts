@@ -344,9 +344,13 @@ export function applyAssReadings(scan: Pick<AssScan, 'entries' | 'defects' | 'su
     // a shared page; the same page is the one finding 9 of the sample report would make
     // doubly matched if the owner rules the brevia into the letters.
     const at = entries.findIndex((e) => e.page === page);
+    // A reading that names a `withinEntry` is validated whenever it does, before any other
+    // admission path can succeed: an unclaimed summa row or a defect at the page must not
+    // mask a missing target or a mismatched dateline.
+    const within = row.withinEntry !== undefined && withinEntryOf(key, row, page);
     const answers = nothingScanned || at >= 0 || scan.defects.some((d) => d.page === page)
       || scan.summa.unclaimed.some((r) => r.page === page) || scan.summa.briefs.unclaimed.some((r) => r.page === page) || withinNoHeading(page)
-      || (row.withinEntry !== undefined && withinEntryOf(key, row, page));
+      || within;
     if (!answers) throw new Error(`stale reading ${key}: no scanned entry, defect, unclaimed summa row (papal or brief) or no-heading span at that page, and no withinEntry`);
     const entry: AssEntry = {
       series: 'ASS', volume, year, page, pope: row.pope, category: row.category, date: row.date,

@@ -23,7 +23,7 @@ documents, after the scanner learns the briefs it misses.
 ## Global Constraints
 
 - The ids are permanent. Nothing is minted from an incipit the code judged. The incipit is
-  the first two words of `opening`, unless an `ASS_INCIPITS` row quotes a printed citation.
+  the first two words of `opening`, run on past a word that cannot end a phrase (amended 2026-12-23), unless an `ASS_INCIPITS` row quotes a printed citation.
 - Conciliar acts are never created from the ASS (`Constitutiones dogmaticae` stays in `NOT_CREATED`).
 - Allocutions and chirographs are not created.
 - No curial issuer is introduced.
@@ -261,7 +261,7 @@ neither row exists on `main` without it.
 - Produces:
   `export function assIncipit(entry: AssEntry): { incipit: string; curated: boolean } | null`.
   An `ASS_INCIPITS[citeKey(entry)]` row wins, and is `{ incipit: string; citation: string }`
-  with the citation quoted. Otherwise the result is the first two words of `entry.opening`,
+  with the citation quoted. Otherwise the result is the first two words of `entry.opening` (run on past a word that cannot end a phrase, per the amended spec §4.1),
   with punctuation and guillemets dropped. It is `null` when the opening has fewer than two
   words.
 

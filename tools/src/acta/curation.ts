@@ -2941,8 +2941,8 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // `possible-identity`, read in the store. Each row REPLACES the scanned entry at its page,
   // whose opening the scan took from something other than the act's first words (a date line
   // before the text, a broken first line, an address, OCR debris) or whose dateline was
-  // another act's; the incipit is the first two words of the corrected opening (Task 7's
-  // rule), and every row carries the act's own dateline as `dateline`.
+  // another act's; the incipit is cut from the corrected opening by assIncipit (the first
+  // two words, run on past a word that cannot end a phrase, spec §4.1), and every row carries the act's own dateline as `dateline`.
   'ASS:3:322': {
     pdfPage: 322,
     pope: 'Pius IX', category: 'LITTERAE APOSTOLICAE', date: '1866-06-12',

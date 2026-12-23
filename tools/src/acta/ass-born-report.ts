@@ -95,9 +95,17 @@ export function reclassifiedSection(heading: string, allDocs: readonly DocumentR
   out.push('| Key | Document | Table | Genre before → after | Evidence | Line |', '|---|---|---|---|---|---|');
   for (const r of rows) {
     const d = allDocs.find((x) => x.id === r.id);
-    const e = entries.find((x) => key(x) === r.k);
+    // A page can open two acts (ASS 33 p. 3: *Quas Tu* and *I luttuosi avvenimenti*): the record's own date tells them apart.
+    const sameKey = entries.filter((x) => key(x) === r.k);
+    const e = sameKey.find((x) => x.date === d?.date) ?? sameKey[0];
     const after = d === undefined ? '?' : `${d.genre}${(d.characteristics ?? []).includes('in-forma-brevis') ? ' + in-forma-brevis' : ''}`;
-    out.push(`| ${r.k} | \`${r.id}\` | ${r.tables.join(' + ')} | ${r.before} → ${after} | ${e === undefined ? '—' : briefEvidence(e) ?? '—'} | ${e === undefined ? '—' : `*${md(firedLine(e) ?? '')}*`} |`);
+    // A GENRE_OVERRIDES row's evidence is the printed heading naming the form (its own `note`),
+    // not one of the ring/nomine/office readings of ASS_BRIEF_FORM; those keep their fired line.
+    const brief = e === undefined ? null : briefEvidence(e);
+    const heading = e === undefined || brief !== null || !r.tables.includes('`GENRE_OVERRIDES`') ? null : e.evidence.heading;
+    const evidence = e === undefined ? '—' : brief ?? (heading !== null ? 'heading' : '—');
+    const line = e === undefined ? '—' : `*${md((heading ?? firedLine(e)) ?? '')}*`;
+    out.push(`| ${r.k} | \`${r.id}\` | ${r.tables.join(' + ')} | ${r.before} → ${after} | ${evidence} | ${line} |`);
   }
   out.push('');
   return out;
