@@ -7,6 +7,7 @@ import { fixtureName } from './fixtures.js';
 import { keepMoreSpecific } from './merge.js';
 import { parseCouncilIndex } from './council.js';
 import { assignProvisionalOrdinals } from './ordinals.js';
+import { resolveIncipitCollisions } from './collisions.js';
 import {
   POPES, COUNCILS, DATE_CORRECTIONS, DUPLICATE_MERGES, ADJUDICATED_DISTINCT, isErectionCandidate,
   isMessagesShelf,
@@ -287,34 +288,8 @@ if (seriesCollisions) {
   process.exit(1);
 }
 
-// Two distinct documents from the same issuer can share both an incipit slug and a year
-// without being duplicates -- e.g. Pius X's two unrelated "Constat apprime" apostolic
-// letters of 1910 (4 May, granting a domestic-prelate title; 21 June, raising Lviv
-// cathedral to a minor basilica). mintId's default year-only suffix then collides; the
-// resolution (spec invariant 11) is to re-mint every id in the colliding group with its
-// full date, which is always unique since pass 1's merge key already includes it.
-// A provisional id already carries its own full date and is never name-based, so it
-// cannot collide the way two minted ids can (its own ordinal pass, below, handles its
-// one collision mode: two of the same genre on the same date). Only minted records
-// participate here.
-// Run once over the shelf records here and once more over the merged set after the
-// AAS-only records are appended (below): both passes are idempotent.
-function resolveIncipitCollisions(docs: DocumentRecord[]): void {
-  const collisionGroups = new Map<string, DocumentRecord[]>();
-  for (const doc of docs) {
-    // A series-form id is keyed by occasion and never extended to the full date; its own
-    // collision rule is the occasion-uniqueness check above.
-    if (doc.idStatus !== 'minted' || doc.series) continue;
-    const key = `${issuerLocalPart(doc.issuerId)}|${slugify(doc.incipit ?? doc.title)}|${doc.date.slice(0, 4)}`;
-    collisionGroups.set(key, [...(collisionGroups.get(key) ?? []), doc]);
-  }
-  for (const group of collisionGroups.values()) {
-    if (group.length < 2) continue;
-    for (const doc of group) {
-      doc.id = mintId(doc.issuerId, doc.incipit ?? doc.title, doc.date, { fullDate: true });
-    }
-  }
-}
+// Spec invariant 11 (collisions.ts): run once over the shelf records here and once more
+// over the merged set after the Acta-born records are appended (below).
 resolveIncipitCollisions(allDocs);
 
 const groupByIssuer = (docs: DocumentRecord[]): Map<string, DocumentRecord[]> => {
@@ -416,7 +391,7 @@ const creation = createFromActa(acta.result, allDocs);
   const byReason = new Map<string, number>();
   for (const h of creation.held) byReason.set(h.reason, (byReason.get(h.reason) ?? 0) + 1);
   console.log(
-    `AAS-only documents: ${creation.created.length} created, ${creation.held.length} held (`
+    `Acta-born documents: ${creation.created.length} created (${creation.created.filter((c) => c.entry.series === 'ASS').length} from the ASS), ${creation.held.length} held (`
     + [...byReason].sort().map(([r, n]) => `${r} ${n}`).join(', ') + ')',
   );
   for (const c of creation.created.filter((c) => c.record.idStatus === 'provisional')) {

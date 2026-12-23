@@ -1785,6 +1785,33 @@ export interface AssIncipitRow {
  */
 export const ASS_INCIPITS: Readonly<Record<string, AssIncipitRow>> = {};
 
+/** An ASS entry whose two-word incipit passes the sanity guard's shape but is not the text as printed. */
+export interface AssIncipitHold {
+  /** The entry's `opening`, quoted from the fixture as the scanner read it. */
+  opening: string;
+  /** What is wrong with the two words, and what a curated reading must settle. */
+  reason: string;
+}
+
+/**
+ * ASS entries held `incipit-suspect` by name (ASS-born documents, Task 9), keyed by
+ * `overrideKey`: the sanity guard (create.ts, `assIncipitSuspect`) reads the shape of the
+ * two words, and these are well-formed words the OCR or the scanner made out of something
+ * else -- a misread letter, or a heading read as the opening. Ids are permanent, so they are
+ * held, not minted, until a reading of the store (ASS_READINGS or ASS_INCIPITS, Task 9b)
+ * settles the text. A row is removed with that reading, never kept beside it.
+ */
+export const ASS_INCIPIT_HOLDS: Readonly<Record<string, AssIncipitHold>> = {
+  'ASS:2:181': {
+    opening: 'Existit, tit nuper Nobis exponendum curavit Dilectus Filius',
+    reason: '`tit` is the OCR\'s for *ut* (the ASS_READINGS row quotes the store so, `Existit, tit nuper`): the id would carry a word the page does not print',
+  },
+  'ASS:11:99': {
+    opening: 'Ad Emum Card. MONACO LA VALLETTA VICARIUM GENERALEM',
+    reason: 'the address line of the letter (Ad Eminentissimum Cardinalem Monaco La Valletta), read as its opening; the text begins after it',
+  },
+};
+
 /**
  * #66's rulings on a record a shelf already holds (ASS-born documents spec §4.4; ass-rulings.ts).
  * Keyed by `overrideKey` of the matched ASS entry (`ASS:{volume}:{page}`).

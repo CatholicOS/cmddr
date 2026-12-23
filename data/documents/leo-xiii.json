@@ -67,6 +67,78 @@
     }
   },
   {
+    "id": "mag:leo-xiii/ad-cultum-1878",
+    "title": "quo indulgentia tercentum dierum conceditur illi qui iacula- toriae « sia benedetta » etc. adiecerit « Madre di Dio ».",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1878-09-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-11-1878-ocr.pdf",
+      "shelf": "ass/1878",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Ad cultum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 11,
+      "year": 1878,
+      "page": 594
+    }
+  },
+  {
+    "id": "mag:leo-xiii/sacrorum-concentuum-1878",
+    "title": "SSmi D. N. Leonis Papae XIII Breve, quo editio Gradualis Romani, iam confecta, nec non Antiphonarii et Psalterii iam aggressa ab equite Friderico Pustet probatur et authentica declaratur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1878-11-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-11-1878-ocr.pdf",
+      "shelf": "ass/1878",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Sacrorum concentuum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 11,
+      "year": 1878,
+      "page": 289
+    }
+  },
+  {
+    "id": "mag:leo-xiii/solatio-nobis-1878",
+    "title": "Ssmi D. N. Leonis Papae XIII ad R P. D. Paulum Melchers, Archiepiscopum Coloniensem.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1878-12-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-11-1878-ocr.pdf",
+      "shelf": "ass/1878",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Solatio Nobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 11,
+      "year": 1878,
+      "page": 323
+    }
+  },
+  {
     "id": "mag:leo-xiii/quod-apostolici-muneris-1878",
     "title": "Quod Apostolici Muneris",
     "idStatus": "minted",
@@ -178,6 +250,75 @@
     }
   },
   {
+    "id": "mag:leo-xiii/ex-debito-1879",
+    "title": "Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam dividitur in duas partes, septentrionalem et meridionalem. Pars autem septentrionalis in Vicariatum distinctum erigitur et Fratribus Augustinianis Provinciae Insularum Philippinarum concreditur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1879-08-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-12-1879-ocr.pdf",
+      "shelf": "ass/1879",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Ex debito",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 12,
+      "year": 1879,
+      "page": 636
+    }
+  },
+  {
+    "id": "mag:leo-xiii/licet-universum-1879",
+    "title": "SSMI D. N. LEONIS XIII QUOAD OPERA DOCTORIS",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1879-08-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-12-1879-ocr.pdf",
+      "shelf": "ass/1879",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Licet universum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 12,
+      "year": 1879,
+      "page": 273
+    }
+  },
+  {
+    "id": "mag:leo-xiii/gratulationes-et-1879",
+    "title": "SS. D. N. LEONIS XIII. AD EPISCOPUM VIGLEBANI",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1879-09-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-12-1879-ocr.pdf",
+      "shelf": "ass/1879",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Gratulationes et",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 12,
+      "year": 1879,
+      "page": 275
+    }
+  },
+  {
     "id": "mag:leo-xiii/iampridem-considerando-1879",
     "title": "Iampridem considerando",
     "idStatus": "minted",
@@ -259,6 +400,125 @@
       "volume": 12,
       "year": 1879,
       "page": 385
+    }
+  },
+  {
+    "id": "mag:leo-xiii/libenti-prorsus-1880",
+    "title": "SSmi. D. N. Leonis XIII ad Archiepiscopum Coloniensem; quibus declarat se passurum, concordiae tnaturandae gratia, ut nomina animarum pastorum Borussico Gubernio exhibeantur, ante cano­ nicam institutionem.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1880-02-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-12-1879-ocr.pdf",
+      "shelf": "ass/1879",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Libenti prorsus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 12,
+      "year": 1879,
+      "page": 481
+    }
+  },
+  {
+    "id": "mag:leo-xiii/benedicente-domino-1880",
+    "title": "quo Sodalitates ab adoratione perpetua SSmi Sacramenti eto. nuncupatae, plenaria ditantur Indulgentia, v?riis anni diebus lu- erandâ.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1880-03-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-12-1879-ocr.pdf",
+      "shelf": "ass/1879",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Benedicente Domino",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 12,
+      "year": 1879,
+      "page": 588
+    }
+  },
+  {
+    "id": "mag:leo-xiii/quo-expeditius-1880",
+    "title": "SSmi D. N. Leonis XIII quibus iterantur facultates iam concessae Ordinariis Austriaci Imperii, quoad alie­ nationem bonorum ecclesiasticorum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1880-05-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-13-1880-ocr.pdf",
+      "shelf": "ass/1880",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quo expeditius",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 13,
+      "year": 1880,
+      "page": 433
+    }
+  },
+  {
+    "id": "mag:leo-xiii/non-sine-1880",
+    "title": "SSmi D. N. LEONIS XIII ad Revmum Canonicum Lebeurier Aurelianensem, praesidem generalem Consociationis Apostolicae (1).",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1880-05-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-13-1880-ocr.pdf",
+      "shelf": "ass/1880",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Non sine",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 13,
+      "year": 1880,
+      "page": 338
+    }
+  },
+  {
+    "id": "mag:leo-xiii/acceptae-nuper-1880",
+    "title": "IN FORMA BREVIS, QUIBUS ECCLESIIS s. VINCENTII A PAULO INDULGENTIA PLENARIA ET PARTIALIS CONCEDUNTUR.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1880-07-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-13-1880-ocr.pdf",
+      "shelf": "ass/1880",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Acceptae nuper",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 13,
+      "year": 1880,
+      "page": 154
     }
   },
   {
@@ -359,6 +619,28 @@
     "sourceGenreLabel": "letters"
   },
   {
+    "id": "mag:leo-xiii/epistolam-tuam-1881",
+    "title": "SSmi D. N. Leonis XIII. ad Archiepiscopum Duhlinen. quibus exorat ut iste eiusque collegae in Episcopatu curent, ne gens Hibernorum aequitatis iustitiaeque fines transiliat in praesenti commotione.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1881-01-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-13-1880-ocr.pdf",
+      "shelf": "ass/1880",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Epistolam tuam",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 13,
+      "year": 1880,
+      "page": 248
+    }
+  },
+  {
     "id": "mag:leo-xiii/militans-iesu-1881",
     "title": "Militans Iesu",
     "idStatus": "minted",
@@ -380,6 +662,31 @@
       "in-forma-brevis"
     ],
     "sourceGenreLabel": "briefs"
+  },
+  {
+    "id": "mag:leo-xiii/cum-sicuti-1881",
+    "title": "Breve: quo speciales conceduntur Indulgentiae, ut eo magis propagetur consuetudo peragendi ss. peregrinationes ad insigniora tum Romae, tum Italiae totius sanctuaria.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1881-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-13-1880-ocr.pdf",
+      "shelf": "ass/1880",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Cum sicuti",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 13,
+      "year": 1880,
+      "page": 565
+    }
   },
   {
     "id": "mag:leo-xiii/romanos-pontifices-1881",
@@ -425,6 +732,28 @@
     },
     "incipit": "Diuturnum",
     "sourceGenreLabel": "encyclicals"
+  },
+  {
+    "id": "mag:leo-xiii/ex-hac-1881",
+    "title": "LEONIS / DIVINA PROVIDENTIA / PAPAE XIII / LITTERAE APOSTOLICAE",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1881-07-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-14-1881-ocr.pdf",
+      "shelf": "ass/1881",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Ex hac",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 14,
+      "year": 1881,
+      "page": 97
+    }
   },
   {
     "id": "mag:leo-xiii/licet-multa-1881",
@@ -487,6 +816,150 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
+    "id": "mag:leo-xiii/singulare-praesidium-1882",
+    "title": "De Ordine s- Basilii M. Ruthenae Nationis in Gallicia reformando.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1882-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-14-1881-ocr.pdf",
+      "shelf": "ass/1881",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Singulare praesidium",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 14,
+      "year": 1881,
+      "page": 481
+    }
+  },
+  {
+    "id": "mag:leo-xiii/in-perdifficili-1882",
+    "title": "SS. D. N. LEONIS XIII ; quo in Aedibus Vaticanis instituitur Tribunal ad dirimendas controversias, quae enasci possent, contractuum causa, cum administratione Aedium earumdem.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1882-05-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-15-1882-ocr.pdf",
+      "shelf": "ass/1882",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "In perdifficili",
+    "characteristics": [
+      "motu-proprio"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae Motu proprio datae",
+    "acta": {
+      "series": "ASS",
+      "volume": 15,
+      "year": 1882,
+      "page": 193
+    }
+  },
+  {
+    "id": "mag:leo-xiii/in-suprema-1882",
+    "title": "De Missae Sacrificio in singulos dies festos pro populo ab omnibus / Catholici Orbis Episcopis celebrando",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1882-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-14-1881-ocr.pdf",
+      "shelf": "ass/1881",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "In suprema",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 14,
+      "year": 1881,
+      "page": 529
+    }
+  },
+  {
+    "id": "mag:leo-xiii/quo-universi-1882",
+    "title": "Breve quo una eademque constituitur formula absolutionis tum generalis tum in articulo mortis, et benedictionis papalis, adhibenda penes Tertiarios Franciscales, alias eiusdem Ordinis familias, nec non penes alios Regulares Ordines ac Tertiarios ad ipsos pertinentes.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1882-07-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-15-1882-ocr.pdf",
+      "shelf": "ass/1882",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quo universi",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 15,
+      "year": 1882,
+      "page": 49
+    }
+  },
+  {
+    "id": "mag:leo-xiii/nullo-unquam-1882",
+    "title": "Breve quo nonnulla inseruntur sanctorum officia in Kalendario tum universali tum Cleri Romani, simulque praecipitur quomodo mutanda sit rubrica generalis Breviarii Romani tit. 1 de translatione festorum, ut in utroque Kalendario habeantur sedes liberae ad nova officia introducenda.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1882-07-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-15-1882-ocr.pdf",
+      "shelf": "ass/1882",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Nullo unquam",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 15,
+      "year": 1882,
+      "page": 54
+    }
+  },
+  {
+    "id": "mag:leo-xiii/benevolentiae-caritas-1882",
+    "title": "quibus R. Pontifex innuit Episcoporum esse incitatos Hi- bernorum animos temperare, nt ea quae iure petunt, abstinen­ tes ab omni vi et a clandestinis Societatibus, iuste consequi valeant.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1882-08-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-15-1882-ocr.pdf",
+      "shelf": "ass/1882",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Benevolentiae caritas",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 15,
+      "year": 1882,
+      "page": 97
+    }
+  },
+  {
     "id": "mag:leo-xiii/auspicato-concessum-1882",
     "title": "Auspicato Concessum",
     "idStatus": "minted",
@@ -530,6 +1003,53 @@
       "volume": 15,
       "year": 1882,
       "page": 241
+    }
+  },
+  {
+    "id": "mag:leo-xiii/hac-in-1883",
+    "title": "Breve, quo Sodalitio ab Adoratione Reparatrice nuncupato variae conceduntur Indulgentiae.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1883-03-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-15-1882-ocr.pdf",
+      "shelf": "ass/1882",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Hac in",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 15,
+      "year": 1882,
+      "page": 449
+    }
+  },
+  {
+    "id": "mag:leo-xiii/incorruptae-fidei-1883",
+    "title": "LITTERAE ad Praesidem catholicae Societatis Hungariae.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1883-03-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-15-1882-ocr.pdf",
+      "shelf": "ass/1882",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Incorruptae fidei",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 15,
+      "year": 1882,
+      "page": 451
     }
   },
   {
@@ -625,6 +1145,31 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
+    "id": "mag:leo-xiii/redditum-fuit-1884",
+    "title": "SSmi D. N. LEONIS XIII ad R. P. Iosephum Pothier, Monachum Congregationis Benedictinae Solesmensis quoad librum Gradualem cantus Gregoriani ab eodem exaratum. (1)",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1884-03-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-16-1883-84-1-576+supplemento-17-96-ocr.pdf",
+      "shelf": "ass/1883",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Redditum fuit",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 16,
+      "year": 1883,
+      "page": 465
+    }
+  },
+  {
     "id": "mag:leo-xiii/humanum-genus-1884",
     "title": "Humanum Genus",
     "idStatus": "minted",
@@ -677,6 +1222,28 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
+    "id": "mag:leo-xiii/deus-omnipotens-1884",
+    "title": "Compostellano latum super identitate corporis s. Iacobi M. Apo- / stoli, et ss. Athanasii et Theodori discipulorum eius.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1884-11-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-17-1884-ocr.pdf",
+      "shelf": "ass/1884",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Deus Omnipotens",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 17,
+      "year": 1884,
+      "page": 262
+    }
+  },
+  {
     "id": "mag:leo-xiii/materna-ecclesiae-caritas-1884",
     "title": "Materna Ecclesiae caritas",
     "idStatus": "minted",
@@ -700,6 +1267,97 @@
       "volume": 17,
       "year": 1884,
       "page": 209
+    }
+  },
+  {
+    "id": "mag:leo-xiii/litteras-legentes-1884",
+    "title": "SS. D. N. LEONIS XIII, quibus R. P. D. Lachat instituitur administrator apostolicus Pagi Ticinensis.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1884-12-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-17-1884-ocr.pdf",
+      "shelf": "ass/1884",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Litteras legentes",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 17,
+      "year": 1884,
+      "page": 260
+    }
+  },
+  {
+    "id": "mag:leo-xiii/commotum-nuper-1885",
+    "title": "SS. D. N. LEONIS XIII ad Sinarum Imperatorem; quibus idem exoratur ne catholicos Missionarios aliqua consequatur per­ nicies ex bellicis dimicationibus cum Gallica Natione.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1885-02-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-17-1884-ocr.pdf",
+      "shelf": "ass/1884",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Commotum nuper",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 17,
+      "year": 1884,
+      "page": 417
+    }
+  },
+  {
+    "id": "mag:leo-xiii/cum-multa-1885",
+    "title": "SSmi D. N. Papae Leonis XIII in forma Brevis, per quas s. Vincentius a Paulo declaratur patronus omnium societatum ca­ ritatis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1885-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-18-1885-ocr.pdf",
+      "shelf": "ass/1885",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Cum multa",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 18,
+      "year": 1885,
+      "page": 45
+    }
+  },
+  {
+    "id": "mag:leo-xiii/plane-quidem-1885",
+    "title": "SSmi D. N. LEONIS Papae XIII. ad Eminentissimum Parocchi, in urbe Vicarium, de studiis litterarum in sacro Seminario Romano provehendis.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1885-05-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-17-1884-ocr.pdf",
+      "shelf": "ass/1884",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Plane quidem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 17,
+      "year": 1884,
+      "page": 513
     }
   },
   {
@@ -759,6 +1417,28 @@
     }
   },
   {
+    "id": "mag:leo-xiii/gratissimae-extiterunt-1885",
+    "title": "SSmi D. N. LEONIS Papae XIII ad Episcopos Helvetiae.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1885-11-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-18-1885-ocr.pdf",
+      "shelf": "ass/1885",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Gratissimae extiterunt",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 18,
+      "year": 1885,
+      "page": 262
+    }
+  },
+  {
     "id": "mag:leo-xiii/spectata-fides-1885",
     "title": "Spectata Fides",
     "idStatus": "minted",
@@ -778,6 +1458,28 @@
     },
     "incipit": "Spectata Fides",
     "sourceGenreLabel": "encyclicals"
+  },
+  {
+    "id": "mag:leo-xiii/quod-universa-1885",
+    "title": "SS. D. N. Leonis XIII ad Reverendissimum P. Generalem Ordinis Minorum.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1885-12-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-18-1885-ocr.pdf",
+      "shelf": "ass/1885",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quod universa",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 18,
+      "year": 1885,
+      "page": 307
+    }
   },
   {
     "id": "mag:leo-xiii/quod-auctoritate-1885",
@@ -908,6 +1610,31 @@
     }
   },
   {
+    "id": "mag:leo-xiii/validis-firmisque-1886",
+    "title": "Leonis Papae XIII, per quas iis quae a Pio IX consulto sunt de ratione studiorum in Seminario Romano, nonnulla adiiciuntur ad disciplinam litterariam in Clericis promovendam.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1886-07-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-19-1886-87-ocr.pdf",
+      "shelf": "ass/1886",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Validis firmisque",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 19,
+      "year": 1886,
+      "page": 51
+    }
+  },
+  {
     "id": "mag:leo-xiii/quod-multum-1886",
     "title": "Quod Multum",
     "idStatus": "minted",
@@ -932,6 +1659,28 @@
       "volume": 19,
       "year": 1886,
       "page": 97
+    }
+  },
+  {
+    "id": "mag:leo-xiii/humanae-salutis-1886",
+    "title": "pali in Indiis orientalibus constituenda",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1886-09-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-19-1886-87-ocr.pdf",
+      "shelf": "ass/1886",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Humanae salutis",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 19,
+      "year": 1886,
+      "page": 176
     }
   },
   {
@@ -1763,6 +2512,28 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
+    "id": "mag:leo-xiii/gratam-scito-1889",
+    "title": "Sanctissimi D. N. Leonis XIII ad Episcopum Brixiensem (i).",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1889-03-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-21-1888-ocr.pdf",
+      "shelf": "ass/1888",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Gratam scito",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 21,
+      "year": 1888,
+      "page": 520
+    }
+  },
+  {
     "id": "mag:leo-xiii/grata-ci-e-riuscita-1889",
     "title": "Grata ci è riuscita",
     "idStatus": "minted",
@@ -1918,6 +2689,31 @@
     }
   },
   {
+    "id": "mag:leo-xiii/quemadmodum-christiana-1889",
+    "title": ", quibus permittitur ut Petrus Aloisius Maria Chanel nuncupetur nomine Beati, eiusque reliquiae pu­ blicae venerationi proponantur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1889-11-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-22-1889-90-ocr.pdf",
+      "shelf": "ass/1889",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quemadmodum Christiana",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 22,
+      "year": 1889,
+      "page": 257
+    }
+  },
+  {
     "id": "mag:leo-xiii/fra-le-molteplici-1889",
     "title": "Fra le molteplici",
     "idStatus": "minted",
@@ -1974,6 +2770,31 @@
     },
     "incipit": "Tempestivum Quoddam",
     "sourceGenreLabel": "speeches"
+  },
+  {
+    "id": "mag:leo-xiii/vicariam-potestatem-1890",
+    "title": "SS. D. N. Leonis XIII; de Collegio clericorum Bohemorum in Urbe condendo.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1890-01-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-22-1889-90-ocr.pdf",
+      "shelf": "ass/1889",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Vicariam potestatem",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 22,
+      "year": 1889,
+      "page": 458
+    }
   },
   {
     "id": "mag:leo-xiii/sapientiae-christianae-1890",
@@ -2155,6 +2976,28 @@
     }
   },
   {
+    "id": "mag:leo-xiii/ab-apostolici-1890",
+    "title": "SS. D. N. Leonis XIII ad Episcopos, Clerum et Populum Italiae.",
+    "idStatus": "minted",
+    "genre": "encyclical",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1890-10-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-23-1890-91-ocr.pdf",
+      "shelf": "ass/1890",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Ab apostolici",
+    "sourceGenreLabel": "Litterae Encyclicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 23,
+      "year": 1890,
+      "page": 206
+    }
+  },
+  {
     "id": "mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890",
     "title": "Dall'alto dell'Apostolico Seggio",
     "idStatus": "minted",
@@ -2179,6 +3022,50 @@
       "volume": 23,
       "year": 1890,
       "page": 193
+    }
+  },
+  {
+    "id": "mag:leo-xiii/praeclara-inter-1890",
+    "title": "Sanctissimi D. N. Leonis XIII; de iuribus Archiepiscopi bariensis et privilegiis magni Prioris Basilicae s. Nicolai.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1890-11-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-23-1890-91-ocr.pdf",
+      "shelf": "ass/1890",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Praeclara inter",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 23,
+      "year": 1890,
+      "page": 513
+    }
+  },
+  {
+    "id": "mag:leo-xiii/religiosus-ordo-1890",
+    "title": "Sanctissimi D. N. Leonis XIII de regimine et disciplina Congregationis Anglo-Benedictinae novanda.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1890-11-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-23-1890-91-ocr.pdf",
+      "shelf": "ass/1890",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Religiosus Ordo",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 23,
+      "year": 1890,
+      "page": 427
     }
   },
   {
@@ -2352,6 +3239,31 @@
       "volume": 23,
       "year": 1890,
       "page": 518
+    }
+  },
+  {
+    "id": "mag:leo-xiii/ut-mysticam-1891",
+    "title": "Sanctissimi D. N. Leonis XIII; de vaticana specula astronomica restituenda et amplificanda.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1891-03-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-23-1890-91-ocr.pdf",
+      "shelf": "ass/1890",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Ut mysticam",
+    "characteristics": [
+      "motu-proprio"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae Motu proprio datae",
+    "acta": {
+      "series": "ASS",
+      "volume": 23,
+      "year": 1890,
+      "page": 522
     }
   },
   {
@@ -2658,6 +3570,56 @@
     }
   },
   {
+    "id": "mag:leo-xiii/neminem-fugit-1892",
+    "title": "Litterae in forma Brevis; de institutione Consociationis sacrae Familiae, unicae et universalis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1892-06-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-25-1892-93-ocr.pdf",
+      "shelf": "ass/1892",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Neminem fugit",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 25,
+      "year": 1892,
+      "page": 8
+    }
+  },
+  {
+    "id": "mag:leo-xiii/quum-nuper-1892",
+    "title": "Privilegia et indulgentiae concessae piae consociationi s. Familiae.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1892-06-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-25-1892-93-ocr.pdf",
+      "shelf": "ass/1892",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quum nuper",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 25,
+      "year": 1892,
+      "page": 15
+    }
+  },
+  {
     "id": "mag:leo-xiii/quam-gratae-1892",
     "title": "Quam gratae",
     "idStatus": "minted",
@@ -2879,6 +3841,31 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
+    "id": "mag:leo-xiii/qua-ex-1892",
+    "title": "Litterae in forma brevis, quibus in Borussia instituitur dies pro precibus solemnibus agendis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1892-12-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-27-1894-95-ocr.pdf",
+      "shelf": "ass/1894",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Qua ex",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 27,
+      "year": 1894,
+      "page": 58
+    }
+  },
+  {
     "id": "mag:leo-xiii/insignis-ecclesia-1892",
     "title": "Insignis ecclesia",
     "idStatus": "minted",
@@ -2960,6 +3947,81 @@
     },
     "incipit": "Il divisamento",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:leo-xiii/pastoralis-muneris-1893",
+    "title": ", quibus validatur praecedens decretum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1893-03-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-26-1893-94-ocr.pdf",
+      "shelf": "ass/1893",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Pastoralis muneris",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 26,
+      "year": 1893,
+      "page": 168
+    }
+  },
+  {
+    "id": "mag:leo-xiii/totum-mundum-1893",
+    "title": "SSmi D. N. Leonis Xlii quo declaratur ut nomine beatorum nuncupari possint venerabiles Dei famuli Petrus Martyr Sanz Episcopus Mauricastrensis et Vicarius Apostolicus Provinciae Fo-kiensis in Regno Sinarum, Franciscus Serrano Epi­ scopus electus Tipasitanus et Apostolicus eiusdem provinciae Vicarius, loa- chimus Royo, Ioannes Alcober et Franciscus Diaz, Sacerdotes Missionarii ex Ordine Praedicatorum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1893-04-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-26-1893-94-ocr.pdf",
+      "shelf": "ass/1893",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Totum mundum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 26,
+      "year": 1893,
+      "page": 79
+    }
+  },
+  {
+    "id": "mag:leo-xiii/cum-sicuti-1893",
+    "title": "CONFRATERNITAS quotidianae et universalis adorationis, rite Taurini erecta, in­ dulgentiis honestatur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1893-05-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-33-1900-1-ocr.pdf",
+      "shelf": "ass/1900",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Cum sicuti",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 33,
+      "year": 1900,
+      "page": 212
+    }
   },
   {
     "id": "mag:leo-xiii/clara-saepenumero-1893",
@@ -3151,6 +4213,31 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
+    "id": "mag:leo-xiii/communis-gratulationis-1894",
+    "title": "SSmi 0. N. Leonis XIII ad Episcopum Recinetensem et Lauretanum de celebranda memoria saeculi sexti expleti, ex quo illa Dioecesis nobilitatur alma Domo B. M. V.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1894-01-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-26-1893-94-ocr.pdf",
+      "shelf": "ass/1893",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Communis gratulationis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 26,
+      "year": 1893,
+      "page": 439
+    }
+  },
+  {
     "id": "mag:leo-xiii/felix-nazarethana-1894",
     "title": "Felix Nazarethana",
     "idStatus": "minted",
@@ -3280,6 +4367,31 @@
       "volume": 26,
       "year": 1893,
       "page": 523
+    }
+  },
+  {
+    "id": "mag:leo-xiii/apostolicis-operariis-1894",
+    "title": "Breve quo indulgetur tuto procedi posse ad solemnem beatificationem ven. Servi Dei Ioannis de Avila.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1894-04-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-27-1894-95-ocr.pdf",
+      "shelf": "ass/1894",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Apostolicis operariis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 27,
+      "year": 1894,
+      "page": 75
     }
   },
   {
@@ -3450,6 +4562,31 @@
     },
     "incipit": "Perlibenti Quidem",
     "sourceGenreLabel": "letters"
+  },
+  {
+    "id": "mag:leo-xiii/romanorum-pontificum-1894",
+    "title": "CONFRATERNITAS eadem erigitur in primariam, aliisque dotatur indulgentiis",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1894-08-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-33-1900-1-ocr.pdf",
+      "shelf": "ass/1900",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Romanorum Pontificum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 33,
+      "year": 1900,
+      "page": 213
+    }
   },
   {
     "id": "mag:leo-xiii/iucunda-semper-expectatione-1894",
@@ -3679,6 +4816,31 @@
     }
   },
   {
+    "id": "mag:leo-xiii/quod-iam-1895",
+    "title": "Heic referre iuvat Breve Institutionis Academiae Romanae a S. Thoma Aquinate.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1895-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quod iam",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 471
+    }
+  },
+  {
     "id": "mag:leo-xiii/quale-debba-1895",
     "title": "Quale debba",
     "idStatus": "minted",
@@ -3843,6 +5005,31 @@
       "volume": 28,
       "year": 1895,
       "page": 8
+    }
+  },
+  {
+    "id": "mag:leo-xiii/aegritudini-animi-1895",
+    "title": "SS. D. N. Leonis Xiii. quo approbantur Constitutiones Congregationis a SS. Sacramento.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1895-08-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-28-1895-96-ocr.pdf",
+      "shelf": "ass/1895",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Aegritudini animi",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 28,
+      "year": 1895,
+      "page": 312
     }
   },
   {
@@ -4071,6 +5258,31 @@
     }
   },
   {
+    "id": "mag:leo-xiii/romanorum-pontificum-1896",
+    "title": "SSmi D. N. Leonis XIII quo plura inducentur privilegia peregrinantibus ad sancta Palestinae loca.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1896-04-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-28-1895-96-ocr.pdf",
+      "shelf": "ass/1895",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Romanorum Pontificum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 28,
+      "year": 1895,
+      "page": 683
+    }
+  },
+  {
     "id": "mag:leo-xiii/insignes-deo-1896",
     "title": "Insignes Deo",
     "idStatus": "minted",
@@ -4279,6 +5491,31 @@
     }
   },
   {
+    "id": "mag:leo-xiii/die-trigesimo-1897",
+    "title": "quo conceditur indulgentia plenaria occasione exeuntis anni quinti et vige­ sima quo R. Pontifex Leo XIU adscitus est in tertio ordine s. Francisci.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1897-02-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-29-1896-97-ocr.pdf",
+      "shelf": "ass/1896",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Die trigesimo",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 29,
+      "year": 1896,
+      "page": 636
+    }
+  },
+  {
     "id": "mag:leo-xiii/trans-oceanum-1897",
     "title": "Trans oceanum",
     "idStatus": "minted",
@@ -4297,6 +5534,31 @@
     },
     "incipit": "Trans oceanum",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:leo-xiii/pias-fidelium-1897",
+    "title": "Breve Sanctissimi D. N. Leonis XIII quo ad dignitatem Archisodalitatis evehitur Sodalitas erecta in Aede ss. Andreae et Claudii Romae, eo fine ut honor et cultus SSmi Sacramenti longe lateque proferatur per solemnem atque perpetuam Eius expositionem et adorationem.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1897-05-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-29-1896-97-ocr.pdf",
+      "shelf": "ass/1896",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Pias fidelium",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 29,
+      "year": 1896,
+      "page": 753
+    }
   },
   {
     "id": "mag:leo-xiii/divinum-illud-munus-1897",
@@ -4380,6 +5642,31 @@
       "volume": 30,
       "year": 1897,
       "page": 10
+    }
+  },
+  {
+    "id": "mag:leo-xiii/suavi-quodam-1897",
+    "title": "Breve quoad solemnia celebranda Carpineti occasione sexti saeculi abeuntis ab obitu S. Ludovici Archiepiscopi Tolosani.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1897-07-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-30-1897-98-ocr.pdf",
+      "shelf": "ass/1897",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Suavi quodam",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 30,
+      "year": 1897,
+      "page": 282
     }
   },
   {
@@ -4483,6 +5770,31 @@
     }
   },
   {
+    "id": "mag:leo-xiii/christianae-reipublicae-1897",
+    "title": "SSmi D. N. Leonis Papae XIII quoad partes explendas a s. Congr. Indulgentiarum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1897-10-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-30-1897-98-ocr.pdf",
+      "shelf": "ass/1897",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Christianae reipublicae",
+    "characteristics": [
+      "motu-proprio"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae Motu proprio datae",
+    "acta": {
+      "series": "ASS",
+      "volume": 30,
+      "year": 1897,
+      "page": 563
+    }
+  },
+  {
     "id": "mag:leo-xiii/affari-vos-1897",
     "title": "Affari vos",
     "idStatus": "minted",
@@ -4529,6 +5841,31 @@
       "volume": 30,
       "year": 1897,
       "page": 362
+    }
+  },
+  {
+    "id": "mag:leo-xiii/iucundo-animum-1898",
+    "title": "quo Indulgentia plenaria donatur fidelis, qui per tredecim ferias tertias vel dominicas continuas vacaverit piis meditationes vel supplicationibus, vel aliis pietatis exercitationibus ad Dei gloriam et S. Antonii Patavini honorem.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1898-03-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-30-1897-98-ocr.pdf",
+      "shelf": "ass/1897",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Iucundo animum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 30,
+      "year": 1897,
+      "page": 478
     }
   },
   {
@@ -5055,6 +6392,56 @@
     "sourceGenreLabel": "speeches"
   },
   {
+    "id": "mag:leo-xiii/quum-sicuti-1899",
+    "title": ", quo indulgentia centum dierum conceditur, quolibet die lucranda, recitan­ tibus submissam orationem pro conversione hebraeorum et turcarum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1899-12-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-33-1900-1-ocr.pdf",
+      "shelf": "ass/1900",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Quum sicuti",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 33,
+      "year": 1900,
+      "page": 401
+    }
+  },
+  {
+    "id": "mag:leo-xiii/inter-subsidia-1900",
+    "title": "Cum vero eadem Sacra Rituum Congregatio, die 23 Mar­ tii 1900, rescripserit: « Quoad Sanctos nihil obstat ; quoad Bea­ tos vero, attentis peculiaribus rei adiunctis, de speciali gratia concedi potest»; Sanctitas Sua benigne annuit per sequens Breve:",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1900-04-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-32-1899-900-ocr.pdf",
+      "shelf": "ass/1899",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Inter subsidia",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 32,
+      "year": 1899,
+      "page": 700
+    }
+  },
+  {
     "id": "mag:leo-xiii/quas-tu-1900",
     "title": "Quas Tu",
     "idStatus": "minted",
@@ -5494,6 +6881,31 @@
     }
   },
   {
+    "id": "mag:leo-xiii/dilectus-filius-1901",
+    "title": "CONCESSIONES favore Sacerdotum Piae Associationis S. Bonifaci i.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1901-03-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-34-1901-2-ocr.pdf",
+      "shelf": "ass/1901",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Dilectus Filius",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 34,
+      "year": 1901,
+      "page": 634
+    }
+  },
+  {
     "id": "mag:leo-xiii/le-nostre-ferme-speranze-1901",
     "title": "Le nostre ferme speranze",
     "idStatus": "minted",
@@ -5775,6 +7187,81 @@
     }
   },
   {
+    "id": "mag:leo-xiii/auspicato-contigit-1901",
+    "title": "INDULGENTIAE pro recitatione parvi officii SSmi. Cordis Iesu iam approbatL",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1901-12-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Auspicato contigit",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 38
+    }
+  },
+  {
+    "id": "mag:leo-xiii/oblatis-nobis-1902-03-13",
+    "title": "FACULTAS indulgetur Superiori generali Congregationis SS. Cordium erigendi pias uniones sub eodem titulo.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1902-03-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Oblatis Nobis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 39
+    }
+  },
+  {
+    "id": "mag:leo-xiii/supplices-ad-1902",
+    "title": "INDULGENTIAE pro nova Jaculatoria.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1902-03-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Supplices ad",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 41
+    }
+  },
+  {
     "id": "mag:leo-xiii/vigesimo-quinto-anno-1902",
     "title": "Vigesimo quinto anno",
     "idStatus": "minted",
@@ -5797,6 +7284,31 @@
       "volume": 34,
       "year": 1901,
       "page": 513
+    }
+  },
+  {
+    "id": "mag:leo-xiii/oblatis-nobis-1902-03-22",
+    "title": "INDULGENTIA 50 dierum recitantibus Requiem aeternam.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1902-03-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Oblatis Nobis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 40
     }
   },
   {
@@ -5949,6 +7461,56 @@
     }
   },
   {
+    "id": "mag:leo-xiii/dum-infidelium-1902",
+    "title": "PROROGATIO privilegii Bullae Cruciatae pro Ditione Hispanica,",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1902-09-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Dum infidelium",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 562
+    }
+  },
+  {
+    "id": "mag:leo-xiii/quae-mari-1902",
+    "title": "Post immutationem politicam in insulis Philippinis, Romae reputatum fuit facien­ das esse nonnullas modificationes et reformationes in disciplina ecclesiastica; quod SSmus Pater Leo XIII peregit per suppositam Bullam.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1902-09-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quae mari",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 268
+    }
+  },
+  {
     "id": "mag:leo-xiii/vigilantiae-studiique-1902",
     "title": "Vigilantiae studiique",
     "idStatus": "minted",
@@ -6019,6 +7581,56 @@
     "sourceGenreLabel": "motu_proprio"
   },
   {
+    "id": "mag:leo-xiii/dum-nobis-1902",
+    "title": "INDULTUM delegandi sacerdotes ad Benedictionem Apostolicam Monialibus in articulo mortis tribuendam.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1902-11-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Dum Nobis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 577
+    }
+  },
+  {
+    "id": "mag:leo-xiii/singulare-studium-1902",
+    "title": "SEDES Abbatis Generalis Ordinis S. Benedicti in Brasilia ab abbatia S. Sebastiani de Bahia ad illam B. M. Virginis Montisserrati Fluminis Ianuarii transfertur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1902-11-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Singulare studium",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 198
+    }
+  },
+  {
     "id": "mag:leo-xiii/fin-dal-principio-1902",
     "title": "Fin dal principio",
     "idStatus": "minted",
@@ -6045,6 +7657,31 @@
     }
   },
   {
+    "id": "mag:leo-xiii/vetustis-sacris-1902",
+    "title": "Ecclesia B. M. V. Dominae Nostrae a Spe, Briconii extans, ad Basilicam minorem evehitur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1902-12-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Vetustis sacris",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 400
+    }
+  },
+  {
     "id": "mag:leo-xiii/dum-multa-1902",
     "title": "Dum Multa",
     "idStatus": "minted",
@@ -6062,6 +7699,156 @@
     },
     "incipit": "Dum Multa",
     "sourceGenreLabel": "encyclicals"
+  },
+  {
+    "id": "mag:leo-xiii/cum-sicut-1903-02-09",
+    "title": "quo plures conceduntur indulgentiae Pio Operi ab indumentis pauperum nuncupato.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-02-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Cum sicut",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 578
+    }
+  },
+  {
+    "id": "mag:leo-xiii/omnium-sane-1903",
+    "title": "quo Archiepiscopo Taurinensi committitur facultas solemniter coronandi, nomine ettauctoritate Apostolica, Imaginem Mariae SS. Auxiliatricis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-02-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Omnium sane",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 580
+    }
+  },
+  {
+    "id": "mag:leo-xiii/admotae-nobis-1903",
+    "title": "quo in Templo S loachimi de Urbe Archisodalitas Eucharistici Cordis Iesu canonice erigitur atque peculiaribus privilegiis ditatur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-02-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Admotae Nobis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 582
+    }
+  },
+  {
+    "id": "mag:leo-xiii/cum-sicut-1903-02-16",
+    "title": "INDULGENTIAE elargiuntur Sodalibus Consociationis a temperantia sub invocatione B. M. V. a perpetuo succursu, in dioecesi Nannetensi.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-02-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Cum sicut",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 14
+    }
+  },
+  {
+    "id": "mag:leo-xiii/actum-praeclare-1903",
+    "title": "qua in insula Cubana eriguntur duae novae dioeceses i. e. Pinar de Rio et Cinfuegos, necnon aliae ordinis disciplinaris dispositiones eduntur.",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-02-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Actum praeclare",
+    "characteristics": [
+      "apostolic-constitution"
+    ],
+    "sourceGenreLabel": "Constitutiones Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 584
+    }
+  },
+  {
+    "id": "mag:leo-xiii/sacris-aedibus-1903",
+    "title": "Breve quo Sanctuarium Genestanum B. Mariae Virginis titulo \"Matris Boni Consilii\" ad dignitatem Basilicae Minoris evehitur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-03-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Sacris aedibus",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 659
+    }
   },
   {
     "id": "mag:leo-xiii/quos-nuper-1903",
@@ -6086,6 +7873,81 @@
       "volume": 35,
       "year": 1902,
       "page": 707
+    }
+  },
+  {
+    "id": "mag:leo-xiii/aedes-deo-1903",
+    "title": "Facultas conceditur Archiepiscopo Mechliniensi solemniter coronandi imaginem SSmi. Cordis Iesu in Basilica loci Berchem.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-04-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Aedes Deo",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 401
+    }
+  },
+  {
+    "id": "mag:leo-xiii/romanorum-pontificum-1903",
+    "title": "Breve quo Ecclesia Parochialis Valentina SS. Bartholomaei Apostoli et Michaelis Archangeli in Collegiatam erigitur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-05-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-35-1902-3-ocr.pdf",
+      "shelf": "ass/1902",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Romanorum Pontificum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 35,
+      "year": 1902,
+      "page": 661
+    }
+  },
+  {
+    "id": "mag:leo-xiii/opera-non-1903",
+    "title": "Deputatur E.mus Card. Kopp in Legatum Apostolicum pro consecrandi^ valvis ca­ thedralis ecclesiae Metensis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-05-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Opera non",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 15
     }
   },
   {
@@ -6183,6 +8045,28 @@
     }
   },
   {
+    "id": "mag:leo-xiii/l-eclatant-exemple-1903",
+    "title": "quibus LEO PP. XIII gratulatur Archiepiscopo Cameracen, de felici exitu Incorona- tionis B. Mariae Virginis « Des Dunes ».",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "L'éclatant exemple",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 10
+    }
+  },
+  {
     "id": "mag:leo-xiii/praestans-fidei-1903",
     "title": "Praestans fidei",
     "idStatus": "minted",
@@ -6220,5 +8104,30 @@
     },
     "incipit": "Nobis quidem",
     "sourceGenreLabel": "speeches"
+  },
+  {
+    "id": "mag:leo-xiii/cum-sicuti-1903",
+    "title": "INDULGENTIAE conceduntur Sodalibus Consociationis a bona morte sub titulo SS.mi Crucifixi S. Andreae Avellino, in civitate Piacentina.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1903-07-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Cum sicuti",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 16
+    }
   }
 ]

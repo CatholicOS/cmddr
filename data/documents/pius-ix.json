@@ -484,6 +484,31 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
+    "id": "mag:pius-ix/iam-alias-1859",
+    "title": "INDULGENTIAE IMPERTITAE RECITANTIBUS PIAM PRECATIONEM INFRASCRIPTAM PRO GRAECIS SCHISMATICIS",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1859-06-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-04-1868-ocr.pdf",
+      "shelf": "ass/1868",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Iam alias",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 4,
+      "year": 1868,
+      "page": 675
+    }
+  },
+  {
     "id": "mag:pius-ix/qui-nuper-1859",
     "title": "Qui nuper",
     "idStatus": "minted",
@@ -904,6 +929,122 @@
     "sourceGenreLabel": "Epistola"
   },
   {
+    "id": "mag:pius-ix/gravissimum-supremi-1866",
+    "title": "Litterae Apostolicae in forma Brevis quibus Romanae ephemeridi cui titulus La Civiltà Cattolica perennitati et perpetuitati consulitur (the editor's preface, p. 577).",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1866-02-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-01-1865-66-ocr.pdf",
+      "shelf": "ass/1865",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Gravissimum supremi",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 1,
+      "year": 1865,
+      "page": 578
+    }
+  },
+  {
+    "id": "mag:pius-ix/gratulamur-tibi-1866",
+    "title": "QUIBUS CANONICO P. GADUEL VIC. GEN. AURELIANENSI GRATULATUR, QUOD SEMEN AB EO IACTUM PER COMMENTARIUM DE VITA ET GESTIS VENERABILIS BARTHOLOMAEI HOLTZHAUSER IN BONAM TERRAM INCIDERIT, ATQUE AMPLA INCREMENTA OMINATUR.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1866-03-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-02-1867-ocr.pdf",
+      "shelf": "ass/1867",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Gratulamur tibi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 2,
+      "year": 1867,
+      "page": 273
+    }
+  },
+  {
+    "id": "mag:pius-ix/ad-augendam-1866",
+    "title": "Die 13 Aprilis 18G6.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1866-04-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-02-1867-ocr.pdf",
+      "shelf": "ass/1867",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Ad augendam",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 2,
+      "year": 1867,
+      "page": 365
+    }
+  },
+  {
+    "id": "mag:pius-ix/quamvis-urbs-1866",
+    "title": "Litterae Apostolicae in forma Brevis quibus S. Catharina Senensis inter secundarios Almae Urbis coelestes Patronos recensetur (the editor's preface, p. 744).",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1866-04-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-01-1865-66-ocr.pdf",
+      "shelf": "ass/1865",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Quamvis Urbs",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 1,
+      "year": 1865,
+      "page": 744
+    }
+  },
+  {
+    "id": "mag:pius-ix/faustissimo-illucescente-1867",
+    "title": "Litterae in forma Brevis quibus SSmus D. N. Antistites qui Romam convenerunt ad centenaria Solemnia celebranda SS. Apo­ stolorum Petri et Pauli, inter Antistites Solio pontificio adstantes retulit.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1867-06-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-03-1867-ocr.pdf",
+      "shelf": "ass/1867",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Faustissimo illucescente",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 3,
+      "year": 1867,
+      "page": 157
+    }
+  },
+  {
     "id": "mag:pius-ix/singulari-quidem-1867",
     "title": "Singulari quidem",
     "idStatus": "minted",
@@ -991,6 +1132,31 @@
     "sourceGenreLabel": "Bolla"
   },
   {
+    "id": "mag:pius-ix/quisque-vestrum-1868",
+    "title": "QUIBUS NOMINATISI AC SOLEMNITER EXCO.MMUNICATUR",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1868-07-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-04-1868-ocr.pdf",
+      "shelf": "ass/1868",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quisque vestrum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 4,
+      "year": 1868,
+      "page": 118
+    }
+  },
+  {
     "id": "mag:pius-ix/arcano-divinae-1868",
     "title": "Arcano divinae",
     "idStatus": "minted",
@@ -1043,6 +1209,100 @@
     }
   },
   {
+    "id": "mag:pius-ix/quod-in-1869",
+    "title": "QUIBUS SANCTISSIMUS DOMINUS NOSTER, QUINQUAGESIMO SUI PRESBY­ TERATUS ANNO , GESTIENTE CATHOLICO ORBE, ATQUE OBSEQUIA ERGA COMMUNEM PATREM DEFERENTE, PLENARIAM PECCATORUM INDULGENTIAM FIDELIBUS SACRO ADSTANTIBUS DIE XI APRILIS CONCEDIT.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1869-03-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-04-1868-ocr.pdf",
+      "shelf": "ass/1868",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quod in",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 4,
+      "year": 1868,
+      "page": 443
+    }
+  },
+  {
+    "id": "mag:pius-ix/supremi-apostolatus-1869",
+    "title": "QUIBUS DUABUS IN PATRIARCHATU CHALDAEO VACANTIBUS SEDIBUS, PER ROMANUM PONTIFICEM PROSPICITUR IUXTA PRAESTITUTAS NORMAS EASDEMQUE SANCITAS EO FERE TEMPORE, QUO SAECULARIA PRINCIPUM APOSTOLORUM SOLEMNIA ROMAE CELEBRABANTUR.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1869-03-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-05-1869-70-ocr.pdf",
+      "shelf": "ass/1869",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Supremi Apostolatus",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 5,
+      "year": 1869,
+      "page": 395
+    }
+  },
+  {
+    "id": "mag:pius-ix/non-levi-1869",
+    "title": "SANCTISSIMI PATRIS D. N.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1869-04-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-04-1868-ocr.pdf",
+      "shelf": "ass/1868",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Non levi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 4,
+      "year": 1868,
+      "page": 552
+    }
+  },
+  {
+    "id": "mag:pius-ix/quum-in-1869",
+    "title": "AD ARCHIEPISCOPUM WESTMONASTERIENSEM HENRICUM EDUARDUM MANNING DATA DIE XXX OCTOBRIS MDCCCLXIX DE INVITATIONE DISSIDENTIUM AD CATHOLICAM FIDEM.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1869-10-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-05-1869-70-ocr.pdf",
+      "shelf": "ass/1869",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quum in",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 5,
+      "year": 1869,
+      "page": 220
+    }
+  },
+  {
     "id": "mag:pius-ix/religiosas-regularium-1870",
     "title": "Religiosas regularium",
     "idStatus": "minted",
@@ -1081,6 +1341,28 @@
     },
     "incipit": "Non sine gravissimo",
     "sourceGenreLabel": "Lettera Apostolica"
+  },
+  {
+    "id": "mag:pius-ix/dolendum-profecto-1870",
+    "title": "Ad R.mum Abbatem Solesmensem, qui SS.mo Patri librum polemicum obtulit, cui titulus: De la monarchie Pontificale à propos du livre de Mons. l’Évêque de Sura.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1870-03-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-05-1869-70-ocr.pdf",
+      "shelf": "ass/1869",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Dolendum profecto",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 5,
+      "year": 1869,
+      "page": 532
+    }
   },
   {
     "id": "mag:pius-ix/multiplices-inter-1870",
@@ -1157,6 +1439,31 @@
     }
   },
   {
+    "id": "mag:pius-ix/postquam-dei-1870",
+    "title": "QTJIBUS AD ALIUD OPPORTUNIUS ET COMMODIUS TEMPUS CONCILIUM TATI CANUM SUSPENDITUR.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1870-10-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-06-1870-71-ocr.pdf",
+      "shelf": "ass/1870",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Postquam Dei",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 6,
+      "year": 1870,
+      "page": 65
+    }
+  },
+  {
     "id": "mag:pius-ix/respicientes-ea-1870",
     "title": "Respicientes ea",
     "idStatus": "minted",
@@ -1175,6 +1482,31 @@
     },
     "incipit": "Respicientes ea",
     "sourceGenreLabel": "Enciclica"
+  },
+  {
+    "id": "mag:pius-ix/in-tot-1870",
+    "title": "QUIBUS INDULGENTIIS AUGENTUR INFRASCRIPTAE PIAE PRECES PRAESENTI RERUM STATU DURANTE",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1870-11-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-06-1870-71-ocr.pdf",
+      "shelf": "ass/1870",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "In tot",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 6,
+      "year": 1870,
+      "page": 129
+    }
   },
   {
     "id": "mag:pius-ix/ecclesia-dei-1871",
@@ -1263,6 +1595,56 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
+    "id": "mag:pius-ix/inclytum-patriarcham-1871",
+    "title": "QUIBUS UBERIUS CONSULITUR RITUI QUO S. IOSEPH, CATHOLICAE ECCLESIAE PATRONUS, SIT CELEBRANDUS.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1871-07-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-06-1870-71-ocr.pdf",
+      "shelf": "ass/1870",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Inclytum Patriarcham",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 6,
+      "year": 1870,
+      "page": 324
+    }
+  },
+  {
+    "id": "mag:pius-ix/qui-ecclesiae-1871",
+    "title": "DE SANCTO ALPHONSO MARIA DE LIGORIO TITULO ECCLESIAE DOCTORIS AUCTO.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1871-07-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-06-1870-71-ocr.pdf",
+      "shelf": "ass/1870",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Qui Ecclesiae",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 6,
+      "year": 1870,
+      "page": 320
+    }
+  },
+  {
     "id": "mag:pius-ix/saepe-venerabiles-1871",
     "title": "Saepe, venerabiles",
     "idStatus": "minted",
@@ -1307,6 +1689,56 @@
     },
     "incipit": "Ordinem vestrum",
     "sourceGenreLabel": "Allocuzione"
+  },
+  {
+    "id": "mag:pius-ix/maximas-sine-1872",
+    "title": "QUIBUS SSMUS PATER, IN TANTA RERUM PUBLICARUM CALAMITATE, EXORTAS FIDELIUM SOCIETATES, PRAELIANTES PRAELIA DOMINI, LAUDAT, ERIGIT, INFLAMMAT, UT OMNES SIMUL FOEDERE INITO CHARITATIS VINCULIS EF­ FICACIUS UNGANTUR.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1872-02-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-06-1870-71-ocr.pdf",
+      "shelf": "ass/1870",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Maximas sine",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 6,
+      "year": 1870,
+      "page": 481
+    }
+  },
+  {
+    "id": "mag:pius-ix/ad-catholicam-1872",
+    "title": "De Vicariatu Apostolico pro sacris Missionibus Africae centralis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1872-06-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-07-1872-73-ocr.pdf",
+      "shelf": "ass/1872",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Ad Catholicam",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 7,
+      "year": 1872,
+      "page": 25
+    }
   },
   {
     "id": "mag:pius-ix/in-luctuosissimis-1872",
@@ -1482,6 +1914,28 @@
     }
   },
   {
+    "id": "mag:pius-ix/ecclesiasticis-viris-1875",
+    "title": "Quibus Abbati pro tempore S. Petri Solesmesis conceditur in perpetuum usus Cappae Magnae et locus inter Consultores S. Rituum Congregationis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1875-03-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-08-1874-75-ocr.pdf",
+      "shelf": "ass/1874",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Ecclesiasticis viris",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 8,
+      "year": 1874,
+      "page": 375
+    }
+  },
+  {
     "id": "mag:pius-ix/graves-ac-diuturnae-1875",
     "title": "Graves ac diuturnae",
     "idStatus": "minted",
@@ -1502,6 +1956,319 @@
     "sourceGenreLabel": "Lettera Apostolica"
   },
   {
+    "id": "mag:pius-ix/in-universa-1875",
+    "title": "In universa Dei Ecclesia custodes ac vindices catholicae",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1875-03-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-08-1874-75-ocr.pdf",
+      "shelf": "ass/1874",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "In universa",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 8,
+      "year": 1874,
+      "page": 493
+    }
+  },
+  {
+    "id": "mag:pius-ix/qui-animi-1875",
+    "title": "Dilecto filio Eduardo Arborio Mella Comiti Verceliae",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1875-06-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-08-1874-75-ocr.pdf",
+      "shelf": "ass/1874",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Qui animi",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 8,
+      "year": 1874,
+      "page": 623
+    }
+  },
+  {
+    "id": "mag:pius-ix/in-ecclesiae-1875",
+    "title": "Litterae nomine Pii Papae IX missae ad Directores ephemeridis cui titulus il Credente cattolico",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1875-06-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-08-1874-75-ocr.pdf",
+      "shelf": "ass/1874",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "In Ecclesiae",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 8,
+      "year": 1874,
+      "page": 622
+    }
+  },
+  {
+    "id": "mag:pius-ix/ea-quae-1875",
+    "title": "AD EPISCOPUM NERITONENSEft.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1875-07-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-08-1874-75-ocr.pdf",
+      "shelf": "ass/1874",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Ea quae",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 8,
+      "year": 1874,
+      "page": 687
+    }
+  },
+  {
+    "id": "mag:pius-ix/qui-vel-1875",
+    "title": "Eminentissimo Archiepiscopo Bononiensi Breve, quo indulgentiae quaedam a Sanctissimo conceduntur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1875-07-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Qui vel",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 167
+    }
+  },
+  {
+    "id": "mag:pius-ix/pervenerunt-ad-1875",
+    "title": "AD EPISCOPUM PACTENSEM",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1875-08-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-08-1874-75-ocr.pdf",
+      "shelf": "ass/1874",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Pervenerunt ad",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 8,
+      "year": 1874,
+      "page": 685
+    }
+  },
+  {
+    "id": "mag:pius-ix/muliebre-sodalitium-1875",
+    "title": "Litterae Apostolicae SS. D. N. Pii Papae IX quibus indulgentiae concessae Sodalitati cuidam pro mulieribus conceduntur pro utrisque sexibus.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1875-08-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Muliebre sodalitium",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 8
+    }
+  },
+  {
+    "id": "mag:pius-ix/pictaviensem-ecclesiam-1875",
+    "title": "litterae Apostolicae quibus Facultati theologicae Pictaviensi cano­ nice confertur institutio et potestas Lauream concedendi.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1875-10-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Pictaviensem Ecclesiam",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 68
+    }
+  },
+  {
+    "id": "mag:pius-ix/interest-ecclesiae-1876",
+    "title": "Sanctissimi D. N. Pii Papae IX Breve, quo declaratur Ecclesiam S. Andreae in civitate Suolaci fuisse et esse Ecclesiam Cathe­ dralem.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1876-01-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Interest Ecclesiae",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 235
+    }
+  },
+  {
+    "id": "mag:pius-ix/exponendum-nobis-1876",
+    "title": "Breye quo Indulgentiae concessae pro una Dioecesi quoad S. Sea- pulare SS. Cordis Iesu et Purissimi Cordis B. M. V. ad alias extenduntur Dioeceses.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1876-03-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Exponendum nobis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 511
+    }
+  },
+  {
+    "id": "mag:pius-ix/quae-in-1876",
+    "title": "dulgentiae recitantibus officium Immaculatae Conceptionis",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1876-03-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quae in",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 279
+    }
+  },
+  {
+    "id": "mag:pius-ix/qui-iam-1876",
+    "title": "AD EPISCOPUM LICTENSEM",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1876-05-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Qui iam",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 394
+    }
+  },
+  {
+    "id": "mag:pius-ix/ecclesiae-universae-1876",
+    "title": "QUIBUS CUDBERTUS DOWN E Y PROVICARIUS APOSTOLICUS MISSIONIS BENGALAE ORIENTALIS RENUNCIATUR",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1876-07-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Ecclesiae universae",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 451
+    }
+  },
+  {
     "id": "mag:pius-ix/quae-in-patriarchatu-1876",
     "title": "Quae in Patriarchatu",
     "idStatus": "minted",
@@ -1519,6 +2286,125 @@
     },
     "incipit": "Quae in Patriarchatu",
     "sourceGenreLabel": "Enciclica"
+  },
+  {
+    "id": "mag:pius-ix/synodus-ipsa-1876",
+    "title": "QUIBUS ZELUS EPISCOPI VIGLEVANENSIS LAUDATUR QUOAD SYNODUM DIOECESANAM AB EO HABITAM",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1876-09-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Synodus ipsa",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 455
+    }
+  },
+  {
+    "id": "mag:pius-ix/cum-omnes-1876",
+    "title": "Breve quo indulgentia 300 dierum conceditur ad instantiam Emi Card. Archiepiscopi Dioecesis Firmanae cuidam piae Societati erigendae ad promovendum cultum externum SS. Sacramenti.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1876-09-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Cum omnes",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 513
+    }
+  },
+  {
+    "id": "mag:pius-ix/spirituali-fidelium-1876",
+    "title": "Breve quo plenaria conceditur indulgentia fidelibus Dioecesis Brugensis pro octava festivitatis omnium Sanctorum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1876-09-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Spirituali Fidelium",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 515
+    }
+  },
+  {
+    "id": "mag:pius-ix/quandoquidem-catholica-1877",
+    "title": "OCCASIONE SUI QUINQUAGESIMI ANNI EPISCOPALIS HONORIS.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1877-02-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-10-1877-1-639+supplemento-321-448-ocr.pdf",
+      "shelf": "ass/1877",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quandoquidem Catholica",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 10,
+      "year": 1877,
+      "page": 69
+    }
+  },
+  {
+    "id": "mag:pius-ix/pium-sane-1877",
+    "title": "AD P. SIRE E CONGREGATIONE S, SULPICII PARISII QUI LITTERAS DOGMATICAS DE IMMACULATA CONCEPTIONE UT IN PRIMARIAS MUNDI LINGUAS VERTERENTUR CURAVIT.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1877-03-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-10-1877-1-639+supplemento-321-448-ocr.pdf",
+      "shelf": "ass/1877",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Pium sane",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 10,
+      "year": 1877,
+      "page": 209
+    }
   },
   {
     "id": "mag:pius-ix/dives-in-misericordia-1877",

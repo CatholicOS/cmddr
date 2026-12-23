@@ -202,7 +202,7 @@ const eraDocs = docs.filter((d) => d.date >= '1865-01-01' && d.date <= '1908-12-
  * phase 2c-ii-b's five volumes of Pius X carry references of their own, and counting them
  * here would make the sample's yield read as the series' (the era report has that figure).
  */
-const assCited = allDocs.filter((d) => d.acta?.series === 'ASS' && SAMPLE_VOLUMES.includes(d.acta.volume));
+const assCited = docs.filter((d) => d.acta?.series === 'ASS' && SAMPLE_VOLUMES.includes(d.acta.volume));
 // Finding 10 names the two readings whose date rests on an emendation of the OCR: matched on
 // the phrase each row's evidence states the emendation in, and asserted so the prose cannot
 // go stale against the table.
@@ -295,8 +295,10 @@ p(`   (${byVolumeAndPage(umBreviaRead.map((u) => u.entry))}), not one of which t
 p(`   hold. These are the registry's gap, not the scanner's: the act is printed, read, dated and`);
 p(`   quoted here, and the shelf has never carried it. ${umBrevis.length === 0 ? 'None is' : `${umBrevis.length} are`} the \`LITTERAE IN FORMA BREVIS\` of ASS 23 and 33 (finding 9),`);
 p(`   ${umClassHold.length === 0 ? 'none is' : `${umClassHold.length} ${umClassHold.length === 1 ? 'is' : 'are'}`} held by the class rule against an encyclical (finding 7), and ${umClaimedElsewhere.length} is the Latin printing whose one candidate the`);
-p(`   Italian printing already claimed (finding 8). Every one of the ${um.length} is held \`series-not-created\` by the creator (§4):`);
-p(`   **${creation.created.length} documents were created**, as phase 2c-i intends — the ASS joins, it does not harvest.`);
+p(`   Italian printing already claimed (finding 8). ${creation.created.length === 0 ? `Every one of the ${um.length} is held \`series-not-created\` by the creator (§4):` : `The creator makes a document of each the guards let through, and holds the rest (§4):`}`);
+p(creation.created.length === 0
+  ? `   **0 documents were created**, as phase 2c-i intends — the ASS joins, it does not harvest.`
+  : `   **${creation.created.length} documents were created** from the entries no shelf record carries (ASS-born documents spec §6).`);
 p(`7. **The two acts the class rule held are both resolved, and neither needed a match override.**`);
 p(`   *Catholicae Ecclesiae* of 20 November 1890, on the slave trade in Africa, is headed \`LITTERAE circulares\` at ASS 23`);
 p(`   p. 257 and shelved as an encyclical (\`mag:leo-xiii/catholicae-ecclesiae-1890\`). The join refused it while *letter* and`);
@@ -510,7 +512,7 @@ const byReason = new Map<string, number>();
 for (const h of creation.held) byReason.set(h.reason, (byReason.get(h.reason) ?? 0) + 1);
 p('| Reason | Entries |'); p('|---|---|');
 for (const [r, n] of [...byReason].sort()) p(`| ${r} | ${n} |`);
-p(); p(`Created: ${creation.created.length} (expected 0: phase 2c-i joins only).`); p();
+p(); p(`Created: ${creation.created.length} (phase 2c-i created none; the ASS-born documents are 2c-iii's, spec §6).`); p();
 p('## 5. Shelf documents of the volume years with no reference (the reverse gap)');
 p();
 for (const s of sources) {

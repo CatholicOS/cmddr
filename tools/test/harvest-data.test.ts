@@ -11,7 +11,7 @@ import { fixtureName } from '../src/harvest/fixtures.js';
 import { readOrdinal, readOccasionYear } from '../src/harvest/seriesTitle.js';
 import { easterSunday } from '../src/dates.js';
 import { slugify } from '../src/slug.js';
-import { isActaShelf, createFromActa, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
+import { isActaShelf, isAasShelf, isAssShelf, createFromActa, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
 import { matchActa } from '../src/acta/match.js';
 import { ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
 import { loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
@@ -1835,8 +1835,15 @@ describe('the whole corpus', () => {
     // it as its shelf filed it (asFiled), so its ASS match is kept.
     const ruled = new Set(Object.values(ASS_BRIEF_FORM).map((r) => r.documentId));
     expect(ruled.size).toBe(12);
-    expect(everything.filter((d) => d.characteristics?.includes('in-forma-brevis') && !ruled.has(d.id))).toHaveLength(36);
-    expect(everything.filter((d) => d.characteristics?.includes('in-forma-brevis'))).toHaveLength(48);
+    // The ASS-born documents (2c-iii PR 2, Task 9) are counted apart: 114 created as briefs, by
+    // their heading (Brevia) or by #66's evidence, 24 of Pius IX, 53 of Leo XIII, 37 of Pius X.
+    const brevis = everything.filter((d) => d.characteristics?.includes('in-forma-brevis'));
+    const assBorn = brevis.filter((d) => isAssShelf(d.source?.shelf));
+    expect(assBorn).toHaveLength(114);
+    expect(assBorn.every((d) => d.genre === 'apostolic-letter')).toBe(true);
+    const registered = brevis.filter((d) => !isAssShelf(d.source?.shelf));
+    expect(registered.filter((d) => !ruled.has(d.id))).toHaveLength(36);
+    expect(registered).toHaveLength(48);
   });
 
   it('carries the motu-proprio characteristic on every document also shelved as motu_proprio (#10)', () => {
@@ -1878,9 +1885,14 @@ describe('the whole corpus', () => {
     // entered without an incipit (provisional ids): *Circa l'Opera del Pane dei Poveri*
     // (AAS 101 (2009) 7) and *Regolamento dell'Opera del Pane dei Poveri* (9), of 1 November
     // 2008. The era's other five motu proprio are matched on the shelves, not created.
-    const bearers = everything.filter((d) => d.characteristics?.includes('motu-proprio'));
+    // The three of Leo XIII created from the ASS (2c-iii PR 2, Task 9: *Ut mysticam*, *In
+    // perdifficili*, *Christianae reipublicae*, headed MOTU PROPRIO) are counted apart.
+    const all = everything.filter((d) => d.characteristics?.includes('motu-proprio'));
+    expect(all.filter((d) => isAssShelf(d.source?.shelf)).map((d) => d.id).sort())
+      .toEqual(['mag:leo-xiii/christianae-reipublicae-1897', 'mag:leo-xiii/in-perdifficili-1882', 'mag:leo-xiii/ut-mysticam-1891']);
+    const bearers = all.filter((d) => !isAssShelf(d.source?.shelf));
     expect(bearers).toHaveLength(210 + 66 + 2 + 21 + 1 + 2 + 6 + 4 + 5 + 3 + 1 + 2);
-    const bornBearers = bearers.filter((d) => isActaShelf(d.source?.shelf));
+    const bornBearers = bearers.filter((d) => isAasShelf(d.source?.shelf));
     expect(bornBearers).toHaveLength(47);
     expect(bornBearers.map((d) => d.id)).toEqual(expect.arrayContaining(['mag:pius-xi/apostolicae-litterae-1931', 'mag:pius-xi/praecipua-sane-1931', 'mag:paulus-vi/ad-summi-pontificatus-1963']));
     expect(bornBearers.every((d) => d.sourceGenreLabel === 'Litterae Apostolicae Motu proprio datae' && ['rp:pius-x', 'rp:benedictus-xv', 'rp:pius-xi', 'rp:pius-xii', 'rp:paulus-vi', 'rp:ioannes-paulus-ii', 'rp:benedictus-xvi'].includes(d.issuerId))).toBe(true);
@@ -3172,7 +3184,8 @@ describe('the AAS reference (acta reference spec)', () => {
 describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
   const everything = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
     .flatMap((f) => loadAll(f.replace(/\.json$/, '')));
-  const born = everything.filter((d) => isActaShelf(d.source?.shelf));
+  // The AAS-born: the ASS-born documents (2c-iii PR 2) have their own tests (acta-create.test.ts).
+  const born = everything.filter((d) => isAasShelf(d.source?.shelf));
   const shelf = everything.filter((d) => !isActaShelf(d.source?.shelf));
   const cls = (d: DocumentRecord) => `${d.genre}${d.characteristics?.length ? '+' + d.characteristics.join('+') : ''}`;
 
@@ -3876,7 +3889,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
 describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
   const everything = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
     .flatMap((f) => loadAll(f.replace(/\.json$/, '')));
-  const cited = everything.filter((d) => d.acta?.series === 'ASS');
+  // The references the join wrote on registered documents; an ASS-born document (2c-iii PR 2)
+  // carries its own entry's reference, and is pinned below and in acta-create.test.ts.
+  const cited = everything.filter((d) => d.acta?.series === 'ASS' && !isAssShelf(d.source?.shelf));
+  const assBorn = everything.filter((d) => isAssShelf(d.source?.shelf));
   const sources = ACTA_SOURCES.filter((s) => s.kind === 'ass');
   /**
    * Every volume of the series is joined as of phase 2c-ii-d, so the pins below read the
@@ -4158,13 +4174,17 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
       .toEqual([['mag:vatican-i/dei-filius-1870', 'curated'], ['mag:vatican-i/pastor-aeternus-1870', 'curated']]);
   });
 
-  it('creates nothing from the ASS: no document carries an ass/ shelf, and every unmatched ASS entry is held series-not-created', () => {
-    expect(everything.filter((d) => (d.source?.shelf ?? '').startsWith('ass/'))).toEqual([]);
+  it('creates from the ASS exactly the documents the data carries, and holds the rest with a reason (2c-iii PR 2)', () => {
     const { parsed } = loadActaIndexes(sources);
     const entries = [...parsed.values()].flatMap((p) => p.entries);
     const shelf = everything.filter((d) => !isActaShelf(d.source?.shelf));
     const creation = createFromActa(matchActa(entries, shelf), shelf);
-    expect(creation.created).toEqual([]);
+    // The ids the harvest wrote are those of the created records, after the collision pass
+    // (the two *Oblatis Nobis* of 1902 and the two *Cum sicut* of 1903 in the full-date form).
+    expect(assBorn.map((d) => overrideKey(d.acta!)).sort()).toEqual(creation.created.map((c) => overrideKey(c.entry)).sort());
+    expect(assBorn).toHaveLength(161);
+    // Until 2c-iii every unmatched ASS entry was held `series-not-created`, and the count was
+    // the era's gap. Its history, kept for the reader of the reports:
     // 24: the harvest's `series-not-created 24` on 2026-09-25 -- every unmatched entry of the
     // five volumes (2 of ASS 1, 4 of ASS 12, 4 of ASS 23, 3 of ASS 33, 11 of ASS 41), and
     // nothing else is held: the ASS alone raises no ambiguity, conflict or shared page (the
@@ -4188,7 +4208,6 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // scanned entry sits on (ASS_READINGS, 'ASS:9:513' ... 'ASS:40:203'): one of them (ASS 26 p. 440,
     // Leo XIII's brief of 23 January 1894) is a record the briefs shelf already holds and matches, the
     // other 21 are held.
-    expect(creation.held.filter((h) => h.entry.series === 'ASS' && h.reason === 'series-not-created')).toHaveLength(219);
     // Phase 2c-ii-b raised the series' first holds of another kind -- six `ambiguous` and two
     // `claimed-twice` -- and the curation round answered every one, so the reason map is again
     // a single entry. Four of the six were the greeting rule: `Nostr\w+` did not read the
@@ -4196,15 +4215,24 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // opening and told it apart from nothing. The other four are curated rows, each quoting
     // its page (ASS:39:139, ASS:37:145, ASS:40:130; ASS 40 p. 193 stays unmatched, the shelf
     // having no record of it at all).
-    const reasons = new Map<string, number>();
-    for (const h of creation.held) reasons.set(h.reason, (reasons.get(h.reason) ?? 0) + 1);
     // Phase 2c-ii-c adds the series' first `reprint` hold: ASS 30 (1897) 39, the second
     // printing of *Officiorum ac munerum*, which ASS 29 (1896) 388 prints first. Both are
     // curated readings of that phase, so before ACTA_REPRINTS keyed the later one the join
     // claimed the document twice and wrote neither reference.
     // #56 §2: +1 `series-not-created`, the *Mella* brief of ASS 8 read at printed p. 623.
-    expect(Object.fromEntries([...reasons].sort())).toEqual({ reprint: 1, 'series-not-created': 219 });
-    expect(creation.held).toHaveLength(220);
+    // 2c-iii PR 2 (Task 9) creates: of the 220 held, 161 are created and 59 held by the guards,
+    // none `series-not-created` (Vatican I's two constitutions are matched to the council).
+    const reasons = new Map<string, number>();
+    for (const h of creation.held) reasons.set(h.reason, (reasons.get(h.reason) ?? 0) + 1);
+    // class-mismatch: a same-date record of another class carries the incipit (the join's
+    // class gate; *Militans Iesu*, ASS 13 (1881) 385, among them); same-incipit-elsewhere: a
+    // record of the pontificate on another date; incipit-suspect: the sanity guard and
+    // ASS_INCIPIT_HOLDS; id-collision: the *Oblatis Nobis* of 10 March 1900, printed in ASS 32
+    // and ASS 33; page-shared: ASS 34 (1901) 636; possible-identity: ASS 40 (1907) 193.
+    expect(Object.fromEntries([...reasons].sort())).toEqual({
+      'class-mismatch': 24, 'id-collision': 2, 'incipit-suspect': 14, 'page-shared': 2, 'possible-identity': 1, reprint: 1, 'same-incipit-elsewhere': 15,
+    });
+    expect(creation.held).toHaveLength(59);
   });
 
   it('pins the scan and the summa check per volume as the era report §2 says', () => {
@@ -4396,7 +4424,14 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
       expect(d.date <= '1878-02-07', `${d.id} is dated after Pius IX's death`).toBe(true);
       expect(d.date.slice(0, 4), d.id).not.toBe('1869');
     }
-    expect(everything.filter((d) => d.issuerId === 'rp:pius-ix' && (d.date.startsWith('1869') || d.date.startsWith('1878')))).toEqual([]);
+    expect(everything.filter((d) => d.issuerId === 'rp:pius-ix' && !isAssShelf(d.source?.shelf) && (d.date.startsWith('1869') || d.date.startsWith('1878')))).toEqual([]);
+    // The ASS-born documents (2c-iii PR 2) fill the shelf's empty years from the volumes'
+    // own datelines -- four of 1869, the year of the Council's opening -- and none is dated
+    // after his death.
+    const piusBorn = assBorn.filter((d) => d.issuerId === 'rp:pius-ix');
+    expect(piusBorn.filter((d) => d.date > '1878-02-07')).toEqual([]);
+    expect(piusBorn.filter((d) => d.date.startsWith('1869')).map((d) => d.id).sort())
+      .toEqual(['mag:pius-ix/non-levi-1869', 'mag:pius-ix/quod-in-1869', 'mag:pius-ix/quum-in-1869', 'mag:pius-ix/supremi-apostolatus-1869']);
     // 3. Leo XIII was elected on 20 February 1878, and ASS 11 prints both pontificates' months
     //    (in the event, only his: every entry the scanner read there is his). A reference of
     //    his out of ASS 11 dated before the election would be an act attributed to the wrong

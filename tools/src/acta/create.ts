@@ -30,10 +30,16 @@ import { slugify } from '../slug.js';
 import { mintId, mintProvisionalId } from '../ids.js';
 import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
-import { ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey, overrideKey } from './curation.js';
+import {
+  ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_INCIPIT_HOLDS, curationKey, overrideKey,
+} from './curation.js';
+import { assIncipit } from './ass-incipit.js';
+import { briefEvidence } from './ass-rulings.js';
+import { collisionKey } from '../harvest/collisions.js';
+import type { AssEntry } from './ass.js';
 import { ACTA_FIXTURES_RETRIEVED, citeKey, sourceOfEntry } from './join.js';
 import {
-  POPE_ISSUERS, incipitSlug, isMonthOnly, shiftDate, titleHasToponym, type ActaCandidate, type ActaMatchResult,
+  POPE_ISSUERS, incipitAgrees, incipitSlug, isMonthOnly, shiftDate, titleHasToponym, type ActaCandidate, type ActaMatchResult,
 } from './match.js';
 import { ACTA_POPES } from './popes.js';
 import type { ActaEntry } from './index.js';
@@ -54,6 +60,9 @@ export const isAssShelf = (shelf: string | null | undefined): shelf is string =>
 /** Born of either Acta series: `aas/` or `ass/`. Every caller that excludes Acta-born records uses this. */
 export const isActaShelf = (shelf: string | null | undefined): shelf is string =>
   isAasShelf(shelf) || isAssShelf(shelf);
+
+/** The Brevia row's measurement (ASS-born documents, Task 9, 2026-12-23, over the 41 ASS volumes). */
+const BRIEFS_NOTE = '127 ASS entries 1865-1908: 12 matched to a shelf record, 94 created, 21 held by the guards; no AAS index prints the heading';
 
 /**
  * The categories created from the *Acta*, each with the vatican.va shelf(s) that harvest
@@ -108,6 +117,13 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
     shelves: ['letters'],
     note: 'the letters shelf is harvested for Pius X, Pius XI, Pius XII and John Paul I (pontiffs.ts); held for every other pope',
   },
+  // The briefs of the ASS (ASS-born documents spec §6.1): printed by the ASS only, whose
+  // entries pass no shelf gate (§6.1.1), so `shelves` is read for an AAS entry alone, and no
+  // AAS index prints the heading. Measured on 2026-12-23 (BRIEFS_NOTE).
+  'Brevia': {
+    shelves: ['briefs'],
+    note: BRIEFS_NOTE,
+  },
 };
 
 /**
@@ -153,16 +169,12 @@ export const NOT_CREATED: Readonly<Record<string, string>> = {
   // One heading for one act (the 2010 index): Benedict XVI's pastoral letter to the
   // Catholics of Ireland, on the year-partitioned letters shelf, not harvested for him.
   'Litterae pastorales': 'one heading for one act, the pastoral letter to the Catholics of Ireland (19 March 2010), which vatican.va files on the year-partitioned letters shelf, not harvested for Benedict XVI (#4)',
-  // The briefs of the ASS (categories.ts, phase 2c-i): every ASS entry is held before this
-  // table is read (`series-not-created`, ass volumes spec decision 1), and no AAS index
-  // prints the heading; whether the class is created is decided in 2c-iii.
-  'Brevia': 'printed by the ASS only, whose entries phase 2c-i joins as references and never creates (ass volumes spec, decision 1); creation from the briefs shelf is decided in 2c-iii',
   // The two dogmatic constitutions of Vatican I (categories.ts, Task 3b): both are ASS
   // entries, held before this table is read (`series-not-created`), and no AAS index prints
   // the heading. A conciliar act is never minted from a gazette in any case -- it is the
   // council's record, which the registry already holds, and the *Acta* reference is joined
   // to it and never creates it (the owner's ruling of 2026-09-26; spec §5).
-  'Constitutiones dogmaticae': 'the two conciliar constitutions the ASS prints under Pius IX, joined to the records Vatican I already has and never created: an ASS entry is held `series-not-created` before this table is read, and no AAS index prints the heading',
+  'Constitutiones dogmaticae': 'the two conciliar constitutions the ASS prints under Pius IX, joined to the records Vatican I already has and never created: an ASS entry of the heading is held `series-not-created` before this table is read, and no AAS index prints the heading',
 };
 
 /**
@@ -207,8 +219,10 @@ export type HoldReason =
   | 'reprint'
   /** The OCR has damaged the incipit or toponym (a stray character, a digit, an unbalanced bracket): the line is not the line as printed. */
   | 'ocr-damaged'
-  /** An ASS entry (ass volumes spec, decision 1): phase 2c-i joins references only; ASS-born documents are 2c-iii. */
-  | 'series-not-created';
+  /** A conciliar constitution of the ASS (`Constitutiones dogmaticae`): joined to the council's record, never created from a gazette. */
+  | 'series-not-created'
+  /** An ASS entry whose two-word incipit fails the sanity guard (assIncipitSuspect), or an ASS_INCIPIT_HOLDS row: a reading must settle the text first. */
+  | 'incipit-suspect';
 
 export interface ActaHoldRow {
   entry: ActaEntry;
@@ -305,6 +319,32 @@ export const incipitDamaged = (incipit: string): boolean =>
   // consonant (`Jn vita eorum`, AAS 85 (1993) 221: *In vita eorum*, on the shelf).
   || /^(?![AEIOÈÉÀÒÙ]\s)\p{Lu}\s\p{Ll}/u.test(incipit) || /\b\p{Lu}{2,}(?!\.)\b/u.test(incipit) || /\bJ[^aeiouAEIOU\s]/.test(incipit);
 
+/** Header and signature words, which no incipit is (`PIUS PP. X`, `FLORIAN CARD. LANGÉNIEUX`). */
+const HEADER_WORDS = new Set(['PP', 'PAPA', 'CARD', 'CARDINALIS']);
+const isAllCaps = (w: string): boolean => w.length > 1 && w === w.toUpperCase() && w !== w.toLowerCase();
+/**
+ * The sanity guard on an ASS entry's computed incipit (ASS-born documents, the Task 7
+ * ruling): the reason the two words cannot be minted as they stand, or null. Measured over
+ * the 572 incipits of the corpus (task 7 report): a date in figures (`Die 12`, `27 augusti`),
+ * a footnote mark or a lone letter split from its word (`i Per`, `Constanti H`, `u
+ * Apostolici`), OCR garble (`RJRA.3Vr EE`), a signature or a header (`FLORIAN CARD`, `PIUS
+ * PP`), and an opening caught mid-sentence (`te num`, `commissum quo`). A curated
+ * ASS_INCIPITS row is not asked: it quotes a printed citation. The guard reads the shape only:
+ * well-formed words the OCR misread are held by name (ASS_INCIPIT_HOLDS).
+ */
+export function assIncipitSuspect(incipit: string, opening: string): string | null {
+  const words = incipit.split(' ');
+  if (words.some((w) => /\p{N}/u.test(w))) return 'a digit in the incipit';
+  if (words.some((w) => [...w].length < 2)) return 'a one-letter word';
+  if (!/^\p{L}/u.test(words[0]!)) return 'the first word does not begin with a letter';
+  if (!words.every((w) => /^\p{L}+(?:['’-]\p{L}+)*$/u.test(w))) return 'a character other than a letter inside a word';
+  if (words.some((w) => HEADER_WORDS.has(w.toUpperCase()))) return 'a header or signature word (PP, PAPA, CARD, CARDINALIS)';
+  if (words.length > 1 && words.every(isAllCaps)) return 'two words in capitals: a header or a signature';
+  const first = opening.match(/\p{L}/u)?.[0];
+  if (first !== undefined && first === first.toLowerCase() && first !== first.toUpperCase()) return 'the opening begins in lower case: a fragment of a sentence';
+  return null;
+}
+
 const isCalendarDate = (iso: string): boolean => {
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return false;
@@ -345,20 +385,26 @@ const classOf = (category: ActaCategory): GenreClass | null =>
  * (join.ts); `acta.part` is carried for a double volume.
  */
 export function toActaDocument(entry: ActaEntry, issuerId: string, cls: GenreClass, category: ActaCategory, retrieved?: string): DocumentRecord {
-  const provisional = entry.incipit === null;
+  // An ASS entry prints no incipit (ASS-born documents spec §4.1-§4.3): the incipit is the
+  // first two words of its opening (assIncipit), the title its description, the shelf `ass/`.
+  const ass = entry.series === 'ASS';
+  const incipit = ass ? assIncipit(entry as AssEntry)?.incipit ?? null : entry.incipit;
+  const provisional = incipit === null;
   const source = sourceOfEntry(entry);
   const record: DocumentRecord = {
     id: provisional
       ? mintProvisionalId(issuerId, cls.genre, entry.date)
-      : mintId(issuerId, entry.incipit!, entry.date),
-    title: actaTitle(entry),
+      : mintId(issuerId, incipit, entry.date),
+    // An ASS entry with no description (ASS 8 (1874) 493: the scan read no display heading)
+    // takes its opening as printed, as an AAS entry with none takes its incipit.
+    title: ass ? entry.description.trim() || (entry as AssEntry).opening.trim() : actaTitle(entry),
     idStatus: provisional ? 'provisional' : 'minted',
     genre: cls.genre,
     issuerId,
     issuerType: 'pope',
     date: entry.date,
     source: {
-      url: source?.url ?? null, shelf: actaShelf(entry.year),
+      url: source?.url ?? null, shelf: ass ? assShelf(entry.year) : actaShelf(entry.year),
       retrieved: retrieved ?? process.env.RETRIEVED ?? source?.retrieved ?? ACTA_FIXTURES_RETRIEVED,
     },
   };
@@ -370,7 +416,7 @@ export function toActaDocument(entry: ActaEntry, issuerId: string, cls: GenreCla
   // language. And the shelf harvest sets `incipitLang` on 0 of its 4,663 minted records:
   // set here, the field would have the AAS-only records as its only source in the
   // registry, inconsistent with everything else. Spec §4 was corrected accordingly.
-  if (entry.incipit !== null) record.incipit = entry.incipit;
+  if (incipit !== null) record.incipit = incipit;
   if (cls.requires !== undefined) record.characteristics = [cls.requires];
   record.sourceGenreLabel = category.id;
   record.acta = {
@@ -400,6 +446,58 @@ export function createFromActa(
     }
   }
   const on = (issuer: string, date: string) => byIssuerDate.get(`${issuer}|${date}`) ?? [];
+  const byIssuer = new Map<string, DocumentRecord[]>();
+  for (const d of docs) byIssuer.set(d.issuerId, [...(byIssuer.get(d.issuerId) ?? []), d]);
+  const byCollisionKey = new Map<string, DocumentRecord[]>();
+  for (const d of docs) {
+    if (d.idStatus !== 'minted' || d.series) continue;
+    byCollisionKey.set(collisionKey(d), [...(byCollisionKey.get(collisionKey(d)) ?? []), d]);
+  }
+
+  /**
+   * The incipit guards and the widened duplicate guard of an ASS entry (ASS-born documents
+   * spec §6.1.1), against every record of the pope, of any genre and on any shelf: identity
+   * belongs to the act, not to its filing. Null when the entry is to be created.
+   */
+  const assHold = (entry: AssEntry, issuerId: string, cls: GenreClass): { reason: HoldReason; note: string; candidates: DocumentRecord[] } | null => {
+    const key = overrideKey(entry);
+    const inc = assIncipit(entry);
+    const named = ASS_INCIPIT_HOLDS[key];
+    if (named !== undefined) return { reason: 'incipit-suspect', note: `ASS_INCIPIT_HOLDS: ${named.reason}`, candidates: [] };
+    const suspect = inc === null || inc.curated ? null : assIncipitSuspect(inc.incipit, entry.opening);
+    if (suspect !== null) {
+      return { reason: 'incipit-suspect', note: `the incipit *${inc!.incipit}* cut from the opening '${entry.opening}' fails the sanity guard (${suspect}); a reading of the store must settle the text, never a guess`, candidates: [] };
+    }
+    const sameDate = on(issuerId, entry.date);
+    // Possible identity: any same-date record of the pope that prints no incipit -- or, for an
+    // entry with no usable opening, any same-date record of the genre.
+    const unnamed = sameDate.filter((d) => d.incipit === undefined || (inc === null && ofGenre(d, cls)));
+    if (unnamed.length) {
+      return { reason: 'possible-identity', note: `a same-date record prints no incipit (${unnamed.map((d) => d.genre).join(', ')}); only the documents' own text can say whether it is this act (#31)`, candidates: unnamed };
+    }
+    // Same incipit: any record of the pontificate whose incipit slug is a word-boundary prefix
+    // of the entry's opening slug -- the rule the ASS join uses, not the two-word cut, so a
+    // three-word shelf incipit is found too. On the date it is a class the join did not pass.
+    const agreeing = (byIssuer.get(issuerId) ?? []).filter((d) => incipitAgrees(entry, d));
+    const classMismatch = [...new Set([...agreeing.filter((d) => d.date === entry.date),
+      ...(inc === null ? [] : sameDate.filter((d) => titleContainsIncipit(d.title, inc.incipit)))])];
+    if (classMismatch.length) {
+      return { reason: 'class-mismatch', note: `a same-date record carries the entry's incipit as ${classMismatch.map((d) => `${d.genre}${d.characteristics?.length ? '+' + d.characteristics.join('+') : ''}`).join(', ')}; the join did not pass its class`, candidates: classMismatch };
+    }
+    if (agreeing.length) {
+      return { reason: 'same-incipit-elsewhere', note: `a record of the pontificate carries the entry's incipit on ${agreeing.map((d) => d.date).join(', ')}; two acts can share an incipit, but a date the volume and the shelf disagree on is as likely, and a human decides`, candidates: agreeing };
+    }
+    // A minted record of the issuer and year with the slug the entry would take: the
+    // collision pass would re-mint that record's id to the full date, and an existing id is
+    // permanent.
+    if (inc !== null) {
+      const taken = byCollisionKey.get(collisionKey({ issuerId, incipit: inc.incipit, title: '', date: entry.date })) ?? [];
+      if (taken.length) {
+        return { reason: 'id-collision', note: `${taken.map((d) => d.id).join(', ')} already carries the slug of *${inc.incipit}* in ${entry.date.slice(0, 4)}; minting beside it would re-mint an existing id to the full date`, candidates: taken };
+      }
+    }
+    return null;
+  };
 
   const held: ActaHoldRow[] = [];
   const created: ActaCreated[] = [];
@@ -430,16 +528,24 @@ export function createFromActa(
 
   for (const u of result.unmatched) {
     const entry = u.entry;
-    // The ASS (ass volumes spec, decision 1): every unmatched entry is held, before any other
-    // rule reads it; the ambiguous and conflict loops above hold and never create.
-    if (entry.series === 'ASS') { hold(entry, 'series-not-created', 'an Acta Sanctae Sedis entry: phase 2c-i joins references only (ass volumes spec §5); creation is decided in 2c-iii from this phase\'s gap report', u.sameDate); continue; }
     const category = categoryForHeading(entry.category);
     if (category === null) continue;   // unseen heading: matchActa never reaches here, reported by the parser
     const key = curationKey(entry);
+    const ass = entry.series === 'ASS';
+    // A conciliar act is never minted from a gazette (the owner's ruling of 2026-09-26): the
+    // ASS prints Vatican I's two constitutions, which are joined to the council's records.
+    if (ass && category.id === 'Constitutiones dogmaticae') {
+      hold(entry, 'series-not-created', 'a conciliar constitution the Acta Sanctae Sedis print: joined to the council\'s record, never created from the gazette', u.sameDate);
+      continue;
+    }
 
-    // §2.1 -- the category.
+    // §2.1 -- the category. #66's rulings (ASS-born documents spec §4.4): an ASS act whose
+    // evidence shows a brief is an apostolic letter in forma brevis whatever its heading.
     const row = CREATED_CATEGORIES[category.id];
-    const cls = classOf(category);
+    const headingClass = classOf(category);
+    const cls: GenreClass | null = headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
+      ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
+      : headingClass;
     if (row === undefined || cls === null) {
       hold(entry, 'not-created-category', NOT_CREATED[category.id] ?? `${category.id} is not created from the Acta`, u.sameDate);
       continue;
@@ -452,7 +558,10 @@ export function createFromActa(
       hold(entry, 'pope-not-harvested', `no harvested issuer for the pope heading '${entry.pope}'`);
       continue;
     }
-    if (!row.shelves.some((s) => pope.shelves.includes(s))) {
+    // The shelf gate (§2.2) stays for the AAS; an ASS entry passes none (ASS-born documents
+    // spec §6.1.1): the class is the taxonomy's, and the widened guard below answers whether
+    // the act is already registered.
+    if (!ass && !row.shelves.some((s) => pope.shelves.includes(s))) {
       hold(entry, 'shelf-not-harvested', `the ${row.shelves.join('/')} shelf is not harvested for ${issuerId}`);
       continue;
     }
@@ -498,7 +607,7 @@ export function createFromActa(
     // a continuation line read as an entry), or that mixes cases inside a word (`lAbenti`,
     // `BaMasensis`), is the OCR's too.
     const headDamaged = (t: string) => fromVolume && (!/^[\p{Lu}«]/u.test(t) || /\p{Ll}\p{Lu}/u.test(t));
-    const damaged = [entry.incipit, entry.toponym, head].find((t) => t !== null
+    const damaged = ass ? undefined : [entry.incipit, entry.toponym, head].find((t) => t !== null
       && (ocrDamaged(t) || (fromVolume && t === entry.incipit && incipitDamaged(t)) || (t !== entry.incipit && headDamaged(t))));
     if (damaged !== undefined) {
       hold(entry, 'ocr-damaged', `the extracted ${damaged === entry.incipit ? 'incipit' : damaged === entry.toponym ? 'toponym' : 'head of the entry'} '${damaged}' carries a character the index does not print; needs a curated reading, never a guess`);
@@ -517,6 +626,14 @@ export function createFromActa(
     const curated = ACTA_HOLDS[key];
     if (curated !== undefined) {
       hold(entry, 'curated', curated.reason);
+      continue;
+    }
+
+    if (ass) {
+      const reason = assHold(entry as AssEntry, issuerId, cls);
+      if (reason !== null) { hold(entry, reason.reason, reason.note, reason.candidates); continue; }
+      const record = toActaDocument(entry, issuerId, cls, category, retrieved);
+      created.push({ entry, record, notes: [] });
       continue;
     }
 
@@ -609,7 +726,7 @@ export function createFromActa(
     for (const c of group) {
       collided.add(c);
       hold(c.entry, 'id-collision',
-        `${group.length} entries of ${c.entry.date} print the incipit *${c.entry.incipit}*; the identifier scheme cannot tell them apart beyond the full date (AAS ${group.map((g) => `${g.entry.volume} (${g.entry.year}) ${g.entry.page}`).join(', ')})`);
+        `${group.length} entries of ${c.entry.date} print the incipit *${c.record.incipit}*; the identifier scheme cannot tell them apart beyond the full date (${c.entry.series} ${group.map((g) => `${g.entry.volume} (${g.entry.year}) ${g.entry.page}`).join(', ')})`);
     }
   }
   return { created: created.filter((c) => !collided.has(c)), held };

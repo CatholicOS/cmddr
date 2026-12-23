@@ -53,7 +53,8 @@ const creation = createFromActa(result, docs);
 const years = sources.flatMap((s) => [s.year, s.yearTo ?? s.year]);
 const [firstYear, lastYear] = [Math.min(...years), Math.max(...years)];
 /** Documents citing a volume of this era. */
-const cited = allDocs.filter((d) => d.acta?.series === 'ASS' && d.acta.volume >= from && d.acta.volume <= to);
+// The references the join wrote on registered documents: an ASS-born document cites its own entry (Review Focus 4).
+const cited = docs.filter((d) => d.acta?.series === 'ASS' && d.acta.volume >= from && d.acta.volume <= to);
 /** The era's readings and overrides, keyed by a volume of the era. */
 const inEra = (key: string) => { const v = Number(key.split(':')[1]); return key.startsWith('ASS:') && v >= from && v <= to; };
 const readings = Object.entries(ASS_READINGS).filter(([k]) => inEra(k));
@@ -274,7 +275,7 @@ const seriesYears = seriesSources.flatMap((s) => [s.year, s.yearTo ?? s.year]);
 const [seriesFrom, seriesTo] = [Math.min(...seriesYears), Math.max(...seriesYears)];
 const seriesShelf = docs.filter((d) => inYears(d, seriesFrom, seriesTo));
 const seriesGap = seriesShelf.filter((d) => d.acta === undefined);
-const seriesRefs = allDocs.filter((d) => d.acta?.series === 'ASS').length;
+const seriesRefs = docs.filter((d) => d.acta?.series === 'ASS').length;
 const seriesIssuers = [...new Set(seriesShelf.map((d) => d.issuerId))]
   .sort((a, b) => seriesGap.filter((d) => d.issuerId === b).length - seriesGap.filter((d) => d.issuerId === a).length);
 
@@ -288,7 +289,7 @@ p();
 p(`1. **${sources.length} volumes, ${entries.length} entries, ${result.matches.length} references — ${pct(result.matches.length, entries.length)} of what the scanner read now cites the shelf.** ${sum((s) => s.summa.claimed.length)} of ${sum((s) => s.summa.rows.length)} summa rows claimed (${pct(sum((s) => s.summa.claimed.length), sum((s) => s.summa.rows.length))}), and **${cited.length} documents** now carry a reference into these volumes (§4). Per volume: ${sources.map((s) => `ASS ${s.volume} ${cited.filter((d) => d.acta!.volume === s.volume).length}`).join(', ')}.${sampledHere.length === 0 ? '' : ` Of these volumes ${sampledHere.map((v) => `ASS ${v}`).join(' and ')} ${sampledHere.length === 1 ? 'was' : 'were'} joined by phase 2c-i, one volume a decade, and ${sampledHere.length === 1 ? 'carries' : 'carry'} ${sampledRefs} of the references above; the ${sources.length - sampledHere.length} the era itself added carry ${cited.length - sampledRefs}.`}`);
 p(`2. **The yield is not spread evenly, and the reason is the shelf rather than the scan.** ${topClause}${twoPopeVolumes.length === 0 && otherPopeVolumes.length === 0 ? '.' : `. The era's volumes do not divide by pontificate: ${twoPopeVolumes.length === 0 ? '' : `${twoPopeVolumes.map((v) => `ASS ${v.volume} prints ${v.popes.join(' and ')}`).join('; ')}`}${twoPopeVolumes.length > 0 && otherPopeVolumes.length > 0 ? ', and ' : ''}${otherPopeVolumes.length === 0 ? '' : `${otherPopeVolumes.map((v) => `the scan read no act of ${eraPope} in ASS ${v.volume} at all (every entry it read there is ${v.popes.join(' and ')}'s; whether the volume prints any of his is a question for its defects, §2.2, and not one this table answers)`).join('; ')}`} -- a volume's fascicles run past its title year and past a death. So the ${cited.length} references are not all ${eraPope}'s: by issuer they are ${[...new Set(cited.map((d) => d.issuerId))].sort().map((i) => `\`${i}\` ${cited.filter((d) => d.issuerId === i).length}`).join(', ')}.`}`);
 p(`3. **${result.matches.length} matched, ${result.ambiguous.length} ambiguous, ${creation.held.length} held.** ${byRule('unique')} matched by the unique rule — one shelf record of the pope, the class and the day — ${byRule('opening')} by the opening rule and ${byRule('curated')} by a curated override (\`ACTA_MATCH_OVERRIDES\`). ${result.ambiguous.length === 0 ? `**No ambiguity survives the curation round** (§5), and the series' totals for ambiguity and double claiming stand where they did before this era joined: it introduced none.` : `**${result.ambiguous.length} ambiguous entr${result.ambiguous.length === 1 ? 'y survives' : 'ies survive'} the curation round** (§5), which §5 must name one by one before the era's totals for ambiguity and double claiming can be set beside the series'.`}`);
-p(`4. **${creation.held.length} entries held, ${heldNotCreated} of them \`series-not-created\`${heldOther.length === 0 ? '' : ` and ${heldOther.map(([r, n]) => `${n} \`${r}\``).join(', ')}`}${breviaHeld === 0 ? '' : '; the largest single group is the brevia'}.** The creator writes no document from the ASS at all (spec decision 1: the series is joined, never created), so an entry with no shelf record is held \`series-not-created\`${heldOther.length === 0 ? '' : ', and the rest for the reason named'}.${breviaHeld === 0 ? '' : ` **${breviaHeld} of the ${creation.held.length} holds are briefs**, from ${breviaVolumes.map((v) => `ASS ${v}`).join(', ')}. `
+p(`4. **${creation.held.length} entries held, ${heldNotCreated} of them \`series-not-created\`${heldOther.length === 0 ? '' : ` and ${heldOther.map(([r, n]) => `${n} \`${r}\``).join(', ')}`}${breviaHeld === 0 ? '' : '; the largest single group is the brevia'}.** ${creation.created.length === 0 ? `The creator writes no document from the ASS at all (spec decision 1: the series is joined, never created), so an entry with no shelf record is held \`series-not-created\`${heldOther.length === 0 ? '' : ', and the rest for the reason named'}.` : `The creator writes a document for ${creation.created.length} entries no shelf record carries (ASS-born documents spec §6), and holds the rest for the reason named.`}${breviaHeld === 0 ? '' : ` **${breviaHeld} of the ${creation.held.length} holds are briefs**, from ${breviaVolumes.map((v) => `ASS ${v}`).join(', ')}. `
   + `${briefsShelf === 0 ? `${eraPope} has no briefs shelf at all (\`pontiffs.ts\`), so every brief these volumes print is held for want of one.` : `${eraPope}'s briefs shelf holds ${briefsShelf} records, and that is the whole of what ${breviaHeld} printed brevia can match against: the shelf is thin, not absent.`} `
   + `Either way the gap is the registry's and not the scanner's -- the act is printed, read, dated and quoted here, and no shelf has carried it.`}`);
 p(`5. **${readings.length} curated reading${readings.length === 1 ? '' : 's'} and ${overrides.length} match override${overrides.length === 1 ? '' : 's'} keyed inside the era's volumes -- the curation round.** ${readings.length + overrides.length} rows for ${entries.length} entries, the parser of 2c-ii-a having already been taught what the series prints.${inheritedRows.length === 0 ? '' : ` ${inheritedRows.length} of the ${readings.length + overrides.length} ${inheritedRows.length === 1 ? 'is' : 'are'} phase 2c-i's, keyed in the ${inheritedVolumes.length === 1 ? 'volume' : 'volumes'} it sampled (${inheritedVolumes.length === 1 ? `ASS ${inheritedVolumes[0]}` : inheritedVolumes.map((v) => `ASS ${v} ${inheritedRows.filter(([k]) => rowVolume(k) === v).length}`).join(', ')}; §5 keys each), so the era itself wrote ${readings.length + overrides.length - inheritedRows.length}.`} §5 quotes each, with the finding it answers and the lines it rests on. Where a shape recurred across volumes the round wrote a rule and measured it over all 41 volumes before accepting it; the phase's own commits say which.`);
@@ -394,7 +395,9 @@ p('| Reason | Entries |');
 p('|---|---|');
 for (const [r, n] of [...heldBy].sort()) p(`| ${r} | ${n} |`);
 p();
-p(`**${creation.created.length} documents were created**, as the spec intends: the ASS joins, it does not harvest.`);
+p(creation.created.length === 0
+  ? `**0 documents were created**, as the spec intends: the ASS joins, it does not harvest.`
+  : `**${creation.created.length} documents were created** from the entries no shelf record carries (ASS-born documents spec §6); the rest are held, each for the reason above.`);
 p();
 
 p('## 4. The references written');
@@ -459,6 +462,6 @@ p();
 
 p('## 7. Corpus');
 p();
-p(`Documents: ${allDocs.length}; carrying a reference into ASS ${from}–${to}: ${cited.length}; carrying any ASS reference: ${allDocs.filter((d) => d.acta?.series === 'ASS').length}; shelf documents dated ${firstYear}–${lastYear}: ${docs.filter((d) => d.date >= `${firstYear}-01-01` && d.date <= `${lastYear}-12-31`).length}.`);
+p(`Documents: ${allDocs.length}; carrying a reference into ASS ${from}–${to}: ${cited.length}; carrying any ASS reference: ${docs.filter((d) => d.acta?.series === 'ASS').length}; shelf documents dated ${firstYear}–${lastYear}: ${docs.filter((d) => d.date >= `${firstYear}-01-01` && d.date <= `${lastYear}-12-31`).length}.`);
 
 console.log(out.join('\n'));

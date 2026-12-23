@@ -19,6 +19,100 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:pius-x/quae-de-1903",
+    "title": "Quibus Pius PP. X commendat symbolas institutas pro amplificatione Washingtonien- sis Academiae.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-09-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quae de",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 577
+    }
+  },
+  {
+    "id": "mag:pius-x/piam-archisodalitatem-1903",
+    "title": "iJbva privilegia conceduntur piae Archisodalitati a nocturna SS. Sacramenti adoratione.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-09-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
+      "shelf": "ass/1907",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Piam Archisodalitatem",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 40,
+      "year": 1907,
+      "page": 394
+    }
+  },
+  {
+    "id": "mag:pius-x/valde-gratum-1903",
+    "title": "quam Pius X ad Episcopum Tarbien. misit, eius zelum commendans ac pietatem pe­ regrinorum ad Sanctuarium B. M. V. Lapurdense confluentium, (i)",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-09-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Valde gratum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 399
+    }
+  },
+  {
+    "id": "mag:pius-x/extat-intra-1903",
+    "title": "Ecclesia SS. Rosarii B. M. V. oppidi Fontanellato dioecesis Parmensis erigitur in Ba­ silicam minorem.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-09-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Extat intra",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 591
+    }
+  },
+  {
     "id": "mag:pius-x/e-supremi-1903",
     "title": "E Supremi",
     "idStatus": "minted",
@@ -72,6 +166,31 @@
     }
   },
   {
+    "id": "mag:pius-x/mentre-ci-1903",
+    "title": "Pii PP. X ad XIX Conventum Catholicum Italiae (I).",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-11-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Mentre Ci",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 285
+    }
+  },
+  {
     "id": "mag:pius-x/tra-le-sollecitudini-1903",
     "title": "Tra le sollecitudini",
     "idStatus": "minted",
@@ -97,6 +216,28 @@
     "sourceGenreLabel": "motu_proprio"
   },
   {
+    "id": "mag:pius-x/societatem-caecilianam-1903",
+    "title": "qua Pius PP. X commendat sollertiam Societatis Caecilianae in cantu gregoriano.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-12-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Societatem Caecilianam",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 463
+    }
+  },
+  {
     "id": "mag:pius-x/quas-nuper-1903",
     "title": "Quas nuper",
     "idStatus": "minted",
@@ -119,6 +260,31 @@
       "volume": 38,
       "year": 1905,
       "page": 377
+    }
+  },
+  {
+    "id": "mag:pius-x/singularis-prorsus-1903",
+    "title": "Pius PP. X Canonicos omnes ecclesiae cathedralis Tarvisi- nae Protonotarios Apostolicos ad instar Participantium instituit.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-12-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Singularis prorsus",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 7
     }
   },
   {
@@ -147,6 +313,31 @@
     }
   },
   {
+    "id": "mag:pius-x/pietate-nos-1903",
+    "title": "ROMANA ADMINISTRATIO Sixtini Sacrarii in Basilica S. Mariae Maioris de Urbe existentis committitur Cardinali Archipresbytero et Capitulo Liberiano.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-12-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Pietate Nos",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 349
+    }
+  },
+  {
     "id": "mag:pius-x/quas-e-1903",
     "title": "Quas e",
     "idStatus": "minted",
@@ -169,6 +360,56 @@
       "volume": 38,
       "year": 1905,
       "page": 379
+    }
+  },
+  {
+    "id": "mag:pius-x/quidquid-boni-1903",
+    "title": "(Versio fidelis)",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-12-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quidquid boni",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 347
+    }
+  },
+  {
+    "id": "mag:pius-x/scriptio-hebdomadalis-1903",
+    "title": "Breve Pii PP. X ad ephemerides « Les Missions Catholiques ».",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-12-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Scriptio hebdomadalis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 593
     }
   },
   {
@@ -259,6 +500,31 @@
       "volume": 36,
       "year": 1903,
       "page": 339
+    }
+  },
+  {
+    "id": "mag:pius-x/cum-nobis-1903",
+    "title": "Pius PP. X approbat et commendat Unionem Apostolicam Sacerdotum saecularium, eiusdem patrocinium sibi ipsi reservat, ac ei plura privilegia et indulgentias concedit. (I)",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-12-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Cum Nobis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 594
     }
   },
   {
@@ -429,6 +695,56 @@
     }
   },
   {
+    "id": "mag:pius-x/suffragiis-votisque-1904",
+    "title": "Indulgentiae conceduntur in festo S. Francisci Assisiensis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-02-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Suffragiis votisque",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 599
+    }
+  },
+  {
+    "id": "mag:pius-x/curavit-exponendum-1904",
+    "title": "Indulgentiae largiuntur recitantibus parvum Officium SSmi Cordis Iesu.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-03-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Curavit exponendum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 552
+    }
+  },
+  {
     "id": "mag:pius-x/quae-nostra-1904",
     "title": "Quae Nostra",
     "idStatus": "minted",
@@ -490,6 +806,28 @@
       "motu-proprio"
     ],
     "sourceGenreLabel": "motu_proprio"
+  },
+  {
+    "id": "mag:pius-x/fra-le-1904",
+    "title": "Sanctissimi Pii PP. X de actione populari christiana moderanda.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-03-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Fra le",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 578
+    }
   },
   {
     "id": "mag:pius-x/in-apostolicum-1904",
@@ -561,6 +899,75 @@
       "volume": 39,
       "year": 1906,
       "page": 23
+    }
+  },
+  {
+    "id": "mag:pius-x/doctoris-seraphici-1904",
+    "title": "quibus Pius PP. X gratulatur de nova editione operum S. Bonaventurae.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-04-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Doctoris Seraphici",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 654
+    }
+  },
+  {
+    "id": "mag:pius-x/romani-pontifices-1904",
+    "title": "Archiepiscopo Coloniensi datur facultas iudicandi in tertio gradu causas iudicatas in primo a Curia Friburgensi et in secundo a Curia Rottemburgensi.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-04-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Romani Pontifices",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 659
+    }
+  },
+  {
+    "id": "mag:pius-x/supremi-pastoralis-1904",
+    "title": "Quibus Pius PP. X Patriarcham Lisbonensem caeterosque Lusitaniae Antistites in­ citat ut vires suas ad maiorem incrementum Collegii Clericorum Lusitanorum de Urbe conferant.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-04-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Supremi pastoralis",
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 583
     }
   },
   {
@@ -944,6 +1351,78 @@
     }
   },
   {
+    "id": "mag:pius-x/praeclarum-et-1904",
+    "title": "ad Revmum Wilpert ob praeclarum Opus editum « Le Pitture delle Catacombe Romane ».",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Praeclarum et",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 710
+    }
+  },
+  {
+    "id": "mag:pius-x/oblatis-nobis-1904",
+    "title": "Indulgentia largitur deferentibus numisma miraculosum Im­ maculatae Conceptionis, et in eiusdem honorem iaculato- riam recitantibus.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-06-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Oblatis Nobis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 11
+    }
+  },
+  {
+    "id": "mag:pius-x/ad-apostolicae-1904",
+    "title": "Pius PP. X Deiparam Virginem a Bono Consilio et S. Petrum Clavér eligit in caelestes Patronos pii Sodalitii a S. Petro Claver nuncupati.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Ad Apostolicae",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 13
+    }
+  },
+  {
     "id": "mag:pius-x/americae-regionem-1904",
     "title": "Americae regionem",
     "idStatus": "minted",
@@ -961,6 +1440,53 @@
     },
     "incipit": "Americae regionem",
     "sourceGenreLabel": "letters"
+  },
+  {
+    "id": "mag:pius-x/non-paghi-1904",
+    "title": "quibus Pius PP. X gratulatur Comitatu i internationali pro monumento operario Leo­ nis XIII.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-06-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Non paghi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 711
+    }
+  },
+  {
+    "id": "mag:pius-x/benigne-annuentes-1904",
+    "title": "Conceditur indulgentia recitantibus invocationem : «Nostra Domina a Sacro Corde, ora pro nobis ».",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-06-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Benigne annuentes",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 16
+    }
   },
   {
     "id": "mag:pius-x/librum-1904",
@@ -1173,6 +1699,31 @@
     }
   },
   {
+    "id": "mag:pius-x/salutare-illud-1904",
+    "title": "Breve solemnis Beatificationis Ven. Servi Dei Gasparis del Bufalo, Institutoris Congregationis Missionariorum Pretiosissimi Sanguinis D. N. I. C.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-08-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Salutare illud",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 634
+    }
+  },
+  {
     "id": "mag:pius-x/nuncium-sane-1904",
     "title": "Nuncium sane",
     "idStatus": "minted",
@@ -1195,6 +1746,56 @@
       "volume": 39,
       "year": 1906,
       "page": 197
+    }
+  },
+  {
+    "id": "mag:pius-x/ut-sacrarum-1904",
+    "title": "indulgentiae conceduntur pro SS. Missionibus a Capuccinis Hispaniae dandis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-09-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Ut sacrarum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 367
+    }
+  },
+  {
+    "id": "mag:pius-x/divinae-semper-1904",
+    "title": "Breve solemnis Beatificationis Ven. Servi Dei Ioannis Mariae Baptistae Vianney, parochi vici \"Ars\".",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-09-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-38-1905-6-ocr.pdf",
+      "shelf": "ass/1905",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Divinae semper",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 38,
+      "year": 1905,
+      "page": 133
     }
   },
   {
@@ -1289,6 +1890,81 @@
     },
     "incipit": "Libenti omnino",
     "sourceGenreLabel": "letters"
+  },
+  {
+    "id": "mag:pius-x/africam-terram-1904",
+    "title": "Breve solemnis Beatificationis Venn. Servorum Dei Agathan- geli Vendomensis et Cassiani Nannetensis, ex Ordine Fran­ ciscanum Capulatorum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-10-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-38-1905-6-ocr.pdf",
+      "shelf": "ass/1905",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Africam terram",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 38,
+      "year": 1905,
+      "page": 197
+    }
+  },
+  {
+    "id": "mag:pius-x/de-fortissimis-1904",
+    "title": "Breve solemnis Beatificationis Venn. Servorum Dei Marci Crisim, Stephani Pongraczii et Melchioris Grodeczii, Sacer­ dotum e Societate Iesu.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-11-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-39-1906-ocr.pdf",
+      "shelf": "ass/1906",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "De fortissimis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 39,
+      "year": 1906,
+      "page": 145
+    }
+  },
+  {
+    "id": "mag:pius-x/euge-serve-1904",
+    "title": "Breve solemnis Beatificationis Ven. Servi Dei Stephani Bel- lesini, Ordinis Eremitarum S. Augustini, parochi in oppido Genestario.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-11-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-39-1906-ocr.pdf",
+      "shelf": "ass/1906",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Euge serve",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 39,
+      "year": 1906,
+      "page": 263
+    }
   },
   {
     "id": "mag:pius-x/barcinonem-conventuris-1904",
@@ -1592,6 +2268,31 @@
     }
   },
   {
+    "id": "mag:pius-x/cum-nobis-1905",
+    "title": "Praefectura Apostolica de Cameron in Africa Occidentali in Vicariatum Apostolicum erigitur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1905-01-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
+      "shelf": "ass/1907",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Cum Nobis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 40,
+      "year": 1907,
+      "page": 395
+    }
+  },
+  {
     "id": "mag:pius-x/quinquagesimo-redeunte-anno-1905",
     "title": "Quinquagesimo redeunte anno",
     "idStatus": "minted",
@@ -1809,6 +2510,31 @@
       "volume": 40,
       "year": 1907,
       "page": 450
+    }
+  },
+  {
+    "id": "mag:pius-x/cum-sicuti-1905",
+    "title": "Litterae Apostolicae quibus theologicae facultati catholicae Universitatis studiorum Bonnensis e dioecesi Coloniensi ius conceditur academicos gradus conferendi.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1905-02-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
+      "shelf": "ass/1907",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Cum sicuti",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 40,
+      "year": 1907,
+      "page": 455
     }
   },
   {
@@ -2886,6 +3612,31 @@
     }
   },
   {
+    "id": "mag:pius-x/quod-ioannes-1906",
+    "title": "Breve solemnis beatificationis Ven. Iuliae Billiart, institutricis Congregationis Sororum Beatae Mariae Virginis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1906-03-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
+      "shelf": "ass/1907",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quod Ioannes",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 40,
+      "year": 1907,
+      "page": 195
+    }
+  },
+  {
     "id": "mag:pius-x/religiosorum-ordinum-1906",
     "title": "Religiosorum Ordinum",
     "idStatus": "minted",
@@ -2987,6 +3738,31 @@
     }
   },
   {
+    "id": "mag:pius-x/martyrum-purpurata-1906",
+    "title": "Breve solemnis beatificationis VV. Martyrum tunquinensium, ex Ordine Praedicatorum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1906-04-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
+      "shelf": "ass/1907",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Martyrum purpurata",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 40,
+      "year": 1907,
+      "page": 203
+    }
+  },
+  {
     "id": "mag:pius-x/exeunte-1906",
     "title": "Exeunte",
     "idStatus": "minted",
@@ -3053,6 +3829,56 @@
       "volume": 39,
       "year": 1906,
       "page": 338
+    }
+  },
+  {
+    "id": "mag:pius-x/nullo-sane-1906",
+    "title": "Breve beatificationis Venn. Monialium Compendiensium ex Ordine Carmelitarum Excalceatarum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1906-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
+      "shelf": "ass/1907",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Nullo sane",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 40,
+      "year": 1907,
+      "page": 457
+    }
+  },
+  {
+    "id": "mag:pius-x/salvator-ac-1906",
+    "title": "Breve solemnis beatificationis Ven. Servi Dei Bonaventurae a Barcinone, laici professi Ordinis Minorum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1906-05-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
+      "shelf": "ass/1907",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Salvator ac",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 40,
+      "year": 1907,
+      "page": 325
     }
   },
   {
@@ -3172,6 +3998,31 @@
     }
   },
   {
+    "id": "mag:pius-x/per-similes-1906",
+    "title": "Archisodalitas Missae Reparatricis civitatis Argentinensis Indulgentiis ditatur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1906-06-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-39-1906-ocr.pdf",
+      "shelf": "ass/1906",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Per similes",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 39,
+      "year": 1906,
+      "page": 450
+    }
+  },
+  {
     "id": "mag:pius-x/exacto-societatis-1906",
     "title": "Exacto societatis",
     "idStatus": "minted",
@@ -3248,6 +4099,31 @@
       "volume": 39,
       "year": 1906,
       "page": 321
+    }
+  },
+  {
+    "id": "mag:pius-x/neminem-latet-1906",
+    "title": "Indulgentia toties quoties pro visitantibus ecclesias congre­ gationis SS. Sacramenti in festo Corporis Christi.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1906-07-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Neminem latet",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 300
     }
   },
   {
@@ -3353,6 +4229,31 @@
       "volume": 39,
       "year": 1906,
       "page": 577
+    }
+  },
+  {
+    "id": "mag:pius-x/de-more-1906",
+    "title": "Insignia conceduntur Canonicis Cathedralis Maioricensis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1906-08-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-39-1906-ocr.pdf",
+      "shelf": "ass/1906",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "De more",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 39,
+      "year": 1906,
+      "page": 584
     }
   },
   {
@@ -3831,6 +4732,31 @@
     }
   },
   {
+    "id": "mag:pius-x/in-hac-1907",
+    "title": "Pontifex laudat Collegium Americanum Lovanii in Belgio oc­ casione quinquagesimi anni ab erectione.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1907-07-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "In hac",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 37
+    }
+  },
+  {
     "id": "mag:pius-x/prope-est-1907",
     "title": "Prope est",
     "idStatus": "minted",
@@ -4046,6 +4972,31 @@
     }
   },
   {
+    "id": "mag:pius-x/summa-deus-1907",
+    "title": "Indulgentia plenaria in forma iubilaei conceditur visitantibus cryptam de \" Massabielle „ civitatis Lapurdensis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1907-11-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Summa Deus",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 134
+    }
+  },
+  {
     "id": "mag:pius-x/delatum-sodalibus-1907",
     "title": "Delatum sodalibus",
     "idStatus": "minted",
@@ -4090,6 +5041,31 @@
     }
   },
   {
+    "id": "mag:pius-x/inexhausta-deus-1908",
+    "title": "Breve beatificationis Ven. Servae Dei Magdalenae Sophiae Barat, institutricis Societatis sororum a S. Corde Iesu.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1908-01-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Inexhausta Deus",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 757
+    }
+  },
+  {
     "id": "mag:pius-x/hagnae-virginis-1908",
     "title": "Hagnae virginis",
     "idStatus": "minted",
@@ -4112,6 +5088,56 @@
       "volume": 41,
       "year": 1908,
       "page": 66
+    }
+  },
+  {
+    "id": "mag:pius-x/christiani-nominis-1908",
+    "title": "Breve beatificationis Ven. Servae Dei Mariae Magdalenae Postel, institutricis Sororum scholarum christianarum a Misericordia.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1908-01-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Christiani nominis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 748
+    }
+  },
+  {
+    "id": "mag:pius-x/cum-nobis-1908",
+    "title": "Breve SS. D. N. Pii div. prov. PP. X quo sacerdotibus qui operam suam impendent pio Operi Propagationis Fidei facultas benedicendi Rosaria eisque adnectendi indulgen- tias a Patribus Crucigeris appellatas conceditur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1908-02-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Cum Nobis",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 301
     }
   },
   {
@@ -4265,6 +5291,31 @@
     }
   },
   {
+    "id": "mag:pius-x/romani-pontifices-1908",
+    "title": "Praefectura Marochiensis erigitur in Vicariatum Apostolicum.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1908-04-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Romani Pontifices",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 623
+    }
+  },
+  {
     "id": "mag:pius-x/saecularis-ab-ortu-1908",
     "title": "Saecularis ab ortu",
     "idStatus": "minted",
@@ -4315,6 +5366,31 @@
     }
   },
   {
+    "id": "mag:pius-x/mirabilis-in-1908",
+    "title": "Breve beatificationis Ven. Servi Dei Gabrielis a dolorosa Vir­ gine, clerici professi congregationis Clericorum regula­ rium excalceatorum SS. Crucis et Passionis D. N. I. C.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1908-05-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Mirabilis in",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 766
+    }
+  },
+  {
     "id": "mag:pius-x/le-moment-1908",
     "title": "Le moment",
     "idStatus": "minted",
@@ -4337,6 +5413,31 @@
       "volume": 41,
       "year": 1908,
       "page": 361
+    }
+  },
+  {
+    "id": "mag:pius-x/cum-sicuti-1908",
+    "title": "Indulgentia plenaria adnectitur piae exercitationi Septem Sab- batorum in honorem B. M. V. a Mercede.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1908-05-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Cum sicuti",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 581
     }
   },
   {
