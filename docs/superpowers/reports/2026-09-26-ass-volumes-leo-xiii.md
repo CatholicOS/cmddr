@@ -352,15 +352,107 @@ Of the 144 rows, 22 are answered by a curated reading at the same page (§5.1).
 
 ### 3.3 Held, by reason
 
-| Reason | Entries |
-|---|---|
-| class-mismatch | 24 |
-| id-collision | 2 |
-| page-shared | 2 |
-| reprint | 2 |
-| same-incipit-elsewhere | 3 |
+| Reason | Entries | Keys |
+|---|---|---|
+| class-mismatch | 24 | `ASS:13:385`, `ASS:14:145`, `ASS:18:305`, `ASS:19:513`, `ASS:20:217`, `ASS:20:257`, `ASS:20:369`, `ASS:21:258`, `ASS:21:3`, `ASS:21:513`, `ASS:24:3`, `ASS:24:65`, `ASS:24:741`, `ASS:25:3`, `ASS:25:716`, `ASS:26:199`, `ASS:26:648`, `ASS:27:3`, `ASS:27:387`, `ASS:27:583`, `ASS:27:705`, `ASS:28:641`, `ASS:29:664`, `ASS:31:146` |
+| id-collision | 2 | `ASS:32:757`, `ASS:33:404` |
+| page-shared | 2 | `ASS:34:636`, `ASS:34:636` |
+| reprint | 2 | `ASS:23:206`, `ASS:30:39` |
+| same-incipit-elsewhere | 3 | `ASS:17:175`, `ASS:20:559`, `ASS:30:280` |
+| **total** | **33** | |
 
 **65 documents were created** from the entries no shelf record carries (ASS-born documents spec §6); the rest are held, each for the reason above.
+
+### 3.4 Created (ASS-born documents)
+
+65 documents carry an ASS shelf (`source.shelf` `ass/{year}`) in these volumes, 0 of them with an incipit an `ASS_INCIPITS` row quotes (marked †; the rest are the first two words of the opening). Read from `data/documents/`.
+
+| Document | Incipit | Reference | Genre | Characteristics | Opening |
+|---|---|---|---|---|---|
+| `mag:leo-xiii/acceptae-nuper-1880` | Acceptae nuper | ASS 13 (1880) 154 | apostolic-letter | in-forma-brevis | *Acceptae nuper a Nobis nomine dilecti filii Ioannis* |
+| `mag:leo-xiii/actum-praeclare-1903` | Actum praeclare | ASS 35 (1902) 584 | papal-bull | apostolic-constitution | *Actum praeclare a divina Providentia cum Cubana insula* |
+| `mag:leo-xiii/admotae-nobis-1903` | Admotae Nobis | ASS 35 (1902) 582 | apostolic-letter | in-forma-brevis | *Admotae Nobis preces nomine dilecti filii Aloisii Palliola* |
+| `mag:leo-xiii/aegritudini-animi-1895` | Aegritudini animi | ASS 28 (1895) 312 | apostolic-letter | in-forma-brevis | *Aegritudini animi Nostri ex tot tantisque Ecclesiae acerbitatibus* |
+| `mag:leo-xiii/apostolatus-officium-1880` | Apostolatus officium | ASS 13 (1880) 337 | apostolic-letter | in-forma-brevis | *Apostolatus officium, meritis licet imparibus, Nobis ex alto commissum,* |
+| `mag:leo-xiii/apostolicis-operariis-1894` | Apostolicis operariis | ASS 27 (1894) 75 | apostolic-letter | in-forma-brevis | *Apostolicis operariis, quos Evangelicus Dominus ad vineam suam* |
+| `mag:leo-xiii/auspicato-contigit-1901` | Auspicato contigit | ASS 35 (1902) 38 | apostolic-letter | in-forma-brevis | *Auspicato contigit ut Christianorum hominum pietas in SSmum* |
+| `mag:leo-xiii/benevolentiae-caritas-1882` | Benevolentiae caritas | ASS 15 (1882) 97 | letter | — | *Benevolentiae caritas, qua Hibernos complectimur, et cuius augere* |
+| `mag:leo-xiii/christianae-reipublicae-1897` | Christianae reipublicae | ASS 30 (1897) 563 | apostolic-letter | motu-proprio | *Christianae reipublicae tam late fusa tamque operosa administratio* |
+| `mag:leo-xiii/commotum-nuper-1885` | Commotum nuper | ASS 17 (1884) 417 | letter | — | *Commotum nuper bellum in quibusdam Imperii Tui regionibus* |
+| `mag:leo-xiii/communis-gratulationis-1894` | Communis gratulationis | ASS 26 (1893) 439 | letter | — | *Communis gratulationis testis eademque laeta faustitatis nuncia, epistola* |
+| `mag:leo-xiii/cum-multa-1885` | Cum multa | ASS 18 (1885) 45 | apostolic-letter | in-forma-brevis | *Cum multa Jesus Christus humano generi praecepta tradidit,* |
+| `mag:leo-xiii/cum-sicut-1903-02-09` | Cum sicut | ASS 35 (1902) 578 | apostolic-letter | in-forma-brevis | *Cum, sicut ad Nos relatum, in Parochiali Ecclesia* |
+| `mag:leo-xiii/cum-sicuti-1881` | Cum sicuti | ASS 13 (1880) 565 | apostolic-letter | in-forma-brevis | *Cum, sicuti relatum est Nobis, cura pii Catholicorum* |
+| `mag:leo-xiii/cum-sicuti-1893` | Cum sicuti | ASS 33 (1900) 212 | apostolic-letter | in-forma-brevis | *Cum, sicuti accepimus, pia Christifidelium Confraternitas sub titulo* |
+| `mag:leo-xiii/deus-omnipotens-1884` | Deus Omnipotens | ASS 17 (1884) 262 | apostolic-letter | — | *Deus Omnipotens, qui mirabilis est in Sanctis suis, providentissime* |
+| `mag:leo-xiii/die-trigesimo-1897` | Die trigesimo | ASS 29 (1896) 636 | apostolic-letter | in-forma-brevis | *Die trigesimo proximi mensis Maii, exeunte feliciter anno* |
+| `mag:leo-xiii/dilectus-filius-1901` | Dilectus Filius | ASS 34 (1901) 634 | apostolic-letter | in-forma-brevis | *Dilectus Filius Noster Georgius S. R. E. Presbyter* |
+| `mag:leo-xiii/dum-infidelium-1902` | Dum infidelium | ASS 35 (1902) 562 | apostolic-letter | in-forma-brevis | *Dum infidelium furor catholicos Principes et populos continuis* |
+| `mag:leo-xiii/dum-nobis-1902` | Dum Nobis | ASS 35 (1902) 577 | apostolic-letter | in-forma-brevis | *Dum Nobis nihil sit antiquius, quam ut fideles* |
+| `mag:leo-xiii/epistolam-tuam-1881` | Epistolam tuam | ASS 13 (1880) 248 | letter | — | *Epistolam tuam, quam Nobis cum Romae esses coram* |
+| `mag:leo-xiii/ex-hac-1881` | Ex hac | ASS 14 (1881) 97 | apostolic-letter | — | *Ex hac augusta Principis Apostolorum Cathedra, in qua Deo* |
+| `mag:leo-xiii/gratam-scito-1889` | Gratam scito | ASS 21 (1888) 520 | letter | — | *Gratam scito Nobis epistolam tuam fuisse. In ea* |
+| `mag:leo-xiii/gratissimae-extiterunt-1885` | Gratissimae extiterunt | ASS 18 (1885) 262 | letter | — | *Gratissimae extiterunt Nobis litterae a Vobis datae, nec* |
+| `mag:leo-xiii/gratulamur-vobis-1880` | Gratulamur vobis | ASS 13 (1880) 529 | letter | — | *Gratulamur vobis, venerabilis frater et dilecti filii, quod cum* |
+| `mag:leo-xiii/hac-in-1883` | Hac in | ASS 15 (1882) 449 | apostolic-letter | in-forma-brevis | *Hac in adversitate temporum, dum tot tamque scelera videt* |
+| `mag:leo-xiii/humanae-salutis-1886` | Humanae salutis | ASS 19 (1886) 176 | apostolic-letter | — | *Humanae salutis auctor Iesus Christus, cum nos sanguine suo* |
+| `mag:leo-xiii/in-perdifficili-1882` | In perdifficili | ASS 15 (1882) 193 | apostolic-letter | motu-proprio | *In perdifficili aerumnisque plena, quae facta est* |
+| `mag:leo-xiii/in-suprema-1882` | In suprema | ASS 14 (1881) 529 | apostolic-letter | — | *In suprema rei christianae procuratione,* |
+| `mag:leo-xiii/incorruptae-fidei-1883` | Incorruptae fidei | ASS 15 (1882) 451 | letter | — | *Incorruptae fidei et egregiae in Nos voluntatis vestrae* |
+| `mag:leo-xiii/inter-subsidia-1900` | Inter subsidia | ASS 32 (1899) 700 | apostolic-letter | in-forma-brevis | *Inter subsidia religionis, quae Venerabiles Fratres Americae Latinae* |
+| `mag:leo-xiii/iucundo-animum-1898` | Iucundo animum | ASS 30 (1897) 478 | apostolic-letter | in-forma-brevis | *Iucundo animum Nostrum sensu perfuderunt, Nostrisque plane responderunt* |
+| `mag:leo-xiii/litteras-legentes-1884` | Litteras legentes | ASS 17 (1884) 260 | letter | — | *Litteras legentes a Te datas nobilissimis tui obsequii* |
+| `mag:leo-xiii/neminem-fugit-1892` | Neminem fugit | ASS 25 (1892) 8 | apostolic-letter | in-forma-brevis | *Neminem fugit rei privatae et publicae faustitatem a domestica* |
+| `mag:leo-xiii/non-sine-1880` | Non sine | ASS 13 (1880) 338 | letter | — | *Non sine magna animi Nostri iucunditate, Dilecte Fili,* |
+| `mag:leo-xiii/nullo-unquam-1882` | Nullo unquam | ASS 15 (1882) 54 | apostolic-letter | in-forma-brevis | *Nullo unquam tempore Romani Pontifices Antecessores Nostri praetermiserunt* |
+| `mag:leo-xiii/oblatis-nobis-1902-03-13` | Oblatis Nobis | ASS 35 (1902) 39 | apostolic-letter | in-forma-brevis | *Oblatis Nobis precibus annuentes a dilecto filio Petro* |
+| `mag:leo-xiii/oblatis-nobis-1902-03-22` | Oblatis Nobis | ASS 35 (1902) 40 | apostolic-letter | in-forma-brevis | *Oblatis Nobis precibus annuentes a dilecto filio Paulo* |
+| `mag:leo-xiii/omnium-sane-1903` | Omnium sane | ASS 35 (1902) 580 | apostolic-letter | in-forma-brevis | *Omnium sane templorum quae bo. me. Ioannes Bosco* |
+| `mag:leo-xiii/pastoralis-muneris-1893` | Pastoralis muneris | ASS 26 (1893) 168 | apostolic-letter | in-forma-brevis | *Pastoralis muneris officio admoniti Romani Pontifices in religiosas* |
+| `mag:leo-xiii/pias-fidelium-1897` | Pias fidelium | ASS 29 (1896) 753 | apostolic-letter | in-forma-brevis | *Pias fidelium Sodalitates, quae ad divini nominis gloriam peculiari* |
+| `mag:leo-xiii/plane-quidem-1885` | Plane quidem | ASS 17 (1884) 513 | letter | — | *Plane quidem intelligis, quod saepe Nos et non* |
+| `mag:leo-xiii/praeclara-inter-1890` | Praeclara inter | ASS 23 (1890) 513 | apostolic-letter | — | *Praeclara inter monumenta, quae maiorum pietas in Italia* |
+| `mag:leo-xiii/qua-ex-1892` | Qua ex | ASS 27 (1894) 58 | apostolic-letter | in-forma-brevis | *Qua ex singulari Divinae Providentiae consilio totius catholici* |
+| `mag:leo-xiii/quae-mari-1902` | Quae mari | ASS 35 (1902) 268 | apostolic-letter | in-forma-brevis | *Quae, mari sinico oceanoque pacifico circumfusae, latissime patent* |
+| `mag:leo-xiii/quemadmodum-christiana-1889` | Quemadmodum Christiana | ASS 22 (1889) 257 | apostolic-letter | in-forma-brevis | *Quemadmodum Christiana religio ab ipsa origine innumerorum martyrum* |
+| `mag:leo-xiii/quo-expeditius-1880` | Quo expeditius | ASS 13 (1880) 433 | apostolic-letter | in-forma-brevis | *Quo expeditius in nonnullis negotiis ad Ecclesiae utilitatem* |
+| `mag:leo-xiii/quo-universi-1882` | Quo universi | ASS 15 (1882) 49 | apostolic-letter | in-forma-brevis | *Quo universi utriusque sexus fideles in tertium s.* |
+| `mag:leo-xiii/quod-singulari-1888` | Quod singulari | ASS 21 (1888) 65 | apostolic-letter | in-forma-brevis | *Quod singulari Dei concessu et munere adeo provecti sunt* |
+| `mag:leo-xiii/quod-universa-1885` | Quod universa | ASS 18 (1885) 307 | letter | — | *Quod universa Seraphici Doctoris opera de integro edenda* |
+| `mag:leo-xiii/quum-nuper-1892` | Quum nuper | ASS 25 (1892) 15 | apostolic-letter | in-forma-brevis | *Quum nuper Nobis obtigisset, ut nova Statuta Consociationis* |
+| `mag:leo-xiii/quum-sicuti-1899` | Quum sicuti | ASS 33 (1900) 401 | apostolic-letter | in-forma-brevis | *Quum, sicuti Nobis relatum est, a quodam Sacerdote* |
+| `mag:leo-xiii/redditum-fuit-1884` | Redditum fuit | ASS 16 (1883) 465 | apostolic-letter | in-forma-brevis | *Redditum fuit Nobis a Ven. Fratre Nostro Iohanne* |
+| `mag:leo-xiii/religiosus-ordo-1890` | Religiosus Ordo | ASS 23 (1890) 427 | apostolic-letter | — | *Religiosus Ordo Benedicti Patris de rationibus Ecclesiae reique* |
+| `mag:leo-xiii/romanorum-pontificum-1894` | Romanorum Pontificum | ASS 33 (1900) 213 | apostolic-letter | in-forma-brevis | *Romanorum Pontificum praedecessorum Nostrorum vestigiis inhaerentes, pias fidelium* |
+| `mag:leo-xiii/romanorum-pontificum-1896` | Romanorum Pontificum | ASS 28 (1895) 683 | apostolic-letter | in-forma-brevis | *Romanorum Pontificum Praedecessorum Nostrorum vestigiis insistentes, qui iugiter* |
+| `mag:leo-xiii/romanorum-pontificum-1903` | Romanorum Pontificum | ASS 35 (1902) 661 | apostolic-letter | in-forma-brevis | *Romanorum Pontificum Decessorum Nostrorum vestigiis insistentes templa* |
+| `mag:leo-xiii/sacris-aedibus-1903` | Sacris aedibus | ASS 35 (1902) 659 | apostolic-letter | in-forma-brevis | *Sacris aedibus Deo in honorem Deiparae Virginis dicatis, quae* |
+| `mag:leo-xiii/singulare-praesidium-1882` | Singulare praesidium | ASS 14 (1881) 481 | apostolic-letter | in-forma-brevis | *Singulare praesidium et decus semper Ecclesia catholica sibi* |
+| `mag:leo-xiii/suavi-quodam-1897` | Suavi quodam | ASS 30 (1897) 282 | apostolic-letter | in-forma-brevis | *Suavi quodam iucunditatis sensu animum Nostrum perfundit nuntius* |
+| `mag:leo-xiii/supplices-ad-1902` | Supplices ad | ASS 35 (1902) 41 | apostolic-letter | in-forma-brevis | *Supplices ad Nos adhibuit preces Venerabilis Frater Guilelmus* |
+| `mag:leo-xiii/totum-mundum-1893` | Totum mundum | ASS 26 (1893) 79 | apostolic-letter | in-forma-brevis | *Totum mundum martyribus plenum Magnus sanctaeque memoriae Praedecessor* |
+| `mag:leo-xiii/ut-mysticam-1891` | Ut mysticam | ASS 23 (1890) 522 | apostolic-letter | motu-proprio | *Ut mysticam Sponsam Christi, qui lux vera est,* |
+| `mag:leo-xiii/validis-firmisque-1886` | Validis firmisque | ASS 19 (1886) 51 | apostolic-letter | in-forma-brevis | *Validis firmisque doctrinae praesidiis Cleri institutioni iuvandae, inclitus* |
+| `mag:leo-xiii/vicariam-potestatem-1890` | Vicariam potestatem | ASS 22 (1889) 458 | apostolic-letter | in-forma-brevis | *Vicariam potestatem Eius in terris gerentes, qui via,* |
+
+By genre: apostolic-letter 52, letter 12, papal-bull 1.
+
+### 3.5 Reclassified (#66's rulings, `ASS_BRIEF_FORM`)
+
+10 matched shelf records became `apostolic-letter` + `in-forma-brevis` by #66's rulings (`ASS_BRIEF_FORM`, applied after the join), whatever the volume's class heading. The genre after is read from `data/documents/`.
+
+| Key | Document | Genre before → after | Evidence | Line |
+|---|---|---|---|---|
+| ASS:20:419 | `mag:leo-xiii/vicario-sulla-terra-1887` | letter → apostolic-letter + in-forma-brevis | ring | *Dat. Romae ad S. Petri sub annulo Piscatoris die 26 Decembris anno 1887 Pontificatus nostri X.* |
+| ASS:21:577 | `mag:leo-xiii/libentes-intelleximus-1889` | letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub Annulo Piscatoris die 19 Aprilis Anno 1889, Pontificatus Nostri duodecimo.* |
+| ASS:24:264 | `mag:leo-xiii/sapienter-olim-1891` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die xxx Novembris an. MDGGGXCI, Pontificatus Nostri decimoquarto.* |
+| ASS:26:449 | `mag:leo-xiii/illud-est-1894` | letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub Annulo Piscatoris die xxix Ianuarii MDCCCXCIV. Pontificatus Nostri Anno Decimosexto.* |
+| ASS:28:204 | `mag:leo-xiii/universis-christi-1895` | letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum sub annulo Piscatoris die xxiv Septembris MDCCCXCV, Pontificatus Nostri anno decimo octavo.* |
+| ASS:33:286 | `mag:leo-xiii/rei-catholicae-1900` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum, sub anulo Piscatoris, die 20 octobris anno 1900, Pontificatus Nostri vicesimo tertio.* |
+| ASS:34:193 | `mag:leo-xiii/parta-humano-generi-1901` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud Sanctum Petrum sub annulo Piscatoris, die 8 Sept. 1901, Pontificatus Nostri anno vicesimo quarto. A. CARD. MACCHI.* |
+| ASS:34:196 | `mag:leo-xiii/slavorum-gentem-1901` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub annulo Piscatoris, die 1 Augusti 1901, Pontificatus Nostri anno vicesimo quarto.* |
+| ASS:35:234 | `mag:leo-xiii/vigilantiae-studiique-1902` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die 30 Octobris anno 1902, Pontificatus Nostri vicesimo quinto.* |
+| ASS:35:385 | `mag:leo-xiii/non-mediocri-1902` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die XXX Iulii MDCCCCII, Pontificatus Nostri Anno xxv.* |
 
 ## 4. The references written
 

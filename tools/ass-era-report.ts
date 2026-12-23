@@ -21,6 +21,7 @@ import { ACTA_SOURCES, loadActaIndexes, withinNoHeadingSpan } from './src/acta/j
 import { matchActa, POPE_ISSUERS } from './src/acta/match.js';
 import { createFromActa, isActaShelf } from './src/acta/create.js';
 import { asFiled } from './src/acta/ass-rulings.js';
+import { assBorn, createdSection, heldSection, reclassifiedSection } from './src/acta/ass-born-report.js';
 import { ACTA_CATEGORIES } from './src/acta/categories.js';
 import { ASS_READINGS, ACTA_MATCH_OVERRIDES, ASS_PAGE_OFFSETS } from './src/acta/curation.js';
 import { POPES } from './src/mappings/pontiffs.js';
@@ -387,18 +388,14 @@ for (const u of result.unmatched) {
   p(`| ${cite(e)} | ${md(e.category)} | ${e.date} | *${md(e.opening ?? '')}* | ${u.sameDate.length === 0 ? '—' : u.sameDate.map((c) => `\`${c.id}\``).join(', ')} |`);
 }
 p();
-p('### 3.3 Held, by reason');
-p();
-const heldBy = new Map<string, number>();
-for (const h of creation.held) heldBy.set(h.reason, (heldBy.get(h.reason) ?? 0) + 1);
-p('| Reason | Entries |');
-p('|---|---|');
-for (const [r, n] of [...heldBy].sort()) p(`| ${r} | ${n} |`);
-p();
+const inRange = (v: number) => v >= from && v <= to;
+for (const l of heldSection('### 3.3 Held, by reason', creation.held)) p(l);
 p(creation.created.length === 0
   ? `**0 documents were created**, as the spec intends: the ASS joins, it does not harvest.`
   : `**${creation.created.length} documents were created** from the entries no shelf record carries (ASS-born documents spec §6); the rest are held, each for the reason above.`);
 p();
+for (const l of createdSection('### 3.4 Created (ASS-born documents)', assBorn(allDocs, inRange), entries)) p(l);
+for (const l of reclassifiedSection('### 3.5 Reclassified (#66\'s rulings, `ASS_BRIEF_FORM`)', allDocs, entries, inRange)) p(l);
 
 p('## 4. The references written');
 p();

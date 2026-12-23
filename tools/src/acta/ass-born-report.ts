@@ -1,0 +1,81 @@
+/**
+ * The report sections the ASS-born documents add (ASS-born documents spec §6.2, §6.3), shared
+ * by tools/ass-era-report.ts and tools/ass-volumes-report.ts so that the two print one shape:
+ *
+ *  - *Created*: the documents the ASS minted, read from data/documents (never re-derived),
+ *    each with the entry that opens it.
+ *  - *Held*: what did not mint, by reason, with the keys.
+ *  - *Reclassified*: one row per ASS_BRIEF_FORM row, with the genre before and after and the
+ *    evidence that fired.
+ *
+ * The reports' joins keep excluding every Acta-born record (isActaShelf); these sections read
+ * the ASS-born records separately and so do not disturb the join's figures.
+ */
+import { isAssShelf } from './create.js';
+import type { ActaHoldRow } from './create.js';
+import { assIncipit } from './ass-incipit.js';
+import { briefEvidence, firedLine } from './ass-rulings.js';
+import { ASS_BRIEF_FORM, overrideKey } from './curation.js';
+import type { AssEntry } from './ass.js';
+import type { DocumentRecord } from '../types.js';
+
+const md = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' / ').replace(/\s+/g, ' ');
+const key = (e: { series: string; volume: number; page: number }) => overrideKey(e);
+
+/** The ASS-born documents of the given volumes, in id order. */
+export function assBorn(allDocs: readonly DocumentRecord[], inRange: (volume: number) => boolean): DocumentRecord[] {
+  return allDocs
+    .filter((d) => isAssShelf(d.source?.shelf) && d.acta?.series === 'ASS' && inRange(d.acta.volume))
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+/** The *Created* section (a level-3 heading `heading`). */
+export function createdSection(heading: string, born: readonly DocumentRecord[], entries: readonly AssEntry[]): string[] {
+  const out: string[] = [heading, ''];
+  const byKey = new Map(entries.map((e) => [key(e), e]));
+  const curatedN = born.filter((d) => {
+    const e = byKey.get(key(d.acta!));
+    return e !== undefined && assIncipit(e)?.curated === true;
+  }).length;
+  out.push(`${born.length} documents carry an ASS shelf (\`source.shelf\` \`ass/{year}\`) in these volumes, ${curatedN} of them with an incipit an \`ASS_INCIPITS\` row quotes (marked †; the rest are the first two words of the opening). Read from \`data/documents/\`.`, '');
+  if (born.length === 0) { out.push('None.', ''); return out; }
+  out.push('| Document | Incipit | Reference | Genre | Characteristics | Opening |', '|---|---|---|---|---|---|');
+  for (const d of born) {
+    const a = d.acta!;
+    const e = byKey.get(key(a));
+    const curated = e !== undefined && assIncipit(e)?.curated === true;
+    out.push(`| \`${d.id}\` | ${md(d.incipit ?? '—')}${curated ? ' †' : ''} | ASS ${a.volume} (${a.year}) ${a.page} | ${d.genre ?? '—'} | ${(d.characteristics ?? []).join(', ') || '—'} | ${e === undefined ? '—' : `*${md(e.opening)}*`} |`);
+  }
+  out.push('');
+  const byGenre = new Map<string, number>();
+  for (const d of born) byGenre.set(d.genre ?? 'none', (byGenre.get(d.genre ?? 'none') ?? 0) + 1);
+  out.push(`By genre: ${[...byGenre].sort().map(([g, n]) => `${g} ${n}`).join(', ')}.`, '');
+  return out;
+}
+
+/** The *Held* table: count by reason, with the keys of the entries held. */
+export function heldSection(heading: string, held: readonly ActaHoldRow[]): string[] {
+  const by = new Map<string, string[]>();
+  for (const h of held) by.set(h.reason, [...(by.get(h.reason) ?? []), key(h.entry as AssEntry)]);
+  const out: string[] = [heading, '', '| Reason | Entries | Keys |', '|---|---|---|'];
+  for (const [r, ks] of [...by].sort()) out.push(`| ${r} | ${ks.length} | ${ks.sort().map((k) => `\`${k}\``).join(', ')} |`);
+  out.push(`| **total** | **${held.length}** | |`, '');
+  return out;
+}
+
+/** The *Reclassified* section: the rows of ASS_BRIEF_FORM keyed inside the volumes, read against the data. */
+export function reclassifiedSection(heading: string, allDocs: readonly DocumentRecord[], entries: readonly AssEntry[], inRange: (volume: number) => boolean): string[] {
+  const rows = Object.entries(ASS_BRIEF_FORM).filter(([k]) => inRange(Number(k.split(':')[1])));
+  const out: string[] = [heading, ''];
+  if (rows.length === 0) { out.push('None.', ''); return out; }
+  out.push(`${rows.length} matched shelf record${rows.length === 1 ? '' : 's'} became \`apostolic-letter\` + \`in-forma-brevis\` by #66's rulings (\`ASS_BRIEF_FORM\`, applied after the join), whatever the volume's class heading. The genre after is read from \`data/documents/\`.`, '');
+  out.push('| Key | Document | Genre before → after | Evidence | Line |', '|---|---|---|---|---|');
+  for (const [k, row] of rows) {
+    const d = allDocs.find((x) => x.id === row.documentId);
+    const e = entries.find((x) => key(x) === k);
+    const after = d === undefined ? '?' : `${d.genre}${(d.characteristics ?? []).includes('in-forma-brevis') ? ' + in-forma-brevis' : ''}`;
+    out.push(`| ${k} | \`${row.documentId}\` | ${row.was} → ${after} | ${e === undefined ? '—' : briefEvidence(e) ?? '—'} | ${e === undefined ? '—' : `*${md(firedLine(e) ?? '')}*`} |`);
+  }
+  out.push('');
+  return out;
+}

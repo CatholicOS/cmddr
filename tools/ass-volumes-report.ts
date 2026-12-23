@@ -16,6 +16,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, applyCuratedReferences, citeRef, loadActaIndexes } from './src/acta/join.js';
 import { matchActa, POPE_ISSUERS, type ActaCandidate, type ActaUnmatched } from './src/acta/match.js';
 import { createFromActa, isActaShelf } from './src/acta/create.js';
+import { assBorn, createdSection, heldSection, reclassifiedSection } from './src/acta/ass-born-report.js';
 import { categoryForHeading } from './src/acta/categories.js';
 import { ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_READINGS, ASS_PAGE_OFFSETS } from './src/acta/curation.js';
 import type { AssScan, AssEntry } from './src/acta/ass.js';
@@ -508,11 +509,10 @@ for (const sp of result.sharedPages) p(`- page ${sp.page} cited by ${sp.matches.
 p();
 p('## 4. Held by the creator');
 p();
-const byReason = new Map<string, number>();
-for (const h of creation.held) byReason.set(h.reason, (byReason.get(h.reason) ?? 0) + 1);
-p('| Reason | Entries |'); p('|---|---|');
-for (const [r, n] of [...byReason].sort()) p(`| ${r} | ${n} |`);
-p(); p(`Created: ${creation.created.length} (phase 2c-i created none; the ASS-born documents are 2c-iii's, spec §6).`); p();
+for (const l of heldSection('### 4.1 Held, by reason', creation.held)) p(l);
+const inSample = (v: number) => SAMPLE_VOLUMES.includes(v);
+for (const l of createdSection('### 4.2 Created (ASS-born documents)', assBorn(allDocs, inSample), entries)) p(l);
+for (const l of reclassifiedSection('### 4.3 Reclassified (#66\'s rulings, `ASS_BRIEF_FORM`)', allDocs, entries, inSample)) p(l);
 p('## 5. Shelf documents of the volume years with no reference (the reverse gap)');
 p();
 for (const s of sources) {

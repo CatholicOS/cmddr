@@ -236,14 +236,78 @@ Of the 57 rows, 0 are answered by a curated reading at the same page (§5.1).
 
 ### 3.3 Held, by reason
 
-| Reason | Entries |
-|---|---|
-| class-mismatch | 1 |
-| incipit-suspect | 1 |
-| possible-identity | 1 |
-| same-incipit-elsewhere | 7 |
+| Reason | Entries | Keys |
+|---|---|---|
+| class-mismatch | 1 | `ASS:36:535` |
+| incipit-suspect | 1 | `ASS:37:369` |
+| possible-identity | 1 | `ASS:36:347` |
+| same-incipit-elsewhere | 7 | `ASS:36:12`, `ASS:38:131`, `ASS:38:140`, `ASS:39:137`, `ASS:39:529`, `ASS:39:531`, `ASS:40:19` |
+| **total** | **10** | |
 
 **44 documents were created** from the entries no shelf record carries (ASS-born documents spec §6); the rest are held, each for the reason above.
+
+### 3.4 Created (ASS-born documents)
+
+44 documents carry an ASS shelf (`source.shelf` `ass/{year}`) in these volumes, 0 of them with an incipit an `ASS_INCIPITS` row quotes (marked †; the rest are the first two words of the opening). Read from `data/documents/`.
+
+| Document | Incipit | Reference | Genre | Characteristics | Opening |
+|---|---|---|---|---|---|
+| `mag:leo-xiii/aedes-deo-1903` | Aedes Deo | ASS 36 (1903) 401 | apostolic-letter | in-forma-brevis | *Aedes Deo Sacras, arte non minus quam cultu* |
+| `mag:leo-xiii/cum-sicut-1903-02-16` | Cum sicut | ASS 36 (1903) 14 | apostolic-letter | in-forma-brevis | *Cum sicut accepimus in parochiali ecclesia loci dicti* |
+| `mag:leo-xiii/cum-sicuti-1903` | Cum sicuti | ASS 36 (1903) 16 | apostolic-letter | in-forma-brevis | *Cum sicuti accepimus in ecclesia S. Vincentii, martyris* |
+| `mag:leo-xiii/opera-non-1903` | Opera non | ASS 36 (1903) 15 | apostolic-letter | in-forma-brevis | *Opera non minus cultu quam arte insignia quaeque* |
+| `mag:leo-xiii/quod-iam-1895` | Quod iam | ASS 36 (1903) 471 | apostolic-letter | in-forma-brevis | *Quod iam inde ab initio Nostri Pontificatus Nos* |
+| `mag:leo-xiii/singulare-studium-1902` | Singulare studium | ASS 36 (1903) 198 | apostolic-letter | in-forma-brevis | *Singulare studium ac paterna charitas, qua catholicam Brasiliensem* |
+| `mag:leo-xiii/vetustis-sacris-1902` | Vetustis sacris | ASS 36 (1903) 400 | apostolic-letter | in-forma-brevis | *Vetustis sacris aedibus Deo in honorem Deiparae Virginis* |
+| `mag:pius-x/ad-apostolicae-1904` | Ad Apostolicae | ASS 37 (1904) 13 | apostolic-letter | in-forma-brevis | *Ad Apostolicae Sedis fastigium divinae dementiae munere erecti,* |
+| `mag:pius-x/africam-terram-1904` | Africam terram | ASS 38 (1905) 197 | apostolic-letter | in-forma-brevis | *Africam, terram triumphis divitem, iam veteres terrarum orbis* |
+| `mag:pius-x/benigne-annuentes-1904` | Benigne annuentes | ASS 37 (1904) 16 | apostolic-letter | in-forma-brevis | *Benigne annuentes oblatis Nobis piis precibus a dilecto* |
+| `mag:pius-x/cum-nobis-1903` | Cum Nobis | ASS 36 (1903) 594 | apostolic-letter | in-forma-brevis | *Cum Nobis nihil antiquius sit quam ut viri* |
+| `mag:pius-x/cum-nobis-1905` | Cum Nobis | ASS 40 (1907) 395 | apostolic-letter | in-forma-brevis | *Cum Nobis nihil antiquius sit, quam ut catholicum* |
+| `mag:pius-x/cum-sicuti-1905` | Cum sicuti | ASS 40 (1907) 455 | apostolic-letter | in-forma-brevis | *Cum, sicuti admotae Nobis ab Archiepiscopo Coloniensi preces* |
+| `mag:pius-x/curavit-exponendum-1904` | Curavit exponendum | ASS 36 (1903) 552 | apostolic-letter | in-forma-brevis | *Curavit exponendum Nobis Venerabilis Frater Iosephus Episcopus Andegavensis,* |
+| `mag:pius-x/de-fortissimis-1904` | De fortissimis | ASS 39 (1906) 145 | apostolic-letter | in-forma-brevis | *De fortissimis Hieromartyribus verba facturis obversantur Nobis animo* |
+| `mag:pius-x/de-more-1906` | De more | ASS 39 (1906) 584 | apostolic-letter | in-forma-brevis | *De more Romanorum Pontificum Decessorum Nostrorum ecclesiasticos viros* |
+| `mag:pius-x/divinae-semper-1904` | Divinae semper | ASS 38 (1905) 133 | apostolic-letter | in-forma-brevis | *Divinae semper fuit Providentiae consilium, ut in Ecclesia* |
+| `mag:pius-x/doctoris-seraphici-1904` | Doctoris Seraphici | ASS 36 (1903) 654 | apostolic-letter | — | *Doctoris Seraphici sapientiam, Ecclesiae Catholicae non minus quam* |
+| `mag:pius-x/euge-serve-1904` | Euge serve | ASS 39 (1906) 263 | apostolic-letter | in-forma-brevis | *Euge serve bone et fidelis quia super pauca* |
+| `mag:pius-x/extat-intra-1903` | Extat intra | ASS 36 (1903) 591 | apostolic-letter | in-forma-brevis | *Extat intra fines Parmensis dioeceseos in oppido, cui* |
+| `mag:pius-x/fra-le-1904` | Fra le | ASS 36 (1903) 578 | apostolic-letter | — | *Fra le tante dimostrazioni di affetto alla Nostra* |
+| `mag:pius-x/martyrum-purpurata-1906` | Martyrum purpurata | ASS 40 (1907) 203 | apostolic-letter | in-forma-brevis | *Martyrum purpurata sanguine vel ab ipsis primordiis Ecclesia* |
+| `mag:pius-x/mentre-ci-1903` | Mentre Ci | ASS 36 (1903) 285 | apostolic-letter | in-forma-brevis | *Mentre Ci accingiamo a restaurare Turnan genere in* |
+| `mag:pius-x/non-paghi-1904` | Non paghi | ASS 36 (1903) 711 | letter | — | *Non paghi di tributare per Noi stessi, siccome* |
+| `mag:pius-x/nullo-sane-1906` | Nullo sane | ASS 40 (1907) 457 | apostolic-letter | in-forma-brevis | *Nullo sane tempore in Ecclesia Domini héroes defuere,* |
+| `mag:pius-x/oblatis-nobis-1904` | Oblatis Nobis | ASS 37 (1904) 11 | apostolic-letter | in-forma-brevis | *Oblatis Nobis precibus a dilecto filio Augustino Veneziani,* |
+| `mag:pius-x/opus-a-1905` | Opus a | ASS 38 (1905) 259 | apostolic-letter | in-forma-brevis | *Opus a Praeservatione Fidei, optimo et peropportuno consilio* |
+| `mag:pius-x/per-similes-1906` | Per similes | ASS 39 (1906) 450 | apostolic-letter | in-forma-brevis | *Per similes Nostras Literas die xx Februarii mensis* |
+| `mag:pius-x/piam-archisodalitatem-1903` | Piam Archisodalitatem | ASS 40 (1907) 394 | apostolic-letter | in-forma-brevis | *Piam Archisodalitatem a nocturna sanctissimi Sacramenti adoratione a* |
+| `mag:pius-x/pietate-nos-1903` | Pietate Nos | ASS 36 (1903) 349 | apostolic-letter | in-forma-brevis | *Pietate Nos studioque adducti, quo beatissimam Dei Matrem* |
+| `mag:pius-x/praeclarum-et-1904` | Praeclarum et | ASS 36 (1903) 710 | letter | — | *Praeclarum et sane grande opus a te nuperrime* |
+| `mag:pius-x/quae-de-1903` | Quae de | ASS 36 (1903) 577 | apostolic-letter | — | *Quae de Washingtoniensis Lycei magni fortuna, minus sane* |
+| `mag:pius-x/quod-ioannes-1906` | Quod Ioannes | ASS 40 (1907) 195 | apostolic-letter | in-forma-brevis | *Quod Ioannes vidit in monte Sion Virginum agmen* |
+| `mag:pius-x/romani-pontifices-1904` | Romani Pontifices | ASS 36 (1903) 659 | apostolic-letter | in-forma-brevis | *Romani Pontifices ad quos, utpote supremum Ecclesiae regimen* |
+| `mag:pius-x/salutare-illud-1904` | Salutare illud | ASS 37 (1904) 634 | apostolic-letter | in-forma-brevis | *Salutare illud praeceptum, quod Redemptor humani generis Christus* |
+| `mag:pius-x/salvator-ac-1906` | Salvator ac | ASS 40 (1907) 325 | apostolic-letter | in-forma-brevis | *Salvator ac D. N. I. Christus, qui infirma mundi eligit,* |
+| `mag:pius-x/scriptio-hebdomadalis-1903` | Scriptio hebdomadalis | ASS 36 (1903) 593 | apostolic-letter | in-forma-brevis | *Scriptio hebdomadalis quam sub titulo Missionum catholicarum sedulo* |
+| `mag:pius-x/singularis-prorsus-1903` | Singularis prorsus | ASS 37 (1904) 7 | apostolic-letter | in-forma-brevis | *Singularis prorsus ac suavis charitatis benevolentiaeque sensus animum* |
+| `mag:pius-x/societatem-caecilianam-1903` | Societatem Caecilianam | ASS 36 (1903) 463 | letter | — | *Societatem Caecilianam iamdudum apud vos ex instituto id* |
+| `mag:pius-x/suffragiis-votisque-1904` | Suffragiis votisque | ASS 36 (1903) 599 | apostolic-letter | in-forma-brevis | *Suffragiis votisque annuentes Ministri Generalis Ordinis Fratrum Minorum,* |
+| `mag:pius-x/supremi-pastoralis-1904` | Supremi pastoralis | ASS 36 (1903) 583 | apostolic-letter | — | *Supremi pastoralis muneris, quo in Christo fungimur, pars* |
+| `mag:pius-x/ut-sacrarum-1904` | Ut sacrarum | ASS 37 (1904) 367 | apostolic-letter | in-forma-brevis | *Ut sacrarum Missionum, quae variis in regionibus divinae* |
+| `mag:pius-x/ut-te-1907` | Ut te | ASS 40 (1907) 193 | letter | — | *Ut te deligeremus, qui Nobis a largitionibus esses,* |
+| `mag:pius-x/valde-gratum-1903` | Valde gratum | ASS 36 (1903) 399 | letter | — | *Valde gratum est quod nunciasti nuper, istic ad* |
+
+By genre: apostolic-letter 39, letter 5.
+
+### 3.5 Reclassified (#66's rulings, `ASS_BRIEF_FORM`)
+
+3 matched shelf records became `apostolic-letter` + `in-forma-brevis` by #66's rulings (`ASS_BRIEF_FORM`, applied after the join), whatever the volume's class heading. The genre after is read from `data/documents/`.
+
+| Key | Document | Genre before → after | Evidence | Line |
+|---|---|---|---|---|
+| ASS:36:530 | `mag:pius-x/scripturae-sanctae-1904` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub annulo Piscatoris die XXIII Februarii, festo S. Petri Damiani, an. MDCGCCIV, Pontificatus Nostri anno primo.* |
+| ASS:36:580 | `mag:pius-x/in-apostolicum-1904` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S, Petrum sub annulo Piscatoris die XXV Martii MDCCCCIV, Pontificatus Nostri anno primo.* |
+| ASS:39:77 | `mag:pius-x/quoniam-in-re-1906` | apostolic-letter → apostolic-letter + in-forma-brevis | ring | *Datum Romae apud S. Petrum sub anulo Piscatoris die xxvii Martii anno MDCCCCVI, Pontificatus Nostri tertio. L. «f* S. A. Card. MACCHI* |
 
 ## 4. The references written
 
