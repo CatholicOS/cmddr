@@ -4321,13 +4321,13 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // pope with the council's approval and which no rule of the scanner reaches: neither
     // page carries a class heading, and neither act carries a dateline of its own, so
     // `findAnchors` raises nothing at all.
-    expect(Object.keys(ASS_READINGS)).toHaveLength(56);
+    expect(Object.keys(ASS_READINGS)).toHaveLength(63);
     const byVolume = new Map<string, number>();
     for (const k of Object.keys(ASS_READINGS)) {
       const v = `ass-${k.split(':')[1]}`;
       byVolume.set(v, (byVolume.get(v) ?? 0) + 1);
     }
-    expect(Object.fromEntries([...byVolume].sort())).toEqual({ 'ass-1': 3, 'ass-2': 4, 'ass-3': 2, 'ass-5': 3, 'ass-6': 2, 'ass-8': 4, 'ass-12': 1, 'ass-14': 2, 'ass-15': 1, 'ass-17': 3, 'ass-19': 1, 'ass-23': 5, 'ass-28': 1, 'ass-29': 4, 'ass-30': 2, 'ass-31': 1, 'ass-32': 1, 'ass-33': 6, 'ass-39': 1, 'ass-41': 9 });
+    expect(Object.fromEntries([...byVolume].sort())).toEqual({ 'ass-1': 3, 'ass-2': 4, 'ass-3': 2, 'ass-5': 3, 'ass-6': 2, 'ass-8': 4, 'ass-12': 1, 'ass-14': 2, 'ass-15': 2, 'ass-17': 3, 'ass-18': 1, 'ass-19': 1, 'ass-20': 2, 'ass-23': 5, 'ass-28': 2, 'ass-29': 4, 'ass-30': 2, 'ass-31': 3, 'ass-32': 1, 'ass-33': 6, 'ass-39': 1, 'ass-41': 9 });
   });
 
   it('writes no reference the era\'s own hazards would falsify: not into a page-offset range, not on Pius IX after his death or in a year his shelf is empty, not on Leo XIII before his election', () => {
