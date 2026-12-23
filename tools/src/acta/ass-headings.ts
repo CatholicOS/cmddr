@@ -335,3 +335,21 @@ export const popeOf = (text: string, year: number): string | null => {
 
 /** Words of a line with the soft hyphens and the `letter-` line breaks joined. */
 export const joinBreaks = (lines: readonly string[]): string => lines.join('\n').replace(/­\s*\n\s*/g, '').replace(/([a-z])-\s*\n\s*([a-z])/gi, '$1$2').replace(/\s+/g, ' ').trim();
+
+const PERPETUITY_RE = /^\s*Ad\s+(?:perpetuam|futur[au]m)\s+rei\s+memoriam\s*[.,:;]?\s*/i;
+/** The greeting that closes an address (`salutem et Apostolicam Benedictionem`, `salute ed Apostolica Benedizione`, `salut et Bénédiction Apostolique`, `salutem et prosperitatem`), after at most twelve words and no full stop. */
+const ADDRESS_GREETING_RE = /^\s*(?:[^\s.]+\s+){0,12}?salut(?:em|e)?\s+(?:et|ed|e)\s+(?:(?:Apostolicam|Apostolica)\s+[Bb]ened\w+|prosperitatem|[Bb]énédiction\s+Apostolique)\.?\s*/i;
+/**
+ * An opening without its salutation formula (2c-iii spec §4.1): a leading perpetuity
+ * clause (`Ad perpetuam / futuram rei memoriam`) or an address closed by the greeting
+ * (`Universis Christifidelibus … salutem et Apostolicam Benedictionem.`) is removed, once;
+ * the rest is returned as it is. A vocative with no greeting after it is the text, and stays.
+ */
+export function stripFormula(opening: string): string {
+  const text = opening.replace(/\s+/g, ' ');
+  for (const re of [PERPETUITY_RE, ADDRESS_GREETING_RE]) {
+    const m = text.match(re);
+    if (m) return text.slice(m[0].length);
+  }
+  return opening;
+}

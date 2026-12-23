@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
+import { stripFormula } from '../src/acta/ass-headings.js';
 import { assDate, findAnchors, headerAgreesASS, scanVolume } from '../src/acta/ass.js';
 import { headerAgrees } from '../src/acta/recover.js';
 import { ACTA_SOURCES } from '../src/acta/join.js';
@@ -426,10 +427,10 @@ describe('the first curation round: the heading shapes the five volumes print', 
     ];
     const { entries, defects } = scanVolume(atPage(12, lines), { volume: 41, year: 1908, yearTo: 1908, lastBodyPage: 12 });
     expect(defects).toEqual([]);
-    // The scanner stops at the greeting's first line, so the opening it records is the
-    // greeting; ASS_READINGS `ASS:41:12` supplies the act's own first words (spec §6).
+    // The greeting is broken before its `salutem`; stripFormula (spec §4.1) skips it once
+    // the opening's lines are joined, so the opening is the act's own first words.
     expect(entries.map((e) => [e.category, e.date, e.opening])).toEqual([[
-      'EPISTOLA', '1905-06-08', 'Augustissime et potentissime Imperator, salutem et prosperitatem.',
+      'EPISTOLA', '1905-06-08', 'Quibus Nos litteris septuagesimum aetatis annum faustum et',
     ]]);
   });
   it('never opens an act on a running head with a trailing page number, whatever the body names (ASS 33 (1900) 201: `LITTERAE 201` over `Benedictus XIII Pontifex Maximus`; ASS 1 (1865) 195: `ALLOCUTIO SS. D. N. PII PAPAE IX. 195`)', () => {
@@ -674,4 +675,30 @@ describe('the entries fixtures are well-formed (runs offline)', () => {
       expect(new Set(pages).size).toBeGreaterThanOrEqual(pages.length - 6);
     });
   }
+});
+
+describe('formula openings are salutations (2c-iii spec §4.1)', () => {
+  it.each([
+    ['Ad perpetuam rei memoriam. Iam alias ab hac', 'Iam alias ab hac'],
+    ['Ad futuram rei memoriam. Cum sicuti', 'Cum sicuti'],
+    ['Universis Christifidelibus praesentes Litteras inspecturis salutem et Apostolicam Benedictionem. Quo frequentius', 'Quo frequentius'],
+    ['Dilecte Fili Noster, Venerabiles Fratres, salutem et Apostolicam Benedictionem. Ex quo', 'Ex quo'],
+    ['Vénérables Frères, très chers Fils, salut et Bénédiction Apostolique. Nous avons', 'Nous avons'],
+    ['Ad futurum rei memoriam. Die trigesimo', 'Die trigesimo'],
+    ['Venerabilis Frater, quas ad Nos', 'Venerabilis Frater, quas ad Nos'],
+    ['Dilectus filius Bonaventura Marrani', 'Dilectus filius Bonaventura Marrani'],
+    ['Nunquam certe fore putavissemus', 'Nunquam certe fore putavissemus'],
+  ])('stripFormula(%j) is %j', (input, out) => {
+    expect(stripFormula(input)).toBe(out);
+  });
+
+  it('no fixture opening begins with a perpetuity clause or Universis Christifidelibus, or carries the greeting in its first eight words', () => {
+    for (const s of ACTA_SOURCES.filter((x) => x.kind === 'ass')) {
+      for (const e of JSON.parse(readFileSync(s.file, 'utf8')).entries) {
+        const first8 = e.opening.split(' ').slice(0, 8).join(' ');
+        expect(e.opening, `${s.key} p. ${e.page}`).not.toMatch(/^(Ad (perpetuam|futuram) rei memoriam|Universis Christifidelibus)/i);
+        expect(first8, `${s.key} p. ${e.page}`).not.toMatch(/salutem et Apostolicam/i);
+      }
+    }
+  });
 });

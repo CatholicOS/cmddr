@@ -27,7 +27,7 @@ import type { SummaCheck } from './summa.js';
 import { ASS_PAGE_OFFSETS, type AssPageOffset } from './curation.js';
 import { assDate } from './ass-dates.js';
 import {
-  HEADING_RE, SALUTATION_RE, ADDRESSEE_RE, GREETING_RE, INLINE_GREETING_RE, ABOVE_FORMULA_RE,
+  HEADING_RE, SALUTATION_RE, ADDRESSEE_RE, GREETING_RE, INLINE_GREETING_RE, stripFormula, ABOVE_FORMULA_RE,
   SIGNED_DATELINE_RE, SIGNATURE_RE, RING_RE,
   isCaps, isOpening, isBreveOpening, breveTitle, popeOf, unaccent, joinBreaks, quotedLines, headingOf, capsAbove, blanksAfter,
 } from './ass-headings.js';
@@ -390,7 +390,11 @@ function readAct(pages: readonly string[], anchor: Anchor, floor: Located | null
   // the guillemets of ASS 1 dropped), from the text after an inline greeting when the
   // greeting shares the line (INLINE_GREETING_RE).
   const openingLines = inline !== null ? [inline, ...hl.slice(j + 1, Math.min(bodyEnd, j + 3))] : hl.slice(j, Math.min(bodyEnd, j + 3));
-  const words = joinBreaks(openingLines).split(' ').filter((w) => /[A-Za-z0-9]/.test(w)).map((w) => w.replace(/^[«»<>]+|[«»<>]+$/g, '')).filter((w) => w !== '');
+  // A formula that runs into the opening (perpetuity clause, greeting-closed address) is a salutation: skipped, from a window long enough for the formula to break across lines (spec §4.1).
+  const formulaLines = inline !== null ? [inline, ...hl.slice(j + 1, Math.min(bodyEnd, j + 6))] : hl.slice(j, Math.min(bodyEnd, j + 6));
+  const plain = joinBreaks(openingLines);
+  const stripped = stripFormula(joinBreaks(formulaLines));
+  const words = (stripped !== joinBreaks(formulaLines).replace(/\s+/g, ' ') ? stripped : plain).split(' ').filter((w) => /[A-Za-z0-9]/.test(w)).map((w) => w.replace(/^[«»<>]+|[«»<>]+$/g, '')).filter((w) => w !== '');
   if (words.length < 3) return { defect: { page: heading.page, reason: 'no-opening', lines: [headingText, ...(salutation ? [salutation] : []), ...openingLines.map((l) => l.trim())] } };
   const opening = words.slice(0, 8).join(' ');
   // 4. The pope, from the block (its line breaks joined: `Pa­ / pae XIII`, ASS 33 (1900) 385), the salutation or the description.
