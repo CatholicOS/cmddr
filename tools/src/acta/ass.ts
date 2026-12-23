@@ -77,14 +77,25 @@ export function subscriptionAfter(lines: readonly string[], from: number): strin
  * and before a blank; else, for a dateline that names no pontificate (the signed one), after
  * its quoted lines. It is not quotedLines' length, which runs on through a signature set
  * under a two-line dateline with no blank between them (CodeRabbit on PR #70).
+ *
+ * When the pontificate's year does not close on that line (`… Pontificatus Nostri` over
+ * `anno vicesimo tertio.`, 75 datelines of the store; CodeRabbit on PR #70, round 2), the
+ * next line is the dateline's too, unless it is blank, a heading, a subscription or the
+ * pope's signature, so that the four lines after the dateline start after the year.
  */
 export function datelineEnd(lines: readonly string[], from: number): number {
   for (let k = from; k < Math.min(lines.length, from + 4); k++) {
     if (k > from && lines[k]!.trim() === '') break;
-    if (PONTIFICATUS_RE.test(joinBreaks(lines.slice(from, k + 1)))) return k + 1;
+    if (!PONTIFICATUS_RE.test(joinBreaks(lines.slice(from, k + 1)))) continue;
+    const next = lines[k + 1];
+    const open = !YEAR_CLOSED_RE.test(lines[k]!.replace(/^.*?(?:Pontificatus\s+[NnÑ]ostri|(?:del|Del)\s+Nostro\s+Pontificato)/, ''));
+    const continues = open && next !== undefined && next.trim() !== '' && !headingOf(next) && !SUBSCRIPTION_RE.test(next) && !SIGNATURE_RE.test(next);
+    return k + (continues ? 2 : 1);
   }
   return from + quotedLines(lines, from).length;
 }
+/** The rest of a `Pontificatus Nostri` line once the year is closed: it ends in a period, a guillemet or a footnote mark (`anno vicesimotertio,» (1)`, ASS 4 (1868) 121). */
+const YEAR_CLOSED_RE = /[.»>]\s*(?:\(\d\))?\s*$/;
 
 export interface AssEntry extends ActaEntry {
   series: 'ASS';

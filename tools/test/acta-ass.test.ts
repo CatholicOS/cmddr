@@ -771,6 +771,12 @@ describe('the subscription (2c-iii spec §4.4): the first line within four after
   it('reads a signature set right under a two-line dateline, with no blank between them (the dateline\'s end is not quotedLines\' length; CodeRabbit, PR #70)', () => {
     expect(scanVolume(withTail(['FRANCISCUS MERCURIALI SS. D. N. a Brev. ad Pr.']), opts).entries[0]!.evidence.subscription).toBe('FRANCISCUS MERCURIALI SS. D. N. a Brev. ad Pr.');
   });
+  it('counts the year of a `Pontificatus Nostri` that ends its line as the dateline\'s, so the four lines start after it (CodeRabbit, PR #70 round 2)', () => {
+    const page = (tail: string[]) => [PAGES[0]!, PAGES[1]!, [...PAGES[2]!.split('\n').slice(0, 2), '         Datum Romae apud S. Petrum die i Novembris An. MDCGCC, Pontificatus Nostri', 'vicesimo tertio.', ...tail].join('\n')];
+    expect(scanVolume(page(['', '', '', 'F. CARD. ASQUINIUS']), opts).entries[0]!.evidence.subscription).toBe('F. CARD. ASQUINIUS');
+    expect(scanVolume(page(['', '', '', '', 'F. CARD. ASQUINIUS']), opts).entries[0]!.evidence.subscription).toBeNull();
+    expect(scanVolume(page(['F. CARD. ASQUINIUS']), opts).entries[0]!.evidence.subscription).toBe('F. CARD. ASQUINIUS');
+  });
   it('is null for an allocution (heading-anchored: no dateline to read from)', () => {
     const page = ['  la', '', '  ALLOCUTIO', '', '  SANCTISSIMI DOMINI NOSTRI LEONIS XIII', '', '  Ingenti sane laetitia suavique animi iucunditate hodie per-', '  fundimur ex conspectu, Card. X.'].join('\n');
     expect(scanVolume([page], { volume: 12, year: 1879, yearTo: 1879, lastBodyPage: 1 }).entries[0]!.evidence.subscription).toBeNull();

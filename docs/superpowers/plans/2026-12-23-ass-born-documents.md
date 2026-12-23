@@ -78,7 +78,9 @@ documents, after the scanner learns the briefs it misses.
      that page), or `unexplained`, with the quoted lines.
   2. **Brief rows of the summa outside the papal part.** Rows whose description starts with
      `Breve`, `Litterae in forma brevis` or `Litterae decretales`, under any heading, with
-     the heading, and whether a scanned entry claims the page.
+     the heading, and whether a scanned entry claims the page. *As built:* rows whose page
+     token is unreadable (`parseSummaUnreadBriefRows`) are counted as *page unresolved*.
+     This holds here and in section 3.
   3. **Saints' acts.** The rows of section 2 and of the papal part that name `beatific`,
      `canoniz` or `decretal`, plus ASS 38–39's *Index alphabeticus* BEATIFICATIONES and
      CANONIZATIONES pages, each claimed or not.
@@ -164,14 +166,23 @@ row and which list none. (As built: ASS 27 (1894) p. 75, *Ioannes de Avila*; ASS
 **Interfaces:**
 - Produces: `AssEvidence.subscription: string | null`. This is the first line, within the
   four after the dateline, that names an office or a cardinal (`/\bCARD\b|\bCard\b|a Brev|a Secretis|Secretari/`),
-  trimmed, or `null`. It is recorded and never interpreted here.
+  trimmed, or `null`. It is recorded and never interpreted here. *As built:* the dateline
+  ends at the line that completes `Pontificatus Nostri`, or the line after it when the year
+  runs on (`datelineEnd`). The search stops at the next act's heading.
 
 - [ ] **Step 1: Write the failing tests**, from the store reading of ASS 8 (`ASS:8:622`,
-  `ASS:8:623`). *As built:* those `ASS_READINGS` rows come with #65, not yet merged, so the
-  tests read the scanned ASS 8 p. 622 entry and synthetic pages:
+  `ASS:8:623`):
   - for 623, `evidence.subscription` is `'F. CARD. ASQUINIUS'`;
   - for 622, it contains `'a Brev. ad Pr.'`;
   - for an act signed by the pope alone, it is `null`.
+
+  *As built:* those `ASS_READINGS` rows come with #65, which is not yet merged, so the tests differ:
+  - the **scanned** ASS 8 p. 622 entry (read from the store) expects `'F. CARD. ASQUINIUS.'`;
+  - the office phrase `'a Brev. ad Pr.'` (with `FRANCISCUS MERCURIALI` joined across the OCR's
+    break) is tested on a **synthetic** page, and so are a cardinal's countersignature, the
+    four-line bound, the next-heading stop and the dateline's end;
+  - the pope-alone `null` is tested on the synthetic encyclical fixture, together with a
+    curated reading's subscription taken from its quoted evidence.
 - [ ] **Step 2:** Run the tests. Expect FAIL.
 - [ ] **Step 3:** Implement. Curated readings (`anchor: 'reading'`) take the subscription
   from their quoted lines when present, and `null` otherwise.
@@ -200,7 +211,9 @@ row and which list none. (As built: ASS 27 (1894) p. 75, *Ioannes de Avila*; ASS
 - [ ] **Step 2:** Run the tests. Expect FAIL.
 - [ ] **Step 3:** Implement, reusing `splitColumns`, `ROW_END_RE` and `normalisePage`.
 - [ ] **Step 4:** Rescan, `npm run check`, then `npm run reports`. Task 1's section 2 now
-  reads from `summa.briefs`. Each unclaimed brief row either gets a curated reading
+  reads from `summa.briefs`. (*As built:* the report calls `parseSummaBriefRows` and
+  `parseSummaUnreadBriefRows` on the summa fixtures directly. `summa.briefs` is the scan's
+  own check, which `scan-ass` prints.) Each unclaimed brief row either gets a curated reading
   (`ASS_READINGS`, quoting the page) or is listed in the report with its reason.
 - [ ] **Step 5:** Commit. Then push the branch, open PR 1 ("Teach the ASS scan the briefs it
   misses (2c-iii, part 1)"), and give the before and after counts of all three report

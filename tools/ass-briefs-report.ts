@@ -145,11 +145,14 @@ const held1 = rings.filter((r) => r.held).length;
 const reasons = new Map<string, number>();
 for (const r of rings.filter((x) => !x.held)) reasons.set(r.reason.replace(/^defect:.*/, 'defect'), (reasons.get(r.reason.replace(/^defect:.*/, 'defect')) ?? 0) + 1);
 const claimed2 = briefRows.filter((r) => claims(r.v, r.page)).length;
+/** Section 2's rows whose page token the OCR leaves unreadable: counted in its total, as page-unresolved (neither claimed nor missed). */
+const unread2 = loaded.flatMap((v) => parseSummaUnreadBriefRows(v.summa).map((r) => ({ v, ...r })));
+const total2 = briefRows.length + unread2.length;
 const claimed3 = saints.filter((r) => claims(r.v, r.page)).length;
 const unresolved3 = saints.filter((r) => r.page === null).length;
 const missed3 = saints.length - claimed3 - unresolved3;
 const saintMark = (r: Saint) => (r.page === null ? 'page unresolved' : claims(r.v, r.page) ? 'yes' : 'no');
-const beatBrief = briefRows.filter((r) => /beatific/i.test(r.description));
+const beatBrief: { v: Loaded; description: string }[] = [...briefRows, ...unread2].filter((r) => /beatific/i.test(r.description));
 const firstBeat = Math.min(...beatBrief.map((r) => r.v.s.volume), 99);
 
 out.push('# The ASS briefs the scan misses', '');
@@ -157,7 +160,7 @@ out.push('A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/act
 out.push('*Claimed* in sections 2 and 3 means only that a scanned entry stands on the row\'s page of its volume; a page that carries several acts may be over-claimed.', '');
 out.push('| Section | Total | Held / claimed | Missed | Page unresolved |', '|---|---:|---:|---:|---:|');
 out.push(`| 1. Ring datelines in the store | ${total1} | ${held1} | ${total1 - held1} | - |`);
-out.push(`| 2. Brief rows of the summa outside the papal part | ${briefRows.length} | ${claimed2} | ${briefRows.length - claimed2} | - |`);
+out.push(`| 2. Brief rows of the summa outside the papal part | ${total2} | ${claimed2} | ${briefRows.length - claimed2} | ${unread2.length} |`);
 out.push(`| 3. Saints' acts (summa rows and Index alphabeticus) | ${saints.length} | ${claimed3} | ${missed3} | ${unresolved3} |`, '');
 
 out.push('## 1. Ring datelines', '');
@@ -176,12 +179,12 @@ for (const r of rings.filter((x) => !x.held)) out.push(`| ${label(r.v.s)} | ${r.
 out.push('');
 
 out.push('## 2. Brief rows of the summa outside the papal part', '');
-out.push(`${briefRows.length} rows of the summae, outside the papal part \`parseSummaPapalPart\` reads, begin \`Breve\`, \`Litterae in forma brevis\` or \`Litterae decretales\`; ${claimed2} stand on a page a scanned entry claims and ${briefRows.length - claimed2} do not. ${beatBrief.length} of them name a beatification.`, '');
+out.push(`${total2} rows of the summae, outside the papal part \`parseSummaPapalPart\` reads, begin \`Breve\`, \`Litterae in forma brevis\` or \`Litterae decretales\`; ${claimed2} stand on a page a scanned entry claims, ${briefRows.length - claimed2} do not, and ${unread2.length} end in a page token the OCR leaves unreadable (page unresolved, listed below). ${beatBrief.length} of them name a beatification.`, '');
 out.push('Read by `parseSummaBriefRows` (`tools/src/acta/summa.ts`). A row\'s heading is the last section heading before it in column-read order (`splitColumns` reads the left column, then the right), so a right-column row can carry the heading of the left column\'s last section: ASS 38 (1905) 417 files its two `EX SECRETARIA BREVIUM` beatification briefs (133, 197) under `EX SACRO CONSISTORIO`.', '');
-const byHeading = new Map<string, BriefRow[]>();
-for (const r of briefRows) byHeading.set(r.heading, [...(byHeading.get(r.heading) ?? []), r]);
-out.push('| Heading | Rows | Claimed |', '|---|---:|---:|');
-for (const [h, rs] of [...byHeading].sort((a, b) => a[0].localeCompare(b[0]))) out.push(`| ${cell(h)} | ${rs.length} | ${rs.filter((r) => claims(r.v, r.page)).length} |`);
+const byHeading = new Map<string, { v: Loaded; heading: string; page: number | null }[]>();
+for (const r of [...briefRows, ...unread2.map((u) => ({ ...u, page: null }))]) byHeading.set(r.heading, [...(byHeading.get(r.heading) ?? []), r]);
+out.push('| Heading | Rows | Claimed | Page unresolved |', '|---|---:|---:|---:|');
+for (const [h, rs] of [...byHeading].sort((a, b) => a[0].localeCompare(b[0]))) out.push(`| ${cell(h)} | ${rs.length} | ${rs.filter((r) => claims(r.v, r.page)).length} | ${rs.filter((r) => r.page === null).length} |`);
 out.push('', '| Volume | Page | Heading | Row | Claimed |', '|---|---:|---|---|---|');
 for (const r of briefRows) out.push(`| ${label(r.v.s)} | ${r.page} | ${cell(r.heading)} | ${cell(clip(r.description))} | ${claims(r.v, r.page) ? 'yes' : 'no'} |`);
 out.push('');
@@ -196,7 +199,6 @@ out.push('### Unclaimed brief rows and what became of each', '', `${unclaimed2.l
 out.push('| Volume | Page | Row | Resolution |', '|---|---:|---|---|');
 for (const r of unclaimed2) out.push(`| ${label(r.v.s)} | ${r.page} | ${cell(clip(r.description, 70))} | ${cell(resolved(r))} |`);
 out.push('');
-const unread2 = loaded.flatMap((v) => parseSummaUnreadBriefRows(v.summa).map((r) => ({ v, ...r })));
 out.push(`### Brief rows whose page the OCR leaves unreadable`, '', `${unread2.length} brief rows end in a page token \`normalisePage\` rejects (\`parseSummaUnreadBriefRows\`); they are closed there, not run into the next row, and listed here. ASS 40's Bonaventura a Barcinone (\`3st5\`, the act opens at p. 325) is curated as \`ASS:40:325\`; ASS 41's Barat (\`7$7\`, p. 757) is a scanned entry's page already.`, '');
 out.push('| Volume | Heading | Row |', '|---|---|---|');
 for (const r of unread2) out.push(`| ${label(r.v.s)} | ${cell(r.heading)} | ${cell(clip(r.description, 90))} |`);

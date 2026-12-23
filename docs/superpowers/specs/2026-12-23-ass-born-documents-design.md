@@ -166,7 +166,7 @@ DECRETALES` gives `papal-bull`. `EPISTOLA`, `LITTERAE` and `LETTERA` give `lette
   the pope's act. It belongs among his `in-forma-brevis` letters: **`apostolic-letter` +
   `in-forma-brevis`**, whatever class heading the volume prints (#66: "belongs among his
   `in-forma-brevis` letters"; invariant 22 allows the characteristic on `apostolic-letter`
-  alone). This needs the subscription, which the scanner does not record yet (§5.2).
+  alone). This needs the subscription, which PR 1 records (`evidence.subscription`, §5.2).
 - **A cardinal's name alone is not ruling 1's evidence.** It is recorded, but nothing reads
   it. The measurement of 2026-12-23 over the store found about 60 cardinals' names in the
   four lines after a `sub annulo Piscatoris` dateline: Macchi (about 26), Merry del Val (9),
@@ -205,7 +205,9 @@ pope's own acts, *sub anulo Piscatoris*, and ASS 41's seven beatification briefs
 - In the **body**, the scanner already anchors on the pope's datelines (`DATUM_RE` +
   `PONTIFICATUS_RE`). The change is to make sure an act under that running head is not
   dropped on the header check (`header-mismatch`). The builder measures which of today's
-  defect rows are such briefs.
+  defect rows are such briefs. *As built:* none is. No ring dateline the scan misses has a
+  `header-mismatch` defect (briefs report, section 1), so the header check is unchanged, and
+  the summa's unclaimed brief rows are answered by curated readings.
 
 ### 5.2 Datelines outside Rome, and the subscription
 
@@ -227,7 +229,11 @@ pope's own acts, *sub anulo Piscatoris*, and ASS 41's seven beatification briefs
 - The scanner records a sixth evidence line: the **subscription**, the first line after
   the dateline that names an office or a cardinal (`F. CARD. ASQUINIUS`, `FRANCISCUS
   MERCURIALI SS. D. N. a Brev. ad Pr.`, `R. Card. MERRY DEL VAL`), or `null`. It is
-  recorded, not interpreted. Ruling 1 reads it in PR 2.
+  recorded, not interpreted. Ruling 1 reads it in PR 2. *As built* (`subscriptionAfter`,
+  `datelineEnd`): the search covers the four lines after the dateline's end, which is the
+  line completing `Pontificatus Nostri`, or the line after it when the year runs on
+  (`… Pontificatus Nostri` / `anno vicesimo tertio.`). It stops at the next act's heading.
+  A curated reading takes the subscription from the countersignature its evidence quotes.
 
 ### 5.3 What PR 1 writes
 
@@ -235,7 +241,10 @@ pope's own acts, *sub anulo Piscatoris*, and ASS 41's seven beatification briefs
   reports`, including the store-reading ASS survey).
 - A **recovery report** (`docs/superpowers/reports/`): per volume, the entries the extended
   scan adds, by class and by reason (briefs part, non-Rome dateline), with the quoted
-  lines. It also lists summa rows still unclaimed.
+  lines. It also lists summa rows still unclaimed. *As built:* this is the briefs-gap report,
+  `2026-12-23-ass-briefs.md`. It covers ring datelines, summa brief rows (with page-unresolved
+  rows) and saints' acts, and gives each unclaimed row's curated reading or reason. There is
+  no non-Rome reason, since §5.2's widening was not adopted.
 - No document is created. The join may attach new references to existing shelf records,
   which is the existing behaviour.
 

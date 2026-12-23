@@ -7,7 +7,7 @@ A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`)
 | Section | Total | Held / claimed | Missed | Page unresolved |
 |---|---:|---:|---:|---:|
 | 1. Ring datelines in the store | 191 | 124 | 67 | - |
-| 2. Brief rows of the summa outside the papal part | 51 | 26 | 25 | - |
+| 2. Brief rows of the summa outside the papal part | 53 | 26 | 25 | 2 |
 | 3. Saints' acts (summa rows and Index alphabeticus) | 34 | 8 | 23 | 3 |
 
 ## 1. Ring datelines
@@ -138,20 +138,20 @@ A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`)
 
 ## 2. Brief rows of the summa outside the papal part
 
-51 rows of the summae, outside the papal part `parseSummaPapalPart` reads, begin `Breve`, `Litterae in forma brevis` or `Litterae decretales`; 26 stand on a page a scanned entry claims and 25 do not. 10 of them name a beatification.
+53 rows of the summae, outside the papal part `parseSummaPapalPart` reads, begin `Breve`, `Litterae in forma brevis` or `Litterae decretales`; 26 stand on a page a scanned entry claims, 25 do not, and 2 end in a page token the OCR leaves unreadable (page unresolved, listed below). 12 of them name a beatification.
 
 Read by `parseSummaBriefRows` (`tools/src/acta/summa.ts`). A row's heading is the last section heading before it in column-read order (`splitColumns` reads the left column, then the right), so a right-column row can carry the heading of the left column's last section: ASS 38 (1905) 417 files its two `EX SECRETARIA BREVIUM` beatification briefs (133, 197) under `EX SACRO CONSISTORIO`.
 
-| Heading | Rows | Claimed |
-|---|---:|---:|
-| (before any heading) | 7 | 3 |
-| EX ACTIS CONCISTORIALIBUS | 1 | 1 |
-| EX S. C. EP. ET REG. | 2 | 1 |
-| EX S. CONGR. BREVIUM | 2 | 1 |
-| EX S. CONGR. RITUUM | 1 | 0 |
-| EX S. CONGREGATIONE BREVIUM. | 2 | 1 |
-| EX SACRO CONSISTORIO | 2 | 1 |
-| EX SECRETARIA BREVIUM | 34 | 18 |
+| Heading | Rows | Claimed | Page unresolved |
+|---|---:|---:|---:|
+| (before any heading) | 7 | 3 | 0 |
+| EX ACTIS CONCISTORIALIBUS | 1 | 1 | 0 |
+| EX S. C. EP. ET REG. | 2 | 1 | 0 |
+| EX S. CONGR. BREVIUM | 2 | 1 | 0 |
+| EX S. CONGR. RITUUM | 1 | 0 | 0 |
+| EX S. CONGREGATIONE BREVIUM. | 2 | 1 | 0 |
+| EX SACRO CONSISTORIO | 2 | 1 | 0 |
+| EX SECRETARIA BREVIUM | 36 | 18 | 2 |
 
 | Volume | Page | Heading | Row | Claimed |
 |---|---:|---|---|---|
@@ -248,7 +248,7 @@ Read by `parseSummaBriefRows` (`tools/src/acta/summa.ts`). A row's heading is th
 | ASS 40 | EX SECRETARIA BREVIUM | Breve solemnis beatificationis Ven. Bonaventurae a Barcinone |
 | ASS 41 | EX SECRETARIA BREVIUM | Breve beatificationis Ven. Servae Dei Magdalenae Sophiae Barat, institutricis Societatis … |
 
-Beatification briefs among them, by volume: ASS 27 (1894) 1, ASS 37 (1904) 1, ASS 38 (1905) 2, ASS 39 (1906) 1, ASS 40 (1907) 3, ASS 41 (1908) 2. The earliest is ASS 27; ASS 1-26 (1865-1894) list none. Volumes after it with none: ASS 28-36 (1895-1904).
+Beatification briefs among them, by volume: ASS 27 (1894) 1, ASS 37 (1904) 1, ASS 38 (1905) 2, ASS 39 (1906) 1, ASS 40 (1907) 4, ASS 41 (1908) 3. The earliest is ASS 27; ASS 1-26 (1865-1894) list none. Volumes after it with none: ASS 28-36 (1895-1904).
 
 ## 3. Saints' acts
 
