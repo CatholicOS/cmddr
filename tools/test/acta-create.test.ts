@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf,
+  createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
   CREATED_CATEGORIES, NOT_CREATED,
 } from '../src/acta/create.js';
 import { matchActa } from '../src/acta/match.js';
@@ -533,7 +533,15 @@ describe('helpers', () => {
     expect(titleContainsIncipit('Fondi pensionistici', 'Fondo Pensioni')).toBe(false);
   });
 
-  it('isActaShelf recognises the aas/{year} form only', () => {
+  it('ass/ shelves: isActaShelf covers both series, isAssShelf only ASS', () => {
+    expect(assShelf(1900)).toBe('ass/1900');
+    expect(isActaShelf('ass/1900')).toBe(true);
+    expect(isAssShelf('ass/1900')).toBe(true);
+    expect(isAssShelf('aas/1923')).toBe(false);
+    expect(isAssShelf(null)).toBe(false);
+  });
+
+  it('isActaShelf recognises the aas/{year} form and the ass/{year} form', () => {
     expect(isActaShelf('aas/2023')).toBe(true);
     expect(isActaShelf('apost_letters')).toBe(false);
     expect(isActaShelf(null)).toBe(false);
