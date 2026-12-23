@@ -354,6 +354,30 @@
     ],
     "omitted": [
       588
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve quo Sodalitates ab adoratione perpetua SSmi Sacramenti etc. nuncupatae, plenaria ditantur Indulgentia, variis anni diebus lucranda",
+          "page": 588,
+          "raw": "Breve quo Sodalitates ab adora­ / tione perpetua SSmi Sacramenti / etc. nuncupatae, plenaria ditan­ / tur Indulgentia, variis anni die­ / bus lucranda » 588",
+          "heading": "EX S. CONGR. BREVIUM"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Litterae in forma brevis, quibus conceditur, ut in universa ecclesia festum et officium Immacu- culatae Conceptionis, celebretur sub ritu duplici primae classis",
+          "page": 331,
+          "raw": "Litterae in forma brevis, quibus / conceditur, ut in universa eccle­ / sia festum et officium Immacu- / culatae Conceptionis, celebretur / sub ritu duplici primae clas­ / sis ...» 331",
+          "heading": "EX S. CONGR. RITUUM"
+        },
+        {
+          "description": "Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam dividitur in duas partes, septem- trionalem et meridion. Pars autem septentr, in Vicariatum distinctum erigitur et Fratribus Au- gustinianis Provinciae Insularum Philippinarum concreditur",
+          "page": 636,
+          "raw": "Litterae in forma Brevis, quibus / Vicariatus Apostolicus Hu-nam / dividitur in duas partes, septem- / trionalem et meridion. Pars au­ / tem septentr, in Vicariatum di­ / stinctum erigitur et Fratribus Au- / gustinianis Provinciae Insularum / Philippinarum concreditur.» 636",
+          "heading": "EX S. CONGR. BREVIUM"
+        }
+      ]
+    }
   }
 }

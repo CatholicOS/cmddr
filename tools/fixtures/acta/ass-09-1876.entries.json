@@ -498,6 +498,48 @@
       449,
       451,
       511
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve SSmi D. N. Pii Papae IX ad Emum Archiepiscopum Bononiensem, quo indulgentiae quaedam conceduntur,",
+          "page": 167,
+          "raw": "Breve SSmi D. N. Pii Papae IX / ad Emum Archiepiscopum Bo­ / noniensem, quo indulgentiae / quaedam conceduntur, 167.",
+          "heading": "(before any heading)"
+        },
+        {
+          "description": "Breve, quo extenduntur ad alias Dioeceses indulgentiae pro una tantum concessae, quoad S. Sca- pulare SSmi Cordis Iesu et purissimi Cordis B. M. Virg.,",
+          "page": 511,
+          "raw": "Breve, quo extenduntur ad alias / Dioeceses indulgentiae pro una / tantum concessae, quoad S. Sca- / pulare SSmi Cordis Iesu et pu­ / rissimi Cordis B. M. Virg., 511.",
+          "heading": "(before any heading)"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Breve S. Pontificis Pii Papae VI, quo variae conceduntur indulgentiae recitantibus hymnum Veni Creator,",
+          "page": 169,
+          "raw": "Breve S. Pontificis Pii Papae VI, / quo variae conceduntur indul­ / gentiae recitantibus hymnum / Veni Creator, 169.",
+          "heading": "(before any heading)"
+        },
+        {
+          "description": "Breve, quo plenaria conceditur indulgentia fidelibus Dioecesis Brugensis pro octava festivitatis omnium Sanctorum,",
+          "page": 514,
+          "raw": "Breve, quo plenaria conceditur / indulgentia fidelibus Dioecesis / Brugensis pro octava festivita­ / tis omnium Sanctorum, 514.",
+          "heading": "(before any heading)"
+        },
+        {
+          "description": "Breve, quo variae conceduntur indulgentiae recitantibus hymn., Veni Creator,",
+          "page": 509,
+          "raw": "Breve, quo variae conceduntur in­ / dulgentiae recitantibus hymn., / Veni Creator, 509.",
+          "heading": "(before any heading)"
+        },
+        {
+          "description": "Breve, quo indulgentia 300 dierum conceditur cuidam piae Societati Dioecesis Firmanae,",
+          "page": 513,
+          "raw": "Breve, quo indulgentia 300 dierum / conceditur cuidam piae Socie­ / tati Dioecesis Firmanae, 513.",
+          "heading": "(before any heading)"
+        }
+      ]
+    }
   }
 }

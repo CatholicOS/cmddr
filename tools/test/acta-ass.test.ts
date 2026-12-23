@@ -6,7 +6,7 @@ import { ASS_READINGS } from '../src/acta/curation.js';
 import { DATUM_RE, assDate, findAnchors, headerAgreesASS, scanVolume } from '../src/acta/ass.js';
 import { headerAgrees } from '../src/acta/recover.js';
 import { ACTA_SOURCES, applyAssReadings } from '../src/acta/join.js';
-import { checkSumma, locateSumma, parseSummaPapalPart } from '../src/acta/summa.js';
+import { checkSumma, locateSumma, parseSummaBriefRows, parseSummaPapalPart } from '../src/acta/summa.js';
 
 const SPAN = { from: 1900, to: 1901 };
 
@@ -650,7 +650,7 @@ describe('the entries fixtures are what the scanner writes from the store text (
       expect(readFileSync(s.summaFile!, 'utf8')).toBe(summaText);
       expect(entries).toEqual(fixture.entries);
       expect(defects).toEqual(fixture.defects);
-      expect(checkSumma(entries, { pages: summaPages, rows: parseSummaPapalPart(summaText).rows })).toEqual(fixture.summa);
+      expect(checkSumma(entries, { pages: summaPages, rows: parseSummaPapalPart(summaText).rows, briefs: parseSummaBriefRows(summaText) })).toEqual(fixture.summa);
     });
   }
 });
@@ -770,7 +770,7 @@ describe('the subscription (2c-iii spec §4.4): the first line within four after
   });
   it('a curated reading takes it from the quotation in its evidence, null when none is quoted', () => {
     const base = { pope: 'Leo XIII', category: 'LITTERAE', date: '1900-01-01', opening: 'a b c', description: 'd' };
-    const scan = { entries: [], defects: [], summa: { pages: null, rows: [], claimed: [], unclaimed: [], omitted: [] } };
+    const scan = { entries: [], defects: [], summa: { pages: null, rows: [], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [] } } };
     const [a] = applyAssReadings(scan, 33, 1900, { 'ASS:33:3': { ...base, evidence: "p. 3 l. 15 countersigned 'L. Card. NINA.', l. 16 'Pro Dno'" } });
     const [b] = applyAssReadings(scan, 33, 1900, { 'ASS:33:3': { ...base, evidence: "p. 3 l. 2 'PIUS PP. X.' signed alone" } });
     expect(a!.evidence.subscription).toBe('L. Card. NINA.');

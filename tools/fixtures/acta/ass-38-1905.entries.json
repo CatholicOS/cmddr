@@ -508,6 +508,24 @@
       197,
       259,
       379
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve solemnis Beatificationis Venn. Agathangeli Vendomensis et Cassiani Nannetensis",
+          "page": 197,
+          "raw": "Breve solemnis Beatificationis Venn. Agathangeli Vendomensis et / Cassiani Nannetensis » 197",
+          "heading": "EX SACRO CONSISTORIO"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Breve solemnis Beatificationis Ven. Ioannis Mariae Baptistae Vian- ag-",
+          "page": 133,
+          "raw": "Breve solemnis Beatificationis Ven. Ioannis Mariae Baptistae Vian- / ag- 133",
+          "heading": "EX SACRO CONSISTORIO"
+        }
+      ]
+    }
   }
 }

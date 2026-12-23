@@ -1175,6 +1175,17 @@
       145,
       367,
       369
-    ]
+    ],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": [
+        {
+          "description": "Breve solemnis beatificationis Ven. Servi Dei Gasparis del Bufalo",
+          "page": 634,
+          "raw": "Breve solemnis beatificationis Ven. Servi Dei Gasparis del Bufalo. » 634",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

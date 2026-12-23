@@ -69,6 +69,10 @@
     "unclaimed": [],
     "omitted": [
       193
-    ]
+    ],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": []
+    }
   }
 }

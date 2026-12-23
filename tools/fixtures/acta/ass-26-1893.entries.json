@@ -284,6 +284,24 @@
       449,
       523,
       648
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Litterae in forma brevis, quibus validatur decretum praecedens",
+          "page": 168,
+          "raw": "Litterae in forma brevis, qui­ / bus validatur decretum praece­ / dens » 168",
+          "heading": "EX S. C. EP. ET REG."
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Litterae in forma Brevis, quibus privilegia et indulgentiae conceduntur",
+          "page": 440,
+          "raw": "Litterae in forma Brevis, quibus / privilegia et indulgentiae con­ / ceduntur » 440",
+          "heading": "EX S. C. EP. ET REG."
+        }
+      ]
+    }
   }
 }

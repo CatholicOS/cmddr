@@ -320,6 +320,30 @@
     "omitted": [
       478,
       563
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve, quo indulgentia plenaria donatur fidelis, qui per tredecim ferias tertias, vel dominicas continuas vacaverit piis meditationes, vel supplicationibus, vel aliis pietatis exercitationibus ad Dei gloriam et s. Antonii Patavini honorem",
+          "page": 478,
+          "raw": "Breve, quo indulgentia plenaria do­ / natur fidelis, qui per tredecim / ferias tertias, vel dominicas con­ / tinuas vacaverit piis meditatio­ / nes, vel supplicationibus, vel / aliis pietatis exercitationibus ad / Dei gloriam et s. Antonii Pata­ / vini honorem 478",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Breve quo celestis patronus coetuum eucharisticorum constituitur S. Paschalis Baylon",
+          "page": 280,
+          "raw": "Breve quo celestis patronus coe­ / tuum eucharisticorum constitui­ / tur S. Paschalis Baylon . . 280",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve quoad solemnia celebranda Carpineti occasione sexti saeculi abeuntis ab obitu S. Ludovici Archiepiscopi Tolosani .",
+          "page": 282,
+          "raw": "Breve quoad solemnia celebranda / Carpineti occasione sexti saeculi / abeuntis ab obitu S. Ludovici Ar­ / chiepiscopi Tolosani . . . 282",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

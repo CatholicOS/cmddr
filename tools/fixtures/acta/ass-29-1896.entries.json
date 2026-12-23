@@ -244,6 +244,24 @@
     ],
     "omitted": [
       636
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve quo conceditur indulgentia plenaria occasione exeuntis anni 25, quo Leo XIII adscriptus fuit in tertio ordine s. Francisci",
+          "page": 636,
+          "raw": "Breve quo conceditur indulgentia / plenaria occasione exeuntis an­ / ni 25, quo Leo XIII adscriptus / fuit in tertio ordine s. Fran­ / cisci 636",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Breve SSmi D. N. Leonis XIII, quo ad dignitatem Archisodalitatis e- vehitur Sodalitas erecta in Aede ss. Andreae et Claudii Romae, eo fine ut honor et cultus SSmi Sacramenti longe lateque proferatur per solemnem atque perpetuam Eius expositionem et adorationem",
+          "page": 753,
+          "raw": "Breve SSmi D. N. Leonis XIII, quo / ad dignitatem Archisodalitatis e- / vehitur Sodalitas erecta in Aede / ss. Andreae et Claudii Romae, / eo fine ut honor et cultus SSmi / Sacramenti longe lateque profe­ / ratur per solemnem atque per­ / petuam Eius expositionem et / adorationem 753",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

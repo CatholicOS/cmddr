@@ -7,8 +7,8 @@ A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`)
 | Section | Total | Held / claimed | Missed |
 |---|---:|---:|---:|
 | 1. Ring datelines in the store | 191 | 124 | 67 |
-| 2. Brief rows of the summa outside the papal part | 51 | 27 | 24 |
-| 3. Saints' acts (summa rows and Index alphabeticus) | 32 | 9 | 23 |
+| 2. Brief rows of the summa outside the papal part | 52 | 27 | 25 |
+| 3. Saints' acts (summa rows and Index alphabeticus) | 33 | 9 | 24 |
 
 ## 1. Ring datelines
 
@@ -138,9 +138,9 @@ A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`)
 
 ## 2. Brief rows of the summa outside the papal part
 
-51 rows of the summae, outside the papal part `parseSummaPapalPart` reads, begin `Breve`, `Litterae in forma brevis` or `Litterae decretales`; 27 stand on a page a scanned entry claims and 24 do not. 10 of them name a beatification.
+52 rows of the summae, outside the papal part `parseSummaPapalPart` reads, begin `Breve`, `Litterae in forma brevis` or `Litterae decretales`; 27 stand on a page a scanned entry claims and 25 do not. 11 of them name a beatification.
 
-A row is read as the papal-part parser reads one, but a row's heading is the last section heading before it in column-read order (`splitColumns` reads the left column, then the right), so a right-column row that continues from the previous page can carry the heading of the left column's last section.
+Read by `parseSummaBriefRows` (`tools/src/acta/summa.ts`). A row's heading is the last section heading before it in column-read order (`splitColumns` reads the left column, then the right), so a right-column row can carry the heading of the left column's last section: ASS 38 (1905) 417 files its two `EX SECRETARIA BREVIUM` beatification briefs (133, 197) under `EX SACRO CONSISTORIO`.
 
 | Heading | Rows | Claimed |
 |---|---:|---:|
@@ -150,7 +150,7 @@ A row is read as the papal-part parser reads one, but a row's heading is the las
 | EX S. CONGR. BREVIUM | 2 | 1 |
 | EX S. CONGR. RITUUM | 1 | 0 |
 | EX S. CONGREGATIONE BREVIUM. | 2 | 1 |
-| EX SACRO CONSISTORIO | 1 | 1 |
+| EX SACRO CONSISTORIO | 2 | 1 |
 | EX SECRETARIA BREVIUM | 35 | 19 |
 
 | Volume | Page | Heading | Row | Claimed |
@@ -197,6 +197,7 @@ A row is read as the papal-part parser reads one, but a row's heading is the las
 | ASS 35 | 661 | EX SECRETARIA BREVIUM | Breve quo Ecclesia Parochialis Valentina SS. Bartholomaei Apostoli et Michaelis Archangeli in Collegiatam eri… | no |
 | ASS 36 | 593 | EX SECRETARIA BREVIUM | Breve Pii PP. X ad ephemerides Les Missions Catholiques | yes |
 | ASS 37 | 634 | EX SECRETARIA BREVIUM | Breve solemnis beatificationis Ven. Servi Dei Gasparis del Bufalo | no |
+| ASS 38 | 133 | EX SACRO CONSISTORIO | Breve solemnis Beatificationis Ven. Ioannis Mariae Baptistae Vian- ag- | no |
 | ASS 38 | 197 | EX SACRO CONSISTORIO | Breve solemnis Beatificationis Venn. Agathangeli Vendomensis et Cassiani Nannetensis | yes |
 | ASS 39 | 263 | EX SECRETARIA BREVIUM | Brevia solemnis beatificationis Venn. Marci Crisini, Stephani Pongra- czii et Melchioris Grodeczii; nec non V… | yes |
 | ASS 40 | 195 | EX SECRETARIA BREVIUM | Breve solemnis beatificationis Ven. Iuliae Billiart | no |
@@ -207,16 +208,49 @@ A row is read as the papal-part parser reads one, but a row's heading is the las
 | ASS 41 | 748 | EX SECRETARIA BREVIUM | Breve beatificationis Ven. Servae Dei Mariae Magdalenae Postel, in- stitutricis sororum scholarum christianar… | yes |
 | ASS 41 | 766 | EX SECRETARIA BREVIUM | Breve beatificationis Ven. Servae Dei Magdalenae Sophiae Barat, institutricis Societatis sororum a S. Corde I… | yes |
 
-Beatification briefs among them, by volume: ASS 27 (1894) 1, ASS 37 (1904) 1, ASS 38 (1905) 1, ASS 39 (1906) 1, ASS 40 (1907) 4, ASS 41 (1908) 2. The earliest is ASS 27; ASS 1-26 (1865-1894) list none. Volumes after it with none: ASS 28-36 (1895-1904).
+### Unclaimed brief rows and what became of each
+
+25 rows: 22 are answered by a curated reading in `ASS_READINGS` (the page quoted, the act created later) and 3 are no papal act of the registry's, for the reason given.
+
+| Volume | Page | Row | Resolution |
+|---|---:|---|---|
+| ASS 9 | 169 | Breve S. Pontificis Pii Papae VI, quo variae conceduntur indulgentiae… | a brief of Pius VI (26 April 1796) printed as the text of an indulgence decree of 1875-76; Pius VI is not in the pope table (`ACTA_POPES` begins with Pius IX), so no entry can carry it |
+| ASS 9 | 514 | Breve, quo plenaria conceditur indulgentia fidelibus Dioecesis Brugen… | curated reading `ASS:9:515` (the summa's page is a page off: the act opens on the next) |
+| ASS 9 | 509 | Breve, quo variae conceduntur indulgentiae recitantibus hymn., Veni C… | the same brief of Pius VI, printed a second time (`Breve eiusdem Pontificis nobis exhibetur`); see ASS 9:169 |
+| ASS 9 | 513 | Breve, quo indulgentia 300 dierum conceditur cuidam piae Societati Di… | curated reading `ASS:9:513` |
+| ASS 11 | 289 | Breve SSmi D. N. Leonis Papae XIII, quo editio gradualis Romani, iam … | curated reading `ASS:11:289` |
+| ASS 12 | 331 | Litterae in forma brevis, quibus conceditur, ut in universa ecclesia … | the *Decretum Urbis et Orbis* of the Congregation of Rites that orders the brief, not the brief: it is not a papal act |
+| ASS 12 | 636 | Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam dividi… | curated reading `ASS:12:636` |
+| ASS 13 | 565 | Breve: quo conceduntur speciales indulgentiae peregrinantes ad sanctu… | curated reading `ASS:13:565` |
+| ASS 15 | 49 | Breve; quo una eademque constituitur formula absolutionis, tum genera… | curated reading `ASS:15:49` |
+| ASS 15 | 54 | Breve; quo nonnulla inseruntur sanctorum officia ^Kalendario tum univ… | curated reading `ASS:15:54` |
+| ASS 15 | 449 | Breve; quo Sodalitio ab adoratione reparatrice nuncupato variae conce… | curated reading `ASS:15:449` |
+| ASS 25 | 8 | Litterae in forma brevis ; de institutione Consociationis Sacrae Fami… | curated reading `ASS:25:8` |
+| ASS 26 | 440 | Litterae in forma Brevis, quibus privilegia et indulgentiae concedunt… | curated reading `ASS:26:440` |
+| ASS 27 | 58 | Litterae in forma brevis, quibus in Borussia instituitur dies pro pre… | curated reading `ASS:27:58` |
+| ASS 27 | 75 | Breve, quo indulgetur tuto procedi posse ad solemnem beatificationem … | curated reading `ASS:27:75` |
+| ASS 29 | 753 | Breve SSmi D. N. Leonis XIII, quo ad dignitatem Archisodalitatis e- v… | curated reading `ASS:29:753` |
+| ASS 30 | 280 | Breve quo celestis patronus coetuum eucharisticorum constituitur S. P… | curated reading `ASS:30:280` |
+| ASS 30 | 282 | Breve quoad solemnia celebranda Carpineti occasione sexti saeculi abe… | curated reading `ASS:30:282` |
+| ASS 33 | 404 | Breve quo indulgentia tercentum dierum conceditur recitantibus oratio… | curated reading `ASS:33:404` |
+| ASS 35 | 659 | Breve quo Sanctuarium Genestanum B. M. V. titulo « Matris Boni Consil… | curated reading `ASS:35:659` |
+| ASS 35 | 661 | Breve quo Ecclesia Parochialis Valentina SS. Bartholomaei Apostoli et… | curated reading `ASS:35:661` |
+| ASS 37 | 634 | Breve solemnis beatificationis Ven. Servi Dei Gasparis del Bufalo | curated reading `ASS:37:634` |
+| ASS 38 | 133 | Breve solemnis Beatificationis Ven. Ioannis Mariae Baptistae Vian- ag- | curated reading `ASS:38:133` |
+| ASS 40 | 195 | Breve solemnis beatificationis Ven. Iuliae Billiart | curated reading `ASS:40:195` |
+| ASS 40 | 203 | Breve solemnis beatificationis VV. Martyrum Tunquinensium . | curated reading `ASS:40:203` |
+
+Beatification briefs among them, by volume: ASS 27 (1894) 1, ASS 37 (1904) 1, ASS 38 (1905) 2, ASS 39 (1906) 1, ASS 40 (1907) 4, ASS 41 (1908) 2. The earliest is ASS 27; ASS 1-26 (1865-1894) list none. Volumes after it with none: ASS 28-36 (1895-1904).
 
 ## 3. Saints' acts
 
-32 entries name a beatification, a canonisation or decretal letters: the rows of section 2 and of the papal part that read `beatific`, `canoniz` or `decretal`, and the entries under BEATIFICATIONES and CANONIZATIONES in the *Index alphabeticus* of ASS 38-39 (1905-1906). 9 stand on a page a scanned entry claims and 23 do not. The Index alphabeticus also lists decrees of the Congregation of Rites, which are not papal acts: they are counted here so that the scanner's own pages can be told from them. The BEATIFICATIONES and CANONIZATIONES heads found: ASS 38 2, ASS 39 2.
+33 entries name a beatification, a canonisation or decretal letters: the rows of section 2 and of the papal part that read `beatific`, `canoniz` or `decretal`, and the entries under BEATIFICATIONES and CANONIZATIONES in the *Index alphabeticus* of ASS 38-39 (1905-1906). 9 stand on a page a scanned entry claims and 24 do not. The Index alphabeticus also lists decrees of the Congregation of Rites, which are not papal acts: they are counted here so that the scanner's own pages can be told from them. The BEATIFICATIONES and CANONIZATIONES heads found: ASS 38 2, ASS 39 2.
 
 | Volume | Page | Where | Text | Claimed |
 |---|---:|---|---|---|
 | ASS 27 | 75 | summa, EX SECRETARIA BREVIUM | Breve, quo indulgetur tuto procedi posse ad solemnem beatificationem ven. servi Dei Ioannis de Avila | no |
 | ASS 37 | 634 | summa, EX SECRETARIA BREVIUM | Breve solemnis beatificationis Ven. Servi Dei Gasparis del Bufalo | no |
+| ASS 38 | 133 | summa, EX SACRO CONSISTORIO | Breve solemnis Beatificationis Ven. Ioannis Mariae Baptistae Vian- ag- | no |
 | ASS 38 | 197 | summa, EX SACRO CONSISTORIO | Breve solemnis Beatificationis Venn. Agathangeli Vendomensis et Cassiani Nannetensis | yes |
 | ASS 39 | 263 | summa, EX SECRETARIA BREVIUM | Brevia solemnis beatificationis Venn. Marci Crisini, Stephani Pongra- czii et Melchioris Grodeczii; nec non V… | yes |
 | ASS 40 | 195 | summa, EX SECRETARIA BREVIUM | Breve solemnis beatificationis Ven. Iuliae Billiart | no |

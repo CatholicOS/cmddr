@@ -1251,6 +1251,36 @@
       450,
       455,
       457
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve solemnis beatificationis Ven. Bonaventurae a Barcinone . . » 3st5 Nova privilegia conceduntur piae Archisodalitati a nocturna SSmi Sacramenti adoratione",
+          "page": 394,
+          "raw": "Breve solemnis beatificationis Ven. Bonaventurae a Barcinone . . » 3st5 / Nova privilegia conceduntur piae Archisodalitati a nocturna SSmi / Sacramenti adoratione » 394",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve solemnis beatificationis VV. Monialium Compendiensium",
+          "page": 457,
+          "raw": "Breve solemnis beatificationis VV. Monialium Compendiensium. » 457",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Breve solemnis beatificationis Ven. Iuliae Billiart",
+          "page": 195,
+          "raw": "Breve solemnis beatificationis Ven. Iuliae Billiart » 195",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve solemnis beatificationis VV. Martyrum Tunquinensium .",
+          "page": 203,
+          "raw": "Breve solemnis beatificationis VV. Martyrum Tunquinensium . . » 2o3",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

@@ -768,6 +768,24 @@
       213,
       396,
       401
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve quo indulgentia centum dierum conceditur recitantibus orationem pro conversione hebraeorum et turcarum",
+          "page": 401,
+          "raw": "Breve quo indulgentia centum die­ / rum conceditur recitantibus ora­ / tionem pro conversione hebraeo­ / rum et turcarum 401",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Breve quo indulgentia tercentum dierum conceditur recitantibus orationem, Mariae auxiliatrici dicatam",
+          "page": 404,
+          "raw": "Breve quo indulgentia tercentum / dierum conceditur recitantibus / orationem, Mariae auxiliatrici di­ / catam 404",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

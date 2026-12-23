@@ -255,6 +255,10 @@
         "raw": "Litterae in forma Brevis, quibus / constituitur, ut dies 19 Mar­ / tii, b. Iosepho sacra, accensea­ / tur diebus festis per totam Hi­ / spaniam et in regionibus eidem / subiectis » 462"
       }
     ],
-    "omitted": []
+    "omitted": [],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": []
+    }
   }
 }

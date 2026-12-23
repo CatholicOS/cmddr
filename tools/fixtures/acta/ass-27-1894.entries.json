@@ -806,6 +806,30 @@
       265,
       387,
       645
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve SSmi. D. N. Leonis XIII, quo Catholicis commendantur peculiares preces per solemnia sacrae Pentecostes",
+          "page": 645,
+          "raw": "Breve SSmi. D. N. Leonis XIII, quo / Catholicis commendantur pecu­ / liares preces per solemnia sacrae / Pentecostes 645",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Litterae in forma brevis, quibus in Borussia instituitur dies pro precibus solemnibus agendis",
+          "page": 58,
+          "raw": "Litterae in forma brevis, quibus in / Borussia instituitur dies pro pre­ / cibus solemnibus agendis . 58",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve, quo indulgetur tuto procedi posse ad solemnem beatificationem ven. servi Dei Ioannis de Avila",
+          "page": 75,
+          "raw": "Breve, quo indulgetur tuto pro­ / cedi posse ad solemnem beati­ / ficationem ven. servi Dei Ioannis / de Avila 75",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

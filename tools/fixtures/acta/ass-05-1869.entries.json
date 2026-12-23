@@ -362,6 +362,10 @@
         "raw": "Epistola ad Abbatem Solesmensem Pro­ / sperum Gruéranger, qua vitiata huius aevi / principia reprobans, de quodam polemico / libro sibi oblato gratulatur .... 611"
       }
     ],
-    "omitted": []
+    "omitted": [],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": []
+    }
   }
 }

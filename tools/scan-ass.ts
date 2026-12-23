@@ -15,7 +15,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { scanVolume, type AssScan } from './src/acta/ass.js';
-import { checkSumma, locateSumma, parseSummaPapalPart } from './src/acta/summa.js';
+import { checkSumma, locateSumma, parseSummaBriefRows, parseSummaPapalPart } from './src/acta/summa.js';
 import { ACTA_SOURCES, actaSource, type ActaSource } from './src/acta/join.js';
 
 const STORE = `${process.env['ACTA_SOURCES'] ?? `${homedir()}/development/sources/ASS`}/txt`;
@@ -52,7 +52,8 @@ for (const s of sources) {
   const summaText = pages.slice(summaPages.from - 1, summaPages.to).join('\f') + '\n';
   const { entries, defects } = scanVolume(pages, { volume: s.volume, year: s.year, yearTo: s.yearTo ?? s.year, lastBodyPage });
   const parsed = parseSummaPapalPart(summaText);
-  const summa = checkSumma(entries, { pages: summaPages, rows: parsed.rows });
+  const briefRows = parseSummaBriefRows(summaText);
+  const summa = checkSumma(entries, { pages: summaPages, rows: parsed.rows, briefs: briefRows });
   const scan: AssScan = {
     source: s.key, generated: today, text: `${text.replace(homedir(), '~')} (${pages.length} pages)`,
     volume: s.volume, year: s.year, pages: pages.length, entries, defects, summa,
@@ -63,7 +64,9 @@ for (const s of sources) {
   console.log(`${s.key}: ${pages.length} pages; summa ${summaPages.from}-${summaPages.to} (${parsed.heading ?? 'no papal heading'} … ${parsed.end ?? 'no dicastery heading'}); `
     + `${entries.length} acts scanned (${entries.filter((e) => e.anchor === 'heading').length} from a heading), ${defects.length} defects `
     + `(no-heading ${byReason('no-heading')}, no-date ${byReason('no-date')}, no-opening ${byReason('no-opening')}, header-mismatch ${byReason('header-mismatch')}, unknown-pope ${byReason('unknown-pope')}); `
-    + `summa rows ${parsed.rows.length}: claimed ${summa.claimed.length}, unclaimed ${summa.unclaimed.length}; acts the summa omits ${summa.omitted.length}`);
+    + `summa rows ${parsed.rows.length}: claimed ${summa.claimed.length}, unclaimed ${summa.unclaimed.length}; acts the summa omits ${summa.omitted.length}; `
+    + `brief rows ${briefRows.length}: claimed ${summa.briefs.claimed.length}, unclaimed ${summa.briefs.unclaimed.length}`);
   for (const d of defects) console.log(`  defect p.${d.page} ${d.reason}: ${d.lines.join(' / ').slice(0, 160)}`);
   for (const r of summa.unclaimed) console.log(`  unclaimed p.${r.page}: ${r.description.slice(0, 120)}`);
+  for (const r of summa.briefs.unclaimed) console.log(`  unclaimed brief p.${r.page}: ${r.description.slice(0, 120)}`);
 }

@@ -639,6 +639,42 @@
       582,
       584,
       643
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve quo plures conceduntur indulgentiae Pio Operi « ab indu- mentis pauperum » nuncupato",
+          "page": 578,
+          "raw": "Breve quo plures conceduntur in­ / dulgentiae Pio Operi « ab indu- / mentis pauperum » nuncupa­ / to. . 578",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve quo Archiepiscopo Taurinensi committitur facultas solemniter coronandi imaginem Mariae SS. Auxiliatricis .",
+          "page": 580,
+          "raw": "Breve quo Archiepiscopo Tauri­ / nensi committitur facultas sole­ / mniter coronandi imaginem Ma­ / riae SS. Auxiliatricis . . . 580",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve institutionis Archisodalitatis Eucharistici Cordis Iesu in Templo S. Ioachimi de Urbe",
+          "page": 582,
+          "raw": "Breve institutionis Archisodalitatis / Eucharistici Cordis Iesu in Tem­ / plo S. Ioachimi de Urbe. . 582",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Breve quo Sanctuarium Genestanum B. M. V. titulo « Matris Boni Consilii » ad Basilicam Minorem evehitur . . . .",
+          "page": 659,
+          "raw": "Breve quo Sanctuarium Genestanum / B. M. V. titulo « Matris Boni / Consilii » ad Basilicam Minorem / evehitur . . . . . ... 659",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve quo Ecclesia Parochialis Valentina SS. Bartholomaei Apostoli et Michaelis Archangeli in Collegiatam erigitur .",
+          "page": 661,
+          "raw": "Breve quo Ecclesia Parochialis Va­ / lentina SS. Bartholomaei Apo­ / stoli et Michaelis Archangeli in / Collegiatam erigitur . . .661",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

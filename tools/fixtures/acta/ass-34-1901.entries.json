@@ -381,6 +381,23 @@
       260,
       634,
       636
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve, quo indulgentia plenaria conceditur visitantibus ecclesias Patrum Capuccinorum in quibusdam anni diebus. .",
+          "page": 636,
+          "raw": "Breve, quo indulgentia plenaria con­ / ceditur visitantibus ecclesias Pa­ / trum Capuccinorum in quibus­ / dam anni diebus. . . . 636",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve, quo conceduntur indulgentiae favore Scapularis sacrorum Cordium Iesu et Mariae",
+          "page": 636,
+          "raw": "Breve, quo conceduntur indulgen­ / tiae favore Scapularis sacrorum / Cordium Iesu et Mariae . . 636",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

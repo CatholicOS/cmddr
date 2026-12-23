@@ -381,6 +381,23 @@
       8,
       312,
       683
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve SSmi. D. N. Leonis XIII, quo approbantur constitutiones Congregationis a SS. Sacramento",
+          "page": 312,
+          "raw": "Breve SSmi. D. N. Leonis XIII, quo / approbantur constitutiones Con­ / gregationis a SS. Sacramento. 312",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve SSmi D. N. Leonis XIII, quo plura indulgentur privilegia pe- regrinantibus ad Sancta Palaestinae loca",
+          "page": 683,
+          "raw": "Breve SSmi D. N. Leonis XIII, quo / plura indulgentur privilegia pe- / regrinantibus ad Sancta Palaesti­ / nae loca 683",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

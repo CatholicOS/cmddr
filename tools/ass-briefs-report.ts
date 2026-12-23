@@ -18,9 +18,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { ACTA_SOURCES, type ActaSource } from './src/acta/join.js';
-import { RING_RE, isCaps } from './src/acta/ass-headings.js';
+import { RING_RE } from './src/acta/ass-headings.js';
+import { ASS_READINGS } from './src/acta/curation.js';
 import { DATUM_RE, PONTIFICATUS_RE, type AssScan } from './src/acta/ass.js';
-import { ROW_END_RE, normalisePage, parseSummaPapalPart, splitColumns } from './src/acta/summa.js';
+import { normalisePage, parseSummaBriefRows, parseSummaPapalPart } from './src/acta/summa.js';
 
 const STORE = `${process.env['ACTA_SOURCES'] ?? `${homedir()}/development/sources/ASS`}/txt`;
 const sources = ACTA_SOURCES.filter((s): s is ActaSource => s.kind === 'ass').sort((a, b) => a.volume - b.volume);
@@ -73,42 +74,18 @@ for (const v of loaded) {
 // ---- 2. Brief rows of the summa outside the papal part ---------------------------------
 
 interface BriefRow { v: Loaded; heading: string; description: string; page: number }
-const BRIEF_RE = /^(?:Brev(?:e|ia)\b|Litterae\s+in\s+forma\s+[Bb]revis|Litterae\s+decretales)/i;
-/** A dicastery or papal section heading of the summa: the caps lines that open `EX …`, `S. C. …`, `ACTA …`, `LITTERAE …`. */
-const SECTION_HEAD_RE = /^\s*(?:EX\s|ACTA\s|S{1,2}\.\s?C|LITTERAE\b|SECRETARIA\b)/;
-const rowKey = (description: string, page: number) => `${page}|${description}`;
-
+const briefRows: BriefRow[] = loaded.flatMap((v) => parseSummaBriefRows(v.summa).map((r) => ({ v, heading: r.heading, description: r.description, page: r.page })));
 /**
- * The rows of a summa under any section heading, as the papal-part parser reads them
- * (a row accumulates lines until one ends in a page token) but never stopping at a
- * dicastery heading: each row is kept with the caps heading last seen above it.
+ * The brief rows no scanned entry stands on, and what became of each (phase 2c-iii Task 5): a curated
+ * reading (`ASS_READINGS`) at the row's page or, where the summa's page is a page off, at the page the act
+ * opens on (`SUMMA_PAGE_OFF`); or the reason it is no papal act of the registry's.
  */
-function summaRowsUnderHeadings(summa: string): { heading: string; description: string; page: number }[] {
-  const lines = summa.split('\f').flatMap(splitColumns);
-  const out: { heading: string; description: string; page: number }[] = [];
-  let heading = '(before any heading)';
-  let acc: string[] = [];
-  for (const raw of lines) {
-    // A page token the OCR leaves a stray dash on (`ag- 133-`, ASS 38 (1905) 133).
-    const line = raw.replace(/(\d)-\s*$/, '$1');
-    if (line.trim() === '' || /^\s*ACTA\s+S\.\s*SEDIS,\s*VOL\./.test(line) || /^\s*(?:\d[\dOoiIl]{0,3}\s+)?(?:Index analyticus|SUMMA\.?\s+A[CGO]TO[RKT]?[UTJ]*M\.?)\s*(?:\d[\dOoiIl]{0,3})?\s*-?\s*$|^\s*\d[\dOoiIl]{0,3}\s*$/.test(line)) continue;
-    const m = line.match(ROW_END_RE);
-    if (!m && SECTION_HEAD_RE.test(line) && isCaps(line)) { heading = line.replace(/\s+/g, ' ').trim(); acc = []; continue; }
-    acc.push(line.trim());
-    if (!m) continue;
-    const page = normalisePage(m[2]!);
-    const description = acc.slice(0, -1).concat(m[1]!.trim()).join(' ').replace(/­\s*/g, '').replace(/\s*[.»>*·]+\s*$/, '').replace(/\s+/g, ' ').trim();
-    acc = [];
-    if (page !== null) out.push({ heading, description, page });
-  }
-  return out;
-}
-
-const papalKeys = new Map(loaded.map((v) => [v.s.key, new Set(parseSummaPapalPart(v.summa).rows.map((r) => rowKey(r.description, r.page)))]));
-const briefRows: BriefRow[] = loaded.flatMap((v) =>
-  summaRowsUnderHeadings(v.summa)
-    .filter((r) => BRIEF_RE.test(r.description) && !papalKeys.get(v.s.key)!.has(rowKey(r.description, r.page)))
-    .map((r) => ({ v, ...r })));
+const SUMMA_PAGE_OFF: Readonly<Record<string, string>> = { 'ASS 9:514': 'ASS:9:515' };
+const NOT_CURATED: Readonly<Record<string, string>> = {
+  'ASS 9:169': "a brief of Pius VI (26 April 1796) printed as the text of an indulgence decree of 1875-76; Pius VI is not in the pope table (`ACTA_POPES` begins with Pius IX), so no entry can carry it",
+  'ASS 9:509': "the same brief of Pius VI, printed a second time (`Breve eiusdem Pontificis nobis exhibetur`); see ASS 9:169",
+  'ASS 12:331': "the *Decretum Urbis et Orbis* of the Congregation of Rites that orders the brief, not the brief: it is not a papal act",
+};
 const claims = (v: Loaded, page: number | null) => page !== null && v.scan.entries.some((e) => e.page === page);
 
 // ---- 3. Saints' acts -------------------------------------------------------------------
@@ -192,13 +169,24 @@ out.push('');
 
 out.push('## 2. Brief rows of the summa outside the papal part', '');
 out.push(`${briefRows.length} rows of the summae, outside the papal part \`parseSummaPapalPart\` reads, begin \`Breve\`, \`Litterae in forma brevis\` or \`Litterae decretales\`; ${claimed2} stand on a page a scanned entry claims and ${briefRows.length - claimed2} do not. ${beatBrief.length} of them name a beatification.`, '');
-out.push('A row is read as the papal-part parser reads one, but a row\'s heading is the last section heading before it in column-read order (`splitColumns` reads the left column, then the right), so a right-column row that continues from the previous page can carry the heading of the left column\'s last section.', '');
+out.push('Read by `parseSummaBriefRows` (`tools/src/acta/summa.ts`). A row\'s heading is the last section heading before it in column-read order (`splitColumns` reads the left column, then the right), so a right-column row can carry the heading of the left column\'s last section: ASS 38 (1905) 417 files its two `EX SECRETARIA BREVIUM` beatification briefs (133, 197) under `EX SACRO CONSISTORIO`.', '');
 const byHeading = new Map<string, BriefRow[]>();
 for (const r of briefRows) byHeading.set(r.heading, [...(byHeading.get(r.heading) ?? []), r]);
 out.push('| Heading | Rows | Claimed |', '|---|---:|---:|');
 for (const [h, rs] of [...byHeading].sort((a, b) => a[0].localeCompare(b[0]))) out.push(`| ${cell(h)} | ${rs.length} | ${rs.filter((r) => claims(r.v, r.page)).length} |`);
 out.push('', '| Volume | Page | Heading | Row | Claimed |', '|---|---:|---|---|---|');
 for (const r of briefRows) out.push(`| ${label(r.v.s)} | ${r.page} | ${cell(r.heading)} | ${cell(clip(r.description))} | ${claims(r.v, r.page) ? 'yes' : 'no'} |`);
+out.push('');
+const unclaimed2 = briefRows.filter((r) => !claims(r.v, r.page));
+const resolved = (r: BriefRow): string => {
+  const k = `ASS ${r.v.s.volume}:${r.page}`;
+  const reading = SUMMA_PAGE_OFF[k] ?? `ASS:${r.v.s.volume}:${r.page}`;
+  if (reading in ASS_READINGS) return `curated reading \`${reading}\`${SUMMA_PAGE_OFF[k] ? ' (the summa\'s page is a page off: the act opens on the next)' : ''}`;
+  return NOT_CURATED[k] ?? '**unresolved**';
+};
+out.push('### Unclaimed brief rows and what became of each', '', `${unclaimed2.length} rows: ${unclaimed2.filter((r) => resolved(r).startsWith('curated')).length} are answered by a curated reading in \`ASS_READINGS\` (the page quoted, the act created later) and ${unclaimed2.filter((r) => !resolved(r).startsWith('curated')).length} are no papal act of the registry's, for the reason given.`, '');
+out.push('| Volume | Page | Row | Resolution |', '|---|---:|---|---|');
+for (const r of unclaimed2) out.push(`| ${label(r.v.s)} | ${r.page} | ${cell(clip(r.description, 70))} | ${cell(resolved(r))} |`);
 out.push('');
 const beatVols = loaded.filter((v) => beatBrief.some((r) => r.v === v));
 out.push(`Beatification briefs among them, by volume: ${beatVols.length === 0 ? 'none' : beatVols.map((v) => `ASS ${v.s.volume} (${v.s.year}) ${beatBrief.filter((r) => r.v === v).length}`).join(', ')}. The earliest is ASS ${firstBeat}; ${volList(loaded.filter((v) => v.s.volume < firstBeat))} ${loaded.filter((v) => v.s.volume < firstBeat).length === 0 ? '' : 'list none'}. Volumes after it with none: ${volList(loaded.filter((v) => v.s.volume > firstBeat && !beatVols.includes(v)))}.`, '');

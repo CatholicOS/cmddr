@@ -292,15 +292,21 @@ describe('loadActaIndexes with an ASS source (ass volumes spec §5)', () => {
   const row = { description: 'Litterae', page: 3, raw: 'Litterae 3' };
   it('rejects a reading that answers no finding', () => {
     // A summa with a row, so the scan is not the empty one every reading answers (ASS 1).
-    expect(() => applyAssReadings({ ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [row], omitted: [] } }, 33, 1900, { 'ASS:33:999': reading }))
+    expect(() => applyAssReadings({ ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [row], omitted: [], briefs: { claimed: [], unclaimed: [] } } }, 33, 1900, { 'ASS:33:999': reading }))
       .toThrow(/stale reading ASS:33:999/);
     // The unclaimed row's page answers.
-    expect(applyAssReadings({ ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [row], omitted: [] } }, 33, 1900, { 'ASS:33:3': reading }))
+    expect(applyAssReadings({ ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [row], omitted: [], briefs: { claimed: [], unclaimed: [] } } }, 33, 1900, { 'ASS:33:3': reading }))
       .toMatchObject([{ page: 3, anchor: 'reading', series: 'ASS', volume: 33, year: 1900, incipit: null, opening: 'a b c' }]);
+  });
+  it('accepts a reading at an unclaimed brief row\'s page (phase 2c-iii)', () => {
+    const brief = { description: 'Breve', page: 5, raw: 'Breve 5' };
+    const scan = { ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [brief] } } };
+    expect(applyAssReadings(scan, 33, 1900, { 'ASS:33:5': reading })).toMatchObject([{ page: 5, anchor: 'reading' }]);
+    expect(() => applyAssReadings(scan, 33, 1900, { 'ASS:33:6': reading })).toThrow(/stale reading ASS:33:6/);
   });
   it('accepts a reading at any page from the previous anchor through a no-heading defect\'s page, which is the dateline\'s, not the heading\'s (the Task 4 ruling)', () => {
     const scanned = (page: number) => ({ ...reading, series: 'ASS' as const, volume: 23, year: 1890, page, incipit: null, quoted: false, toponym: null, raw: '', anchor: 'dateline' as const, evidence: { heading: '', salutation: null, opening: '', dateline: null, header: '', subscription: null } });
-    const scan = { ...emptyScan(), entries: [scanned(518)], defects: [{ page: 526, reason: 'no-heading' as const, lines: [] }], summa: { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [] } };
+    const scan = { ...emptyScan(), entries: [scanned(518)], defects: [{ page: 526, reason: 'no-heading' as const, lines: [] }], summa: { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [] } } };
     // ASS 23 (1890-91): the motu proprio at p. 522, whose dateline the scanner found at p. 526 (ASS_READINGS).
     expect(applyAssReadings(scan, 23, 1890, { 'ASS:23:522': reading }).map((e) => [e.page, e.anchor])).toEqual([[518, 'dateline'], [522, 'reading']]);
     expect(applyAssReadings(scan, 23, 1890, { 'ASS:23:518': reading }).map((e) => [e.page, e.anchor])).toEqual([[518, 'reading']]);

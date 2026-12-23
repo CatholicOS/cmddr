@@ -10,7 +10,7 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    p. 193, which phase 2c-ii-d's `ALLOCVTIO` repair reached; all three of its papal acts stand in
    `ASS_READINGS` (§2.5) — while ASS 12 (1879) gave 10, ASS 23 (1890–91) 9,
    ASS 33 (1900–01) 22 and ASS 41 (1908) 37 — 79 acts from the five bodies by rule. After the curation the sample
-   carries **97 entries, 73 of them as the scanner read them** (75.3 %) and 24 read by hand (6 readings replacing
+   carries **99 entries, 73 of them as the scanner read them** (73.7 %) and 26 read by hand (6 readings replacing
    a scanned entry each (ASS 1 p. 193, ASS 23 p. 318, ASS 33 p. 355, ASS 33 p. 385, ASS 41 p. 12, ASS 41 p. 361) and the rest added where the scan had nothing). The 1865 volume is not a harder instance of the same problem but a different volume: its
    class headings are spelt `LITERAE APOSTOLICAE` with one T and `ALLOCVTIO` with the OCR's V — the V is repaired
    (`HEADING_OCR`, phase 2c-ii-d, which measured the one-T spelling at 0 acts over all 41 volumes and left it out);
@@ -59,18 +59,18 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    (`ass.ts`) bounds it at **the previous anchor** — which is why a `no-heading` defect is keyed to the *anchor's*
    page and a reading to the page the act opens on (ASS 23 p. 522 answers the defect at 526; ASS 41 p. 555 the defect
    at 577).
-4. **24 readings carry the sample, and 14 of them are two OCR failures repeating.** 8 rest on a Roman date the scanner does not
+4. **26 readings carry the sample, and 14 of them are two OCR failures repeating.** 8 rest on a Roman date the scanner does not
    read — the Kalends and the Ides, which the ASS prints where the AAS prints a numeral — and 6 on a running header
    the OCR misread (`-318`, `555`, `585`, `U9`, `2`/`98`, `5`/`49`), which `headerAgrees` refuses. Neither is a
    reading of the act: both are the scanner refusing to guess, and each row quotes the lines it was read from (§2.5).
-   The remaining 10 are single acts — ASS 1's three, the Italian-and-Latin letter of ASS 12 p. 3 with neither formula
+   The remaining 12 are single acts — ASS 1's three, the Italian-and-Latin letter of ASS 12 p. 3 with neither formula
    nor signature, `MOTU-PRQPRIO` (23 p. 522), `rtomae` (41 p. 195), the French cardinals' list read as an opening
    (41 p. 361), the by-line after a blank line (41 p. 555), `MDCCCCL` (33 p. 643). **No volume of the sample shows a page offset**:
    every header-mismatch of the sample is the OCR's reading of the right number, so the PDF page is the printed page in
    all five (spec §4's second question, answered yes *for the sample*; the series holds one genuine offset these five do
    not, ASS 7 (1872) pp. 496-547 — finding 15(d)).
-5. **64 references written, 61 by the unique rule and 3 by the opening rule, with 0 ambiguities and 0 conflicts.** Of the 97 entries,
-   88 fall in a category the registry harvests, and **64 of those 88 matched** (72.7 %): ASS 1 0, ASS 12 5, ASS 23 9,
+5. **64 references written, 61 by the unique rule and 3 by the opening rule, with 0 ambiguities and 0 conflicts.** Of the 99 entries,
+   90 fall in a category the registry harvests, and **64 of those 90 matched** (71.1 %): ASS 1 0, ASS 12 5, ASS 23 9,
    ASS 33 21, ASS 41 29 (§3). The rate climbs with the volume and with the shelf behind it, from nothing in 1865 to
    72.5 % in 1908. **The opening rule is what the ASS needed and the AAS did not.** An ASS entry carries no incipit —
    the volumes print no index, so the scanner reads the act's first eight words after the salutation (`incipit: null`,
@@ -80,15 +80,15 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    pope, a class and a date name one act, where the 2003–2009 indexes produced 60 ambiguities in 1 118 entries (that era's report, §2).
    The 2 pages that two acts each share are curated in `ACTA_SHARED_PAGES` — ASS 33 p. 3 (*I luttuosi avvenimenti* and *Quas Tu*); ASS 33 p. 641 (*De ingenii* and *Le nostre ferme speranze*) —
    so both of each pair are written rather than both withheld by invariant 25.
-6. **The 24 unmatched divide three ways, and none of them is the join's doing.** 23 have **no shelf record at all on their
-   date** (§3.3's "Same date" column is empty for every one), and they are ASS 1 pp. 578, 744; ASS 12 pp. 273, 275, 481, 588; ASS 23 pp. 427, 513, 522; ASS 33 pp. 212, 213, 401; ASS 41 pp. 37, 65, 134, 300, 301, 580, 581, 623, 748, 757, 766
+6. **The 26 unmatched divide three ways, and none of them is the join's doing.** 25 have **no shelf record at all on their
+   date** (§3.3's "Same date" column is empty for every one), and they are ASS 1 pp. 578, 744; ASS 12 pp. 273, 275, 481, 588, 636; ASS 23 pp. 427, 513, 522; ASS 33 pp. 212, 213, 401, 404; ASS 41 pp. 37, 65, 134, 300, 301, 580, 581, 623, 748, 757, 766
    — ASS 1's two apostolic letters of 1866, three acts of ASS 12 and three of ASS 23 the letters shelf does not hold,
-   the Lourdes letter of ASS 41 p. 65, and 14 of class `BREVE`: the two the volumes head with the class word
-   (ASS 12 p. 588, ASS 33 p. 401) and the 12 phase 2c-ii-a read from the ring, not one of which the briefs shelves
+   the Lourdes letter of ASS 41 p. 65, and 16 of class `BREVE`: the two the volumes head with the class word
+   (ASS 12 p. 588, ASS 33 p. 401) and the 14 phase 2c-ii-a read from the ring, not one of which the briefs shelves
    hold. These are the registry's gap, not the scanner's: the act is printed, read, dated and
    quoted here, and the shelf has never carried it. None is the `LITTERAE IN FORMA BREVIS` of ASS 23 and 33 (finding 9),
    none is held by the class rule against an encyclical (finding 7), and 1 is the Latin printing whose one candidate the
-   Italian printing already claimed (finding 8). Every one of the 24 is held `series-not-created` by the creator (§4):
+   Italian printing already claimed (finding 8). Every one of the 26 is held `series-not-created` by the creator (§4):
    **0 documents were created**, as phase 2c-i intends — the ASS joins, it does not harvest.
 7. **The two acts the class rule held are both resolved, and neither needed a match override.**
    *Catholicae Ecclesiae* of 20 November 1890, on the slave trade in Africa, is headed `LITTERAE circulares` at ASS 23
@@ -129,7 +129,7 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    matched the page carried two matched documents, and invariant 25 withheld *both* references — *I luttuosi*
    losing the one it already had — until `ACTA_SHARED_PAGES` named the pair at `ASS:33:3`, as `ASS:33:641` already
    was. With that row both are cited, and the sample gains five references, not four.
-10. **Two of the 24 readings rest on an emendation of the OCR, and the owner should check them before they are trusted.**
+10. **Two of the 26 readings rest on an emendation of the OCR, and the owner should check them before they are trusted.**
    `ASS:33:643`: the dateline prints `Anno MDCCCCL`, which is 1950; read as `MDCCCCI`, 1901 — the volume's second year, the
    twenty-fourth of the pontificate the same line names, and the year of the 450th anniversary the heading names.
    `ASS:41:619`: *Promulgandi* is dated `in Kalendas Octobres`, which is no Roman date at all; read as `III Kalendas`,
@@ -154,7 +154,7 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    none of them has an ASS entry on its date — §5's last column is empty in all but a handful — so these are acts the
    five volumes do not print, not acts the scanner missed: the ASS published the Holy See's acts selectively, and a
    volume of 672–810 pages yields between 3 entries here (ASS 1, all three read by hand) and 44 (ASS 41). For the era as a whole the registry holds
-   496 shelf documents dated 1865–1908 and **289 of them now carry a reference** (§7), of which **64** are these five
+   496 shelf documents dated 1865–1908 and **290 of them now carry a reference** (§7), of which **64** are these five
    volumes' yield, phase 2c-ii-b's five of Pius X carrying the rest. That is the number 2c-ii moves, with 0 volumes left.
 13. **The allocutions are the one category the sample cannot decide, and the count that would decide it is 1.** 9 entries
    are skipped as a category the registry does not harvest (§3.4): 8 allocutions and the chirograph of ASS 33 p. 714.
@@ -200,14 +200,14 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
 | Source | Pages | Summa pages | Scanned by rule | Entries | From a heading | Readings | Defects | Summa rows | Pages claimed | Rows unclaimed | Acts the summa omits |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | ass-1 (1865–1866) | 767 | 747–752 | 1 | 3 | 0 | 3 | 3 | 0 | 0 | 0 | 1 |
-| ass-12 (1879) | 672 | 647–653 | 10 | 11 | 2 | 1 | 1 | 12 | 9 | 3 | 1 |
+| ass-12 (1879) | 672 | 647–653 | 10 | 12 | 2 | 2 | 1 | 12 | 9 | 3 | 1 |
 | ass-23 (1890–1891) | 768 | 752–758 | 9 | 13 | 0 | 5 | 4 | 14 | 8 | 6 | 1 |
-| ass-33 (1900–1901) | 768 | 761–768 | 22 | 26 | 1 | 6 | 6 | 24 | 16 | 6 | 4 |
+| ass-33 (1900–1901) | 768 | 761–768 | 22 | 27 | 1 | 7 | 6 | 24 | 16 | 6 | 4 |
 | ass-41 (1908) | 810 | 799–810 | 37 | 44 | 4 | 9 | 8 | 37 | 27 | 10 | 10 |
 
 **Reading the columns.** “From a heading” and “Readings” do not sum to “Entries”, and are not meant to: they are two of the three
 anchors an entry can carry, and the third — the dateline, which the scanner anchors on by rule — is the majority and is not broken
-out (66 of the 97 entries are `dateline`, 7 `heading`, 24 `reading`). “Scanned by rule” is the fixture's own count, taken before the loader applies the
+out (66 of the 99 entries are `dateline`, 7 `heading`, 26 `reading`). “Scanned by rule” is the fixture's own count, taken before the loader applies the
 readings, so “Entries” is “Scanned by rule” plus “Readings” less the readings that *replace* a scanned entry rather than add one
 (6 in the sample, at ASS 1 p. 193, ASS 23 p. 318, ASS 33 p. 355, ASS 33 p. 385, ASS 41 p. 12, ASS 41 p. 361).
 
@@ -230,7 +230,7 @@ reading with a narrower correction. That is a curation decision for the era that
 
 </details>
 
-<details><summary><b>ass-12</b> — 11 acts</summary>
+<details><summary><b>ass-12</b> — 12 acts</summary>
 
 | Page | Category | Pope | Date | Opening | Description | Anchor | Heading (as printed) | Salutation | Dateline (as printed) | Header |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -245,6 +245,7 @@ reading with a narrower correction. That is a curation decision for the era that
 | 481 | LITTERAE | Leo XIII | 1880-02-24 | *Libenti prorsus animo perlegimus commentarium a Te nuper* | SSmi. D. N. Leonis XIII ad Archiepiscopum Coloniensem; quibus declarat se passurum, concordiae tnaturandae gratia, ut nomina animarum pastorum Borussico Gubernio exhibeantur, ante cano­ nicam institutionem. | dateline | LITTERAE / SSmi. D. N. Leonis XIII ad Archiepiscopum Coloniensem; quibus / declarat se passurum, concordiae tnaturandae gratia, ut nomina / animarum pastorum Borussico Gubernio exhibeantur, ante cano­ / nicam institutionem. | LEO PP. XIII. | Datum Romae apud S. Petrum die 24 Februarii 1880. Pontificatus Nostri Anno Tertio. | 481 |
 | 486 | ALLOCUTIO | Leo XIII | ????-??-?? | *Pergratus Nobis perque iucundus est conspectus vester, dilecti* | Qua SSmus Pater Leo XIII respondit catholicis scientiarum cultori­ bus, magna affici laetitia de obsequio sibi ab illis praestito ; eis­ demque adpromittit Angelicum Doctorem omnium domiciliorum scientiarum, et bonarum artium patronum caelestem. | heading | ALLOCUTIO / Qua SSmus Pater Leo XIII respondit catholicis scientiarum cultori­ / bus, magna affici laetitia de obsequio sibi ab illis praestito ; eis­ / demque adpromittit Angelicum Doctorem omnium domiciliorum / scientiarum, et bonarum artium patronum caelestem. | — | — | 486 LITTERAE |
 | 588 | BREVE | Leo XIII | 1880-03-23 | *Benedicente Domino, variis iam in orbis regionibus Institutum* | quo Sodalitates ab adoratione perpetua SSmi Sacramenti eto. nuncupatae, plenaria ditantur Indulgentia, v?riis anni diebus lu- erandâ. | dateline | BREVE quo Sodalitates ab adoratione perpetua SSmi Sacramenti eto. / nuncupatae, plenaria ditantur Indulgentia, v?riis anni diebus lu- / erandâ. | LEO PP. XIII. | Datum Romae apud s. Petrum sub Annulo Piscatoris die XXIII Martii MDCCCLXXX Pontificatus Nostri Anno Tertio. | DECRETI: M |
+| 636 | BREVE | Leo XIII | 1879-08-13 | *Ex debito Pastoralis officii humilitati Nostrae Divinitus commendati,* | Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam dividitur in duas partes, septentrionalem et meridionalem. Pars autem septentrionalis in Vicariatum distinctum erigitur et Fratribus Augustinianis Provinciae Insularum Philippinarum concreditur. | reading | ASS 12 (1879) 636-637, ass-12-1879.txt. p. 636 l. 2 'EX SECRETARIA BREVIUM', ll. 6-9 'Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam / dividitur in duas partes, septentionalem et meridionalem. Pars / autem septem, in Vicariatum distinctum erigitur et Fratribus / Augustinianis Provinciae Insularum Philippinarum concreditur.' (the OCR's 'septentionalem', 'septem' for 'septentrionalem'), l. 11 'LEO PP. XIII.', l. 13 'AD FUTURAM REI MEMORIAM' (the formula, skipped), l. 14 'Ex debito Pastoralis officii humiiitati Nostrae Divinitus / commendati' (the OCR's 'humiiitati'). The dateline is p. 637 ll. 28-29 'Datum Romae apud s. Petrum sub Annulo piscatoris XIII / Augusti MDCCCLXXIX.' The Secretariat's own 'Datum Romae ex Secretaria eiusdem sacrae Congnis die 19 Iulii 1879' that follows (p. 638) is the Congregation of Propaganda's copy, not the brief's. The summa row (p. 636) is unclaimed and no entry stands on the page. | — | — |  |
 
 </details>
 
@@ -268,7 +269,7 @@ reading with a narrower correction. That is a curation decision for the era that
 
 </details>
 
-<details><summary><b>ass-33</b> — 26 acts</summary>
+<details><summary><b>ass-33</b> — 27 acts</summary>
 
 | Page | Category | Pope | Date | Opening | Description | Anchor | Heading (as printed) | Salutation | Dateline (as printed) | Header |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -290,6 +291,7 @@ reading with a narrower correction. That is a curation decision for the era that
 | 385 | EPISTOLA ENCYCLICA | Leo XIII | 1901-01-18 | *Graves de communi re oeconomica disceptationes, quae non* | Sanctissimi Domini Nostri Leonis divina providentia Papae XIII de democratia christiana. | reading | ASS 33 (1900) 385-396, ass-33-1900.txt. p. 385 l. 1 '585' (the running header, the OCR's `5` for `3`), ll. 3-4 'EPISTOLA ENCYCLICA Sanctissimi Domini Nostri Leonis divina providentia Pa- / pae XIII de democratia christiana.', l. 8 'Graves de communi re oeconomica disceptationes, quae'; no salutation line. Dated p. 396 ll. 5-6 'Datum Romae apud Sanctum Petrum die 18 ianuarii an- / no 1901, Pontificatus Nostri vicesimo tertio.', signed 'LEO PP. XIII'. Why the scan refused it: the header's `585` is another number to headerAgrees (recover.ts); the PDF page is the printed page. Answers the scan's header-mismatch defect at p. 385 and the summa's row p. 385. | — | — |  |
 | 396 | ALLOCUTIO | Leo XIII | ????-??-?? | *Prope iam exegimus piacularis anni urbana solemnia spatiumque* | SS.mi 0. N. Leonis PP. XIII | heading | ALLOCUTIO SS.mi 0. N. Leonis PP. XIII | — | — | 396 EPISTOLA ENCYCLICA |
 | 401 | BREVE | Leo XIII | 1899-12-18 | *Quum, sicuti Nobis relatum est, a quodam Sacerdote* | , quo indulgentia centum dierum conceditur, quolibet die lucranda, recitan­ tibus submissam orationem pro conversione hebraeorum et turcarum. | dateline | BREVE, quo indulgentia centum dierum conceditur, quolibet die lucranda, recitan­ / tibus submissam orationem pro conversione hebraeorum et turcarum. | LEO PP. XIII. | ostensae. Datum Romae apud S. Petrum sub anulo Piscatoris die 18 decembris 1899, Pontificatus Nostri anno vigesimo secundo. | EX ACTIS CONSISTORIALIBUS 401 |
+| 404 | BREVE | Leo XIII | 1900-03-10 | *Oblatis Nobis precibus a dilecto filio Caesare Cagliero* | Breve, quo indulgentia tercentum dierum conceditur recitantibus subiectam in calce orationem Mariae Auxiliatrici dicatam. | reading | ASS 33 (1900) 404-405, ass-33-1900.txt. p. 404 l. 1 'EX SEGRETARIA BREVIUM' (the OCR's G for C), ll. 3-4 'BREVE, quo indulgentia tercentum dierum conceditur recitantibus subiectam in / calce orationem Mariae Auxiliatrix dicatam.', l. 6 'LEO PP. XIII.', l. 7 'Ad perpetuam rei memoriam.', l. 9 'Oblatis Nobis precibus a dilecto filio Caesare Cagliero Pro- / curatore Generali Congregationis Salesianorum'. The dateline is p. 404 ll. 37-39 'servato tamen tenore Nostrae Constitutionis de suspensione In- / dulgentiarum vertente hoc anno universalis Iubilaei. Datum / Romae apud S. Petrum sub anulo Piscatoris die 10 martii 1900, / Pontificatus Nostri anno vigesimotertio.', signed 'Pro Dno CARD. MACCHI NICOLAUS MARINI, Substitutus.'; the Congregation of Indulgences' 'Datum Romae ex eadem Secretaria die 17 martii 1900' at the head of p. 405 is its copy. The summa row (p. 404) is unclaimed and no entry stands on the page. | — | — |  |
 | 449 | LITTERAE | Leo XIII | 1901-02-11 | *In maximis occupationibus variisque acerbitatibus solatium Nobis non* | SS.mi Patris Leonis XIII ad E.mum Archiepiscopum Vestmonasteriensem et ad alios Provinciae Episcopos de catholicismo liberali et rationalismo. | reading | ASS 33 (1900) 449-450, ass-33-1900.txt. p. 449 l. 1 'U9' (the running header, the OCR's reading of 449), ll. 3-4 'LITTERAE SS.mi Patris Leonis Xiil ad E.mum Archiepiscopum Vestmonasterien - / sem et ad alios Provinciae Episcopos de catholicismi) liberali et rationalismo.', ll. 7-8 'Venerabiles Fratres / Salutem et Apostolicam Benedictionem.', l. 10 'In maximis occupationibus variisque acerbitatibus solatium'; no salutation line. Dated p. 450 ll. 38-39 'Datum Romae apud Sanctum Petrum, die 11 februarii 1901, / anno Pontificatus Nostri vicesimo tertio.', signed 'LEO PP. XIII.'. Why the scan refused it: the header's `U9` is two characters from 449 and headerAgrees (recover.ts) admits one; the PDF page is the printed page. Answers the scan's header-mismatch defect at p. 449 and the summa's row p. 449. | — | — |  |
 | 577 | LITTERAE IN FORMA BREVIS | Leo XIII | 1901-05-11 | *Saecularis eventus faustitas, quae nobilem cohortem vestram hisce* | SSmi O. N. Leonis XIII, occasione anni centesimi ab in­ stitutione nobilis cohortis Sacratissimum Principem protuentis. | dateline | LITTERAE in forma Brevis SSmi O. N. Leonis XIII, occasione anni centesimi ab in­ / stitutione nobilis cohortis Sacratissimum Principem protuentis. | LEO PP. XIII. | trariis quibuscumque. Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die 11 maii 1901. Pontificatus Nostri Anno Vicesimo quarto. | 577 |
 | 641 | LITTERAE | Leo XIII | 1901-02-20 | *De ingenii doctrinaeque fructibus quos nobis frequentes catholicorum* | SS.mi Patris Leonis XIII ad auctorem libri in quo exposita est admira­ bilis inhabitatio Sancti Spiritus in animis iustis. | dateline | LITTERAE SS.mi Patris Leonis XIII ad auctorem libri in quo exposita est admira­ / bilis inhabitatio Sancti Spiritus in animis iustis. | — | Datum Romae apud Sanctum Petrum die 20 februarii 1901, Pontificatus Nostri vicesimo quarto. | 641 |
@@ -459,15 +461,17 @@ reading with a narrower correction. That is a curation decision for the era that
 | ASS:41:12 | Pius X | EPISTOLA | 1905-06-08 | *Quibus Nos litteris septuagesimum aetatis annum faustum et* | ASS 41 (1908) 12-13, ass-41-1908.txt. p. 12 l. 27 'EPISTOLA', ll. 28-29 'Qua Pontifex grati animi sensus profitetur erga imperatorem / Sinarum.', l. 31 'AUGUSTISSIMO POTENTISSIMOQUE IMPERATORI SINARUM', l. 32 'PEKINUM', l. 33 'PIUS PP. x', ll. 34-35 'Augustissime et potentissime Imperator, / salutem et prosperitatem.', ll. 37-38 'Quibus Nos litteris septuagesimum aetatis annum faustum / et felicem Maiestati Suae Imperatrici Sinarum ominabamur,'. Dated p. 13 ll. 15-16 'Datum Romae apud S. Petrum, die VIII Iunii MDCCCCV, / Pontificatus Nostri anno secundo.'. Why the scan misread it: the greeting is broken before its `salutem`, and its first line ('Augustissime et potentissime Imperator,') carries none of the vocabulary the greeting rule knows, so the preamble skip stops there and the opening is read from the greeting itself. One act of the sample prints the shape (p. 18 l. 13 sets the same greeting on one line, which the rule reads whole), so it is read here rather than given a rule. Answers the scanned entry at p. 12, whose opening it replaces. |
 | ASS:41:555 | Pius X | EXHORTATIO | 1908-08-04 | *Haerent animo penitus, suntque plena formidinis, quae gentium* | ASS 41 (1908) 555-577, ass-41-1908.txt. p. 555 l. 4 'EXHORTATIO AD CLERUM CATHOLICUM', ll. 6-7 'SS. D. N. Pii div. prov. Papae X in quinquagesimo natali / sacerdotii sui.' (after a blank line), l. 9 'PIUS PP. X', l. 10 'Dilecti Filii, salutem et Apostolicam benedictionem.', l. 12 'Haerent animo penitus, suntque plena formidinis, quae / gentium Apostolus'. Dated p. 577 ll. 26-27 'Datum Romae, apud Sanctum Petrum, die iv Augusti / anno MCMVIII, Pontificatus Nostri ineunte sexto.', signed 'PIUS PP. X.'. Why the scan missed it: the heading's block ends at the blank line before the by-line, and the by-line (mixed case) stands between the block and the salutation, so neither the block, the lines above it nor the salutation rule opens the act (one act in the sample); the anchor at p. 577 then found no heading. Answers the summa's unclaimed row p. 555 and the scan's no-heading defect at p. 577. |
 | ASS:41:619 | Pius X | CONSTITUTIO APOSTOLICA | 1908-09-29 | *Promulgandi pontificias Constitutiones ac leges non idem semper* | ASS 41 (1908) 619-620, ass-41-1908.txt. p. 619 l. 3 'CONSTITUTIO APOSTOLICA', l. 4 'De promulgatione legum et evulgatione actorum S. Sedis.', l. 6 'PIUS EPISCOPUS', l. 7 'SERVUS SERVORUM DEI', l. 8 'Ad perpetuam rei memoriam.', l. 10 'Promulgandi pontificias Constitutiones ac leges non idem / semper decursu temporis'. Dated p. 620 ll. 29-31 'Datum Romae apud S. Petrum, anno Incarnationis Do- / minicae millesimo nongentesimo octavo, in Kalendas Octo- / bres, Pontificatus Nostri sexto.': `in Kalendas` is the OCR's reading of `III Kalendas` (the volume reads `III` as `in` again at p. 298, `xxin` for `xxiii`), the third day before the Kalends of October, 29 September 1908 -- a literal `in Kalendas` is no Roman date. Why the scan missed the date: the Kalends form is not read by rule. Answers the scan's no-date defect at p. 619 and the summa's row p. 619. |
+| ASS:12:636 | Leo XIII | BREVE | 1879-08-13 | *Ex debito Pastoralis officii humilitati Nostrae Divinitus commendati,* | ASS 12 (1879) 636-637, ass-12-1879.txt. p. 636 l. 2 'EX SECRETARIA BREVIUM', ll. 6-9 'Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam / dividitur in duas partes, septentionalem et meridionalem. Pars / autem septem, in Vicariatum distinctum erigitur et Fratribus / Augustinianis Provinciae Insularum Philippinarum concreditur.' (the OCR's 'septentionalem', 'septem' for 'septentrionalem'), l. 11 'LEO PP. XIII.', l. 13 'AD FUTURAM REI MEMORIAM' (the formula, skipped), l. 14 'Ex debito Pastoralis officii humiiitati Nostrae Divinitus / commendati' (the OCR's 'humiiitati'). The dateline is p. 637 ll. 28-29 'Datum Romae apud s. Petrum sub Annulo piscatoris XIII / Augusti MDCCCLXXIX.' The Secretariat's own 'Datum Romae ex Secretaria eiusdem sacrae Congnis die 19 Iulii 1879' that follows (p. 638) is the Congregation of Propaganda's copy, not the brief's. The summa row (p. 636) is unclaimed and no entry stands on the page. |
+| ASS:33:404 | Leo XIII | BREVE | 1900-03-10 | *Oblatis Nobis precibus a dilecto filio Caesare Cagliero* | ASS 33 (1900) 404-405, ass-33-1900.txt. p. 404 l. 1 'EX SEGRETARIA BREVIUM' (the OCR's G for C), ll. 3-4 'BREVE, quo indulgentia tercentum dierum conceditur recitantibus subiectam in / calce orationem Mariae Auxiliatrix dicatam.', l. 6 'LEO PP. XIII.', l. 7 'Ad perpetuam rei memoriam.', l. 9 'Oblatis Nobis precibus a dilecto filio Caesare Cagliero Pro- / curatore Generali Congregationis Salesianorum'. The dateline is p. 404 ll. 37-39 'servato tamen tenore Nostrae Constitutionis de suspensione In- / dulgentiarum vertente hoc anno universalis Iubilaei. Datum / Romae apud S. Petrum sub anulo Piscatoris die 10 martii 1900, / Pontificatus Nostri anno vigesimotertio.', signed 'Pro Dno CARD. MACCHI NICOLAUS MARINI, Substitutus.'; the Congregation of Indulgences' 'Datum Romae ex eadem Secretaria die 17 martii 1900' at the head of p. 405 is its copy. The summa row (p. 404) is unclaimed and no entry stands on the page. |
 
 ## 3. The join (spec §5)
 
 | Source | Entries | In a harvested category | Matched | unique | opening | toponym | curated | Ambiguous | Unmatched | Skipped (category not harvested) | Claimed twice | Shared pages |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ass-1 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
-| ass-12 | 11 | 9 | 5 | 5 | 0 | 0 | 0 | 0 | 4 | 2 | 0 | 0 |
+| ass-12 | 12 | 10 | 5 | 5 | 0 | 0 | 0 | 0 | 5 | 2 | 0 | 0 |
 | ass-23 | 13 | 13 | 9 | 8 | 1 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
-| ass-33 | 26 | 24 | 21 | 21 | 0 | 0 | 0 | 0 | 3 | 2 | 0 | 0 |
+| ass-33 | 27 | 25 | 21 | 21 | 0 | 0 | 0 | 0 | 4 | 2 | 0 | 0 |
 | ass-41 | 44 | 40 | 29 | 27 | 2 | 0 | 0 | 0 | 11 | 4 | 0 | 0 |
 
 ### 3.1 Matches
@@ -554,12 +558,14 @@ reading with a narrower correction. That is a curation decision for the era that
 | ASS 12 (1879) 275 | LITTERAE | 1879-09-11 | *Gratulationes et officia Cleri tui, venerabilis Frater, qui* | SS. D. N. LEONIS XIII. AD EPISCOPUM VIGLEBANI | — | — |
 | ASS 12 (1879) 481 | LITTERAE | 1880-02-24 | *Libenti prorsus animo perlegimus commentarium a Te nuper* | SSmi. D. N. Leonis XIII ad Archiepiscopum Coloniensem; quibus declarat se passurum, concordiae tnaturandae gratia, ut nomina animarum pastorum Borussico Gubernio exhibeantur, ante cano­ nicam institutionem. | — | — |
 | ASS 12 (1879) 588 | BREVE | 1880-03-23 | *Benedicente Domino, variis iam in orbis regionibus Institutum* | quo Sodalitates ab adoratione perpetua SSmi Sacramenti eto. nuncupatae, plenaria ditantur Indulgentia, v?riis anni diebus lu- erandâ. | — | — |
+| ASS 12 (1879) 636 | BREVE | 1879-08-13 | *Ex debito Pastoralis officii humilitati Nostrae Divinitus commendati,* | Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam dividitur in duas partes, septentrionalem et meridionalem. Pars autem septentrionalis in Vicariatum distinctum erigitur et Fratribus Augustinianis Provinciae Insularum Philippinarum concreditur. | — | — |
 | ASS 23 (1890) 427 | LITTERAE APOSTOLICAE | 1890-11-12 | *Religiosus Ordo Benedicti Patris de rationibus Ecclesiae reique* | Sanctissimi D. N. Leonis XIII de regimine et disciplina Congregationis Anglo-Benedictinae novanda. | — | — |
 | ASS 23 (1890) 513 | LITTERAE APOSTOLICAE | 1890-11-08 | *Praeclara inter monumenta, quae maiorum pietas in Italia* | Sanctissimi D. N. Leonis XIII; de iuribus Archiepiscopi bariensis et privilegiis magni Prioris Basilicae s. Nicolai. | — | — |
 | ASS 23 (1890) 522 | MOTU PROPRIO | 1891-03-14 | *Ut mysticam Sponsam Christi, qui lux vera est,* | Sanctissimi D. N. Leonis XIII; de vaticana specula astronomica restituenda et amplificanda. | — | — |
 | ASS 33 (1900) 212 | BREVE | 1893-05-01 | *Cum, sicuti accepimus, pia Christifidelium Confraternitas sub titulo* | CONFRATERNITAS quotidianae et universalis adorationis, rite Taurini erecta, in­ dulgentiis honestatur. | — | — |
 | ASS 33 (1900) 213 | BREVE | 1894-08-21 | *Romanorum Pontificum praedecessorum Nostrorum vestigiis inhaerentes, pias fidelium* | CONFRATERNITAS eadem erigitur in primariam, aliisque dotatur indulgentiis | — | — |
 | ASS 33 (1900) 401 | BREVE | 1899-12-18 | *Quum, sicuti Nobis relatum est, a quodam Sacerdote* | , quo indulgentia centum dierum conceditur, quolibet die lucranda, recitan­ tibus submissam orationem pro conversione hebraeorum et turcarum. | — | — |
+| ASS 33 (1900) 404 | BREVE | 1900-03-10 | *Oblatis Nobis precibus a dilecto filio Caesare Cagliero* | Breve, quo indulgentia tercentum dierum conceditur recitantibus subiectam in calce orationem Mariae Auxiliatrici dicatam. | — | — |
 | ASS 41 (1908) 37 | BREVE | 1907-07-19 | *In hac Beati Petri Principis Apostolorum Cathedra, nullis* | Pontifex laudat Collegium Americanum Lovanii in Belgio oc­ casione quinquagesimi anni ab erectione. | — | — |
 | ASS 41 (1908) 65 | EPISTOLA | 1907-12-24 | *Solemnia sacra, quae in mensem Februarium proximum apparantur* | «Qua Pontifex mittit Legatum Apostolicum ad quinquagesima solemnia in honorem B. M. V. de Lourdes. | — | — |
 | ASS 41 (1908) 134 | BREVE | 1907-11-27 | *Summa Deus hominum miseratione motus, mirifica subinde facit,* | Indulgentia plenaria in forma iubilaei conceditur visitantibus cryptam de " Massabielle „ civitatis Lapurdensis. | — | — |
@@ -594,7 +600,7 @@ reading with a narrower correction. That is a curation decision for the era that
 
 | Reason | Entries |
 |---|---|
-| series-not-created | 24 |
+| series-not-created | 26 |
 
 Created: 0 (expected 0: phase 2c-i joins only).
 
@@ -683,4 +689,4 @@ Created: 0 (expected 0: phase 2c-i joins only).
 
 ## 7. Corpus
 
-Documents: 8569; with an ASS reference: 64; shelf documents dated 1865–1908: 496, of which with a reference of either series: 289.
+Documents: 8569; with an ASS reference: 64; shelf documents dated 1865–1908: 496, of which with a reference of either series: 290.

@@ -223,6 +223,17 @@
     "omitted": [
       700,
       757
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve quo conceditur indulgentia tercentum dierum recitantibus orationem in calce relatam, in honorem Mariae SSmae Auxiliatricis",
+          "page": 757,
+          "raw": "Breve quo conceditur indulgentia / tercentum dierum recitantibus / orationem in calce relatam, in / honorem Mariae SSmae Auxilia­ / tricis 757",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

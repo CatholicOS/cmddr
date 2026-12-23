@@ -332,6 +332,24 @@
     ],
     "omitted": [
       594
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve, quo indulgentia tercentum dierum conceditur illi qui iacula- toriae Sia benedetta etc. adiecerit Madre di Dio",
+          "page": 594,
+          "raw": "Breve, quo indulgentia tercentum dierum conceditur illi qui iacula- / toriae Sia benedetta etc. adiecerit Madre di Dio 594",
+          "heading": "EX S. CONGREGATIONE BREVIUM."
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Breve SSmi D. N. Leonis Papae XIII, quo editio gradualis Romani, iam confecta, nec non antiphonarii et psalterii iam aggressa, ab Equité F. Pustet Ratisbonensi probatur et authentica declaratur",
+          "page": 289,
+          "raw": "Breve SSmi D. N. Leonis Papae XIII, quo editio gradualis Romani, / iam confecta, nec non antiphonarii et psalterii iam aggressa, ab / Equité F. Pustet Ratisbonensi probatur et authentica declaratur 289",
+          "heading": "EX S. CONGREGATIONE BREVIUM."
+        }
+      ]
+    }
   }
 }

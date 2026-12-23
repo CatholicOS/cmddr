@@ -305,6 +305,17 @@
     "omitted": [
       69,
       209
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve Sanctissimi D. N. concedens plenariam indulgentiam occasione sui quinquagesimi anni Episcopalis honoris. .",
+          "page": 69,
+          "raw": "Breve Sanctissimi D. N. concedens / plenariam indulgentiam occasio­ / ne sui quinquagesimi anni Epi­ / scopalis honoris. . . » 69",
+          "heading": "EX ACTIS CONCISTORIALIBUS"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

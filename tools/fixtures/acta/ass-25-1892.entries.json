@@ -387,6 +387,17 @@
     "omitted": [
       15,
       65
-    ]
+    ],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": [
+        {
+          "description": "Litterae in forma brevis ; de institutione Consociationis Sacrae Familiae unicae et universalis",
+          "page": 8,
+          "raw": "Litterae in forma brevis ; de insti­ / tutione Consociationis Sacrae Fa­ / miliae unicae et universalis » 8",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

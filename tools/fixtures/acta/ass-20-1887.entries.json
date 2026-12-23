@@ -300,6 +300,17 @@
       559,
       593,
       614
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Litterae in forma Brevis, quibus SS. Pater concedit ut Patriarhaè, Archiepiscopi et Episcopi birreto violacei coloris uti valeant",
+          "page": 369,
+          "raw": "Litterae in forma Brevis, quibus / SS. Pater concedit ut Patriarhaè, / Archiepiscopi et Episcopi birreto / violacei coloris uti valeant. » 369",
+          "heading": "(before any heading)"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

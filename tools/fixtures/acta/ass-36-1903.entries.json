@@ -1379,6 +1379,17 @@
       594,
       599,
       659
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve Pii PP. X ad ephemerides Les Missions Catholiques",
+          "page": 593,
+          "raw": "Breve Pii PP. X ad ephemerides Les / Missions Catholiques . . 593",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

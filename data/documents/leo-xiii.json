@@ -3147,7 +3147,13 @@
     "characteristics": [
       "in-forma-brevis"
     ],
-    "sourceGenreLabel": "briefs"
+    "sourceGenreLabel": "briefs",
+    "acta": {
+      "series": "ASS",
+      "volume": 26,
+      "year": 1893,
+      "page": 440
+    }
   },
   {
     "id": "mag:leo-xiii/sullo-scorcio-1894",

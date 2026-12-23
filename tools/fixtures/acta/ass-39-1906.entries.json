@@ -2171,6 +2171,17 @@
       529,
       531,
       584
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Brevia solemnis beatificationis Venn. Marci Crisini, Stephani Pongra- czii et Melchioris Grodeczii; nec non Ven. Stephani Bellesini» 14.5;",
+          "page": 263,
+          "raw": "Brevia solemnis beatificationis Venn. Marci Crisini, Stephani Pongra- / czii et Melchioris Grodeczii; nec non Ven. Stephani Bellesini» 14.5; 263",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

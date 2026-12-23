@@ -441,6 +441,17 @@
         "raw": "Constitutio SSmi D. N. Leonis Pa­ / pae XIII, qua nonnulla controver­ / siarum capita inter Episcopos et / Missionarios Regulares Angliae et / Scotiae definiuntur. ...» 481"
       }
     ],
-    "omitted": []
+    "omitted": [],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": [
+        {
+          "description": "Breve: quo conceduntur speciales indulgentiae peregrinantes ad sanctuaria insigniora, tum Romae tum italiae totius. .",
+          "page": 565,
+          "raw": "Breve: quo conceduntur speciales / indulgentiae peregrinantes ad / sanctuaria insigniora, tum Romae / tum italiae totius. . . » 565",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }
