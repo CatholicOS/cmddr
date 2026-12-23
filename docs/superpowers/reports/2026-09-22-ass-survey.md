@@ -27,7 +27,7 @@ so there is no closing heading to report. Both print no heading, and before this
 | 2 | 1867 | Pius IX | 719 | 695–701 | LITTERAE APOSTOLICAE | EX S. GREG. S. R. D. INQU1S1T. | 2 | 1 | 1 | 3 | 1 | 2 | 1 | 5 | 2 | ✓ |
 | 3 | 1867 | Pius IX | 696 | 665–670 | ACTA SOLEMNIORA ROMANI PONTIFICIS | ACTA CONSISTORIALIA. | 5 | 5 | 0 | 15 | 4 | 11 | 1 | 6 | 0 | ✓ |
 | 4 | 1868 | Pius IX | 717 | 684–690 | ACTA SOLEMNIORE ROM. PONTIFICIS | ACTA CONSISTORIALIA | 9 | 7 | 2 | 9 | 7 | 2 | 2 | 3 | 1 | ✓ |
-| 5 | 1869–70 | Pius IX | 712 | 691–696 | ACTA SOLEMNIORA ROM. PONriFICIS | EX SECRETARIA BREVIUM. | 6 | 5 | 1 | 15 | 6 | 9 | 0 | 9 | 0 | ✓ |
+| 5 | 1869–70 | Pius IX | 712 | 691–696 | ACTA SOLEMNIORA ROM. PONriFICIS | EX SECRETARIA BREVIUM. | 6 | 5 | 1 | 15 | 6 | 9 | 0 | 10 | 0 | ✓ |
 | 6 | 1870–71 | Pius IX | 776 | 597–603 | ACTA SOLEMNIORA ROM. PONTIFICIS | EX SECRETARIA BREVIUM. | 7 | 6 | 1 | 31 | 6 | 25 | 1 | 11 | 1 | ✓ |
 | 7 | 1872–73 | Pius IX | 784 | 751–760 | EX ACTIS AD INSTAR CONSISTORIALIUM | EX SECRETARIA BREVIUM. | 5 | 3 | 2 | 13 | 4 | 9 | 1 | 7 | 1 | ✓ |
 | 8 | 1874–75 | Pius IX | 748 | 727–733 | ACTA SOLEMNIORÂ | EX S. CONGR. S. R. U. ÍNQUISIT. | 6 | 4 | 2 | 24 | 4 | 20 | 2 | 14 | 0 | ✓ |
@@ -72,7 +72,7 @@ only honest measure of what the scanner reads in a volume it has not been curate
 
 | Decade | Volumes | Pages | Acts | Summa rows | Claimed | Claimed % | Defects | Brevia | Volumes with no summa |
 |---|---|---|---|---|---|---|---|---|---|
-| 1860s | 5 | 3611 | 23 | 42 | 18 | 43 % | 26 | 4 | 0 |
+| 1860s | 5 | 3611 | 23 | 42 | 18 | 43 % | 27 | 4 | 0 |
 | 1870s | 7 | 5084 | 50 | 111 | 34 | 31 % | 65 | 6 | 0 |
 | 1880s | 10 | 6813 | 69 | 106 | 52 | 49 % | 42 | 5 | 0 |
 | 1890s | 10 | 7678 | 86 | 134 | 55 | 41 % | 47 | 7 | 0 |
@@ -427,4 +427,4 @@ shelf column is thin can yield few references however well it scans — the join
 ## 7. Totals
 
 41 volumes, 30021 pages; **500 acts** read by rule; 671 summa rows of which 357 claimed
-(53 %); 273 defects, 28 of them brevia; 0 volumes with no summa located.
+(53 %); 274 defects, 28 of them brevia; 0 volumes with no summa located.
