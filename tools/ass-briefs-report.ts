@@ -21,7 +21,7 @@ import { ACTA_SOURCES, type ActaSource } from './src/acta/join.js';
 import { RING_RE } from './src/acta/ass-headings.js';
 import { ASS_READINGS } from './src/acta/curation.js';
 import { DATUM_RE, PONTIFICATUS_RE, type AssScan } from './src/acta/ass.js';
-import { normalisePage, parseSummaBriefRows, parseSummaPapalPart } from './src/acta/summa.js';
+import { normalisePage, parseSummaBriefRows, parseSummaUnreadBriefRows, parseSummaPapalPart } from './src/acta/summa.js';
 
 const STORE = `${process.env['ACTA_SOURCES'] ?? `${homedir()}/development/sources/ASS`}/txt`;
 const sources = ACTA_SOURCES.filter((s): s is ActaSource => s.kind === 'ass').sort((a, b) => a.volume - b.volume);
@@ -83,7 +83,7 @@ const briefRows: BriefRow[] = loaded.flatMap((v) => parseSummaBriefRows(v.summa)
 const SUMMA_PAGE_OFF: Readonly<Record<string, string>> = { 'ASS 9:514': 'ASS:9:515' };
 const NOT_CURATED: Readonly<Record<string, string>> = {
   'ASS 9:169': "a brief of Pius VI (26 April 1796) printed as the text of an indulgence decree of 1875-76; Pius VI is not in the pope table (`ACTA_POPES` begins with Pius IX), so no entry can carry it",
-  'ASS 9:509': "the same brief of Pius VI, printed a second time (`Breve eiusdem Pontificis nobis exhibetur`); see ASS 9:169",
+  'ASS 9:509': "a second brief of Pius VI, *Vehementer Nos* (26 May 1796), printed beside the first, *Salvator Noster* (26 April 1796, ASS 9:169); also outside the pope table",
   'ASS 12:331': "the *Decretum Urbis et Orbis* of the Congregation of Rites that orders the brief, not the brief: it is not a papal act",
 };
 const claims = (v: Loaded, page: number | null) => page !== null && v.scan.entries.some((e) => e.page === page);
@@ -187,6 +187,11 @@ const resolved = (r: BriefRow): string => {
 out.push('### Unclaimed brief rows and what became of each', '', `${unclaimed2.length} rows: ${unclaimed2.filter((r) => resolved(r).startsWith('curated')).length} are answered by a curated reading in \`ASS_READINGS\` (the page quoted, the act created later) and ${unclaimed2.filter((r) => !resolved(r).startsWith('curated')).length} are no papal act of the registry's, for the reason given.`, '');
 out.push('| Volume | Page | Row | Resolution |', '|---|---:|---|---|');
 for (const r of unclaimed2) out.push(`| ${label(r.v.s)} | ${r.page} | ${cell(clip(r.description, 70))} | ${cell(resolved(r))} |`);
+out.push('');
+const unread2 = loaded.flatMap((v) => parseSummaUnreadBriefRows(v.summa).map((r) => ({ v, ...r })));
+out.push(`### Brief rows whose page the OCR leaves unreadable`, '', `${unread2.length} brief rows end in a page token \`normalisePage\` rejects (\`parseSummaUnreadBriefRows\`); they are closed there, not run into the next row, and listed here. ASS 40's Bonaventura a Barcinone (\`3st5\`, the act opens at p. 325) is curated as \`ASS:40:325\`; ASS 41's Barat (\`7$7\`, p. 757) is a scanned entry's page already.`, '');
+out.push('| Volume | Heading | Row |', '|---|---|---|');
+for (const r of unread2) out.push(`| ${label(r.v.s)} | ${cell(r.heading)} | ${cell(clip(r.description, 90))} |`);
 out.push('');
 const beatVols = loaded.filter((v) => beatBrief.some((r) => r.v === v));
 out.push(`Beatification briefs among them, by volume: ${beatVols.length === 0 ? 'none' : beatVols.map((v) => `ASS ${v.s.volume} (${v.s.year}) ${beatBrief.filter((r) => r.v === v).length}`).join(', ')}. The earliest is ASS ${firstBeat}; ${volList(loaded.filter((v) => v.s.volume < firstBeat))} ${loaded.filter((v) => v.s.volume < firstBeat).length === 0 ? '' : 'list none'}. Volumes after it with none: ${volList(loaded.filter((v) => v.s.volume > firstBeat && !beatVols.includes(v)))}.`, '');

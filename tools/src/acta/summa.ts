@@ -382,8 +382,26 @@ const CAPS_ONLY_RE = /^[^a-z]*[A-Z]{2}[^a-z]*$/;
  * on (`ag- 133-`, ASS 38 (1905) 133) is read with the dash removed.
  */
 export function parseSummaBriefRows(text: string): (SummaRow & { heading: string })[] {
+  return briefRowsOf(text).filter((r): r is SummaRow & { heading: string } => r.page !== null);
+}
+
+/**
+ * The brief rows whose page token the summa prints but `normalisePage` rejects (ASS 40 (1907):
+ * `Breve solemnis beatificationis Ven. Bonaventurae a Barcinone . . » 3st5`, the OCR's `t` for a
+ * digit): a row that ends in a leader or sign and a short token holding a digit, though
+ * `ROW_END_RE` reads no page from it. It is closed there, not run into the next row, which would
+ * take the next row's page and make an act no scanned entry sits on look claimed.
+ */
+export function parseSummaUnreadBriefRows(text: string): (Omit<SummaRow, 'page'> & { heading: string })[] {
+  return briefRowsOf(text).filter((r) => r.page === null).map(({ description, raw, heading }) => ({ description, raw, heading }));
+}
+
+/** A row end `ROW_END_RE` does not read: a leader or sign, then a token of up to six characters with a digit in it. */
+const UNREAD_END_RE = /^(.*?)(?:\s*(?:pag\.|»|>|\*|·|\.+))\s*(?=\S{0,5}\d)\S{1,6}\s*\.?\s*$/;
+
+function briefRowsOf(text: string): (Omit<SummaRow, 'page'> & { page: number | null; heading: string })[] {
   const papal = new Set(parseSummaPapalPart(text).rows.map((r) => `${r.page}|${r.description}`));
-  const out: (SummaRow & { heading: string })[] = [];
+  const out: (Omit<SummaRow, 'page'> & { page: number | null; heading: string })[] = [];
   let heading = '(before any heading)';
   let acc: string[] = [];
   for (const lineRaw of text.split('\f').flatMap(splitColumns)) {
@@ -395,12 +413,13 @@ export function parseSummaBriefRows(text: string): (SummaRow & { heading: string
     const m = line.match(ROW_END_RE);
     if (!m && SECTION_HEAD_RE.test(line) && CAPS_ONLY_RE.test(line.trim().replace(/\(\w{1,2}\)/g, ''))) { heading = line.replace(/\s+/g, ' ').trim(); acc = []; continue; }
     acc.push(line.trim());
-    if (!m) continue;
-    const page = normalisePage(m[2]!);
+    const u = m ? null : line.match(UNREAD_END_RE);
+    if (!m && !u) continue;
+    const page = m ? normalisePage(m[2]!) : null;
     const raw = acc.join(' / ');
-    const description = acc.slice(0, -1).concat(m[1]!.trim()).join(' ').replace(/­\s*/g, '').replace(/\s*[.»>*·]+\s*$/, '').replace(/\s+/g, ' ').trim();
+    const description = acc.slice(0, -1).concat((m ?? u)![1]!.trim()).join(' ').replace(/­\s*/g, '').replace(/(?:\s*[.»>*·])+\s*$/, '').replace(/\s+/g, ' ').trim();
     acc = [];
-    if (page === null || !BRIEF_ROW_RE.test(description) || papal.has(`${page}|${description}`)) continue;
+    if (!BRIEF_ROW_RE.test(description) || (page !== null && papal.has(`${page}|${description}`))) continue;
     out.push({ description, page, raw, heading });
   }
   return out;

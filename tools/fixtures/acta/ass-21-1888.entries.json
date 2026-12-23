@@ -496,7 +496,14 @@
     ],
     "omitted": [],
     "briefs": {
-      "claimed": [],
+      "claimed": [
+        {
+          "description": "Litterae in forma Brevis SSmi D. N. Leonis XIII, quibus iubetur conflari insigne, habens formam crucis, in memoria quinquagesimi anni sui sacerdotii",
+          "page": 65,
+          "raw": "Litterae in forma Brevis SSmi D. / N. Leonis XIII, quibus iubetur / conflari insigne, habens formam / crucis, in memoria quinquagesi­ / mi anni sui sacerdotii . . » 65",
+          "heading": "LITTERAE"
+        }
+      ],
       "unclaimed": []
     }
   }

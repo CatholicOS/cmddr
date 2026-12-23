@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { checkSumma, locateSumma, normalisePage, PAPAL_HEAD_FORMS, parseSummaBriefRows, parseSummaPapalPart, splitColumns } from '../src/acta/summa.js';
+import { readdirSync, readFileSync } from 'node:fs';
+import { checkSumma, locateSumma, normalisePage, PAPAL_HEAD_FORMS, parseSummaBriefRows, parseSummaUnreadBriefRows, parseSummaPapalPart, splitColumns } from '../src/acta/summa.js';
 
 describe('normalisePage (spec §4): the OCR of a page number in the summa', () => {
   it('reads the digits and the letters the OCR puts for them: ig3 → 193, 3oo → 300, 3oi → 301, i3o → 130, 6 19 → 619, 5 80 → 580', () => {
@@ -371,13 +371,22 @@ describe('the first curation round (phase 2c-i, Task 4): the summa shapes the fi
 
 describe('parseSummaBriefRows (phase 2c-iii): the brief rows outside the papal part', () => {
   const fixture = (n: number) => readFileSync(new URL(`../fixtures/acta/ass-${n}-${n === 38 ? 1905 : n === 40 ? 1907 : 1890}.summa.txt`, import.meta.url), 'utf8');
-  it('ASS 40: the beatification briefs under EX SECRETARIA BREVIUM, pages 195, 203, 394 and 457', () => {
+  it('ASS 40: the beatification briefs under EX SECRETARIA BREVIUM at pages 195, 203 and 457; the fourth, whose page the OCR prints `3st5`, is an unread row and does not take the next row\'s page (394)', () => {
     const rows = parseSummaBriefRows(fixture(40));
-    expect(rows.map((r) => r.page)).toEqual([195, 203, 394, 457]);
+    expect(rows.map((r) => r.page)).toEqual([195, 203, 457]);
     expect(rows.every((r) => r.heading === 'EX SECRETARIA BREVIUM')).toBe(true);
     expect(rows[0]!.description).toMatch(/^Breve solemnis beatificationis Ven\. Iuliae Billiart/);
-    // Bonaventura a Barcinone's own page is the OCR's `3st5`, no number: its row runs into the next, which ends at 394.
-    expect(rows[2]!.description).toMatch(/Bonaventurae a Barcinone.*Nova privilegia/);
+    const unread = parseSummaUnreadBriefRows(fixture(40));
+    expect(unread).toHaveLength(1);
+    expect(unread[0]!.description).toBe('Breve solemnis beatificationis Ven. Bonaventurae a Barcinone');
+    expect(unread[0]!.heading).toBe('EX SECRETARIA BREVIUM');
+  });
+  it('sweeps every volume: the only unread brief rows of the series are ASS 40 Bonaventura (3st5) and ASS 41 Barat (7$7)', () => {
+    const found: string[] = [];
+    for (const f of readdirSync(new URL('../fixtures/acta/', import.meta.url)).filter((x) => x.endsWith('.summa.txt'))) {
+      for (const r of parseSummaUnreadBriefRows(readFileSync(new URL(`../fixtures/acta/${f}`, import.meta.url), 'utf8'))) found.push(`${f.slice(0, 6)} ${r.description.slice(0, 40)}`);
+    }
+    expect(found).toEqual(['ass-40 Breve solemnis beatificationis Ven. Bona', 'ass-41 Breve beatificationis Ven. Servae Dei Ma']);
   });
   it("ASS 38: Vianney's row (page 133, past the OCR's stray dash) and Agathangelus's (197), both filed under EX SACRO CONSISTORIO by column-read order, past the running head's `II` residue", () => {
     const rows = parseSummaBriefRows(fixture(38));
