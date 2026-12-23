@@ -782,7 +782,7 @@ describe('the subscription (2c-iii spec §4.4): the first line within four after
     expect(scanVolume([page], { volume: 12, year: 1879, yearTo: 1879, lastBodyPage: 1 }).entries[0]!.evidence.subscription).toBeNull();
   });
   it('a curated reading takes it from the quotation in its evidence, null when none is quoted', () => {
-    const base = { pope: 'Leo XIII', category: 'LITTERAE', date: '1900-01-01', opening: 'a b c', description: 'd' };
+    const base = { pope: 'Leo XIII', category: 'LITTERAE', date: '1900-01-01', opening: 'a b c', description: 'd', pdfPage: 3 };
     const scan = { entries: [], defects: [], summa: { pages: null, rows: [], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [] } } };
     const [a] = applyAssReadings(scan, 33, 1900, { 'ASS:33:3': { ...base, evidence: "p. 3 l. 15 countersigned 'L. Card. NINA.', l. 16 'Pro Dno'" } });
     const [b] = applyAssReadings(scan, 33, 1900, { 'ASS:33:3': { ...base, evidence: "p. 3 l. 2 'PIUS PP. X.' signed alone" } });

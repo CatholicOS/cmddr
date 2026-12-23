@@ -4163,11 +4163,14 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // ten volumes holding 49 entries of which ASS 1's 2 were already counted here. 196 since
     // Task 4b of the same phase bridged five of those holds by curated override, leaving the
     // era 44 held entries.
+    // #56 §2 adds one: the *Mella* brief of ASS 8, read at printed p. 623 across the file's two
+    // exchanged leaves, which no shelf record of Pius IX can match (his shelf holds two records
+    // dated 1875, neither in June), so it is held like every other ASS entry the shelves lack.
     // 218 since phase 2c-iii Task 5 read the 23 briefs (22, and fix round 1's ASS:40:325) the summa lists outside its papal part and no
     // scanned entry sits on (ASS_READINGS, 'ASS:9:513' ... 'ASS:40:203'): one of them (ASS 26 p. 440,
     // Leo XIII's brief of 23 January 1894) is a record the briefs shelf already holds and matches, the
     // other 21 are held.
-    expect(creation.held.filter((h) => h.entry.series === 'ASS' && h.reason === 'series-not-created')).toHaveLength(218);
+    expect(creation.held.filter((h) => h.entry.series === 'ASS' && h.reason === 'series-not-created')).toHaveLength(219);
     // Phase 2c-ii-b raised the series' first holds of another kind -- six `ambiguous` and two
     // `claimed-twice` -- and the curation round answered every one, so the reason map is again
     // a single entry. Four of the six were the greeting rule: `Nostr\w+` did not read the
@@ -4181,8 +4184,9 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // printing of *Officiorum ac munerum*, which ASS 29 (1896) 388 prints first. Both are
     // curated readings of that phase, so before ACTA_REPRINTS keyed the later one the join
     // claimed the document twice and wrote neither reference.
-    expect(Object.fromEntries([...reasons].sort())).toEqual({ reprint: 1, 'series-not-created': 218 });
-    expect(creation.held).toHaveLength(219);
+    // #56 §2: +1 `series-not-created`, the *Mella* brief of ASS 8 read at printed p. 623.
+    expect(Object.fromEntries([...reasons].sort())).toEqual({ reprint: 1, 'series-not-created': 219 });
+    expect(creation.held).toHaveLength(220);
   });
 
   it('pins the scan and the summa check per volume as the era report §2 says', () => {
@@ -4327,18 +4331,21 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // pope with the council's approval and which no rule of the scanner reaches: neither
     // page carries a class heading, and neither act carries a dateline of its own, so
     // `findAnchors` raises nothing at all.
+    // #56 §2 adds two to ASS 8: the *Credente Cattolico* letter at printed 622, replacing the
+    // scanned entry whose date the exchanged leaves had made the *Mella* brief's, and the brief
+    // itself at printed 623, which the scan could not reach.
     // Phase 2c-iii Task 5 adds 23 (22, and ASS:40:325 in fix round 1): the briefs of the summa's non-papal sections no scan entry sits on
     // (ASS 9 two, 11, 12, 13, 15 three, 25, 26, 27 two, 29, 30 two, 33, 35 two, 37, 38, 40 two).
     // The final review of 2c-iii PR 1 adds two: ASS:13:385 (*Militans Iesu*, whose own-line
     // address the scan kept as its opening) and ASS:15:241 (*Cum multa*, whose dateline the
     // scan gave to the motu proprio at p. 193).
-    expect(Object.keys(ASS_READINGS)).toHaveLength(88);
+    expect(Object.keys(ASS_READINGS)).toHaveLength(90);
     const byVolume = new Map<string, number>();
     for (const k of Object.keys(ASS_READINGS)) {
       const v = `ass-${k.split(':')[1]}`;
       byVolume.set(v, (byVolume.get(v) ?? 0) + 1);
     }
-    expect(Object.fromEntries([...byVolume].sort())).toEqual({ 'ass-1': 3, 'ass-2': 4, 'ass-3': 2, 'ass-5': 3, 'ass-6': 2, 'ass-8': 4, 'ass-9': 2, 'ass-11': 1, 'ass-12': 2, 'ass-13': 2, 'ass-14': 2, 'ass-15': 6, 'ass-17': 3, 'ass-18': 1, 'ass-19': 1, 'ass-20': 2, 'ass-23': 5, 'ass-25': 1, 'ass-26': 1, 'ass-27': 2, 'ass-28': 2, 'ass-29': 5, 'ass-30': 4, 'ass-31': 3, 'ass-32': 1, 'ass-33': 7, 'ass-35': 2, 'ass-37': 1, 'ass-38': 1, 'ass-39': 1, 'ass-40': 3, 'ass-41': 9 });
+    expect(Object.fromEntries([...byVolume].sort())).toEqual({ 'ass-1': 3, 'ass-2': 4, 'ass-3': 2, 'ass-5': 3, 'ass-6': 2, 'ass-8': 6, 'ass-9': 2, 'ass-11': 1, 'ass-12': 2, 'ass-13': 2, 'ass-14': 2, 'ass-15': 6, 'ass-17': 3, 'ass-18': 1, 'ass-19': 1, 'ass-20': 2, 'ass-23': 5, 'ass-25': 1, 'ass-26': 1, 'ass-27': 2, 'ass-28': 2, 'ass-29': 5, 'ass-30': 4, 'ass-31': 3, 'ass-32': 1, 'ass-33': 7, 'ass-35': 2, 'ass-37': 1, 'ass-38': 1, 'ass-39': 1, 'ass-40': 3, 'ass-41': 9 });
   });
 
   it('writes no reference the era\'s own hazards would falsify: not into a page-offset range, not on Pius IX after his death or in a year his shelf is empty, not on Leo XIII before his election', () => {

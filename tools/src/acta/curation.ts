@@ -1739,11 +1739,30 @@ export interface AssReading {
   description: string;
   /** The heading, salutation, opening and dateline as the volume prints them, and where they were read (the store text, page and lines). */
   evidence: string;
+  /** The PDF page of the store text the act was read at (its `\f`-separated page, counted from 1). Equal to the key's printed page unless the scan's leaves are out of order, and then the evidence says `the act was read at PDF p. N`. Every row states it, so a divergence can never be left unsaid. */
+  pdfPage: number;
 }
 
 /**
  * The papal acts of the ASS the scanner (ass.ts) missed or misread, read by hand in the
  * store text (ass volumes spec §6): keyed `ASS:{volume}:{page}`, the page the act opens on.
+ *
+ * The page is the one the **volume prints**, never the PDF page it was read at, since a scan can
+ * set the leaves out of order: ASS 8's file exchanges the leaves printed 623 and 625 (#56 §2, the
+ * only scan vatican.va serves -- byte-identical on a re-fetch of 2026-09-27). A row whose key is
+ * not the PDF page says which PDF page the act was read at, in the words `the act was read at PDF
+ * p. N`; every row states its PDF page in `pdfPage`, and today exactly one row differs (`ASS:8:623`); a test
+ * pins that. ASS 8 is not the only volume whose PDF and printed pages differ: in ASS 7 PDF pp.
+ * 496-547 print two pages higher (`ASS_PAGE_OFFSETS`), but no reading is keyed inside that range.
+ *
+ * **The printed page must be verified, because the printed number can itself be an OCR artifact.**
+ * All 57 keys were checked against the store on 2026-09-27: 56 are confirmed by the running head
+ * of the key page or of a neighbour -- a page that opens an act prints a display heading and no
+ * number at all, and the digits slip freely (`2G1` for 261, `588` for 388, `574`/`576` bracketing
+ * 375) -- and the 57th, ASS 8's 623, is confirmed by **reading order** instead, its own header
+ * being the artifact: PDF 623 prints `623` where the leaf is the volume's 625. Where a file's
+ * leaves are out of order the header cannot settle the page and continuity must; where they are in
+ * order, the header or its neighbours' can.
  * A row is applied by the loader (join.ts) as an entry with `anchor: 'reading'` -- added
  * where the scan has no entry at the page, replacing the scanned entry where it has one --
  * and is stale (a hard error) unless it answers a finding (the controller's ruling of the
@@ -1762,132 +1781,154 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // under the dicasteries), so the volume's three papal acts are read by hand under the
   // ruling's last clause.
   'ASS:1:193': {
+    pdfPage: 193,
     pope: 'Pius IX', category: 'ALLOCUTIO', date: '1865-09-25',
     opening: 'Multiplices inter machinationes artesque, quibus Christiani nominis hostes',
     description: 'SS. D. N. PII PAPAE IX HABITA IN CONSISTORIO SECRETO DIE XXV SEPTEMBRIS MDCCCLXV.',
     evidence: "ASS 1 (1865) 193-197, ass-01-1865.txt. p. 193 l. 2 'EX ACTIS COMTOBIALIBE' (the running head, the OCR's reading of CONSISTORIALIBUS), ll. 6-10 'SANCTISSIMI DOMINI NOSTRI / PII / DIVINA PROVIDENTIA / PAPAE IX.', l. 12 'ALLOCVTIO' (the OCR's V for U), l. 14 'HABITA IN CONSISTORIO SECRETO', l. 17 'DIE XXV SEPTEMBRIS MDCCCLXV.', l. 21 'VENERABILES FRATRES', l. 22 '« Multiplices inter machinationes artesque, quibus Christiani / nominis hostes adoriri Ecclesiam Dei'; no dateline (an allocution), dated from its heading, 25 September 1865; the running heads of the following pages read '194 ALLOCUTIO SS. D. N. PII PAPAE IX.'. Why the row stands: until phase 2c-ii-d `ALLOCVTIO` was no class heading and nothing anchored, so the volume's scan was empty and this act was read wholly by hand. That phase repaired the OCR's V for U (HEADING_OCR, ass-headings.ts) and the scan now reads the act at this page, `anchor: 'heading'`, `category: 'ALLOCUTIO'` -- so the row is a **replacement**, and what it still supplies is the date: the heading sets it as `DIE XXV SEPTEMBRIS MDCCCLXV.`, a capital-Roman day and a Roman year, where HEADING_DATE_RE reads `die N Month YYYY`, so the scanned entry carries `????-??-??`. ASS 1's summa (pp. 747-752) still has no papal part -- its row ('Allocutio SSmi, qua iterum reprobantur et damnantur Massonicae sectae. 193') sits under EX ACTIS CONSISTORIALIBUS -- so the summa claims nothing here either way.",
   },
   'ASS:1:578': {
+    pdfPage: 578,
     pope: 'Pius IX', category: 'LITTERAE APOSTOLICAE', date: '1866-02-12',
     opening: 'Gravissimum supremi Nostri Apostolici ministerii munus omnino postulat,',
     description: 'Litterae Apostolicae in forma Brevis quibus Romanae ephemeridi cui titulus La Civiltà Cattolica perennitati et perpetuitati consulitur (the editor\'s preface, p. 577).',
     evidence: "ASS 1 (1865) 577-581, ass-01-1865.txt. p. 577 l. 4 'LITERA E APOSTOLICAE,' (the volume's single-T spelling, OCR-split) then the editor's preface, l. 12 'Sequentes Apostolicas Literas in forma Brevi expeditas re- / ferimus, quibus Sanctissimus Dominus Noster … praeclarissima encomiis Romanae ephemeridi / cui titulus - LA CIVILTÀ CATTOLICA - merito tributis, eiusdem peren- / nitati, et perpetuitati consulere dignatus est.'; the act opens p. 578 (running head '578 LITERAE APOSTOLICAE.'): l. 2 'PIUS PP. IX.', l. 3 'AD PERPETUAM REI MEMORIAM.', l. 4 '« Gravissimum supremi Nostri Apostolici ministerii munus / omnino postulat, ut intentissimo studio'. Dated p. 581 ll. 26-28 'Datum Romae apud S. Petrum sub Annulo Piscatoris die XII. / Februarii Anno MDCCCLXVI. Pontificatus Nostri Anno Vicesimo. / Locus*Sigilli PIUS PP. IX.'. Why the scan misses it: `LITERAE APOSTOLICAE` is no class heading of the list -- and phase 2c-ii-d measured adding the one-T spelling at **0 acts over all 41 volumes** and rejected it, so it will not become one; here the page prints it OCR-split as `LITERA E APOSTOLICAE,` besides, which no spelling in the list could match. The anchor at p. 581 therefore finds no heading (the `no-heading` defect at 581, the anchor's page, whose span from the previous anchor at 325 is what admits this row), and the summa's own row sits under EX SECRETARIA BREVIUM, so the check claims nothing. Keyed 578, where the act itself opens after the preface.",
   },
   'ASS:1:744': {
+    pdfPage: 744,
     pope: 'Pius IX', category: 'LITTERAE APOSTOLICAE', date: '1866-04-13',
     opening: 'Quamvis Urbs Roma Beatissimos Apostolorum Principes tamquam praecipuos',
     description: 'Litterae Apostolicae in forma Brevis quibus S. Catharina Senensis inter secundarios Almae Urbis coelestes Patronos recensetur (the editor\'s preface, p. 744).',
     evidence: "ASS 1 (1865) 744-746, ass-01-1865.txt. p. 744 l. 2 'Il SECRETARIA BREVIUM.' (the part's running head), l. 8 'LITERAE APOSTOLICAE,' (the volume's single-T spelling) then the editor's preface, l. 11 'Quamvis iam Decretum retulerimus pag. 630, quo SSmus / Dominus Noster electam Virginem S. Catharinam Senensem in- / ter secundarios Almae Urbis coelestes Patronos recensendam / declaravit; praetermittere tamen nolumus Apostolicas Literas in / forma Brevis', l. 28 'Literae autem Apostolicae sunt sequentis tenoris.', l. 31 'PIUS PP. IX.', l. 32 'AD PERPETUAM REI MEMORIAM.', l. 33 '« Quamvis Urbs Roma Beatissimos Apostolorum Principes tam* / quam praecipuos Patronos suos veneretur'. Dated p. 746 ll. 10-11 'Datum Romae apud S. Petrum sub annulo Piscatoris die XIII. / Aprilis Anno MDCCCLXV1. Pontificatus Nostri Anno Vigesimo.' (the OCR's `1` for `I`). Why the scan misses it: as ASS:1:578 -- `LITERAE APOSTOLICAE` is no class heading and phase 2c-ii-d rejected the one-T spelling on 0 acts over 41 volumes. Since phase 2c-ii-a's brevia rule the walk-back does reach this page from the ring of the Fisherman, but the act is then refused on its date (`MDCCCLXV1`, the OCR's 1 for I), so the finding this row answers is the **`no-date` defect at p. 744**, its own page. The summa lists the act under EX SECRETARIA BREVIUM, so the check claims nothing. Keyed 744, where the heading, the preface and the act's own first words all stand.",
   },
   'ASS:12:3': {
+    pdfPage: 3,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1879-06-01',
     opening: 'Ingens Nobis attulit gaudium pastoralis sollicitudo vestra, Venerabiles',
     description: 'SSMI D. N. LEONIS XIII AD ARCHIEPISCOPOS ET EPISCOPOS ECCLESIASTICARUM PROVINCIARUM TAURINI, VERCELLAE ET GENUAE.',
     evidence: "ASS 12 (1879) 3-12, ass-12-1879.txt. Printed in Italian with the Latin version below it page by page: p. 3 ll. 3-11 'LETTERA / DI / SUA SANTITÀ PAPA LEONE XIII / AGLI ARCIVESCOVI E VESCOVI DELL' ECCLESIASTICHE PROVINCIE / DI TORINO. VERCELLI E GENOVA.', l. 14 'Venerabili Fratelli', l. 16 'Ci siamo grandemente compiaciuti della vostra pastorale solle-'; the Latin at l. 27 '(Versio latina) LITTERAE / SSMI D. N. LEONIS XIII / AD ARCHIEPISCOPOS ET EPISCOPOS ECCLESIASTICARUM PROVINCIARUM / TAURINI, VERCELL-AE ET GENUAE.', l. 35 'Venerabiles Fratres', l. 37 'Ingens Nobis attulit gaudium pastoralis sollicitudo vestra, Ve- / nerabiles Fratres'. Dated p. 12 l. 40 'Romae ex Aedibus Vaticanis, die Pentecostes, 1 Iunii 1879.' (the Italian at l. 19 'Roma dal Vaticano, il giorno di Pentecoste, 1 Giugno 1879.'). Why the scan missed it: the dateline prints neither `Pontificatus Nostri` nor the pope's signature within four lines, so nothing anchors it. Answers the summa's unclaimed row p. 3 ('Litterae SSmi D. N. Leonis XIII ad Archiepiscopos et Episcopos Ecclesiasticarum Provinciarum Taurini, Vercellarum et Genuae').",
   },
   'ASS:15:193': {
+    pdfPage: 193,
     pope: 'Leo XIII', category: 'MOTU PROPRIO', date: '1882-05-25',
     opening: 'In perdifficili aerumnisque plena, quae facta est',
     description: 'SS. D. N. LEONIS XIII ; quo in Aedibus Vaticanis instituitur Tribunal ad dirimendas controversias, quae enasci possent, contractuum causa, cum administratione Aedium earumdem.',
     evidence: "ASS 15 (1882) 193, ass-15-1882.txt. p. 193 l. 1 'MOTU PROPRIO', ll. 3-5 'SS. D. N. LEONIS XIII ; quo in Aedibus Vaticanis instituitur Tribunal / ad dirimendas controversias, quae enasci possent, contractuum / causa, cum administratione Aedium earumdem.', then two columns, Italian left and Latin right, interleaved line by line: l. 9 'u Nella penosa e diffìcile si- / tuazione fatta alla Santa Sede' (left) beside 'In per difficili aerumnisque / plena, quae facta est Apostolicae' (right). No salutation. The Latin column opens 'In perdifficili aerumnisque plena, quae facta est': the OCR prints 'per difficili', which is its split of the single Latin word *perdifficili*, so the row records the word whole. Dated at p. 194 ll. 34-36, in the same two columns, Italian 'u Dato dal Nostro Palazzo A- / postolico del Vaticano il 25 mag- / gio 1882, quinto del nostro Pon-' (left) beside Latin 'Datum e Nostro Palatio Apo- / stolico Vaticano die 25 Maii / 1882 V. Pontificatus Nostri.' (right): 1882-05-25, a curated date, because `DATUM_RE` does not read the *Datum e Nostro Palatio* form and the form occurs nowhere else in the 41-volume store, so it is a row and not a rule (spec §5.2). The scan dated the entry 1882-12-08 from the next dateline it reached, p. 246 l. 39 'Datum Romae aquds.Petrum die VIII decem. A. MDCCCLXXXII.', which closes the encyclical *Cum multa* (p. 241, `ASS:15:241`), not this act. Why the scan misread the opening: the two columns are one line each, so the line-level opening is the Italian column's first words joined to the Latin's ('u Nella penosa e diffìcile si- In per'), which belongs to neither version. The opening is the Latin column's, the Acta's own language, as the other bilingual acts (`ASS:6:264`, `ASS:29:268`). Answers the scanned entry at p. 193, whose opening it replaces.",
   },
   'ASS:18:3': {
+    pdfPage: 3,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1885-06-17',
     opening: 'Literae tuae filialis erga Nos amoris et sincerae',
     description: 'SSmi D. N. LEONIS Papae- XIII. de subiectione quae scriptoribus incumbit quoad negotia religiosa et quoad Ecclesiae actionem in catholicam Societatem.',
     evidence: "ASS 18 (1885) 3, ass-18-1885.txt. p. 3 ll. 1-3 'LITTERAE SSmi D. N. LEONIS Papae- XIII. de subiectione quae scri- / ptoribus incumbit quoad negotia religiosa et quoad Ecclesiae actio- / nem in catholicam Societatem.', ll. 5-6 'LEO EPISCOPUS / SERVUS SERVORUM DEI', l. 8 'AD PERPETUAM REI MEMORIAM.' (the formula, skipped), then two columns interleaved: l. 9 'La vostra lettera, piena dei' (Italian, left) beside 'Literae tuae filialis erga Nos' (Latin, right), ll. 10-11 'amoris et sincerae devotionis sen- / sibus exquisitissimis refertae'. The Latin column opens 'Literae tuae filialis erga Nos amoris et sincerae'. Dated, the columns interleaved, Italian 'Dato a Roma, presso S. Pietro, il 17 giugno 1885' and Latin 'Lat. Romae apud S. Petrum die 17 Iunii anni 1885' (1885-06-17, as the scan reads it). Why the scan misread it: the opening joins the Italian column's words to the Latin's ('La vostra lettera, piena dei Literae tuae filialis'), which belongs to neither version. The opening is the Latin column's, as for `ASS:29:268`. Answers the scanned entry at p. 3, whose opening it replaces.",
   },
   'ASS:20:209': {
+    pdfPage: 209,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1887-10-01',
     opening: 'Vos probe nostis, his luetuosis temporibus, in praeclara',
     description: 'Sanctissimi D. N- Leonis Papae XIII ad Episcopos Italiae de SS- Rosario,',
     evidence: "ASS 20 (1887) 209, ass-20-1887.txt. p. 209 ll. 4-5 'LITTERAE Sanctissimi D. N- Leonis Papae XIII ad Episcopos Italiae / de SS- Rosario,', l. 9 'Venerabili Fratelli.' (Italian, left) beside 'Venerabiles Fratres.' (Latin, right; the salutation, skipped), then two columns interleaved: l. 11 'Vi è noto quanta fiducia, in' beside 'Vos probe nostis, his luetuosis tem- / poribus, in praeclara Virgine, quae'. The Latin column opens 'Vos probe nostis, his luetuosis temporibus, in praeclara'. Dated p. 209, Latin, 'Datum Romae apud S. Petrum, sub Annulo Piscatoris, die 1 Octobris MDCCCLXXXVII, Pontificatus Nostri anno x.' (1887-10-01). Why the scan misread it: the opening joins the Italian column's words to the Latin's ('Vi noto quanta fiducia, in Vos probe nostis,'). The opening is the Latin column's, as for `ASS:29:268`. Answers the scanned entry at p. 209, whose opening it replaces.",
   },
   'ASS:20:419': {
+    pdfPage: 419,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1887-12-26',
     opening: 'Domini et Salvatoris nostri Iesu Christi, qui ut',
     description: 'Sanctissimi D. N. Leonis XIII, quibus praecipitur cunctis Locorum Ordinariis, ut saltem semel quotannis indigentiae Terrae Sanctae commendentur fidelium claritati in unaquaque Ecclesia parochiali.',
     evidence: "ASS 20 (1887) 419, ass-20-1887.txt. p. 419 ll. 14-17 'LITTERAE Sanctissimi D. N. Leonis XIII, quibus praecipitur cunctis / Locorum Ordinariis, ut saltem semel quotannis indigentiae Terrae / Sanctae commendentur fidelium claritati in unaquaque Ecclesia pa- / rochiali.', l. 19 'LEONE XIII. / LEO XIII.', l. 20 'A perpetuo ricordo delia cosa' (Italian, left) beside 'Ad perpetuam rei memoriam' (Latin, right; the formula, skipped), then two columns interleaved: l. 22 'Vicario sulla terra, malgrado' beside 'Domini et Salvatoris nostri Iesu', l. 23 'Christi, qui ut Mundum redimeret'. The Latin column opens, as the OCR reads it, 'Domini et Salvatoris nostri Iesu Christi, qui ut' (the first words of the sentence, which the OCR places above the left column's 'Vicario', are not on the page text; the reading starts mid-sentence because the OCR drops the column's first words, and it mints nothing, since the entry matches the shelf record `mag:leo-xiii/vicario-sulla-terra-1887`). Dated, Italian 'Dato a Roma, presso S. Pietro ... il 26 dicembre 1887' and Latin 'Dat. Romae ad S. Petri sub annulo Piscatoris die 26 Decembris' (1887-12-26, as the scan reads it). Why the scan misread it: the opening joined the Italian column's 'A perpetuo ricordo della cosa' to the Latin formula 'Ad perpetuam rei memoriam', neither of which is the text. The opening is the Latin column's, as for `ASS:29:268`. Answers the scanned entry at p. 419, whose opening it replaces.",
   },
   'ASS:23:206': {
+    pdfPage: 206,
     pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15',
     opening: 'Ab apostolici Solii celsitudine, ubi Nos ad prospiciendum',
     description: 'SS. D. N. Leonis XIII ad Episcopos, Clerum et Populum Italiae.',
     evidence: "ASS 23 (1890) 206-222, ass-23-1890.txt. p. 206 l. 15 '(Versio latina)', ll. 17-18 'LITTERAE Encyclicae SS. D. N. Leonis XIII ad Episcopos, Clerum / et Populum Italiae.', l. 20 'Ab apostolici Solii celsitudine, ubi Nos ad prospiciendum'; no salutation line. Dated p. 222 'Datum Romae apud Sanet. Petrum Idibus Octobris anno / MDCCCLXXXX. Pontificatus nostri XIII.': the Ides of October, 15 October 1890 -- the date the Italian text prints at p. 206 l. 8 ('Dato a Roma presso S. Pietro, li 15 Ottobre 1890'). The Latin version of the Italian encyclical the scan reads at p. 193 (`LETTERA Enciclica … Dall' alto dell' Apostolico seggio`): one act, two printings. Why the scan missed the date: the Ides form is not read by rule. Answers the scan's no-date defect at p. 206 and the summa's row p. 206 ('Versio latina earumdem litterarum').",
   },
   'ASS:23:318': {
+    pdfPage: 318,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1890-11-20',
     opening: 'Novum argumentum perspecti tui erga hanc Apostolicam Sedem',
     description: 'Sanctissimi Patris N. Leonis XIII ad Emum Archiepiscopum florentinum quoad cultum sacrae Familiae praestandum. — Adiicitur formula consecrationis familiarum et oratio quotidie recitanda.',
     evidence: "ASS 23 (1890) 318-319, ass-23-1890.txt. p. 318 l. 1 '-318' (the running header, the OCR's stray hyphen before the number), ll. 3-5 'LITTERAE Sanctissimi Patris N.Leonis XIII ad Emum Archiepiscopum floren- / tinum quoad cultum sacrae Familiae praestandum. — Adiicitur formula / consecrationis familiarum et oratio quotidie recitanda.', l. 10 'Novum argumentum perspecti tui erga hanc Apostolicam'; no salutation line. Dated p. 319 ll. 22-23 'Datum Romae apud S. Petrum die xx Novembris Anno / MDCCCXC, Pontificatus Nostri Decimotertio.', signed 'LEO PAPA XIII.'. Why the scan refused it: the header token `-318` carries an extra character and headerAgrees (recover.ts) refuses it; the PDF page is the printed page. Answers the scan's header-mismatch defect at p. 318 and the summa's row p. 318.",
   },
   'ASS:23:427': {
+    pdfPage: 427,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1890-11-12',
     opening: 'Religiosus Ordo Benedicti Patris de rationibus Ecclesiae reique',
     description: 'Sanctissimi D. N. Leonis XIII de regimine et disciplina Congregationis Anglo-Benedictinae novanda.',
     evidence: "ASS 23 (1890) 427, ass-23-1890.txt. p. 427 ll. 3-4 'LITTERAE APOSTOLICAE Sanctissimi D. N. Leonis XIII de regimine et / disciplina Congregationis Anglo-Benedictinae novanda.', l. 5 'LEO EPISCOPUS', l. 6 'SERVUS SERVORUM DEI', l. 7 'ad perpetuam rei memoriam', l. 9 'Religiosus Ordo Benedicti Patris de rationibus Ecclesiae rei- / que publicae'. Dated (the dateline the scan quoted in its defect) 'Datum Romae apud S. Petrum, Anno Incarnationis Dominicae Millesimo Octingentesimo Nonagésimo, Pridie Idus Novembris Pontificatus Nostri anno XIII.': the day before the Ides of November, 12 November 1890. Why the scan missed the date: the Ides form is not read by rule. Answers the scan's no-date defect at p. 427 and the summa's row p. 427.",
   },
   'ASS:23:513': {
+    pdfPage: 513,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1890-11-08',
     opening: 'Praeclara inter monumenta, quae maiorum pietas in Italia',
     description: 'Sanctissimi D. N. Leonis XIII; de iuribus Archiepiscopi bariensis et privilegiis magni Prioris Basilicae s. Nicolai.',
     evidence: "ASS 23 (1890) 513-518, ass-23-1890.txt. p. 513 ll. 3-4 'LITTERAE apostolicae Sanctissimi D. N. Leonis XIII ; de iuribus Archiepi- / scopi bariensis et privilegiis magni Prioris Basilicae s. Nicolai.', l. 12 'Praeclara inter monumenta, quae maiorum pietas iii Italia' (the OCR's `iii` for `in`); no salutation line. Dated p. 517 l. 41 - p. 518 l. 3 'Datum Romae apud S. Petrum, Anno Incarnationis Domi- / [p. 518] nicae Millesimo Octingentesimo Nonagésimo, Sexto Idus Novem- / bris, Pontificatus Nostri anno XIII.': the sixth day before the Ides of November, 8 November 1890. Why the scan missed it: the dateline crosses the page break, so `Pontificatus Nostri` is not within the anchor's window, and the Ides form is not read by rule. Answers the summa's unclaimed row p. 513.",
   },
   'ASS:23:522': {
+    pdfPage: 522,
     pope: 'Leo XIII', category: 'MOTU PROPRIO', date: '1891-03-14',
     opening: 'Ut mysticam Sponsam Christi, qui lux vera est,',
     description: 'Sanctissimi D. N. Leonis XIII; de vaticana specula astronomica restituenda et amplificanda.',
     evidence: "ASS 23 (1890) 522-526, ass-23-1890.txt. p. 522 ll. 37-38 'MOTU-PRQPRIO Sanctissimi D. N. Leonis XIII ; de vaticana specula astro- / nomica restituenda et amplificanda.' (the OCR's `PRQPRIO`, the hyphenated class the running heads print too: `MOTU-PROPRIO 525`), l. 40 'Ut mysticam Sponsam Christi, qui lux vera est, in contem- / ptum'; no salutation line. Dated p. 526 ll. 18-19 'Datum Romae apud S. Petrum die xiv Martii anno MDCCCXCI, / Pontificatus Nostri decimo quarto.', signed 'LEO PP. XIII.'. Why the scan missed it: `MOTU-PRQPRIO` is no class heading (one act in the sample: a reading, not a spelling), so the anchor at p. 526 walked back to the previous anchor and found no heading. Answers the scan's no-heading defect at p. 526 (the anchor's page; the act opens at 522) -- the summa's own row (`Motu-Proprio … 522`, summa p. 753) is lost in the OCR's word-by-word interleaving of that page's two columns.",
   },
   'ASS:28:196': {
+    pdfPage: 196,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1895-09-24',
     opening: 'Publici ac populares, praeter morem, clamores, quorum ultimus',
     description: 'SSmi D. N. Leonis Papae XIII ad Emum Cardinalem Marianum Rampolla del Tindaro, quoad publicos clamores Romae peractos die vigesima Sept. 1895.',
     evidence: "ASS 28 (1895) 196, ass-28-1895.txt. p. 196 ll. 3-4 'LITTERAE SSmi D. N. Leonis Papae XIII ad Emum Cardinalem Marianum Rampolla / del Tindaro, quoad publicos clamores Romae peractos die vigesima Sept. 1895.', l. 7 'Signor Cardinale.' (Italian, left) beside 'Eme Cardinalis' (Latin, right; the salutation, skipped), then two columns interleaved: l. 9 'Le insolite manifestazioni po- / litiche, delle quali è spento ap-' beside 'Publici ac populares, praeter / morem, clamores, quorum ul- / timus per Urbis vias sonus vix'. The Latin column opens 'Publici ac populares, praeter morem, clamores, quorum ultimus'. Dated, Latin, 'Datum Romae apud Sanctum Petrum sub annulo Piscatoris die xxiv Septembris MDCCCXCV, Pontificatus Nostri anno decimo octavo.' (1895-09-24). Why the scan misread it: the salutation line carries both columns ('Signor Cardinale. Eme Cardinalis'), which the scan took for the opening's start, and the lines after it interleave. The opening is the Latin column's, as for `ASS:29:268`. Answers the scanned entry at p. 196, whose opening it replaces.",
   },
   'ASS:31:3': {
+    pdfPage: 3,
     pope: 'Leo XIII', category: 'MOTU PROPRIO', date: '1898-07-04',
     opening: 'Ea animi sollicitudo, quae in his praesertim rerum',
     description: 'Sanctissimi D. N. Leonis XIII, quo Vacabilia abolita declarantur.',
     evidence: "ASS 31 (1898) 3, ass-31-1898.txt. p. 3 l. 3 'MOTU PROPRIO Sanctissimi D. N. Leonis XIII, quo Vacabilia abolita declarantur.', then two columns, Italian left and Latin right, interleaved line by line: l. 7 'La cura che incessantemente' beside 'Ea animi sollicitudo, quae in', l. 8 'Ci muove a procurare, soprat- ' beside 'his praesertim rerum publica- / rum adiunctis'. No salutation. The Latin column opens 'Ea animi sollicitudo, quae in his praesertim rerum'. Dated, Italian 'Dato in Roma dal Palazzo Apostolico del Vaticano questo dì 4 luglio 1898, anno vigesimo' (1898-07-04, as the scan reads it). Why the scan misread it: the opening joins the Italian column's words to the Latin's ('La cura che incessantemente Ea animi sollicitudo'). The opening is the Latin column's, as for `ASS:29:268`. Answers the scanned entry at p. 3, whose opening it replaces.",
   },
   'ASS:31:193': {
+    pdfPage: 193,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1898-08-20',
     opening: 'Maximo cum animi nostri solatio ex tuis litteris',
     description: 'SSmi D. N. Leonis Papae XIII ad Emum Card. Langenieux Archiepiscop. Rhemen, quoad societatem in Gallia constitutam pro conservatione et tuitione Sanctorum Locorum in Regione orientali',
     evidence: "ASS 31 (1898) 193, ass-31-1898.txt. p. 193 ll. 3-5 'LITTERAE SSmi D. N. Leonis Papae XIII ad Emum Card. Langénieux Archiepiscop. / Rhemen, quoad societatem in Gallia constitutam pro conservatione et tuitione / Sanctorum Locorum in Regione orientali', l. 8 'Carissimo Figlio.' (Italian, left) beside 'Fili Carissime.' (Latin, right; the salutation, skipped), then two columns interleaved: l. 10 'Con viva soddisfazione ab- ' beside 'Maximo cum animi nostri', l. 11 'biamo appreso dalla tua lettera,' beside 'solatio ex tuis litteris accepi- / mus'. The Latin column opens 'Maximo cum animi nostri solatio ex tuis litteris'. Dated, Latin, 'Datum Romae ad S. Petri, die 20 Augusti; anno 1898, Pontificatus nostri vicesimo primo.' (1898-08-20). Why the scan misread it: the opening joined the Italian column's 'Con viva soddisfazione ab-' to the Latin's 'Maximo cum animi nostri'. The opening is the Latin column's, as for `ASS:29:268`. Answers the scanned entry at p. 193, whose opening it replaces.",
   },
   'ASS:33:341': {
+    pdfPage: 341,
     pope: 'Leo XIII', category: 'CONSTITUTIO APOSTOLICA', date: '1900-12-08',
     opening: 'Conditae a Christo Ecclesiae ea vis divinitus inest',
     description: 'Sanctissimi Domini Nostri Leonis Divina Providentia Papae XIII de Religiosorum Institutis vota simplicia profitentium.',
     evidence: "ASS 33 (1900) 341-347, ass-33-1900.txt. p. 341 ll. 3-4 'CONSTITUTIO APOSTOLICA Sanctissimi Domini Nostri Leonis Divina Providentia / Papae XIII de Religiosorum Institutis vota simplicia profitentium.', l. 7 'LEO EPISCOPUS', l. 9 'SERVUS SERVORUM DEI', l. 10 'Ad perpetuam rei memoriam.', l. 12 'Conditae a Christo Ecclesiae ea vis divinitus inest ac fe- / cunditas'. Dated p. 347 ll. 26-28 'Datum Romae apud Sanctum Petrum anno Incarnationis / Dominicae millesimo noningentésimo, sexto idus décembres, / Pontificatus Nostri vicesimo tertio.': the sixth day before the Ides of December, 8 December 1900. Why the scan missed the date: the Ides form is not read by rule. Answers the scan's no-date defect at p. 341 and the summa's row p. 341.",
   },
   'ASS:33:349': {
+    pdfPage: 349,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1900-12-25',
     opening: 'Temporis quidem sacri, quod solemni caeremoniarum religione hesterno',
     description: 'SS.mi D. N. Leonis, quibus universalis iubilaeus in urbe celebratus anno Domini millesimo nonigentesimo ad universum catholicum orbem extenditur.',
     evidence: "ASS 33 (1900) 349-355, ass-33-1900.txt. p. 349 l. 1 '5' (the running header, the OCR's reading of 349), ll. 3-4 'LITTERAE SS.mi D. N. Leonis, quibus universalis iubilaeus in urbe celebratus anno / Domini millesimo nonigentesimo ad universum catholicum orbem extenditur.', l. 6 'LEO EPISCOPUS', l. 8 'SERVUS SERVORUM DEI', ll. 9-10 'Universis christifidelibus praesentes litteras inspeeturis / salutem et apostolicam benedictionem.', l. 12 'Temporis quidem sacri, quod solemni caeremoniarum re- / ligione hesterno die conclusimus'. Dated p. 355 ll. 2-4 'Datum Romae apud S. Petrum Anno Incarnationis Domi- / nicae Millesimo nongentesimo, Octavo Calendas Ianuarii, Pon- / tificatus Nostri anno vicesimo tertio.': the eighth day before the Kalends of January, 25 December 1900. Why the scan missed the date: the Kalends form is not read by rule. Answers the scan's no-date defect at p. 349 and the summa's row p. 349.",
   },
   'ASS:33:355': {
+    pdfPage: 355,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1900-12-23',
     opening: "Au milieu des consolations que Nous procurait l'Année",
     description: 'SS.mi D. N. Leonis XIII ad E.mum Archiepiscopum Parisiensem quoad religiosorum Congregationes in Gallia.',
     evidence: "ASS 33 (1900) 355-363, ass-33-1900.txt. p. 355 l. 1 'LITTERAE 555' (the running header, the OCR's `5` for `3`), ll. 23-24 'LITTERAE SS.mi D. N. Leonis Xlil ad E.mum Archiepiscopum Parisiensem / quoad religiosorum Congregationes in Gallia.', l. 26 \"Au milieu des consolations que Nous procurait l'Année / Sainte par le pieux empressement des pèlerins\"; no salutation line. Dated p. 363 \"Donné à Rome, près de Saint-Pierre, le 23 Décembre de / l'an 1900, de Notre Pontificat le vingt-troisième.\", signed 'LEO PP. XIII.'. Why the scan refused it: the header's `555` is another number to headerAgrees (recover.ts); the PDF page is the printed page. Answers the scan's header-mismatch defect at p. 355 and the summa's row p. 355.",
   },
   'ASS:33:385': {
+    pdfPage: 385,
     pope: 'Leo XIII', category: 'EPISTOLA ENCYCLICA', date: '1901-01-18',
     opening: 'Graves de communi re oeconomica disceptationes, quae non',
     description: 'Sanctissimi Domini Nostri Leonis divina providentia Papae XIII de democratia christiana.',
     evidence: "ASS 33 (1900) 385-396, ass-33-1900.txt. p. 385 l. 1 '585' (the running header, the OCR's `5` for `3`), ll. 3-4 'EPISTOLA ENCYCLICA Sanctissimi Domini Nostri Leonis divina providentia Pa- / pae XIII de democratia christiana.', l. 8 'Graves de communi re oeconomica disceptationes, quae'; no salutation line. Dated p. 396 ll. 5-6 'Datum Romae apud Sanctum Petrum die 18 ianuarii an- / no 1901, Pontificatus Nostri vicesimo tertio.', signed 'LEO PP. XIII'. Why the scan refused it: the header's `585` is another number to headerAgrees (recover.ts); the PDF page is the printed page. Answers the scan's header-mismatch defect at p. 385 and the summa's row p. 385.",
   },
   'ASS:33:449': {
+    pdfPage: 449,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1901-02-11',
     opening: 'In maximis occupationibus variisque acerbitatibus solatium Nobis non',
     description: 'SS.mi Patris Leonis XIII ad E.mum Archiepiscopum Vestmonasteriensem et ad alios Provinciae Episcopos de catholicismo liberali et rationalismo.',
     evidence: "ASS 33 (1900) 449-450, ass-33-1900.txt. p. 449 l. 1 'U9' (the running header, the OCR's reading of 449), ll. 3-4 'LITTERAE SS.mi Patris Leonis Xiil ad E.mum Archiepiscopum Vestmonasterien - / sem et ad alios Provinciae Episcopos de catholicismi) liberali et rationalismo.', ll. 7-8 'Venerabiles Fratres / Salutem et Apostolicam Benedictionem.', l. 10 'In maximis occupationibus variisque acerbitatibus solatium'; no salutation line. Dated p. 450 ll. 38-39 'Datum Romae apud Sanctum Petrum, die 11 februarii 1901, / anno Pontificatus Nostri vicesimo tertio.', signed 'LEO PP. XIII.'. Why the scan refused it: the header's `U9` is two characters from 449 and headerAgrees (recover.ts) admits one; the PDF page is the printed page. Answers the scan's header-mismatch defect at p. 449 and the summa's row p. 449.",
   },
   'ASS:33:643': {
+    pdfPage: 643,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1901-06-09',
     opening: 'Iucundas scito Nobis communes litteras vestras fuisse. Memoriam',
     description: 'SSmi D. N. Leonis XIII ad Herbertum Story Praefectum et Vice-Cancellarium, item Rectorem, Doctores atque auditores Universitatis Studiorum Glasgaensis (Glascow), recolentes his diebus annum 450 ab institutione istius universitatis.',
@@ -1901,6 +1942,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // alone), so it is a row and not a rule. With the true opening the act matches the shelf
   // uniquely: it is *Nunciatum est*, which the shelf already holds.
   'ASS:39:139': {
+    pdfPage: 139,
     pope: 'Pius X', category: 'EPISTOLA', date: '1904-07-06',
     opening: 'Nunciatum est Nobis Maiestatem Tuam proximo Octobri mense',
     description: 'Qua Pius PP. X gratulatur cum Imperatrice Sinarum septuagesimum aetatis annum proxime initura.',
@@ -1918,6 +1960,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // known: *Apostolicae curae* (ASS 29 (1896) 193), *Officiorum ac munerum* (ASS 29 388 and
   // ASS 30 39) and *Quod Romani Pontifices* (ASS 29 513).
   'ASS:14:97': {
+    pdfPage: 97,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1881-07-05',
     opening: 'Ex hac augusta Principis Apostolorum Cathedra, in qua Deo',
     description: 'LEONIS / DIVINA PROVIDENTIA / PAPAE XIII / LITTERAE APOSTOLICAE',
@@ -1930,6 +1973,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + '97.'
   },
   'ASS:14:529': {
+    pdfPage: 529,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1882-06-10',
     opening: 'In suprema rei christianae procuratione,',
     description: 'De Missae Sacrificio in singulos dies festos pro populo ab omnibus / Catholici Orbis Episcopis celebrando',
@@ -1942,6 +1986,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'no-date defect at p. 529.'
   },
   'ASS:15:451': {
+    pdfPage: 451,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1883-05-30',
     opening: 'Incorruptae fidei et egregiae in Nos voluntatis vestrae',
     description: 'LITTERAE ad Praesidem catholicae Societatis Hungariae.',
@@ -1954,6 +1999,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'at p. 451.'
   },
   'ASS:17:175': {
+    pdfPage: 175,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1884-10-25',
     opening: 'Ubi primum latissimae Americae Septentrionalis plagae deductis ex Europa',
     description: 'Collegii statuum foederatorum Americae Septentrionalis',
@@ -1966,6 +2012,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'reader. Answers the scan\'s no-date defect at p. 175.'
   },
   'ASS:17:209': {
+    pdfPage: 209,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1884-11-10',
     opening: 'Materna Ecclesiae caritas, quamquam est in omne nominum genus',
     description: 'scopali Carthaginensi restituenda',
@@ -1978,6 +2025,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'count is spelled out. Answers the scan\'s no-date defect at p. 209.'
   },
   'ASS:17:262': {
+    pdfPage: 262,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1884-11-01',
     opening: 'Deus Omnipotens, qui mirabilis est in Sanctis suis, providentissime',
     description: 'Compostellano latum super identitate corporis s. Iacobi M. Apo- / stoli, et ss. Athanasii et Theodori discipulorum eius.',
@@ -1991,6 +2039,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'the preceding act, dated 18 December 1884. Answers the scan\'s no-date defect at p. 262.'
   },
   'ASS:19:176': {
+    pdfPage: 176,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1886-09-01',
     opening: 'Humanae salutis auctor Iesus Christus, cum nos sanguine suo',
     description: 'pali in Indiis orientalibus constituenda',
@@ -2003,6 +2052,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'Answers the scan\'s no-date defect at p. 176.'
   },
   'ASS:28:257': {
+    pdfPage: 257,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1895-11-26',
     opening: 'Christi Domini, Redemptoris humani generis, auctoris conservatorisque Ecclesiae,',
     description: 'De Patriarchatu Alexandrino Coptorum',
@@ -2015,6 +2065,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'count is spelled out and the OCR accents Decembres. Answers the scan\'s no-date defect at p. 257.'
   },
   'ASS:29:193': {
+    pdfPage: 193,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1896-09-13',
     opening: 'Apostolicae curae et caritatis, qua Pastorem magnum ovium Dominum',
     description: 'De ordinationibus anglicanis.',
@@ -2031,12 +2082,14 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // prospérité.' / 'salutem prosperitatemque.') is a column pair, not a line the rule reads.
   // One act prints the shape in the series, so it is a reading, not a rule (spec §6).
   'ASS:29:268': {
+    pdfPage: 268,
     pope: 'Leo XIII', category: 'LITTERAE', date: '1896-05-20',
     opening: 'Placuit tibi olim Pontificatus Nostri exordia omnino sponte',
     description: 'Sanctissimi D. N. Papae Leonis XIII ad Aethiopiae Imperatorem, quibus eum exorat ut captivos milites reddat Italiae.',
     evidence: "ASS 29 (1896) 268-269, ass-29-1896.txt. p. 268 ll. 3-4 'LITTERAE Sanctissimi D. N. Papae Leonis XIII ad Aethiopiae Imperatorem, / quibus eum exorat ut captivos milites reddat Italiae.', then two columns, French left and Latin right, interleaved line by line: l. 8 'Très Puissant Negus Negesti, / Potentissime Negus Negesti,', l. 9 'salut et prospérité. / salutem prosperitatemque.', ll. 10-11 'Il vous a plu jadis de saluer / par un acte spontané le com- / mencement de Notre Pontificat,' (left) and 'Placuit tibi olim Pontificatus / Nostri exordia omnino sponte / fausto omine salutare;' (right). The Latin column's text opens 'Placuit tibi olim Pontificatus Nostri exordia omnino sponte', after its greeting 'Potentissime Negus Negesti, salutem prosperitatemque.'. Dated p. 269 ll. 37-39, left 'Pierre, le 11 Mai de l'année ... de Notre Pontificat la dix- / neuvième.', right 'Dat. Romae apud S. Petrum, die XX Maii, anno MDCCCXCVI. / Pontificatus nostri anno xix.', l. 41 'LEO PP. XIII. / LEO PAPA XIII.': the Latin column gives 20 May 1896, which the scan's dateline already reads; the French column prints 'le 11 Mai', a discrepancy within the printed act, and the row keeps the Latin date, as the scan does. The opening is the Latin column's, the Acta's own language and the precedent of the bilingual act ASS 6 (1870) 264 (`ASS:6:264`, which reads the Latin version). Why the scan misread it: the line-level greeting rule sees 'Très Puissant Negus Negesti, Potentissime Negus Negesti,' (both columns on one line) and the next line 'salut et prospérité. salutem prosperitatemque.', which it does not take for a greeting, so the opening came out as 'Très Puissant Negus Negesti, Potentissime Negus Negesti, salut'. Answers the scanned entry at p. 268, whose opening it replaces.",
   },
   'ASS:29:388': {
+    pdfPage: 388,
     pope: 'Leo XIII', category: 'CONSTITUTIO APOSTOLICA', date: '1897-01-25',
     opening: 'Officiorum ac munerum, quae diligentissime sanctissimeque servari in hoc',
     description: 'Papae XIII. De prohibitione et censura librorum',
@@ -2050,6 +2103,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'scan\'s no-date defect at p. 388.'
   },
   'ASS:29:513': {
+    pdfPage: 513,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1896-01-18',
     opening: 'Quod Romani Pontifices sui maxime muneris esse duxerunt,',
     description: 'pae XIII',
@@ -2066,6 +2120,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'no-date defect at p. 513.'
   },
   'ASS:30:39': {
+    pdfPage: 39,
     pope: 'Leo XIII', category: 'CONSTITUTIO APOSTOLICA', date: '1897-01-25',
     opening: 'Officiorum ac munerum, quae diligentissime sanctissimeque servari in hoc',
     description: 'LEONIS / DIVINA PROVIDENTIA / PAPAE XIII / CONSTITUTIO APOSTOLICA',
@@ -2079,6 +2134,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'the scan\'s no-date defect at p. 39.'
   },
   'ASS:30:225': {
+    pdfPage: 225,
     pope: 'Leo XIII', category: 'CONSTITUTIO APOSTOLICA', date: '1897-10-04',
     opening: 'Felicitate quadam nec sane fortuito factum putamus, ut Nobis',
     description: 'Papae XIII de Collegio Bohemorum in Urbe condendo',
@@ -2092,6 +2148,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + '225.'
   },
   'ASS:31:257': {
+    pdfPage: 257,
     pope: 'Leo XIII', category: 'CONSTITUTIO APOSTOLICA', date: '1898-10-02',
     opening: 'Ubi primum, arcano divinae providentiae consilio, ad supremam',
     description: 'ac privilegiis Sodalitatis Presbyterorum a Missione',
@@ -2104,6 +2161,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'October 1898. Answers the scan\'s no-date defect at p. 257.'
   },
   'ASS:32:265': {
+    pdfPage: 265,
     pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1899-10-21',
     opening: 'Quoniam divinae bonitatis munere contigit Nobis Iubilaeum magnum',
     description: 'Cardinalem Maiorem Poenitentiarium deputatis et confessariis a Cardinali / Urbis Vicario designandis facultates pro anno Iubilaei conceduntur.',
@@ -2118,36 +2176,42 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'defect at p. 265.'
   },
   'ASS:41:3': {
+    pdfPage: 3,
     pope: 'Pius X', category: 'LITTERAE APOSTOLICAE', date: '1907-06-14',
     opening: 'Ea semper fuit Apostolicae Sedis peculiaris quaedam ac',
     description: 'SS. D. N. Pii div. prov. PP. X quibus ritus ruthenus constituitur in Statibus foederatis Americae Septentrionalis.',
     evidence: "ASS 41 (1908) 3-12, ass-41-1908.txt. p. 3 l. 3 'LITTERAE APOSTOLICAE', ll. 4-5 'SS. D. N. Pii div. prov. PP. X quibus ritus ruthenus consti- / tuitur in Statibus foederatis Americae Septentrionalis.', l. 7 'PIUS EPISCOPUS', l. 8 'SERVUS SERVORUM DEI', l. 9 'Ad perpetuam rei memoriam.', l. 11 'Ea semper fuit Apostolicae Sedis peculiaris quaedam ac / propria sollicitudo'. Dated p. 12 'Datum Romae, apud Sanctum Petrum, anno Incarnationis Dominicae millesimo nongentesimo septimo, decimo octavo calendas Iulias, die festo S. Basilii Magni, Pontificatus Nostri …': the eighteenth day before the Kalends of July, 14 June 1907. Why the scan missed the date: the Kalends form is not read by rule. Answers the scan's no-date defect at p. 3 and the summa's row p. 3.",
   },
   'ASS:41:195': {
+    pdfPage: 195,
     pope: 'Pius X', category: 'EPISTOLA', date: '1907-09-28',
     opening: 'Tempus propediem aderit, vestrae maxime genti expectatum, memoriam',
     description: 'Pii X ad Episcopos Hungariae pro solemniis septem saecularibus S. Elisabeth Hungaricae.',
     evidence: "ASS 41 (1908) 195-198, ass-41-1908.txt. p. 195 l. 16 'EPISTOLA', ll. 17-18 'Pii X ad Episcopos Hungariae pro solemniis septem saecu- / laribus S. Elisabeth Hungaricae.', ll. 19-23 the addressee in capitals ('DILECTIS FILIIS NOSTRIS / CLAUDIO S. R. E. PRESB. CARD. VASZARY ARCHIEP. STRIGONIENSI / …'), l. 24 'PIUS PP. X', ll. 25-26 'Dilecti Filii Nostri et Venerabiles Fratres, / salutem et Apostolicam benedictionem.', l. 27 'Tempus propediem aderit, vestrae maxime genti expecta- / tum, memoriam Sanctae Elisabethae'. Dated p. 198 ll. 8-9 'Datum rtomae apud S. Petrum , die xxvni Septem- / bris MCMVii, Pontificatus Nostri anno quinto.', signed 'PIUS PP. X'. Why the scan missed it: the OCR's `rtomae` for `Romae` is no anchor (one act). Answers the summa's unclaimed row p. 195.",
   },
   'ASS:41:298': {
+    pdfPage: 298,
     pope: 'Pius X', category: 'EPISTOLA', date: '1908-03-23',
     opening: 'Nunciasti nobis inter ceteras qui istic strenue pro',
     description: 'Qua Pius PP. X laudat edentes Commentaria a " Nova Gallia „ nuncupata.',
     evidence: "ASS 41 (1908) 298, ass-41-1908.txt. p. 298 ll. 1-3 '2 … Epistola' / '98' (the running header, its number split over two lines by the OCR), l. 4 'EPISTOLA', ll. 5-6 'Qua Pius PP. X laudat edentes Commentaria a \" Nova Gal- / lia „ nuncupata.', ll. 8-11 'VENERABILI FRATRI / LUDOVICO NAZARIO / ARCHIEPISCOPO QUEBECENSIUM.', l. 13 'PIUS PP. X', l. 14 'Venerabilis Frater, salutem et Apostolicam benedictionem.', l. 16 'Nunciasti nobis inter ceteras qui istic strenue pro reli- / gione operantur'. Dated p. 298 ll. 36-37 'Datum Romae apud Sanctum Petrum, die xxin Mar- / tii MCMViii, Pontificatus Nostri anno quinto.' (the OCR's `xxin` for `xxiii`), signed 'PIUS PP. X'. Why the scan refused it: the header's first line prints `2` alone and headerAgrees (recover.ts) reads the first line only; the PDF page is the printed page. Answers the scan's header-mismatch defect at p. 298 and the summa's row p. 298.",
   },
   'ASS:41:361': {
+    pdfPage: 361,
     pope: 'Pius X', category: 'EPISTOLA', date: '1908-05-17',
     opening: 'Le moment Nous parait venu de vous faire',
     description: 'Qua Pius PP. X reprobat Mutualitates ecclesiasticas sic dictas approbatas in Gallia.',
     evidence: "ASS 41 (1908) 361-364, ass-41-1908.txt. p. 361 l. 3 'EPISTOLA', ll. 4-5 'Qua Pius PP. X reprobat Mutualitates ecclesiasticas sic di- / ctas approbatas in Gallia.', l. 7 'PIUS PP. X', ll. 9-10 'A NOS TRÈS CHERS FILS / LES CARDINAUX', ll. 12-15 the four cardinals' names ('VICTOR-LUCIEN Card. LECOT, Archevêque de Bordeaux.' …), l. 17 'Nos très chers Fils,', l. 19 'Le moment Nous parait venu de vous faire connaître les / décisions'. Dated p. 364 ll. 14-15 \"Donné à Rome, 17 Mai de l'année 1908, de Notre Pon- / tificat la cinquième.\", signed 'PIUS PP. X'. Why the scan misread it: the cardinals' names, set in mixed case after a blank line below the caps addressee, are read as the opening (one act: the French addressee list); the reading replaces the scanned entry at p. 361, whose date and heading it keeps.",
   },
   'ASS:41:425': {
+    pdfPage: 425,
     pope: 'Pius X', category: 'CONSTITUTIO APOSTOLICA', date: '1908-06-29',
     opening: 'Sapienti consilio sa. me. Pontifex Xystus V, Decessorum',
     description: 'SS. D. N. Pii div. prov. Papae X, de Romana Curia.',
     evidence: "ASS 41 (1908) 425-440, ass-41-1908.txt. p. 425 l. 1 'CONSTITUTIO APOSTOLICA', l. 3 'SS. D. N. Pii div. prov. Papae X, de Romana Curia.', l. 5 'PIUS EPISCOPUS', l. 7 'SERVUS SERVORUM DEI', l. 9 'A d perpetuam rei memoriam.', l. 11 'Sapienti consilio sa. me. Pontifex Xystus V, Decessorum / vestigiis inhaerens'. Dated p. 440 'Datum Romae apud Sanctum Petrum, anno Incarnationis Dominicae millesimo nongentesimo octavo, die festo Sanctorum Apostolorum Petri et Pauli, III Kal. Iulias, Pontificatus …': the third day before the Kalends of July, 29 June 1908. Why the scan missed the date: the Kalends form is not read by rule. Answers the scan's no-date defect at p. 425; the summa (Index analyticus, p. 799) cites the constitution at `pag. 427`, two pages after its heading, and that row stays unclaimed.",
   },
   'ASS:41:495': {
+    pdfPage: 495,
     pope: 'Pius X', category: 'EPISTOLA', date: '1908-04-09',
     opening: 'Si vota semper, faustiore quavis ecclesiarum redeunte memoria',
     description: 'Pii X ob saecularia solemnia archidioecesis Neo-Eboracensis.',
@@ -2157,18 +2221,21 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // scanner branch that fired once in the sample; the branch is gone and the act is read
   // by hand instead (spec §6: a shape that occurs once is a curated row, not a rule).
   'ASS:41:12': {
+    pdfPage: 12,
     pope: 'Pius X', category: 'EPISTOLA', date: '1905-06-08',
     opening: 'Quibus Nos litteris septuagesimum aetatis annum faustum et',
     description: 'Qua Pontifex grati animi sensus profitetur erga imperatorem Sinarum.',
     evidence: "ASS 41 (1908) 12-13, ass-41-1908.txt. p. 12 l. 27 'EPISTOLA', ll. 28-29 'Qua Pontifex grati animi sensus profitetur erga imperatorem / Sinarum.', l. 31 'AUGUSTISSIMO POTENTISSIMOQUE IMPERATORI SINARUM', l. 32 'PEKINUM', l. 33 'PIUS PP. x', ll. 34-35 'Augustissime et potentissime Imperator, / salutem et prosperitatem.', ll. 37-38 'Quibus Nos litteris septuagesimum aetatis annum faustum / et felicem Maiestati Suae Imperatrici Sinarum ominabamur,'. Dated p. 13 ll. 15-16 'Datum Romae apud S. Petrum, die VIII Iunii MDCCCCV, / Pontificatus Nostri anno secundo.'. Why the scan misread it: the greeting is broken before its `salutem`, and its first line ('Augustissime et potentissime Imperator,') carries none of the vocabulary the greeting rule knows, so the preamble skip stops there and the opening is read from the greeting itself. One act of the sample prints the shape (p. 18 l. 13 sets the same greeting on one line, which the rule reads whole), so it is read here rather than given a rule. Answers the scanned entry at p. 12, whose opening it replaces.",
   },
   'ASS:41:555': {
+    pdfPage: 555,
     pope: 'Pius X', category: 'EXHORTATIO', date: '1908-08-04',
     opening: 'Haerent animo penitus, suntque plena formidinis, quae gentium',
     description: 'AD CLERUM CATHOLICUM SS. D. N. Pii div. prov. Papae X in quinquagesimo natali sacerdotii sui.',
     evidence: "ASS 41 (1908) 555-577, ass-41-1908.txt. p. 555 l. 4 'EXHORTATIO AD CLERUM CATHOLICUM', ll. 6-7 'SS. D. N. Pii div. prov. Papae X in quinquagesimo natali / sacerdotii sui.' (after a blank line), l. 9 'PIUS PP. X', l. 10 'Dilecti Filii, salutem et Apostolicam benedictionem.', l. 12 'Haerent animo penitus, suntque plena formidinis, quae / gentium Apostolus'. Dated p. 577 ll. 26-27 'Datum Romae, apud Sanctum Petrum, die iv Augusti / anno MCMVIII, Pontificatus Nostri ineunte sexto.', signed 'PIUS PP. X.'. Why the scan missed it: the heading's block ends at the blank line before the by-line, and the by-line (mixed case) stands between the block and the salutation, so neither the block, the lines above it nor the salutation rule opens the act (one act in the sample); the anchor at p. 577 then found no heading. Answers the summa's unclaimed row p. 555 and the scan's no-heading defect at p. 577.",
   },
   'ASS:41:619': {
+    pdfPage: 619,
     pope: 'Pius X', category: 'CONSTITUTIO APOSTOLICA', date: '1908-09-29',
     opening: 'Promulgandi pontificias Constitutiones ac leges non idem semper',
     description: 'De promulgatione legum et evulgatione actorum S. Sedis.',
@@ -2195,42 +2262,49 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   //      window that looks for it, because pastPreamble stops at l. 3 in both; the third page
   //      (ASS 6 p. 264) carries his name nowhere near the heading at all.
   'ASS:2:261': {
+    pdfPage: 261,
     pope: 'Pius IX', category: 'ALLOCUTIO', date: '1866-10-29',
     opening: 'Non semel, Venerabiles Fratres, afflictas iamdiu in Italia',
     description: 'SANCTISSIMI DOMINI NOSTRI PII DIVINA PROVIDENTIA PAPAE IX. HABITA IN CONSISTORIO SECRETO DIE XXIX. OCTOBRIS MDCCCLXVI.',
     evidence: "ASS 2 (1867) 261-267, ass-02-1867.txt. p. 261 l. 1 '2G1' (the running header, the OCR's G for 6), ll. 2-6 'SANCTISSIMI DOMINI NOSTRI / PII / DIVINA PROVIDENTIA / PAPAE IX.', l. 7 'ALLOCVTIO' (the OCR's V for U, which phase 2c-ii-d repairs in HEADING_OCR and which is why the scan reads this act at all), l. 9 'HABITA IN CONSISTORIO SECRETO', l. 11 'DIE XXIX. OCTOBRIS MDCCCLXVI.', l. 15 'Venerabiles Fratres', l. 16 '«Non semel, Venerabiles Fratres, afflictas iamdiu in Italia / sanctissimae nostrae religionis res'; no dateline (an allocution), and no salutation line. Dated from the heading's own formula, 29 October 1866. Why the scan missed the date: HEADING_DATE_RE reads `die N Month YYYY` with an arabic or lower-case Roman day and a four-digit year, and this heading sets the day in capital Roman numerals and the year as MDCCCLXVI, so the entry carries `????-??-??`. Answers the scanned entry at p. 261, whose date it supplies.",
   },
   'ASS:2:268': {
+    pdfPage: 268,
     pope: 'Pius IX', category: 'ALLOCUTIO', date: '1866-10-29',
     opening: 'Luctuosum et nunquam satis deplorandum catholicae Ecclesiae in',
     description: 'SANCTISSIMI DOMINI NOSTRI PII DIVINA PROVIDENTIA PAPAE IX, HABITA IN CONSISTORIO SECRETO DIE XXIX. OCTOBRIS MDCCCLXVI.',
     evidence: "ASS 2 (1867) 268-273, ass-02-1867.txt. p. 268 l. 1 '215' (the running header, which is neither 268 nor one edit from it), ll. 2-6 'SANCTISSIMI DOMINI NOSTRI / PII / DIVINA PROVIDENTIA / PAPAE IX,', l. 7 'ALLOCVTIO', l. 9 'HABITA IN CONSISTORIO SECRETO', l. 12 'DIE XXIX. OCTOBRIS MDCCCLXVi.' (the OCR's final lower-case i), l. 15 'Venerabiles Fratres', l. 17 '«Luctuosum et nunquam satis deplorandum catholicae Ec- / clesiae in Poloniae Regno, ac Russiarum Imperio statum'; no dateline (an allocution), and no salutation line. Dated from the heading's own formula, 29 October 1866 -- the same day as the allocution of p. 261, which the volume prints six pages earlier on the affairs of Italy where this one is on Poland and Russia. Why the scan refused it: the running header reads '215', which headerAgreesASS cannot admit against 268, so the act was read and then refused as a header-mismatch. Answers the scan's header-mismatch defect at p. 268; the PDF page is the printed page, and the two pages that bracket it prove it -- p. 267 l. 1 prints 'ALLOCVTIO 207' (the OCR's 0 for 6) and p. 269 l. 1 prints 'ÀLLOCVTIO. 269' (the OCR's grave on the A). ASS 2 has no page-offset range: the survey's corpus-wide offset scan (§5, runs of four or more supporting pages over all 30,021 pages) finds runs in ASS 7, 8, 13, 16, 29, 33 and 38 and none in ASS 2.",
   },
   'ASS:3:113': {
+    pdfPage: 113,
     pope: 'Pius IX', category: 'ALLOCUTIO', date: '1867-09-20',
     opening: 'Universus catholicus orbis noscit, Venerabiles Fratres, maxima damna',
     description: 'SANCTISSIMI DOMINI NOSTRI PII DIVINA PROVIDENTIA PAPAE IX. HABITA IN CONSISTORIO SECRETO DIE XX. SEPTEMBRIS MDCCCLXVII.',
     evidence: "ASS 3 (1867) 113-117, ass-03-1867.txt. p. 113 l. 1 '113' (the running header), ll. 2-5 'SANCTISSIMI DOMINI NOSTRI / MI / DIVINA PROVIDENTIA / PAPAE IX.' (l. 3's 'MI' is the OCR's reading of 'PII'), l. 7 'ALLOCUTIO', l. 8 'HABITA IN CONSISTORIO SECRETO', l. 10 'DIE XX. SEPTEMBRIS MDCCCXXVII.', l. 14 'Venerabiles Fratres.', l. 16 '« Universus catholicus orbis noscit, Venerabiles Fratres, ma- / xima damna, gravissimasque iniurias Catholicae Ecclesiae'; no dateline (an allocution), and no salutation line. The heading's printed year MDCCCXXVII is 1827, twenty years before the pontificate began, so it is the OCR's damage of MDCCCLXVII; the date is fixed from two witnesses in the volume itself, neither of them an inference from the volume's year. (i) The summa lists this act as 'Allocutio Eiusdem diei 20 Septem. 1867, qua reprobavit et damnavit legem a Gubernio Subalpino ...' (summa p. 665, the row the parser reads at p. 394 of the woven column), and the act's own text is that condemnation ('idem vero Gubernium ... eo iniustitiae devenit, ut minime exhorruerit legem pro-', ll. 23-26). (ii) The volume's own consistorial record names both the date and this page: p. 273 l. 2 'EX ÂCTiS CONSISTORIALIBUS.', l. 8 'Lie 20 Septembris Í867.' (the OCR's 'Lie' for 'Die' and 'Í867' for '1867'), ll. 11-12 'Sanctissimus Dominus Noster, quem Deus incolumem diu / servet, Consistorium secretum habuit die 20 Septembris 1867,', and ll. 20-21 'Habita deinde Allocutione, quam dedimus in fasciculo XXVII, / p. 113'. Why the scan missed it: the caps block gives 'PAPAE IX.' with no name word beside the numeral, so POPE_RE matches nothing and popeOf cannot name him. Answers the scan's unknown-pope defect at p. 113.",
   },
   'ASS:3:289': {
+    pdfPage: 289,
     pope: 'Pius IX', category: 'ALLOCUTIO', date: '1867-12-20',
     opening: 'Dives in misericordia Deus, qui consolatur nos in',
     description: 'SANCTISSIMI DOMINI NOSTRI PII DIVINA PROVIDENTIA PAPAE IX. HABITA IN CONSISTORIO SECRETO DIE XX. DECEMBRIS MDCCCLXVII.',
     evidence: "ASS 3 (1867) 289-295, ass-03-1867.txt. p. 289 l. 1 '289' (the running header), l. 2 'U ACTIS CONSISTORIALIBUS.' (the part's running head, the OCR's reading of 'EX ACTIS CONSISTORIALIBUS'), l. 7 'SANCTISSIMI DOMINI NOSTRI', l. 9 'PI 1' (the OCR's reading of 'PII'), l. 11 'DIVINA PROVIDENTIA', l. 12 'PAPAE IX.', l. 14 'ALLOCUTIO', l. 17 'HABITA IN CONSISTORIO SECRETO', l. 19 'DIE XX. DECEMBRIS MDCCCLXVIi.' (the OCR's final lower-case i), l. 24 'Venerabiles Fratres', l. 26 '« Dives in misericordia Deus, qui consolatur nos in omni'; no dateline (an allocution), and no salutation line. Dated 20 December 1867 from the heading, which the volume's own summa states in words: 'Allocutio habita die 20 Decembris 1867' (the row whose page token the OCR took from the wrapped year, so the parser reads it as page 1867). Why the scan missed it: 'PI 1' is not a name word to POPE_RE, and it carries a trailing digit, so capsAbove reads it as a running head and stops there -- the block passed to popeOf is 'DIVINA PROVIDENTIA / PAPAE IX.' with no name at all. Answers the scan's unknown-pope defect at p. 289 and the summa's unclaimed row p. 289.",
   },
   'ASS:5:220': {
+    pdfPage: 220,
     pope: 'Pius IX', category: 'EPISTOLA', date: '1869-10-30',
     opening: 'Quum in litteris ad te, Venerabilis Frater, datis',
     description: 'AD ARCHIEPISCOPUM WESTMONASTERIENSEM HENRICUM EDUARDUM MANNING DATA DIE XXX OCTOBRIS MDCCCLXIX DE INVITATIONE DISSIDENTIUM AD CATHOLICAM FIDEM.',
     evidence: "ASS 5 (1869) 220-221, ass-05-1869.txt. p. 220 l. 1 'EPISTOLA SANCTISSIMI PATRIS', l. 3 'Al) AECH[EPISCOPUM WESTMONASTERIENSIS!' (the OCR's reading of 'AD ARCHIEPISCOPUM WESTMONASTERIENSEM'), l. 5 'HENRICUM EDUARDUM MANNÍNG' (the OCR's acute on the I), l. 8 'DATA DIE XXX OCTOBRIS MDCCCLXIX DE INVITATIONE DISSIDENTIUM', l. 11 'AD CATHOLICAM FIDEM.', l. 17 'PIUS PP. IX', ll. 19-21 '« Venerabili Fratri; Henrico Eduardo, Archiepiscopo West- / monasteriensi. / « Venerabilis Frater - Salutem et Apostolicam Benedictionem.', l. 22 'Quum in litteris ad te, Venerabilis Frater, datis die 4 praeteriti'. Dated p. 221 ll. 22-24 '« Datum Romae apud S. Petrum die 30 Octobris 1869, Pon- / tificatus Nostri Anno XXIV. / « Pius PP. IX ».' -- 30 October 1869, the day the heading itself names. Why the scan missed it: the heading names the pope by style only ('SANCTISSIMI PATRIS'), and his own signature two lines below is out of reach, because l. 3's OCR set a lower-case l in 'Al)' so isCaps refuses the addressee line and pastPreamble stops there, fourteen lines short of 'PIUS PP. IX'. Answers the scan's unknown-pope defect at p. 220 and the summa's unclaimed row p. 220 ('Altera ad eundem epistola de invitatione dissidentium ad catholicam fidem').",
   },
   'ASS:5:532': {
+    pdfPage: 532,
     pope: 'Pius IX', category: 'EPISTOLA', date: '1870-03-12',
     opening: 'Dolendum profecto est, dilecte fili, nonnullos esse inter',
     description: 'Ad R.mum Abbatem Solesmensem, qui SS.mo Patri librum polemicum obtulit, cui titulus: De la monarchie Pontificale à propos du livre de Mons. l’Évêque de Sura.',
     evidence: "ASS 5 (1869) 532-533, ass-05-1869.txt. p. 532 l. 1 'EPISTOLA SANCTISSIMI PATRIS', ll. 3-5 'Ad R.mum Abbatem Solesmensem, qui SS.mo Patri librum pole- / micum obtulit, cui titulus: De la monarchie Pontificale à / propos du livre de Mons. VEvêque de Sura.' (the OCR's 'VEvêque' for 'l'Évêque'), ll. 9-10 'Dilecto Filio Prospero Guéranger, / e Congregatione Benedictina Galliarum, Abbati Solesmensi', l. 13 'PIUS PP. IX', l. 15 '« Dilecte fili, salutem et Apostolicam Benedictionem. Do- / lendum profecto est, dilecte fili, nonnullos esse inter catholicos'. Dated p. 533 ll. 30-33 '« Datum Romae apud S. Petrum, die 12 Martii 1870, Ponti- / ficatus Nostri Anno XXIV ».' signed 'PIUS PP. IX.' -- 12 March 1870. Why the scan missed it: the heading names the pope by style only ('SANCTISSIMI PATRIS'), and the descriptive lines under it are set in lower case, which is neither a caps line nor a dative addressee, so pastPreamble stops at l. 3 and never reaches 'PIUS PP. IX' at l. 13. Answers the scan's unknown-pope defect at p. 532.",
   },
   'ASS:6:264': {
+    pdfPage: 264,
     pope: 'Pius IX', category: 'EPISTOLA', date: '1871-03-02',
     opening: 'Ecclesia Dei, tamquam Regina gemmatis vestibus ornata, quemadmodum',
     description: 'AD EMINENTISSIMUM CARDINALEM URBIS VICARIUM DATA DIE 2 MARTII 1871, QUAE COMMEMORATUR IN LITTERIS ENCYCLICIS MODO RELATIS.',
@@ -2247,24 +2321,28 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // this is the textbook case for a row over a regex. The other two are ASS 8's, promoted
   // from the era report's own list of acts it called genuine and unread.
   'ASS:2:181': {
+    pdfPage: 181,
     pope: 'Pius IX', category: 'LITTERAE APOSTOLICAE', date: '1866-01-09',
     opening: 'Existit, tit nuper Nobis exponendum curavit Dilectus Filius',
     description: 'PIA ARCHISODALITAS SUB TITULO B. V. M. IN COELUM ASSUMPTAE AD ANIMAS PURGATORIO IGNE DETENTAS IUVANDAS IN ECCLESIA S. MARIAE IN MONTERONE ALMAE URBIS CANONICE ERECTA.',
     evidence: "ASS 2 (1867) 181-183, ass-02-1867.txt. p. 181 l. 1 '181' (the running header), l. 2 'EX SECRETARIA BREVIUM' (the part's heading), l. 7 'PIA ARCHISODALITAS', l. 9 'SUB TITULG' (the OCR's G for O), ll. 11-14 'B. V. M. IN COELUM ASSUMPTAE AD ANIMAS PURGATORIO / IGNE DETENTAS IUVANDAS / IN ECCLESIA S. MARIAE IN MONTERONE ALMAE URBIS / CANONICE ERECTA.', then the editor's preface, ll. 17-26 'Haec pia Archisodalitas iam in Orbe catholico nota est, / quamvis recentis sit institutionis. ... ut patet ex sequentibus Apostolicis Literis in earum / favorem datis (1).'; the act opens l. 28 'PIUS PP. IX.', l. 30 'AD PERPETUAM REI MEMORIAM.', ll. 31-32 'Existit, tit nuper Nobis exponendum curavit Dilectus Filius / Brixius Queloz Procurator Generalis' (the OCR's 'tit' for 'ut'). Dated p. 183 ll. 16-17 'Datum Romae apud S. Petrum sub annulo Piscatoris die IX. / ianuarii MDCCCLXVI. Pontificatus Nostri Anno Vicesimo.', with 'Loco Sigilli' and 'N. Card. Paracciani Claretti.' under it at ll. 19-20. Why the scan misses it: the page carries no class word at all -- `PIA ARCHISODALITAS` is no heading of the list -- and the brevia rule cannot read it either, because the run of non-blank lines above `PIUS PP. IX.` is the editor's ten-line preface, longer than `BREVE_TITLE_LINES`; ass-headings.ts's `breveTitle` doc comment cites this very page as its example of that refusal ('... ut patet ex sequentibus Apostolicis Literis in earum favorem datis (1).', seven lines over `PIUS PP. IX`, ASS 2 (1867) 181). The anchor at p. 183 therefore found no heading. Answers the scan's no-heading defect at p. 183 (the anchor's page; the span from the previous anchor, which is the volume's start, covers p. 181). It also explains the summa's unclaimed row at p. 481 ('Literae apostolicae, quibus novis favoribus aucta est pia Archisodalitas ad animas purgatorio igne detentas precibus iuvandas instituta. 481'): that row is this act, and its page token is a misread of 181 -- PDF p. 481 carries a Congregation of Rites piece on the Japanese martyrs under the running head '1AP0NEN. 181', and pp. 479 and 480 print '479' and '480' correctly, so it is a single-digit misread and not an offset. The row at 481 therefore stays unclaimed and the act is cited at 181.",
   },
   'ASS:2:273': {
+    pdfPage: 273,
     pope: 'Pius IX', category: 'LITTERAE', date: '1866-03-17',
     opening: 'Gratulamur tibi, Dilecte Fili, quod semen a te',
     description: 'QUIBUS CANONICO P. GADUEL VIC. GEN. AURELIANENSI GRATULATUR, QUOD SEMEN AB EO IACTUM PER COMMENTARIUM DE VITA ET GESTIS VENERABILIS BARTHOLOMAEI HOLTZHAUSER IN BONAM TERRAM INCIDERIT, ATQUE AMPLA INCREMENTA OMINATUR.',
     evidence: "ASS 2 (1867) 273-275, ass-02-1867.txt. p. 273 l. 1 '273' (the running header), l. 2 'LITERAS REGNANTIS ROMANI PONTIFICIS,' (the OCR's S for E; the running heads of the two following pages read '274 LITERAE REGNANTIS ROMANI PONTIFICIS.' and 'LITERAE REGNANTIS ROMANI PONTIFICIS. 275'), ll. 4-17 the display heading 'QUIBUS CANONICO / P. GADUEL VIC.GEN. AURELIANENSI GRATULATUR, / QUOD SEMEN AB EO IACTUM / P1B COMMENTARIUM DE VITA ET GESTiS / VENERABILIS BARTHOLOMAEI HOLTZHAUSER / IN BONAM TERRAM INCIDERIT, / ATQUE AMPLA INCREMENTA OMINATUR (*).' (the OCR's 'P1B' for 'PER' and 'GESTiS' for 'GESTIS'), l. 21 the addressee 'Dilecto Filio canonico P. Gaduel, vicario generali Aurelianensi.', l. 23 'PIUS. PP. IX.', ll. 25-27 the greeting and the opening on one line, '«Dilecte Fili, salutem et Apostolicam Benedictionem. Gratu- / lamur tibi, Dilecte Fili, quod semen a te iactum per commen- / tarium de vita et gestis venerabilis Bartholomaei Holtzhauser'. Dated p. 275 ll. 15-17 '» Datum Romae apud S. Petrum die 17 Martii 1866. Pontifi- / catus Nostri anno XX. » / PIUS. PP. IX.'. Why the scan misses it: the heading word is `LITERAS`, not `LITERAE` -- the OCR's S for E -- so it is no class heading, and it would not have become one even if the one-T spelling had been admitted, which phase 2c-ii-d measured at 0 acts over all 41 volumes and rejected. The anchor at p. 275 therefore walked back to the previous anchor (the allocution of p. 268) and found no heading. Answers the summa's unclaimed row p. 273 ('Literae regnantis Romani Pontificis, quibus Canonico P. Gaduel Vic. gen. Aurelianensi gratulatur, quod semen ab eo iactum per commentarium de vita et gestis Ven. Bartholomaei Holtzhauser in bonam terram inciderit, atque ampla incrementa ominatur') and the scan's no-heading defect at p. 275.",
   },
   'ASS:8:251': {
+    pdfPage: 251,
     pope: 'Pius IX', category: 'EPISTOLA ENCYCLICA', date: '1875-02-05',
     opening: 'Quod nunquam eventurum arbitrati sumus, animo reputantes ea,',
     description: 'SANCTISSIMI DOMINI NOSTRI PII DIVINA PROVIDENTIA PAPAE IX. AD ARCHIEPISCOPOS ET EPISCOPOS REGNI BORUSSICI.',
     evidence: "ASS 8 (1874) 251-255, ass-08-1874.txt. p. 251 l. 1 '251' (the running header), ll. 3-7 'SANCTISSIMI DOMINI NOSTRI / PII / DIVINA PROVIDENTIA / PAPAE IX.', l. 9 'EPISTOLA ENCYCLICA', l. 10 'AD ARCHIEPISCOPOS ET EPISCOPOS REGNI BORVSS1CÍ' (the OCR's V for U and 1 for I in BORUSSICI), ll. 15-16 the addressee 'VENBRABILIBVS FRATRIBVS ARCHIEPISCOPIS / ET EPISCOPIS REGNI BO'<VS*ICI.', l. 18 the salutation 'PIVS PP. IX.' (the display V for U again), ll. 20-21 'Venerabiles Fratres / Salutem et Apostolicam Benedictionem.', ll. 23-24 'Quod nunquam eventurum arbitrati sumus, animo repu- / tantes ea, quae ab hac Apostolica Sede communi consilio'. Dated p. 255 ll. 14-15 'Datum Romae apud S. Petrum die 5. Februarii Anno 1875. / Pontificatus Nosti! An. XXIX.', signed l. 17 'PIVS PP. IX.'. Why the scan misses it: the dateline is intact and `DATUM_RE` reads it, but the line under it prints 'Pontificatus Nosti!' -- the OCR dropped the r of Nostri -- and `PONTIFICATUS_RE` (`Pontificatus\\s+[NnÑ]ostri`) refuses it, so `findAnchors` raises no anchor at all and the act is never attempted; it is not even a defect. Answers the summa's unclaimed row p. 251 ('Sanctissimi Domini nostri Pii Divina providentia Papae IX. Epistola Encyclica ad Archiepiscopos et Episcopos Regni Borussici').",
   },
   'ASS:8:375': {
+    pdfPage: 375,
     pope: 'Pius IX', category: 'LITTERAE APOSTOLICAE', date: '1875-03-19',
     opening: 'Ecclesiasticis viris, quos nostra haec tulit aetas, religione,',
     description: 'Quibus Abbati pro tempore S. Petri Solesmesis conceditur in perpetuum usus Cappae Magnae et locus inter Consultores S. Rituum Congregationis.',
@@ -2283,16 +2361,85 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // reprints is cited at the volume that reprints it, a lag being no reprint in the sense
   // `ACTA_REPRINTS` governs -- an act the *Acta* print twice -- and the ASS begins in 1865.
   'ASS:8:443': {
+    pdfPage: 443,
     pope: 'Pius IX', category: 'LITTERAE APOSTOLICAE', date: '1860-04-30',
     opening: 'Dolore haud mediocri litteris quas nuper ad Nos',
     description: "Altera Epistola eiusdem S. Pontificis ad Henricum Episcopum Uratislaviensem in qua loquitur de doctrina Ioannis B. Battzer Uratislaviensis Ecclesiae Canonici circa hominis naturam (the volume's own summa row, p. 727).",
     evidence: "ASS 8 (1874) 443-444, ass-08-1874.txt. p. 443 l. 1 'LITTERAE APOSTOLICAE' (the dossier's running head, which pp. 442 and 444 print as '442 LITTERAE APOSTOLICAE' and '44i LITTERAE APOSTOLICAE'; the page carries no class heading of its own), l. 3 'VENERABILI FRATRI HENRICO EPISCOPO URATISLAVIEMSI' (the OCR's final I-with-diaeresis for N), l. 5 'PIUS PAPA IX.', l. 7 'VENERAI»! Ii FRATER SALUTEM ET APOSTOLICAM BKNH;>I TI O N F.M.' (the OCR's reading of VENERABILIS FRATER SALUTEM ET APOSTOLICAM BENEDICTIONEM), ll. 9-10 'Dolore haud mediocri litteris quas nuper ad Nos dedisti / percepì m us dissidia catholicorum per Antonii Guntheri phi-'. Dated p. 444 ll. 36-37 'pertiamur. Datum Romae apud S. Petrum die XXX aprilis / MDOOCLX, P. N. anno decimocuarto.' -- 30 April 1860 (the OCR's MDOOCLX for MDCCCLX; the fourteenth pontifical year runs 16 June 1859 to 15 June 1860, which agrees). Why the scan misses it: the dateline abbreviates *Pontificatus Nostri* to 'P. N.', which `PONTIFICATUS_RE` (ass.ts) does not know, so no anchor is raised and the act is never attempted -- it is not even a defect; and `assDate`'s span bound would refuse 1860 in a volume of 1874-75 regardless. Answers the summa's unclaimed row p. 443.",
   },
   'ASS:8:445': {
+    pdfPage: 445,
     pope: 'Pius IX', category: 'LITTERAE APOSTOLICAE', date: '1857-06-15',
     opening: 'Eximiam tuam Nobisque plane cognitam pastoralem in catholica',
     description: "Altera Epistola ad Emum Card. de Geissel Archiepiscopum Coloniensem in qua loquitur de variis sententiis et opinionibus censura dignis quae reperiuntur in operibus Presbyteri Antonii Gunther (the volume's own summa row, p. 727).",
     evidence: "ASS 8 (1874) 445-448, ass-08-1874.txt. p. 445 l. 1 'LITTERAE APOSTOLICAE                UH' (the dossier's running head, the OCR reading the page number 445 as UH; the page carries no class heading of its own), ll. 4-5 'DILECTO FILIO NOSTRO IOANNI / TITULI S. LAURENTII IX VIMINALI PRESBYTERO' (the OCR's IX for IN), l. 7 'S. R. E. CARDINALI DE GEISSEL ARCHIEPISCOPO COLONIENSI', l. 9 'PIUS PAPA IX.', ll. 11-12 'Eximiam tuam Nobisque plane cognitam pastoralem in / catholica doctrina tuenda curam et sollicitudinem non mediocri'. Dated p. 448 ll. 16-18 'ster, et gregi tuae vigilantiae commisso peramanter impertimur. / Datum Bononiae die XV Iunii anno MDCCCLVII pon- / tificatus nostri anno undecimo.' -- 15 June 1857, given at Bologna (the eleventh pontifical year runs 16 June 1856 to 15 June 1857, whose last day it is, which agrees). Why the scan misses it: the act is dated away from Rome, and `DATUM_RE` (ass.ts) matches only a dateline given at Rome, so `Datum Bononiae` raises no anchor at all -- the first act of the series found to be invisible for that reason, now recorded at the regex itself. The four pages are one continuous letter: the running head stands on every one and 'dilecte fili Noster' recurs at pp. 445 l. 14, 447 l. 17 and 448 ll. 10 and 15. Answers the summa's unclaimed row p. 445.",
+  },
+  // #56 §2, read 2026-09-27: the store's PDF of ASS 8 has the leaves printed 623 and 625
+  // **exchanged**. Reading order runs PDF 622 -> 625 -> 624 -> 623 -> 626, proved twice over --
+  // PDF 622 ends 'quae nec vos abduci sinat ab ipso,' where PDF 625 opens 'nec commoveri ab
+  // adversis', and PDF 625 ends 'nun-' where PDF 624 opens 'cupati' -- and confirmed by the
+  // running heads: PDF 625 prints 'LITTERAE APOSTOLICAE 623' while PDF 624 prints '624'. The
+  // volume's own summa is right on both acts; the file is wrong. Re-fetched on 2026-09-27 and
+  // byte-identical to the store's copy (sha256 5bc48307...aafaada, 2,980,766 bytes), and
+  // vatican.va's ASS index links exactly one file for the volume, so this is the only scan there
+  // is: the disorder cannot be re-fetched away, and is curated here.
+  //
+  // `ASS_PAGE_OFFSETS` is not the instrument: it expresses a constant delta over a range, and this
+  // is two leaves exchanged. These are the first rows in the series whose key is the page the
+  // volume **prints** rather than the PDF page the act was read at; each says so in its evidence.
+  // Neither writes a reference -- Pius IX's shelf holds two records dated 1875, neither in June --
+  // so what they buy is the volume's accounting and a date in committed data that was wrong.
+  'ASS:8:622': {
+    pdfPage: 622,
+    pope: 'Pius IX', category: 'LITTERAE', date: '1875-06-28',
+    opening: 'In Ecclesiae vexatione tam acri tantaque veritatis oppugnatione',
+    description: 'Litterae nomine Pii Papae IX missae ad Directores ephemeridis cui titulus il Credente cattolico',
+    evidence: "ASS 8 (1874) 622-623, ass-08-1874.txt. REPLACES the scanned entry, whose date was wrong: the scanner "
+      + "anchors on a dateline and walks back to a heading, and across the exchanged leaves the nearest dateline "
+      + "preceding this act's heading in FILE order is the *Mella* brief's on PDF p. 624 ll. 16-18 ('Datum Romae apud "
+      + "Sanctum Petrum sub an- / nulo Piscatoris die XXII iunii MDCCCLXXV, Pontificatus / Nostri anno trigesimo'), so "
+      + "the entry carried 22 June 1875 -- the brief's date, not this letter's. WHAT THE PAGES PRINT: PDF p. 622 l. 1 "
+      + "the running head '622 LITTERAE AI'OSiOLlCAE' (the OCR of LITTERAE APOSTOLICAE), ll. 14-15 the heading "
+      + "'LITTERAE NOMINE PII PAPAE IX MISSAE AD DIRECTORES EPHE- / MERIDIS CUI TITULUS il Credente cattolico.', l. 16 "
+      + "the salutation 'Perillustres et adm. Rendi Domini.', ll. 17-18 the act's first words 'In Ecclesiae vexatione "
+      + "tam acri tantaque veritatis oppu- / gnatione'. It closes on the leaf the volume prints as 623 (PDF p. 625) "
+      + "ll. 8-12, 'Vestri, perillustres et adm. RR. Domini - Ro- / mae 28 Iunii 1875 - Addictis. Famulus FRANCISCUS "
+      + "MER- / CURIALI SS. D. N. a Brev. ad Pr. - Perillustribus et adm. / Rendis Dominis Scriptoribus ephemeridis, "
+      + "cui titulus II Cre- / dente Cattolico.' -- 28 June 1875, which is this row's date. The dateline on PDF p. 622 "
+      + "l. 11 ('Datum Romae apud S. Petrum die 5 Iulii anno 1875.', signed l. 13 'Pius PP. IX.') belongs to the act "
+      + "ABOVE this heading and to neither of these two. THE CLASS, ruled and recorded: the volume's heading says the "
+      + "letter was sent *nomine* Pii Papae IX and it is countersigned not by the Pope but by 'FRANCISCUS MERCURIALI "
+      + "SS. D. N. a Brev. ad Pr.', the Secretary a Brevibus ad Principes. The owner ruled on 2026-09-27 that an act "
+      + "sent in the Pope's name is the Pope's act and belongs among his `in-forma-brevis` letters. It cannot be "
+      + "applied here: `characteristics` is a field on a document, this act has none, and no ASS entry creates one "
+      + "(the spec's decision 1 defers creation to 2c-iii). The ruling is #66's, to apply over the series. The page "
+      + "in this key, 622, is both the printed page and the PDF page -- the exchange is of 623 and 625 only.",
+  },
+  'ASS:8:623': {
+    pope: 'Pius IX', category: 'LITTERAE APOSTOLICAE', date: '1875-06-22',
+    pdfPage: 625,
+    opening: 'Qui animi causa bonas excolunt artes, easdemque in',
+    description: 'Dilecto filio Eduardo Arborio Mella Comiti Verceliae',
+    evidence: "ASS 8 (1874) 623-624, ass-08-1874.txt. ANSWERS the summa's unclaimed row at printed p. 623. **The key is "
+      + "the printed page; the act was read at PDF p. 625**, the leaf this file sets out of order and whose own running "
+      + "head, l. 1, prints 'LITTERAE APOSTOLICAE 623'. The header of PDF p. 623 is no help and is itself the "
+      + "artifact: it prints '623' where that leaf is the volume's 625, a 5 read as a 3 as this volume reads 444 "
+      + "as '44i' and 446 as 'Ufi'. Reading order settles it -- the leaves run 622, [623], 624, [625], 626, so the "
+      + "two unnumbered-by-OCR positions take 623 and 625 in that order. WHAT THE PAGES PRINT: PDF p. 625 l. 13 the addressee 'Dilecto "
+      + "filio Eduardo Ar borio Mella Corniti Verceliae.' (the OCR's spacing, and 'Corniti' for Comiti), l. 14 the "
+      + "salutation 'Pius PP. IX.', l. 15 the greeting 'Dilecte fili, salutem et apostolicam benedictionem.' and then "
+      + "the act's first words 'Qui / animi causa bonas excolunt artes, easdemque in rei sacrae / bonum singulari "
+      + "studio et assiduitate exercent'; the act runs on to the leaf printed 624 (PDF p. 624), where it is dated "
+      + "ll. 16-18 'Datum Romae apud Sanctum Petrum sub an- / nulo Piscatoris die XXII iunii MDCCCLXXV, Pontificatus / "
+      + "Nostri anno trigesimo.' and countersigned l. 19 'F. CARD. ASQUINIUS.' -- 22 June 1875, the thirtieth year of "
+      + "Pius IX (16 June 1875 - 15 June 1876), which agrees. WHY THE SCAN MISSED IT: no class heading stands over the "
+      + "act, its class being the running head's, and the one dateline it carries sits on the leaf the file places "
+      + "BEFORE it, so the walk-back reached the previous act's heading instead (see ASS:8:622). THE FORM, ruled and "
+      + "recorded: 'sub anulo Piscatoris' with the Cardinal Secretary's subscription is the form of a brief, and the "
+      + "owner ruled on 2026-09-27 that evidence of brief form carries the `in-forma-brevis` characteristic whatever "
+      + "class heading the volume prints -- here LITTERAE APOSTOLICAE, which is what `category` records. It cannot be "
+      + "applied here, the characteristic being a field on a document this act does not have and no ASS entry "
+      + "creating one (2c-iii): the ruling is #66's, with #53 the parallel question on the shelf side.",
   },
   // Phase 2c-ii-d, Task 3b: the two dogmatic constitutions of the First Vatican Council,
   // on the owner's ruling of 2026-09-26 -- whether they are printed under the council or
@@ -2307,12 +2454,14 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // `ACTA_MATCH_OVERRIDES` row of the same key, since candidates are keyed by issuer and the
   // entry's pope has nothing on either date.
   'ASS:5:481': {
+    pdfPage: 481,
     pope: 'Pius IX', category: 'CONSTITUTIO DOGMATICA', date: '1870-04-24',
     opening: 'Dei Filius et generis humani Redemptor Dominus Noster',
     description: 'Constitutio Dogmatica de fide catholica (the volume\'s summa, p. 693).',
     evidence: "ASS 5 (1869) 481-493, ass-05-1869.txt. p. 481 l. 1 'VATICANI CONCILII' and '481' (the recto running head of the conciliar part; the verso reads 'EX ACTIS', pp. 480 and 482 l. 1), ll. 6-10 the pope's own confirmation before the Fathers, 'Tum surgens Pontifex haec verba coram Synodo protulit : « De- / « creta et Canones, qui in Constitutione modo lecta continentur, / « placuerunt omnibus Patribus, nemine dissentiente; Nosque, sa- / « ero approbante Concilio, illa et illos ita ut lecta sunt defi- / « nimus et Apostolica Auctoritate confirmamus ».' (the OCR's 'sa- / ero' for 'sacro'), ll. 26-28 'Decretum itaque quod dum est primum Concilii Vaticani fru- / ctus, est simul mundo primum eiusdem Concilii semen, fructum / tempore suo daturum, tenoris est qui sequitur.'; then the act, ll. 31-34 'PIUS EPISCOPUS / SERVUS SERVORUM DEI / SACRO APPROBANTE CONCILIO / Ad perpetuam rei memoriam', ll. 37-38 '« Dei Filius et generis humani Redemptor Dominus Noster / Iesus Christus, ad Patrem caelestem rediturus, cum Ecclesia sua'; the page closes l. 42 'Acta, tomo V, fase. LVII.' with the signature '31'. No class heading stands over the act and the ASS prints no dateline for it: the text runs to p. 493 l. 16 'scriptae et prohibitae sunt ».' and stops -- no `Datum Romae`, no subscription. The date is the session's, which the volume states twice in the pages that lead to it: p. 477 l. 43 'Dominica in Albis, die 24 currentis mensis Aprilis.' and p. 478 l. 26 'DE TERTIA PUBLICA SESSIONE' with ll. 32-34 '« Die vigesimaquarta Aprilis anni 1870 Dominica in Albis / hora nona antimeridiana in patriarchali basilica S. Petri in Va- / ticano habebitur sessio III sacri Concilii Oecumenici.' -- 24 April 1870, the date `mag:vatican-i/dei-filius-1870` carries. The category is the volume's own summa's word for the act, there being none on the page. Why the scan misses it: nothing anchors it. `findAnchors` raises an anchor on one of three datelines (DATUM_RE behind PONTIFICATUS_RE, the brevia's broken form, a signed dateline) or on an `ALLOCUTIO` heading that opens an act, and a conciliar constitution has neither -- it is the one shape of papal act in the series that closes without a dateline of its own. Nor does the volume's check name it: ASS 5's summa does print the row (summa p. 693 ll. 23-24, left column, 'Constitutio Dogmatica de fide catho- / lica .481'), but under its own subhead 'DE TERTIA PUBLICA SESSIONE.' (p. 693 l. 19), past where `parseSummaPapalPart` closes the pope's part, so it is not one of the fifteen rows the check reads and p. 481 is no unclaimed page. What admits this row is therefore the scan's `no-heading` defect at p. 525, whose span from the previous anchor at p. 466 covers p. 481 -- a geographical admission and not a statement about this act, recorded as such in Task 3b's report.",
   },
   'ASS:6:40': {
+    pdfPage: 40,
     pope: 'Pius IX', category: 'CONSTITUTIO DOGMATICA', date: '1870-07-18',
     opening: 'Pastor aeternus et episcopus animarum nostrarum, ut salutiferum',
     description: 'Constitutio dogmatica prima de Ecclesia Christi, Pastor aeternus, in Concilio Vaticano confirmata (the volume\'s summa, p. 597).',
@@ -2322,138 +2471,161 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // parseSummaBriefRows) that no scanned entry sits on, read by hand in the store text. Each quotes the page and the
   // dateline's page; the scan's own reasons for missing them are the briefs report's (docs/superpowers/reports/2026-12-23-ass-briefs.md).
   'ASS:9:513': {
+    pdfPage: 513,
     pope: "Pius IX", category: 'BREVE', date: "1876-09-15",
     opening: "Cum omnes religiosae actus pietatis, tum illi sunt",
     description: "Breve quo indulgentia 300 dierum conceditur ad instantiam Emi Card. Archiepiscopi Dioecesis Firmanae cuidam piae Societati erigendae ad promovendum cultum externum SS. Sacramenti.",
     evidence: "ASS 9 (1876) 513-516, ass-09-1876.txt. p. 513 l. 29 'Brere qno indulgentia 300 dierum conceditur ad instantiam Emi- / nentissimi Card. Archiepiscopi Dioecesis Firmanae cuidam / piae Societati erigendae ad promovendum cultum externum / SS. Sacramenti.' (the OCR's 'Brere qno' for 'Breve quo'), then 'PIUS PP. IX.' and 'AD PERPETUAM REI MEMORIAM.', l. 36 'Cum omnes religiosae actus pietatis, tum illi sunt / maxime christifidelibus salutares'. The dateline is p. 514 l. 37 'Datum Romae apud S. Petrum sub annulo Piscatoris die' / p. 515 ll. 3-5 'decimaquinta septembris millesimo octingentesimo septuagesimo sexto, Pontificatus Nostri anno trigesimo primo.', signed 'Pro D. Cardinali ASQUINIO. D. Jacobini, Substitutum'. Why the scan misses it: no entry stands on p. 513 and the summa row (p. 513 'Breve, quo indulgentia 300 dierum conceditur ad instantiam Eminentissimi Card. Archiepiscopi Dioeceseos Firmanae') is unclaimed; the dateline's ring is on p. 514 and its date on the next page. The running head 'Ex S. C. Indulgentiarum' (p. 514) is the part's, not the brief's.",
   },
   'ASS:9:515': {
+    pdfPage: 515,
     pope: "Pius IX", category: 'BREVE', date: "1876-09-26",
     opening: "Spirituali Fidelium bono et consolationi quantum in Domino",
     description: "Breve quo plenaria conceditur indulgentia fidelibus Dioecesis Brugensis pro octava festivitatis omnium Sanctorum.",
     evidence: "ASS 9 (1876) 515-516, ass-09-1876.txt. p. 515 ll. 20-21 'BREVE QUO PLENARIA CONCEDITUR INDULGENTIA FIDELIBUS DIOE- / CESIS BRUGENSIS PRO OCTAVA FESTIVITATIS OMNIUM SANCTORUM.' (the OCR's 'BRUG-ENSIS'), l. 23 'PIUS PP. IX.', l. 24 'AD PERPETUAM REI MEMORIAM.', l. 26 'Spirituali Fidelium bono et consolationi quantum in / Domino possumus consulere'. The dateline is p. 516 ll. 13-16 'Datum Romae apud S. Petrum sub annulo Piscatoris / die vigesimo sexto septembris millesimo octingentesimo / septuagesimo sexto; Pontificatus nostri anno trigesimo / primo.', signed 'Pro D. Cardinali ASQUINIO'. The act opens on p. 515, not on p. 514 where the summa lists it ('Breve, quo plenaria conceditur indulgentia fidelibus Dioecesis Brugensis ... 514'; p. 514 carries only the end of the Firmana brief, `ASS:9:513`), so the summa's page is a page off and the row keys the page the act opens on; it answers the scan's `no-date` defect at p. 515.",
   },
   'ASS:11:289': {
+    pdfPage: 289,
     pope: "Leo XIII", category: 'BREVE', date: "1878-11-15",
     opening: "Sacrorum concentuum dignitati consulere, potissimum vero Gregoriani Cantus",
     description: "SSmi D. N. Leonis Papae XIII Breve, quo editio Gradualis Romani, iam confecta, nec non Antiphonarii et Psalterii iam aggressa ab equite Friderico Pustet probatur et authentica declaratur.",
     evidence: "ASS 11 (1878) 289, ass-11-1878.txt. p. 289 l. 1 'Breve Leonis XIII' (the running head), ll. 4-7 'SSmi D. N. Leonis Papae XIII Breve, quo editio Gradualis / Romani, iam confecta, nec non Antiphonarii et Psalterii / iam aggressa ab equite Friderico Pustet probatur et authen- / tica declaratur.', l. 9 'LEO PP. XIII.', l. 10 'DILECTE FILI, SALUTEM ET APOSTOLICAM BENEDICTIONEM.' (the salutation, skipped), l. 12 'Sacrorum concentuum dignitati consulere, potissimum vero Gre- / goriani Cantus uniformitati providere'. The dateline is p. 289 ll. 42-43 'Datum Romae apud Sanctum Petrum sub Annulo Piscatoris / die xv novembris MDCCCLXXVIII. Pontificatus Nostri Anno Primo.', signed 'Pr. D. Card. ASQUINIO'. Why the scan misses it: the summa row (p. 289 'Breve SSmi D. N. Leonis Papae XIII, quo editio gradualis Romani ...') is unclaimed and no entry stands on the page.",
   },
   'ASS:12:636': {
+    pdfPage: 636,
     pope: "Leo XIII", category: 'BREVE', date: "1879-08-13",
     opening: "Ex debito Pastoralis officii humilitati Nostrae Divinitus commendati,",
     description: "Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam dividitur in duas partes, septentrionalem et meridionalem. Pars autem septentrionalis in Vicariatum distinctum erigitur et Fratribus Augustinianis Provinciae Insularum Philippinarum concreditur.",
     evidence: "ASS 12 (1879) 636-637, ass-12-1879.txt. p. 636 l. 2 'EX SECRETARIA BREVIUM', ll. 6-9 'Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam / dividitur in duas partes, septentionalem et meridionalem. Pars / autem septem, in Vicariatum distinctum erigitur et Fratribus / Augustinianis Provinciae Insularum Philippinarum concreditur.' (the OCR's 'septentionalem', 'septem' for 'septentrionalem'), l. 11 'LEO PP. XIII.', l. 13 'AD FUTURAM REI MEMORIAM' (the formula, skipped), l. 14 'Ex debito Pastoralis officii humiiitati Nostrae Divinitus / commendati' (the OCR's 'humiiitati'). The dateline is p. 637 ll. 28-29 'Datum Romae apud s. Petrum sub Annulo piscatoris XIII / Augusti MDCCCLXXIX.' The Secretariat's own 'Datum Romae ex Secretaria eiusdem sacrae Congnis die 19 Iulii 1879' that follows (p. 638) is the Congregation of Propaganda's copy, not the brief's. The summa row (p. 636) is unclaimed and no entry stands on the page.",
   },
   'ASS:13:565': {
+    pdfPage: 565,
     pope: "Leo XIII", category: 'BREVE', date: "1881-05-06",
     opening: "Cum, sicuti relatum est Nobis, cura pii Catholicorum",
     description: "Breve: quo speciales conceduntur Indulgentiae, ut eo magis propagetur consuetudo peragendi ss. peregrinationes ad insigniora tum Romae, tum Italiae totius sanctuaria.",
     evidence: "ASS 13 (1880) 565-567, ass-13-1880.txt. p. 565 ll. 29-31 'BREVE: quo speciales conceduntur Indulgentiae, ut eo magis propage- / tur consuetudo peragendi ss. peregrinationes ad insigniora tum Ro- / mae, tum Italiae totius sanctuaria.', l. 33 'LEO PAPA XIII', l. 35 'Ad perpetuam rei memoriam', l. 37 'Cum, sicuti relatum est Nobis, cura pii Catholicorum Con- / gressuum Operis'; the brief opens in the lower half of a page whose upper part is the end of an *Interpretatio* of the Congregation of the Council. The dateline is p. 567 ll. 7-8 'Datum Romae apud s. Petrum sub Annulo Piscatoris die VI / Maii MDCCCLXXXl. Pontificatus Nostri Anno Quarto.' (the OCR's 'MDCCCLXXXl' for 1881). The summa row (p. 565) is unclaimed and no entry stands on the page.",
   },
   'ASS:15:49': {
+    pdfPage: 49,
     pope: "Leo XIII", category: 'BREVE', date: "1882-07-07",
     opening: "Quo universi utriusque sexus fideles in tertium s.",
     description: "Breve quo una eademque constituitur formula absolutionis tum generalis tum in articulo mortis, et benedictionis papalis, adhibenda penes Tertiarios Franciscales, alias eiusdem Ordinis familias, nec non penes alios Regulares Ordines ac Tertiarios ad ipsos pertinentes.",
     evidence: "ASS 15 (1882) 49-53, ass-15-1882.txt. p. 49 ll. 2-5 'BREVE quo una eademque constituitur formula absolutionis tum gene- / ralis tum in articulo mortis, et benedictionis papalis, adhibenda / penes Tertiarios Franciscales, alias eiusdem Ordinis familias, nec / non penes alios Regulares Ordines ac Tertiarios ad ipsos pertinentes.', l. 9 'LEO PP. XIII.', l. 10 'AD FUTURAM REI MEMORIAM.', l. 13 'Quo universi utriusque sexus fideles in tertium s. Francisci / Asisinatis Ordinem adscripti'. The dateline is p. 53 ll. 32-33 'Datum Romae apud S. Petrum sub Annulo Piscatoris die VII. Iulii / MDCCCXXXXII. Pontificatus Nostri Anno Quinto.' (the OCR's 'MDCCCXXXXII' for MDCCCLXXXII: the fifth year of the pontificate is 1882). The summa row (p. 49) is unclaimed and no entry stands on the page.",
   },
   'ASS:15:54': {
+    pdfPage: 54,
     pope: "Leo XIII", category: 'BREVE', date: "1882-07-28",
     opening: "Nullo unquam tempore Romani Pontifices Antecessores Nostri praetermiserunt",
     description: "Breve quo nonnulla inseruntur sanctorum officia in Kalendario tum universali tum Cleri Romani, simulque praecipitur quomodo mutanda sit rubrica generalis Breviarii Romani tit. 1 de translatione festorum, ut in utroque Kalendario habeantur sedes liberae ad nova officia introducenda.",
     evidence: "ASS 15 (1882) 54-56, ass-15-1882.txt. p. 54 ll. 3-7 'BREVE quo nonnulla inseruntur sanctorum officia in Kalendario tum / universali tum Cleri Romani, simulque praecipitur quomodo mutan- / da sit rubrica generalis Breviarii Romani tit. 1 de translatione / festorum, ut in utroque Kalendario habeantur sedes liberae ad / nova officia introducenda.', l. 13 'LEO PP. XIII.', l. 18 'AD PERPETUAM REI MEMORIAM.', l. 22 'Nullo unquam tempore Romani Pontifices Antecessores Nostri / praetermiserunt Sanctorum virorum'. The dateline is p. 56 ll. 25-26 'Latum Romae apud Sanctum Petrum sub Annulo Piscatoris die / XXVIII Iulii MDCCCLXXXII. Pontificatus Nostri Anno quinto.' ('Latum' for 'Datum', the print's own slip), which is one of the ring lines the briefs report counts as unexplained. The summa row (p. 54) is unclaimed and no entry stands on the page.",
   },
   'ASS:15:449': {
+    pdfPage: 449,
     pope: "Leo XIII", category: 'BREVE', date: "1883-03-06",
     opening: "Hac in adversitate temporum, dum tot tamque scelera videt",
     description: "Breve, quo Sodalitio ab Adoratione Reparatrice nuncupato variae conceduntur Indulgentiae.",
     evidence: "ASS 15 (1882) 449-451, ass-15-1882.txt. p. 449 ll. 4-5 'BREVE, quo Sodalitio ab ADORATIONE REPARATRICE nuncupato / variae conceduntur Indulgentiae.', l. 8 'LEO PP. XIII.', l. 10 'Ad perpetuam rei memoriam', l. 12 'Hac in adversitate temporum, dum tot tamque scelera videt / lugetque Christianus Orbis'. The dateline is p. 450 ll. 33-34 'Datum Romae apud s. Petrum sub Annulo Piscatoris , die VT / jnensis Martii arari MDCCCLXXXIII Pontificatus Nostri Anno Sexto-' (the OCR's 'VT jnensis arari' for 'VI mensis anni'), countersigned l. 37 'TH. Card. MERTBL.' (the OCR's MERTBL for MERTEL). The summa row (p. 449) is unclaimed and no entry stands on the page; the ring line at p. 450 is among those the briefs report counts as unexplained. The day: the OCR's 'VT' is VI with its I read as T, and the ASS itself confirms it, citing this brief in the Summary of Indulgences of the Sodality's statutes, ASS 31 (1898) 504 ll. 9-12 'Leo PP. XIII rata esse voluit quae / iam decrevit, per litteras in forma Brevis datas die 6 Martii / anni 1883, sacrarum Indulgentiarum munera iis omnibus qui / ordini Sodalium ab Adoratione Reparatrice dederint nomen.', and twice by its grants, l. 27 '(Breve 6 Martii 1883)' after the Forty Hours' indulgences of p. 450 and l. 43 '(Breve 6 Martii 1883)' after the monthly plenary one. The 'Datum Romae apud s. Petrum die 8 Martii an. 1883' of p. 451 l. 40 is not a copy of this brief: it is the dateline of the next act, the LITTERAE ad Praesidem catholicae Societatis Hungariae (p. 451).",
   },
   'ASS:25:8': {
+    pdfPage: 8,
     pope: "Leo XIII", category: 'BREVE', date: "1892-06-14",
     opening: "Neminem fugit rei privatae et publicae faustitatem a domestica",
     description: "Litterae in forma Brevis; de institutione Consociationis sacrae Familiae, unicae et universalis.",
     evidence: "ASS 25 (1892) 8-12, ass-25-1892.txt. p. 8 l. 2 'EX SECRETARIA BREVIUM', ll. 8-9 'LITTERAE in forma Brevis; de institutione Consociationis sacrae Familiae, / unicae et universalis.', l. 11 'Neminem fugit rei privatae et publicae faustitatem a dome- / stica potissimum institutione pendere.'; there is no pope's name and no salutation over it. The pope is the volume's, Leo XIII (the text names Pius IX as 'decessor Noster' on p. 10 ll. 4-6). The brief resumes after the statutes (pp. 10-12, in Italian and Latin) and closes at p. 15 ll. 4-5 'Datum Romae apud S. Petrum, sub annulo Piscatoris, die / xiv Iunii MDCCcxcii Pontificatus Nostri Anno xv.', signed l. 7 'S. Card. VANNUTELLI.' (the scan's `no-heading` defect at p. 15 is this dateline). The summa row (p. 8, 'Litterae in forma brevis ; de institutione Consociationis Sacrae Familiae unicae et universalis') is unclaimed and no entry stands on the page. The pope is not named on the page; he is Leo XIII by the regnal year of the dateline, p. 15 l. 5 'Pontificatus Nostri Anno xv' (the fifteenth year of Leo XIII's pontificate, 1892-93).",
   },
   'ASS:26:440': {
+    pdfPage: 440,
     pope: "Leo XIII", category: 'BREVE', date: "1894-01-23",
     opening: "Felix Nazarethana Domus, in qua designatam Dei Matrem",
     description: "Litterae in forma Brevis, quibus privilegia et indulgentiae concedantur.",
     evidence: "ASS 26 (1893) 440-443, ass-26-1893.txt. p. 440 l. 1 '440 LITTERAE' (the running head), ll. 6-7 'Datum Romae, apud S. Petrum die xxv ian. an. MDCCCXCIV, / pontificatus Nostri sextodecimo.' and l. 9 'LEO PP. XIII.' close the previous act (a letter of 25 January 1894, which begins before the page); then l. 14 'LITTERAE in forma Brevis, quibus privilegia et indulgentiae concedantur.', l. 16 'Felix Nazarethana Domus, in qua designatam Dei Matrem / Angelo salutante'; no pope's name or salutation heads this brief. The dateline is p. 443 ll. 4-5 'Datum Romae apud Sanctum Petrum sub annulo Piscato- / ris die XXIII ianuarii anno MDCCCXCIV Pontificatus Nostri xvi.', signed 'Pro Domino CARD. SERAFINI NICOLAUS MARINI Substitutus.' The summa row (p. 440, under EX S. C. EP. ET REG.) is unclaimed and no entry stands on the page, whose own dateline (l. 6) is the previous act's. The pope is not named on the page; he is Leo XIII by the regnal year of the dateline, p. 443 l. 5 'Pontificatus Nostri xvi' (the sixteenth year of Leo XIII, 1893-94).",
   },
   'ASS:27:58': {
+    pdfPage: 58,
     pope: "Leo XIII", category: 'BREVE', date: "1892-12-09",
     opening: "Qua ex singulari Divinae Providentiae consilio totius catholici",
     description: "Litterae in forma brevis, quibus in Borussia instituitur dies pro precibus solemnibus agendis.",
     evidence: "ASS 27 (1894) 58-60, ass-27-1894.txt. p. 58 l. 2 'EX SEGRETARIA BREVIUM' (the OCR's G for C), ll. 6-7 'LITTERAE in forma Brevis, quibus in Borussia instituitur dies pro precibus / solemnibus agendis.', l. 9 'Die 9 Decembris 1892.', l. 10 'Qua ex singulari Divinae Providentiae consilio totius catho- / lici gregis cura urgemur'; no pope's name heads it. The dateline is p. 60 ll. 24-26 'Datum Romae apud Sanctum Petrum sub Annulo Pisca- / toris, die 9 decembris 1892, Pontificatus Nostri anno decimo / quinto.' The brief is of 1892 though the volume is of 1894. The summa row (p. 58) is unclaimed and no entry stands on the page. The pope is not named on the page; he is Leo XIII by the regnal year of the dateline, p. 60 l. 25 'Pontificatus Nostri anno decimo quinto' (the fifteenth year of Leo XIII).",
   },
   'ASS:27:75': {
+    pdfPage: 75,
     pope: "Leo XIII", category: 'BREVE', date: "1894-04-06",
     opening: "Apostolicis operariis, quos Evangelicus Dominus ad vineam suam",
     description: "Breve quo indulgetur tuto procedi posse ad solemnem beatificationem ven. Servi Dei Ioannis de Avila.",
     evidence: "ASS 27 (1894) 75-79, ass-27-1894.txt. p. 75 ll. 3-4 'BREVE quo indulgetur tuto procedi posse ad solemnem beatificationem ven. Servi / Dei Ioannis de Avila.', l. 8 'Apostolicis operariis, quos Evangelicus Dominus ad vineam / suam excolendam providentissime mittit'; no pope's name or salutation heads it. The dateline is p. 79 ll. 16-17 'Romae apud S. Petrum sub annulo Piscatoris die VI Aprilis / MDCCCXCIV. Pontificatus Nostri Anno Decimoseptimo.' (the 'Datum' lost at the line's start), the ring line the briefs report lists at p. 79 as a no-heading defect. The summa row (p. 75) is unclaimed and no entry stands on the page. A beatification brief, the earliest in the series (the briefs report, section 2). The pope is not named on the page; he is Leo XIII by the regnal year of the dateline, p. 79 l. 17 'Pontificatus Nostri Anno Decimoseptimo' (the seventeenth year of Leo XIII).",
   },
   'ASS:29:753': {
+    pdfPage: 753,
     pope: "Leo XIII", category: 'BREVE', date: "1897-05-08",
     opening: "Pias fidelium Sodalitates, quae ad divini nominis gloriam peculiari",
     description: "Breve Sanctissimi D. N. Leonis XIII quo ad dignitatem Archisodalitatis evehitur Sodalitas erecta in Aede ss. Andreae et Claudii Romae, eo fine ut honor et cultus SSmi Sacramenti longe lateque proferatur per solemnem atque perpetuam Eius expositionem et adorationem.",
     evidence: "ASS 29 (1896) 753-755, ass-29-1896.txt. p. 753 ll. 32-35 'BREVE Sanctissimi D. N. Leonis XIII quo ad dignitatem Archisodalitatis evehitur / Sodalitas erecta in Aede ss. Andreae et Claudii Romae, eo fine ut honor et / cultus SSmi Sacramenti longe lateque proferatur per solemnem atque perpe- / tuam Eius expositionem et adorationem.', l. 37 'Die 8 Maii 1897.', l. 38 'LEO PAPA XIII.', l. 39 'Ad perpetuam rei memoriam. — Pias fidelium Sodalitates, / quae ad divini nominis gloriam peculiari cultu provehendam'; the brief opens in the lower half of a page whose upper part is a decree of the Congregation of Bishops and Regulars (l. 1 'EX S. C. EP. ET REG.', dated 11 July 1896). The dateline is p. 755 ll. 8-10 'Datum Romae apud S. Petrum sub annulo Piscatoris die / VIII Maii MDCCCXCVII Pontificatus Nostri anno vigesimo.', signed 'ALOIS. CARD. MACCHI' -- the ring line the briefs report lists at p. 755 as unexplained. The summa row (p. 753) is unclaimed and no entry stands on the page.",
   },
   'ASS:30:280': {
+    pdfPage: 280,
     pope: "Leo XIII", category: 'BREVE', date: "1897-11-28",
     opening: "Providentissimus Deus fortiter suaviterque disponens omnia, singulari",
     description: "Breve quo coelestis patronus coetuum eucharisticorum constituitur s. Paschalis Baylon.",
     evidence: "ASS 30 (1897) 280-282, ass-30-1897.txt. p. 280 l. 25 'EX SECRETARIA BREVIUM', ll. 29-30 'BREVE quo coelestis patronus coetuum eucharisticorum constituitur / s. Paschalis Baylon.', l. 32 'Providentissimus Deus fortiter suaviterque disponens omnia, / singulari quadam cura Ecclesiae suae'; the brief opens in the lower part of a page whose upper part is a decree of the Congregation of Rites (l. 1 'EX S. C. RITUUM', dated 9 August 1897). No pope's name heads it. The dateline is p. 282 ll. 17-18 'Datum Romae apud S. Petrum sub anulo Piscatoris die / XXVIII Novembris MDCCCXCVII, Pontificatus Nostri anno Vicesimo.', signed 'ALOIS. CARD. MACCHI'. The summa row (p. 280) is unclaimed and no entry stands on the page. The pope is not named on the page; he is Leo XIII by the regnal year of the dateline, p. 282 l. 18 'Pontificatus Nostri anno Vicesimo' (the twentieth year of Leo XIII, 1897-98).",
   },
   'ASS:30:282': {
+    pdfPage: 282,
     pope: "Leo XIII", category: 'BREVE', date: "1897-07-28",
     opening: "Suavi quodam iucunditatis sensu animum Nostrum perfundit nuntius",
     description: "Breve quoad solemnia celebranda Carpineti occasione sexti saeculi abeuntis ab obitu S. Ludovici Archiepiscopi Tolosani.",
     evidence: "ASS 30 (1897) 282-284, ass-30-1897.txt. p. 282 ll. 23-24 'Breve quoad solemnia celebranda Carpineti occasione sexti saeculi abeuntis ab obitu / S. Ludovici Archiepiscopi Tolosani.', l. 26 'Suavi quodam iucunditatis sensu animum Nostrum per- / fundit nuntius qui Nobis affertur'; the brief opens below the dateline of the previous one (the Baylon brief, `ASS:30:280`, l. 17 'Datum Romae apud S. Petrum sub anulo Piscatoris die XXVIII Novembris MDCCCXCVII'), and no pope's name heads it. The dateline is p. 284 ll. 7-8 'Datum Romae apud Sanctum Petrum sub annulo Piscato- / ris die 28 Iulii MDGGGXCVII, Pontificatus Nostri anno vicesimo', signed 'A. Card. MACCHI.' (the OCR's 'MDGGGXCVII'). The summa row (p. 282) is unclaimed and no entry stands on the page, which carries the end of another brief's dateline at l. 17. The pope is not named on the page; he is Leo XIII by the regnal year of the dateline, p. 284 l. 8 'Pontificatus Nostri anno vicesimo' (the twentieth year of Leo XIII).",
   },
   'ASS:33:404': {
+    pdfPage: 404,
     pope: "Leo XIII", category: 'BREVE', date: "1900-03-10",
     opening: "Oblatis Nobis precibus a dilecto filio Caesare Cagliero",
     description: "Breve, quo indulgentia tercentum dierum conceditur recitantibus subiectam in calce orationem Mariae Auxiliatrici dicatam.",
     evidence: "ASS 33 (1900) 404-405, ass-33-1900.txt. p. 404 l. 1 'EX SEGRETARIA BREVIUM' (the OCR's G for C), ll. 3-4 'BREVE, quo indulgentia tercentum dierum conceditur recitantibus subiectam in / calce orationem Mariae Auxiliatrix dicatam.', l. 6 'LEO PP. XIII.', l. 7 'Ad perpetuam rei memoriam.', l. 9 'Oblatis Nobis precibus a dilecto filio Caesare Cagliero Pro- / curatore Generali Congregationis Salesianorum'. The dateline is p. 404 ll. 37-39 'servato tamen tenore Nostrae Constitutionis de suspensione In- / dulgentiarum vertente hoc anno universalis Iubilaei. Datum / Romae apud S. Petrum sub anulo Piscatoris die 10 martii 1900, / Pontificatus Nostri anno vigesimotertio.', signed 'Pro Dno CARD. MACCHI NICOLAUS MARINI, Substitutus.'; the Congregation of Indulgences' 'Datum Romae ex eadem Secretaria die 17 martii 1900' at the head of p. 405 is its copy. The summa row (p. 404) is unclaimed and no entry stands on the page.",
   },
   'ASS:35:659': {
+    pdfPage: 659,
     pope: "Leo XIII", category: 'BREVE', date: "1903-03-17",
     opening: "Sacris aedibus Deo in honorem Deiparae Virginis dicatis, quae",
     description: "Breve quo Sanctuarium Genestanum B. Mariae Virginis titulo \"Matris Boni Consilii\" ad dignitatem Basilicae Minoris evehitur.",
     evidence: "ASS 35 (1902) 659-661, ass-35-1902.txt. p. 659 l. 1 'EX ACTIS CONSISTORIALIBUS' (the running head of the page's upper part, an account of a consistory), l. 23 'SECRETARIA BREVIUM', ll. 27-28 'Sanctuarium Genestanum B. Mariae Virginis titulo \"Matris Boni Consilii,, ad di- / gnitatem Basilicae Minoris evehitur *).', l. 30 'Sacris aedibus Deo in honorem Deiparae Virginis dicatis, / quae Sanctuaria appellantur'; no pope's name heads it. The dateline is p. 661 ll. 8-9 'Datum Romae apud S. Petrum sub annulo Piscatoris, die / XVII Martii MDCCCCIII, Pontificatus Nostri anno vigesimo sexto.', signed 'ALOIS. CARD. MACCHI.' (p. 661 l. 12). The summa row (p. 659) is unclaimed and no entry stands on the page. The pope is not named on the page; he is Leo XIII by the regnal year of the dateline, p. 661 l. 9 'Pontificatus Nostri anno vigesimo sexto' (the twenty-sixth year of Leo XIII, 1903-04).",
   },
   'ASS:35:661': {
+    pdfPage: 661,
     pope: "Leo XIII", category: 'BREVE', date: "1903-05-04",
     opening: "Romanorum Pontificum Decessorum Nostrorum vestigiis insistentes templa",
     description: "Breve quo Ecclesia Parochialis Valentina SS. Bartholomaei Apostoli et Michaelis Archangeli in Collegiatam erigitur.",
     evidence: "ASS 35 (1902) 661-662, ass-35-1902.txt. p. 661 ll. 17-18 'Ecclesia Parochialis Valentina SS. Bartholomaei Apostoli et Michaelis Archangeli / in Collegiatam erigitur.' (the title's first line, 'Breve quo', is lost to the OCR), l. 20 'Romanorum Pontificum Decessorum Nostrorum vestigiis / insistentes tempia Dei' (the OCR's 'tempia'); the page's upper part (l. 8 'Datum Romae apud S. Petrum sub annulo Piscatoris, die XVII Martii MDCCCCIII') ends the previous brief, `ASS:35:659`. The dateline is p. 662 ll. 27-28 'Datum Romae apud S. Petrum sub annulo Piscatoris, die / iv Maii MCMIII, Pontificatus Nostri anno vigesimosexto.' The summa row (p. 661, 'Breve quo Ecclesia Parochialis Valentina ...') is unclaimed and no entry stands on the page. The pope is not named on the page; he is Leo XIII by the regnal year of the dateline, p. 662 l. 28 'Pontificatus Nostri anno vigesimosexto' (the twenty-sixth year of Leo XIII).",
   },
   'ASS:37:634': {
+    pdfPage: 634,
     pope: "Pius X", category: 'BREVE', date: "1904-08-29",
     opening: "Salutare illud praeceptum, quod Redemptor humani generis Christus",
     description: "Breve solemnis Beatificationis Ven. Servi Dei Gasparis del Bufalo, Institutoris Congregationis Missionariorum Pretiosissimi Sanguinis D. N. I. C.",
     evidence: "ASS 37 (1904) 634-641, ass-37-1904.txt. p. 634 l. 1 'Ex Secretaria Brevium', ll. 14-16 'Breve solemnis Beatificationis Ven. Servi Dei Gasparis dei / Bufalo, Institutoris Congregationis Missionariorum Pretio- / sissimi Sanguinis D. N. I. C.' (the OCR's 'dei' for 'del'), l. 17 'PIUS PP. X', l. 18 'AD PERPETUAM REI MEMORIAM', l. 19 'Salutare illud praeceptum, quod Redemptor humani ge- / neris Christus dedit discipulis suis'; the page's upper part (ll. 8-11, 'Datum Romae, apud S. Petrum sub annulo Piscatoris diei XXI Iunii MCMIV') ends the previous brief. The dateline is p. 641 ll. 12-14 'Datum Romae apud S. Petrum sdb annulo Piscatoris die / xxix Augusti MGMiv, Pontificatus Nostri anno secundo.' (the OCR's 'sdb', 'MGMiv'), the ring line the briefs report lists at p. 641 as unexplained. The summa row (p. 634) is unclaimed and no entry stands on the page.",
   },
   'ASS:38:133': {
+    pdfPage: 133,
     pope: "Pius X", category: 'BREVE', date: "1904-09-08",
     opening: "Divinae semper fuit Providentiae consilium, ut in Ecclesia",
     description: "Breve solemnis Beatificationis Ven. Servi Dei Ioannis Mariae Baptistae Vianney, parochi vici \"Ars\".",
     evidence: "ASS 38 (1905) 133-140, ass-38-1905.txt. p. 133 l. 1 'Ex Secretaria Brevium 133', l. 2 'EX SECRETARIA BREVIUM', ll. 5-6 'Breve solemnis Beatificationis Ven. Servi Dei Ioannis Mariae / Baptistae Vianney, parochi vici \" Ars ,,.', l. 7 'PIUS PP. X .', l. 8 'AD PERPETUAM REI MEMORIAM', l. 9 'Divinae semper fuit Providentiae consilium, ut in Ecclesia / sancti viri nulla aetate deessent'. The dateline is p. 140 ll. 23-24 'Datum Romae, apud S. Petrum sub annulo Piscatoris / die VIII Septembris MCMIV, Pontificatus Nostri anno secundo.', signed 'S. ALOISIUS Card. MACCHI'. The summa row reads 'Breve solemnis Beatificationis Ven. Ioannis Mariae Baptistae Vianney ... 133' with a stray 'ag- 133-' for its page, and the volume's Index alphabeticus lists it under BEATIFICATIONES as 'Breve solemnis beatificationis Ven. Ioannis M. B. Vianney 133'. The summa row is unclaimed and no entry stands on the page.",
   },
   'ASS:40:325': {
+    pdfPage: 325,
     pope: "Pius X", category: 'BREVE', date: "1906-05-21",
     opening: "Salvator ac D. N. I. Christus, qui infirma mundi eligit,",
     description: "Breve solemnis beatificationis Ven. Servi Dei Bonaventurae a Barcinone, laici professi Ordinis Minorum.",
     evidence: "ASS 40 (1907) 325-334, ass-40-1907.txt. p. 325 l. 1 'Ex Secretaria Brevium', l. 3 'EX SECRETARIA BREVIUM', ll. 6-7 'Breve solemnis beatificationis Ve,i. Servi Dei Bonaventurae / a Barcinone, laici professi Ordinis Minorum.', l. 8 'PIUS PP. X', l. 9 'AD PERPETUAM REI MEMORIAM', l. 11 'Salvator ac D. N. I. Christus, qui infirma mundi eligit, / ut fortia quaeque confundat'. The dateline is p. 334 ll. 12-13 'Datum Romae apud S. Petrum sub anulo Piscatoris, die / XXI Maii MDCCCCVI, Pontificatus Nostri anno tertio.' (the `no-heading` defect at p. 334). The summa row prints its page as the OCR's '3st5' (the t for a digit), which `normalisePage` rejects: the row used to run into the next (`Nova privilegia ... 394`) and take its page, so the brief looked claimed by the scanned brief at p. 394; `parseSummaBriefRows` now closes a row at an unreadable token (`parseSummaUnreadBriefRows`), and this reading is the one the page, found by hand, supplies.",
   },
   'ASS:40:195': {
+    pdfPage: 195,
     pope: "Pius X", category: 'BREVE', date: "1906-03-19",
     opening: "Quod Ioannes vidit in monte Sion Virginum agmen",
     description: "Breve solemnis beatificationis Ven. Iuliae Billiart, institutricis Congregationis Sororum Beatae Mariae Virginis.",
     evidence: "ASS 40 (1907) 195-203, ass-40-1907.txt. p. 195 l. 1 'Ex Secretaria Brevium i95', l. 3 'EX SECRETARIA BREVIUM', ll. 6-7 'Breve solemnis beatificationis Ven. Iuliae Billiart, institu- / tricis Congregationis Sororum Beatae Mariae Virginis.', l. 9 'PIUS PP. X', l. 10 'AD PERPETUAM REI MEMORIAM', l. 12 'Quod Ioannes vidit in monte Sion Virginum agmen sequi / quocumque ierit Agnum'. The dateline is p. 203 ll. 19-20 'Datum Romae apud Sanctum Petrum sub annulo Pisca- / toris, die XIX Martii anno MCMVI, Pontificatus Nostri anno III.', signed 'ALOYSIUS Card. MACCHI.' The summa row (p. 195) is unclaimed and no entry stands on the page.",
   },
   'ASS:40:203': {
+    pdfPage: 203,
     pope: "Pius X", category: 'BREVE', date: "1906-04-15",
     opening: "Martyrum purpurata sanguine vel ab ipsis primordiis Ecclesia",
     description: "Breve solemnis beatificationis VV. Martyrum tunquinensium, ex Ordine Praedicatorum.",
@@ -2466,12 +2638,14 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   // row and not a rule. ASS 15 (1882) 241: the encyclical *Cum multa*, whose dateline (p. 246)
   // the scan gave to the motu proprio at p. 193 (`ASS:15:193`), leaving the encyclical no entry.
   'ASS:13:385': {
+    pdfPage: 385,
     pope: "Leo XIII", category: 'LITTERAE APOSTOLICAE', date: "1881-03-12",
     opening: "Militans Iesu Christi Ecclesia, quae hominum generi maxime",
     description: "QUIBUS EXTRAORDINARIUM IUBILAEUM INDICITUR",
     evidence: "ASS 13 (1880) 385-389, ass-13-1880.txt. p. 385 ll. 2-12 'SANCTISSIMI DOMINI NOSTRI / LEONIS / DIVINA PROVIDENTIA / PAPAE XIII / LITTERAE APOSTOLICAE / QUIBUS EXTRAORDINARIUM IUBILAEUM INDICITUR', ll. 16-19 'VENERABILIBUS FRATRIBUS / Patriarchis, Primatibus, Archiepiscopis et Episcopis cum Apostolica / Sede pacem et communionem habentibus, et dilectis Filiis univer- / sis Christi Fidelibus Salutem et Apostolicam Benedictionem.', l. 21 'LEO PP. XIII.', l. 22 'Venerabiles Fratres, et dilecti Filii' (the address, on a line of its own with no trailing punctuation, skipped as the salutation), l. 23 'Militans Iesu Christi Ecclesia , quae hominum generi maxime' (the OCR's space before the comma, dropped). Dated p. 389 ll. 37-38 'Datum Romae apud s. Petrum sub annulo Piscatoris die XII Mar- / tii A. MDCCCLXXXI, Pontificatus Nostri anno Quarto.' (1881-03-12), signed l. 40 'LEO PP. XIII.'. Why the scan misread it: `isOwnLineAddress` takes an address line only when it ends in `,` or `.`, so the opening was 'Venerabiles Fratres, et dilecti Filii Militans Iesu Christi', a salutation incipit that would have minted a duplicate of `mag:leo-xiii/militans-iesu-1881` (the same act, 1881-03-12, on the briefs shelf). Answers the scanned entry at p. 385, whose opening it replaces.",
   },
   'ASS:15:241': {
+    pdfPage: 241,
     pope: "Leo XIII", category: 'EPISTOLA ENCYCLICA', date: "1882-12-08",
     opening: "Cum multa sint, in quibus excellit generosa ac",
     description: "Epistola Encyclica SS. D. N. LEONIS PAPAE XIII ad venerabiles Fratres Archiepiscopos et Episcopos universos in regione Hispana.",
