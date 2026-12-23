@@ -1743,6 +1743,22 @@ export interface AssReading {
   pdfPage: number;
 }
 
+/** A curated incipit for an ASS-born document. */
+export interface AssIncipitRow {
+  /** The incipit, as the act is cited. */
+  incipit: string;
+  /** The printed citation of the act by this incipit, quoted. */
+  citation: string;
+}
+
+/**
+ * Curated incipits of ASS entries (ASS-born documents spec §4.1), keyed by `overrideKey`
+ * (`ASS:{volume}:{page}`). A row overrides the default cut (the first two words of the
+ * entry's `opening`) and needs a printed citation of the act by incipit, quoted in
+ * `citation`: ids are permanent, so no row is written on the code's or the OCR's judgement.
+ */
+export const ASS_INCIPITS: Readonly<Record<string, AssIncipitRow>> = {};
+
 /**
  * The papal acts of the ASS the scanner (ass.ts) missed or misread, read by hand in the
  * store text (ass volumes spec §6): keyed `ASS:{volume}:{page}`, the page the act opens on.
