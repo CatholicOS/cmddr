@@ -536,5 +536,5 @@ for (const d of docs.filter((d) => d.idStatus === 'provisional' && d.date >= '18
 p();
 p('## 7. Corpus');
 p();
-p(`Documents: ${allDocs.length}; with an ASS reference: ${assCited.length}; shelf documents dated 1865–1908: ${eraDocs.length}, of which with a reference of either series: ${eraDocs.filter((d) => d.acta).length}.`);
+p(`Documents: ${allDocs.length}; with an ASS reference: ${allDocs.filter((d) => d.acta?.series === 'ASS').length} (${docs.filter((d) => d.acta?.series === 'ASS').length} shelf records, the rest ASS-born; ${assCited.length} shelf records cite these five volumes); shelf documents dated 1865–1908: ${eraDocs.length}, of which with a reference of either series: ${eraDocs.filter((d) => d.acta).length}.`);
 process.stdout.write(out.join('\n') + '\n');

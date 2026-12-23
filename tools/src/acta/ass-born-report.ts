@@ -72,12 +72,15 @@ export function heldSection(heading: string, held: readonly ActaHoldRow[]): stri
  * A record in both tables is listed once, under both.
  */
 export function reclassifiedSection(heading: string, allDocs: readonly DocumentRecord[], entries: readonly AssEntry[], inRange: (volume: number) => boolean): string[] {
-  type Row = { k: string; id: string; before: string; tables: string[] };
+  type Row = { k: string; id: string; before: string; tables: string[]; override?: (typeof GENRE_OVERRIDES)[string] };
   const byId = new Map<string, Row>();
-  const add = (k: string, id: string, before: string, table: string) => {
+  const add = (k: string, id: string, before: string, table: string, override?: Row['override']) => {
     const r = byId.get(id);
-    if (r === undefined) byId.set(id, { k, id, before, tables: [table] });
-    else if (!r.tables.includes(table)) r.tables.push(table);
+    if (r === undefined) byId.set(id, { k, id, before, tables: [table], override });
+    else {
+      if (!r.tables.includes(table)) r.tables.push(table);
+      if (override !== undefined) r.override = override;
+    }
   };
   for (const [k, row] of Object.entries(ASS_BRIEF_FORM)) {
     if (inRange(Number(k.split(':')[1]))) add(k, row.documentId, row.was, '`ASS_BRIEF_FORM`');
@@ -86,7 +89,7 @@ export function reclassifiedSection(heading: string, allDocs: readonly DocumentR
     const [page, slug, date] = gk.split('|');
     const d = allDocs.find((x) => x.date === date && x.id.startsWith(`mag:${page}/${slug}-`) && !isAssShelf(x.source?.shelf));
     if (d?.acta?.series !== 'ASS' || !inRange(d.acta.volume)) continue;
-    add(key(d.acta), d.id, d.sourceGenreLabel ?? '—', '`GENRE_OVERRIDES`');
+    add(key(d.acta), d.id, d.sourceGenreLabel ?? '—', '`GENRE_OVERRIDES`', GENRE_OVERRIDES[gk]);
   }
   const rows = [...byId.values()].sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : 0));
   const out: string[] = [heading, ''];
@@ -99,12 +102,25 @@ export function reclassifiedSection(heading: string, allDocs: readonly DocumentR
     const sameKey = entries.filter((x) => key(x) === r.k);
     const e = sameKey.find((x) => x.date === d?.date) ?? sameKey[0];
     const after = d === undefined ? '?' : `${d.genre}${(d.characteristics ?? []).includes('in-forma-brevis') ? ' + in-forma-brevis' : ''}`;
-    // A GENRE_OVERRIDES row's evidence is the printed heading naming the form (its own `note`),
-    // not one of the ring/nomine/office readings of ASS_BRIEF_FORM; those keep their fired line.
+    // Evidence is what the row's own table states. ASS_BRIEF_FORM and a brief-form GENRE_OVERRIDES
+    // row read a ring, nomine or office line (the fired line), else the printed heading. A
+    // GENRE_OVERRIDES row that is not a brief (an encyclical filed as a letter) is carried by the
+    // language/shelf split its note states -- a bare LITTERAE heading only corroborates it -- so its
+    // own note is quoted, never the heading as if it were the basis.
     const brief = e === undefined ? null : briefEvidence(e);
-    const heading = e === undefined || brief !== null || !r.tables.includes('`GENRE_OVERRIDES`') ? null : e.evidence.heading;
-    const evidence = e === undefined ? '—' : brief ?? (heading !== null ? 'heading' : '—');
-    const line = e === undefined ? '—' : `*${md((heading ?? firedLine(e)) ?? '')}*`;
+    const isBriefRow = r.tables.includes('`ASS_BRIEF_FORM`') || (r.override?.characteristics ?? []).includes('in-forma-brevis');
+    let evidence: string;
+    let line: string;
+    if (r.override !== undefined && !isBriefRow) {
+      evidence = 'language/shelf split (the heading only corroborates)';
+      line = `*${md(r.override.note.replace(/^What the source shows:\s*/, ''))}*`;
+    } else if (e === undefined) {
+      evidence = '—'; line = '—';
+    } else if (brief !== null) {
+      evidence = brief; line = `*${md(firedLine(e) ?? '')}*`;
+    } else {
+      evidence = 'printed heading'; line = `*${md(e.evidence.heading)}*`;
+    }
     out.push(`| ${r.k} | \`${r.id}\` | ${r.tables.join(' + ')} | ${r.before} → ${after} | ${evidence} | ${line} |`);
   }
   out.push('');
