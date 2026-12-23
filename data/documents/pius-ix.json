@@ -904,7 +904,7 @@
     "sourceGenreLabel": "Epistola"
   },
   {
-    "id": "mag:pius-ix/existit-ut-nuper-nobis-exponendum-curavit-dilectus-filius-1866",
+    "id": "mag:pius-ix/existit-ut-1866",
     "title": "PIA ARCHISODALITAS SUB TITULO B. V. M. IN COELUM ASSUMPTAE AD ANIMAS PURGATORIO IGNE DETENTAS IUVANDAS IN ECCLESIA S. MARIAE IN MONTERONE ALMAE URBIS CANONICE ERECTA.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -916,7 +916,7 @@
       "shelf": "ass/1867",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Existit ut nuper Nobis exponendum curavit Dilectus Filius",
+    "incipit": "Existit ut",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -954,7 +954,7 @@
     }
   },
   {
-    "id": "mag:pius-ix/gratulamur-tibi-dilecte-fili-1866",
+    "id": "mag:pius-ix/gratulamur-tibi-1866",
     "title": "QUIBUS CANONICO P. GADUEL VIC. GEN. AURELIANENSI GRATULATUR, QUOD SEMEN AB EO IACTUM PER COMMENTARIUM DE VITA ET GESTIS VENERABILIS BARTHOLOMAEI HOLTZHAUSER IN BONAM TERRAM INCIDERIT, ATQUE AMPLA INCREMENTA OMINATUR.",
     "idStatus": "minted",
     "genre": "letter",
@@ -966,7 +966,7 @@
       "shelf": "ass/1867",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Gratulamur tibi Dilecte Fili",
+    "incipit": "Gratulamur tibi",
     "sourceGenreLabel": "Epistulae",
     "acta": {
       "series": "ASS",
@@ -1188,7 +1188,7 @@
     "sourceGenreLabel": "Bolla"
   },
   {
-    "id": "mag:pius-ix/quisque-vestrum-optime-noscit-nos-pro-supremi-nostri-apostolici-muneris-1868",
+    "id": "mag:pius-ix/quisque-vestrum-1868",
     "title": "QUIBUS NOMINATISI AC SOLEMNITER EXCO.MMUNICATUR",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -1200,7 +1200,7 @@
       "shelf": "ass/1868",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Quisque vestrum optime noscit Nos pro supremi Nostri Apostolici muneris",
+    "incipit": "Quisque vestrum",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -1265,7 +1265,7 @@
     }
   },
   {
-    "id": "mag:pius-ix/quod-in-maximis-nostris-acerbissimisque-curis-1869",
+    "id": "mag:pius-ix/quod-in-maximis-1869",
     "title": "QUIBUS SANCTISSIMUS DOMINUS NOSTER, QUINQUAGESIMO SUI PRESBY­ TERATUS ANNO , GESTIENTE CATHOLICO ORBE, ATQUE OBSEQUIA ERGA COMMUNEM PATREM DEFERENTE, PLENARIAM PECCATORUM INDULGENTIAM FIDELIBUS SACRO ADSTANTIBUS DIE XI APRILIS CONCEDIT.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -1277,7 +1277,7 @@
       "shelf": "ass/1868",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Quod in maximis Nostris acerbissimisque curis",
+    "incipit": "Quod in maximis",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -2109,7 +2109,7 @@
     }
   },
   {
-    "id": "mag:pius-ix/ea-quae-ad-nos-retulisti-tuis-litteris-1875",
+    "id": "mag:pius-ix/ea-quae-1875",
     "title": "AD EPISCOPUM NERITONENSEft.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -2121,7 +2121,7 @@
       "shelf": "ass/1874",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Ea quae ad Nos retulisti tuis litteris",
+    "incipit": "Ea quae",
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",
@@ -2131,7 +2131,7 @@
     }
   },
   {
-    "id": "mag:pius-ix/qui-vel-a-teneris-annis-1875",
+    "id": "mag:pius-ix/qui-vel-1875",
     "title": "Eminentissimo Archiepiscopo Bononiensi Breve, quo indulgentiae quaedam a Sanctissimo conceduntur.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -2143,7 +2143,7 @@
       "shelf": "ass/1876",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Qui vel a teneris annis",
+    "incipit": "Qui vel",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -2156,7 +2156,7 @@
     }
   },
   {
-    "id": "mag:pius-ix/pervenerunt-ad-nos-tuae-litterae-1875",
+    "id": "mag:pius-ix/pervenerunt-ad-nos-1875",
     "title": "AD EPISCOPUM PACTENSEM",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -2168,7 +2168,7 @@
       "shelf": "ass/1874",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Pervenerunt ad Nos tuae litterae",
+    "incipit": "Pervenerunt ad Nos",
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",
@@ -2253,7 +2253,7 @@
     }
   },
   {
-    "id": "mag:pius-ix/exponendum-nobis-curaverunt-venerabiles-fratres-1876",
+    "id": "mag:pius-ix/exponendum-nobis-1876",
     "title": "Breye quo Indulgentiae concessae pro una Dioecesi quoad S. Sea- pulare SS. Cordis Iesu et Purissimi Cordis B. M. V. ad alias extenduntur Dioeceses.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -2265,7 +2265,7 @@
       "shelf": "ass/1876",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Exponendum nobis curaverunt venerabiles fratres",
+    "incipit": "Exponendum nobis",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -2303,7 +2303,7 @@
     }
   },
   {
-    "id": "mag:pius-ix/qui-iam-ab-ineunte-martio-anni-1876",
+    "id": "mag:pius-ix/qui-iam-1876",
     "title": "AD EPISCOPUM LICTENSEM",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -2315,7 +2315,7 @@
       "shelf": "ass/1876",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Qui iam ab ineunte martio anni",
+    "incipit": "Qui iam",
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",
@@ -2394,7 +2394,7 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:pius-ix/synodus-ipsa-e-qua-litteras-1876",
+    "id": "mag:pius-ix/synodus-ipsa-1876",
     "title": "QUIBUS ZELUS EPISCOPI VIGLEVANENSIS LAUDATUR QUOAD SYNODUM DIOECESANAM AB EO HABITAM",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -2406,7 +2406,7 @@
       "shelf": "ass/1876",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Synodus ipsa e qua litteras",
+    "incipit": "Synodus ipsa",
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",

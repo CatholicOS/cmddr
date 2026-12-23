@@ -139,7 +139,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/solatio-nobis-et-oblectationi-1878",
+    "id": "mag:leo-xiii/solatio-nobis-1878",
     "title": "Ssmi D. N. Leonis Papae XIII ad R P. D. Paulum Melchers, Archiepiscopum Coloniensem.",
     "idStatus": "minted",
     "genre": "letter",
@@ -151,7 +151,7 @@
       "shelf": "ass/1878",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Solatio Nobis et oblectationi",
+    "incipit": "Solatio Nobis",
     "sourceGenreLabel": "Epistulae",
     "acta": {
       "series": "ASS",
@@ -497,7 +497,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/non-sine-magna-animi-1880",
+    "id": "mag:leo-xiii/non-sine-magna-1880",
     "title": "SSmi D. N. LEONIS XIII ad Revmum Canonicum Lebeurier Aurelianensem, praesidem generalem Consociationis Apostolicae (1).",
     "idStatus": "minted",
     "genre": "letter",
@@ -509,7 +509,7 @@
       "shelf": "ass/1880",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Non sine magna animi",
+    "incipit": "Non sine magna",
     "sourceGenreLabel": "Epistulae",
     "acta": {
       "series": "ASS",
@@ -619,7 +619,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/gratulamur-vobis-venerabilis-frater-1880",
+    "id": "mag:leo-xiii/gratulamur-vobis-1880",
     "title": "SSmi D. N. Leonis XIII ad Episcopum Pineroli; quibus gaudet quod adhaereat doctrinis Angelici Doctoris, aliis posthabitis.",
     "idStatus": "minted",
     "genre": "letter",
@@ -631,7 +631,7 @@
       "shelf": "ass/1880",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Gratulamur vobis venerabilis frater",
+    "incipit": "Gratulamur vobis",
     "sourceGenreLabel": "Epistulae",
     "acta": {
       "series": "ASS",
@@ -733,7 +733,7 @@
     "sourceGenreLabel": "briefs"
   },
   {
-    "id": "mag:leo-xiii/cum-sicuti-relatum-est-nobis-cura-1881",
+    "id": "mag:leo-xiii/cum-sicuti-1881",
     "title": "Breve: quo speciales conceduntur Indulgentiae, ut eo magis propagetur consuetudo peragendi ss. peregrinationes ad insigniora tum Romae, tum Italiae totius sanctuaria.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -745,7 +745,7 @@
       "shelf": "ass/1880",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Cum sicuti relatum est Nobis cura",
+    "incipit": "Cum sicuti",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -803,7 +803,7 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
-    "id": "mag:leo-xiii/ex-hac-augusta-principis-1881",
+    "id": "mag:leo-xiii/ex-hac-1881",
     "title": "LEONIS / DIVINA PROVIDENTIA / PAPAE XIII / LITTERAE APOSTOLICAE",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -815,7 +815,7 @@
       "shelf": "ass/1881",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Ex hac augusta Principis",
+    "incipit": "Ex hac",
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",
@@ -1408,7 +1408,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/plane-quidem-intelligis-quod-saepe-nos-et-non-sine-caussa-1885",
+    "id": "mag:leo-xiii/plane-quidem-1885",
     "title": "SSmi D. N. LEONIS Papae XIII. ad Eminentissimum Parocchi, in urbe Vicarium, de studiis litterarum in sacro Seminario Romano provehendis.",
     "idStatus": "minted",
     "genre": "letter",
@@ -1420,7 +1420,7 @@
       "shelf": "ass/1884",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Plane quidem intelligis quod saepe Nos et non sine caussa",
+    "incipit": "Plane quidem",
     "sourceGenreLabel": "Epistulae",
     "acta": {
       "series": "ASS",
@@ -3097,7 +3097,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/praeclara-inter-monumenta-1890",
+    "id": "mag:leo-xiii/praeclara-inter-1890",
     "title": "Sanctissimi D. N. Leonis XIII; de iuribus Archiepiscopi bariensis et privilegiis magni Prioris Basilicae s. Nicolai.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -3109,7 +3109,7 @@
       "shelf": "ass/1890",
       "retrieved": "2026-09-21"
     },
-    "incipit": "Praeclara inter monumenta",
+    "incipit": "Praeclara inter",
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",
@@ -3919,7 +3919,7 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
-    "id": "mag:leo-xiii/qua-ex-singulari-divinae-providentiae-1892",
+    "id": "mag:leo-xiii/qua-ex-singulari-1892",
     "title": "Litterae in forma brevis, quibus in Borussia instituitur dies pro precibus solemnibus agendis.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -3931,7 +3931,7 @@
       "shelf": "ass/1894",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Qua ex singulari Divinae Providentiae",
+    "incipit": "Qua ex singulari",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -4077,7 +4077,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/cum-sicuti-accepimus-pia-christifidelium-1893",
+    "id": "mag:leo-xiii/cum-sicuti-1893",
     "title": "CONFRATERNITAS quotidianae et universalis adorationis, rite Taurini erecta, in­ dulgentiis honestatur.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -4089,7 +4089,7 @@
       "shelf": "ass/1900",
       "retrieved": "2026-09-21"
     },
-    "incipit": "Cum sicuti accepimus pia Christifidelium",
+    "incipit": "Cum sicuti",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -4906,7 +4906,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/quod-iam-inde-ab-initio-1895",
+    "id": "mag:leo-xiii/quod-iam-1895",
     "title": "Heic referre iuvat Breve Institutionis Academiae Romanae a S. Thoma Aquinate.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -4918,7 +4918,7 @@
       "shelf": "ass/1903",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Quod iam inde ab initio",
+    "incipit": "Quod iam",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -6482,7 +6482,7 @@
     "sourceGenreLabel": "speeches"
   },
   {
-    "id": "mag:leo-xiii/quum-sicuti-nobis-relatum-est-a-quodam-sacerdote-1899",
+    "id": "mag:leo-xiii/quum-sicuti-1899",
     "title": ", quo indulgentia centum dierum conceditur, quolibet die lucranda, recitan­ tibus submissam orationem pro conversione hebraeorum et turcarum.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -6494,7 +6494,7 @@
       "shelf": "ass/1900",
       "retrieved": "2026-09-21"
     },
-    "incipit": "Quum sicuti Nobis relatum est a quodam Sacerdote",
+    "incipit": "Quum sicuti",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -7302,7 +7302,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/oblatis-nobis-precibus-1902-03-13",
+    "id": "mag:leo-xiii/oblatis-nobis-1902-03-13",
     "title": "FACULTAS indulgetur Superiori generali Congregationis SS. Cordium erigendi pias uniones sub eodem titulo.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -7314,7 +7314,7 @@
       "shelf": "ass/1902",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Oblatis Nobis precibus",
+    "incipit": "Oblatis Nobis",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -7327,7 +7327,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/supplices-ad-nos-adhibuit-preces-1902",
+    "id": "mag:leo-xiii/supplices-ad-nos-1902",
     "title": "INDULGENTIAE pro nova Jaculatoria.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -7339,7 +7339,7 @@
       "shelf": "ass/1902",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Supplices ad Nos adhibuit preces",
+    "incipit": "Supplices ad Nos",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -7377,7 +7377,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/oblatis-nobis-precibus-1902-03-22",
+    "id": "mag:leo-xiii/oblatis-nobis-1902-03-22",
     "title": "INDULGENTIA 50 dierum recitantibus Requiem aeternam.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -7389,7 +7389,7 @@
       "shelf": "ass/1902",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Oblatis Nobis precibus",
+    "incipit": "Oblatis Nobis",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -7671,7 +7671,7 @@
     "sourceGenreLabel": "motu_proprio"
   },
   {
-    "id": "mag:leo-xiii/dum-nobis-nihil-1902",
+    "id": "mag:leo-xiii/dum-nobis-1902",
     "title": "INDULTUM delegandi sacerdotes ad Benedictionem Apostolicam Monialibus in articulo mortis tribuendam.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -7683,7 +7683,7 @@
       "shelf": "ass/1902",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Dum Nobis nihil",
+    "incipit": "Dum Nobis",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -7791,7 +7791,7 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
-    "id": "mag:leo-xiii/cum-sicut-ad-nos-relatum-in-parochiali-ecclesia-1903",
+    "id": "mag:leo-xiii/cum-sicut-1903-02-09",
     "title": "quo plures conceduntur indulgentiae Pio Operi ab indumentis pauperum nuncupato.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -7803,7 +7803,7 @@
       "shelf": "ass/1902",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Cum sicut ad Nos relatum in Parochiali Ecclesia",
+    "incipit": "Cum sicut",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -7841,7 +7841,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/admotae-nobis-preces-1903",
+    "id": "mag:leo-xiii/admotae-nobis-1903",
     "title": "quo in Templo S loachimi de Urbe Archisodalitas Eucharistici Cordis Iesu canonice erigitur atque peculiaribus privilegiis ditatur.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -7853,7 +7853,7 @@
       "shelf": "ass/1902",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Admotae Nobis preces",
+    "incipit": "Admotae Nobis",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -7866,7 +7866,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/cum-sicut-accepimus-in-parochiali-ecclesia-1903",
+    "id": "mag:leo-xiii/cum-sicut-1903-02-16",
     "title": "INDULGENTIAE elargiuntur Sodalibus Consociationis a temperantia sub invocatione B. M. V. a perpetuo succursu, in dioecesi Nannetensi.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -7878,7 +7878,7 @@
       "shelf": "ass/1903",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Cum sicut accepimus in parochiali ecclesia",
+    "incipit": "Cum sicut",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -8016,7 +8016,7 @@
     }
   },
   {
-    "id": "mag:leo-xiii/opera-non-minus-cultu-1903",
+    "id": "mag:leo-xiii/opera-non-minus-1903",
     "title": "Deputatur E.mus Card. Kopp in Legatum Apostolicum pro consecrandi^ valvis ca­ thedralis ecclesiae Metensis.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -8028,7 +8028,7 @@
       "shelf": "ass/1903",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Opera non minus cultu",
+    "incipit": "Opera non minus",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -8180,7 +8180,7 @@
     "sourceGenreLabel": "speeches"
   },
   {
-    "id": "mag:leo-xiii/cum-sicuti-accepimus-in-ecclesia-1903",
+    "id": "mag:leo-xiii/cum-sicuti-1903",
     "title": "INDULGENTIAE conceduntur Sodalibus Consociationis a bona morte sub titulo SS.mi Crucifixi S. Andreae Avellino, in civitate Piacentina.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -8192,7 +8192,7 @@
       "shelf": "ass/1903",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Cum sicuti accepimus in ecclesia",
+    "incipit": "Cum sicuti",
     "characteristics": [
       "in-forma-brevis"
     ],

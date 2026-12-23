@@ -38,7 +38,7 @@ export function createdSection(heading: string, born: readonly DocumentRecord[],
     const e = byKey.get(key(d.acta!));
     return e !== undefined && assIncipit(e)?.curated === true;
   }).length;
-  out.push(`${born.length} documents carry an ASS shelf (\`source.shelf\` \`ass/{year}\`) in these volumes, ${curatedN} of them with an incipit an \`ASS_INCIPITS\` row quotes (marked †; the rest are the first two words of the opening, run on past a function word in second place to the next word, spec §4.1). Read from \`data/documents/\`.`, '');
+  out.push(`${born.length} documents carry an ASS shelf (\`source.shelf\` \`ass/{year}\`) in these volumes, ${curatedN} of them with an incipit an \`ASS_INCIPITS\` row quotes (marked †; the rest are the first two words of the opening, run on past a word that cannot end a phrase, spec §4.1). Read from \`data/documents/\`.`, '');
   if (born.length === 0) { out.push('None.', ''); return out; }
   out.push('| Document | Incipit | Reference | Genre | Characteristics | Opening |', '|---|---|---|---|---|---|');
   for (const d of born) {

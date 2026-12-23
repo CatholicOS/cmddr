@@ -459,7 +459,7 @@ const classOf = (category: ActaCategory): GenreClass | null =>
  */
 export function toActaDocument(entry: ActaEntry, issuerId: string, cls: GenreClass, category: ActaCategory, retrieved?: string): DocumentRecord {
   // An ASS entry prints no incipit (ASS-born documents spec §4.1-§4.3): the incipit is the
-  // first two words of its opening, run on past a function word (assIncipit, the noun rule), the title its description, the shelf `ass/`.
+  // first two words of its opening, run on past a word that cannot end a phrase (assIncipit), the title its description, the shelf `ass/`.
   const ass = entry.series === 'ASS';
   const incipit = ass ? assIncipit(entry as AssEntry)?.incipit ?? null : entry.incipit;
   const provisional = incipit === null;

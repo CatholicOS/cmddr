@@ -24,7 +24,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/admotae-nobis-preces-1903",
+  "id": "mag:leo-xiii/admotae-nobis-1903",
   "acta": {
    "volume": 35,
    "year": 1902,
@@ -120,15 +120,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/cum-sicut-accepimus-in-parochiali-ecclesia-1903",
-  "acta": {
-   "volume": 36,
-   "year": 1903,
-   "page": 14
-  }
- },
- {
-  "id": "mag:leo-xiii/cum-sicut-ad-nos-relatum-in-parochiali-ecclesia-1903",
+  "id": "mag:leo-xiii/cum-sicut-1903-02-09",
   "acta": {
    "volume": 35,
    "year": 1902,
@@ -136,15 +128,23 @@
   }
  },
  {
-  "id": "mag:leo-xiii/cum-sicuti-accepimus-in-ecclesia-1903",
+  "id": "mag:leo-xiii/cum-sicut-1903-02-16",
   "acta": {
    "volume": 36,
    "year": 1903,
-   "page": 16
+   "page": 14
   }
  },
  {
-  "id": "mag:leo-xiii/cum-sicuti-accepimus-pia-christifidelium-1893",
+  "id": "mag:leo-xiii/cum-sicuti-1881",
+  "acta": {
+   "volume": 13,
+   "year": 1880,
+   "page": 565
+  }
+ },
+ {
+  "id": "mag:leo-xiii/cum-sicuti-1893",
   "acta": {
    "volume": 33,
    "year": 1900,
@@ -152,11 +152,11 @@
   }
  },
  {
-  "id": "mag:leo-xiii/cum-sicuti-relatum-est-nobis-cura-1881",
+  "id": "mag:leo-xiii/cum-sicuti-1903",
   "acta": {
-   "volume": 13,
-   "year": 1880,
-   "page": 565
+   "volume": 36,
+   "year": 1903,
+   "page": 16
   }
  },
  {
@@ -192,7 +192,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/dum-nobis-nihil-1902",
+  "id": "mag:leo-xiii/dum-nobis-1902",
   "acta": {
    "volume": 35,
    "year": 1902,
@@ -216,7 +216,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/ex-hac-augusta-principis-1881",
+  "id": "mag:leo-xiii/ex-hac-1881",
   "acta": {
    "volume": 14,
    "year": 1881,
@@ -240,7 +240,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/gratulamur-vobis-venerabilis-frater-1880",
+  "id": "mag:leo-xiii/gratulamur-vobis-1880",
   "acta": {
    "volume": 13,
    "year": 1880,
@@ -352,7 +352,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/non-sine-magna-animi-1880",
+  "id": "mag:leo-xiii/non-sine-magna-1880",
   "acta": {
    "volume": 13,
    "year": 1880,
@@ -368,7 +368,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/oblatis-nobis-precibus-1902-03-13",
+  "id": "mag:leo-xiii/oblatis-nobis-1902-03-13",
   "acta": {
    "volume": 35,
    "year": 1902,
@@ -376,7 +376,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/oblatis-nobis-precibus-1902-03-22",
+  "id": "mag:leo-xiii/oblatis-nobis-1902-03-22",
   "acta": {
    "volume": 35,
    "year": 1902,
@@ -392,7 +392,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/opera-non-minus-cultu-1903",
+  "id": "mag:leo-xiii/opera-non-minus-1903",
   "acta": {
    "volume": 36,
    "year": 1903,
@@ -416,7 +416,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/plane-quidem-intelligis-quod-saepe-nos-et-non-sine-caussa-1885",
+  "id": "mag:leo-xiii/plane-quidem-1885",
   "acta": {
    "volume": 17,
    "year": 1884,
@@ -424,7 +424,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/praeclara-inter-monumenta-1890",
+  "id": "mag:leo-xiii/praeclara-inter-1890",
   "acta": {
    "volume": 23,
    "year": 1890,
@@ -432,7 +432,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/qua-ex-singulari-divinae-providentiae-1892",
+  "id": "mag:leo-xiii/qua-ex-singulari-1892",
   "acta": {
    "volume": 27,
    "year": 1894,
@@ -472,7 +472,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/quod-iam-inde-ab-initio-1895",
+  "id": "mag:leo-xiii/quod-iam-1895",
   "acta": {
    "volume": 36,
    "year": 1903,
@@ -504,7 +504,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/quum-sicuti-nobis-relatum-est-a-quodam-sacerdote-1899",
+  "id": "mag:leo-xiii/quum-sicuti-1899",
   "acta": {
    "volume": 33,
    "year": 1900,
@@ -584,7 +584,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/solatio-nobis-et-oblectationi-1878",
+  "id": "mag:leo-xiii/solatio-nobis-1878",
   "acta": {
    "volume": 11,
    "year": 1878,
@@ -600,7 +600,7 @@
   }
  },
  {
-  "id": "mag:leo-xiii/supplices-ad-nos-adhibuit-preces-1902",
+  "id": "mag:leo-xiii/supplices-ad-nos-1902",
   "acta": {
    "volume": 35,
    "year": 1902,
@@ -688,7 +688,7 @@
   }
  },
  {
-  "id": "mag:pius-ix/ea-quae-ad-nos-retulisti-tuis-litteris-1875",
+  "id": "mag:pius-ix/ea-quae-1875",
   "acta": {
    "volume": 8,
    "year": 1874,
@@ -712,7 +712,7 @@
   }
  },
  {
-  "id": "mag:pius-ix/existit-ut-nuper-nobis-exponendum-curavit-dilectus-filius-1866",
+  "id": "mag:pius-ix/existit-ut-1866",
   "acta": {
    "volume": 2,
    "year": 1867,
@@ -720,7 +720,7 @@
   }
  },
  {
-  "id": "mag:pius-ix/exponendum-nobis-curaverunt-venerabiles-fratres-1876",
+  "id": "mag:pius-ix/exponendum-nobis-1876",
   "acta": {
    "volume": 9,
    "year": 1876,
@@ -736,7 +736,7 @@
   }
  },
  {
-  "id": "mag:pius-ix/gratulamur-tibi-dilecte-fili-1866",
+  "id": "mag:pius-ix/gratulamur-tibi-1866",
   "acta": {
    "volume": 2,
    "year": 1867,
@@ -824,7 +824,7 @@
   }
  },
  {
-  "id": "mag:pius-ix/pervenerunt-ad-nos-tuae-litterae-1875",
+  "id": "mag:pius-ix/pervenerunt-ad-nos-1875",
   "acta": {
    "volume": 8,
    "year": 1874,
@@ -896,7 +896,7 @@
   }
  },
  {
-  "id": "mag:pius-ix/qui-iam-ab-ineunte-martio-anni-1876",
+  "id": "mag:pius-ix/qui-iam-1876",
   "acta": {
    "volume": 9,
    "year": 1876,
@@ -904,7 +904,7 @@
   }
  },
  {
-  "id": "mag:pius-ix/qui-vel-a-teneris-annis-1875",
+  "id": "mag:pius-ix/qui-vel-1875",
   "acta": {
    "volume": 9,
    "year": 1876,
@@ -912,7 +912,7 @@
   }
  },
  {
-  "id": "mag:pius-ix/quisque-vestrum-optime-noscit-nos-pro-supremi-nostri-apostolici-muneris-1868",
+  "id": "mag:pius-ix/quisque-vestrum-1868",
   "acta": {
    "volume": 4,
    "year": 1868,
@@ -928,7 +928,7 @@
   }
  },
  {
-  "id": "mag:pius-ix/quod-in-maximis-nostris-acerbissimisque-curis-1869",
+  "id": "mag:pius-ix/quod-in-maximis-1869",
   "acta": {
    "volume": 4,
    "year": 1868,
@@ -960,7 +960,7 @@
   }
  },
  {
-  "id": "mag:pius-ix/synodus-ipsa-e-qua-litteras-1876",
+  "id": "mag:pius-ix/synodus-ipsa-1876",
   "acta": {
    "volume": 9,
    "year": 1876,
@@ -1008,15 +1008,7 @@
   }
  },
  {
-  "id": "mag:pius-x/cum-nobis-apostolorum-1908",
-  "acta": {
-   "volume": 41,
-   "year": 1908,
-   "page": 301
-  }
- },
- {
-  "id": "mag:pius-x/cum-nobis-nihil-1903",
+  "id": "mag:pius-x/cum-nobis-1903",
   "acta": {
    "volume": 36,
    "year": 1903,
@@ -1024,7 +1016,7 @@
   }
  },
  {
-  "id": "mag:pius-x/cum-nobis-nihil-1905",
+  "id": "mag:pius-x/cum-nobis-1905",
   "acta": {
    "volume": 40,
    "year": 1907,
@@ -1032,19 +1024,27 @@
   }
  },
  {
-  "id": "mag:pius-x/cum-sicuti-ad-nos-retulit-hodiernus-rector-1908",
+  "id": "mag:pius-x/cum-nobis-1908",
   "acta": {
    "volume": 41,
    "year": 1908,
-   "page": 581
+   "page": 301
   }
  },
  {
-  "id": "mag:pius-x/cum-sicuti-admotae-nobis-ab-archiepiscopo-1905",
+  "id": "mag:pius-x/cum-sicuti-1905",
   "acta": {
    "volume": 40,
    "year": 1907,
    "page": 455
+  }
+ },
+ {
+  "id": "mag:pius-x/cum-sicuti-1908",
+  "acta": {
+   "volume": 41,
+   "year": 1908,
+   "page": 581
   }
  },
  {
@@ -1096,7 +1096,7 @@
   }
  },
  {
-  "id": "mag:pius-x/extat-intra-fines-1903",
+  "id": "mag:pius-x/extat-intra-1903",
   "acta": {
    "volume": 36,
    "year": 1903,
@@ -1104,7 +1104,7 @@
   }
  },
  {
-  "id": "mag:pius-x/fra-le-tante-dimostrazioni-1904",
+  "id": "mag:pius-x/fra-le-tante-1904",
   "acta": {
    "volume": 36,
    "year": 1903,
@@ -1112,7 +1112,7 @@
   }
  },
  {
-  "id": "mag:pius-x/in-hac-beati-petri-1907",
+  "id": "mag:pius-x/in-hac-1907",
   "acta": {
    "volume": 41,
    "year": 1908,
@@ -1133,6 +1133,14 @@
    "volume": 40,
    "year": 1907,
    "page": 203
+  }
+ },
+ {
+  "id": "mag:pius-x/mentre-ci-accingiamo-1903",
+  "acta": {
+   "volume": 36,
+   "year": 1903,
+   "page": 285
   }
  },
  {
@@ -1168,7 +1176,7 @@
   }
  },
  {
-  "id": "mag:pius-x/oblatis-nobis-precibus-1904",
+  "id": "mag:pius-x/oblatis-nobis-1904",
   "acta": {
    "volume": 37,
    "year": 1904,
@@ -1200,7 +1208,7 @@
   }
  },
  {
-  "id": "mag:pius-x/pietate-nos-studioque-1903",
+  "id": "mag:pius-x/pietate-nos-1903",
   "acta": {
    "volume": 36,
    "year": 1903,
@@ -1208,7 +1216,7 @@
   }
  },
  {
-  "id": "mag:pius-x/praeclarum-et-sane-grande-opus-1904",
+  "id": "mag:pius-x/praeclarum-et-sane-1904",
   "acta": {
    "volume": 36,
    "year": 1903,
@@ -1216,7 +1224,7 @@
   }
  },
  {
-  "id": "mag:pius-x/quae-de-washingtoniensis-lycei-1903",
+  "id": "mag:pius-x/quae-de-washingtoniensis-1903",
   "acta": {
    "volume": 36,
    "year": 1903,
@@ -1248,7 +1256,7 @@
   }
  },
  {
-  "id": "mag:pius-x/salutare-illud-praeceptum-1904",
+  "id": "mag:pius-x/salutare-illud-1904",
   "acta": {
    "volume": 37,
    "year": 1904,
@@ -1312,7 +1320,7 @@
   }
  },
  {
-  "id": "mag:pius-x/ut-te-deligeremus-qui-nobis-a-largitionibus-1907",
+  "id": "mag:pius-x/ut-te-1907",
   "acta": {
    "volume": 40,
    "year": 1907,

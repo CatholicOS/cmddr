@@ -608,27 +608,27 @@ reading with a narrower correction. That is a curation decision for the era that
 
 ### 4.2 Created (ASS-born documents)
 
-22 documents carry an ASS shelf (`source.shelf` `ass/{year}`) in these volumes, 4 of them with an incipit an `ASS_INCIPITS` row quotes (marked †; the rest are the first two words of the opening, run on past a function word in second place to the next word, spec §4.1). Read from `data/documents/`.
+22 documents carry an ASS shelf (`source.shelf` `ass/{year}`) in these volumes, 0 of them with an incipit an `ASS_INCIPITS` row quotes (marked †; the rest are the first two words of the opening, run on past a word that cannot end a phrase, spec §4.1). Read from `data/documents/`.
 
 | Document | Incipit | Reference | Genre | Characteristics | Opening |
 |---|---|---|---|---|---|
 | `mag:leo-xiii/benedicente-domino-1880` | Benedicente Domino | ASS 12 (1879) 588 | apostolic-letter | in-forma-brevis | *Benedicente Domino, variis iam in orbis regionibus Institutum* |
-| `mag:leo-xiii/cum-sicuti-accepimus-pia-christifidelium-1893` | Cum sicuti accepimus pia Christifidelium † | ASS 33 (1900) 212 | apostolic-letter | in-forma-brevis | *Cum, sicuti accepimus, pia Christifidelium Confraternitas sub titulo* |
+| `mag:leo-xiii/cum-sicuti-1893` | Cum sicuti | ASS 33 (1900) 212 | apostolic-letter | in-forma-brevis | *Cum, sicuti accepimus, pia Christifidelium Confraternitas sub titulo* |
 | `mag:leo-xiii/ex-debito-1879` | Ex debito | ASS 12 (1879) 636 | apostolic-letter | in-forma-brevis | *Ex debito Pastoralis officii humilitati Nostrae Divinitus commendati,* |
 | `mag:leo-xiii/gratulationes-et-officia-1879` | Gratulationes et officia | ASS 12 (1879) 275 | letter | — | *Gratulationes et officia Cleri tui, venerabilis Frater, qui* |
 | `mag:leo-xiii/libenti-prorsus-1880` | Libenti prorsus | ASS 12 (1879) 481 | letter | — | *Libenti prorsus animo perlegimus commentarium a Te nuper* |
 | `mag:leo-xiii/licet-universum-1879` | Licet universum | ASS 12 (1879) 273 | letter | — | *Licet universum iam orbem pervaserint, non sine amplissimo* |
-| `mag:leo-xiii/praeclara-inter-monumenta-1890` | Praeclara inter monumenta | ASS 23 (1890) 513 | apostolic-letter | — | *Praeclara inter monumenta, quae maiorum pietas in Italia* |
-| `mag:leo-xiii/quum-sicuti-nobis-relatum-est-a-quodam-sacerdote-1899` | Quum sicuti Nobis relatum est a quodam Sacerdote † | ASS 33 (1900) 401 | apostolic-letter | in-forma-brevis | *Quum, sicuti Nobis relatum est, a quodam Sacerdote* |
+| `mag:leo-xiii/praeclara-inter-1890` | Praeclara inter | ASS 23 (1890) 513 | apostolic-letter | — | *Praeclara inter monumenta, quae maiorum pietas in Italia* |
+| `mag:leo-xiii/quum-sicuti-1899` | Quum sicuti | ASS 33 (1900) 401 | apostolic-letter | in-forma-brevis | *Quum, sicuti Nobis relatum est, a quodam Sacerdote* |
 | `mag:leo-xiii/religiosus-ordo-1890` | Religiosus Ordo | ASS 23 (1890) 427 | apostolic-letter | — | *Religiosus Ordo Benedicti Patris de rationibus Ecclesiae reique* |
 | `mag:leo-xiii/romanorum-pontificum-1894` | Romanorum Pontificum | ASS 33 (1900) 213 | apostolic-letter | in-forma-brevis | *Romanorum Pontificum praedecessorum Nostrorum vestigiis inhaerentes, pias fidelium* |
 | `mag:leo-xiii/ut-mysticam-1891` | Ut mysticam | ASS 23 (1890) 522 | apostolic-letter | motu-proprio | *Ut mysticam Sponsam Christi, qui lux vera est,* |
 | `mag:pius-ix/gravissimum-supremi-1866` | Gravissimum supremi | ASS 1 (1865) 578 | apostolic-letter | in-forma-brevis | *Gravissimum supremi Nostri Apostolici ministerii munus omnino postulat,* |
 | `mag:pius-ix/quamvis-urbs-1866` | Quamvis Urbs | ASS 1 (1865) 744 | apostolic-letter | in-forma-brevis | *Quamvis Urbs Roma Beatissimos Apostolorum Principes tamquam praecipuos* |
 | `mag:pius-x/christiani-nominis-1908` | Christiani nominis | ASS 41 (1908) 748 | apostolic-letter | in-forma-brevis | *Christiani nominis dum nullo quidem tempore acerrimi desunt* |
-| `mag:pius-x/cum-nobis-apostolorum-1908` | Cum Nobis Apostolorum | ASS 41 (1908) 301 | apostolic-letter | in-forma-brevis | *Cum Nobis Apostolorum Principis Cathedram obtinentibus antiquius nihil* |
-| `mag:pius-x/cum-sicuti-ad-nos-retulit-hodiernus-rector-1908` | Cum sicuti ad Nos retulit hodiernus rector † | ASS 41 (1908) 581 | apostolic-letter | in-forma-brevis | *Cum sicuti ad Nos retulit hodiernus rector Diaconiae* |
-| `mag:pius-x/in-hac-beati-petri-1907` | In hac Beati Petri † | ASS 41 (1908) 37 | apostolic-letter | in-forma-brevis | *In hac Beati Petri Principis Apostolorum Cathedra, nullis* |
+| `mag:pius-x/cum-nobis-1908` | Cum Nobis | ASS 41 (1908) 301 | apostolic-letter | in-forma-brevis | *Cum Nobis Apostolorum Principis Cathedram obtinentibus antiquius nihil* |
+| `mag:pius-x/cum-sicuti-1908` | Cum sicuti | ASS 41 (1908) 581 | apostolic-letter | in-forma-brevis | *Cum sicuti ad Nos retulit hodiernus rector Diaconiae* |
+| `mag:pius-x/in-hac-1907` | In hac | ASS 41 (1908) 37 | apostolic-letter | in-forma-brevis | *In hac Beati Petri Principis Apostolorum Cathedra, nullis* |
 | `mag:pius-x/inexhausta-deus-1908` | Inexhausta Deus | ASS 41 (1908) 757 | apostolic-letter | in-forma-brevis | *Inexhausta Deus charitate non desinit in Ecclesia sua* |
 | `mag:pius-x/mirabilis-in-sanctis-1908` | Mirabilis in Sanctis | ASS 41 (1908) 766 | apostolic-letter | in-forma-brevis | *Mirabilis in Sanctis suis Deus, omni tempore Ecclesiae* |
 | `mag:pius-x/neminem-latet-1906` | Neminem latet | ASS 41 (1908) 300 | apostolic-letter | in-forma-brevis | *Neminem latet festum SSmi Corporis Christi Domini inter* |
@@ -735,4 +735,4 @@ By genre: apostolic-letter 19, letter 3.
 
 ## 7. Corpus
 
-Documents: 8735; with an ASS reference: 64; shelf documents dated 1865–1908: 496, of which with a reference of either series: 297.
+Documents: 8736; with an ASS reference: 64; shelf documents dated 1865–1908: 496, of which with a reference of either series: 297.

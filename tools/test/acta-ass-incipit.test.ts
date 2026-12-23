@@ -19,57 +19,59 @@ describe('assIncipit (ASS-born documents spec §4.1)', () => {
     expect(assIncipit(entry('Nunquam'))).toBeNull();
     expect(assIncipit(entry('  «» '))).toBeNull();
   });
-  describe('the noun rule (owner ruling 2026-12-23, "Continue until we have a noun")', () => {
+  describe('a second word that cannot end a phrase (owner ruling 2026-12-23, AAS precedent)', () => {
     const cut = (opening: string) => assIncipit(entry(opening), {})?.incipit;
-    it('leaves two words when the second is not a function word: a noun, a verb, an adjective', () => {
+    it('ends at two words after any other second word: noun, verb, adjective, pronoun, possessive, particle, relative, demonstrative', () => {
       expect(cut('Neminem fugit rei privatae')).toBe('Neminem fugit');
-      expect(cut('Ad cultum erga Immaculatam')).toBe('Ad cultum');
       expect(cut('In suprema rei christianae procuratione')).toBe('In suprema');
-      expect(cut('In mezzo alle ragioni di letizia')).toBe('In mezzo');
-      expect(cut('Non paghi di tributare per Noi')).toBe('Non paghi');
+      expect(cut('Cum Nobis nihil antiquius sit')).toBe('Cum Nobis');
+      expect(cut('Ut te deligeremus, qui Nobis')).toBe('Ut te');
+      expect(cut('Apostolici Nostri officii memores')).toBe('Apostolici Nostri');
+      expect(cut('Omnium sane templorum')).toBe('Omnium sane');
+      expect(cut('Ea, quae ad Nos retulisti')).toBe('Ea quae');
+      expect(cut('Ex hac augusta Principis')).toBe('Ex hac');
+      expect(cut('Cum, sicuti accepimus, pia')).toBe('Cum sicuti');
     });
-    it('Latin: runs past a preposition, a conjunction, a pronoun or a particle to the next word', () => {
-      expect(cut('Opus a Praeservatione Fidei, optimo')).toBe('Opus a Praeservatione');
+    it('ends at two words after a preposition that follows its noun or stands as an adverb (inter, intra)', () => {
+      expect(cut('Praeclara inter monumenta, quae')).toBe('Praeclara inter');
+      expect(cut('Extat intra fines Parmensis')).toBe('Extat intra');
+    });
+    it('Latin: runs on past a preposition before its object, et / ac / atque, and non', () => {
       expect(cut('Quod e re catholica maxime')).toBe('Quod e re');
+      expect(cut('Opus a Praeservatione Fidei, optimo')).toBe('Opus a Praeservatione');
+      expect(cut('Quae in animis Christifidelium')).toBe('Quae in animis');
+      expect(cut('Supplices ad Nos adhibuit preces')).toBe('Supplices ad Nos');
       expect(cut('Gratulationes et officia Cleri tui')).toBe('Gratulationes et officia');
-      expect(cut('Solatio Nobis et oblectationi fuerunt')).toBe('Solatio Nobis et oblectationi');
-      expect(cut('Salutare illud praeceptum, quod')).toBe('Salutare illud praeceptum');
-      expect(cut('Synodus ipsa, e qua litteras')).toBe('Synodus ipsa e qua litteras');
+      expect(cut('Praeclarum et sane grande opus')).toBe('Praeclarum et sane');
       expect(cut('Opera non minus cultu')).toBe('Opera non minus');
+      // and on again while the next word is one too
+      expect(cut('Non sine magna animi Nostri')).toBe('Non sine magna');
     });
     it('Latin: tells Dei from the Italian dei (the language is read from the opening)', () => {
       expect(openingLanguage(['Postquam', 'Dei', 'munere'])).toBe('la');
       expect(cut('Postquam Dei munere oecumenici')).toBe('Postquam Dei');
     });
-    it('Italian: runs past an article, an elided article and a pronoun', () => {
+    it('Italian: runs on past a preposition and an article, elided or not; stops after a noun or a pronoun', () => {
       expect(openingLanguage(['Fra', 'le', 'tante'])).toBe('it');
       expect(cut('Fra le tante dimostrazioni di affetto')).toBe('Fra le tante');
       expect(cut("Fra l' altre cure della Nostra")).toBe('Fra l altre');
-      expect(cut('Mentre Ci accingiamo a restaurare')).toBe('Mentre Ci accingiamo');
+      expect(cut('In mezzo alle ragioni di letizia')).toBe('In mezzo');
+      expect(cut('Mentre Ci accingiamo a restaurare')).toBe('Mentre Ci');
     });
-    it('French: runs past an article and a pronoun', () => {
+    it('French: runs on past a preposition and an article; stops after a pronoun', () => {
       expect(openingLanguage(['Nous', 'avons', 'appris'])).toBe('fr');
       expect(cut('Le moment est venu')).toBe('Le moment');
       expect(cut('Parmi les sollicitudes de la charge')).toBe('Parmi les sollicitudes');
-      expect(cut('Ce que vous Nous dites')).toBe('Ce que vous Nous dites');
+      expect(cut('Avec une vive joie')).toBe('Avec une vive');
+      expect(cut('Nous vous avons dit')).toBe('Nous vous');
     });
     it('stops at the last word of an opening that has no other', () => {
       expect(cut('Quod in')).toBe('Quod in');
     });
-    it('carries the cut on to the noun by a curated row where the next word is not one (the four examples of the ruling)', () => {
-      expect(assIncipit(entry('Fra le tante dimostrazioni di affetto alla Nostra', 36, 578))).toEqual({ incipit: 'Fra le tante dimostrazioni', curated: true });
-      expect(assIncipit(entry('Opus a Praeservatione Fidei, optimo et', 38, 259))).toEqual({ incipit: 'Opus a Praeservatione', curated: false });
-      expect(assIncipit(entry('Quod e re catholica maxime fore videbatur, Bengalae', 9, 449))).toEqual({ incipit: 'Quod e re', curated: false });
-      expect(assIncipit(entry('In mezzo alle ragioni di letizia e di conforto che', 11, 99))).toEqual({ incipit: 'In mezzo', curated: false });
-    });
-    it('every curated row of the rule quotes the ruling and an opening its incipit begins', () => {
-      const words = (s: string) => s.split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter((w) => w !== '');
-      for (const [key, row] of Object.entries(ASS_INCIPITS)) {
-        expect(row.citation.startsWith('Owner ruling 2026-12-23: continue until we have a noun. Opening: "'), key).toBe(true);
-        const quoted = [...row.citation.matchAll(/"([^"]+)"/g)].map((m) => m[1]!);
-        const inc = row.incipit.split(' ');
-        expect(quoted.some((q) => words(q).slice(0, inc.length).join(' ') === row.incipit), key).toBe(true);
-      }
+    it('takes the owner exception for ASS 36 (1903) 285 from its curated row', () => {
+      expect(assIncipit(entry('Mentre Ci accingiamo a restaurare Turnan genere in', 36, 285))).toEqual({ incipit: 'Mentre Ci accingiamo', curated: true });
+      expect(ASS_INCIPITS['ASS:36:285']!.citation).toMatch(/^Owner ruling 2026-12-23, following AAS vernacular precedent/);
+      expect(Object.keys(ASS_INCIPITS)).toEqual(['ASS:36:285']);
     });
   });
   it('lets a curated row win', () => {

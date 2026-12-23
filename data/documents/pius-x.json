@@ -19,7 +19,7 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:pius-x/quae-de-washingtoniensis-lycei-1903",
+    "id": "mag:pius-x/quae-de-washingtoniensis-1903",
     "title": "Quibus Pius PP. X commendat symbolas institutas pro amplificatione Washingtonien- sis Academiae.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -31,7 +31,7 @@
       "shelf": "ass/1903",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Quae de Washingtoniensis Lycei",
+    "incipit": "Quae de Washingtoniensis",
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",
@@ -88,7 +88,7 @@
     }
   },
   {
-    "id": "mag:pius-x/extat-intra-fines-1903",
+    "id": "mag:pius-x/extat-intra-1903",
     "title": "Ecclesia SS. Rosarii B. M. V. oppidi Fontanellato dioecesis Parmensis erigitur in Ba­ silicam minorem.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -100,7 +100,7 @@
       "shelf": "ass/1903",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Extat intra fines",
+    "incipit": "Extat intra",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -163,6 +163,31 @@
       "volume": 38,
       "year": 1905,
       "page": 376
+    }
+  },
+  {
+    "id": "mag:pius-x/mentre-ci-accingiamo-1903",
+    "title": "Pii PP. X ad XIX Conventum Catholicum Italiae (I).",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-11-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Mentre Ci accingiamo",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 285
     }
   },
   {
@@ -288,7 +313,7 @@
     }
   },
   {
-    "id": "mag:pius-x/pietate-nos-studioque-1903",
+    "id": "mag:pius-x/pietate-nos-1903",
     "title": "ROMANA ADMINISTRATIO Sixtini Sacrarii in Basilica S. Mariae Maioris de Urbe existentis committitur Cardinali Archipresbytero et Capitulo Liberiano.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -300,7 +325,7 @@
       "shelf": "ass/1903",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Pietate Nos studioque",
+    "incipit": "Pietate Nos",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -453,7 +478,7 @@
     }
   },
   {
-    "id": "mag:pius-x/cum-nobis-nihil-1903",
+    "id": "mag:pius-x/cum-nobis-1903",
     "title": "Pius PP. X approbat et commendat Unionem Apostolicam Sacerdotum saecularium, eiusdem patrocinium sibi ipsi reservat, ac ei plura privilegia et indulgentias concedit. (I)",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -465,7 +490,7 @@
       "shelf": "ass/1903",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Cum Nobis nihil",
+    "incipit": "Cum Nobis",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -758,7 +783,7 @@
     "sourceGenreLabel": "motu_proprio"
   },
   {
-    "id": "mag:pius-x/fra-le-tante-dimostrazioni-1904",
+    "id": "mag:pius-x/fra-le-tante-1904",
     "title": "Sanctissimi Pii PP. X de actione populari christiana moderanda.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -770,7 +795,7 @@
       "shelf": "ass/1903",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Fra le tante dimostrazioni",
+    "incipit": "Fra le tante",
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",
@@ -1301,7 +1326,7 @@
     }
   },
   {
-    "id": "mag:pius-x/praeclarum-et-sane-grande-opus-1904",
+    "id": "mag:pius-x/praeclarum-et-sane-1904",
     "title": "ad Revmum Wilpert ob praeclarum Opus editum « Le Pitture delle Catacombe Romane ».",
     "idStatus": "minted",
     "genre": "letter",
@@ -1313,7 +1338,7 @@
       "shelf": "ass/1903",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Praeclarum et sane grande opus",
+    "incipit": "Praeclarum et sane",
     "sourceGenreLabel": "Epistulae",
     "acta": {
       "series": "ASS",
@@ -1323,7 +1348,7 @@
     }
   },
   {
-    "id": "mag:pius-x/oblatis-nobis-precibus-1904",
+    "id": "mag:pius-x/oblatis-nobis-1904",
     "title": "Indulgentia largitur deferentibus numisma miraculosum Im­ maculatae Conceptionis, et in eiusdem honorem iaculato- riam recitantibus.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -1335,7 +1360,7 @@
       "shelf": "ass/1904",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Oblatis Nobis precibus",
+    "incipit": "Oblatis Nobis",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -1649,7 +1674,7 @@
     }
   },
   {
-    "id": "mag:pius-x/salutare-illud-praeceptum-1904",
+    "id": "mag:pius-x/salutare-illud-1904",
     "title": "Breve solemnis Beatificationis Ven. Servi Dei Gasparis del Bufalo, Institutoris Congregationis Missionariorum Pretiosissimi Sanguinis D. N. I. C.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -1661,7 +1686,7 @@
       "shelf": "ass/1904",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Salutare illud praeceptum",
+    "incipit": "Salutare illud",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -2218,7 +2243,7 @@
     }
   },
   {
-    "id": "mag:pius-x/cum-nobis-nihil-1905",
+    "id": "mag:pius-x/cum-nobis-1905",
     "title": "Praefectura Apostolica de Cameron in Africa Occidentali in Vicariatum Apostolicum erigitur.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -2230,7 +2255,7 @@
       "shelf": "ass/1907",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Cum Nobis nihil",
+    "incipit": "Cum Nobis",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -2463,7 +2488,7 @@
     }
   },
   {
-    "id": "mag:pius-x/cum-sicuti-admotae-nobis-ab-archiepiscopo-1905",
+    "id": "mag:pius-x/cum-sicuti-1905",
     "title": "Litterae Apostolicae quibus theologicae facultati catholicae Universitatis studiorum Bonnensis e dioecesi Coloniensi ius conceditur academicos gradus conferendi.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -2475,7 +2500,7 @@
       "shelf": "ass/1907",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Cum sicuti admotae Nobis ab Archiepiscopo",
+    "incipit": "Cum sicuti",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -4433,7 +4458,7 @@
     }
   },
   {
-    "id": "mag:pius-x/ut-te-deligeremus-qui-nobis-a-largitionibus-1907",
+    "id": "mag:pius-x/ut-te-1907",
     "title": "Pii PP. X ad Legatum Apostolicum Vallis Pompeianae.",
     "idStatus": "minted",
     "genre": "letter",
@@ -4445,7 +4470,7 @@
       "shelf": "ass/1907",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Ut te deligeremus qui Nobis a largitionibus",
+    "incipit": "Ut te",
     "sourceGenreLabel": "Epistulae",
     "acta": {
       "series": "ASS",
@@ -4704,7 +4729,7 @@
     }
   },
   {
-    "id": "mag:pius-x/in-hac-beati-petri-1907",
+    "id": "mag:pius-x/in-hac-1907",
     "title": "Pontifex laudat Collegium Americanum Lovanii in Belgio oc­ casione quinquagesimi anni ab erectione.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -4716,7 +4741,7 @@
       "shelf": "ass/1908",
       "retrieved": "2026-09-21"
     },
-    "incipit": "In hac Beati Petri",
+    "incipit": "In hac",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -5088,7 +5113,7 @@
     }
   },
   {
-    "id": "mag:pius-x/cum-nobis-apostolorum-1908",
+    "id": "mag:pius-x/cum-nobis-1908",
     "title": "Breve SS. D. N. Pii div. prov. PP. X quo sacerdotibus qui operam suam impendent pio Operi Propagationis Fidei facultas benedicendi Rosaria eisque adnectendi indulgen- tias a Patribus Crucigeris appellatas conceditur.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -5100,7 +5125,7 @@
       "shelf": "ass/1908",
       "retrieved": "2026-09-21"
     },
-    "incipit": "Cum Nobis Apostolorum",
+    "incipit": "Cum Nobis",
     "characteristics": [
       "in-forma-brevis"
     ],
@@ -5388,7 +5413,7 @@
     }
   },
   {
-    "id": "mag:pius-x/cum-sicuti-ad-nos-retulit-hodiernus-rector-1908",
+    "id": "mag:pius-x/cum-sicuti-1908",
     "title": "Indulgentia plenaria adnectitur piae exercitationi Septem Sab- batorum in honorem B. M. V. a Mercede.",
     "idStatus": "minted",
     "genre": "apostolic-letter",
@@ -5400,7 +5425,7 @@
       "shelf": "ass/1908",
       "retrieved": "2026-09-21"
     },
-    "incipit": "Cum sicuti ad Nos retulit hodiernus rector",
+    "incipit": "Cum sicuti",
     "characteristics": [
       "in-forma-brevis"
     ],

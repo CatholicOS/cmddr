@@ -1803,145 +1803,24 @@ export interface AssReading {
 export interface AssIncipitRow {
   /** The incipit, as the act is cited. */
   incipit: string;
-  /** The printed citation of the act by this incipit, or the owner ruling that carries the cut, quoted. */
+  /** The printed citation of the act by this incipit, or the owner ruling that settles the cut, quoted. */
   citation: string;
 }
 
 /**
  * Curated incipits of ASS entries (ASS-born documents spec §4.1), keyed by `overrideKey`
  * (`ASS:{volume}:{page}`). A row overrides the default cut (assIncipit: the first two words of
- * the entry's `opening`, carried past a function word in second place to the next word that is
- * not one) and quotes, in `citation`, a printed citation of the act by incipit or the owner's
- * ruling that settles the cut: ids are permanent, so no row is written on the code's or the
- * OCR's judgement.
- *
- * The 30 rows below are the noun rule (owner ruling 2026-12-23, "Continue until we have a
- * noun"): the second word is a function word, and the first word after it that is not one is
- * an adjective (*Fra le tante*), a verb (*Cum sicut accepimus*), an adverb (*Opera non minus*)
- * or a possessive (*Pervenerunt ad Nos tuae*), not a noun, so the row carries the incipit on,
- * word by word, to the first noun, read in the opening (two, ASS 4 (1868) 118 and ASS 17 (1885)
- * 513, in the store text after it). Each quotes the opening as the scanner read it.
+ * the entry's `opening`, run on past a word that cannot end a phrase) and quotes, in
+ * `citation`, a printed citation of the act by incipit or the owner's ruling that settles
+ * the cut: ids are permanent, so no row is written on the code's or the OCR's judgement.
  */
 export const ASS_INCIPITS: Readonly<Record<string, AssIncipitRow>> = {
-  'ASS:2:181': {
-    incipit: 'Existit ut nuper Nobis exponendum curavit Dilectus Filius',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Existit, ut nuper Nobis exponendum curavit Dilectus Filius"',
-  },
-  'ASS:2:273': {
-    incipit: 'Gratulamur tibi Dilecte Fili',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Gratulamur tibi, Dilecte Fili, quod semen a te"',
-  },
-  'ASS:4:118': {
-    incipit: 'Quisque vestrum optime noscit Nos pro supremi Nostri Apostolici muneris',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Quisque vestrum optime noscit, Nos pro supremi Nostri"; the store text goes on: "Quisque vestrum optime noscit, Nos pro supremi Nostri Apostolici muneris ofiicio"',
-  },
-  'ASS:4:443': {
-    incipit: 'Quod in maximis Nostris acerbissimisque curis',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Quod in maximis Nostris acerbissimisque curis vix fore"',
-  },
-  'ASS:8:685': {
-    incipit: 'Pervenerunt ad Nos tuae litterae',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Pervenerunt ad Nos tuae litterae, quibus Nobis significasti"',
-  },
-  'ASS:8:687': {
-    incipit: 'Ea quae ad Nos retulisti tuis litteris',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Ea, quae ad Nos retulisti tuis litteris die"',
-  },
-  'ASS:9:167': {
-    incipit: 'Qui vel a teneris annis',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Qui vel a teneris annis singulari obsequio, intimoque"',
-  },
-  'ASS:9:394': {
-    incipit: 'Qui iam ab ineunte martio anni',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Qui iam ab ineunte martio anni 1874 iniustitiam"',
-  },
-  'ASS:9:511': {
-    incipit: 'Exponendum nobis curaverunt venerabiles fratres',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Exponendum nobis curaverunt, venerabiles fratres, Felix Episcopus Nanneten,"',
-  },
-  'ASS:13:338': {
-    incipit: 'Non sine magna animi',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Non sine magna animi Nostri iucunditate, Dilecte Fili,"',
-  },
-  'ASS:13:529': {
-    incipit: 'Gratulamur vobis venerabilis frater',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Gratulamur vobis, venerabilis frater et dilecti filii, quod cum"',
-  },
-  'ASS:13:565': {
-    incipit: 'Cum sicuti relatum est Nobis cura',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Cum, sicuti relatum est Nobis, cura pii Catholicorum"',
-  },
-  'ASS:14:97': {
-    incipit: 'Ex hac augusta Principis',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Ex hac augusta Principis Apostolorum Cathedra, in qua Deo"',
-  },
-  'ASS:17:513': {
-    incipit: 'Plane quidem intelligis quod saepe Nos et non sine caussa',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Plane quidem intelligis, quod saepe Nos et non"; the store text goes on: "Plane quidem intelligis, quod saepe Nos et non sine caussa diximus"',
-  },
-  'ASS:27:58': {
-    incipit: 'Qua ex singulari Divinae Providentiae',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Qua ex singulari Divinae Providentiae consilio totius catholici"',
-  },
-  'ASS:33:212': {
-    incipit: 'Cum sicuti accepimus pia Christifidelium',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Cum, sicuti accepimus, pia Christifidelium Confraternitas sub titulo"',
-  },
-  'ASS:33:401': {
-    incipit: 'Quum sicuti Nobis relatum est a quodam Sacerdote',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Quum, sicuti Nobis relatum est, a quodam Sacerdote"',
-  },
-  'ASS:35:41': {
-    incipit: 'Supplices ad Nos adhibuit preces',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Supplices ad Nos adhibuit preces Venerabilis Frater Guilelmus"',
-  },
-  'ASS:35:578': {
-    incipit: 'Cum sicut ad Nos relatum in Parochiali Ecclesia',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Cum, sicut ad Nos relatum, in Parochiali Ecclesia"',
-  },
-  'ASS:36:14': {
-    incipit: 'Cum sicut accepimus in parochiali ecclesia',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Cum sicut accepimus in parochiali ecclesia loci dicti"',
-  },
-  'ASS:36:15': {
-    incipit: 'Opera non minus cultu',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Opera non minus cultu quam arte insignia quaeque"',
-  },
-  'ASS:36:16': {
-    incipit: 'Cum sicuti accepimus in ecclesia',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Cum sicuti accepimus in ecclesia S. Vincentii, martyris"',
-  },
-  'ASS:36:471': {
-    incipit: 'Quod iam inde ab initio',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Quod iam inde ab initio Nostri Pontificatus Nos"',
-  },
-  'ASS:36:577': {
-    incipit: 'Quae de Washingtoniensis Lycei',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Quae de Washingtoniensis Lycei magni fortuna, minus sane"',
-  },
-  'ASS:36:578': {
-    incipit: 'Fra le tante dimostrazioni',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Fra le tante dimostrazioni di affetto alla Nostra"',
-  },
-  'ASS:36:710': {
-    incipit: 'Praeclarum et sane grande opus',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Praeclarum et sane grande opus a te nuperrime"',
-  },
-  'ASS:40:193': {
-    incipit: 'Ut te deligeremus qui Nobis a largitionibus',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Ut te deligeremus, qui Nobis a largitionibus esses,"',
-  },
-  'ASS:40:455': {
-    incipit: 'Cum sicuti admotae Nobis ab Archiepiscopo',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Cum, sicuti admotae Nobis ab Archiepiscopo Coloniensi preces"',
-  },
-  'ASS:41:37': {
-    incipit: 'In hac Beati Petri',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "In hac Beati Petri Principis Apostolorum Cathedra, nullis"',
-  },
-  'ASS:41:581': {
-    incipit: 'Cum sicuti ad Nos retulit hodiernus rector',
-    citation: 'Owner ruling 2026-12-23: continue until we have a noun. Opening: "Cum sicuti ad Nos retulit hodiernus rector Diaconiae"',
+  // Pius X's Italian brief to the XIX Italian Catholic Congress, 1903: the default cut gives
+  // *Mentre Ci*; in the AAS index 8 of the 9 vernacular incipits with a clitic pronoun in
+  // second place (Ci, Nous, vous) run on to the verb (*Ci si è domandato*, *Nous vous avons*).
+  'ASS:36:285': {
+    incipit: 'Mentre Ci accingiamo',
+    citation: 'Owner ruling 2026-12-23, following AAS vernacular precedent (8 of 9 incipits with Ci/Nous in second place run on to the verb). Opening: "Mentre Ci accingiamo a restaurare Turnan genere in"',
   },
 };
 
@@ -1959,20 +1838,11 @@ export interface AssIncipitHold {
  * two words, and these are well-formed words the OCR or the scanner made out of something
  * else -- a misread letter, or a heading read as the opening. Ids are permanent, so they are
  * held, not minted, until a reading of the store (ASS_READINGS or ASS_INCIPITS, Task 9b)
- * settles the text. A row is removed with that reading, never kept beside it. Task 9b's two rows
- * (ASS 2 (1867) 181, `tit` for *ut*; ASS 11 (1878) 99, the address line read as the opening) were
- * replaced by the readings `ASS:2:181` and `ASS:11:99`; the one row now is the noun rule's
- * (owner ruling 2026-12-23), whose noun lies past an OCR misreading.
+ * settles the text. A row is removed with that reading, never kept beside it. Empty since Task 9b:
+ * its two rows (ASS 2 (1867) 181, `tit` for *ut*; ASS 11 (1878) 99, the address line read as the
+ * opening) were replaced by the readings `ASS:2:181` and `ASS:11:99`.
  */
-export const ASS_INCIPIT_HOLDS: Readonly<Record<string, AssIncipitHold>> = {
-  // The noun rule (owner ruling 2026-12-23) carries *Mentre Ci* on past *accingiamo a
-  // restaurare* to the next noun, which the store prints as the OCR's `Turnan genere` (read
-  // *l'uman genere*?): the incipit would carry the misreading or a guess, so it is held.
-  'ASS:36:285': {
-    opening: 'Mentre Ci accingiamo a restaurare Turnan genere in',
-    reason: 'the noun rule (owner ruling 2026-12-23, "Continue until we have a noun") reaches its noun only past `Turnan`, an OCR misreading (l\'uman?) of the word before *genere*: a reading of the page must settle the text',
-  },
-};
+export const ASS_INCIPIT_HOLDS: Readonly<Record<string, AssIncipitHold>> = {};
 
 /** Two acts of one issuer and date, evidenced as distinct, so an ASS entry may be created beside the registered record. */
 export interface AssDistinctRow {

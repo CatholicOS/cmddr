@@ -1837,16 +1837,16 @@ describe('the whole corpus', () => {
     // Task 9b adds the thirteenth, *Illud est* (ASS 26 (1893) 449, dated under the ring).
     expect(ruled.size).toBe(13);
     // The ASS-born documents (2c-iii PR 2, Task 9) are counted apart: 121 created as briefs, by
-    // their heading (Brevia) or by #66's evidence, 30 of Pius IX, 54 of Leo XIII, 37 of Pius X (35 since the noun rule, below).
+    // their heading (Brevia) or by #66's evidence, 30 of Pius IX, 54 of Leo XIII, 37 of Pius X (36 since the run-on rule, below).
     // Task 9b: 110 -> 121, eight acts it releases (existit-ut, universi-dominici, apostolici-nostri,
     // apostolatus-officium, quod-singulari, pietate-nos, benigne-annuentes, quod-ioannes) and three
     // ASS-born apostolic letters whose readings now carry their ring dateline (gravissimum-supremi,
-    // quamvis-urbs, ecclesiasticis-viris). The noun rule (owner ruling 2026-12-23): 121 -> 119, two
-    // briefs of Pius X held incipit-suspect (ASS 36 (1903) 285, *Mentre Ci*, whose noun lies past an
-    // OCR misreading; ASS 40 (1906) 325, *Salvator ac D. N. I. Christus*, cut at the abbreviation).
+    // quamvis-urbs, ecclesiasticis-viris). The run-on rule (owner ruling 2026-12-23, AAS precedent):
+    // 121 -> 120, Pius X's brief *Salvator ac D. N. I. Christus* (ASS 40 (1906) 325) held
+    // incipit-suspect, its run-on after *ac* reaching the abbreviation *D.*
     const brevis = everything.filter((d) => d.characteristics?.includes('in-forma-brevis'));
     const assBorn = brevis.filter((d) => isAssShelf(d.source?.shelf));
-    expect(assBorn).toHaveLength(119);
+    expect(assBorn).toHaveLength(120);
     expect(assBorn.every((d) => d.genre === 'apostolic-letter')).toBe(true);
     const registered = brevis.filter((d) => !isAssShelf(d.source?.shelf));
     expect(registered.filter((d) => !ruled.has(d.id))).toHaveLength(36);
@@ -4194,10 +4194,9 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     const shelf = everything.filter((d) => !isActaShelf(d.source?.shelf));
     const creation = createFromActa(matchActa(entries, shelf), shelf);
     // The ids the harvest wrote are those of the created records, after the collision pass
-    // (the two *Oblatis Nobis precibus* of 1902 in the full-date form; the two *Cum sicut* of 1903
-    // were so until the noun rule, owner ruling 2026-12-23, ran them on to different nouns).
+    // (the two *Oblatis Nobis* of 1902 and the two *Cum sicut* of 1903 in the full-date form).
     expect(assBorn.map((d) => overrideKey(d.acta!)).sort()).toEqual(creation.created.map((c) => overrideKey(c.entry)).sort());
-    expect(assBorn).toHaveLength(166);
+    expect(assBorn).toHaveLength(167);
     // Until 2c-iii every unmatched ASS entry was held `series-not-created`, and the count was
     // the era's gap. Its history, kept for the reader of the reports:
     // 24: the harvest's `series-not-created 24` on 2026-09-25 -- every unmatched entry of the
@@ -4244,9 +4243,8 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // possible identity by its ASS_DISTINCT row), and 2 stay held: ASS 37 (1904) 369, whose opening
     // prints the abbreviation 'S. Alphonsus', and ASS 36 (1903) 347, the Latin version of an Italian
     // brief whose two texts are dated 7 and 8 December 1903.
-    // The noun rule (owner ruling 2026-12-23): 168 -> 166 created, two more held incipit-suspect,
-    // ASS 36 (1903) 285 (ASS_INCIPIT_HOLDS: *Mentre Ci accingiamo a restaurare*, whose noun follows
-    // the OCR's `Turnan`) and ASS 40 (1906) 325 (the guard: *Salvator ac D*, a one-letter word).
+    // The run-on rule (owner ruling 2026-12-23, AAS precedent): 168 -> 167 created, ASS 40 (1906)
+    // 325 held incipit-suspect by the guard (*Salvator ac D*, the abbreviation *D.*).
     const reasons = new Map<string, number>();
     for (const h of creation.held) reasons.set(h.reason, (reasons.get(h.reason) ?? 0) + 1);
     // class-mismatch: a same-date record of another class carries the incipit (the join's
@@ -4258,9 +4256,9 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // 206, the Latin text of *Dall'alto dell'Apostolico Seggio*, among the eleven); date-suspect:
     // ASS 4 (1868) 675, dated 1859 under *Pontificatus Nostri anno vicesimo tertio* (fix round 2).
     expect(Object.fromEntries([...reasons].sort())).toEqual({
-      'class-mismatch': 25, 'date-suspect': 1, 'id-collision': 2, 'incipit-suspect': 3, 'page-shared': 2, 'possible-identity': 1, reprint: 2, 'same-incipit-elsewhere': 14,
+      'class-mismatch': 25, 'date-suspect': 1, 'id-collision': 2, 'incipit-suspect': 2, 'page-shared': 2, 'possible-identity': 1, reprint: 2, 'same-incipit-elsewhere': 14,
     });
-    expect(creation.held).toHaveLength(50);
+    expect(creation.held).toHaveLength(49);
   });
 
   it('pins the scan and the summa check per volume as the era report §2 says', () => {
@@ -4461,7 +4459,7 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     const piusBorn = assBorn.filter((d) => d.issuerId === 'rp:pius-ix');
     expect(piusBorn.filter((d) => d.date > '1878-02-07')).toEqual([]);
     expect(piusBorn.filter((d) => d.date.startsWith('1869')).map((d) => d.id).sort())
-      .toEqual(['mag:pius-ix/non-levi-1869', 'mag:pius-ix/per-ephemerides-1869', 'mag:pius-ix/quod-in-maximis-nostris-acerbissimisque-curis-1869', 'mag:pius-ix/quum-in-litteris-1869', 'mag:pius-ix/supremi-apostolatus-1869']);
+      .toEqual(['mag:pius-ix/non-levi-1869', 'mag:pius-ix/per-ephemerides-1869', 'mag:pius-ix/quod-in-maximis-1869', 'mag:pius-ix/quum-in-litteris-1869', 'mag:pius-ix/supremi-apostolatus-1869']);
     // 3. Leo XIII was elected on 20 February 1878, and ASS 11 prints both pontificates' months
     //    (in the event, only his: every entry the scanner read there is his). A reference of
     //    his out of ASS 11 dated before the election would be an act attributed to the wrong

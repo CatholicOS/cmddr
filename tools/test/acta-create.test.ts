@@ -494,12 +494,8 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
   it('creates a Pius IX brief with no shelf behind it: no shelf gate, though his page is flat (shelves: [])', () => {
     const r = run([ass({})], []);
     expect(r.held).toEqual([]);
-    // The noun rule (owner ruling 2026-12-23) carries the cut past *sicut* to the first word that
-    // is not a function word; at a real entry whose word there is a verb, an ASS_INCIPITS row
-    // carries it on to the noun (ASS:36:16, *Cum sicuti accepimus in ecclesia*). This synthetic
-    // page has none, so the cut stops at *accepimus*.
     expect(r.created.map((c) => c.record)).toEqual([{
-      id: 'mag:pius-ix/cum-sicut-accepimus-1874',
+      id: 'mag:pius-ix/cum-sicut-1874',
       title: 'Breve quo indulgentiae conceduntur',
       idStatus: 'minted',
       genre: 'apostolic-letter',
@@ -507,7 +503,7 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
       issuerType: 'pope',
       date: '1874-05-12',
       source: { url: 'https://www.vatican.va/archive/ass/documents/ASS-08-1874-75-ocr.pdf', shelf: 'ass/1874', retrieved: '2026-09-12' },
-      incipit: 'Cum sicut accepimus',
+      incipit: 'Cum sicut',
       characteristics: ['in-forma-brevis'],
       sourceGenreLabel: 'Brevia',
       acta: { series: 'ASS', volume: 8, year: 1874, page: 100 },
@@ -610,15 +606,15 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     expect(r.held).toEqual([]);
     const records = r.created.map((c) => c.record);
     resolveIncipitCollisions(records);
-    expect(records.map((d) => d.id)).toEqual(['mag:leo-xiii/oblatis-nobis-precibus-1902-06-10', 'mag:leo-xiii/oblatis-nobis-precibus-1902-06-17']);
+    expect(records.map((d) => d.id)).toEqual(['mag:leo-xiii/oblatis-nobis-1902-06-10', 'mag:leo-xiii/oblatis-nobis-1902-06-17']);
   });
 
   it('holds, rather than re-mints a shelf id, an entry whose slug and year an existing record of the issuer carries', () => {
     // A shelf record with no incipit whose minted id comes from its title (the collision pass keys on `incipit ?? title`).
-    const shelf = doc({ id: 'mag:leo-xiii/oblatis-nobis-precibus-1902', title: 'Oblatis Nobis precibus', issuerId: 'rp:leo-xiii', genre: 'letter', date: '1902-01-15' });
+    const shelf = doc({ id: 'mag:leo-xiii/oblatis-nobis-1902', title: 'Oblatis Nobis', issuerId: 'rp:leo-xiii', genre: 'letter', date: '1902-01-15' });
     const r = run([ass({ volume: 35, year: 1902, page: 39, pope: 'Leo XIII', date: '1902-06-10', opening: 'Oblatis Nobis precibus' })], [shelf]);
     expect(r.created).toEqual([]);
-    expect(r.held).toMatchObject([{ reason: 'id-collision', candidates: [{ id: 'mag:leo-xiii/oblatis-nobis-precibus-1902' }] }]);
+    expect(r.held).toMatchObject([{ reason: 'id-collision', candidates: [{ id: 'mag:leo-xiii/oblatis-nobis-1902' }] }]);
   });
 
   it('makes a LITTERAE entry with brief evidence (#66 ruling 1, nomine) an apostolic letter in forma brevis', () => {
@@ -703,8 +699,8 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
       expect(assIncipitSuspect("Le moment", 'Le moment est venu')).toBeNull();
       expect(assIncipitSuspect("Nous n'avons", "Nous n'avons pas")).toBeNull();
     });
-    it('ASS_INCIPIT_HOLDS holds one row, the noun rule\'s ASS:36:285; Task 9b replaced its two earlier rows (ASS:2:181, ASS:11:99) by readings of the store', () => {
-      expect(Object.keys(ASS_INCIPIT_HOLDS)).toEqual(['ASS:36:285']);
+    it('ASS_INCIPIT_HOLDS is empty: Task 9b replaced its two rows (ASS:2:181, ASS:11:99) by readings of the store', () => {
+      expect(ASS_INCIPIT_HOLDS).toEqual({});
       for (const key of ['ASS:2:181', 'ASS:11:99']) expect(key in ASS_READINGS, key).toBe(true);
     });
   });
@@ -743,10 +739,10 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
   // The guard reads an entry's incipit only as a PREFIX of a record's opening. The other
   // direction (the entry's two words as the start of a record's LONGER incipit, same issuer)
   // is not guarded, so these pairs are pinned with the verdict read in the store: all distinct
-  // acts, of other dates. A new pair fails here until someone reads it and adds it. The noun rule
-  // (owner ruling 2026-12-23) took five of the seven read pairs out: *quae-in*, *in-hac*, *opus-a*
-  // and *quae-de* now run on to their nouns, which the longer incipits do not share.
-  it('the ASS-born incipits that begin a longer incipit of the same issuer are the two read pairs, both distinct acts', () => {
+  // acts, of other dates. A new pair fails here until someone reads it and adds it. The
+  // run-on rule (owner ruling 2026-12-23, AAS precedent) took four of the seven read pairs out:
+  // *quae-in*, *opus-a* and *quae-de* now take their third word, which the longer incipits do not share.
+  it('the ASS-born incipits that begin a longer incipit of the same issuer are the three read pairs, all distinct acts', () => {
     const slug = (id: string) => id.split('/')[1]!.replace(/-\d{4}(-\d\d-\d\d)?$/, '');
     const pairs: string[] = [];
     for (const d of born) {
@@ -756,6 +752,7 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
     }
     expect(pairs.sort()).toEqual([
       'mag:leo-xiii/cum-multa-1885 ~ mag:leo-xiii/cum-multa-sint-1882',
+      'mag:pius-x/in-hac-1907 ~ mag:pius-x/in-hac-beatissimi-petri-1910',
       'mag:pius-x/per-similes-1906 ~ mag:pius-x/per-similes-litteras-1913',
     ]);
     // The verdict, distinct: no pair shares a date.
@@ -849,8 +846,8 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
     const by = new Map<string, string[]>();
     for (const d of born) by.set(`${d.issuerId}|${d.date}`, [...(by.get(`${d.issuerId}|${d.date}`) ?? []), d.id]);
     expect([...by.values()].filter((g) => g.length > 1).map((g) => g.sort().join(' + ')).sort()).toEqual([
-      'mag:leo-xiii/admotae-nobis-preces-1903 + mag:leo-xiii/cum-sicut-accepimus-in-parochiali-ecclesia-1903',
-      'mag:leo-xiii/oblatis-nobis-precibus-1902-03-13 + mag:leo-xiii/supplices-ad-nos-adhibuit-preces-1902',
+      'mag:leo-xiii/admotae-nobis-1903 + mag:leo-xiii/cum-sicut-1903-02-16',
+      'mag:leo-xiii/oblatis-nobis-1902-03-13 + mag:leo-xiii/supplices-ad-nos-1902',
       'mag:pius-ix/ad-augendam-1866 + mag:pius-ix/quamvis-urbs-1866',
       'mag:pius-ix/inclytum-patriarcham-1871 + mag:pius-ix/qui-ecclesiae-1871',
       'mag:pius-x/de-fortissimis-1904 + mag:pius-x/euge-serve-1904',
@@ -916,10 +913,10 @@ describe('Task 9b: the curated rows that release the held ASS acts', () => {
   });
 
   it('mints the fourteen acts the rows release, and joins the four the shelf holds', () => {
-    for (const id of ['mag:pius-ix/existit-ut-nuper-nobis-exponendum-curavit-dilectus-filius-1866', 'mag:pius-ix/universi-dominici-1866', 'mag:pius-ix/apostolici-nostri-1868', 'mag:pius-ix/per-ephemerides-1869',
-      'mag:leo-xiii/in-mezzo-1878', 'mag:leo-xiii/apostolatus-officium-1880', 'mag:leo-xiii/gratulamur-vobis-venerabilis-frater-1880', 'mag:leo-xiii/quod-singulari-1888',
-      'mag:leo-xiii/communis-gratulationis-1894', 'mag:pius-x/pietate-nos-studioque-1903', 'mag:pius-x/fra-le-tante-dimostrazioni-1904', 'mag:pius-x/benigne-annuentes-1904',
-      'mag:pius-x/quod-ioannes-1906', 'mag:pius-x/ut-te-deligeremus-qui-nobis-a-largitionibus-1907']) {
+    for (const id of ['mag:pius-ix/existit-ut-1866', 'mag:pius-ix/universi-dominici-1866', 'mag:pius-ix/apostolici-nostri-1868', 'mag:pius-ix/per-ephemerides-1869',
+      'mag:leo-xiii/in-mezzo-1878', 'mag:leo-xiii/apostolatus-officium-1880', 'mag:leo-xiii/gratulamur-vobis-1880', 'mag:leo-xiii/quod-singulari-1888',
+      'mag:leo-xiii/communis-gratulationis-1894', 'mag:pius-x/pietate-nos-1903', 'mag:pius-x/fra-le-tante-1904', 'mag:pius-x/benigne-annuentes-1904',
+      'mag:pius-x/quod-ioannes-1906', 'mag:pius-x/ut-te-1907']) {
       expect(isAssShelf(byId.get(id)?.source?.shelf), id).toBe(true);
     }
     for (const [id, key] of [['mag:leo-xiii/pastoralis-officii-1891', 'ASS:24:203'], ['mag:leo-xiii/constanti-hungarorum-1893', 'ASS:26:129'],
