@@ -4,9 +4,9 @@ import {
   createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
   assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED,
 } from '../src/acta/create.js';
-import { matchActa, incipitSlug } from '../src/acta/match.js';
+import { matchActa, incipitSlug, POPE_ISSUERS } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
-import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, overrideKey } from '../src/acta/curation.js';
+import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ASS_BRIEF_FORM, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, ASS_READINGS, overrideKey } from '../src/acta/curation.js';
 import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
@@ -537,12 +537,15 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
 
   it('holds an entry beside a same-date registered record of the pope whatever its incipit or genre (fix round 1: one act printed in two languages)', () => {
     // ASS 23 (1890) 193 prints *Dall'alto dell'Apostolico Seggio* and 206 its Latin text, *Ab Apostolici Solii*, both of 15 October 1890.
+    // Since Task 9b an ACTA_REPRINTS row keys the real p. 206 (a reprint, below), so the rule is shown at a page no table names.
     const shelf = doc({ id: 'mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890', issuerId: 'rp:leo-xiii', genre: 'encyclical', date: '1890-10-15', incipit: "Dall'alto dell'Apostolico Seggio" });
     const italian = ass({ volume: 23, year: 1890, page: 193, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: "Dall'alto dell'Apostolico Seggio, ove la Provvidenza" });
-    const latin = ass({ volume: 23, year: 1890, page: 206, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: 'Ab apostolici Solii celsitudine, ubi Nos ad prospiciendum' });
+    const latin = ass({ volume: 23, year: 1890, page: 207, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: 'Ab apostolici Solii celsitudine, ubi Nos ad prospiciendum' });
     const r = run([italian, latin], [shelf]);
     expect(r.created).toEqual([]);
-    expect(r.held).toMatchObject([{ reason: 'possible-identity', entry: { page: 206 }, candidates: [{ id: 'mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890' }] }]);
+    expect(r.held).toMatchObject([{ reason: 'possible-identity', entry: { page: 207 }, candidates: [{ id: 'mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890' }] }]);
+    // The real p. 206 is the later printing of the act (ACTA_REPRINTS 'ASS:23:206', citation of record ASS:23:193).
+    expect(run([italian, { ...latin, page: 206 }], [shelf]).held.map((h) => h.reason)).toEqual(['reprint']);
     // A same-date record of another genre with another incipit holds it just the same.
     expect(run([latin], [{ ...shelf, genre: 'letter', incipit: 'Quod auctoritate' }]).held.map((h) => h.reason)).toEqual(['possible-identity']);
   });
@@ -550,9 +553,9 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
   it('lets an ASS_DISTINCT row, quoting two acts, create an entry beside a same-date record', () => {
     // A record of another class, so the join does not match the entry to it.
     const shelf = doc({ id: 'mag:leo-xiii/quod-auctoritate-1890', issuerId: 'rp:leo-xiii', genre: 'letter', date: '1890-10-15', incipit: 'Quod auctoritate' });
-    const latin = ass({ volume: 23, year: 1890, page: 206, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: 'Ab apostolici Solii celsitudine' });
+    const latin = ass({ volume: 23, year: 1890, page: 207, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: 'Ab apostolici Solii celsitudine' });
     expect(run([latin], [shelf]).held.map((h) => h.reason)).toEqual(['possible-identity']);
-    const table = { 'ASS:23:206': { distinctFrom: ['mag:leo-xiii/quod-auctoritate-1890'], evidence: 'synthetic' } };
+    const table = { 'ASS:23:207': { distinctFrom: ['mag:leo-xiii/quod-auctoritate-1890'], evidence: 'synthetic' } };
     expect(createFromActa(matchActa([latin], [shelf]), [shelf], '2026-09-12', table).created.map((c) => c.record.id)).toEqual(['mag:leo-xiii/ab-apostolici-1890']);
   });
 
@@ -696,8 +699,9 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
       expect(assIncipitSuspect("Le moment", 'Le moment est venu')).toBeNull();
       expect(assIncipitSuspect("Nous n'avons", "Nous n'avons pas")).toBeNull();
     });
-    it('holds every entry ASS_INCIPIT_HOLDS names, quoting the opening the fixture reads', () => {
-      for (const key of ['ASS:2:181', 'ASS:11:99']) expect(key in ASS_INCIPIT_HOLDS, key).toBe(true);
+    it('ASS_INCIPIT_HOLDS is empty: Task 9b replaced its two rows (ASS:2:181, ASS:11:99) by readings of the store', () => {
+      expect(ASS_INCIPIT_HOLDS).toEqual({});
+      for (const key of ['ASS:2:181', 'ASS:11:99']) expect(key in ASS_READINGS, key).toBe(true);
     });
   });
 });
@@ -786,7 +790,9 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
 
   it('pins the ASS-born documents whose dateline closes on a quotation mark: whole acts the early volumes print in guillemets, each under its own heading and salutation', () => {
     expect(born.filter((d) => quotedDateline(entryOf(d).evidence.dateline)).map((d) => overrideKey(d.acta!)).sort())
-      .toEqual(['ASS:3:157', 'ASS:4:118', 'ASS:4:443', 'ASS:6:324', 'ASS:6:481', 'ASS:6:65']);
+      .toEqual(['ASS:3:157', 'ASS:3:322', 'ASS:4:118', 'ASS:4:443', 'ASS:6:324', 'ASS:6:481', 'ASS:6:65']);
+    // ASS:3:322 (Task 9b, *Universi Dominici gregis*, 12 June 1866): the same typography -- the volume
+    // reprints the brief, every line in guillemets, under 'LITTERAE APOSTOLICAE.' and 'PIUS PP. IX.'.
   });
 
   it('pins the ASS-born documents that share an issuer and a date (each pair read as two acts, Task 9 review)', () => {
@@ -809,6 +815,66 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
       expect(d!.genre, key).toBe('apostolic-letter');
       expect(d!.characteristics, key).toEqual(['in-forma-brevis']);
     }
+  });
+});
+
+describe('Task 9b: the curated rows that release the held ASS acts', () => {
+  const everything = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+    .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
+  const shelf = everything.filter((d) => !isActaShelf(d.source?.shelf));
+  const byId = new Map(everything.map((d) => [d.id, d]));
+  /** The readings Task 9b added, and the rows it gave a `dateline` (ring prose read in the store). */
+  const ADDED = ['ASS:3:322', 'ASS:3:380', 'ASS:5:121', 'ASS:11:99', 'ASS:13:337', 'ASS:13:529', 'ASS:21:65', 'ASS:26:129', 'ASS:26:439', 'ASS:26:449'];
+  const DATED = ['ASS:1:578', 'ASS:1:744', 'ASS:2:181', 'ASS:8:375', 'ASS:9:513', 'ASS:9:515', 'ASS:11:289', 'ASS:12:636', 'ASS:13:565',
+    'ASS:15:49', 'ASS:15:54', 'ASS:15:449', 'ASS:25:8', 'ASS:27:58', 'ASS:27:75', 'ASS:29:753', 'ASS:30:282', 'ASS:35:659', 'ASS:35:661',
+    'ASS:37:634', 'ASS:38:133', 'ASS:40:195', 'ASS:40:203', 'ASS:40:325'];
+
+  it('pins the rows: 10 readings added, 24 datelines filled, 6 ASS_DISTINCT, 4 overrides, 1 reprint, 1 brief form', () => {
+    for (const k of [...ADDED, ...DATED]) expect(ASS_READINGS[k], k).toBeDefined();
+    expect(Object.keys(ASS_READINGS)).toHaveLength(102);
+    expect(Object.keys(ASS_DISTINCT).sort()).toEqual(['ASS:36:349', 'ASS:36:578', 'ASS:37:16', 'ASS:39:531', 'ASS:40:193', 'ASS:40:195']);
+    for (const k of ['ASS:24:203', 'ASS:26:129', 'ASS:26:449', 'ASS:36:10']) expect(ACTA_MATCH_OVERRIDES[k], k).toBeDefined();
+    expect(ACTA_REPRINTS['ASS:23:206']).toMatchObject({ kind: 'reissue', citationOf: 'ASS:23:193' });
+    expect(ASS_BRIEF_FORM['ASS:26:449']).toMatchObject({ documentId: 'mag:leo-xiii/illud-est-1894', was: 'letter' });
+  });
+
+  it('every reading Task 9b added or dated states its PDF page and the act\'s own dateline, quoted in its evidence', () => {
+    for (const k of [...ADDED, ...DATED]) {
+      const r = ASS_READINGS[k]!;
+      expect(Number.isInteger(r.pdfPage) && r.pdfPage > 0, k).toBe(true);
+      expect(r.dateline, k).toBeDefined();
+      expect(r.dateline!.length, k).toBeGreaterThan(10);
+    }
+  });
+
+  it('every ASS_DISTINCT row names registered records of the entry\'s own issuer and date, and the entry is created beside them', () => {
+    const { parsed } = loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind === 'ass'));
+    const entries = new Map([...parsed.values()].flatMap((p) => p.entries).map((e) => [overrideKey(e), e]));
+    for (const [key, row] of Object.entries(ASS_DISTINCT)) {
+      const e = entries.get(key);
+      expect(e, key).toBeDefined();
+      expect(row.distinctFrom.length, key).toBeGreaterThan(0);
+      for (const id of row.distinctFrom) {
+        const d = shelf.find((x) => x.id === id);
+        expect(d, `${key} ${id}`).toBeDefined();
+        expect(d!.issuerId, `${key} ${id}`).toBe(POPE_ISSUERS[e!.pope]);
+        expect(d!.date, `${key} ${id}`).toBe(e!.date);
+      }
+    }
+  });
+
+  it('mints the fourteen acts the rows release, and joins the four the shelf holds', () => {
+    for (const id of ['mag:pius-ix/existit-ut-1866', 'mag:pius-ix/universi-dominici-1866', 'mag:pius-ix/apostolici-nostri-1868', 'mag:pius-ix/per-ephemerides-1869',
+      'mag:leo-xiii/in-mezzo-1878', 'mag:leo-xiii/apostolatus-officium-1880', 'mag:leo-xiii/gratulamur-vobis-1880', 'mag:leo-xiii/quod-singulari-1888',
+      'mag:leo-xiii/communis-gratulationis-1894', 'mag:pius-x/pietate-nos-1903', 'mag:pius-x/fra-le-1904', 'mag:pius-x/benigne-annuentes-1904',
+      'mag:pius-x/quod-ioannes-1906', 'mag:pius-x/ut-te-1907']) {
+      expect(isAssShelf(byId.get(id)?.source?.shelf), id).toBe(true);
+    }
+    for (const [id, key] of [['mag:leo-xiii/pastoralis-officii-1891', 'ASS:24:203'], ['mag:leo-xiii/constanti-hungarorum-1893', 'ASS:26:129'],
+      ['mag:leo-xiii/illud-est-1894', 'ASS:26:449'], ['mag:leo-xiii/praestans-fidei-1903', 'ASS:36:10']] as const) {
+      expect(overrideKey(byId.get(id)!.acta!), id).toBe(key);
+    }
+    expect(byId.get('mag:leo-xiii/illud-est-1894')).toMatchObject({ genre: 'apostolic-letter', characteristics: ['in-forma-brevis'] });
   });
 });
 

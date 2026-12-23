@@ -904,6 +904,31 @@
     "sourceGenreLabel": "Epistola"
   },
   {
+    "id": "mag:pius-ix/existit-ut-1866",
+    "title": "PIA ARCHISODALITAS SUB TITULO B. V. M. IN COELUM ASSUMPTAE AD ANIMAS PURGATORIO IGNE DETENTAS IUVANDAS IN ECCLESIA S. MARIAE IN MONTERONE ALMAE URBIS CANONICE ERECTA.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1866-01-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-02-1867-ocr.pdf",
+      "shelf": "ass/1867",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Existit ut",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 2,
+      "year": 1867,
+      "page": 181
+    }
+  },
+  {
     "id": "mag:pius-ix/gravissimum-supremi-1866",
     "title": "Litterae Apostolicae in forma Brevis quibus Romanae ephemeridi cui titulus La Civiltà Cattolica perennitati et perpetuitati consulitur (the editor's preface, p. 577).",
     "idStatus": "minted",
@@ -917,6 +942,9 @@
       "retrieved": "2026-09-21"
     },
     "incipit": "Gravissimum supremi",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",
@@ -986,12 +1014,40 @@
       "retrieved": "2026-09-21"
     },
     "incipit": "Quamvis Urbs",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",
       "volume": 1,
       "year": 1865,
       "page": 744
+    }
+  },
+  {
+    "id": "mag:pius-ix/universi-dominici-1866",
+    "title": "Universi Dominici gregis cura Nobis utpote Beatissimi Petri",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1866-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-03-1867-ocr.pdf",
+      "shelf": "ass/1867",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Universi Dominici",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 3,
+      "year": 1867,
+      "page": 322
     }
   },
   {
@@ -1085,6 +1141,31 @@
       "in-forma-brevis"
     ],
     "sourceGenreLabel": "Breve"
+  },
+  {
+    "id": "mag:pius-ix/apostolici-nostri-1868",
+    "title": "QUIBUS CARDINALIS HIERONYMUS D'ANDREA AD INSIGNIA ET PRIVILEGIA CARDINALITIAE DIGNITATIS RESTITUITUR.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1868-01-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-03-1867-ocr.pdf",
+      "shelf": "ass/1867",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Apostolici Nostri",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 3,
+      "year": 1867,
+      "page": 380
+    }
   },
   {
     "id": "mag:pius-ix/aeterni-patris-1868",
@@ -1253,6 +1334,28 @@
       "volume": 4,
       "year": 1868,
       "page": 552
+    }
+  },
+  {
+    "id": "mag:pius-ix/per-ephemerides-1869",
+    "title": "SANCTISSIMI PATRIS AD ARCHIEPISCOPUM WESTMONASTERIENSEM",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1869-09-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-05-1869-70-ocr.pdf",
+      "shelf": "ass/1869",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Per ephemerides",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 5,
+      "year": 1869,
+      "page": 121
     }
   },
   {
@@ -1902,6 +2005,9 @@
       "retrieved": "2026-09-22"
     },
     "incipit": "Ecclesiasticis viris",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "Litterae Apostolicae",
     "acta": {
       "series": "ASS",

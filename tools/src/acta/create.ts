@@ -62,7 +62,7 @@ export const isActaShelf = (shelf: string | null | undefined): shelf is string =
   isAasShelf(shelf) || isAssShelf(shelf);
 
 /** The Brevia row's measurement (ASS-born documents, Task 9, 2026-12-23, over the 41 ASS volumes). */
-const BRIEFS_NOTE = '127 ASS entries 1865-1908: 12 matched to a shelf record, 90 created, 25 held by the guards; no AAS index prints the heading';
+const BRIEFS_NOTE = '127 ASS entries 1865-1908: 13 matched to a shelf record, 94 created, 20 held by the guards; no AAS index prints the heading';
 
 /**
  * The categories created from the *Acta*, each with the vatican.va shelf(s) that harvest

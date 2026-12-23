@@ -42,6 +42,28 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
+    "id": "mag:leo-xiii/in-mezzo-1878",
+    "title": "DI SUA SANTITÀ PAPA LEONE XIII Al Sig. Card. MONACO LA VALLETTA VICARIO GENERALE DI ROMA.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1878-06-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-11-1878-ocr.pdf",
+      "shelf": "ass/1878",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "In mezzo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 11,
+      "year": 1878,
+      "page": 99
+    }
+  },
+  {
     "id": "mag:leo-xiii/da-grave-sventura-1878",
     "title": "Da grave sventura",
     "idStatus": "minted",
@@ -570,6 +592,53 @@
     },
     "incipit": "Grande Munus",
     "sourceGenreLabel": "encyclicals"
+  },
+  {
+    "id": "mag:leo-xiii/apostolatus-officium-1880",
+    "title": "SSmi D. N. LEONIS XIII quibus Isidorus Iosephus De Roussaux nominatur Episcopus Tornacensis.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1880-11-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-13-1880-ocr.pdf",
+      "shelf": "ass/1880",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Apostolatus officium",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 13,
+      "year": 1880,
+      "page": 337
+    }
+  },
+  {
+    "id": "mag:leo-xiii/gratulamur-vobis-1880",
+    "title": "SSmi D. N. Leonis XIII ad Episcopum Pineroli; quibus gaudet quod adhaereat doctrinis Angelici Doctoris, aliis posthabitis.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1880-11-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-13-1880-ocr.pdf",
+      "shelf": "ass/1880",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Gratulamur vobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 13,
+      "year": 1880,
+      "page": 529
+    }
   },
   {
     "id": "mag:leo-xiii/sancta-dei-civitas-1880",
@@ -2169,6 +2238,31 @@
     "sourceGenreLabel": "encyclicals"
   },
   {
+    "id": "mag:leo-xiii/quod-singulari-1888",
+    "title": "SSmi D. N. Leonis XIII, quibus iubetur conflari insigne habens formam crucis in memoria quinquagesimi anni sui sacerdotii.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1888-07-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-21-1888-ocr.pdf",
+      "shelf": "ass/1888",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quod singulari",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 21,
+      "year": 1888,
+      "page": 65
+    }
+  },
+  {
     "id": "mag:leo-xiii/paterna-caritas-1888",
     "title": "Paterna Caritas",
     "idStatus": "minted",
@@ -3353,7 +3447,13 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Pastoralis officii",
-    "sourceGenreLabel": "encyclicals"
+    "sourceGenreLabel": "encyclicals",
+    "acta": {
+      "series": "ASS",
+      "volume": 24,
+      "year": 1891,
+      "page": 203
+    }
   },
   {
     "id": "mag:leo-xiii/grande-est-1891",
@@ -4117,7 +4217,13 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Constanti Hungarorum",
-    "sourceGenreLabel": "encyclicals"
+    "sourceGenreLabel": "encyclicals",
+    "acta": {
+      "series": "ASS",
+      "volume": 26,
+      "year": 1893,
+      "page": 129
+    }
   },
   {
     "id": "mag:leo-xiii/laetitiae-sanctae-1893",
@@ -4220,6 +4326,28 @@
     }
   },
   {
+    "id": "mag:leo-xiii/communis-gratulationis-1894",
+    "title": "SSmi D. N. Leonis XIII ad Episcopum Recinetensem et Lauretanum de celebranda memoria saeculi sexti expleti, ex quo illa Dioecesis nobilitatur alma Domo B. M. V.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1894-01-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-26-1893-94-ocr.pdf",
+      "shelf": "ass/1893",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Communis gratulationis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "ASS",
+      "volume": 26,
+      "year": 1893,
+      "page": 439
+    }
+  },
+  {
     "id": "mag:leo-xiii/sullo-scorcio-1894",
     "title": "Sullo scorcio",
     "idStatus": "minted",
@@ -4242,7 +4370,7 @@
     "id": "mag:leo-xiii/illud-est-1894",
     "title": "Illud est",
     "idStatus": "minted",
-    "genre": "letter",
+    "genre": "apostolic-letter",
     "issuerId": "rp:leo-xiii",
     "issuerType": "pope",
     "date": "1894-01-29",
@@ -4255,7 +4383,16 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Illud est",
-    "sourceGenreLabel": "letters"
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "letters",
+    "acta": {
+      "series": "ASS",
+      "volume": 26,
+      "year": 1893,
+      "page": 449
+    }
   },
   {
     "id": "mag:leo-xiii/non-levis-1894",
@@ -8015,7 +8152,13 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Praestans fidei",
-    "sourceGenreLabel": "letters"
+    "sourceGenreLabel": "letters",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 10
+    }
   },
   {
     "id": "mag:leo-xiii/nobis-quidem-1903",
