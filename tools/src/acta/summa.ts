@@ -257,7 +257,7 @@ export function splitColumns(page: string): string[] {
  * a genuine digit within its first four characters, so a short Latin word made entirely of
  * OCR-digit-letters (`iis`, `sis`) never reads as a page and closes a row.
  */
-const ROW_END_RE = /^(.*?)(?:\s*(?:pag\.|»|>|\*|·|\.+|\s))\s*(?=[\dOoiIlSsgB]{0,3}\d)([\dOoiIlSsgB][\dOoiIlSsgB]{0,3}(?:\s\d{1,2})?)(?:\s+et\s+(\d[\dOoiIlSsgB]{0,3}))?\s*\.?\s*$/;
+export const ROW_END_RE = /^(.*?)(?:\s*(?:pag\.|»|>|\*|·|\.+|\s))\s*(?=[\dOoiIlSsgB]{0,3}\d)([\dOoiIlSsgB][\dOoiIlSsgB]{0,3}(?:\s\d{1,2})?)(?:\s+et\s+(\d[\dOoiIlSsgB]{0,3}))?\s*\.?\s*$/;
 
 /**
  * The rows of the papal part: from the papal heading (or the summa's first line, when the
