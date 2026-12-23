@@ -328,22 +328,22 @@ describe('loadActaIndexes with an ASS source (ass volumes spec §5)', () => {
     expect(disclosing[0]![1].evidence).toContain('the act was read at PDF p. 625');
     // The structured field is what the check holds every row to: any row read at a PDF page other
     // than its key page carries `pdfPage`, and its evidence names that page in the words above.
+    // Every row states its PDF page (a required field, verified on 2026-12-23 by locating each row's
+    // opening in the store text: 89 sit on the PDF page of their key, ASS:8:623 on PDF 625).
     for (const [key, r] of Object.entries(ASS_READINGS)) {
       const printed = Number(key.split(':')[2]);
-      if (r.pdfPage === undefined) {
-        expect(r.evidence, key).not.toMatch(/the act was read at PDF p\. \d+/);
-        continue;
-      }
-      expect(r.pdfPage, key).not.toBe(printed);
-      expect(r.evidence, key).toContain(`the act was read at PDF p. ${r.pdfPage}`);
+      expect(Number.isInteger(r.pdfPage) && r.pdfPage > 0, key).toBe(true);
+      if (r.pdfPage === printed) expect(r.evidence, key).not.toMatch(/the act was read at PDF p\. \d+/);
+      else expect(r.evidence, key).toContain(`the act was read at PDF p. ${r.pdfPage}`);
     }
+    expect(Object.entries(ASS_READINGS).filter(([k, r]) => r.pdfPage !== Number(k.split(':')[2])).map(([k]) => k)).toEqual(['ASS:8:623']);
     // And that row alone may not be checked against its own running head, which is the artifact:
     // PDF 623 prints `623` where the leaf is the volume's 625, so its evidence argues from reading
     // order instead. All 57 keys were verified against the store on 2026-09-27 (see the table's
     // doc comment); a new row of this shape must be added here deliberately.
     expect(disclosing[0]![1].evidence).toMatch(/reading order/i);
   });
-  const reading = { pope: 'Leo XIII', category: 'LITTERAE', date: '1900-01-01', opening: 'a b c', description: 'd', evidence: 'e' };
+  const reading = { pope: 'Leo XIII', category: 'LITTERAE', date: '1900-01-01', opening: 'a b c', description: 'd', evidence: 'e', pdfPage: 1 };
   const row = { description: 'Litterae', page: 3, raw: 'Litterae 3' };
   it('rejects a reading that answers no finding', () => {
     // A summa with a row, so the scan is not the empty one every reading answers (ASS 1).
