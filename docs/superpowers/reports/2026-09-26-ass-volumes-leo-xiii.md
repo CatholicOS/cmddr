@@ -738,4 +738,4 @@ A year with no record is a year no reading can reach: the join writes a referenc
 
 ## 7. Corpus
 
-Documents: 8724; carrying a reference into ASS 13–35: 132; carrying any ASS reference: 296; shelf documents dated 1880–1903: 266.
+Documents: 8723; carrying a reference into ASS 13–35: 132; carrying any ASS reference: 296; shelf documents dated 1880–1903: 266.

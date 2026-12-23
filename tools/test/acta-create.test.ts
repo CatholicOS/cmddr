@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import {
   createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
-  assIncipitSuspect, CREATED_CATEGORIES, NOT_CREATED,
+  assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED,
 } from '../src/acta/create.js';
 import { matchActa, incipitSlug } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
@@ -547,6 +547,54 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     expect(run([latin], [{ ...shelf, genre: 'letter', incipit: 'Quod auctoritate' }]).held.map((h) => h.reason)).toEqual(['possible-identity']);
   });
 
+  it('lets an ASS_DISTINCT row, quoting two acts, create an entry beside a same-date record', () => {
+    // A record of another class, so the join does not match the entry to it.
+    const shelf = doc({ id: 'mag:leo-xiii/quod-auctoritate-1890', issuerId: 'rp:leo-xiii', genre: 'letter', date: '1890-10-15', incipit: 'Quod auctoritate' });
+    const latin = ass({ volume: 23, year: 1890, page: 206, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: 'Ab apostolici Solii celsitudine' });
+    expect(run([latin], [shelf]).held.map((h) => h.reason)).toEqual(['possible-identity']);
+    const table = { 'ASS:23:206': { distinctFrom: ['mag:leo-xiii/quod-auctoritate-1890'], evidence: 'synthetic' } };
+    expect(createFromActa(matchActa([latin], [shelf]), [shelf], '2026-09-12', table).created.map((c) => c.record.id)).toEqual(['mag:leo-xiii/ab-apostolici-1890']);
+  });
+
+  it('holds an entry whose date falls outside the pontifical year its own dateline names (date-suspect; ASS 4 (1868) 675)', () => {
+    const e = ass({
+      volume: 4, year: 1868, page: 675, date: '1859-06-11', opening: 'Iam alias ab hac Sancta Sede indulgentias plenarias',
+      evidence: { dateline: 'um. Datum Romae apud S. Petrum sub annulo Piscatoris die xi. Iunii MDCCCLIX. Pontificatus Nostri anno vicesimo tertio. »' },
+    });
+    const r = run([e], []);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => h.reason)).toEqual(['date-suspect']);
+    // The same dateline dated within the 23rd year (16 June 1868 to 21 June 1869) is created.
+    expect(run([{ ...e, date: '1869-06-11' }], []).created.map((c) => c.record.id)).toEqual(['mag:pius-ix/iam-alias-1869']);
+  });
+
+  it('reads the pontifical year as the datelines spell it, and admits either the election or the coronation as its start', () => {
+    expect(pontificalYear('Pontificatus Nostri anno vicesimo tertio. »')).toBe(23);
+    expect(pontificalYear('Pontificatus Nostri anno decimo» septimo.')).toBe(17);
+    expect(pontificalYear('Pontificatus Nostri Anno Decimoctavo.')).toBe(18);
+    expect(pontificalYear('Pontificatus Nostri vicesimoctavo.')).toBe(28);
+    expect(pontificalYear('pontificatus Nostri sextodecimo.')).toBe(16);
+    expect(pontificalYear('Pontificatus Nostri xvi.')).toBe(16);
+    expect(pontificalYear('Pontificatus Nostri An. XXIII. »')).toBe(23);
+    expect(pontificalYear('Pontificatus nostri anno decimoséptimo.')).toBe(17);
+    expect(pontificalYear('Pontificatus Nostri anni vicesimoquinto.')).toBe(25);
+    expect(pontificalYear('Dato a Roma presso S. Pietro, il 28 Luglio 1906, anno terzo del Nostro Pontificato.')).toBeNull();
+    // Leo XIII: 24 February 1880 is *anno tertio* (from the election), 1 March 1898 *anno vigesimo* (from the coronation).
+    const third = pontificalYearRange('rp:leo-xiii', 3)!;
+    expect('1880-02-24' >= third.from && '1880-02-24' < third.before).toBe(true);
+    const twentieth = pontificalYearRange('rp:leo-xiii', 20)!;
+    expect('1898-03-01' >= twentieth.from && '1898-03-01' < twentieth.before).toBe(true);
+  });
+
+  it('holds an ASS entry whose slug and year an AAS-born record of the same run takes, so the collision pass re-mints neither', () => {
+    const aas = entry({ pope: 'Pius X', category: 'LITTERAE APOSTOLICAE', incipit: 'Christiani nominis', date: '1908-11-30', year: 1909, volume: 1, page: 9 });
+    const e = ass({ volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-01-22', opening: 'Christiani nominis dum nullo quidem tempore' });
+    const r = run([aas, e], []);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-x/christiani-nominis-1908']);
+    expect(r.created[0]!.entry.series).toBe('AAS');
+    expect(r.held).toMatchObject([{ reason: 'id-collision', entry: { series: 'ASS', page: 5 } }]);
+  });
+
   it('creates two entries of one year with one slug, and the collision pass gives both the full-date form', () => {
     const r = run([
       ass({ volume: 35, year: 1902, page: 39, pope: 'Leo XIII', date: '1902-06-10', opening: 'Oblatis Nobis precibus annuentes a dilecto filio Petro' }),
@@ -724,6 +772,34 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
       expect(e!.opening.startsWith(row.opening) || row.opening.startsWith(e!.opening), key).toBe(true);
       expect(born.some((d) => overrideKey(d.acta!) === key), key).toBe(false);
     }
+  });
+
+  it('creates no ASS-born document dated outside the pontifical year its dateline names; ASS 4 (1868) 675 is held', () => {
+    for (const d of born) {
+      const dl = entryOf(d).evidence.dateline;
+      const y = dl === null ? null : pontificalYear(dl);
+      const rg = y === null ? null : pontificalYearRange(d.issuerId, y);
+      if (rg !== null) expect(d.date >= rg.from && d.date < rg.before, `${d.id} ${d.date} vs year ${y}`).toBe(true);
+    }
+    expect(born.filter((d) => overrideKey(d.acta!) === 'ASS:4:675')).toEqual([]);
+  });
+
+  it('pins the ASS-born documents whose dateline closes on a quotation mark: whole acts the early volumes print in guillemets, each under its own heading and salutation', () => {
+    expect(born.filter((d) => quotedDateline(entryOf(d).evidence.dateline)).map((d) => overrideKey(d.acta!)).sort())
+      .toEqual(['ASS:3:157', 'ASS:4:118', 'ASS:4:443', 'ASS:6:324', 'ASS:6:481', 'ASS:6:65']);
+  });
+
+  it('pins the ASS-born documents that share an issuer and a date (each pair read as two acts, Task 9 review)', () => {
+    const by = new Map<string, string[]>();
+    for (const d of born) by.set(`${d.issuerId}|${d.date}`, [...(by.get(`${d.issuerId}|${d.date}`) ?? []), d.id]);
+    expect([...by.values()].filter((g) => g.length > 1).map((g) => g.sort().join(' + ')).sort()).toEqual([
+      'mag:leo-xiii/admotae-nobis-1903 + mag:leo-xiii/cum-sicut-1903-02-16',
+      'mag:leo-xiii/oblatis-nobis-1902-03-13 + mag:leo-xiii/supplices-ad-1902',
+      'mag:pius-ix/ad-augendam-1866 + mag:pius-ix/quamvis-urbs-1866',
+      'mag:pius-ix/inclytum-patriarcham-1871 + mag:pius-ix/qui-ecclesiae-1871',
+      'mag:pius-x/de-fortissimis-1904 + mag:pius-x/euge-serve-1904',
+      'mag:pius-x/piam-archisodalitatem-1903 + mag:pius-x/valde-gratum-1903',
+    ]);
   });
 
   it('creates ASS 8 (1874) 622 and 623 as apostolic letters in forma brevis (#66)', () => {

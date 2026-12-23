@@ -484,31 +484,6 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:pius-ix/iam-alias-1859",
-    "title": "INDULGENTIAE IMPERTITAE RECITANTIBUS PIAM PRECATIONEM INFRASCRIPTAM PRO GRAECIS SCHISMATICIS",
-    "idStatus": "minted",
-    "genre": "apostolic-letter",
-    "issuerId": "rp:pius-ix",
-    "issuerType": "pope",
-    "date": "1859-06-11",
-    "source": {
-      "url": "https://www.vatican.va/archive/ass/documents/ASS-04-1868-ocr.pdf",
-      "shelf": "ass/1868",
-      "retrieved": "2026-09-22"
-    },
-    "incipit": "Iam alias",
-    "characteristics": [
-      "in-forma-brevis"
-    ],
-    "sourceGenreLabel": "Brevia",
-    "acta": {
-      "series": "ASS",
-      "volume": 4,
-      "year": 1868,
-      "page": 675
-    }
-  },
-  {
     "id": "mag:pius-ix/qui-nuper-1859",
     "title": "Qui nuper",
     "idStatus": "minted",

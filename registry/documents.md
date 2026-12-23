@@ -7,7 +7,7 @@ for a document in an annual series (`series.id` and `series.year`; the occasion 
 signed). The issuer segment is always the local part of `issuerId`, so conciliar documents namespace under
 their council and record the promulgating pope separately. See the design specs for the minting rules.
 
-**8724 documents**, of which 754 carry a provisional identifier — the source prints no incipit for them, so their id is genre-and-date based and may be re-minted.
+**8723 documents**, of which 754 carry a provisional identifier — the source prints no incipit for them, so their id is genre-and-date based and may be re-minted.
 
 Every document appears in both views below; neither is a subset of the other.
 
@@ -16,7 +16,7 @@ Every document appears in both views below; neither is a subset of the other.
 | Issuer | Documents | Dates | Shelves harvested |
 | --- | --- | --- | --- |
 | [`rp:benedictus-xiv`](documents/by-issuer/benedictus-xiv.md) | 43 | 1740-12-03 – 1757-08-02 | whole-pontificate index |
-| [`rp:pius-ix`](documents/by-issuer/pius-ix.md) | 113 | 1846-07-16 – 1877-11-16 | whole-pontificate index; ASS volumes 1865–1877 (38 ASS-only) |
+| [`rp:pius-ix`](documents/by-issuer/pius-ix.md) | 112 | 1846-07-16 – 1877-11-16 | whole-pontificate index; ASS volumes 1865–1877 (37 ASS-only) |
 | [`oec:vatican-i`](documents/by-issuer/vatican-i.md) | 2 | 1870-04-24 – 1870-07-18 | — (conciliar) |
 | [`rp:leo-xiii`](documents/by-issuer/leo-xiii.md) | 339 | 1878-03-28 – 1903-07-01 | apost_constitutions, apost_letters, briefs, bulls, encyclicals, letters, motu_proprio, speeches; ASS volumes 1878–1903 (76 ASS-only) |
 | [`rp:pius-x`](documents/by-issuer/pius-x.md) | 506 | 1903-08-09 – 1914-04-10 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, letters, motu_proprio; AAS index 1909–1914 (159 AAS-only); ASS volumes 1903–1908 (41 ASS-only) |
@@ -37,7 +37,7 @@ Every document appears in both views below; neither is a subset of the other.
 | Genre | Documents | Dates |
 | --- | --- | --- |
 | [`apostolic-exhortation`](documents/by-genre/apostolic-exhortation.md) | 57 | 1908-08-04 – 2025-10-04 |
-| [`apostolic-letter`](documents/by-genre/apostolic-letter.md) | 3896 | 1741-05-30 – 2026-08-29 |
+| [`apostolic-letter`](documents/by-genre/apostolic-letter.md) | 3895 | 1741-05-30 – 2026-08-29 |
 | [`constitution`](documents/by-genre/constitution.md) | 6 | 1870-04-24 – 1965-12-07 |
 | [`declaration`](documents/by-genre/declaration.md) | 3 | 1965-10-28 – 1965-12-07 |
 | [`decree`](documents/by-genre/decree.md) | 9 | 1963-12-04 – 1965-12-07 |
@@ -78,7 +78,7 @@ This registry covers the **formal document shelves** of vatican.va. Deliberately
 - **The shelves are selections, and the *Acta* fill them only where a shelf is harvested.** 3594 documents are created from the annual *Acta Apostolicae Sedis* index (2015–2024) for acts the
   harvested shelves lack — constitutions, apostolic letters, canonisation decretals; `source.shelf` is
   `aas/{year}`, the AAS column is their source as well as their citation, and their titles are the index's
-  Latin entries. 155 more are created from the *Acta Sanctae Sedis* volumes (`source.shelf` `ass/{year}`). An act in a category whose shelf is not harvested (letters, homilies, speeches, occasional
+  Latin entries. 154 more are created from the *Acta Sanctae Sedis* volumes (`source.shelf` `ass/{year}`). An act in a category whose shelf is not harvested (letters, homilies, speeches, occasional
   messages) waits for that harvest; the join report lists every entry held and why.
 - **Bishops' conferences and dicasterial documents**, which remain outside the repository's scope.
 - **Councils before 1870.** vatican.va's council archive publishes only Vatican I and Vatican II;

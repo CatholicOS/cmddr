@@ -31,7 +31,7 @@ import { mintId, mintProvisionalId } from '../ids.js';
 import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
 import {
-  ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS, curationKey, overrideKey,
+  ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS, curationKey, overrideKey, type AssDistinctRow,
 } from './curation.js';
 import { assIncipit } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
@@ -62,7 +62,7 @@ export const isActaShelf = (shelf: string | null | undefined): shelf is string =
   isAasShelf(shelf) || isAssShelf(shelf);
 
 /** The Brevia row's measurement (ASS-born documents, Task 9, 2026-12-23, over the 41 ASS volumes). */
-const BRIEFS_NOTE = '127 ASS entries 1865-1908: 12 matched to a shelf record, 94 created, 21 held by the guards; no AAS index prints the heading';
+const BRIEFS_NOTE = '127 ASS entries 1865-1908: 12 matched to a shelf record, 90 created, 25 held by the guards; no AAS index prints the heading';
 
 /**
  * The categories created from the *Acta*, each with the vatican.va shelf(s) that harvest
@@ -222,7 +222,9 @@ export type HoldReason =
   /** A conciliar constitution of the ASS (`Constitutiones dogmaticae`): joined to the council's record, never created from a gazette. */
   | 'series-not-created'
   /** An ASS entry whose two-word incipit fails the sanity guard (assIncipitSuspect), or an ASS_INCIPIT_HOLDS row: a reading must settle the text first. */
-  | 'incipit-suspect';
+  | 'incipit-suspect'
+  /** An ASS entry whose date falls outside the pontifical year its own dateline names (pontificalYear). */
+  | 'date-suspect';
 
 export interface ActaHoldRow {
   entry: ActaEntry;
@@ -347,6 +349,75 @@ export function assIncipitSuspect(incipit: string, opening: string): string | nu
   return null;
 }
 
+/**
+ * A dateline closed by a quotation mark (`… Pontificatus Nostri anno vicesimo tertio. »`). Not
+ * a hold (fix round 2, measured): the early volumes print a whole act in guillemets, line by
+ * line, so the mark is the volume's typography of a document it reproduces; every such entry
+ * the creator would mint is an act of its own (task 9 report). Exported for the data test.
+ */
+export const quotedDateline = (dateline: string | null): boolean =>
+  dateline !== null && /[»”"]\s*(?:\(\d\)|\*)?\s*$/.test(dateline);
+
+/** The Latin ordinals the datelines spell the pontifical year in (`vicesimo tertio`, `sextodecimo`, `duodevicesimo`). */
+const ORDINALS: readonly [string, number][] = [
+  ['duodetricesimo', 28], ['undetricesimo', 29], ['duodevicesimo', 18], ['duodevigesimo', 18], ['undevicesimo', 19], ['undevigesimo', 19],
+  ['vicesimo', 20], ['vigesimo', 20], ['trigesimo', 30], ['tricesimo', 30], ['undecimo', 11], ['duodecimo', 12], ['decimo', 10],
+  ['primo', 1], ['secundo', 2], ['tertio', 3], ['quarto', 4], ['quinto', 5], ['sexto', 6], ['septimo', 7], ['octavo', 8], ['nono', 9],
+];
+const ROMAN: Readonly<Record<string, number>> = { i: 1, v: 5, x: 10, l: 50 };
+const romanValue = (r: string): number | null => {
+  let total = 0;
+  for (let i = 0; i < r.length; i++) {
+    const v = ROMAN[r[i]!]; const next = ROMAN[r[i + 1] ?? ''] ?? 0;
+    if (v === undefined) return null;
+    total += v < next ? -v : v;
+  }
+  return total > 0 ? total : null;
+};
+/**
+ * The pontifical year a dateline names (`… Pontificatus Nostri anno vicesimo tertio.`,
+ * `Pontificatus Nostri xvi.`, `Pontificatus Nostri Anno 1.`), or null when it names none the
+ * rule can read (an Italian dateline, a signed one, an OCR-broken word).
+ */
+export function pontificalYear(dateline: string): number | null {
+  const flat = dateline.normalize('NFD').replace(/\p{M}/gu, '').replace(/[-\u00AD]\s+/g, '').replace(/\s+/g, ' ');
+  const m = flat.match(/Pontificatus\s+[NnÑ]ostri\s*,?\s*(?:anno|anni|an\.|ann\.)?\s*[.»”"]?\s*((?:[A-Za-z]+[»”"]?\s*){1,3}|\d+)/i);
+  if (!m) return null;
+  // A guillemet inside the year (`decimo» septimo`, ASS 33 (1893) 213) is the print's, not a word's end.
+  const words = m[1]!.replace(/[»”"]/g, '').trim().toLowerCase();
+  if (/^\d+$/.test(words.split(' ')[0] ?? '')) return Number(words.split(' ')[0]);
+  const first = words.split(' ')[0] ?? '';
+  if (/^[ivxl]+$/.test(first)) return romanValue(first);
+  let rest = words.replace(/[\s,]+/g, '');
+  let total = 0;
+  while (rest !== '') {
+    const hit = ORDINALS.find(([w]) => rest.startsWith(w));
+    if (hit === undefined) break;
+    total += hit[1]; rest = rest.slice(hit[0].length);
+    // `decimoctavo`, `vicesimoctavo`: the o of *octavo* elided after the o of the tens.
+    rest = rest.replace(/^et/, '').replace(/^ctavo/, 'octavo');
+  }
+  return total > 0 ? total : null;
+}
+/**
+ * The coronation of each pope of the ASS. The volumes' datelines count the pontifical year
+ * from either day (measured, fix round 2: Leo XIII's 24 February 1880 is *anno tertio*, from
+ * the election of 20 February, but his 1 March 1898 is *anno vigesimo*, from the coronation
+ * of 3 March; Pius X's 5 August 1906 is *quarto*, from the election of 4 August), so a year
+ * is admitted from the election's anniversary to the coronation's, and a dateline of the days
+ * between is never held.
+ */
+const CROWNED: Readonly<Record<string, string>> = {
+  'rp:pius-ix': '1846-06-21', 'rp:leo-xiii': '1878-03-03', 'rp:pius-x': '1903-08-09',
+};
+const plusYears = (iso: string, n: number): string => `${String(Number(iso.slice(0, 4)) + n).padStart(4, '0')}${iso.slice(4)}`;
+/** The dates the pontifical year `n` of the pope can cover: [election + n-1 years, coronation + n years). */
+export function pontificalYearRange(issuerId: string, n: number): { from: string; before: string } | null {
+  const began = PONTIFICATE_BEGAN[issuerId]; const crowned = CROWNED[issuerId];
+  if (began === undefined || crowned === undefined) return null;
+  return { from: plusYears(began, n - 1), before: plusYears(crowned, n) };
+}
+
 const isCalendarDate = (iso: string): boolean => {
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return false;
@@ -436,6 +507,7 @@ export function toActaDocument(entry: ActaEntry, issuerId: string, cls: GenreCla
  */
 export function createFromActa(
   result: ActaMatchResult, docs: DocumentRecord[], retrieved?: string,
+  assDistinct: Readonly<Record<string, AssDistinctRow>> = ASS_DISTINCT,
 ): ActaCreation {
   const byIssuerDate = new Map<string, DocumentRecord[]>();
   const byIssuerSlug = new Map<string, DocumentRecord[]>();
@@ -472,6 +544,13 @@ export function createFromActa(
   const assHold = (entry: AssEntry, issuerId: string, cls: GenreClass): { reason: HoldReason; note: string; candidates: DocumentRecord[] } | null => {
     const key = overrideKey(entry);
     const inc = assIncipit(entry);
+    // The date against the pontifical year its own dateline names (fix round 2): a year the
+    // date falls outside is the OCR's or the print's, and the id would carry it.
+    const year = entry.evidence.dateline === null ? null : pontificalYear(entry.evidence.dateline);
+    const range = year === null ? null : pontificalYearRange(issuerId, year);
+    if (range !== null && (entry.date < range.from || entry.date >= range.before)) {
+      return { reason: 'date-suspect', note: `the dateline names the ${year}th year of the pontificate (${range.from} to ${range.before}), and ${entry.date} falls outside it: the date or the year is misread, and a curated reading of the store must settle it`, candidates: [] };
+    }
     const named = ASS_INCIPIT_HOLDS[key];
     if (named !== undefined) return { reason: 'incipit-suspect', note: `ASS_INCIPIT_HOLDS: ${named.reason}`, candidates: [] };
     const suspect = inc === null || inc.curated ? null : assIncipitSuspect(inc.incipit, entry.opening);
@@ -484,7 +563,7 @@ export function createFromActa(
     // differs from the shelf's incipit is no evidence of a second act -- unless ASS_DISTINCT
     // quotes the store showing two acts. A same-date record that carries the entry's incipit
     // is the class mismatch below, which says more.
-    const distinct = new Set(ASS_DISTINCT[key]?.distinctFrom ?? []);
+    const distinct = new Set(assDistinct[key]?.distinctFrom ?? []);
     const others = sameDate.filter((d) => !distinct.has(d.id) && !incipitAgrees(entry, d)
       && !(inc !== null && titleContainsIncipit(d.title, inc.incipit)));
     if (others.length) {
@@ -741,6 +820,20 @@ export function createFromActa(
     const who = [byMatch ? 'a matched shelf document' : '', others.length ? `${others.length} other entr${others.length === 1 ? 'y' : 'ies'} of the index` : ''].filter(Boolean).join(' and ');
     hold(c.entry, 'page-shared', `${who} cite${(byMatch ? 1 : 0) + others.length === 1 ? 's' : ''} the same page (${key}); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page`,
       result.matches.filter((m) => pageKey(m.entry) === key).map((m) => docs.find((d) => d.id === m.documentId)).filter((d): d is DocumentRecord => d !== undefined));
+  }
+  // An ASS-born and an AAS-born record of one issuer, slug and year created in one run would
+  // both be re-minted to the full date by the collision pass: held, as an existing id is.
+  const byKeyAcross = new Map<string, ActaCreated[]>();
+  for (const c of created) {
+    if (c.record.idStatus !== 'minted' || collided.has(c)) continue;
+    byKeyAcross.set(collisionKey(c.record), [...(byKeyAcross.get(collisionKey(c.record)) ?? []), c]);
+  }
+  for (const group of byKeyAcross.values()) {
+    if (!group.some((c) => c.entry.series === 'ASS') || !group.some((c) => c.entry.series !== 'ASS')) continue;
+    for (const c of group.filter((g) => g.entry.series === 'ASS')) {
+      collided.add(c);
+      hold(c.entry, 'id-collision', `an AAS-born record of the run carries the slug of *${c.record.incipit}* in ${c.record.date.slice(0, 4)} (${group.filter((g) => g.entry.series !== 'ASS').map((g) => g.record.id).join(', ')}); minting both would re-mint each to the full date`);
+    }
   }
   for (const group of byId.values()) {
     if (group.length < 2) continue;

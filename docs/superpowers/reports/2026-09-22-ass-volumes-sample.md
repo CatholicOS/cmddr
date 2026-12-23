@@ -691,4 +691,4 @@ Created: 23 (phase 2c-i created none; the ASS-born documents are 2c-iii's, spec 
 
 ## 7. Corpus
 
-Documents: 8724; with an ASS reference: 64; shelf documents dated 1865–1908: 496, of which with a reference of either series: 293.
+Documents: 8723; with an ASS reference: 64; shelf documents dated 1865–1908: 496, of which with a reference of either series: 293.

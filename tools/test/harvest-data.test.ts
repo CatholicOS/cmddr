@@ -1835,11 +1835,11 @@ describe('the whole corpus', () => {
     // it as its shelf filed it (asFiled), so its ASS match is kept.
     const ruled = new Set(Object.values(ASS_BRIEF_FORM).map((r) => r.documentId));
     expect(ruled.size).toBe(12);
-    // The ASS-born documents (2c-iii PR 2, Task 9) are counted apart: 111 created as briefs, by
-    // their heading (Brevia) or by #66's evidence, 25 of Pius IX, 52 of Leo XIII, 34 of Pius X.
+    // The ASS-born documents (2c-iii PR 2, Task 9) are counted apart: 110 created as briefs, by
+    // their heading (Brevia) or by #66's evidence, 24 of Pius IX, 52 of Leo XIII, 34 of Pius X.
     const brevis = everything.filter((d) => d.characteristics?.includes('in-forma-brevis'));
     const assBorn = brevis.filter((d) => isAssShelf(d.source?.shelf));
-    expect(assBorn).toHaveLength(111);
+    expect(assBorn).toHaveLength(110);
     expect(assBorn.every((d) => d.genre === 'apostolic-letter')).toBe(true);
     const registered = brevis.filter((d) => !isAssShelf(d.source?.shelf));
     expect(registered.filter((d) => !ruled.has(d.id))).toHaveLength(36);
@@ -4182,7 +4182,7 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // The ids the harvest wrote are those of the created records, after the collision pass
     // (the two *Oblatis Nobis* of 1902 and the two *Cum sicut* of 1903 in the full-date form).
     expect(assBorn.map((d) => overrideKey(d.acta!)).sort()).toEqual(creation.created.map((c) => overrideKey(c.entry)).sort());
-    expect(assBorn).toHaveLength(155);
+    expect(assBorn).toHaveLength(154);
     // Until 2c-iii every unmatched ASS entry was held `series-not-created`, and the count was
     // the era's gap. Its history, kept for the reader of the reports:
     // 24: the harvest's `series-not-created 24` on 2026-09-25 -- every unmatched entry of the
@@ -4220,7 +4220,7 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // curated readings of that phase, so before ACTA_REPRINTS keyed the later one the join
     // claimed the document twice and wrote neither reference.
     // #56 §2: +1 `series-not-created`, the *Mella* brief of ASS 8 read at printed p. 623.
-    // 2c-iii PR 2 (Task 9) creates: of the 220 held, 155 are created and 65 held by the guards,
+    // 2c-iii PR 2 (Task 9) creates: of the 220 held, 154 are created and 66 held by the guards,
     // none `series-not-created` (Vatican I's two constitutions are matched to the council).
     const reasons = new Map<string, number>();
     for (const h of creation.held) reasons.set(h.reason, (reasons.get(h.reason) ?? 0) + 1);
@@ -4230,11 +4230,12 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // ASS_INCIPIT_HOLDS; id-collision: the *Oblatis Nobis* of 10 March 1900, printed in ASS 32
     // and ASS 33; page-shared: ASS 34 (1901) 636; possible-identity: a registered record of the
     // pope on the date, whatever its incipit (fix round 1: *Ab Apostolici Solii*, ASS 23 (1890)
-    // 206, the Latin text of *Dall'alto dell'Apostolico Seggio*, among the eleven).
+    // 206, the Latin text of *Dall'alto dell'Apostolico Seggio*, among the eleven); date-suspect:
+    // ASS 4 (1868) 675, dated 1859 under *Pontificatus Nostri anno vicesimo tertio* (fix round 2).
     expect(Object.fromEntries([...reasons].sort())).toEqual({
-      'class-mismatch': 25, 'id-collision': 2, 'incipit-suspect': 11, 'page-shared': 2, 'possible-identity': 11, reprint: 1, 'same-incipit-elsewhere': 13,
+      'class-mismatch': 25, 'date-suspect': 1, 'id-collision': 2, 'incipit-suspect': 11, 'page-shared': 2, 'possible-identity': 11, reprint: 1, 'same-incipit-elsewhere': 13,
     });
-    expect(creation.held).toHaveLength(65);
+    expect(creation.held).toHaveLength(66);
   });
 
   it('pins the scan and the summa check per volume as the era report §2 says', () => {
