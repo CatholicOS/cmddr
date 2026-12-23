@@ -134,7 +134,7 @@ export function isErectionCandidate(item: HarvestItem): boolean {
 }
 
 /** The `issuerId`s of the popes whose headings are read textually rather than flagged. */
-const TEXTUALLY_TAGGED_ISSUERS = new Set(['rp:francis-i', 'rp:leo-xiv']);
+const TEXTUALLY_TAGGED_ISSUERS = new Set(['rp:franciscus-i', 'rp:leo-xiv']);
 
 /** vatican.va page slug for an issuer -- the inverse of VATICAN_SLUG_TO_ISSUER, derived from
  *  the same table so the two cannot disagree. A DocumentRecord carries no pageSlug, so this

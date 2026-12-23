@@ -18,8 +18,8 @@ const item = (over: Partial<HarvestItem>): HarvestItem => ({
 });
 
 const record = (over: Partial<DocumentRecord>): DocumentRecord => ({
-  id: 'mag:benedict-xv/treiensis-1920', title: 'Treiensis', incipit: 'Treiensis',
-  idStatus: 'minted', genre: 'papal-bull', issuerId: 'rp:benedict-xv', issuerType: 'pope',
+  id: 'mag:benedictus-xv/treiensis-1920', title: 'Treiensis', incipit: 'Treiensis',
+  idStatus: 'minted', genre: 'papal-bull', issuerId: 'rp:benedictus-xv', issuerType: 'pope',
   date: '1920-02-20',
   source: { url: null, shelf: 'apost_constitutions', languages: ['LA'], retrieved: '2026-09-07' },
   ...over,
@@ -135,7 +135,7 @@ describe('isUnconfirmedCandidate', () => {
     // Only the three terms the tables award count as a verdict. A keyword this module does
     // not know must leave the document in the queue rather than silently drop it.
     expect(isUnconfirmedCandidate(record({
-      id: 'mag:benedict-xv/nullibiensis-1920', title: 'Nullibiensis', incipit: 'Nullibiensis',
+      id: 'mag:benedictus-xv/nullibiensis-1920', title: 'Nullibiensis', incipit: 'Nullibiensis',
       date: '1920-01-01', keywords: ['circumscription-suppression'],
     }))).toBe(true);
   });
@@ -144,14 +144,14 @@ describe('isUnconfirmedCandidate', () => {
     // Without this, a document read and judged not to be a circumscription act stays in the
     // count forever -- the defect the whole spec exists to fix (spec §1).
     expect(isUnconfirmedCandidate(record({
-      id: 'mag:benedict-xv/bracarensis-1919', title: 'Bracarensis', incipit: 'Bracarensis',
+      id: 'mag:benedictus-xv/bracarensis-1919', title: 'Bracarensis', incipit: 'Bracarensis',
       date: '1919-05-14',
     }))).toBe(false);
   });
 
   it('still counts a toponym-shaped candidate in no table at all', () => {
     expect(isUnconfirmedCandidate(record({
-      id: 'mag:benedict-xv/nullibiensis-1920', title: 'Nullibiensis', incipit: 'Nullibiensis',
+      id: 'mag:benedictus-xv/nullibiensis-1920', title: 'Nullibiensis', incipit: 'Nullibiensis',
       date: '1920-01-01',
     }))).toBe(true);
   });

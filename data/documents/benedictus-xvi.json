@@ -1,10 +1,10 @@
 [
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-2005-04-20",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-2005-04-20",
     "title": "Primo Messaggio del Santo Padre al termine della Concelebrazione Eucaristica con i Cardinali elettori nella Cappella Sistina",
     "idStatus": "provisional",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-04-20",
     "source": {
@@ -25,11 +25,11 @@
     "sourceGenreLabel": "messages/urbi"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2005-05-14",
+    "id": "mag:benedictus-xvi/apostolic-letter-2005-05-14",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all’albo dei Beati le Serve di Dio: Ascensión Nicol Goñi e Marianne Cope",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-05-14",
     "source": {
@@ -47,11 +47,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/carthaginensis-2005",
+    "id": "mag:benedictus-xvi/carthaginensis-2005",
     "title": "Carthaginensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-05-24",
     "source": {
@@ -79,11 +79,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/l-antica-e-venerabile-basilica-2005",
+    "id": "mag:benedictus-xvi/l-antica-e-venerabile-basilica-2005",
     "title": "Motu Proprio «L'antica e venerabile Basilica» per la Basilica di San Paolo fuori le Mura e per il suo Complesso extraterritoriale",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-05-31",
     "source": {
@@ -112,11 +112,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2005-06-04",
+    "id": "mag:benedictus-xvi/apostolic-letter-2005-06-04",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all’albo dei Beati i Servi di Dio: Ladislao Findysz, Bronislao Markiewicz e Ignazio Kłopotwoski",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-06-04",
     "source": {
@@ -131,11 +131,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/beati-qui-persecutionem-2005",
+    "id": "mag:benedictus-xvi/beati-qui-persecutionem-2005",
     "title": "« Beati, qui persecutionem ». Ladislao Findysz Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-06-19",
     "source": {
@@ -153,11 +153,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/diliges-dominum-2005",
+    "id": "mag:benedictus-xvi/diliges-dominum-2005",
     "title": "« Diliges Dominum ». Venerabili Servo Dei Bronislao Markiewicz Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-06-19",
     "source": {
@@ -175,11 +175,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ignem-veni-2005",
+    "id": "mag:benedictus-xvi/ignem-veni-2005",
     "title": "« Ignem veni ». Venerabili Dei Servo Ignatio Kłopotowski Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-06-19",
     "source": {
@@ -197,11 +197,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/gulbargensis-2005",
+    "id": "mag:benedictus-xvi/gulbargensis-2005",
     "title": "Gulbargensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-06-24",
     "source": {
@@ -229,11 +229,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2005-06-28",
+    "id": "mag:benedictus-xvi/apostolic-letter-2005-06-28",
     "title": "Motu Proprio per l’approvazione e la pubblicazione del Compendio del Catechismo della Chiesa Cattolica",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-06-28",
     "source": {
@@ -265,11 +265,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/sindhudurgiensis-2005",
+    "id": "mag:benedictus-xvi/sindhudurgiensis-2005",
     "title": "Sindhudurgiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-07-05",
     "source": {
@@ -297,11 +297,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/auguensis-2005",
+    "id": "mag:benedictus-xvi/auguensis-2005",
     "title": "Auguensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-07-08",
     "source": {
@@ -329,11 +329,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/iaipurensis-2005",
+    "id": "mag:benedictus-xvi/iaipurensis-2005",
     "title": "Iaipurensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-07-20",
     "source": {
@@ -361,11 +361,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/dominae-nostrae-naregensis-2005",
+    "id": "mag:benedictus-xvi/dominae-nostrae-naregensis-2005",
     "title": "Dominae Nostrae Naregensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-09-12",
     "source": {
@@ -389,11 +389,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/yorensis-2005",
+    "id": "mag:benedictus-xvi/yorensis-2005",
     "title": "Yorensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-09-19",
     "source": {
@@ -421,11 +421,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/serrignensis-2005",
+    "id": "mag:benedictus-xvi/serrignensis-2005",
     "title": "Serrignensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-09-21",
     "source": {
@@ -453,11 +453,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/lent-2006",
+    "id": "mag:benedictus-xvi/lent-2006",
     "title": "Messaggio di Benedetto XVI per la Quaresima 2006",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-09-29",
     "source": {
@@ -487,11 +487,11 @@
     "sourceGenreLabel": "messages/lent"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2005-10-09",
+    "id": "mag:benedictus-xvi/apostolic-letter-2005-10-09",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all’albo dei Beati il Servo di Dio Clemens August Graf von Galen",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-10-09",
     "source": {
@@ -516,11 +516,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-food-day-2005",
+    "id": "mag:benedictus-xvi/world-food-day-2005",
     "title": "Messaggio in occasione della Giornata Mondiale dell’Alimentazione 2005",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-10-12",
     "source": {
@@ -549,11 +549,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-migrants-and-refugees-2006",
+    "id": "mag:benedictus-xvi/world-day-of-migrants-and-refugees-2006",
     "title": "Messaggio per la 92ª Giornata Mondiale del Migrante e del Rifugiato 2006",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-10-18",
     "source": {
@@ -578,11 +578,11 @@
     "sourceGenreLabel": "messages/migration"
   },
   {
-    "id": "mag:benedict-xvi/ad-dei-2005",
+    "id": "mag:benedictus-xvi/ad-dei-2005",
     "title": "Ad Dei, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Felice di Nicosia",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-10-23",
     "source": {
@@ -597,11 +597,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/est-autem-2005",
+    "id": "mag:benedictus-xvi/est-autem-2005",
     "title": "Est autem, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Józef Bilczewski",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-10-23",
     "source": {
@@ -616,11 +616,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/iustus-dominus-2005",
+    "id": "mag:benedictus-xvi/iustus-dominus-2005",
     "title": "Iustus Dominus, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all’albo dei Santi il Servo di Dio Gaetano Catanoso",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-10-23",
     "source": {
@@ -635,11 +635,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/omnibus-omnia-2005",
+    "id": "mag:benedictus-xvi/omnibus-omnia-2005",
     "title": "Omnibus omnia, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Zygmunt Gorazdowsky",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-10-23",
     "source": {
@@ -654,11 +654,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/qui-manet-2005",
+    "id": "mag:benedictus-xvi/qui-manet-2005",
     "title": "Qui manet, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Alberto Hurtado Cruchaga",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-10-23",
     "source": {
@@ -673,11 +673,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2005-10-29",
+    "id": "mag:benedictus-xvi/apostolic-letter-2005-10-29",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all’albo dei Beati i Servi di Dio: Josep Tàpies e sei Compagni e María de los Ángeles Ginard Martí",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-10-29",
     "source": {
@@ -696,11 +696,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2005-11-04",
+    "id": "mag:benedictus-xvi/apostolic-letter-2005-11-04",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto aell’albo dei Beati la Serva di Dio Eurosia Fabris",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-11-04",
     "source": {
@@ -714,11 +714,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/mulier-se-ipsa-2005",
+    "id": "mag:benedictus-xvi/mulier-se-ipsa-2005",
     "title": "« Mulier se ipsa ». Venerabili Dei Servae Eurosiae Fabris Barban Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-11-06",
     "source": {
@@ -736,11 +736,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/totius-orbis-2005",
+    "id": "mag:benedictus-xvi/totius-orbis-2005",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Totius orbis contenente nuove disposizioni circa le Basiliche di San Francesco e di Santa Maria degli Angeli in Assisi",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-11-09",
     "source": {
@@ -761,11 +761,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2005-11-13",
+    "id": "mag:benedictus-xvi/apostolic-letter-2005-11-13",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all’albo dei Beati i Servi di Dio: Charles de Foucauld, Maria Pia Mastena, Maria Crocifissa Curcio",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-11-13",
     "source": {
@@ -784,11 +784,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2005-11-15",
+    "id": "mag:benedictus-xvi/apostolic-letter-2005-11-15",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all’albo dei Beati 13 Martiri Messicani: Anacleto González Flores e 8 Compagni, José Trinidad Rangel, Andrés Solá Molist, Leonardo Pérez, Darío Acosta Zurita",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-11-15",
     "source": {
@@ -811,11 +811,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/christiani-lumen-2005",
+    "id": "mag:benedictus-xvi/christiani-lumen-2005",
     "title": "« Christiani... lumen ». Venerabili Dei Servo Dario Acosta Zurita caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-11-20",
     "source": {
@@ -833,11 +833,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/in-ecclesia-omnes-2005",
+    "id": "mag:benedictus-xvi/in-ecclesia-omnes-2005",
     "title": "« In Ecclesia omnes ». Venerabili Servo Dei Iosepho a Trinitate Rangel Montan˜ o, Andreae Sola´ Molist et Leonardo Pe´rez Larios Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-11-20",
     "source": {
@@ -855,11 +855,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/barianensis-2005",
+    "id": "mag:benedictus-xvi/barianensis-2005",
     "title": "Barianensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-11-22",
     "source": {
@@ -887,11 +887,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/itanagariensis-2005",
+    "id": "mag:benedictus-xvi/itanagariensis-2005",
     "title": "Itanagariensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-07",
     "source": {
@@ -913,11 +913,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/miaoensis-2005",
+    "id": "mag:benedictus-xvi/miaoensis-2005",
     "title": "Miaoensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-07",
     "source": {
@@ -939,11 +939,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-the-sick-2006",
+    "id": "mag:benedictus-xvi/world-day-of-the-sick-2006",
     "title": "XIV Giornata Mondiale del Malato, 2006",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-08",
     "source": {
@@ -968,11 +968,11 @@
     "sourceGenreLabel": "messages/sick"
   },
   {
-    "id": "mag:benedict-xvi/buxarensis-2005",
+    "id": "mag:benedictus-xvi/buxarensis-2005",
     "title": "Buxarensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-12",
     "source": {
@@ -1000,11 +1000,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-peace-2006",
+    "id": "mag:benedictus-xvi/world-day-of-peace-2006",
     "title": "XXXIX Giornata Mondiale della Pace 2006, Nella verità, la pace",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-13",
     "source": {
@@ -1030,11 +1030,11 @@
     "sourceGenreLabel": "messages/peace"
   },
   {
-    "id": "mag:benedict-xvi/fagarasiensis-2005",
+    "id": "mag:benedictus-xvi/fagarasiensis-2005",
     "title": "Fagarasiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-14",
     "source": {
@@ -1056,11 +1056,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/maumerensis-2005",
+    "id": "mag:benedictus-xvi/maumerensis-2005",
     "title": "Maumerensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-14",
     "source": {
@@ -1082,11 +1082,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/uromiensis-2005",
+    "id": "mag:benedictus-xvi/uromiensis-2005",
     "title": "Uromiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-14",
     "source": {
@@ -1108,11 +1108,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/pekhonensis-2005",
+    "id": "mag:benedictus-xvi/pekhonensis-2005",
     "title": "Pekhonensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-15",
     "source": {
@@ -1140,11 +1140,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/deus-caritas-est-2005",
+    "id": "mag:benedictus-xvi/deus-caritas-est-2005",
     "title": "Deus caritas est",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-25",
     "source": {
@@ -1179,11 +1179,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-christmas-2005",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-christmas-2005",
     "title": "Messaggio Urbi et Orbi - Natale 2005",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2005-12-25",
     "source": {
@@ -1208,11 +1208,11 @@
     "sourceGenreLabel": "messages/urbi"
   },
   {
-    "id": "mag:benedict-xvi/bancoensis-2006",
+    "id": "mag:benedictus-xvi/bancoensis-2006",
     "title": "Bancoënsis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-01-17",
     "source": {
@@ -1240,11 +1240,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-communications-day-2006",
+    "id": "mag:benedictus-xvi/world-communications-day-2006",
     "title": "XL Giornata Mondiale delle Comunicazioni Sociali, 2006 - I media: rete di comunicazione, comunione e cooperazione",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-01-24",
     "source": {
@@ -1276,11 +1276,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/iovaiensis-2006",
+    "id": "mag:benedictus-xvi/iovaiensis-2006",
     "title": "Iovaiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-01-28",
     "source": {
@@ -1302,11 +1302,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/nongstoinensis-2006",
+    "id": "mag:benedictus-xvi/nongstoinensis-2006",
     "title": "Nongstoinensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-01-28",
     "source": {
@@ -1328,11 +1328,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/world-youth-day-2006",
+    "id": "mag:benedictus-xvi/world-youth-day-2006",
     "title": "XXI Giornata Mondiale della Gioventù, 2006",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-02-22",
     "source": {
@@ -1365,11 +1365,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-prayer-for-vocations-2006",
+    "id": "mag:benedictus-xvi/world-day-of-prayer-for-vocations-2006",
     "title": "XLIII Giornata Mondiale di Preghiera per le Vocazioni, 2006",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-03-05",
     "source": {
@@ -1401,11 +1401,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2006-03-14",
+    "id": "mag:benedictus-xvi/apostolic-letter-2006-03-14",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all’albo dei Beati la Serva di Dio Suor Elia di san Clemente",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-03-14",
     "source": {
@@ -1423,11 +1423,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/infirma-mundi-2006",
+    "id": "mag:benedictus-xvi/infirma-mundi-2006",
     "title": "« Infirma mundi ». Beatorum Caelitum honor dignitasque Venerabili Dei Servae Eliae a Sancto Clemente Carmelitidi Barensi tribuuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-03-18",
     "source": {
@@ -1445,11 +1445,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/kyrgyzstaniae-2006",
+    "id": "mag:benedictus-xvi/kyrgyzstaniae-2006",
     "title": "Kyrgyzstaniae",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-03-18",
     "source": {
@@ -1477,11 +1477,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/iashpuriensis-2006",
+    "id": "mag:benedictus-xvi/iashpuriensis-2006",
     "title": "Iashpuriensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-03-23",
     "source": {
@@ -1509,11 +1509,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/celeiensis-2006",
+    "id": "mag:benedictus-xvi/celeiensis-2006",
     "title": "Celeiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-04-07",
     "source": {
@@ -1535,11 +1535,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/mariborensis-2006",
+    "id": "mag:benedictus-xvi/mariborensis-2006",
     "title": "Mariborensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-04-07",
     "source": {
@@ -1561,11 +1561,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/novae-urbis-2006",
+    "id": "mag:benedictus-xvi/novae-urbis-2006",
     "title": "Novae Urbis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-04-07",
     "source": {
@@ -1583,11 +1583,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/sombotiensis-2006",
+    "id": "mag:benedictus-xvi/sombotiensis-2006",
     "title": "Sombotiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-04-07",
     "source": {
@@ -1609,11 +1609,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-easter-2006",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-easter-2006",
     "title": "Messaggio Urbi et Orbi - Pasqua 2006",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-04-16",
     "source": {
@@ -1644,11 +1644,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-mission-day-2006",
+    "id": "mag:benedictus-xvi/world-mission-day-2006",
     "title": "Giornata Missionaria Mondiale 2006",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-04-29",
     "source": {
@@ -1673,11 +1673,11 @@
     "sourceGenreLabel": "messages/missions"
   },
   {
-    "id": "mag:benedict-xvi/deus-caritas-est-2006",
+    "id": "mag:benedictus-xvi/deus-caritas-est-2006",
     "title": "« Deus caritas est ». Venerabili Dei Servo Aloisio Monza caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-04-30",
     "source": {
@@ -1695,11 +1695,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/imitatores-mei-2006",
+    "id": "mag:benedictus-xvi/imitatores-mei-2006",
     "title": "« Imitatores mei ». Venerabili Dei Servo Aloisio Biraghi caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-04-30",
     "source": {
@@ -1717,11 +1717,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/deus-laudandus-2006",
+    "id": "mag:benedictus-xvi/deus-laudandus-2006",
     "title": "« Deus laudandus ». Venerabili Servae Dei Mariae Teresiae a Sancto Ioseph caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-05-13",
     "source": {
@@ -1739,11 +1739,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/moramangana-2006",
+    "id": "mag:benedictus-xvi/moramangana-2006",
     "title": "Moramangana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-05-13",
     "source": {
@@ -1767,11 +1767,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2006-05-14",
+    "id": "mag:benedictus-xvi/apostolic-letter-2006-05-14",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all'albo dei Beati la Serva di Dio Suor Maria della Passione",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-05-14",
     "source": {
@@ -1791,11 +1791,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2006-05-28",
+    "id": "mag:benedictus-xvi/apostolic-letter-2006-05-28",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all'albo dei Beati la Serva di Dio Rita Amata di Gesù",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-05-28",
     "source": {
@@ -1815,11 +1815,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/videns-autem-turbas-2006",
+    "id": "mag:benedictus-xvi/videns-autem-turbas-2006",
     "title": "« Videns autem turbas ». Venerabili Dei Servo Eustachio van Lieshout Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-06-15",
     "source": {
@@ -1837,11 +1837,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/banmavensis-2006",
+    "id": "mag:benedictus-xvi/banmavensis-2006",
     "title": "Banmavensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-08-28",
     "source": {
@@ -1869,11 +1869,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/maiorem-hac-dilectionem-2006",
+    "id": "mag:benedictus-xvi/maiorem-hac-dilectionem-2006",
     "title": "« Maiorem hac dilectionem ». Beatorum caelitum honores ipsi Sarae Salkaha´ zi tribuuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-09-17",
     "source": {
@@ -1891,11 +1891,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/cognoscat-mundus-2006",
+    "id": "mag:benedictus-xvi/cognoscat-mundus-2006",
     "title": "« Cognoscat mundus ». Venerabili Servae Dei Mariae Teresiae a Iesu (in saeculo:Mariae Scrilli) Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-08",
     "source": {
@@ -1913,11 +1913,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/agbovillensis-2006",
+    "id": "mag:benedictus-xvi/agbovillensis-2006",
     "title": "Agbovillensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-14",
     "source": {
@@ -1945,11 +1945,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/bene-omnia-2006",
+    "id": "mag:benedictus-xvi/bene-omnia-2006",
     "title": "Bene omnia, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei santi Filippo Smaldone",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-15",
     "source": {
@@ -1964,11 +1964,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/cum-mortuus-2006",
+    "id": "mag:benedictus-xvi/cum-mortuus-2006",
     "title": "Cum mortuus, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei santi Raffaele Guízar Valencia",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-15",
     "source": {
@@ -1983,11 +1983,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/id-enim-2006",
+    "id": "mag:benedictus-xvi/id-enim-2006",
     "title": "Id enim, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei santi Teodora Guérin",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-15",
     "source": {
@@ -2002,11 +2002,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/me-in-2006",
+    "id": "mag:benedictus-xvi/me-in-2006",
     "title": "Me in, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei santi Rosa Venerini",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-15",
     "source": {
@@ -2021,11 +2021,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/world-food-day-2006",
+    "id": "mag:benedictus-xvi/world-food-day-2006",
     "title": "Messaggio in occasione della Giornata Mondiale dell’Alimentazione 2006",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-16",
     "source": {
@@ -2054,11 +2054,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-migrants-and-refugees-2007",
+    "id": "mag:benedictus-xvi/world-day-of-migrants-and-refugees-2007",
     "title": "Messaggio per la 93ª Giornata Mondiale del Migrante e del Rifugiato 2007",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-18",
     "source": {
@@ -2083,11 +2083,11 @@
     "sourceGenreLabel": "messages/migration"
   },
   {
-    "id": "mag:benedict-xvi/sydneyensis-2006",
+    "id": "mag:benedictus-xvi/sydneyensis-2006",
     "title": "Sydneyensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-21",
     "source": {
@@ -2115,11 +2115,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/omnibus-omnia-factus-sum-2006",
+    "id": "mag:benedictus-xvi/omnibus-omnia-factus-sum-2006",
     "title": "« Omnibus omnia factus sum ». Venerabili Dei Servae Margaritae Mariae Lo´ pez de Maturana Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-22",
     "source": {
@@ -2137,11 +2137,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/pascite-qui-est-in-vobis-2006",
+    "id": "mag:benedictus-xvi/pascite-qui-est-in-vobis-2006",
     "title": "« Pascite, qui est in vobis ». Venerabili Dei Servo Paulo Iosepho Nardini caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-10-22",
     "source": {
@@ -2159,11 +2159,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/super-omnia-2006",
+    "id": "mag:benedictus-xvi/super-omnia-2006",
     "title": "« Super omnia ». Venerabili Dei Servo Mariano de la Mata Aparicio caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-11-05",
     "source": {
@@ -2181,11 +2181,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/lent-2007",
+    "id": "mag:benedictus-xvi/lent-2007",
     "title": "Messaggio di Benedetto XVI per la Quaresima 2007",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-11-21",
     "source": {
@@ -2216,11 +2216,11 @@
     "sourceGenreLabel": "messages/lent"
   },
   {
-    "id": "mag:benedict-xvi/buiumburaensis-2006",
+    "id": "mag:benedictus-xvi/buiumburaensis-2006",
     "title": "Buiumburaënsis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-11-25",
     "source": {
@@ -2242,11 +2242,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/goana-et-damanensis-2006",
+    "id": "mag:benedictus-xvi/goana-et-damanensis-2006",
     "title": "Goana et Damanensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-11-25",
     "source": {
@@ -2264,11 +2264,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/tigiuanaensis-et-aliarum-2006",
+    "id": "mag:benedictus-xvi/tigiuanaensis-et-aliarum-2006",
     "title": "Tigiuanaënsis et aliarum",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-11-25",
     "source": {
@@ -2286,11 +2286,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/tabernaculum-mobile-2006",
+    "id": "mag:benedictus-xvi/tabernaculum-mobile-2006",
     "title": "« Tabernaculum mobile ». Venerabili Servae Dei Euphrasiae a Sacro Corde Iesu (in saec.: Rosae Eluvathingal) Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-12-03",
     "source": {
@@ -2308,11 +2308,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/sancti-ioseph-pinealensis-2006",
+    "id": "mag:benedictus-xvi/sancti-ioseph-pinealensis-2006",
     "title": "Sancti Ioseph Pinealensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-12-06",
     "source": {
@@ -2336,11 +2336,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-peace-2007",
+    "id": "mag:benedictus-xvi/world-day-of-peace-2007",
     "title": "XL Giornata Mondiale della Pace 2007, La persona umana, cuore della pace",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-12-08",
     "source": {
@@ -2367,11 +2367,11 @@
     "sourceGenreLabel": "messages/peace"
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-the-sick-2007",
+    "id": "mag:benedictus-xvi/world-day-of-the-sick-2007",
     "title": "XV Giornata Mondiale del Malato, 2007",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-12-08",
     "source": {
@@ -2396,11 +2396,11 @@
     "sourceGenreLabel": "messages/sick"
   },
   {
-    "id": "mag:benedict-xvi/quo-plenius-2006",
+    "id": "mag:benedictus-xvi/quo-plenius-2006",
     "title": "Quo plenius. Nuntiatura Apostolica constituitur apud Rempublicam Montis Nigri",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-12-16",
     "source": {
@@ -2421,11 +2421,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-christmas-2006",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-christmas-2006",
     "title": "Messaggio Urbi et Orbi - Natale 2006",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2006-12-25",
     "source": {
@@ -2456,11 +2456,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-communications-day-2007",
+    "id": "mag:benedictus-xvi/world-communications-day-2007",
     "title": "XLI Giornata Mondiale delle Comunicazioni Sociali, 2007 - I bambini e i mezzi di comunicazione: una sfida per l'educazione",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-01-24",
     "source": {
@@ -2492,11 +2492,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/sinuensis-2007",
+    "id": "mag:benedictus-xvi/sinuensis-2007",
     "title": "Sinuensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-01-26",
     "source": {
@@ -2524,11 +2524,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-youth-day-2007",
+    "id": "mag:benedictus-xvi/world-youth-day-2007",
     "title": "XXII Giornata Mondiale della Gioventù, 2007",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-01-27",
     "source": {
@@ -2561,11 +2561,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/nepalianus-2007",
+    "id": "mag:benedictus-xvi/nepalianus-2007",
     "title": "Nepalianus",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-02-10",
     "source": {
@@ -2589,11 +2589,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-prayer-for-vocations-2007",
+    "id": "mag:benedictus-xvi/world-day-of-prayer-for-vocations-2007",
     "title": "XLIV Giornata Mondiale di Preghiera per le Vocazioni, 2007",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-02-10",
     "source": {
@@ -2625,11 +2625,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/sacramentum-caritatis-2007",
+    "id": "mag:benedictus-xvi/sacramentum-caritatis-2007",
     "title": "Sacramentum Caritatis: Esortazione Apostolica Postsinodale sull’Eucaristia fonte e culmine della vita e della missione della Chiesa",
     "idStatus": "minted",
     "genre": "apostolic-exhortation",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-02-22",
     "source": {
@@ -2661,11 +2661,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-easter-2007",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-easter-2007",
     "title": "Messaggio Urbi et Orbi - Pasqua 2007",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-04-08",
     "source": {
@@ -2698,11 +2698,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/contigit-mihi-pax-2007",
+    "id": "mag:benedictus-xvi/contigit-mihi-pax-2007",
     "title": "« Contigit mihi pax ». Venerabili Dei Servae Mariae Magdalenae a Passione Starace Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-04-11",
     "source": {
@@ -2720,11 +2720,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/iesu-tibi-me-2007",
+    "id": "mag:benedictus-xvi/iesu-tibi-me-2007",
     "title": "« Iesu, Tibi me ». Venerabili Dei Servo Aloisio Boccardo caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-04-14",
     "source": {
@@ -2742,11 +2742,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/domine-meam-2007",
+    "id": "mag:benedictus-xvi/domine-meam-2007",
     "title": "« Domine, meam ». Venerabili Dei Servo Francisco Spoto caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-04-21",
     "source": {
@@ -2764,11 +2764,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ambulate-in-dilectione-2007",
+    "id": "mag:benedictus-xvi/ambulate-in-dilectione-2007",
     "title": "« Ambulate in dilectione ». Venerabili Dei Servae Mariae de Monte Carmelo a Puero Iesu Gonza´ lez Ramos Garcı´a Prieto caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-05-06",
     "source": {
@@ -2786,11 +2786,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/vir-pacis-2007",
+    "id": "mag:benedictus-xvi/vir-pacis-2007",
     "title": "Vir pacis, Lettera Decretale con la quale il Sommo Pontefice ha iscritto nell'albo dei Santi Antonio Galvão de França",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-05-11",
     "source": {
@@ -2805,11 +2805,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/world-mission-day-2007",
+    "id": "mag:benedictus-xvi/world-mission-day-2007",
     "title": "Giornata Missionaria Mondiale 2007",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-05-27",
     "source": {
@@ -2841,11 +2841,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/riviangulanensi-labradorensi-2007",
+    "id": "mag:benedictus-xvi/riviangulanensi-labradorensi-2007",
     "title": "Riviangulanensi-Labradorensi",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-05-31",
     "source": {
@@ -2869,11 +2869,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/shendamensis-2007",
+    "id": "mag:benedictus-xvi/shendamensis-2007",
     "title": "Shendamensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-02",
     "source": {
@@ -2901,11 +2901,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/omnia-quaecumque-2007",
+    "id": "mag:benedictus-xvi/omnia-quaecumque-2007",
     "title": "Omnia, quaecumque, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi beato Giorgio Preca",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-03",
     "source": {
@@ -2920,11 +2920,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/salutis-omnia-2007",
+    "id": "mag:benedictus-xvi/salutis-omnia-2007",
     "title": "Salutis omnia, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi beato Simone da Lipnica",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-03",
     "source": {
@@ -2939,11 +2939,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/sapientia-2007",
+    "id": "mag:benedictus-xvi/sapientia-2007",
     "title": "Sapientia, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Madre Maria Eugenia di Gesù",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-03",
     "source": {
@@ -2958,11 +2958,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/ioannesburgensis-2007",
+    "id": "mag:benedictus-xvi/ioannesburgensis-2007",
     "title": "Ioannesburgensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-05",
     "source": {
@@ -2990,11 +2990,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/caxitonensis-2007",
+    "id": "mag:benedictus-xvi/caxitonensis-2007",
     "title": "Caxitonensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-06",
     "source": {
@@ -3016,11 +3016,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/viananensis-2007",
+    "id": "mag:benedictus-xvi/viananensis-2007",
     "title": "Viananensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-06",
     "source": {
@@ -3042,11 +3042,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2007-06-11",
+    "id": "mag:benedictus-xvi/apostolic-letter-2007-06-11",
     "title": "Motu Proprio con cui il Santo Padre Benedetto XVI ripristina la norma tradizionale circa la maggioranza richiesta nell’elezione del Sommo Pontefice",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-11",
     "source": {
@@ -3071,11 +3071,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/burkinae-fasanae-et-nigris-2007",
+    "id": "mag:benedictus-xvi/burkinae-fasanae-et-nigris-2007",
     "title": "Burkinae Fasanae et Nigris",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-12",
     "source": {
@@ -3099,11 +3099,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/donkorkromensis-2007",
+    "id": "mag:benedictus-xvi/donkorkromensis-2007",
     "title": "Donkorkromensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-12",
     "source": {
@@ -3125,11 +3125,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/niameyensis-2007",
+    "id": "mag:benedictus-xvi/niameyensis-2007",
     "title": "Niameyensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-06-25",
     "source": {
@@ -3157,11 +3157,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/summorum-pontificum-2007",
+    "id": "mag:benedictus-xvi/summorum-pontificum-2007",
     "title": "Motu Proprio Summorum Pontificum sulla \"Liturgia romana anteriore alla riforma del 1970\"",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-07-07",
     "source": {
@@ -3192,11 +3192,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/sandakanensis-2007",
+    "id": "mag:benedictus-xvi/sandakanensis-2007",
     "title": "Sandakanensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-07-16",
     "source": {
@@ -3224,11 +3224,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-youth-day-2008",
+    "id": "mag:benedictus-xvi/world-youth-day-2008",
     "title": "XXIII Giornata Mondiale della Gioventù, 2008",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-07-20",
     "source": {
@@ -3276,11 +3276,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ricorre-quest-anno-2007",
+    "id": "mag:benedictus-xvi/ricorre-quest-anno-2007",
     "title": "Ricorre quest’anno. XVI exeunte saeculo ab obitu Sancti Ioannis Chrysostomi",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-08-10",
     "source": {
@@ -3298,11 +3298,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/qui-manet-in-me-2007",
+    "id": "mag:benedictus-xvi/qui-manet-in-me-2007",
     "title": "« Qui manet in me ». Venerabili Dei Servo Basilio Antonio Mariae Moreau caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-09-15",
     "source": {
@@ -3320,11 +3320,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/mundanas-relinquens-2007",
+    "id": "mag:benedictus-xvi/mundanas-relinquens-2007",
     "title": "« Mundanas relinquens ». Venerabili Servae Dei Mariae Caelinae a Praesentatione (in saeculo:Ioannae Germanae Castang) Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-09-16",
     "source": {
@@ -3342,11 +3342,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/omnia-vestra-2007",
+    "id": "mag:benedictus-xvi/omnia-vestra-2007",
     "title": "« Omnia vestra ». Venerabili Dei Servo Stanislao a Iesu Maria Papczyn´ ski Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-09-16",
     "source": {
@@ -3364,11 +3364,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/et-sive-patitur-2007",
+    "id": "mag:benedictus-xvi/et-sive-patitur-2007",
     "title": "« Et sive patitur ». Venerabili Servae Dei Mariae Aloisiae Merkert Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-09-30",
     "source": {
@@ -3386,11 +3386,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-food-day-2007",
+    "id": "mag:benedictus-xvi/world-food-day-2007",
     "title": "Messaggio in occasione della Giornata Mondiale dell’Alimentazione 2007",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-04",
     "source": {
@@ -3419,11 +3419,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/vos-testes-mei-2007",
+    "id": "mag:benedictus-xvi/vos-testes-mei-2007",
     "title": "« Vos testes mei ». Venerabili Dei Servo Francisco Ioanni Bonifacio caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-06",
     "source": {
@@ -3441,11 +3441,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-migrants-and-refugees-2008",
+    "id": "mag:benedictus-xvi/world-day-of-migrants-and-refugees-2008",
     "title": "Messaggio per la 94ª Giornata Mondiale del Migrante e del Rifugiato 2008",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-18",
     "source": {
@@ -3477,11 +3477,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/an-nescitis-2007",
+    "id": "mag:benedictus-xvi/an-nescitis-2007",
     "title": "« An nescitis ». Venerabili Dei Servae Albertinae Berkenbrock caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-20",
     "source": {
@@ -3499,11 +3499,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/quis-nos-separabit-2007",
+    "id": "mag:benedictus-xvi/quis-nos-separabit-2007",
     "title": "« Quis nos separabit ». Venerabilibus Dei Servis martyribus Emmanueli Go´ mez Gonza´ lez et Adilio Daronch caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-21",
     "source": {
@@ -3521,11 +3521,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2007-10-26",
+    "id": "mag:benedictus-xvi/apostolic-letter-2007-10-26",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all'albo dei Beati 498 Servi di Dio, martiri in Spagna",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-26",
     "source": {
@@ -3546,11 +3546,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/per-crucem-2007",
+    "id": "mag:benedictus-xvi/per-crucem-2007",
     "title": "« Per crucem ». Venerabili Dei Servae Caelinae Chludzin´ ska Borze˛cka Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-27",
     "source": {
@@ -3568,11 +3568,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/bonum-certamen-2007",
+    "id": "mag:benedictus-xvi/bonum-certamen-2007",
     "title": "« Bonum certamen ». Venerabili Dei Servo Cruci Laplana y Laguna, episcopo, et Ferdinando Espan˜ ol Berdie´ , presbytero, Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3590,11 +3590,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/et-eritis-odio-2007",
+    "id": "mag:benedictus-xvi/et-eritis-odio-2007",
     "title": "« Et eritis odio ». Venerabilibus Servis Dei Victori Chumillas Ferna´ ndez, presbytero professo ex Ordine Fratrum Minorum, et XXI Sociis eiusdem Ordinis Beatorum martyrum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3612,11 +3612,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/et-illi-quidem-2007",
+    "id": "mag:benedictus-xvi/et-illi-quidem-2007",
     "title": "« Et illi quidem ». Venerabilibus Servis Dei Felici Echevarrı´a Gorostiaga, Presbytero professo ex Ordine Fratrum Minorum, et VI Sociis eiusdem Ordinis Beatorum martyrum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3634,11 +3634,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/et-ipsi-vicerunt-2007",
+    "id": "mag:benedictus-xvi/et-ipsi-vicerunt-2007",
     "title": "« Et ipsi vicerunt ». Venerabilibus Servis Dei Laurentino Alonso Fuente, Vergilio Lacunza Unzu et XLIV Sociis Beatorum martyrum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3656,11 +3656,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/hic-estis-2007",
+    "id": "mag:benedictus-xvi/hic-estis-2007",
     "title": "« Hic estis... ». Venerabilibus Servis Dei Theodosio Raphae¨li Lo´pez Herna´ndez, religioso professo Instituti Fratrum Scholarum Christianarum, et III Sociis ex eodem Instituto Beatorum martyrum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3678,11 +3678,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/in-ecclesia-omnes-2007",
+    "id": "mag:benedictus-xvi/in-ecclesia-omnes-2007",
     "title": "« In ecclesia omnes ». Venerabili Dei Servae Mariae a Monte Carmelo (saeculari nomine Carmelitis Fradera Ferragutcasas appellatae) duabusque eius sororibus caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3700,11 +3700,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ipsa-sancta-2007",
+    "id": "mag:benedictus-xvi/ipsa-sancta-2007",
     "title": "« Ipsa sancta ». Venerabilibus Servis Dei Lucae a S. Ioseph Tristany Pujol, presbytero professo ex Ordine Fratrum Carmelitarum Discalceatorum, Leonardo Iosepho Aragone´ s Mateu, religioso professo ex Instituto Fratrum Scholarum Christianarum, Apolloniae Lizarraga a Sanctissimo Sacramento, religiosae professae et moderatrı`ci generali Congregationis Carmelitanarum a Caritate, et LXI Sociis Beatorum martyrum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3722,11 +3722,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/misericordiae-domini-2007",
+    "id": "mag:benedictus-xvi/misericordiae-domini-2007",
     "title": "« Misericordiae Domini ». Venerabili Servo Dei Euphrasio a Iesu Infante, Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3744,11 +3744,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/morte-afficiuntur-2007",
+    "id": "mag:benedictus-xvi/morte-afficiuntur-2007",
     "title": "« Morte afficiuntur ». Venerabilibus Servis Dei Mariano a Sancto Ioseph, presbytero professo ex Ordine Sanctissimae Trinitatis, et IX Sociis Beatorum martyrum honoresdecernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3766,11 +3766,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ne-terreamini-2007",
+    "id": "mag:benedictus-xvi/ne-terreamini-2007",
     "title": "« Ne terreamini ». Venerabilibus Servis Dei Simoni Reyne´ s Solivellas, presbytero professo ex Congregatione Missionariorum a Ss. Cordibus Iesu et Mariae, eiusque tribus Sociis ex eadem Congregatione, ac Catharinae Calde´ s Socı´as et Michae¨ lae Rulla´ n Ribot, religiosis ex Congregatione Sororum Franciscalium Filiarum Misericordiae, necnon Prudentiae Canyelles y Ginesta` viduae, Beatorum martyrum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3788,11 +3788,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/omnis-ergo-2007",
+    "id": "mag:benedictus-xvi/omnis-ergo-2007",
     "title": "« Omnis ergo ». Venerabilibus Servis Dei Martyribus Narcisso de Este´ naga y Echevarrı´a et X Sociis Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3810,11 +3810,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/quia-eris-2007",
+    "id": "mag:benedictus-xvi/quia-eris-2007",
     "title": "« Quia eris ». Venerabilibus Servis Dei Liberio Gonza´ lez Nombela, presbytero, et XII Sociis ex clero archidioecesis Toletanae Beatorum martyrum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3832,11 +3832,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/quia-eris-testis-2007",
+    "id": "mag:benedictus-xvi/quia-eris-testis-2007",
     "title": "« Quia eris testis ». Venerabilibus Servis Dei Liberio Gonza´ les Nombela, presbytero, et XII Sociis ex clero Archidioecesis Toletanae Beatorum martyrum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3854,11 +3854,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/semper-enim-nos-2007",
+    "id": "mag:benedictus-xvi/semper-enim-nos-2007",
     "title": "« Semper enim nos ». Venerabilibus Servis Dei Avellino Rodrı´guez Alonso, presbytero professo ex Ordine Fratrum Sancti Augustini, et XCVII Sociis eiusdem Ordinis, necnon VI Sociis ex clero dioecesano, Beatorum martyrum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3876,11 +3876,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/si-exprobramini-2007",
+    "id": "mag:benedictus-xvi/si-exprobramini-2007",
     "title": "« Si exprobramini ». Venerabili Servo Dei Bernardo Placido Fa´ brega Julia` , religioso professo Instituti Fratrum Maristarum a Scholis, martyri, Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3898,11 +3898,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/vivat-christus-rex-2007",
+    "id": "mag:benedictus-xvi/vivat-christus-rex-2007",
     "title": "« Vivat Christus Rex! ». Venerabilibus Servis Dei Emmanuelae a Corde Iesu Arriola Uranga, professae ex Congregatione Ancillarum Adoratricum Sanctissimi Sacramenti et Caritatis, et XXII Sociis Beatorum martyrum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-28",
     "source": {
@@ -3920,11 +3920,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/lent-2008",
+    "id": "mag:benedictus-xvi/lent-2008",
     "title": "Messaggio di Benedetto XVI per la Quaresima 2008",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-10-30",
     "source": {
@@ -3958,11 +3958,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/in-ipsa-hora-2007",
+    "id": "mag:benedictus-xvi/in-ipsa-hora-2007",
     "title": "« In ipsa hora ». Venerabili Servo Dei Zephyrino Namuncura´ caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-11-11",
     "source": {
@@ -3980,11 +3980,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2007-11-18",
+    "id": "mag:benedictus-xvi/apostolic-letter-2007-11-18",
     "title": "Lettera Apostolica inviata a nome del Santo Padre dal Signor Cardinale Segretario di Stato in occasione dell'iscrizione all'albo dei Beati di Antonio Rosmini",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-11-18",
     "source": {
@@ -4002,11 +4002,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/spe-salvi-2007",
+    "id": "mag:benedictus-xvi/spe-salvi-2007",
     "title": "Spe salvi",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-11-30",
     "source": {
@@ -4041,11 +4041,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/humiliter-in-christo-2007",
+    "id": "mag:benedictus-xvi/humiliter-in-christo-2007",
     "title": "« Humiliter in Christo ». Venerabili Dei Servae Lindalvae Justo de Oliveira caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-12-02",
     "source": {
@@ -4063,11 +4063,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-prayer-for-vocations-2008",
+    "id": "mag:benedictus-xvi/world-day-of-prayer-for-vocations-2008",
     "title": "XLV Giornata Mondiale di Preghiera per le Vocazioni, 2008",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-12-03",
     "source": {
@@ -4099,11 +4099,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-peace-2008",
+    "id": "mag:benedictus-xvi/world-day-of-peace-2008",
     "title": "XLI Giornata Mondiale della Pace 2008, Famiglia umana, comunità di pace",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-12-08",
     "source": {
@@ -4137,11 +4137,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-christmas-2007",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-christmas-2007",
     "title": "Messaggio Urbi et Orbi - Natale 2007",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-12-25",
     "source": {
@@ -4172,11 +4172,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/techimanensis-2007",
+    "id": "mag:benedictus-xvi/techimanensis-2007",
     "title": "Techimanensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2007-12-28",
     "source": {
@@ -4204,11 +4204,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-the-sick-2008",
+    "id": "mag:benedictus-xvi/world-day-of-the-sick-2008",
     "title": "XVI Giornata Mondiale del Malato, 2008",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-01-11",
     "source": {
@@ -4239,11 +4239,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-communications-day-2008",
+    "id": "mag:benedictus-xvi/world-communications-day-2008",
     "title": "XLII Giornata Mondiale delle Comunicazioni Sociali, 2008 - I mezzi di comunicazione sociale: al bivio fra protagonismo e servizio. Cercare la Verità per condividerla",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-01-24",
     "source": {
@@ -4274,11 +4274,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/cassoviensis-2008",
+    "id": "mag:benedictus-xvi/cassoviensis-2008",
     "title": "Cassoviensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-01-30",
     "source": {
@@ -4300,11 +4300,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/quae-sui-oblita-2008",
+    "id": "mag:benedictus-xvi/quae-sui-oblita-2008",
     "title": "« Quae sui oblita ». Venerabili Dei Servae Iosephinae Nicoli caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-02-03",
     "source": {
@@ -4322,11 +4322,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/slovachia-2008",
+    "id": "mag:benedictus-xvi/slovachia-2008",
     "title": "Slovachia",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-02-14",
     "source": {
@@ -4350,11 +4350,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/florianensis-2008",
+    "id": "mag:benedictus-xvi/florianensis-2008",
     "title": "Florianensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-02-27",
     "source": {
@@ -4382,11 +4382,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/faiardensis-humacaensis-2008",
+    "id": "mag:benedictus-xvi/faiardensis-humacaensis-2008",
     "title": "Faiardensis-Humacaensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-03-11",
     "source": {
@@ -4414,11 +4414,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-easter-2008",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-easter-2008",
     "title": "Messaggio Urbi et Orbi - Pasqua 2008",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-03-23",
     "source": {
@@ -4450,11 +4450,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/insulensem-2008",
+    "id": "mag:benedictus-xvi/insulensem-2008",
     "title": "Insulensem",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-03-30",
     "source": {
@@ -4478,11 +4478,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/quisquis-unum-2008",
+    "id": "mag:benedictus-xvi/quisquis-unum-2008",
     "title": "« Quisquis unum ». Venerabili Dei Servae Caelestinae a Matre Dei (quae saeculari nomine Maria Anna Donati appellatur) caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-03-30",
     "source": {
@@ -4500,11 +4500,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/huariensis-2008",
+    "id": "mag:benedictus-xvi/huariensis-2008",
     "title": "Huariensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-04-02",
     "source": {
@@ -4532,11 +4532,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/laudatus-sit-deus-2008",
+    "id": "mag:benedictus-xvi/laudatus-sit-deus-2008",
     "title": "« Laudatus sit Deus ». Venerabili Dei Servae Candelariae a Sancto Ioseph (quae saeculari nomine Susanna Pax Castillo Ramı´rez appellatur) caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-04-27",
     "source": {
@@ -4554,11 +4554,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/qui-manducat-2008",
+    "id": "mag:benedictus-xvi/qui-manducat-2008",
     "title": "« Qui manducat ». Venerabili Servae Dei Mariae Magdalenae ab Incarnatione (in saec.:Catharinae Sordini) Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-05-03",
     "source": {
@@ -4576,11 +4576,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/multum-pro-christo-2008",
+    "id": "mag:benedictus-xvi/multum-pro-christo-2008",
     "title": "« Multum pro Christo ». Venerabili Dei Servae Mariae Rosae Flesch (in saeculo Margaritae) caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-05-04",
     "source": {
@@ -4598,11 +4598,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/cum-pium-2008",
+    "id": "mag:benedictus-xvi/cum-pium-2008",
     "title": "Cum pium, Lettera Apostolica sub plumbo datae",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-05-10",
     "source": {
@@ -4617,11 +4617,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/world-mission-day-2008",
+    "id": "mag:benedictus-xvi/world-mission-day-2008",
     "title": "Giornata Missionaria Mondiale 2008",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-05-11",
     "source": {
@@ -4650,11 +4650,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/kotakina-baluensis-2008",
+    "id": "mag:benedictus-xvi/kotakina-baluensis-2008",
     "title": "Kotakina-Baluensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-05-23",
     "source": {
@@ -4678,11 +4678,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/domine-volo-2008",
+    "id": "mag:benedictus-xvi/domine-volo-2008",
     "title": "« Domine, volo ». Venerabili Servae Dei Mariae Iosephae a Iesu Crucifixo Beatorum honores tribuuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-06-01",
     "source": {
@@ -4700,11 +4700,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/diacovensis-osijekensis-2008",
+    "id": "mag:benedictus-xvi/diacovensis-osijekensis-2008",
     "title": "Diacovensis-Osijekensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-06-18",
     "source": {
@@ -4726,11 +4726,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/sirmiensis-2008",
+    "id": "mag:benedictus-xvi/sirmiensis-2008",
     "title": "Sirmiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-06-18",
     "source": {
@@ -4748,11 +4748,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/kribensis-2008",
+    "id": "mag:benedictus-xvi/kribensis-2008",
     "title": "Kribensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-06-19",
     "source": {
@@ -4780,11 +4780,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/antiqua-ordinatione-2008",
+    "id": "mag:benedictus-xvi/antiqua-ordinatione-2008",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Antiqua ordinatione, con la quale è stata promulgata la Lex propria del Supremo Tribunale della Segnatura Apostolica",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-06-21",
     "source": {
@@ -4806,11 +4806,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/ad-totius-dominici-2008",
+    "id": "mag:benedictus-xvi/ad-totius-dominici-2008",
     "title": "Ad totius dominici. Nova conditur Provincia Ecclesiastica, scilicet Diacovensis-Osijekensis quae sedes ad dignitatem Ecclesiae metropolitanae attollitur",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-06-22",
     "source": {
@@ -4831,11 +4831,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/nunc-autem-manet-2008",
+    "id": "mag:benedictus-xvi/nunc-autem-manet-2008",
     "title": "« Nunc autem manet ». Venerabili Servo Dei Iacobo a Ghazir (in saec.:Kalil Haddad), presbytero ex O.F.M. Cap., Beatorum honores tribuuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-06-22",
     "source": {
@@ -4853,11 +4853,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/pastorali-navitati-2008",
+    "id": "mag:benedictus-xvi/pastorali-navitati-2008",
     "title": "Pastorali navitati. In Serbia restituitur dioecesis Sirmiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-06-22",
     "source": {
@@ -4878,11 +4878,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/nihil-aliud-ego-2008",
+    "id": "mag:benedictus-xvi/nihil-aliud-ego-2008",
     "title": "« Nihil aliud ego ». Venerabili Dei Servae Iosephae Hendrinae Stenmanns caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-06-29",
     "source": {
@@ -4900,11 +4900,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/cum-nimirum-2008",
+    "id": "mag:benedictus-xvi/cum-nimirum-2008",
     "title": "Cum nimirum. Sanctuario Ottingensi Beatae Mariae Virgini dicato Rosa aurea tribuitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-07-01",
     "source": {
@@ -4922,11 +4922,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/nigromontana-2008",
+    "id": "mag:benedictus-xvi/nigromontana-2008",
     "title": "Nigromontana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-07-02",
     "source": {
@@ -4950,11 +4950,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/sinuvitullensis-miragoanensis-2008",
+    "id": "mag:benedictus-xvi/sinuvitullensis-miragoanensis-2008",
     "title": "Sinuvitullensis-Miragoanensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-07-13",
     "source": {
@@ -4982,11 +4982,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/galapagensis-2008",
+    "id": "mag:benedictus-xvi/galapagensis-2008",
     "title": "Galapagensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-07-15",
     "source": {
@@ -5014,11 +5014,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/kayangana-2008",
+    "id": "mag:benedictus-xvi/kayangana-2008",
     "title": "Kayangana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-08-14",
     "source": {
@@ -5042,11 +5042,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/spiritale-omnium-2008",
+    "id": "mag:benedictus-xvi/spiritale-omnium-2008",
     "title": "Spiritale omnium. Templum paroeciale Deo dicatum in honorem Sacratissimi Cordis Iesu in oppido vulgo Da˘browa Go´rnicza – Strzemieszyce, Sosnoviensi in dioecesi, ad gradum Basilicae Minoris evehitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-08-19",
     "source": {
@@ -5064,11 +5064,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-migrants-and-refugees-2009",
+    "id": "mag:benedictus-xvi/world-day-of-migrants-and-refugees-2009",
     "title": "Messaggio per la 95ª Giornata Mondiale del Migrante e del Rifugiato 2009",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-08-24",
     "source": {
@@ -5099,11 +5099,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/membra-christi-2008",
+    "id": "mag:benedictus-xvi/membra-christi-2008",
     "title": "« Membra Christi ». Venerabili Dei Servae Vincentiae Mariae Poloni caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-09-21",
     "source": {
@@ -5121,11 +5121,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/qui-sequitur-2008",
+    "id": "mag:benedictus-xvi/qui-sequitur-2008",
     "title": "« Qui sequitur ». Venerabili Dei Servo Michae¨ li Sopoc´ ko Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-09-28",
     "source": {
@@ -5143,11 +5143,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/spiritus-domini-2008",
+    "id": "mag:benedictus-xvi/spiritus-domini-2008",
     "title": "« Spiritus Domini ». Venerabili Dei Servo Francisco Pianzola caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-10-04",
     "source": {
@@ -5165,11 +5165,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/animadverto-me-2008",
+    "id": "mag:benedictus-xvi/animadverto-me-2008",
     "title": "Animadverto me, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Anna Mutthahupadathu",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-10-12",
     "source": {
@@ -5184,11 +5184,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/beata-narcissa-2008",
+    "id": "mag:benedictus-xvi/beata-narcissa-2008",
     "title": "Beata Narcissa, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Narcisa di Gesù Martillo y Moràn",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-10-12",
     "source": {
@@ -5203,11 +5203,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/nihil-aliud-2008",
+    "id": "mag:benedictus-xvi/nihil-aliud-2008",
     "title": "Nihil aliud, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Maria Bernarda Bütler",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-10-12",
     "source": {
@@ -5222,11 +5222,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/venit-enim-filius-2008",
+    "id": "mag:benedictus-xvi/venit-enim-filius-2008",
     "title": "Venit enim Filius, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Gaetano Errico",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-10-12",
     "source": {
@@ -5241,11 +5241,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/world-food-day-2008",
+    "id": "mag:benedictus-xvi/world-food-day-2008",
     "title": "Messaggio in occasione della Giornata Mondiale dell’Alimentazione 2008",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-10-13",
     "source": {
@@ -5274,11 +5274,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/coniuges-christiani-2008",
+    "id": "mag:benedictus-xvi/coniuges-christiani-2008",
     "title": "« Coniuges christiani ». Venerabilibus Dei Servis Ludovico Martin et Ze ´lie Mariae Gue ´rin Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-10-19",
     "source": {
@@ -5296,11 +5296,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2008-10-28",
+    "id": "mag:benedictus-xvi/apostolic-letter-2008-10-28",
     "title": "Lettera Apostolica al Card. Joachim Meisner in occasione del VII Centenario della morte del beato Giovanni Duns Scoto",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-10-28",
     "source": {
@@ -5320,11 +5320,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2008-11-01-1",
+    "id": "mag:benedictus-xvi/apostolic-letter-2008-11-01-1",
     "title": "Circa l’Opera del Pane dei Poveri",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-11-01",
     "source": {
@@ -5344,11 +5344,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2008-11-01-2",
+    "id": "mag:benedictus-xvi/apostolic-letter-2008-11-01-2",
     "title": "Regolamento dell’Opera del Pane dei Poveri",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-11-01",
     "source": {
@@ -5368,11 +5368,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/reddite-ergo-2008",
+    "id": "mag:benedictus-xvi/reddite-ergo-2008",
     "title": "« Reddite ergo ». Venerabilibus Servis Dei Martyribus Petro Kibe Kasui, S.I. ac centum octoginta et septem Sociis Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-11-24",
     "source": {
@@ -5390,11 +5390,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/gomez-palaciensis-2008",
+    "id": "mag:benedictus-xvi/gomez-palaciensis-2008",
     "title": "Gomez-Palaciensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-11-25",
     "source": {
@@ -5418,11 +5418,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/et-in-quamcumque-2008",
+    "id": "mag:benedictus-xvi/et-in-quamcumque-2008",
     "title": "« Et in quamcumque ». Venerabili Dei Servo Iosepho Olallo Valde´ s caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-11-29",
     "source": {
@@ -5440,11 +5440,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/teotihuacana-2008",
+    "id": "mag:benedictus-xvi/teotihuacana-2008",
     "title": "Teotihuacana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-12-03",
     "source": {
@@ -5468,11 +5468,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-peace-2009",
+    "id": "mag:benedictus-xvi/world-day-of-peace-2009",
     "title": "XLII Giornata Mondiale della Pace 2009, Combattere la povertà, costruire la pace",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-12-08",
     "source": {
@@ -5500,11 +5500,11 @@
     "sourceGenreLabel": "messages/peace"
   },
   {
-    "id": "mag:benedict-xvi/lent-2009",
+    "id": "mag:benedictus-xvi/lent-2009",
     "title": "Messaggio di Benedetto XVI per la Quaresima 2009",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-12-11",
     "source": {
@@ -5540,11 +5540,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-christmas-2008",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-christmas-2008",
     "title": "Messaggio Urbi et Orbi - Natale 2008",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2008-12-25",
     "source": {
@@ -5570,11 +5570,11 @@
     "sourceGenreLabel": "messages/urbi"
   },
   {
-    "id": "mag:benedict-xvi/rutana-2009",
+    "id": "mag:benedictus-xvi/rutana-2009",
     "title": "Rutana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-01-17",
     "source": {
@@ -5598,11 +5598,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-prayer-for-vocations-2009",
+    "id": "mag:benedictus-xvi/world-day-of-prayer-for-vocations-2009",
     "title": "XLVI Giornata Mondiale di Preghiera per le Vocazioni, 2009",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-01-20",
     "source": {
@@ -5634,11 +5634,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/hpaanensis-2009",
+    "id": "mag:benedictus-xvi/hpaanensis-2009",
     "title": "Hpaanensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-01-24",
     "source": {
@@ -5666,11 +5666,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-communications-day-2009",
+    "id": "mag:benedictus-xvi/world-communications-day-2009",
     "title": "XLIII Giornata Mondiale delle Comunicazioni Sociali, 2009 - Nuove tecnologie, nuove relazioni. Promuovere una cultura di rispetto, di dialogo, di amicizia",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-01-24",
     "source": {
@@ -5701,11 +5701,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-the-sick-2009",
+    "id": "mag:benedictus-xvi/world-day-of-the-sick-2009",
     "title": "XVII Giornata Mondiale del Malato, 2009",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-02-02",
     "source": {
@@ -5736,11 +5736,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-youth-day-2009",
+    "id": "mag:benedictus-xvi/world-youth-day-2009",
     "title": "XXIV Giornata Mondiale della Gioventù, 2009",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-02-22",
     "source": {
@@ -5774,11 +5774,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/la-remissione-della-scomunica-2009",
+    "id": "mag:benedictus-xvi/la-remissione-della-scomunica-2009",
     "title": "La remissione della scomunica. Ad Episcopos Ecclesiae Catholicae",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-03-10",
     "source": {
@@ -5796,11 +5796,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/esquelensis-2009",
+    "id": "mag:benedictus-xvi/esquelensis-2009",
     "title": "Esquelensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-03-14",
     "source": {
@@ -5828,11 +5828,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/namibensis-2009",
+    "id": "mag:benedictus-xvi/namibensis-2009",
     "title": "Namibensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-03-21",
     "source": {
@@ -5860,11 +5860,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/libmanana-2009",
+    "id": "mag:benedictus-xvi/libmanana-2009",
     "title": "Libmanana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-03-25",
     "source": {
@@ -5888,11 +5888,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-easter-2009",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-easter-2009",
     "title": "Messaggio Urbi et Orbi - Pasqua 2009",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-04-12",
     "source": {
@@ -5917,11 +5917,11 @@
     "sourceGenreLabel": "messages/urbi"
   },
   {
-    "id": "mag:benedict-xvi/accipite-armaturam-2009",
+    "id": "mag:benedictus-xvi/accipite-armaturam-2009",
     "title": "Accipite armaturam, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Nonio Alvarez Pereira",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-04-26",
     "source": {
@@ -5936,11 +5936,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/ancillae-operantur-2009",
+    "id": "mag:benedictus-xvi/ancillae-operantur-2009",
     "title": "Ancillae operantur, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Caterina Volpicelli",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-04-26",
     "source": {
@@ -5955,11 +5955,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/haec-verba-scripturae-2009",
+    "id": "mag:benedictus-xvi/haec-verba-scripturae-2009",
     "title": "Haec verba Scripturae, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Arcangelo Tadini",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-04-26",
     "source": {
@@ -5974,11 +5974,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/hoc-est-verbum-2009",
+    "id": "mag:benedictus-xvi/hoc-est-verbum-2009",
     "title": "Hoc est verbum, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Gertrude Comensoli",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-04-26",
     "source": {
@@ -5993,11 +5993,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/maiorem-hac-2009",
+    "id": "mag:benedictus-xvi/maiorem-hac-2009",
     "title": "Maiorem hac, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Bernardo Tolomei",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-04-26",
     "source": {
@@ -6012,11 +6012,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/mongensis-2009",
+    "id": "mag:benedictus-xvi/mongensis-2009",
     "title": "Mongensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-06-03",
     "source": {
@@ -6044,11 +6044,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/oberensis-2009",
+    "id": "mag:benedictus-xvi/oberensis-2009",
     "title": "Oberensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-06-13",
     "source": {
@@ -6076,11 +6076,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2009-06-16",
+    "id": "mag:benedictus-xvi/apostolic-letter-2009-06-16",
     "title": "Ad Presbyteros Ecclesiae Catholicae",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-06-16",
     "source": {
@@ -6097,11 +6097,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/caritas-in-veritate-2009",
+    "id": "mag:benedictus-xvi/caritas-in-veritate-2009",
     "title": "Caritas in veritate",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-06-29",
     "source": {
@@ -6136,11 +6136,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-mission-day-2009",
+    "id": "mag:benedictus-xvi/world-mission-day-2009",
     "title": "Giornata Missionaria Mondiale 2009",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-06-29",
     "source": {
@@ -6169,11 +6169,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ecclesiae-unitatem-2009",
+    "id": "mag:benedictus-xvi/ecclesiae-unitatem-2009",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Ecclesiae unitatem",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-07-02",
     "source": {
@@ -6194,11 +6194,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/et-hoc-mandatum-2009",
+    "id": "mag:benedictus-xvi/et-hoc-mandatum-2009",
     "title": "« Et hoc mandatum ». Venerabili Dei Servae Ioannae Aemiliae de Villeneuve caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-07-05",
     "source": {
@@ -6216,11 +6216,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2009-07-07",
+    "id": "mag:benedictus-xvi/apostolic-letter-2009-07-07",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" con la quale viene approvato il nuovo statuto dell'Ufficio del Lavoro della Sede Apostolica (ULSA)",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-07-07",
     "source": {
@@ -6234,11 +6234,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/et-circumibat-iesus-2009",
+    "id": "mag:benedictus-xvi/et-circumibat-iesus-2009",
     "title": "« Et circumibat Iesus ». Venerabili Dei Servo Eustachio Kugler caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-04",
     "source": {
@@ -6256,11 +6256,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2009-10-11",
+    "id": "mag:benedictus-xvi/apostolic-letter-2009-10-11",
     "title": "Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Padre Damiano de Veuster",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-11",
     "source": {
@@ -6274,11 +6274,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/et-quicumque-2009",
+    "id": "mag:benedictus-xvi/et-quicumque-2009",
     "title": "Et, quicumque, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Maria della Croce",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-11",
     "source": {
@@ -6293,11 +6293,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/in-convertendo-dominus-2009",
+    "id": "mag:benedictus-xvi/in-convertendo-dominus-2009",
     "title": "In convertendo Dominus, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Sigismondo Felice Feliński",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-11",
     "source": {
@@ -6312,11 +6312,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/iustorum-autem-2009",
+    "id": "mag:benedictus-xvi/iustorum-autem-2009",
     "title": "Iustorum autem, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Raphaeli Arnáiz Barón",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-11",
     "source": {
@@ -6331,11 +6331,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/praedicationem-christianae-2009",
+    "id": "mag:benedictus-xvi/praedicationem-christianae-2009",
     "title": "Praedicationem christianae, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Francesco Coll y Guitart",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-11",
     "source": {
@@ -6350,11 +6350,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-migrants-and-refugees-2010",
+    "id": "mag:benedictus-xvi/world-day-of-migrants-and-refugees-2010",
     "title": "Messaggio per la 96ª Giornata Mondiale del Migrante e del Rifugiato 2010",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-16",
     "source": {
@@ -6379,11 +6379,11 @@
     "sourceGenreLabel": "messages/migration"
   },
   {
-    "id": "mag:benedict-xvi/world-food-day-2009",
+    "id": "mag:benedictus-xvi/world-food-day-2009",
     "title": "Messaggio in occasione della Giornata Mondiale dell’Alimentazione 2009",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-16",
     "source": {
@@ -6406,11 +6406,11 @@
     "sourceGenreLabel": "messages/food"
   },
   {
-    "id": "mag:benedict-xvi/vos-autem-estis-2009",
+    "id": "mag:benedictus-xvi/vos-autem-estis-2009",
     "title": "« Vos autem estis ». Venerabili Dei Servo Cyriaco Mariae Sancha y Herva´s Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-18",
     "source": {
@@ -6428,11 +6428,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/et-qui-susceperit-2009",
+    "id": "mag:benedictus-xvi/et-qui-susceperit-2009",
     "title": "« Et qui susceperit ». Venerabili Dei Servo Carolo Gnocchi caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-25",
     "source": {
@@ -6450,11 +6450,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/omnium-in-mentem-2009",
+    "id": "mag:benedictus-xvi/omnium-in-mentem-2009",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Omnium in mentem, con la quale vengono mutate alcune norme del Codice di Diritto Canonico",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-26",
     "source": {
@@ -6475,11 +6475,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/lent-2010",
+    "id": "mag:benedictus-xvi/lent-2010",
     "title": "Messaggio di Benedetto XVI per la Quaresima 2010",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-30",
     "source": {
@@ -6506,11 +6506,11 @@
     "sourceGenreLabel": "messages/lent"
   },
   {
-    "id": "mag:benedict-xvi/dico-autem-vobis-2009",
+    "id": "mag:benedictus-xvi/dico-autem-vobis-2009",
     "title": "« Dico autem vobis ». Venerabili Dei Servo Zoltano Ludovico Meszle´nyi caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-10-31",
     "source": {
@@ -6528,11 +6528,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/anglicanorum-coetibus-2009",
+    "id": "mag:benedictus-xvi/anglicanorum-coetibus-2009",
     "title": "Anglicanorum coetibus circa l'istituzione di Ordinariati Personali per Anglicani che entrano nella piena comunione con la Chiesa Cattolica",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-11-04",
     "source": {
@@ -6562,11 +6562,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/hyacinthi-de-yaguachi-2009",
+    "id": "mag:benedictus-xvi/hyacinthi-de-yaguachi-2009",
     "title": "Hyacinthi de Yaguachi",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-11-04",
     "source": {
@@ -6584,11 +6584,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-prayer-for-vocations-2010",
+    "id": "mag:benedictus-xvi/world-day-of-prayer-for-vocations-2010",
     "title": "XLVII Giornata Mondiale di Preghiera per le Vocazioni, 2010",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-11-13",
     "source": {
@@ -6621,11 +6621,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-the-sick-2010",
+    "id": "mag:benedictus-xvi/world-day-of-the-sick-2010",
     "title": "XVIII Giornata Mondiale del Malato, 2010",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-11-22",
     "source": {
@@ -6656,11 +6656,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/tenancingana-2009",
+    "id": "mag:benedictus-xvi/tenancingana-2009",
     "title": "Tenancingana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-11-26",
     "source": {
@@ -6684,11 +6684,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/bellovariensis-crisiensis-2009",
+    "id": "mag:benedictus-xvi/bellovariensis-crisiensis-2009",
     "title": "Bellovariensis-Crisiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-12-05",
     "source": {
@@ -6710,11 +6710,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/gambellensis-2009",
+    "id": "mag:benedictus-xvi/gambellensis-2009",
     "title": "Gambellensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-12-05",
     "source": {
@@ -6736,11 +6736,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/gimaensis-bongana-2009",
+    "id": "mag:benedictus-xvi/gimaensis-bongana-2009",
     "title": "Gimaënsis-Bongana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-12-05",
     "source": {
@@ -6762,11 +6762,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/sisciensis-2009",
+    "id": "mag:benedictus-xvi/sisciensis-2009",
     "title": "Sisciensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-12-05",
     "source": {
@@ -6788,11 +6788,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-peace-2010",
+    "id": "mag:benedictus-xvi/world-day-of-peace-2010",
     "title": "XLIII Giornata Mondiale della Pace 2010, Se vuoi coltivare la pace, custodisci il creato",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-12-08",
     "source": {
@@ -6828,11 +6828,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/russiae-2009",
+    "id": "mag:benedictus-xvi/russiae-2009",
     "title": "Russiae",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-12-09",
     "source": {
@@ -6856,11 +6856,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-christmas-2009",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-christmas-2009",
     "title": "Messaggio Urbi et Orbi - Natale 2009",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2009-12-25",
     "source": {
@@ -6892,11 +6892,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/donkorkromensis-2010",
+    "id": "mag:benedictus-xvi/donkorkromensis-2010",
     "title": "Donkorkromensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-01-19",
     "source": {
@@ -6918,11 +6918,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/hosannensis-2010",
+    "id": "mag:benedictus-xvi/hosannensis-2010",
     "title": "Hosannensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-01-20",
     "source": {
@@ -6950,11 +6950,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/quis-non-separabit-2010",
+    "id": "mag:benedictus-xvi/quis-non-separabit-2010",
     "title": "« Quis non separabit ». Venerabili Dei Servo Iosepho Samsó Elías, presbytero, caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-01-23",
     "source": {
@@ -6972,11 +6972,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-communications-day-2010",
+    "id": "mag:benedictus-xvi/world-communications-day-2010",
     "title": "XLIV Giornata Mondiale delle Comunicazioni Sociali, 2010 - Il sacerdote e la pastorale nel mondo digitale: i nuovi media al servizio della Parola",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-01-24",
     "source": {
@@ -7007,11 +7007,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/malianensis-2010",
+    "id": "mag:benedictus-xvi/malianensis-2010",
     "title": "Malianensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-01-30",
     "source": {
@@ -7039,11 +7039,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/papal-bull-2010-01-31",
+    "id": "mag:benedictus-xvi/papal-bull-2010-01-31",
     "title": "Domini verbum - Vicariatus Apostolicus, Donkorkromensis appellandus, in Ghanae finibus conditur",
     "idStatus": "provisional",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-01-31",
     "source": {
@@ -7063,11 +7063,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-mission-day-2010",
+    "id": "mag:benedictus-xvi/world-mission-day-2010",
     "title": "Giornata Missionaria Mondiale 2010",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-02-06",
     "source": {
@@ -7096,11 +7096,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/perantiquis-iam-temporibus-2010",
+    "id": "mag:benedictus-xvi/perantiquis-iam-temporibus-2010",
     "title": "Perantiquis iam temporibus. Collegium Teutonicum S. Mariae in Coemeterio titulo «Pontificium» decoratur",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-02-18",
     "source": {
@@ -7121,11 +7121,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/sancti-ioannis-baptistae-de-calama-2010",
+    "id": "mag:benedictus-xvi/sancti-ioannis-baptistae-de-calama-2010",
     "title": "Sancti Ioannis Baptistae De Calama",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-02-20",
     "source": {
@@ -7149,11 +7149,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/tunetana-2010",
+    "id": "mag:benedictus-xvi/tunetana-2010",
     "title": "Tunetana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-02-22",
     "source": {
@@ -7177,11 +7177,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-youth-day-2010",
+    "id": "mag:benedictus-xvi/world-youth-day-2010",
     "title": "XXV Giornata Mondiale della Gioventù, 2010",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-02-22",
     "source": {
@@ -7212,11 +7212,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/toamasinensis-2010",
+    "id": "mag:benedictus-xvi/toamasinensis-2010",
     "title": "Toamasinensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-02-26",
     "source": {
@@ -7238,11 +7238,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/spiritali-progressioni-2010",
+    "id": "mag:benedictus-xvi/spiritali-progressioni-2010",
     "title": "Spiritali progressioni. In Madagascaria nova conditur Provincia Ecclesiastica, Toamasinensis appellanda",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-02-27",
     "source": {
@@ -7263,11 +7263,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-easter-2010",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-easter-2010",
     "title": "Messaggio Urbi et Orbi - Pasqua 2010",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-04-04",
     "source": {
@@ -7298,11 +7298,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/videbunt-in-quem-2010",
+    "id": "mag:benedictus-xvi/videbunt-in-quem-2010",
     "title": "« Videbunt in quem ». Venerabili Dei Servo Bernardo Francisco de Hoyos caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-04-18",
     "source": {
@@ -7320,11 +7320,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/amen-dico-vobis-2010",
+    "id": "mag:benedictus-xvi/amen-dico-vobis-2010",
     "title": "« Amen dico vobis ». Venerabili Dei Servo Angelo Paoli, O. Carm., Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-04-25",
     "source": {
@@ -7342,11 +7342,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/domine-non-est-2010",
+    "id": "mag:benedictus-xvi/domine-non-est-2010",
     "title": "« Domine, non est ». Venerabili Dei Servo Iosepho Tous y Soler, O.F.M. Cap., Beatorum honores decernuntur: Addendum",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-04-25",
     "source": {
@@ -7364,11 +7364,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/quettensis-2010",
+    "id": "mag:benedictus-xvi/quettensis-2010",
     "title": "Quettensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-04-29",
     "source": {
@@ -7396,11 +7396,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/insularum-comorensium-2010",
+    "id": "mag:benedictus-xvi/insularum-comorensium-2010",
     "title": "Insularum Comorensium",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-05-01",
     "source": {
@@ -7418,11 +7418,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/ipilensis-2010",
+    "id": "mag:benedictus-xvi/ipilensis-2010",
     "title": "Ipilensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-05-01",
     "source": {
@@ -7444,11 +7444,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/ad-aptius-fovendum-2010",
+    "id": "mag:benedictus-xvi/ad-aptius-fovendum-2010",
     "title": "Ad aptius fovendum. In Myanmar nova conditur dioecesis Kalayensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-05-22",
     "source": {
@@ -7469,11 +7469,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/libentissime-igitur-2010",
+    "id": "mag:benedictus-xvi/libentissime-igitur-2010",
     "title": "« Libentissime igitur ». Venerabili Dei Servae Teresiae Manganiello Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-05-22",
     "source": {
@@ -7491,11 +7491,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ego-autem-2010",
+    "id": "mag:benedictus-xvi/ego-autem-2010",
     "title": "« Ego autem ». Venerabili Dei Servae Mariae Petrae De Micheli caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-05-30",
     "source": {
@@ -7513,11 +7513,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/testes-christianae-2010",
+    "id": "mag:benedictus-xvi/testes-christianae-2010",
     "title": "« Testes christianae ». Venerabili Servo Dei Georgio Popiełuszko Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-06-06",
     "source": {
@@ -7535,11 +7535,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/spe-gaudentes-2010",
+    "id": "mag:benedictus-xvi/spe-gaudentes-2010",
     "title": "« Spe gaudentes ». Venerabili Dei Servo Aloisio Grozde caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-06-13",
     "source": {
@@ -7557,11 +7557,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/salicensis-2010",
+    "id": "mag:benedictus-xvi/salicensis-2010",
     "title": "Salicensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-06-16",
     "source": {
@@ -7589,11 +7589,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/induite-dominum-2010",
+    "id": "mag:benedictus-xvi/induite-dominum-2010",
     "title": "« Induite Dominum ». Venerabili Dei Servo Emmanueli Lozano Garrido Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-06-22",
     "source": {
@@ -7611,11 +7611,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/venite-ad-me-2010",
+    "id": "mag:benedictus-xvi/venite-ad-me-2010",
     "title": "« Venite ad me ». Venerabili Dei Servo Stephano Nehmé Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-06-27",
     "source": {
@@ -7633,11 +7633,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ab-incohato-iam-2010",
+    "id": "mag:benedictus-xvi/ab-incohato-iam-2010",
     "title": "Ab incohato iam. Sanctuario Dominae Nostrae del Valle Catamarcensis dioecesis Rosa aurea tribuitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-06-29",
     "source": {
@@ -7655,11 +7655,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/foederatae-civitates-americae-septentrionalis-2010",
+    "id": "mag:benedictus-xvi/foederatae-civitates-americae-septentrionalis-2010",
     "title": "Foederatae Civitates Americae Septentrionalis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-07-15",
     "source": {
@@ -7683,11 +7683,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/karogana-2010",
+    "id": "mag:benedictus-xvi/karogana-2010",
     "title": "Karogana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-07-21",
     "source": {
@@ -7711,11 +7711,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-youth-day-2011",
+    "id": "mag:benedictus-xvi/world-youth-day-2011",
     "title": "XXVI Giornata Mondiale della Gioventù, 2011",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-08-06",
     "source": {
@@ -7763,11 +7763,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/domine-dominus-noster-2010",
+    "id": "mag:benedictus-xvi/domine-dominus-noster-2010",
     "title": "« Domine, Dominus noster ». Venerabili Dei Servo Leopoldo de Alpandeire caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-09-12",
     "source": {
@@ -7785,11 +7785,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/fili-mi-2010",
+    "id": "mag:benedictus-xvi/fili-mi-2010",
     "title": "« Fili mi ». Venerabili Servae Dei Mariae Isabellae Salvat y Romero Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-09-18",
     "source": {
@@ -7807,11 +7807,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/dico-autem-2010",
+    "id": "mag:benedictus-xvi/dico-autem-2010",
     "title": "« Dico autem ». Venerabili Dei Servo Gerardo Hirschfelder caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-09-19",
     "source": {
@@ -7829,11 +7829,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ubicumque-et-semper-2010",
+    "id": "mag:benedictus-xvi/ubicumque-et-semper-2010",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Ubicumque et semper, con la quale si istituisce il Pontificio Consiglio per la Promozione della Nuova Evangelizzazione",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-09-21",
     "source": {
@@ -7854,11 +7854,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/iesu-ego-2010",
+    "id": "mag:benedictus-xvi/iesu-ego-2010",
     "title": "« Iesu, ego ». Venerabili Servae Dei Clarae Badano Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-09-25",
     "source": {
@@ -7876,11 +7876,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-migrants-and-refugees-2011",
+    "id": "mag:benedictus-xvi/world-day-of-migrants-and-refugees-2011",
     "title": "Messaggio per la 97ª Giornata Mondiale del Migrante e del Rifugiato 2011",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-09-27",
     "source": {
@@ -7905,11 +7905,11 @@
     "sourceGenreLabel": "messages/migration"
   },
   {
-    "id": "mag:benedict-xvi/verbum-domini-2010",
+    "id": "mag:benedictus-xvi/verbum-domini-2010",
     "title": "Verbum Domini: Esortazione Apostolica Postsinodale sulla Parola di Dio nella vita e nella missione della Chiesa",
     "idStatus": "minted",
     "genre": "apostolic-exhortation",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-09-30",
     "source": {
@@ -7937,11 +7937,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/mulierem-fortem-2010",
+    "id": "mag:benedictus-xvi/mulierem-fortem-2010",
     "title": "« Mulierem fortem ». Venerabili Dei Servae Annae Mariae Adorni caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-03",
     "source": {
@@ -7959,11 +7959,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-food-day-2010",
+    "id": "mag:benedictus-xvi/world-food-day-2010",
     "title": "Messaggio in occasione della Giornata Mondiale dell’Alimentazione 2010",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-15",
     "source": {
@@ -7991,11 +7991,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2010-10-17",
+    "id": "mag:benedictus-xvi/apostolic-letter-2010-10-17",
     "title": "Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Padre Stanislao Kazimierczyk",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-17",
     "source": {
@@ -8009,11 +8009,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/beata-illa-creatura-2010",
+    "id": "mag:benedictus-xvi/beata-illa-creatura-2010",
     "title": "Beata illa creatura, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Camilla Battista Varano",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-17",
     "source": {
@@ -8028,11 +8028,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/dedit-quoque-2010",
+    "id": "mag:benedictus-xvi/dedit-quoque-2010",
     "title": "Dedit quoque, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Giulia Salzano",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-17",
     "source": {
@@ -8047,11 +8047,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/quae-stulta-2010",
+    "id": "mag:benedictus-xvi/quae-stulta-2010",
     "title": "Quae stulta, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi André Bessette",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-17",
     "source": {
@@ -8066,11 +8066,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/quicumque-quaesierit-2010",
+    "id": "mag:benedictus-xvi/quicumque-quaesierit-2010",
     "title": "Quicumque quaesierit, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Cándida Maria de Jesús",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-17",
     "source": {
@@ -8085,11 +8085,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/voluntas-dei-2010",
+    "id": "mag:benedictus-xvi/voluntas-dei-2010",
     "title": "Voluntas Dei, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Mary MacKillop",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-17",
     "source": {
@@ -8104,11 +8104,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2010-10-18",
+    "id": "mag:benedictus-xvi/apostolic-letter-2010-10-18",
     "title": "Ad Sacrorum Alumnos Sacerdotali exeunte Anno",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-18",
     "source": {
@@ -8128,11 +8128,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/hic-est-2010",
+    "id": "mag:benedictus-xvi/hic-est-2010",
     "title": "« Hic est ». Venerabili Dei Servae Alfonsae Clerici Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-23",
     "source": {
@@ -8150,11 +8150,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/accipietis-virtutem-2010",
+    "id": "mag:benedictus-xvi/accipietis-virtutem-2010",
     "title": "« Accipietis virtutem ». Venerabili Dei Servo Szilárd Bogdánffy, Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-10-29",
     "source": {
@@ -8172,11 +8172,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/lent-2011",
+    "id": "mag:benedictus-xvi/lent-2011",
     "title": "Messaggio di Benedetto XVI per la Quaresima 2011",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-11-04",
     "source": {
@@ -8208,11 +8208,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/sponsus-noster-2010",
+    "id": "mag:benedictus-xvi/sponsus-noster-2010",
     "title": "« Sponsus noster ». Venerabili Dei Servae Barbarae Maix, caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-11-06",
     "source": {
@@ -8230,11 +8230,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-prayer-for-vocations-2011",
+    "id": "mag:benedictus-xvi/world-day-of-prayer-for-vocations-2011",
     "title": "XLVIII Giornata Mondiale di Preghiera per le Vocazioni, 2011",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-11-15",
     "source": {
@@ -8260,11 +8260,11 @@
     "sourceGenreLabel": "messages/vocations"
   },
   {
-    "id": "mag:benedict-xvi/purpuratis-patribus-2010",
+    "id": "mag:benedictus-xvi/purpuratis-patribus-2010",
     "title": "Purpuratis Patribus",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-11-20",
     "source": {
@@ -8279,11 +8279,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-the-sick-2011",
+    "id": "mag:benedictus-xvi/world-day-of-the-sick-2011",
     "title": "XIX Giornata Mondiale del Malato, 2011",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-11-21",
     "source": {
@@ -8315,11 +8315,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/bundana-2010",
+    "id": "mag:benedictus-xvi/bundana-2010",
     "title": "Bundana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-11-27",
     "source": {
@@ -8343,11 +8343,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-peace-2011",
+    "id": "mag:benedictus-xvi/world-day-of-peace-2011",
     "title": "XLIV Giornata Mondiale della Pace 2011, Libertà religiosa, via per la pace",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-12-08",
     "source": {
@@ -8379,11 +8379,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/camassariensis-2010",
+    "id": "mag:benedictus-xvi/camassariensis-2010",
     "title": "Camassariensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-12-15",
     "source": {
@@ -8411,11 +8411,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-christmas-2010",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-christmas-2010",
     "title": "Messaggio Urbi et Orbi - Natale 2010",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-12-25",
     "source": {
@@ -8447,11 +8447,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2010-12-30",
+    "id": "mag:benedictus-xvi/apostolic-letter-2010-12-30",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" per la prevenzione ed il contrasto delle attività illegali in campo finanziario e monetario",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2010-12-30",
     "source": {
@@ -8477,11 +8477,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-mission-day-2011",
+    "id": "mag:benedictus-xvi/world-mission-day-2011",
     "title": "Giornata Missionaria Mondiale 2011",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-01-06",
     "source": {
@@ -8510,11 +8510,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/boensis-2011",
+    "id": "mag:benedictus-xvi/boensis-2011",
     "title": "Boënsis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-01-15",
     "source": {
@@ -8542,11 +8542,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-communications-day-2011",
+    "id": "mag:benedictus-xvi/world-communications-day-2011",
     "title": "XLV Giornata Mondiale delle Comunicazioni Sociali, 2011 - Verità, annuncio e autenticità di vita nell’era digitale",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-01-24",
     "source": {
@@ -8577,11 +8577,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ordinariatus-militaris-in-bosnia-et-herzegovia-2011",
+    "id": "mag:benedictus-xvi/ordinariatus-militaris-in-bosnia-et-herzegovia-2011",
     "title": "Ordinariatus Militaris in Bosnia et Herzegovia",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-02-01",
     "source": {
@@ -8605,11 +8605,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/lilongvensis-2011",
+    "id": "mag:benedictus-xvi/lilongvensis-2011",
     "title": "Lilongvensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-02-09",
     "source": {
@@ -8637,11 +8637,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/impfondensis-2011",
+    "id": "mag:benedictus-xvi/impfondensis-2011",
     "title": "Impfondensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-02-11",
     "source": {
@@ -8669,11 +8669,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/kondoaensis-2011",
+    "id": "mag:benedictus-xvi/kondoaensis-2011",
     "title": "Kondoaënsis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-03-12",
     "source": {
@@ -8701,11 +8701,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/machiquesensis-2011",
+    "id": "mag:benedictus-xvi/machiquesensis-2011",
     "title": "Machiquesensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-04-09",
     "source": {
@@ -8733,11 +8733,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/malaniensis-2011",
+    "id": "mag:benedictus-xvi/malaniensis-2011",
     "title": "Malaniensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-04-12",
     "source": {
@@ -8759,11 +8759,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/saurimoensis-2011",
+    "id": "mag:benedictus-xvi/saurimoensis-2011",
     "title": "Saurimoënsis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-04-12",
     "source": {
@@ -8785,11 +8785,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/passofundensis-2011",
+    "id": "mag:benedictus-xvi/passofundensis-2011",
     "title": "Passofundensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-04-13",
     "source": {
@@ -8811,11 +8811,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/pelotensis-2011",
+    "id": "mag:benedictus-xvi/pelotensis-2011",
     "title": "Pelotensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-04-13",
     "source": {
@@ -8837,11 +8837,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/sanctae-mariae-2011",
+    "id": "mag:benedictus-xvi/sanctae-mariae-2011",
     "title": "Sanctae-Mariae",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-04-13",
     "source": {
@@ -8859,11 +8859,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-easter-2011",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-easter-2011",
     "title": "Messaggio Urbi et Orbi - Pasqua 2011",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-04-24",
     "source": {
@@ -8894,11 +8894,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2011-05-01",
+    "id": "mag:benedictus-xvi/apostolic-letter-2011-05-01",
     "title": "Lettera Apostolica inviata a nome del Santo Padre dal Segretario di Stato in occasione dell'iscrizione all'albo dei Beati di Papa Giovanni Paolo II",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-05-01",
     "source": {
@@ -8918,11 +8918,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/secundum-eum-2011",
+    "id": "mag:benedictus-xvi/secundum-eum-2011",
     "title": "« Secundum eum ». Venerabili Dei Servo Iustino Mariae Russolillo caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-05-07",
     "source": {
@@ -8940,11 +8940,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ut-omnes-populi-2011",
+    "id": "mag:benedictus-xvi/ut-omnes-populi-2011",
     "title": "« Ut omnes populi ». Venerabili Dei Servae Mariae Seraphinae a Sacro Corde Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-05-13",
     "source": {
@@ -8962,11 +8962,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/videte-hic-est-2011",
+    "id": "mag:benedictus-xvi/videte-hic-est-2011",
     "title": "« Videte hic est ». Venerabili Dei Servae Mariae Clarae a Iesu Infante Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-05-13",
     "source": {
@@ -8984,11 +8984,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/a-domino-est-2011",
+    "id": "mag:benedictus-xvi/a-domino-est-2011",
     "title": "« A Domino est ». Venerabili Dei Servo Georgio Häfner caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-05-15",
     "source": {
@@ -9006,11 +9006,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/hoc-nostrum-2011",
+    "id": "mag:benedictus-xvi/hoc-nostrum-2011",
     "title": "« Hoc nostrum ». Venerabili Dei Servae Dulci Lopes Pontes caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-05-22",
     "source": {
@@ -9028,11 +9028,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/naviraiensis-2011",
+    "id": "mag:benedictus-xvi/naviraiensis-2011",
     "title": "Naviraiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-06-01",
     "source": {
@@ -9060,11 +9060,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/permagnum-est-2011",
+    "id": "mag:benedictus-xvi/permagnum-est-2011",
     "title": "« Permagnum est ». Venerabili Dei Servo Aloisio Andritzki caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-06-13",
     "source": {
@@ -9082,11 +9082,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/torontina-2011",
+    "id": "mag:benedictus-xvi/torontina-2011",
     "title": "Torontina",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-06-14",
     "source": {
@@ -9110,11 +9110,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/me-servant-2011",
+    "id": "mag:benedictus-xvi/me-servant-2011",
     "title": "« Me servant ». Venerabili Dei Servae Margaritae Rutan caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-06-19",
     "source": {
@@ -9132,11 +9132,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/salutate-episcopum-2011",
+    "id": "mag:benedictus-xvi/salutate-episcopum-2011",
     "title": "« Salutate Episcopum ». Venerabilibus Servis Dei Ioanni Henrico Villelmo Prassek, Hermanno Lange et Andreae Paulo Eduardo Müller Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-06-25",
     "source": {
@@ -9154,11 +9154,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/haec-locutus-sum-2011",
+    "id": "mag:benedictus-xvi/haec-locutus-sum-2011",
     "title": "« Haec locutus sum ». Venerabili Dei Servo Clementi Vismara caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-06-26",
     "source": {
@@ -9176,11 +9176,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/venite-ad-me-2011",
+    "id": "mag:benedictus-xvi/venite-ad-me-2011",
     "title": "« Venite ad me ». Venerabili Servo Dei Seraphino Morazzone Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-06-26",
     "source": {
@@ -9198,11 +9198,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ibi-vacabimus-2011",
+    "id": "mag:benedictus-xvi/ibi-vacabimus-2011",
     "title": "« Ibi vacabimus ». Venerabili Dei Servo Ioanni Scheffler, Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-07-03",
     "source": {
@@ -9220,11 +9220,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/sylethensis-2011",
+    "id": "mag:benedictus-xvi/sylethensis-2011",
     "title": "Sylethensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-07-08",
     "source": {
@@ -9252,11 +9252,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/malaesia-2011",
+    "id": "mag:benedictus-xvi/malaesia-2011",
     "title": "Malaesia",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-07-27",
     "source": {
@@ -9280,11 +9280,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/azerbaigianiensis-2011",
+    "id": "mag:benedictus-xvi/azerbaigianiensis-2011",
     "title": "Azerbaigianiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-08-04",
     "source": {
@@ -9312,11 +9312,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/quaerit-semper-2011",
+    "id": "mag:benedictus-xvi/quaerit-semper-2011",
     "title": "Quaerit semper",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-08-30",
     "source": {
@@ -9346,11 +9346,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/crux-mensura-fuit-2011",
+    "id": "mag:benedictus-xvi/crux-mensura-fuit-2011",
     "title": "« Crux mensura fuit ». Venerabili Dei Servae Helenae Aiello Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-09-14",
     "source": {
@@ -9368,11 +9368,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/in-parva-domo-2011",
+    "id": "mag:benedictus-xvi/in-parva-domo-2011",
     "title": "« In Parva Domo ». Venerabili Dei Servo Francisco Paleari Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-09-17",
     "source": {
@@ -9390,11 +9390,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-migrants-and-refugees-2012",
+    "id": "mag:benedictus-xvi/world-day-of-migrants-and-refugees-2012",
     "title": "Messaggio per la 98ª Giornata Mondiale del Migrante e del Rifugiato 2012",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-09-21",
     "source": {
@@ -9419,11 +9419,11 @@
     "sourceGenreLabel": "messages/migration"
   },
   {
-    "id": "mag:benedict-xvi/an-nescitis-2011",
+    "id": "mag:benedictus-xvi/an-nescitis-2011",
     "title": "« An nescitis ». Venerabilibus Servis Dei Mariae Iuliae Ivanisević et IV Sociis Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-09-24",
     "source": {
@@ -9441,11 +9441,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/gratis-accepistis-2011",
+    "id": "mag:benedictus-xvi/gratis-accepistis-2011",
     "title": "« Gratis accepistis ». Venerabili Servae Dei Antoniae Mariae Verna Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-10-02",
     "source": {
@@ -9463,11 +9463,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/deus-caritas-2011",
+    "id": "mag:benedictus-xvi/deus-caritas-2011",
     "title": "« Deus caritas ». Venerabili Servae Dei Mariae Janer Anglarill Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-10-08",
     "source": {
@@ -9485,11 +9485,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/porta-fidei-2011",
+    "id": "mag:benedictus-xvi/porta-fidei-2011",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Porta fidei con la quale si indice l'Anno della fede",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-10-11",
     "source": {
@@ -9521,11 +9521,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-food-day-2011",
+    "id": "mag:benedictus-xvi/world-food-day-2011",
     "title": "Messaggio in occasione della Giornata Mondiale dell’Alimentazione 2011",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-10-17",
     "source": {
@@ -9548,11 +9548,11 @@
     "sourceGenreLabel": "messages/food"
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-prayer-for-vocations-2012",
+    "id": "mag:benedictus-xvi/world-day-of-prayer-for-vocations-2012",
     "title": "XLIX Giornata Mondiale di Preghiera per le Vocazioni, 2012",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-10-18",
     "source": {
@@ -9584,11 +9584,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2011-10-23",
+    "id": "mag:benedictus-xvi/apostolic-letter-2011-10-23",
     "title": "Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Bonifacia Rodríguez Castro",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-10-23",
     "source": {
@@ -9602,11 +9602,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/quaerebam-2011",
+    "id": "mag:benedictus-xvi/quaerebam-2011",
     "title": "Quaerebam, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Guido Maria Conforti",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-10-23",
     "source": {
@@ -9621,11 +9621,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/amen-dico-vobis-2011",
+    "id": "mag:benedictus-xvi/amen-dico-vobis-2011",
     "title": "« Amen dico vobis ». Venerabili Dei Servae Mariae Catharinae Irigoyen Echegaray caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-10-29",
     "source": {
@@ -9643,11 +9643,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/kabvensis-2011",
+    "id": "mag:benedictus-xvi/kabvensis-2011",
     "title": "Kabvensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-10-29",
     "source": {
@@ -9675,11 +9675,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/lent-2012",
+    "id": "mag:benedictus-xvi/lent-2012",
     "title": "Messaggio di Benedetto XVI per la Quaresima 2012",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-11-03",
     "source": {
@@ -9709,11 +9709,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/nunc-consolationem-2011",
+    "id": "mag:benedictus-xvi/nunc-consolationem-2011",
     "title": "« Nunc consolationem ». Venerabili Dei Servo Carolo Lampert Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-11-09",
     "source": {
@@ -9731,11 +9731,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/obidensis-2011",
+    "id": "mag:benedictus-xvi/obidensis-2011",
     "title": "Obidensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-11-09",
     "source": {
@@ -9763,11 +9763,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/africae-munus-2011",
+    "id": "mag:benedictus-xvi/africae-munus-2011",
     "title": "Africae munus: Esortazione Apostolica Postsinodale sulla Chiesa in Africa al servizio della riconciliazione, della giustizia e della pace",
     "idStatus": "minted",
     "genre": "apostolic-exhortation",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-11-19",
     "source": {
@@ -9796,11 +9796,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-the-sick-2012",
+    "id": "mag:benedictus-xvi/world-day-of-the-sick-2012",
     "title": "XX Giornata Mondiale del Malato, 2012",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-11-20",
     "source": {
@@ -9831,11 +9831,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/gauana-2011",
+    "id": "mag:benedictus-xvi/gauana-2011",
     "title": "Gauana",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-11-30",
     "source": {
@@ -9859,11 +9859,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-peace-2012",
+    "id": "mag:benedictus-xvi/world-day-of-peace-2012",
     "title": "XLV Giornata Mondiale della Pace 2012, Educare i giovani alla giustizia e alla pace",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-12-08",
     "source": {
@@ -9895,11 +9895,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/dominus-deus-2011",
+    "id": "mag:benedictus-xvi/dominus-deus-2011",
     "title": "« Dominus Deus ». Venerabilibus Servis Dei Francisco Esteban Lacal et XXII Sociis Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-12-17",
     "source": {
@@ -9917,11 +9917,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-christmas-2011",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-christmas-2011",
     "title": "Messaggio Urbi et Orbi - Natale 2011",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-12-25",
     "source": {
@@ -9952,11 +9952,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ceibensis-2011",
+    "id": "mag:benedictus-xvi/ceibensis-2011",
     "title": "Ceibensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2011-12-30",
     "source": {
@@ -9984,11 +9984,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-mission-day-2012",
+    "id": "mag:benedictus-xvi/world-mission-day-2012",
     "title": "Giornata Missionaria Mondiale 2012",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-01-06",
     "source": {
@@ -10012,11 +10012,11 @@
     "sourceGenreLabel": "messages/missions"
   },
   {
-    "id": "mag:benedict-xvi/ifakarensis-2012",
+    "id": "mag:benedictus-xvi/ifakarensis-2012",
     "title": "Ifakarensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-01-14",
     "source": {
@@ -10044,11 +10044,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-communications-day-2012",
+    "id": "mag:benedictus-xvi/world-communications-day-2012",
     "title": "XLVI Giornata Mondiale delle Comunicazioni Sociali, 2012 - Silenzio e Parola: cammino di evangelizzazione",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-01-24",
     "source": {
@@ -10080,11 +10080,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ideo-omnis-2012",
+    "id": "mag:benedictus-xvi/ideo-omnis-2012",
     "title": "« Ideo omnis ». Venerabili Dei Servae Hildegardi Burjan Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-01-29",
     "source": {
@@ -10102,11 +10102,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/robensis-2012",
+    "id": "mag:benedictus-xvi/robensis-2012",
     "title": "Robensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-02-11",
     "source": {
@@ -10128,11 +10128,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/tenkodogoensis-2012",
+    "id": "mag:benedictus-xvi/tenkodogoensis-2012",
     "title": "Tenkodogoënsis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-02-11",
     "source": {
@@ -10154,11 +10154,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/segheneitensis-2012",
+    "id": "mag:benedictus-xvi/segheneitensis-2012",
     "title": "Segheneitensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-02-13",
     "source": {
@@ -10180,11 +10180,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/in-monte-sancto-2012",
+    "id": "mag:benedictus-xvi/in-monte-sancto-2012",
     "title": "In Monte Sancto. Sanctuario Gostyni Beatae Mariae Virgini dicato Rosa aurea tribuitur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-02-14",
     "source": {
@@ -10202,11 +10202,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/cum-visum-sit-2012",
+    "id": "mag:benedictus-xvi/cum-visum-sit-2012",
     "title": "Cum visum sit. In Erythraea nova Eparchia Segheneitensis conditur",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-02-29",
     "source": {
@@ -10227,11 +10227,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/faridabadensis-syro-malabarensium-2012",
+    "id": "mag:benedictus-xvi/faridabadensis-syro-malabarensium-2012",
     "title": "Faridabadensis Syro-Malabarensium",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-03-06",
     "source": {
@@ -10259,11 +10259,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-youth-day-2012",
+    "id": "mag:benedictus-xvi/world-youth-day-2012",
     "title": "XXVII Giornata Mondiale della Gioventù, 2012",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-03-15",
     "source": {
@@ -10301,11 +10301,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-easter-2012",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-easter-2012",
     "title": "Messaggio Urbi et Orbi - Pasqua 2012",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-04-08",
     "source": {
@@ -10337,11 +10337,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/christus-crucifixus-2012",
+    "id": "mag:benedictus-xvi/christus-crucifixus-2012",
     "title": "« Christus crucifixus ». Venerabili Dei Servae Caeciliae Eusepi caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-04-21",
     "source": {
@@ -10359,11 +10359,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/oportet-illum-regnare-2012",
+    "id": "mag:benedictus-xvi/oportet-illum-regnare-2012",
     "title": "« Oportet Illum regnare ». Venerabili Dei Servae Mariae Agneti Teresiae a SS. Sacramento (in saec.: Emmanuelae a Iesu Arias Espinosa) caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-04-21",
     "source": {
@@ -10381,11 +10381,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/carissime-frater-mi-2012",
+    "id": "mag:benedictus-xvi/carissime-frater-mi-2012",
     "title": "« Carissime frater mi ». Venerabili Dei Servo Petro Hadriano Toulorge caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-04-29",
     "source": {
@@ -10403,11 +10403,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/dum-venio-2012",
+    "id": "mag:benedictus-xvi/dum-venio-2012",
     "title": "« Dum venio ». Venerabili Dei Servo Iosepho Toniolo caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-04-29",
     "source": {
@@ -10425,11 +10425,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/bafangensis-2012",
+    "id": "mag:benedictus-xvi/bafangensis-2012",
     "title": "Bafangensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-05-26",
     "source": {
@@ -10457,11 +10457,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/multum-differt-2012",
+    "id": "mag:benedictus-xvi/multum-differt-2012",
     "title": "« Multum differt ». Venerabili Dei Servae Matri a Sancto Ludovico (in saec.: Mariae Ludovicae Elisabethae de Lamoignon) Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-05-27",
     "source": {
@@ -10479,11 +10479,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/laetus-aliquando-2012",
+    "id": "mag:benedictus-xvi/laetus-aliquando-2012",
     "title": "« Laetus aliquando ». Venerabili Dei Servo Ioanni Iosepho Lataste caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-06-03",
     "source": {
@@ -10501,11 +10501,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ego-sum-pastor-2012",
+    "id": "mag:benedictus-xvi/ego-sum-pastor-2012",
     "title": "« Ego sum pastor ». Venerabili Dei Servo Mariano Arciero caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-06-24",
     "source": {
@@ -10523,11 +10523,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/batticaloaensis-2012",
+    "id": "mag:benedictus-xvi/batticaloaensis-2012",
     "title": "Batticaloaënsis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-07-03",
     "source": {
@@ -10555,11 +10555,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/udupiensis-2012",
+    "id": "mag:benedictus-xvi/udupiensis-2012",
     "title": "Udupiensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-07-16",
     "source": {
@@ -10587,11 +10587,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/eparchia-dominae-nostrae-libanensis-parisiensis-maronitarum-2012",
+    "id": "mag:benedictus-xvi/eparchia-dominae-nostrae-libanensis-parisiensis-maronitarum-2012",
     "title": "Eparchia Dominae Nostrae Libanensis Parisiensis Maronitarum",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-07-21",
     "source": {
@@ -10615,11 +10615,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/pulchritudinis-fidei-2012",
+    "id": "mag:benedictus-xvi/pulchritudinis-fidei-2012",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Pulchritudinis fidei con la quale la Pontificia Commissione per i Beni Culturali della Chiesa viene unita al Pontificio Consiglio della Cultura",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-07-30",
     "source": {
@@ -10643,11 +10643,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ecclesia-in-medio-oriente-2012",
+    "id": "mag:benedictus-xvi/ecclesia-in-medio-oriente-2012",
     "title": "Ecclesia in Medio Oriente: Esortazione Apostolica Postsinodale sulla Chiesa in Medio Oriente, comunione e testimonianza",
     "idStatus": "minted",
     "genre": "apostolic-exhortation",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-09-14",
     "source": {
@@ -10676,11 +10676,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/cum-omnia-2012",
+    "id": "mag:benedictus-xvi/cum-omnia-2012",
     "title": "« Cum omnia ». Venerabili Dei Servo Aloisio Brisson Beat orum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-09-22",
     "source": {
@@ -10698,11 +10698,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/da-mihi-quaeso-2012",
+    "id": "mag:benedictus-xvi/da-mihi-quaeso-2012",
     "title": "« Da mihi, quaeso ». Venerabili Servo Dei Gabrieli Mariae Allegra Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-09-29",
     "source": {
@@ -10720,11 +10720,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-prayer-for-vocations-2013",
+    "id": "mag:benedictus-xvi/world-day-of-prayer-for-vocations-2013",
     "title": "L Giornata Mondiale di Preghiera per le Vocazioni, 2013",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-06",
     "source": {
@@ -10756,11 +10756,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-10-07-1",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-10-07-1",
     "title": "Lettera Apostolica per la proclamazione di Giovanni d’Ávila a Dottore della Chiesa",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-07",
     "source": {
@@ -10779,11 +10779,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-10-07-2",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-10-07-2",
     "title": "Lettera Apostolica per la proclamazione di Ildegarda di Bingen a Dottore della Chiesa",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-07",
     "source": {
@@ -10802,11 +10802,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-migrants-and-refugees-2013",
+    "id": "mag:benedictus-xvi/world-day-of-migrants-and-refugees-2013",
     "title": "Messaggio per la 99ª Giornata Mondiale del Migrante e del Rifugiato 2013",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-12",
     "source": {
@@ -10837,11 +10837,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/melius-est-2012",
+    "id": "mag:benedictus-xvi/melius-est-2012",
     "title": "« Melius est ». Venerabilibus Servis Dei Friderico Bachstein, presbytero, et XIII Sociis martyribus, Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-13",
     "source": {
@@ -10859,11 +10859,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/lent-2013",
+    "id": "mag:benedictus-xvi/lent-2013",
     "title": "Messaggio di Benedetto XVI per la Quaresima 2013",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-15",
     "source": {
@@ -10894,11 +10894,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-food-day-2012",
+    "id": "mag:benedictus-xvi/world-food-day-2012",
     "title": "Messaggio in occasione della Giornata Mondiale dell’Alimentazione 2012",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-16",
     "source": {
@@ -10927,11 +10927,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-youth-day-2013",
+    "id": "mag:benedictus-xvi/world-youth-day-2013",
     "title": "XXVIII Giornata Mondiale della Gioventù, 2013",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-18",
     "source": {
@@ -10967,11 +10967,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-10-21-1",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-10-21-1",
     "title": "Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Anna Schäffer",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-21",
     "source": {
@@ -10985,11 +10985,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-10-21-2",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-10-21-2",
     "title": "Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Caterina Tekakwitha",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-21",
     "source": {
@@ -11003,11 +11003,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-10-21-3",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-10-21-3",
     "title": "Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Madre Maria del Monte Carmelo",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-21",
     "source": {
@@ -11021,11 +11021,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-10-21-4",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-10-21-4",
     "title": "Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Padre Giovanni Battista Piamarta",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-21",
     "source": {
@@ -11039,11 +11039,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-10-21-5",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-10-21-5",
     "title": "Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Padre Jacques Berthieu",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-21",
     "source": {
@@ -11057,11 +11057,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-10-21-6",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-10-21-6",
     "title": "Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Pietro Calungsod",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-21",
     "source": {
@@ -11075,11 +11075,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-10-21-7",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-10-21-7",
     "title": "Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Suor Marianna Cope",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-10-21",
     "source": {
@@ -11093,11 +11093,11 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:benedict-xvi/generosae-simus-2012",
+    "id": "mag:benedictus-xvi/generosae-simus-2012",
     "title": "« Generosae simus ». Venerabili Dei Servae Mariae Crescentiae (in saec.: Mariae Angelicae Pérez) Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-11-10",
     "source": {
@@ -11115,11 +11115,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/latina-lingua-2012",
+    "id": "mag:benedictus-xvi/latina-lingua-2012",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Latina Lingua, con la quale viene istituita la Pontificia Accademia di Latinità",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-11-10",
     "source": {
@@ -11150,11 +11150,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-11-11",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-11-11",
     "title": "Lettera Apostolica inviata a nome del Santo Padre dal Segretario di Stato in occasione dell'iscrizione all'albo dei Beati di Madre Maria Luisa Prosperi (al secolo: Gertrude)",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-11-11",
     "source": {
@@ -11174,11 +11174,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/intima-ecclesiae-natura-2012",
+    "id": "mag:benedictus-xvi/intima-ecclesiae-natura-2012",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Intima Ecclesiae natura sul servizio della carità",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-11-11",
     "source": {
@@ -11209,11 +11209,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/vita-in-sequela-2012",
+    "id": "mag:benedictus-xvi/vita-in-sequela-2012",
     "title": "« Vita in sequela ». Venerabili Dei Servae Mariae Troncatti Beatorum honores decernuntur",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-11-21",
     "source": {
@@ -11231,11 +11231,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2012-12-02",
+    "id": "mag:benedictus-xvi/apostolic-letter-2012-12-02",
     "title": "Lettera Apostolica inviata a nome del Santo Padre dal Segretario di Stato in occasione dell'iscrizione all'albo dei Beati di Lazaro Devasahayam Pillai",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-12-02",
     "source": {
@@ -11255,11 +11255,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-peace-2013",
+    "id": "mag:benedictus-xvi/world-day-of-peace-2013",
     "title": "XLVI Giornata Mondiale della Pace 2013, Beati gli Operatori di Pace",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-12-08",
     "source": {
@@ -11291,11 +11291,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/urbi-et-orbi-christmas-2012",
+    "id": "mag:benedictus-xvi/urbi-et-orbi-christmas-2012",
     "title": "Messaggio Urbi et Orbi - Natale 2012",
     "idStatus": "minted",
     "genre": "urbi-et-orbi",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-12-25",
     "source": {
@@ -11326,11 +11326,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/gbokensis-2012",
+    "id": "mag:benedictus-xvi/gbokensis-2012",
     "title": "Gbokensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-12-29",
     "source": {
@@ -11352,11 +11352,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/katsinensis-alensis-2012",
+    "id": "mag:benedictus-xvi/katsinensis-alensis-2012",
     "title": "Katsinensis-Alensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2012-12-29",
     "source": {
@@ -11378,11 +11378,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/world-day-of-the-sick-2013",
+    "id": "mag:benedictus-xvi/world-day-of-the-sick-2013",
     "title": "XXI Giornata Mondiale del Malato, 2013",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2013-01-02",
     "source": {
@@ -11407,11 +11407,11 @@
     "sourceGenreLabel": "messages/sick"
   },
   {
-    "id": "mag:benedict-xvi/fides-per-doctrinam-2013",
+    "id": "mag:benedictus-xvi/fides-per-doctrinam-2013",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Fides per doctrinam con la quale si modifica la Costituzione apostolica Pastor bonus e si trasferisce la competenza sulla Catechesi dalla Congregazione per il Clero al Pontificio Consiglio per la Promozione della Nuova Evangelizzazione",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2013-01-16",
     "source": {
@@ -11440,11 +11440,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/ministrorum-institutio-2013",
+    "id": "mag:benedictus-xvi/ministrorum-institutio-2013",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Ministrorum institutio con la quale è modificata la Costituzione apostolica Pastor bonus e si trasferisce la competenza sui seminari dalla “Congregazione per l’Educazione Cattolica” alla “Congregazione per il Clero”",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2013-01-16",
     "source": {
@@ -11473,11 +11473,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/sanctae-familiae-londiniensis-2013",
+    "id": "mag:benedictus-xvi/sanctae-familiae-londiniensis-2013",
     "title": "Sanctae Familiae Londiniensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2013-01-18",
     "source": {
@@ -11495,11 +11495,11 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:benedict-xvi/papal-bull-2013-01-19",
+    "id": "mag:benedictus-xvi/papal-bull-2013-01-19",
     "title": "Sancti Vladimiri Magni in urbe Parisiensi pro Ucrainis ritus Byzantini",
     "idStatus": "provisional",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2013-01-19",
     "source": {
@@ -11522,11 +11522,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/world-communications-day-2013",
+    "id": "mag:benedictus-xvi/world-communications-day-2013",
     "title": "XLVII Giornata Mondiale delle Comunicazioni Sociali, 2013 - Reti Sociali: porte di verità e di fede; nuovi spazi di evangelizzazione",
     "idStatus": "minted",
     "genre": "message",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2013-01-24",
     "source": {
@@ -11558,11 +11558,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/cametanensis-2013",
+    "id": "mag:benedictus-xvi/cametanensis-2013",
     "title": "Cametanensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2013-02-06",
     "source": {
@@ -11590,11 +11590,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/portus-leguizamensis-solanensis-2013",
+    "id": "mag:benedictus-xvi/portus-leguizamensis-solanensis-2013",
     "title": "Portus Leguizamensis-Solanensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2013-02-21",
     "source": {
@@ -11618,11 +11618,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/apostolic-letter-2013-02-22",
+    "id": "mag:benedictus-xvi/apostolic-letter-2013-02-22",
     "title": "Lettera Apostolica data Motu Proprio su alcune modifiche alle norme relative all’elezione del Romano Pontefice",
     "idStatus": "provisional",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2013-02-22",
     "source": {
@@ -11651,11 +11651,11 @@
     }
   },
   {
-    "id": "mag:benedict-xvi/gambomensis-2013",
+    "id": "mag:benedictus-xvi/gambomensis-2013",
     "title": "Gambomensis",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xvi",
+    "issuerId": "rp:benedictus-xvi",
     "issuerType": "pope",
     "date": "2013-02-22",
     "source": {

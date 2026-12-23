@@ -16,13 +16,13 @@ function strip<T extends object>(o: T): T {
 }
 
 const baseDoc = {
-  id: 'mag:john-paul-ii/evangelium-vitae-1995',
+  id: 'mag:ioannes-paulus-ii/evangelium-vitae-1995',
   title: 'Evangelium Vitae',
   incipit: 'Evangelium Vitae',
   incipitLang: 'la',
   idStatus: 'minted',
   genre: 'encyclical',
-  issuerId: 'rp:john-paul-ii',
+  issuerId: 'rp:ioannes-paulus-ii',
   issuerType: 'pope',
   date: '1995-03-25',
   scope: 'universal',
@@ -69,9 +69,9 @@ describe('document.schema.json', () => {
 
   it('accepts a provisional id only when idStatus is provisional', () => {
     const provisional = {
-      ...baseDoc, id: 'mag:francis-i/angelus-2015-03-22', idStatus: 'provisional',
+      ...baseDoc, id: 'mag:franciscus-i/angelus-2015-03-22', idStatus: 'provisional',
       title: 'Angelus, 22 March 2015', genre: 'audience-catechesis',
-      issuerId: 'rp:francis-i', date: '2015-03-22', sigla: undefined,
+      issuerId: 'rp:franciscus-i', date: '2015-03-22', sigla: undefined,
       incipit: undefined, incipitLang: undefined,
     };
     expect(validate(strip(provisional))).toBe(true);
@@ -83,9 +83,9 @@ describe('document.schema.json', () => {
 
   describe('the series form of a minted id (#4)', () => {
     const peace = strip({
-      ...baseDoc, id: 'mag:francis-i/world-day-of-peace-2025',
+      ...baseDoc, id: 'mag:franciscus-i/world-day-of-peace-2025',
       title: 'LVIII Giornata Mondiale della Pace 2025 - “Rimetti a noi i nostri debiti, concedici la tua pace”',
-      genre: 'message', issuerId: 'rp:francis-i', date: '2024-12-08',
+      genre: 'message', issuerId: 'rp:franciscus-i', date: '2024-12-08',
       incipit: undefined, incipitLang: undefined, sigla: undefined,
       series: { id: 'world-day-of-peace', year: 2025, ordinal: 58 },
     });
@@ -104,13 +104,13 @@ describe('document.schema.json', () => {
 
     it('accepts a dated-only series with a year but no ordinal', () => {
       expect(validate({
-        ...peace, id: 'mag:francis-i/lent-2015', series: { id: 'lent', year: 2015 },
+        ...peace, id: 'mag:franciscus-i/lent-2015', series: { id: 'lent', year: 2015 },
       })).toBe(true);
     });
 
     it('rejects a provisional document that carries a series: the series form is minted by rule', () => {
       expect(validate({
-        ...peace, idStatus: 'provisional', id: 'mag:francis-i/message-2024-12-08',
+        ...peace, idStatus: 'provisional', id: 'mag:franciscus-i/message-2024-12-08',
       })).toBe(false);
     });
   });
@@ -123,21 +123,21 @@ describe('document.schema.json', () => {
   });
 
   it('rejects a minted id with a stray ordinal suffix', () => {
-    expect(validate({ ...baseDoc, id: 'mag:john-paul-ii/evangelium-vitae-1995-3', idStatus: 'minted' })).toBe(false);
+    expect(validate({ ...baseDoc, id: 'mag:ioannes-paulus-ii/evangelium-vitae-1995-3', idStatus: 'minted' })).toBe(false);
   });
 
   it('rejects a provisional id with a bare year', () => {
     expect(validate(strip({
-      ...baseDoc, id: 'mag:francis-i/angelus-2015', idStatus: 'provisional',
-      title: 'Angelus', genre: 'audience-catechesis', issuerId: 'rp:francis-i', date: '2015-03-22',
+      ...baseDoc, id: 'mag:franciscus-i/angelus-2015', idStatus: 'provisional',
+      title: 'Angelus', genre: 'audience-catechesis', issuerId: 'rp:franciscus-i', date: '2015-03-22',
       sigla: undefined, incipit: undefined, incipitLang: undefined,
     }))).toBe(false);
   });
 
   it('accepts a provisional id with an optional ordinal', () => {
     expect(validate(strip({
-      ...baseDoc, id: 'mag:francis-i/angelus-2015-03-22-2', idStatus: 'provisional',
-      title: 'Angelus, 22 March 2015', genre: 'audience-catechesis', issuerId: 'rp:francis-i', date: '2015-03-22',
+      ...baseDoc, id: 'mag:franciscus-i/angelus-2015-03-22-2', idStatus: 'provisional',
+      title: 'Angelus, 22 March 2015', genre: 'audience-catechesis', issuerId: 'rp:franciscus-i', date: '2015-03-22',
       sigla: undefined, incipit: undefined, incipitLang: undefined,
     }))).toBe(true);
   });
@@ -265,7 +265,7 @@ describe('document.schema.json', () => {
 describe('assessment.schema.json', () => {
   const validate = compile(assessmentSchema);
   const base = {
-    document: 'mag:john-paul-ii/evangelium-vitae-1995',
+    document: 'mag:ioannes-paulus-ii/evangelium-vitae-1995',
     section: '62',
     register: 'ordinary-universal',
     intent: 'definitive',
@@ -275,12 +275,12 @@ describe('assessment.schema.json', () => {
   };
 
   it('accepts a # locus', () => {
-    expect(validate({ ...base, id: 'mag:john-paul-ii/evangelium-vitae-1995#62' })).toBe(true);
+    expect(validate({ ...base, id: 'mag:ioannes-paulus-ii/evangelium-vitae-1995#62' })).toBe(true);
   });
 
   it('accepts a document-wide #* locus', () => {
     expect(validate(strip({
-      ...base, id: 'mag:john-paul-ii/evangelium-vitae-1995#*', section: '*',
+      ...base, id: 'mag:ioannes-paulus-ii/evangelium-vitae-1995#*', section: '*',
       register: 'authentic-ordinary', intent: 'non-definitive',
       object: undefined, assent: 'religiosum-obsequium',
     }))).toBe(true);

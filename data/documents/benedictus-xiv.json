@@ -1,10 +1,10 @@
 [
   {
-    "id": "mag:benedict-xiv/ubi-primum-1740",
+    "id": "mag:benedictus-xiv/ubi-primum-1740",
     "title": "Ubi primum",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1740-12-03",
     "source": {
@@ -19,11 +19,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/non-ambigimus-1741",
+    "id": "mag:benedictus-xiv/non-ambigimus-1741",
     "title": "Non Ambigimus",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1741-05-30",
     "source": {
@@ -41,11 +41,11 @@
     "sourceGenreLabel": "Breve"
   },
   {
-    "id": "mag:benedict-xiv/pro-eximia-tua-1741",
+    "id": "mag:benedictus-xiv/pro-eximia-tua-1741",
     "title": "Pro Eximia Tua",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1741-06-30",
     "source": {
@@ -60,11 +60,11 @@
     "sourceGenreLabel": "Breve Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/quanta-cura-1741",
+    "id": "mag:benedictus-xiv/quanta-cura-1741",
     "title": "Quanta Cura",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1741-06-30",
     "source": {
@@ -82,11 +82,11 @@
     "sourceGenreLabel": "Breve"
   },
   {
-    "id": "mag:benedict-xiv/in-suprema-universalis-1741",
+    "id": "mag:benedictus-xiv/in-suprema-universalis-1741",
     "title": "In Suprema Universalis",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1741-08-22",
     "source": {
@@ -104,11 +104,11 @@
     "sourceGenreLabel": "Breve"
   },
   {
-    "id": "mag:benedict-xiv/quamvis-paternae-1741",
+    "id": "mag:benedictus-xiv/quamvis-paternae-1741",
     "title": "Quamvis Paternae",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1741-08-26",
     "source": {
@@ -123,11 +123,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/satis-vobis-compertum-1741",
+    "id": "mag:benedictus-xiv/satis-vobis-compertum-1741",
     "title": "Satis Vobis Compertum",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1741-11-17",
     "source": {
@@ -142,11 +142,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/etsi-minime-1742",
+    "id": "mag:benedictus-xiv/etsi-minime-1742",
     "title": "Etsi Minime",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1742-02-07",
     "source": {
@@ -161,11 +161,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/certiores-effecti-1742",
+    "id": "mag:benedictus-xiv/certiores-effecti-1742",
     "title": "Certiores Effecti",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1742-11-13",
     "source": {
@@ -180,11 +180,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/cum-illud-semper-1742",
+    "id": "mag:benedictus-xiv/cum-illud-semper-1742",
     "title": "Cum Illud Semper",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1742-12-14",
     "source": {
@@ -199,11 +199,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/quemadmodum-preces-1743",
+    "id": "mag:benedictus-xiv/quemadmodum-preces-1743",
     "title": "Quemadmodum Preces",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1743-03-23",
     "source": {
@@ -218,11 +218,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/nimiam-licentiam-1743",
+    "id": "mag:benedictus-xiv/nimiam-licentiam-1743",
     "title": "Nimiam Licentiam",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1743-05-18",
     "source": {
@@ -240,11 +240,11 @@
     "sourceGenreLabel": "Breve"
   },
   {
-    "id": "mag:benedict-xiv/inter-omnigenas-1744",
+    "id": "mag:benedictus-xiv/inter-omnigenas-1744",
     "title": "Inter Omnigenas",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1744-02-02",
     "source": {
@@ -259,11 +259,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/cum-semper-oblatas-1744",
+    "id": "mag:benedictus-xiv/cum-semper-oblatas-1744",
     "title": "Cum Semper Oblatas",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1744-08-19",
     "source": {
@@ -278,11 +278,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/in-suprema-catholicae-1744",
+    "id": "mag:benedictus-xiv/in-suprema-catholicae-1744",
     "title": "In Suprema Catholicae",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1744-11-20",
     "source": {
@@ -300,11 +300,11 @@
     "sourceGenreLabel": "Breve"
   },
   {
-    "id": "mag:benedict-xiv/cum-multorum-charitate-1745",
+    "id": "mag:benedictus-xiv/cum-multorum-charitate-1745",
     "title": "Cum Multorum Charitate",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1745-02-18",
     "source": {
@@ -322,11 +322,11 @@
     "sourceGenreLabel": "Breve"
   },
   {
-    "id": "mag:benedict-xiv/libentissime-quidem-1745",
+    "id": "mag:benedictus-xiv/libentissime-quidem-1745",
     "title": "Libentissime Quidem",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1745-06-10",
     "source": {
@@ -341,11 +341,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/gravissimum-supremi-1745",
+    "id": "mag:benedictus-xiv/gravissimum-supremi-1745",
     "title": "Gravissimum Supremi",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1745-09-08",
     "source": {
@@ -360,11 +360,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/vix-pervenit-1745",
+    "id": "mag:benedictus-xiv/vix-pervenit-1745",
     "title": "Vix Pervenit",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1745-11-01",
     "source": {
@@ -379,11 +379,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/accepimus-praestantium-1746",
+    "id": "mag:benedictus-xiv/accepimus-praestantium-1746",
     "title": "Accepimus Praestantium",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1746-07-16",
     "source": {
@@ -398,11 +398,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/quemadmodum-nihil-1746",
+    "id": "mag:benedictus-xiv/quemadmodum-nihil-1746",
     "title": "Quemadmodum Nihil",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1746-12-16",
     "source": {
@@ -420,11 +420,11 @@
     "sourceGenreLabel": "Breve"
   },
   {
-    "id": "mag:benedict-xiv/inter-caetera-1748",
+    "id": "mag:benedictus-xiv/inter-caetera-1748",
     "title": "Inter Caetera",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1748-01-01",
     "source": {
@@ -439,11 +439,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/magnae-nobis-1748",
+    "id": "mag:benedictus-xiv/magnae-nobis-1748",
     "title": "Magnae Nobis",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1748-06-29",
     "source": {
@@ -458,11 +458,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/annus-qui-hunc-1749",
+    "id": "mag:benedictus-xiv/annus-qui-hunc-1749",
     "title": "Annus Qui Hunc",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1749-02-19",
     "source": {
@@ -477,11 +477,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/officii-nostri-1749",
+    "id": "mag:benedictus-xiv/officii-nostri-1749",
     "title": "Officii Nostri",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1749-03-15",
     "source": {
@@ -496,11 +496,11 @@
     "sourceGenreLabel": "Bolla"
   },
   {
-    "id": "mag:benedict-xiv/peregrinantes-a-domino-1749",
+    "id": "mag:benedictus-xiv/peregrinantes-a-domino-1749",
     "title": "Peregrinantes a Domino",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1749-05-05",
     "source": {
@@ -515,11 +515,11 @@
     "sourceGenreLabel": "Bolla"
   },
   {
-    "id": "mag:benedict-xiv/apostolica-constitutio-1749",
+    "id": "mag:benedictus-xiv/apostolica-constitutio-1749",
     "title": "Apostolica Constitutio",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1749-06-26",
     "source": {
@@ -534,11 +534,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/gravissimo-animi-1749",
+    "id": "mag:benedictus-xiv/gravissimo-animi-1749",
     "title": "Gravissimo Animi",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1749-10-31",
     "source": {
@@ -553,11 +553,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/inter-praeteritos-1749",
+    "id": "mag:benedictus-xiv/inter-praeteritos-1749",
     "title": "Inter praeteritos",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1749-12-03",
     "source": {
@@ -572,11 +572,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/benedictus-deus-1750",
+    "id": "mag:benedictus-xiv/benedictus-deus-1750",
     "title": "Benedictus Deus",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1750-12-25",
     "source": {
@@ -591,11 +591,11 @@
     "sourceGenreLabel": "Bolla"
   },
   {
-    "id": "mag:benedict-xiv/celebrationem-magni-1751",
+    "id": "mag:benedictus-xiv/celebrationem-magni-1751",
     "title": "Celebrationem Magni",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1751-01-01",
     "source": {
@@ -610,11 +610,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/prodiit-jamdudum-1751",
+    "id": "mag:benedictus-xiv/prodiit-jamdudum-1751",
     "title": "Prodiit Jamdudum",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1751-01-30",
     "source": {
@@ -629,11 +629,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/elapso-proxime-anno-1751",
+    "id": "mag:benedictus-xiv/elapso-proxime-anno-1751",
     "title": "Elapso Proxime Anno",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1751-02-20",
     "source": {
@@ -648,11 +648,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/providas-romanorum-1751",
+    "id": "mag:benedictus-xiv/providas-romanorum-1751",
     "title": "Providas Romanorum",
     "idStatus": "minted",
     "genre": "papal-bull",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1751-03-18",
     "source": {
@@ -667,11 +667,11 @@
     "sourceGenreLabel": "Bolla"
   },
   {
-    "id": "mag:benedict-xiv/magno-cum-animi-1751",
+    "id": "mag:benedictus-xiv/magno-cum-animi-1751",
     "title": "Magno Cum Animi",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1751-06-02",
     "source": {
@@ -686,11 +686,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/a-quo-primum-1751",
+    "id": "mag:benedictus-xiv/a-quo-primum-1751",
     "title": "A Quo Primum",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1751-06-14",
     "source": {
@@ -705,11 +705,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/cum-religiosi-aeque-1754",
+    "id": "mag:benedictus-xiv/cum-religiosi-aeque-1754",
     "title": "Cum Religiosi Aeque",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1754-06-26",
     "source": {
@@ -724,11 +724,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/quod-provinciale-1754",
+    "id": "mag:benedictus-xiv/quod-provinciale-1754",
     "title": "Quod Provinciale",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1754-08-01",
     "source": {
@@ -743,11 +743,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/allatae-sunt-1755",
+    "id": "mag:benedictus-xiv/allatae-sunt-1755",
     "title": "Allatae Sunt",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1755-07-26",
     "source": {
@@ -762,11 +762,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/quam-ex-sublimi-1755",
+    "id": "mag:benedictus-xiv/quam-ex-sublimi-1755",
     "title": "Quam Ex Sublimi",
     "idStatus": "minted",
     "genre": "apostolic-letter",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1755-08-08",
     "source": {
@@ -784,11 +784,11 @@
     "sourceGenreLabel": "Breve"
   },
   {
-    "id": "mag:benedict-xiv/ex-quo-primum-1756",
+    "id": "mag:benedictus-xiv/ex-quo-primum-1756",
     "title": "Ex Quo Primum",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1756-03-01",
     "source": {
@@ -803,11 +803,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/ex-omnibus-christiani-1756",
+    "id": "mag:benedictus-xiv/ex-omnibus-christiani-1756",
     "title": "Ex Omnibus Christiani",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1756-10-16",
     "source": {
@@ -822,11 +822,11 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:benedict-xiv/quam-grave-1757",
+    "id": "mag:benedictus-xiv/quam-grave-1757",
     "title": "Quam Grave",
     "idStatus": "minted",
     "genre": "encyclical",
-    "issuerId": "rp:benedict-xiv",
+    "issuerId": "rp:benedictus-xiv",
     "issuerType": "pope",
     "date": "1757-08-02",
     "source": {

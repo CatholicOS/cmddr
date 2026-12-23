@@ -118,7 +118,7 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // Oriente). The 1917 index heads Benedict XV's peace note to the belligerent powers
   // (*Dès le début*, 1 August 1917) `VIII. - ADHORTATIO` / `AD POPULORUM BELLIGERANTIUM
   // MODERATORES.` (the fixture's OCR reads `BELLIOERANTIUM`); vatican.va files it on the
-  // apost_exhortations shelf (`mag:benedict-xv/des-le-debut-1917`), so the two-line
+  // apost_exhortations shelf (`mag:benedictus-xv/des-le-debut-1917`), so the two-line
   // heading maps here, unlike 2019's bare *Adhortatio* below.
   { id: 'Adhortationes Apostolicae',
     headings: [
@@ -175,7 +175,7 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // `III. - MOTU PROPRIO.`, 1931, 1958); the 2012 index sets the words in guillemets. The
   // OCR of AAS 40 (1948) reads `MOTTI PROPRIO`. The 2010 index heads *Ubicumque et
   // semper* (21 September 2010, which vatican.va files on motu_proprio as
-  // `mag:benedict-xvi/ubicumque-et-semper-2010`) and the letter to seminarians of 18
+  // `mag:benedictus-xvi/ubicumque-et-semper-2010`) and the letter to seminarians of 18
   // October 2010 `III – EPISTULAE APOSTOLICAE « MOTU PROPRIO » DATAE`, beside its `IV –
   // LITTERAE APOSTOLICAE « MOTU PROPRIO » DATAE` (*Omnium in mentem*): the same class.
   // The *Index generalis rerum* of AAS 8 (1916) 497 reads `MOTU PROPRJO, 387.` (`J` for `I`).
@@ -490,7 +490,7 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // AAS 60 (1968) 836: `I - SOLLEMNIS PROFESSIO FIDEI`, the Credo of the People of God
   // pronounced on 30 June 1968 (`A Paulo VI Pont. Max. pronuntiata ante Basilicam Petrianam
   // die XXX mensis Iunii anno MCMLXVIII … 433`), which vatican.va files on the motu_proprio
-  // shelf (`mag:paul-vi/credo-del-popolo-di-dio-1968`, apostolic-letter + motu-proprio).
+  // shelf (`mag:paulus-vi/credo-del-popolo-di-dio-1968`, apostolic-letter + motu-proprio).
   // One heading for one act: the row maps to that class as `partly`, so the matcher writes
   // the reference the shelf evidences and the creator never mints from the heading
   // (create.ts, NOT_CREATED) -- the class is the shelf's filing, not the index's word.

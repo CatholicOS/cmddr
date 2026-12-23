@@ -22,7 +22,7 @@ describe('vendored registries', () => {
 
 describe('pontiff slug mapping', () => {
   it('maps vatican.va slugs, which differ from CRPDR ids', () => {
-    expect(VATICAN_SLUG_TO_ISSUER['benedictus-xiv']).toBe('rp:benedict-xiv');
+    expect(VATICAN_SLUG_TO_ISSUER['benedictus-xiv']).toBe('rp:benedictus-xiv');
     expect(VATICAN_SLUG_TO_ISSUER['pius-ix']).toBe('rp:pius-ix');
     expect(VATICAN_SLUG_TO_ISSUER['leo-xiii']).toBe('rp:leo-xiii');
     expect(VATICAN_SLUG_TO_ISSUER['pius-x']).toBe('rp:pius-x');

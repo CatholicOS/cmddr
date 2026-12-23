@@ -16,7 +16,7 @@ describe('COUNCILS', () => {
     expect(COUNCILS[0]!.issuerId).toBe('oec:vatican-ii');
     // All sixteen documents open 'PAOLO VESCOVO SERVO DEI SERVI DI DIO' (spec 2.5).
     // John XXIII convoked the council but died before any document was promulgated.
-    expect(COUNCILS[0]!.promulgatedBy).toBe('rp:paul-vi');
+    expect(COUNCILS[0]!.promulgatedBy).toBe('rp:paulus-vi');
   });
 
   it('carries its own document table', () => {
@@ -29,7 +29,7 @@ describe('COUNCILS', () => {
 
   it('keeps every pope slug resolving as before', () => {
     expect(VATICAN_SLUG_TO_ISSUER['leo-xiii']).toBe('rp:leo-xiii');
-    expect(VATICAN_SLUG_TO_ISSUER['francesco']).toBe('rp:francis-i');
+    expect(VATICAN_SLUG_TO_ISSUER['francesco']).toBe('rp:franciscus-i');
   });
 
   it('records when its own fixture was fetched, independently of the pope fixtures', () => {
