@@ -49,7 +49,7 @@ export function renderIndexMd(docs: DocumentRecord[]): string {
   // count and the volume years, so the column cannot drift from the data.
   const actaSourceOf = (ds: DocumentRecord[]): string => {
     const span = (born: DocumentRecord[]): string[] =>
-      [...new Set(born.map((d) => d.source!.shelf!.slice('aas/'.length)))].sort();
+      [...new Set(born.map((d) => d.source!.shelf!.slice(d.source!.shelf!.indexOf('/') + 1)))].sort();
     const aas = ds.filter((d) => isAasShelf(d.source?.shelf));
     const ass = ds.filter((d) => isAssShelf(d.source?.shelf));
     let out = '';

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
   CREATED_CATEGORIES, NOT_CREATED,
@@ -539,6 +540,15 @@ describe('helpers', () => {
     expect(isAssShelf('ass/1900')).toBe(true);
     expect(isAssShelf('aas/1923')).toBe(false);
     expect(isAssShelf(null)).toBe(false);
+  });
+
+  it('no tool tests a literal aas/ or ass/ shelf prefix outside create.ts (a join must use isActaShelf)', () => {
+    const files = [
+      ...readdirSync('tools').filter((f) => f.endsWith('.ts')).map((f) => `tools/${f}`),
+      ...readdirSync('tools/src', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).map((f) => `tools/src/${f}`),
+    ].filter((f) => f !== 'tools/src/acta/create.ts');
+    const offenders = files.filter((f) => /startsWith\(\s*['"`]a[as]s\//.test(readFileSync(f, 'utf8')));
+    expect(offenders).toEqual([]);
   });
 
   it('isActaShelf recognises the aas/{year} form and the ass/{year} form', () => {

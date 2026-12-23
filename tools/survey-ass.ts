@@ -28,6 +28,7 @@ import { scanVolume, headerAgreesASS, CLASS_HEADINGS, type AssDefect, type AssEn
 import { checkSumma, locateSumma, parseSummaPapalPart, splitColumns, DIGIT_OCR, PAPAL_HEAD_FORMS } from './src/acta/summa.js';
 import { headerAgrees, headerOf } from './src/acta/recover.js';
 import { ACTA_SOURCES } from './src/acta/join.js';
+import { isActaShelf } from './src/acta/create.js';
 import { ASS_READINGS } from './src/acta/curation.js';
 import type { DocumentRecord } from './src/types.js';
 import { readdirSync } from 'node:fs';
@@ -698,7 +699,7 @@ p('## 6. The join target: what the shelves hold for these years');
 p();
 const docs = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
   .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[])
-  .filter((d) => d.date >= '1865-01-01' && d.date <= '1908-12-31' && !(d.source?.shelf ?? '').startsWith('aas/'));
+  .filter((d) => d.date >= '1865-01-01' && d.date <= '1908-12-31' && !isActaShelf(d.source?.shelf));
 p('Shelf documents dated in each volume\'s years, and how many already carry a reference of either series. A volume whose');
 p('shelf column is thin can yield few references however well it scans — the join needs a record to write on.');
 p();
