@@ -1,12 +1,14 @@
 # The ASS briefs the scan misses
 
-A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`) does not yet find among the pope's briefs and saints' acts, taken against the local volume store (ASS 1-41, 1865-1908) and the committed entries and summa fixtures. It changes no scanner behaviour; each later rule of phase 2c-iii quotes the count it drives down.
+A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`) does not yet find among the pope's briefs and saints' acts, taken against the local volume store ASS 1-41 (1865-1908) and the committed entries and summa fixtures. It changes no scanner behaviour; each later rule of phase 2c-iii quotes the count it drives down.
+
+*Claimed* in sections 2 and 3 means only that a scanned entry stands on the row's page of its volume; a page that carries several acts may be over-claimed.
 
 | Section | Total | Held / claimed | Missed |
 |---|---:|---:|---:|
 | 1. Ring datelines in the store | 191 | 124 | 67 |
 | 2. Brief rows of the summa outside the papal part | 51 | 27 | 24 |
-| 3. Saints' acts (summa rows and Index alphabeticus) | 24 | 8 | 16 |
+| 3. Saints' acts (summa rows and Index alphabeticus) | 32 | 9 | 23 |
 
 ## 1. Ring datelines
 
@@ -205,11 +207,11 @@ A row is read as the papal-part parser reads one, but a row's heading is the las
 | ASS 41 | 748 | EX SECRETARIA BREVIUM | Breve beatificationis Ven. Servae Dei Mariae Magdalenae Postel, in- stitutricis sororum scholarum christianar… | yes |
 | ASS 41 | 766 | EX SECRETARIA BREVIUM | Breve beatificationis Ven. Servae Dei Magdalenae Sophiae Barat, institutricis Societatis sororum a S. Corde I… | yes |
 
-The earliest volume whose summa lists a beatification brief outside the papal part is ASS 27; the 26 volumes before it list none (0 rows). The ASS of 1865-1902 did not print them.
+Beatification briefs among them, by volume: ASS 27 (1894) 1, ASS 37 (1904) 1, ASS 38 (1905) 1, ASS 39 (1906) 1, ASS 40 (1907) 4, ASS 41 (1908) 2. The earliest is ASS 27; ASS 1-26 (1865-1894) list none. Volumes after it with none: ASS 28-36 (1895-1904).
 
 ## 3. Saints' acts
 
-24 entries name a beatification, a canonisation or decretal letters: the rows of section 2 and of the papal part that read `beatific`, `canoniz` or `decretal`, and the entries under BEATIFICATIONES and CANONIZATIONES in the *Index alphabeticus* of ASS 39-40. 8 stand on a page a scanned entry claims and 16 do not. The Index alphabeticus also lists decrees of the Congregation of Rites, which are not papal acts: they are counted here so that the scanner's own pages can be told from them. The BEATIFICATIONES and CANONIZATIONES heads found: ASS 39 2, ASS 40 0 (a volume with none files its saints' acts under other heads).
+32 entries name a beatification, a canonisation or decretal letters: the rows of section 2 and of the papal part that read `beatific`, `canoniz` or `decretal`, and the entries under BEATIFICATIONES and CANONIZATIONES in the *Index alphabeticus* of ASS 38-39 (1905-1906). 9 stand on a page a scanned entry claims and 23 do not. The Index alphabeticus also lists decrees of the Congregation of Rites, which are not papal acts: they are counted here so that the scanner's own pages can be told from them. The BEATIFICATIONES and CANONIZATIONES heads found: ASS 38 2, ASS 39 2.
 
 | Volume | Page | Where | Text | Claimed |
 |---|---:|---|---|---|
@@ -229,6 +231,14 @@ The earliest volume whose summa lists a beatification brief outside the papal pa
 | ASS 36 | 641 | summa, papal part | Litterae Apostolicae Canonizationis B. Antonii Mariae Zaccaria, fundatoris Clericorum Reg. S. Pauli et Virgin… | no |
 | ASS 36 | 464 | summa, papal part | Allocutio Pii PP. X occasione proclamatione Decretorum Beatificationis Marci Crisini, Stephani Pongracz et Me… | no |
 | ASS 39 | 513 | summa, papal part | Litterae Decretales Pii PP. X quibus B. Alexandro Sauli et B. Gerardo Majella Sanctorum honores decernuntur .… | no |
+| ASS 38 | 98 | Index alphabeticus BEATIFICATIONES | Decretum super introductione causae beatificationis Ven. Dominici Lentini 98 | no |
+| ASS 38 | 166 | Index alphabeticus BEATIFICATIONES | necnon Ven. Antonii Pennacchi 166 | no |
+| ASS 38 | 107 | Index alphabeticus BEATIFICATIONES | Decretum super virtutibus Ven. Gabrielis a Deipara Perdolente 107 | no |
+| ASS 38 | 162 | Index alphabeticus BEATIFICATIONES | Decretum super martyrio Venn. Theresiae a S. Augustino et socia- rum eius 162 | no |
+| ASS 38 | 237 | Index alphabeticus BEATIFICATIONES | item Venn. Hieronymi Hermosilla, Valentini Berrio— Ochoa, Petri Almato et Iosephi Khang 237 | no |
+| ASS 38 | 133 | Index alphabeticus BEATIFICATIONES | Breve solemnis beatificationis Ven. Ioannis M. B. Vianney 133 | no |
+| ASS 38 | 197 | Index alphabeticus BEATIFICATIONES | et Venn. Agathan- geli Vendomensis et Cassiani Nannetensis 197 | yes |
+| ASS 38 | 242 | Index alphabeticus CANONIZATIONES | Decretum super reassumptione causae canonizationis B. Ioannae de Lestonnac 242 | no |
 | ASS 39 | 13 | Index alphabeticus BEATIFICATIONES | Decretum super introductione causae pro beatificatione Ven. Magdalenae ab Austria r 13 | no |
 | ASS 39 | 233 | Index alphabeticus BEATIFICATIONES | nec non Ven. Francisci Iosephi Rodigier 233 | no |
 | ASS 39 | 166 | Index alphabeticus BEATIFICATIONES | Decretum super cultu Ven. Ignatii Falzon 166 | no |

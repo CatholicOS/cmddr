@@ -10,7 +10,7 @@
  *   2. Brief rows of the summa outside the papal part -- `Breve`, `Litterae in forma brevis`,
  *      `Litterae decretales`, under any heading, claimed by a scanned entry or not.
  *   3. Saints' acts -- the rows of section 2 and of the papal part naming beatification,
- *      canonisation or decretal letters, and the Index alphabeticus of ASS 39-40.
+ *      canonisation or decretal letters, and the Index alphabeticus of every volume that has them.
  *
  * Deterministic: it reads the store, the entries fixtures and the summa fixtures, and prints
  * no date. Usage: npx tsx tools/ass-briefs-report.ts > docs/superpowers/reports/2026-12-23-ass-briefs.md
@@ -121,10 +121,11 @@ for (const r of briefRows) if (SAINT_RE.test(r.description)) saints.push({ v: r.
 for (const v of loaded) {
   for (const r of parseSummaPapalPart(v.summa).rows) if (SAINT_RE.test(r.description)) saints.push({ v, where: 'summa, papal part', text: r.description, page: r.page });
 }
-// The Index alphabeticus (ASS 39-40) is the only index that lists the saints' acts under their own heads.
-for (const v of loaded.filter((x) => x.s.volume === 39 || x.s.volume === 40)) {
+// The Index alphabeticus lists the saints' acts under their own heads in the volumes that print one.
+for (const v of loaded) {
   const lines = v.pages.join('\n').split('\n');
   const start = lines.findIndex((l) => /INDEX\s+ALPHABETIC/.test(l));
+  if (start < 0) continue;
   for (let i = Math.max(0, start); i < lines.length; i++) {
     const head = lines[i]!.match(/^\s{0,2}(BEATIFICATION\w*|CANONIZ\S{2,12})\b/);
     if (!head) continue;
@@ -142,6 +143,18 @@ for (const v of loaded.filter((x) => x.s.volume === 39 || x.s.volume === 40)) {
   }
 }
 
+/** Volumes as runs of consecutive numbers, each with its years: `ASS 1-26 (1865-1893), ASS 28 (1895)`. */
+const volList = (vs: Loaded[]) => {
+  if (vs.length === 0) return 'none';
+  const runs: Loaded[][] = [];
+  for (const v of vs) {
+    const last = runs[runs.length - 1];
+    if (last && last[last.length - 1]!.s.volume === v.s.volume - 1) last.push(v); else runs.push([v]);
+  }
+  return runs.map((r) => (r.length === 1 ? `ASS ${r[0]!.s.volume} (${r[0]!.s.year})` : span(r))).join(', ');
+};
+const span = (vs: Loaded[]) => `ASS ${Math.min(...vs.map((v) => v.s.volume))}-${Math.max(...vs.map((v) => v.s.volume))} (${Math.min(...vs.map((v) => v.s.year))}-${Math.max(...vs.map((v) => v.s.yearTo ?? v.s.year))})`;
+
 // ---- Output ----------------------------------------------------------------------------
 
 const out: string[] = [];
@@ -155,7 +168,8 @@ const beatBrief = briefRows.filter((r) => /beatific/i.test(r.description));
 const firstBeat = Math.min(...beatBrief.map((r) => r.v.s.volume), 99);
 
 out.push('# The ASS briefs the scan misses', '');
-out.push('A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`) does not yet find among the pope\'s briefs and saints\' acts, taken against the local volume store (ASS 1-41, 1865-1908) and the committed entries and summa fixtures. It changes no scanner behaviour; each later rule of phase 2c-iii quotes the count it drives down.', '');
+out.push('A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`) does not yet find among the pope\'s briefs and saints\' acts, taken against the local volume store ' + span(loaded) + ' and the committed entries and summa fixtures. It changes no scanner behaviour; each later rule of phase 2c-iii quotes the count it drives down.', '');
+out.push('*Claimed* in sections 2 and 3 means only that a scanned entry stands on the row\'s page of its volume; a page that carries several acts may be over-claimed.', '');
 out.push('| Section | Total | Held / claimed | Missed |', '|---|---:|---:|---:|');
 out.push(`| 1. Ring datelines in the store | ${total1} | ${held1} | ${total1 - held1} |`);
 out.push(`| 2. Brief rows of the summa outside the papal part | ${briefRows.length} | ${claimed2} | ${briefRows.length - claimed2} |`);
@@ -186,10 +200,11 @@ for (const [h, rs] of [...byHeading].sort((a, b) => a[0].localeCompare(b[0]))) o
 out.push('', '| Volume | Page | Heading | Row | Claimed |', '|---|---:|---|---|---|');
 for (const r of briefRows) out.push(`| ${label(r.v.s)} | ${r.page} | ${cell(r.heading)} | ${cell(clip(r.description))} | ${claims(r.v, r.page) ? 'yes' : 'no'} |`);
 out.push('');
-out.push(`The earliest volume whose summa lists a beatification brief outside the papal part is ASS ${firstBeat}; the ${loaded.filter((v) => v.s.volume < firstBeat).length} volumes before it list none (${beatBrief.filter((r) => r.v.s.volume < firstBeat).length} rows). The ASS of 1865-1902 did not print them.`, '');
+const beatVols = loaded.filter((v) => beatBrief.some((r) => r.v === v));
+out.push(`Beatification briefs among them, by volume: ${beatVols.length === 0 ? 'none' : beatVols.map((v) => `ASS ${v.s.volume} (${v.s.year}) ${beatBrief.filter((r) => r.v === v).length}`).join(', ')}. The earliest is ASS ${firstBeat}; ${volList(loaded.filter((v) => v.s.volume < firstBeat))} ${loaded.filter((v) => v.s.volume < firstBeat).length === 0 ? '' : 'list none'}. Volumes after it with none: ${volList(loaded.filter((v) => v.s.volume > firstBeat && !beatVols.includes(v)))}.`, '');
 
 out.push("## 3. Saints' acts", '');
-out.push(`${saints.length} entries name a beatification, a canonisation or decretal letters: the rows of section 2 and of the papal part that read \`beatific\`, \`canoniz\` or \`decretal\`, and the entries under BEATIFICATIONES and CANONIZATIONES in the *Index alphabeticus* of ASS 39-40. ${claimed3} stand on a page a scanned entry claims and ${saints.length - claimed3} do not. The Index alphabeticus also lists decrees of the Congregation of Rites, which are not papal acts: they are counted here so that the scanner's own pages can be told from them. The BEATIFICATIONES and CANONIZATIONES heads found: ${[39, 40].map((n) => `ASS ${n} ${indexHeads.get(n) ?? 0}`).join(', ')} (a volume with none files its saints' acts under other heads).`, '');
+out.push(`${saints.length} entries name a beatification, a canonisation or decretal letters: the rows of section 2 and of the papal part that read \`beatific\`, \`canoniz\` or \`decretal\`, and the entries under BEATIFICATIONES and CANONIZATIONES in the *Index alphabeticus* of ${volList(loaded.filter((v) => (indexHeads.get(v.s.volume) ?? 0) > 0))}. ${claimed3} stand on a page a scanned entry claims and ${saints.length - claimed3} do not. The Index alphabeticus also lists decrees of the Congregation of Rites, which are not papal acts: they are counted here so that the scanner's own pages can be told from them. The BEATIFICATIONES and CANONIZATIONES heads found: ${loaded.filter((v) => (indexHeads.get(v.s.volume) ?? 0) > 0).map((v) => `ASS ${v.s.volume} ${indexHeads.get(v.s.volume)}`).join(', ')}.`, '');
 out.push('| Volume | Page | Where | Text | Claimed |', '|---|---:|---|---|---|');
 for (const r of saints) out.push(`| ${label(r.v.s)} | ${r.page ?? '?'} | ${cell(r.where)} | ${cell(clip(r.text))} | ${claims(r.v, r.page) ? 'yes' : 'no'} |`);
 out.push('');
