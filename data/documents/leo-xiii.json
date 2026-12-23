@@ -1152,13 +1152,19 @@
     "aliases": [
       "Vi è noto"
     ],
-    "sourceGenreLabel": "encyclicals"
+    "sourceGenreLabel": "encyclicals",
+    "acta": {
+      "series": "ASS",
+      "volume": 20,
+      "year": 1887,
+      "page": 209
+    }
   },
   {
     "id": "mag:leo-xiii/quod-primo-1887",
     "title": "Quod primo",
     "idStatus": "minted",
-    "genre": "letter",
+    "genre": "apostolic-letter",
     "issuerId": "rp:leo-xiii",
     "issuerType": "pope",
     "date": "1887-10-01",
@@ -1171,12 +1177,15 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Quod primo",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "letters",
     "acta": {
       "series": "ASS",
       "volume": 20,
       "year": 1887,
-      "page": 209
+      "page": 215
     }
   },
   {
@@ -3867,7 +3876,7 @@
     "id": "mag:leo-xiii/universis-christi-1895",
     "title": "Universis Christi",
     "idStatus": "minted",
-    "genre": "letter",
+    "genre": "apostolic-letter",
     "issuerId": "rp:leo-xiii",
     "issuerType": "pope",
     "date": "1895-09-24",
@@ -3880,12 +3889,15 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Universis Christi",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "letters",
     "acta": {
       "series": "ASS",
       "volume": 28,
       "year": 1895,
-      "page": 196
+      "page": 204
     }
   },
   {
@@ -3906,7 +3918,13 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Le Insolite",
-    "sourceGenreLabel": "letters"
+    "sourceGenreLabel": "letters",
+    "acta": {
+      "series": "ASS",
+      "volume": 28,
+      "year": 1895,
+      "page": 196
+    }
   },
   {
     "id": "mag:leo-xiii/christi-domini-1895",

@@ -353,6 +353,18 @@ describe('loadActaIndexes with an ASS source (ass volumes spec §5)', () => {
     expect(applyAssReadings({ ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [row], omitted: [], briefs: { claimed: [], unclaimed: [] } } }, 33, 1900, { 'ASS:33:3': reading }))
       .toMatchObject([{ page: 3, anchor: 'reading', series: 'ASS', volume: 33, year: 1900, incipit: null, opening: 'a b c' }]);
   });
+  it('accepts a reading inside the span of a scanned entry another reading replaces, up to the next anchor (two acts the scan merged)', () => {
+    // ASS 20 (1887): the scan anchored on the brief's ring dateline at p. 216 and walked back
+    // past its heading (p. 215, OCR 'LITTEME in forma Brevis') to the Rosary letter's at p. 209.
+    // The reading ASS:20:209 replaces that entry, and the brief at p. 215 is the act it swallowed.
+    const scanned = (page: number) => ({ ...reading, series: 'ASS' as const, volume: 20, year: 1887, page, incipit: null, quoted: false, toponym: null, raw: '', anchor: 'dateline' as const, evidence: { heading: '', salutation: null, opening: '', dateline: null, header: '', subscription: null } });
+    const scan = { ...emptyScan(), entries: [scanned(209), scanned(217)], summa: { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [] } } };
+    expect(applyAssReadings(scan, 20, 1887, { 'ASS:20:209': reading, 'ASS:20:215': reading }).map((e) => [e.page, e.anchor]))
+      .toEqual([[209, 'reading'], [215, 'reading'], [217, 'dateline']]);
+    // Not without the reading that replaces the entry, and not past the next anchor.
+    expect(() => applyAssReadings(scan, 20, 1887, { 'ASS:20:215': reading })).toThrow(/stale reading ASS:20:215/);
+    expect(() => applyAssReadings(scan, 20, 1887, { 'ASS:20:209': reading, 'ASS:20:218': reading })).toThrow(/stale reading ASS:20:218/);
+  });
   it('accepts a reading at an unclaimed brief row\'s page (phase 2c-iii)', () => {
     const brief = { description: 'Breve', page: 5, raw: 'Breve 5' };
     const scan = { ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [brief] } } };

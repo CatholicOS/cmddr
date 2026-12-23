@@ -302,7 +302,9 @@ export function withinNoHeadingSpan(scan: Pick<AssScan, 'entries' | 'defects'>, 
  * the scanner keys to the dateline's page while the act's heading stands somewhere between
  * the previous anchor and it -- any page from the previous anchor's page through the
  * defect's page, the previous anchor being the scanned entry or defect that precedes the
- * defect in page order (or page 1 for the first); or the volume's scan and summa are both
+ * defect in page order (or page 1 for the first); or a page after a scanned entry that another
+ * row of the table replaces and before the next anchor (the scan merged two acts, ASS 20 (1887)
+ * 209 and 215); or the volume's scan and summa are both
  * empty (ASS 1 (1865-66): no class heading of the list, no papal part in the summa), where
  * every act is a reading. Returns the entries sorted by page.
  */
@@ -310,6 +312,16 @@ export function applyAssReadings(scan: Pick<AssScan, 'entries' | 'defects' | 'su
   const entries = [...scan.entries];
   const nothingScanned = scan.entries.length === 0 && scan.summa.rows.length === 0;
   const withinNoHeading = (page: number): boolean => withinNoHeadingSpan(scan, page);
+  // A page inside the span of a scanned entry that another reading of the table replaces --
+  // after that entry's page and before the next anchor (entry or defect): the scan merged two
+  // acts, anchoring on the second's dateline and walking back past its heading to the first's
+  // (ASS 20 (1887): the brief at p. 215, whose heading the OCR prints 'LITTEME in forma Brevis',
+  // inside the entry at p. 209, which ASS:20:209 replaces). The entry is the finding.
+  const anchors = [...new Set([...scan.entries.map((e) => e.page), ...scan.defects.map((d) => d.page)])].sort((a, b) => a - b);
+  const withinReplacedSpan = (page: number): boolean => {
+    const prev = scan.entries.map((e) => e.page).filter((p) => p < page).sort((a, b) => a - b).at(-1);
+    return prev !== undefined && `ASS:${volume}:${prev}` in table && !anchors.some((a) => a > prev && a <= page);
+  };
   for (const [key, row] of Object.entries(table)) {
     if (!key.startsWith(`ASS:${volume}:`)) continue;
     const page = Number(key.split(':')[2]);
@@ -323,8 +335,9 @@ export function applyAssReadings(scan: Pick<AssScan, 'entries' | 'defects' | 'su
     // doubly matched if the owner rules the brevia into the letters.
     const at = entries.findIndex((e) => e.page === page);
     const answers = nothingScanned || at >= 0 || scan.defects.some((d) => d.page === page)
-      || scan.summa.unclaimed.some((r) => r.page === page) || scan.summa.briefs.unclaimed.some((r) => r.page === page) || withinNoHeading(page);
-    if (!answers) throw new Error(`stale reading ${key}: no scanned entry, defect, unclaimed summa row (papal or brief) or no-heading span at that page`);
+      || scan.summa.unclaimed.some((r) => r.page === page) || scan.summa.briefs.unclaimed.some((r) => r.page === page) || withinNoHeading(page)
+      || withinReplacedSpan(page);
+    if (!answers) throw new Error(`stale reading ${key}: no scanned entry, defect, unclaimed summa row (papal or brief), no-heading span or replaced entry's span at that page`);
     const entry: AssEntry = {
       series: 'ASS', volume, year, page, pope: row.pope, category: row.category, date: row.date,
       incipit: null, quoted: false, toponym: null, description: row.description, raw: row.evidence,

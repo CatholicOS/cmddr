@@ -93,6 +93,22 @@ export const GENRE_OVERRIDES: Record<string, { genre: string; characteristics?: 
       + 'Pontificatus Nostri Anno Vicesimo quarto.\'. `sourceGenreLabel` still records `letters` '
       + 'verbatim.',
   },
+  'leo-xiii|quod-primo|1887-10-01': {
+    genre: 'apostolic-letter',
+    characteristics: ['in-forma-brevis'],
+    note:
+      'What the source shows: the ASS heads the act \'LITTEME in forma Brevis de Iubilaeo '
+      + 'sacerdotali.\' at ASS 20 (1887) 215 l. 23 (the OCR\'s LITTEME for LITTERAE), and its summa '
+      + 'lists it as \'Litterae eiusdem Pontificis in forma Brevis, de Iubilaeo sacerdotali\' (ASS_READINGS '
+      + '`ASS:20:215`). vatican.va files it on Leo XIII\'s letters shelf as a letter '
+      + '(/content/leo-xiii/la/letters/documents/hf_l-xiii_let_18871001_quod-primo.html) and on no '
+      + 'briefs shelf, so the shelf misses the form the act was issued in. The four words the ASS '
+      + 'prints name the instrument: litterae apostolicae in forma Brevis (README, The brief and the '
+      + 'encyclical, and #49). The document itself closes with the seal that distinguishes the form '
+      + '-- \'Datum Romae apud S. Petrum, sub Annulo Piscatoris, die 1 Octobris MDCCCLXXXVII, '
+      + 'Pontificatus Nostri anno x.\' (p. 216 ll. 38-39). `sourceGenreLabel` still records `letters` '
+      + 'verbatim.',
+  },
   'leo-xiii|omnibus-compertum|1900-07-21': {
     genre: 'letter',
     note:
