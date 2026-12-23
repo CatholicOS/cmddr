@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { isOwnLineAddress, stripFormula } from '../src/acta/ass-headings.js';
-import { assDate, findAnchors, headerAgreesASS, scanVolume } from '../src/acta/ass.js';
+import { ASS_READINGS } from '../src/acta/curation.js';
+import { DATUM_RE, assDate, findAnchors, headerAgreesASS, scanVolume } from '../src/acta/ass.js';
 import { headerAgrees } from '../src/acta/recover.js';
 import { ACTA_SOURCES } from '../src/acta/join.js';
 import { checkSumma, locateSumma, parseSummaPapalPart } from '../src/acta/summa.js';
@@ -85,18 +86,13 @@ describe('findAnchors (spec §3): the pope\'s dateline, not a dicastery\'s; an a
     const anchors = findAnchors([page]);
     expect(anchors).toEqual([{ page: 1, line: 2, kind: 'heading', text: 'ALLOCUTIO' }]);
   });
-  it('anchors a papal dateline given outside Rome: `Datum Bononiae` and `Datum Castelli Gandulphi`, each with the pontifical year', () => {
-    const bologna = ['verbis gratulationem exprimimus.', 'Datum Bononiae die xv Maii MDCCCLXXII,', 'Pontificatus Nostri anno vigesimo sexto.', '', 'PIUS PP. IX.'].join('\n');
-    const castel = ['Apostolicam Benedictionem impertimur.', 'Datum Castelli Gandulphi die xx Augusti MDCCCCIII,', 'Pontificatus Nostri anno primo.'].join('\n');
-    expect(findAnchors([bologna])).toMatchObject([{ page: 1, line: 1, kind: 'dateline' }]);
-    expect(findAnchors([bologna])[0]!.text).toContain('Datum Bononiae die xv Maii MDCCCLXXII');
-    expect(findAnchors([castel])).toMatchObject([{ page: 1, line: 1, kind: 'dateline' }]);
-  });
-  it('does not anchor a dicastery\'s dateline given at Rome, nor a foreign place without the pope\'s year', () => {
+  it('does not anchor a dicastery\'s dateline given at Rome', () => {
     const rit = ['Datum Romae ex Secretaria S. Rituum Congregationis die 3 Maii 1906.', 'A. Card. TRIPEPI Praefectus.'].join('\n');
-    const nopope = ['Datum Bononiae die xv Maii MDCCCLXXII,', 'Archiepiscopus Bononiensis.'].join('\n');
     expect(findAnchors([rit])).toEqual([]);
-    expect(findAnchors([nopope])).toEqual([]);
+  });
+  it('holds the one papal act dated away from Rome by a curated reading, not by widening DATUM_RE (2c-iii Task 3: the widening added 0 acts and 1 false anchor, ASS 5:42)', () => {
+    expect(DATUM_RE.test('Datum Bononiae die XV Iunii anno MDCCCLVII')).toBe(false);
+    expect(ASS_READINGS['ASS:8:445']).toBeDefined();
   });
   it('anchors an Italian letter on `Del Nostro Pontificato`', () => {
     const page = ['Signor Cardinale,', 'I luttuosi avvenimenti ...', '   Dal Vaticano, 20 Settembre 1900.', '   Del Nostro Pontificato l\'anno XXIII.', '                     LEONE PP. XIII'].join('\n');

@@ -1,6 +1,6 @@
 {
   "source": "ass-5",
-  "generated": "2026-12-23",
+  "generated": "2026-09-26",
   "text": "~/development/sources/ASS/txt/ass-05-1869.txt (712 pages)",
   "volume": 5,
   "year": 1869,
@@ -146,15 +146,6 @@
     }
   ],
   "defects": [
-    {
-      "page": 42,
-      "reason": "no-heading",
-      "lines": [
-        "ii ee etiam irritandus. Datum Ave-                                               Non tollitur citatio ; sed tamen",
-        "nione XIII Calendas Decembris,                                            hoc peculiare habet, quod, cum",
-        "Pontificatus nostri anno II.                                               in aliis iudiciis, saltem in prin­"
-      ]
-    },
     {
       "page": 220,
       "reason": "unknown-pope",

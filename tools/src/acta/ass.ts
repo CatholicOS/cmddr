@@ -88,19 +88,15 @@ export interface Anchor {
  * The pope's own dateline: the anchor, then `Pontificatus Nostri` within the next three lines
  * (a dicastery's `Datum Romae ex Secretaria …` has none).
  *
- * **The first branch names any place** (phase 2c-iii Task 3): a capitalised word after
- * `Datum`/`Dat.`, so `Datum Bononiae` and `Datum Castelli Gandulphi` anchor as `Datum Romae`
- * does. What keeps a dicastery's decree out is unchanged — `Pontificatus Nostri` behind it,
- * which a curial decree never carries (PONTIFICATUS_RE and the window are untouched).
- * Measured over the 41 volumes on 2026-12-23, the widening adds **no entry**: the one
- * non-Rome dateline it newly anchors is `Datum Avenione XIII Calendas Decembris, Pontificatus
- * nostri anno II.` (ASS 5 (1869) p. 42), a medieval papal letter *quoted* in a Congregation's
- * votum, which lands as a `no-heading` defect, not an act (the same shape as the quoted brief
- * of ASS 28 below). The one genuine papal act given away from Rome, ASS 8 (1874) 445-448
- * (`Datum Bononiae … pon- / tificatus nostri anno undecimo`), is refused by PONTIFICATUS_RE's
- * capital P and the broken word, and stays a curated reading (ASS_READINGS), as it was.
+ * **Every branch names a place, and every place is Rome or the papal palaces.** A papal act
+ * given anywhere else — `Datum Bononiae` — is therefore invisible to this anchor whatever its
+ * heading, and is read only if `HEADING_RE` reaches it from above (phase 2c-ii-d, spec §10;
+ * the era report's §2 note and the fixtures' README carry the same finding). Whoever extends
+ * the anchor to another toponym must measure the new branch over all 41 volumes first, as the
+ * ruled rules of 2c-ii-d were: a place name is a weaker guard than `Romae`, and
+ * `Pontificatus Nostri` is what has been carrying the precision.
  */
-export const DATUM_RE = /Dat(?:um|\.)\s+[A-ZÀ-Ý][a-zà-ÿ]{2,}|\bDat[oa]\s+(?:a|in)\s+Roma|\bDal\s+Vaticano|\bDal\s+Palazzo/;
+export const DATUM_RE = /Dat(?:um|\.)\s+[REB]om[ae]{1,2}|\bDat[oa]\s+(?:a|in)\s+Roma|\bDal\s+Vaticano|\bDal\s+Palazzo/;
 /**
  * `Datum` at a line's end, its `Romae` on the next: the one break the anchor reads across,
  * and only in a dateline that carries the ring of the Fisherman (RING_RE) and

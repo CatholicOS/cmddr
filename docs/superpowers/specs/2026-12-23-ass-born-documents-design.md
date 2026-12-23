@@ -206,10 +206,14 @@ pope's own acts, *sub anulo Piscatoris*, and ASS 41's seven beatification briefs
 
 ### 5.2 Datelines outside Rome, and the subscription
 
-- `DATUM_RE` matches only a dateline given at Rome (or the Vatican). It is widened to any
-  `Datum <place>` followed by `PONTIFICATUS_RE` within the same bound (`Datum Bononiae`,
-  `Datum Castelli Gandulphi`). Because `PONTIFICATUS_RE` is kept, a curial decree, which
-  never counts the pope's years, cannot enter.
+- `DATUM_RE` matches only a dateline given at Rome (or the Vatican), and **stays so**. The
+  plan to widen it to any `Datum <place>` followed by `PONTIFICATUS_RE` was measured over the
+  41 volumes (2026-12-23), searching the store for non-Rome `Datum`/`Dat.` lines followed by
+  the pontifical year: the widening added 0 acts and 1 false anchor, ASS 5 (1869) p. 42, an
+  Avignon dateline (`Datum Avenione … Pontificatus nostri anno II`) quoted in a votum. The one
+  non-Rome papal act in the store, ASS 8 (1874) pp. 445-448 (`Datum Bononiae`, `pon- /
+  tificatus nostri`), is already a curated reading (`ASS_READINGS`, `ASS:8:445`). The rule is
+  not adopted on that measurement.
 - The scanner records a sixth evidence line: the **subscription**, the first line after
   the dateline that names an office or a cardinal (`F. CARD. ASQUINIUS`, `FRANCISCUS
   MERCURIALI SS. D. N. a Brev. ad Pr.`, `R. Card. MERRY DEL VAL`), or `null`. It is
