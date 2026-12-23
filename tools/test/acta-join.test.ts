@@ -326,6 +326,17 @@ describe('loadActaIndexes with an ASS source (ass volumes spec §5)', () => {
     const disclosing = Object.entries(ASS_READINGS).filter(([, r]) => /the act was read at PDF p\. \d+/.test(r.evidence));
     expect(disclosing.map(([k]) => k)).toEqual(['ASS:8:623']);
     expect(disclosing[0]![1].evidence).toContain('the act was read at PDF p. 625');
+    // The structured field is what the check holds every row to: any row read at a PDF page other
+    // than its key page carries `pdfPage`, and its evidence names that page in the words above.
+    for (const [key, r] of Object.entries(ASS_READINGS)) {
+      const printed = Number(key.split(':')[2]);
+      if (r.pdfPage === undefined) {
+        expect(r.evidence, key).not.toMatch(/the act was read at PDF p\. \d+/);
+        continue;
+      }
+      expect(r.pdfPage, key).not.toBe(printed);
+      expect(r.evidence, key).toContain(`the act was read at PDF p. ${r.pdfPage}`);
+    }
     // And that row alone may not be checked against its own running head, which is the artifact:
     // PDF 623 prints `623` where the leaf is the volume's 625, so its evidence argues from reading
     // order instead. All 57 keys were verified against the store on 2026-09-27 (see the table's

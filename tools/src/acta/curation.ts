@@ -1739,6 +1739,8 @@ export interface AssReading {
   description: string;
   /** The heading, salutation, opening and dateline as the volume prints them, and where they were read (the store text, page and lines). */
   evidence: string;
+  /** The PDF page the act was read at, given only where it is not the key's printed page; the evidence then says `the act was read at PDF p. N`. */
+  pdfPage?: number;
 }
 
 /**
@@ -1749,7 +1751,9 @@ export interface AssReading {
  * set the leaves out of order: ASS 8's file exchanges the leaves printed 623 and 625 (#56 §2, the
  * only scan vatican.va serves -- byte-identical on a re-fetch of 2026-09-27). A row whose key is
  * not the PDF page says which PDF page the act was read at, in the words `the act was read at PDF
- * p. N`; today exactly one row does (`ASS:8:623`), and a test pins that.
+ * p. N` and carries that page in `pdfPage`; today exactly one row does (`ASS:8:623`), and a test
+ * pins that. ASS 8 is not the only volume whose PDF and printed pages differ: in ASS 7 PDF pp.
+ * 496-547 print two pages higher (`ASS_PAGE_OFFSETS`), but no reading is keyed inside that range.
  *
  * **The printed page must be verified, because the printed number can itself be an OCR artifact.**
  * All 57 keys were checked against the store on 2026-09-27: 56 are confirmed by the running head
@@ -2342,7 +2346,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + "cui titulus II Cre- / dente Cattolico.' -- 28 June 1875, which is this row's date. The dateline on PDF p. 622 "
       + "l. 11 ('Datum Romae apud S. Petrum die 5 Iulii anno 1875.', signed l. 13 'Pius PP. IX.') belongs to the act "
       + "ABOVE this heading and to neither of these two. THE CLASS, ruled and recorded: the volume's heading says the "
-      + "letter was sent *nomine* Pii Papae IX and it is subscribed not by the Pope but by 'FRANCISCUS MERCURIALI "
+      + "letter was sent *nomine* Pii Papae IX and it is countersigned not by the Pope but by 'FRANCISCUS MERCURIALI "
       + "SS. D. N. a Brev. ad Pr.', the Secretary a Brevibus ad Principes. The owner ruled on 2026-09-27 that an act "
       + "sent in the Pope's name is the Pope's act and belongs among his `in-forma-brevis` letters. It cannot be "
       + "applied here: `characteristics` is a field on a document, this act has none, and no ASS entry creates one "
@@ -2351,6 +2355,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   },
   'ASS:8:623': {
     pope: 'Pius IX', category: 'LITTERAE APOSTOLICAE', date: '1875-06-22',
+    pdfPage: 625,
     opening: 'Qui animi causa bonas excolunt artes, easdemque in',
     description: 'Dilecto filio Eduardo Arborio Mella Comiti Verceliae',
     evidence: "ASS 8 (1874) 623-624, ass-08-1874.txt. ANSWERS the summa's unclaimed row at printed p. 623. **The key is "
@@ -2364,7 +2369,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + "the act's first words 'Qui / animi causa bonas excolunt artes, easdemque in rei sacrae / bonum singulari "
       + "studio et assiduitate exercent'; the act runs on to the leaf printed 624 (PDF p. 624), where it is dated "
       + "ll. 16-18 'Datum Romae apud Sanctum Petrum sub an- / nulo Piscatoris die XXII iunii MDCCCLXXV, Pontificatus / "
-      + "Nostri anno trigesimo.' and subscribed l. 19 'F. CARD. ASQUINIUS.' -- 22 June 1875, the thirtieth year of "
+      + "Nostri anno trigesimo.' and countersigned l. 19 'F. CARD. ASQUINIUS.' -- 22 June 1875, the thirtieth year of "
       + "Pius IX (16 June 1875 - 15 June 1876), which agrees. WHY THE SCAN MISSED IT: no class heading stands over the "
       + "act, its class being the running head's, and the one dateline it carries sits on the leaf the file places "
       + "BEFORE it, so the walk-back reached the previous act's heading instead (see ASS:8:622). THE FORM, ruled and "
