@@ -1758,6 +1758,15 @@ export interface AssReading {
    * absent, the entry's `evidence.dateline` is null.
    */
   dateline?: string;
+  /**
+   * The key of the reading that replaces the scanned entry this act was merged into, when the
+   * scan anchored on this act's dateline and walked back past its heading to an earlier act's
+   * (ASS 20 (1887): the brief at p. 215 inside the entry at p. 209). It lets the row stand at a
+   * page no finding of the scan names, and applyAssReadings checks it strictly: the named
+   * reading replaces a scanned entry, that entry carries this row's `dateline`, and this page
+   * lies after it and before the next anchor. Curated, one row in the 41 volumes.
+   */
+  withinEntry?: string;
 }
 
 /** A curated incipit for an ASS-born document. */
@@ -1947,13 +1956,14 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   'ASS:20:215': {
     pdfPage: 215,
     pope: 'Leo XIII', category: 'LITTERAE IN FORMA BREVIS', date: '1887-10-01',
+    withinEntry: 'ASS:20:209',
     // p. 216 ll. 38-39: 'Datum Romae apud S. Petrum, sub Annulo Piscatoris, die / 1 Octobris MDCCCLXXXVII, Pontificatus Nostri anno x.'
     dateline: 'Datum Romae apud S. Petrum, sub Annulo Piscatoris, die 1 Octobris MDCCCLXXXVII, Pontificatus Nostri anno x.',
     opening: 'Quod primo adventantis anni die, Deo favente, Sacerdotalis',
     description: 'in forma Brevis de Iubilaeo sacerdotali',
     evidence: "ASS 20 (1887) 215-216, ass-20-1887.txt, read 2026-12-23. p. 215 l. 23 'LITTEME in forma Brevis de Iubilaeo sacerdotali.' (the OCR's LITTEME for LITTERAE), l. 24 'LEO PP. XIII.', ll. 26-27 the greeting 'Universis Christifidelibus praesentes Litteras inspecturis sa- / lutem et Apostolicam Benedictionem.' (a salutation, skipped) and the act's first words 'Quod primo adventantis anni / die, Deo favente, Sacerdotalis iubilaei'. "
       + "Dated p. 216 ll. 38-39 'Datum Romae apud S. Petrum, sub Annulo Piscatoris, die / 1 Octobris MDCCCLXXXVII, Pontificatus Nostri anno x.' and countersigned l. 43 'M. Card. LEDOCHOWSKI.' (1887-10-01). The summa lists it, 'Litterae eiusdem Pontificis in for- / ma Rrevis, de Iubilaeo sacerdo- / tali.. » 215', but its papal part does not parse for this volume (no rows), so no summa row is unclaimed here. "
-      + "WHY THE SCAN MISSED IT: the scan anchored on this act's dateline and walked back past its heading (LITTEME, not a class heading the scanner reads) to the Rosary letter's at p. 209, so the scanned entry at p. 209 carried this act's date; the act lies inside that entry's span, which ASS:20:209 replaces (applyAssReadings). vatican.va files it on Leo XIII's letters shelf as *Quod primo* (GENRE_OVERRIDES `leo-xiii|quod-primo|1887-10-01`).",
+      + "WHY THE SCAN MISSED IT: the scan anchored on this act's dateline and walked back past its heading (LITTEME, not a class heading the scanner reads) to the Rosary letter's at p. 209, so the scanned entry at p. 209 carried this act's date; the act lies inside that entry, which ASS:20:209 replaces (`withinEntry`, checked by applyAssReadings). vatican.va files it on Leo XIII's letters shelf as *Quod primo* (GENRE_OVERRIDES `leo-xiii|quod-primo|1887-10-01`).",
   },
   'ASS:20:419': {
     pdfPage: 419,
