@@ -1,6 +1,6 @@
 {
   "source": "ass-38",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-38-1905.txt (702 pages)",
   "volume": 38,
   "year": 1905,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Il vivissimo desiderio che in questa Nostra Roma il Clero",
         "dateline": "Dal Vaticano, li 6 Agosto 1905. PIUS PP. X",
-        "header": "ö"
+        "header": "ö",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "La necessità di provvedere per quanto è possibile alia",
         "dateline": "Dal Vaticano, li 14 Giugno 1905.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Habiti quotannis coetus catholicorum Germaniae in eam",
         "dateline": "Datum Romae, apud S. Petrum sub annulo Piscatoris die VIII Septembris MCMIV, Pontificatus Nostri anno secundo. L. j?g S. ALOISIUS Card. MACCHI",
-        "header": "Litterae"
+        "header": "Litterae",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Dilectus filius Bonaventura Marrani, Ordinis Fratrum Mi­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XV Septembris MCMV, Pontificatus Nostri anno tertio. Pro Dno Card. MACCHI",
-        "header": "I40                                      Ex Secretaria Brevium"
+        "header": "I40                                      Ex Secretaria Brevium",
+        "subscription": "fuit ad hanc Secretariam S. C. Indulgentiis Sacrisque Reli­"
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Africam, terram triumphis divitem, iam veteres terrarum",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die xxiii Octobris MCMIV Pontificatus Nostri anno secundo. L. «I* S. ALOISIUS Card. MACCHI",
-        "header": "Ex Secretaria Brevium                                                     197"
+        "header": "Ex Secretaria Brevium                                                     197",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Qui apparando proximo catholicorum totius Austriae con­",
         "dateline": "Datum Romae apud S. Petrum, die 4 Septembris a. 1905, Pontificatus Nostri anno tertio. PIUS PP. X",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Opus a Praeservatione Fidei, optimo et peropportuno",
         "dateline": "Datum Romae apud S. Petrum, sub annulo Piscatoris die i Novembris festo Sanctorum Omnium anno MDCCCCV, Pontificatus Nostri tertio.",
-        "header": "Ex Secretaria Brevium 25 g"
+        "header": "Ex Secretaria Brevium 25 g",
+        "subscription": "L. % S. A. Card. MACCHI"
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Poloniae populum qua late patet, genere quamvis, ser­",
         "dateline": "Datum Romae, apud Sanctum Petrum, die III Decembris MDCCCCV, Pontificatus Nostri anno tertio.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Sanctorum parentis Angliae, cuius gloriosam cum Romana",
         "dateline": "Datum Romae apud S. Petrum die xii Octobris MDCCCCIII, Pontificatus Nostri anno primo.",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Quas nuper edidisti orationes, graves illas ac disertas,",
         "dateline": "Datum Romae apud S. Petrum die III Decembris MDCCCCIII, Pontificatus Nostri anno primo.",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Opus a catechismis sollerti et actuosa egregiarum femi­",
         "dateline": "amanter in Domino impertimus. Datum Romae apud S. Petrum die VIII Decembris MDCCCCIII, Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "378                                                     Epistola"
+        "header": "378                                                     Epistola",
+        "subscription": null
       }
     },
     {
@@ -279,7 +290,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quas e Vindobonensi conventu vestro litteras, communi",
         "dateline": "Datum Romae, apud S. Petrum die VIII Decembris MDCCCCIII, Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -302,7 +314,8 @@
         "salutation": "PIUS PP. X.",
         "opening": "Dilectus Filius Gerardus van Caloen quam alacri constan­",
         "dateline": "Datum Romae apud S. Petrum, die 20 Decembris 1905, Pontificatus Nostri anno tertio. PIUS PP. X",
-        "header": "382                                                    Epistola"
+        "header": "382                                                    Epistola",
+        "subscription": null
       }
     }
   ],

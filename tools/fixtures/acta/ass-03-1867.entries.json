@@ -1,6 +1,6 @@
 {
   "source": "ass-3",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-03-1867.txt (696 pages)",
   "volume": 3,
   "year": 1867,
@@ -26,7 +26,8 @@
         "salutation": "PIUS PAPA IX",
         "opening": "« Faustissimo illucescente die, quo ante annos MDCCC. Beatis­",
         "dateline": "» Datum Romae apud Sanctum Petrum sub annulo Piscatoris die XVII. Iunii MDCCCLXVH. Pontificatus Nostri anno vicesimo secundo.»",
-        "header": "157"
+        "header": "157",
+        "subscription": "IN. Card. PARACCIANI CLARELLI."
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Multis gravissimis aeque ac iustissimis causis",
         "dateline": "» Datum Romae apud Sanctum Petrum sub annulo Piscatoris die XXVIII Ianuarii anno MDCCCLXIV.» Pontificatus Nostri Anno Decimoctavo.",
-        "header": "186 LITTERAE APOSTOLICAE."
+        "header": "186 LITTERAE APOSTOLICAE.",
+        "subscription": "N. Card. PARACCIANI CLARELLI."
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Levate, Venerabiles Fratres, in circuitu oculos vestros, et vi­",
         "dateline": "» Datum Romae apud S. Petrum die 17 Octobris anno 1867. Pontificatus Nostri Anno Vicesimosecundo» PIUS PP. IX",
-        "header": "LITTERAE APOSTOLICAE. 1*97"
+        "header": "LITTERAE APOSTOLICAE. 1*97",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Die 12 Iunii 1866.",
         "dateline": "» Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die XII. Iunii Anno MDCCCLXVI. Pontificatus Nostri Vicesimo.»",
-        "header": "S22 DECRETUM."
+        "header": "S22 DECRETUM.",
+        "subscription": "N. Card. PARACCIANI CLARELLI."
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "u Apostolici Nostri officii memores per similes in forma Brevis",
         "dateline": "» Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die XIV. Ianuarii anno MDCCCLXVIII.» Pontificatus Nostri Anno XXII.",
-        "header": "380 AMERINA."
+        "header": "380 AMERINA.",
+        "subscription": "N. Card. PARACCJANI CLARELLI."
       }
     }
   ],

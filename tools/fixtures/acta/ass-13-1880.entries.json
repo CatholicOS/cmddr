@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Summi Pontificatus sacrosancta maiestas, quam sicut habe­",
         "dateline": null,
-        "header": "49"
+        "header": "49",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Cum hoc sit et natura insitum et ab Ecclesia catholica com­",
         "dateline": "Datum Romae apud s. Petrum sub Annulo Piscatoris die IV Augusti MDCCCLXXX Pontificatus Nostri anno Tertio. THEODULPHUS CARD. HERTEL.",
-        "header": "56"
+        "header": "56",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Universis Christi fidelibus praesentes literas inspeeturis,",
         "dateline": "Datum Romae apud Sanctum Petrum sub annulo Piscatoris, die nona iulii MDCCCLXXX, Pontificatus Nostri anno tertio.",
-        "header": "LITTERAE"
+        "header": "LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Si fuit in re christiana tempus ullum difficile et plenum",
         "dateline": null,
-        "header": "£98"
+        "header": "£98",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "(Jancta Dei civitas quae est Ecclesia,cum nullis regionum fi­",
         "dateline": "Datum Romae apud s. Petrum die III Decembris A. MDCCCLXXX, Pontificatus NostriAnno Tertio.",
-        "header": "241"
+        "header": "241",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Epistolam tuam, quam Nobis cum Romae esses coram exhi-",
         "dateline": "Datum Romae apud s. Petrum die 3 Ianuarii an. 1881. Pontificatus Nostri Anno Tertio.",
-        "header": "248 EPISTOLA ENCYCLICA"
+        "header": "248 EPISTOLA ENCYCLICA",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "commissum, quo Ecclesiarum omnium regimini Divina dispositione praesidemusApostolatus officium, meritis licet imparibus, Nobis ex alto",
         "dateline": "Datum Romae, apud sanctum Petrum, sub Annulo Piscatoris, die XII Novembris MDCCCLXXX, Pontificatus Nostri Anno Tertio. TH. CARD. MERTEL.",
-        "header": "337"
+        "header": "337",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Non sine",
         "dateline": "Datum Romae apud s. Petrum die 31 Maii 1880, Pontificatus Nostri Anno Tertio. LEO PP. XIII.",
-        "header": "338 LITTERAE"
+        "header": "338 LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Venerabiles Fratres, et dilecti Filii",
         "dateline": "Datum Romae apud s. Petrum sub annulo Piscatoris die XII Martii A. MDCCCLXXXI, Pontificatus Nostri anno Quarto.",
-        "header": "385"
+        "header": "385",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": "LEO PAPA XIII",
         "opening": "Quo expeditius in nonnullis negotiis ad Ecclesiae utilitatem",
         "dateline": "Datum Romae apud Sanctum Petrum sub annulo Piscatoris, die xiv maii MDCCCLXXX, Pontificatus nostri anno tertio.",
-        "header": "433"
+        "header": "433",
+        "subscription": "TH. Card. MERTEL"
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "dictionem.",
         "dateline": "Datum Romae apud s. Petrum die 15 Novembris 1880, Pontificatus Nostri anno tertio.",
-        "header": "529"
+        "header": "529",
+        "subscription": null
       }
     }
   ],

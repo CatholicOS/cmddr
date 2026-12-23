@@ -1,6 +1,6 @@
 {
   "source": "ass-15",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-15-1882.txt (623 pages)",
   "volume": 15,
   "year": 1882,
@@ -26,7 +26,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Benevolentiae caritas, qua Hibernos complectimur, et cuius au­",
         "dateline": "Datum Romae apud S. Petrum die 1 Augusti An. MDCCCLXXXII. Pontificatus Nostri anno quinto.",
-        "header": "97"
+        "header": "97",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "u Nella penosa e diffìcile si­ In per difficili aerumnisque",
         "dateline": "Datum Romae aquds.Petrum die VIII decem. A. MDCCCLXXXII. Pontificatus Nostri Anno Quinto.",
-        "header": "MOTU PROPRIO"
+        "header": "MOTU PROPRIO",
+        "subscription": null
       }
     }
   ],

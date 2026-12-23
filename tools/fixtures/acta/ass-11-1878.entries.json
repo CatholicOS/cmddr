@@ -1,6 +1,6 @@
 {
   "source": "ass-11",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-11-1878.txt (646 pages)",
   "volume": 11,
   "year": 1878,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Ad Emum Card. MONACO LA VALLETTA",
         "dateline": "Ex Aedibus Vaticanis die 26 iunii anni 1878.",
-        "header": "LETTERA"
+        "header": "LETTERA",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "27 augusti 1878.",
         "dateline": "Dal Vaticano, 27 agosto 1878.",
-        "header": "LETTERA"
+        "header": "LETTERA",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Solatio Nobis et oblectationi fuerunt officiosae litterae, quibus",
         "dateline": "Datum Romae, apud S. Petrum, die 24 decembris 1878, Pontificatus Nostri anno primo.",
-        "header": "Litterae Apostolicae                                                           323"
+        "header": "Litterae Apostolicae                                                           323",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Quod Apostolici muneris ratio a Nobis postulabat, iam inde a",
         "dateline": "Datum Romae apud S. Petrum, die 28 decembris 1878. Pontificatus Nostri Anno Primo.",
-        "header": "SANCTISSIMI DOMINI NOSTRI"
+        "header": "SANCTISSIMI DOMINI NOSTRI",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "1",
         "dateline": "Datum Romae, apud S. Petrum sub annulo piscatoris die xv mensis februarii anno MDCCCLXXIX, Pontificatus Nostri anno primo.",
-        "header": "SS.MI DOMINI NOSTRI"
+        "header": "SS.MI DOMINI NOSTRI",
+        "subscription": "L. Card. NINA."
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Amplissimi Ordinis vestri praesentia libenter hodie per-",
         "dateline": null,
-        "header": "470                                        Motus proprius"
+        "header": "470                                        Motus proprius",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Ad cultum erga Immaculatam Virginem Mariam Matrem",
         "dateline": "tur ipsis praesentibus, si forent exhibitae vel ostensae. Datum Romae apud S. Petrum, sub annulo Piscatoris, die x septembris MDCCCLXXVIII, Pontificatus Nostri anno primo.",
-        "header": "EX S. CONGREGATIONE BREVIUM"
+        "header": "EX S. CONGREGATIONE BREVIUM",
+        "subscription": null
       }
     }
   ],

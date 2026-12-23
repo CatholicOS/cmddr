@@ -43,6 +43,28 @@ export interface AssEvidence {
   dateline: string | null;
   /** The first non-blank line of the page the heading is on (its running header or page number). */
   header: string;
+  /** The countersignature: the first line, within the four after the dateline, that names an office or a cardinal (SUBSCRIPTION_RE), trimmed; null when there is none. Recorded, never interpreted here. */
+  subscription: string | null;
+}
+
+/** A line that names the subscriber: a cardinal, or the Secretariat of Briefs' office phrase (`a Brev.`, `a Secretis Brevium`). */
+export const SUBSCRIPTION_RE = /\bCARD\b|\bCard\b|a Brev|a Secretis|Secretari/;
+
+/**
+ * The subscription of the act whose dateline occupies `lines[from .. from + span)`: the first
+ * line of the four after it that SUBSCRIPTION_RE reads, trimmed (the store's wide column
+ * gaps, where a running head shares the line, left as they are). A line the OCR broke inside
+ * a word (`Famulus FRANCISCUS MER­` over `CURIALI SS. D. N. a Brev. ad Pr.`) is joined to the
+ * line above it when that line ends in a hyphen and lies in the window, so the name is whole.
+ */
+export function subscriptionAfter(lines: readonly string[], from: number, span: number): string | null {
+  const start = from + span;
+  for (let k = start; k < Math.min(lines.length, start + 4); k++) {
+    if (!SUBSCRIPTION_RE.test(lines[k]!)) continue;
+    const above = k > start ? lines[k - 1]! : '';
+    return (/[-\u00AD]\s*$/.test(above) ? joinBreaks([above, lines[k]!]) : lines[k]!.trim());
+  }
+  return null;
 }
 
 export interface AssEntry extends ActaEntry {
@@ -425,6 +447,7 @@ function readAct(pages: readonly string[], anchor: Anchor, floor: Located | null
   // 6. The page: the PDF page, which the running header must not contradict
   // (headerAgreesASS, the ASS-only relaxation of headerAgrees; 2c-ii Task 6).
   const header = headerOf(pages[heading.page - 1]!);
+  const subscription = anchor.kind === 'dateline' ? subscriptionAfter(at(anchor.page), anchor.line, quotedLines(at(anchor.page), anchor.line).length) : null;
   if (!headerAgreesASS(header, heading.page, opts.volume)) return { defect: { page: heading.page, reason: 'header-mismatch', lines: [header, headingText] } };
   const description = block.slice(0, 1).map((l) => unaccent(l).replace(HEADING_RE, '$3').trim()).concat(block.slice(1)).join(' ').replace(/\s+/g, ' ').trim();
   return {
@@ -432,7 +455,7 @@ function readAct(pages: readonly string[], anchor: Anchor, floor: Located | null
       series: 'ASS', volume: opts.volume, year: opts.year, page: heading.page, pope, category, date,
       incipit: null, quoted: false, toponym: null, description, raw: headingText,
       opening, anchor: anchor.kind,
-      evidence: { heading: headingText, salutation, opening: joinBreaks(openingLines.slice(0, 1)), dateline, header },
+      evidence: { heading: headingText, salutation, opening: joinBreaks(openingLines.slice(0, 1)), dateline, header, subscription },
     },
   };
 }
@@ -453,4 +476,19 @@ export function scanVolume(pages: readonly string[], opts: { volume: number; yea
     previous = { page: a.page, line: a.line };
   }
   return { entries, defects };
+}
+
+/**
+ * The subscription of a curated reading (ASS_READINGS): the first short single-quoted passage
+ * of its evidence that SUBSCRIPTION_RE reads and that the prose introduces as a signature
+ * (`countersigned l. 15 'L. Card. NINA.'`, `'N. Card. Paracciani Claretti.' under it`), else
+ * null. The evidence quotes the volume's lines as prose, and a cardinal named in an addressee
+ * or in the body is not a subscription, so a quotation the prose does not call one is left.
+ */
+export function subscriptionOfEvidence(evidence: string): string | null {
+  for (const m of evidence.matchAll(/(?<![A-Za-z])'([^']{1,60})'(?![A-Za-z])/g)) {
+    const around = evidence.slice(Math.max(0, m.index! - 40), m.index!) + evidence.slice(m.index! + m[0].length, m.index! + m[0].length + 12);
+    if (SUBSCRIPTION_RE.test(m[1]!) && /countersign|signed|under it/i.test(around)) return m[1]!.trim();
+  }
+  return null;
 }

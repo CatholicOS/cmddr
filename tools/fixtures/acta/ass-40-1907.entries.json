@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Vénérables Frères, bien aimés Fils,",
         "dateline": "Donné à Rome, près de St. Pierre le jour de l'Epiphanie, 6 Janvier 1907, de Notre Pontificat le quatrième.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "PIUS PP. X",
         "opening": "In sublimi Beati Petri Cathedra, ad quam licet immeren-",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XIX Novembris MCMVI, Pontificatus Nostri anno quarto.",
-        "header": "Ex Secretaria Brevium                                                                                  19"
+        "header": "Ex Secretaria Brevium                                                                                  19",
+        "subscription": "ALOIS. Card. MACCHI."
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Litteras, quas ob memoriam suavissimam Iesu Christi in",
         "dateline": "Datum Romae apud S. Petrum die iv Ianuarii ann. MCMVII, Pontificatus Nostri quarto. PIUS PP. X",
-        "header": "68                                                        Epistola"
+        "header": "68                                                        Epistola",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "PIO PP. X",
         "opening": "Diletti figli, salute e Apostolica benedizione.",
         "dateline": "Dato a Roma presso S. Pietro, il giorno 20 Gennaio 1907, del Nostro Pontificato 1' anno quarto.",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Qui piam a Sancto Hieronymo Sodalitatem iam inde",
         "dateline": "Datum Romae apud S. Petrum die xxi Ianuarii anno MCMVII, Pontificatus Nostri quarto. PIUS PP. X",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Ut te deligeremus, qui Nobis a largitionibus esses, tua",
         "dateline": "Datum Romae apud S. Petrum die xx Ianuarii anno MCMVii, Pontificatus Nostri quarto. PIUS PP. X.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "Votre dévouement pour Notre personne et votre obéis­",
         "dateline": "Donné à Rome, près Saint-Pierre, le 22 Février de l'année 1907, quatrième de notre pontificat.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "Festivitas dominicae Passionis, quae nuper adfuit nobis,",
         "dateline": null,
-        "header": "Allocutio"
+        "header": "Allocutio",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "Accogliamo colla più viva compiacenza i sentimenti di",
         "dateline": null,
-        "header": "266                                                                      Allocutio"
+        "header": "266                                                                      Allocutio",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Editum nuper a Catalaunia unitatis exemplum in tuendis",
         "dateline": "Datum Romae apud S. Petrum, die iv Martii anno MCMVII, Pontificatus Nostri quarto.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quam multa te Ordinemque a Sancto Sepulchro univer­",
         "dateline": "Datum Romae, die III Maii MCMVII, Pontificatus Nostri anno quarto. PIUS PP. X",
-        "header": "Epistola                                                                 32Ï"
+        "header": "Epistola                                                                 32Ï",
+        "subscription": null
       }
     },
     {
@@ -279,7 +290,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Quod nuper a Salesianis de monasterio Anneciensi Vir­",
         "dateline": "Datum Romae apud S. Petrum, die i Ianuarii MDCCCCV,. Pontificatus Nostri anno secundo. PIUS PP. X",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -302,7 +314,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quinquagesimo redeunte anno postquam Deipara Virgo",
         "dateline": "Datum Romae apud S. Petrum, die v Ianuarii MDCCCCV, Pontificatus Nostri anno secundo. PIUS PP. X",
-        "header": "386                                                         Epistola"
+        "header": "386                                                         Epistola",
+        "subscription": null
       }
     },
     {
@@ -325,7 +338,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quum Nos praecipuo quodam studio erga adolescentem",
         "dateline": "Datum Romae apud S. Petrum, die xxi Ianuarii MDCCCCV, Pontificatus Nostri anno secundo.",
-        "header": "Epistola                                                         3 87"
+        "header": "Epistola                                                         3 87",
+        "subscription": null
       }
     },
     {
@@ -348,7 +362,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Epistolam a te pastoralem excepimus, fideli Cameracensi",
         "dateline": "Datum Romae apud S. Petrum, die xxxi Ianuarii MDCCCCV, Pontificatus Nostri anno secundo. PIUS PP. X",
-        "header": "Epistola                                                            38g"
+        "header": "Epistola                                                            38g",
+        "subscription": null
       }
     },
     {
@@ -371,7 +386,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Dilecte Fili Noster, Venerabiles Fratres,",
         "dateline": "Datum Romae apud S. Petrum, die vi Maii anno MCMVII* Pontificatus Nostri quarto.",
-        "header": "3go                                                                     Epistola"
+        "header": "3go                                                                     Epistola",
+        "subscription": null
       }
     },
     {
@@ -394,7 +410,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Summa Nos voluptate complexi opus sumus, quod eam",
         "dateline": "Datum Romae apud S. Petrum, die xiv Iunii anno MCMVII, Pontificatus Nostri quarto.",
-        "header": "3g2                                                     Epistola"
+        "header": "3g2                                                     Epistola",
+        "subscription": null
       }
     },
     {
@@ -417,7 +434,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Piam Archisodalitatem a nocturna sanctissimi Sacramenti",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die XIV Septembris MCMIII, Pontificatus Nostri anno primo.",
-        "header": "3 94 Èx Secretaria Brevium"
+        "header": "3 94 Èx Secretaria Brevium",
+        "subscription": "ALOIS. Card. MACCHI"
       }
     },
     {
@@ -440,7 +458,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Cum Nobis nihil antiquius sit, quam ut catholicum no­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die n Ianuarii MDCCCCV, Pontificatus Nostri anno secundo.",
-        "header": "Ex Secretaria Brevium"
+        "header": "Ex Secretaria Brevium",
+        "subscription": "ALOYSIUS Card. MACCHI"
       }
     },
     {
@@ -463,7 +482,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Benevolentiam in te Nostram, eamque praeclaris consen­",
         "dateline": "Datum Romae apud S. Petrum, die ix Februarii MCMV, Pontificatus Nostri anno secundo. PIUS PP. X",
-        "header": "45o                                                                 Epistola"
+        "header": "45o                                                                 Epistola",
+        "subscription": null
       }
     },
     {
@@ -486,7 +506,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Sena nuper volumina accepimus a te oblata, quibus tu,",
         "dateline": "Datum Romae apud S. Petrum, die xx Februarii MDCCCCV, Pontificatus Nostri anno secundo.",
-        "header": "Epistola                                                            45i"
+        "header": "Epistola                                                            45i",
+        "subscription": null
       }
     },
     {
@@ -509,7 +530,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quum, haud ita pridem, te, una cum alumnis tuo regi­",
         "dateline": "Datum Romae apud S. Petrum, die xxvn Februarii MCMV, Pontificatus Nostri anno secundo.",
-        "header": "4-52                                                      Epistola"
+        "header": "4-52                                                      Epistola",
+        "subscription": null
       }
     },
     {
@@ -532,7 +554,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Prope est ut diei memoria quindecies saecularis redeat",
         "dateline": "Datum Romae apud S. Petrum, die xxn Iulii anno MCMVII, Pontificatus Nostri quarto.",
-        "header": "Epistola                                                         453"
+        "header": "Epistola                                                         453",
+        "subscription": null
       }
     },
     {
@@ -555,7 +578,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Cum, sicuti admotae Nobis ab Archiepiscopo Coloniensi",
         "dateline": "Datum Romae apud S. Petrum, sub annulo Piscatoris, die XV Februarii MCMV, Pontificatus nostri anno secundo. A. Card. MACCHI",
-        "header": "Ex Secretaria Brevium"
+        "header": "Ex Secretaria Brevium",
+        "subscription": null
       }
     },
     {
@@ -578,7 +602,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Nullo sane tempore in Ecclesia Domini héroes defuere,",
         "dateline": "Datum Romae apud S. Petrum, sub annulo Piscatoris, die XIII Maii MDCCCCVI, Pontificatus Nostri anno tertio.",
-        "header": "Ex Secretaria Brevium"
+        "header": "Ex Secretaria Brevium",
+        "subscription": "A. Card. MACCHI"
       }
     },
     {
@@ -601,7 +626,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Communis epistola, quam vos Raudas Campis de more",
         "dateline": "Datum Romae apud S. Petrum, die xn Iunii anno MDCCCCVII, Pontificatus Nostri quarto.",
-        "header": "5i6                                                         Epistola"
+        "header": "5i6                                                         Epistola",
+        "subscription": null
       }
     },
     {
@@ -624,7 +650,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quum ante annos quinque et viginti sacerdotale munus",
         "dateline": "Datum Romae apud S. Petrum, die xn Augusti an. MCMVII, Pontificatus nostri quinto. PIUS PP. X",
-        "header": "5i8                                                            Epistola"
+        "header": "5i8                                                            Epistola",
+        "subscription": null
       }
     },
     {
@@ -647,7 +674,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Pascendi dominici gregis mandatum Nobis divinitus of­",
         "dateline": "Datum Romae, apud Sanctum Petrum, die VIII Septembris MCMVii, Pontificatus Nostri anno quinto.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -670,7 +698,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Solemnis catholicorum conventus, hoc anno de more ha­",
         "dateline": "Datum Romae apud S. Petrum die xvi Iulii anno MCMVII Pontificatus Nostri quarto.",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -693,7 +722,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Peculiari in Nos dilectione incensum amantissimo te corde",
         "dateline": "Datum Romae apud S. Petrum, die xxn Aprilis MDCCCCV,. Pontificatus Nostri anno secundo.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -716,7 +746,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quum propediem, ut accepimus, sollemnem Ordinis con­",
         "dateline": "Datum Romae apud S. Petrum, die xxni Aprilis MDCCCCV, Pontificatus Nostri anno secundo.",
-        "header": "658                                                    Epistola"
+        "header": "658                                                    Epistola",
+        "subscription": null
       }
     },
     {
@@ -739,7 +770,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Sollicito vehementer animo hisce vos litteris alloquimur,",
         "dateline": "Datum Romae apud S. Petrum, die v Maii MDCCCCV, Pontificatus Nostri anno secundo.",
-        "header": "66o                                                      Epistola"
+        "header": "66o                                                      Epistola",
+        "subscription": null
       }
     },
     {
@@ -762,7 +794,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Aere nefariumque bellum ab iis, qui rempublicam Ae-",
         "dateline": "Datum Romae apud S. Petrum, die xiv Maii MDCCCCV,. Pontificatus Nostri anno secundo.",
-        "header": "662                                                            Epistola"
+        "header": "662                                                            Epistola",
+        "subscription": null
       }
     },
     {
@@ -785,7 +818,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Inter plura et egregia, quae fel. rec. Leo PP. XIII De­",
         "dateline": "Datum Romae apud S. Petrum, die xxxi Maii MDCCCCV, Pontificatus nostri anno secundo. PIUS PP. x",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -808,7 +842,8 @@
         "salutation": null,
         "opening": "Sono veramente lieto dei sentimenti, che in nome vostro",
         "dateline": null,
-        "header": "Allocutio                                                                        667"
+        "header": "Allocutio                                                                        667",
+        "subscription": null
       }
     },
     {
@@ -831,7 +866,8 @@
         "salutation": null,
         "opening": "Lamento nè più ragionevole, nè più universale si ascolta",
         "dateline": null,
-        "header": "Allocutio                                                                                      669"
+        "header": "Allocutio                                                                                      669",
+        "subscription": null
       }
     },
     {
@@ -854,7 +890,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Praestantia Scripturae Sacrae enarrata, eiusque commen­",
         "dateline": "Datum Romae apud Sanctum Petrum, die xvin mensis Novembris a. mdccccvii, Pontificatus Nostri quinto.",
-        "header": "723"
+        "header": "723",
+        "subscription": null
       }
     }
   ],

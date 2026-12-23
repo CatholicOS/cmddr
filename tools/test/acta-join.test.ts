@@ -299,7 +299,7 @@ describe('loadActaIndexes with an ASS source (ass volumes spec §5)', () => {
       .toMatchObject([{ page: 3, anchor: 'reading', series: 'ASS', volume: 33, year: 1900, incipit: null, opening: 'a b c' }]);
   });
   it('accepts a reading at any page from the previous anchor through a no-heading defect\'s page, which is the dateline\'s, not the heading\'s (the Task 4 ruling)', () => {
-    const scanned = (page: number) => ({ ...reading, series: 'ASS' as const, volume: 23, year: 1890, page, incipit: null, quoted: false, toponym: null, raw: '', anchor: 'dateline' as const, evidence: { heading: '', salutation: null, opening: '', dateline: null, header: '' } });
+    const scanned = (page: number) => ({ ...reading, series: 'ASS' as const, volume: 23, year: 1890, page, incipit: null, quoted: false, toponym: null, raw: '', anchor: 'dateline' as const, evidence: { heading: '', salutation: null, opening: '', dateline: null, header: '', subscription: null } });
     const scan = { ...emptyScan(), entries: [scanned(518)], defects: [{ page: 526, reason: 'no-heading' as const, lines: [] }], summa: { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [] } };
     // ASS 23 (1890-91): the motu proprio at p. 522, whose dateline the scanner found at p. 526 (ASS_READINGS).
     expect(applyAssReadings(scan, 23, 1890, { 'ASS:23:522': reading }).map((e) => [e.page, e.anchor])).toEqual([[518, 'dateline'], [522, 'reading']]);

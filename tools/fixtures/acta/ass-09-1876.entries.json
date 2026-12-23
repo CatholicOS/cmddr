@@ -1,6 +1,6 @@
 {
   "source": "ass-9",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-09-1876.txt (690 pages)",
   "volume": 9,
   "year": 1876,
@@ -26,7 +26,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Muliebre sodalitium cui a Bma Maria Virgine Lapur­",
         "dateline": "Datum Romae apud S. Petrum sub Annulo Piscatoris die xxvii augusti MDCCCLXXV, Pontificatus Nostri anno tricesimo.",
-        "header": "8                                       Litterae Apostolicae"
+        "header": "8                                       Litterae Apostolicae",
+        "subscription": "L Card. ASQUINIUS."
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Pictaviensem Ecclesiam, iam inde a primis tempori­",
         "dateline": "Datum Romae, apud Sanctum Petrum, sub annulo Piscatoris, die i octobris MDCCCLXXV, Pontificatus Nostri anno trigesimo.",
-        "header": "68                                     Litterae Apostolicae"
+        "header": "68                                     Litterae Apostolicae",
+        "subscription": "F. Card. ASQUINIUS,"
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Qui vel a teneris annis singulari obsequio, intimoque",
         "dateline": "Datum Romae apud S. Petrum sub annulo piscatoris, die 16 iulii 1875. Pontificatus nostri anno trigesimo.",
-        "header": "Decretum                                                     167"
+        "header": "Decretum                                                     167",
+        "subscription": "F. Card. ASQUINIUS."
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Interest Ecclesiae germina praecidere quaestionum,",
         "dateline": "Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die 28 ianuarii 1876. Pontificatus Nostri anno trigesimo.",
-        "header": "Breve Apostolicum                                                 235"
+        "header": "Breve Apostolicum                                                 235",
+        "subscription": "F. Card. ASQUINITJS."
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Quae in animis Christifidelium erga Deiparam Imma­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die xxxi martii MDCCCLXXVI, Pontificatus Nostri anno Trigesimo.",
-        "header": "EX S. CONGREGATIONE INDULGENTIARUM"
+        "header": "EX S. CONGREGATIONE INDULGENTIARUM",
+        "subscription": "F. Card. ASQUINIUS."
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Qui iam ab ineunte martio anni 1874 iniustitiam re-",
         "dateline": "Datum Romae apud Sanctum Petrum die xxix maii MDCCCLXXVI, Pontificatus nostri anno xxx.",
-        "header": "394                                             Ex Vaticano"
+        "header": "394                                             Ex Vaticano",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Quod e re catholica maxime fore videbatur, Bengalae",
         "dateline": "Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die iv augusti MDCCCLXXVI, Pontificatus Nostri anno Trigesimo primo.",
-        "header": "Litterae Apostolicae                                           449"
+        "header": "Litterae Apostolicae                                           449",
+        "subscription": "F. Card. ASQUINIUS."
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Ecclesiae universae cura divinitus Nobis commissa",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XXVIII iulii MDcccLxxvi, Pontificatus Nostri anno Trigesimo primo.",
-        "header": "Litterae Apostolicae                                             451"
+        "header": "Litterae Apostolicae                                             451",
+        "subscription": "F. Card. ASQUINIUS."
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": "PIUS PP. IX",
         "opening": "Synodus ipsa, e qua litteras nobis dedistis, dilecti",
         "dateline": "Datum Romae apud S. Petrum die 4 septembris an. 1876, Pontificatus Nostri anno tricesimoprimo.",
-        "header": "Litterae Apostolicae                                                  455"
+        "header": "Litterae Apostolicae                                                  455",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Exponendum nobis curaverunt, venerabiles fratres,",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die tertia martii MDCCCLXXVI, Pontificatus Nostri anno trigesimo.",
-        "header": "Breve concessionis                                                    511"
+        "header": "Breve concessionis                                                    511",
+        "subscription": null
       }
     }
   ],

@@ -1,6 +1,6 @@
 {
   "source": "ass-7",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-07-1872.txt (784 pages)",
   "volume": 7,
   "year": 1872,
@@ -26,7 +26,8 @@
         "salutation": "PIUS PP. IX",
         "opening": "« Ad Catholicam Fidem inter populos interioris Africae",
         "dateline": "« Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die xi iunii MDCCCLXXII, Pontificatus Nostri anno Vicesimosexto ».",
-        "header": "EX SEGRETARIA BREVIUM"
+        "header": "EX SEGRETARIA BREVIUM",
+        "subscription": "N. CARD. PARACCIANI CLARELLI."
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "« Iustus et misericors Deus, cuius inscrutabilia iudicia et",
         "dateline": null,
-        "header": "Responsa iuridica                                                           165"
+        "header": "Responsa iuridica                                                           165",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "« Quod prae nuncia vi mus, Venerabiles Fratres, dum Vos",
         "dateline": null,
-        "header": "EX ACTIS PONTIFICIS LOCO CONSISTORIALIUM"
+        "header": "EX ACTIS PONTIFICIS LOCO CONSISTORIALIUM",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Vix dum a Nobis catholico orbi denunciata fuerat per",
         "dateline": "Datum Romae apud S. Petrum die vii martii anno Domini MDCccLXXiv Pontificatus Nostri vicesimoctavo.",
-        "header": "Appendix KU                                                                 565"
+        "header": "Appendix KU                                                                 565",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "PIUS PAPA IX.",
         "opening": "Omnem sollicitudinem vel a primis diuturni Pontificatus",
         "dateline": "Datum Romae apud S. Petrum die decimatertia maii MDCCCLXXIV Pontificatus Nostri anno vicesimoctavo.",
-        "header": "EX ACTIS AD INSTAR CONSISTORIALIUM"
+        "header": "EX ACTIS AD INSTAR CONSISTORIALIUM",
+        "subscription": null
       }
     }
   ],

@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Saepe Nos ex hoc apostolici muneris fastigio curas et cogitatio -",
         "dateline": "Datum Romae apud S. Petrum, die xxiv Iunii an. MDCCCLXXXVIII, Pontificatus Nostri undecimo.",
-        "header": "3"
+        "header": "3",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "RJRA.3Vr EE",
         "dateline": "Datum Romae apud Sanctum Petrum sub Annulo Piscatoris, die XVII. Iulii MDCCCLXXXVIII, Pontificatus Nostri Undecimo.",
-        "header": "65"
+        "header": "65",
+        "subscription": "M. Card. LEDOCHOWSKI."
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Paterna caritas , qua partes omnes Dominici gregis complecti­",
         "dateline": "Datum Romae apud S. Petrum die xxv. Iulii An. MDCCCLXXXVIII. Pontificatus Nostri undecimo.",
-        "header": "LITTERAE 67"
+        "header": "LITTERAE 67",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Augustum sanctissimumque munus, quo romani Pontifices fun­",
         "dateline": "Datum Romae apud Sanctum Petrum die 1 Octobris an. 1888, Pontificatus Nostri Undecimo.",
-        "header": "193"
+        "header": "193",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Opus tibi sane magnum et arduum, urgente Nos caritate man­",
         "dateline": "Datum Romae apud Sanctum Petrum die 27 Octobris An. 1888 Pontificatus Nostri Undecimo.",
-        "header": "195"
+        "header": "195",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Dilecte Fili Noster, Venerabiles Fratres, salutem",
         "dateline": "Datum Romae apud S. Petrum die 16 Novembris 1888, Pontificatus Nostri undecimo. LEO PP. XIII.",
-        "header": "257"
+        "header": "257",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Quam aerumnosa et calamitosa sit eorum conditio, qui ex Ita­",
         "dateline": "Datum Romae apud S. Petrum die x. Decembris MDCCCLXXXVIII» Pontificatus Nostri Undecimo.",
-        "header": "258"
+        "header": "258",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "Est sane molestum et grave , adhibere severius eos, qui loco",
         "dateline": "Datum Romae apud S. Petrum , die 17 Decembris Anno 1888 Pontificatus Nostri Undecimo LEO PP. XIII.",
-        "header": "321"
+        "header": "321",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "Dilecte Fili, Nobilis et Illustris Vir,",
         "dateline": "Datum Romae apud s. Petrum die 30 Ianuarii 1889, Pontificatus Nostri Undecimo. LEO P. P. XIII.",
-        "header": "449"
+        "header": "449",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Iamdudum pars ea Canadensis regionis, quae gallica et infe­",
         "dateline": "Datum Romae apud S. Petrum sub Annulo Piscatoris die 2 Februarii Anno 1889, Pontificatus Nostri Undecimo.",
-        "header": "513"
+        "header": "513",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": null,
         "opening": "Gratam scito Nobis epistolam tuam fuisse. In ea enim visi su­",
         "dateline": "Datum Romae apud S. Petrum, die 21 Martii An. 1889, Pontificatus Nostri duodecimo.",
-        "header": "520"
+        "header": "520",
+        "subscription": null
       }
     },
     {
@@ -279,7 +290,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Libentes intelleximus, id quod te facere aequum erat, nec dubi-",
         "dateline": "Datum Romae apud S. Petrum sub Annulo Piscatoris die 19 Aprilis Anno 1889, Pontificatus Nostri duodecimo.",
-        "header": "o77"
+        "header": "o77",
+        "subscription": null
       }
     },
     {
@@ -302,7 +314,8 @@
         "salutation": null,
         "opening": "Quod nuper, cum Vos hoc ipso in loco alloqueremur, novas eas­",
         "dateline": null,
-        "header": "705"
+        "header": "705",
+        "subscription": null
       }
     }
   ],

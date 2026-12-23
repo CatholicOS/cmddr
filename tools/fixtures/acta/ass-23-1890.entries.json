@@ -1,6 +1,6 @@
 {
   "source": "ass-23",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-23-1890.txt (768 pages)",
   "volume": 23,
   "year": 1890,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Mirifice delectati sumus litteris quas adiunctas misisti ora­",
         "dateline": "Datum Romae apud S. Petrum die XVII Iulii anno MDCCCXC. Pontificatus Nostri decimo tertio.",
-        "header": "LITTERAE SSmi D. N. Leonis XIII ad Eminentissimum Cardinalem Lavigerie,"
+        "header": "LITTERAE SSmi D. N. Leonis XIII ad Eminentissimum Cardinalem Lavigerie,",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Graviter admodum molesteque tulimus, prout Te iam docui",
         "dateline": "Datum Romae apud S. Petrum die 27 Iulii anno 1890. Pontificatus Nostri decimo tertio.",
-        "header": "129"
+        "header": "129",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Dall' alto dell' Apostolico seggio, dove la Provvidenza di­",
         "dateline": "Dato a Roma presso S. Pietro, li 15 Ottobre 1890, anno decimoterzo del Nostro Pontificato.",
-        "header": "193"
+        "header": "193",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Catholicae Ecclesiae, quae omnes homines materna caritate",
         "dateline": "Datum Romae apud S. Petrum, die xx Novembris anno MDCCCXC, Pontificatus Nostri decimo tertio.",
-        "header": "257"
+        "header": "257",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Novum argumentum perspecti tui erga hanc Apostolicam",
         "dateline": "Datum Romae apud S. Petrum die xx Novembris Anno MDCCCXC, Pontificatus Nostri Decimotertio.",
-        "header": "-318"
+        "header": "-318",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Opportune quidem et auspicato contingit, ut XI kalendas",
         "dateline": "exhibitae vel ostensae. Datum Romae apud S. Petrum sub annulo Piscatoris die I Ianuarii MDCCCXCI. Pontificatus Nostri anno XIII.",
-        "header": "437"
+        "header": "437",
+        "subscription": "M. CARD. LEDOCHOWSKI."
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "Praeclarum studium, quo incensi estis, ut ex",
         "dateline": "Datum Romae apud Sanctum Petrum die x Februarii Anno MDCccxci Pontificatus Nostri Decimotertio.",
-        "header": "449"
+        "header": "449",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "In ipso supremi Pontificatus, quo providens Deus Nos au­",
         "dateline": "Datum Romae apud S. Petrum, die III. Martii MDCCCXCI, Pontificatus Nostri Decimo quarto.",
-        "header": "LITTERAE"
+        "header": "LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "Rerum novarum semel excitata cupidine, quae diu quidem",
         "dateline": "Datum Romae apud S. Petrum die xv Maii An. MDCCCXCI, Pontificatus Nostri Decimoquarto.",
-        "header": "641"
+        "header": "641",
+        "subscription": null
       }
     }
   ],

@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Parta humano generi per Iesum Christum Redemptorem",
         "dateline": "Datum Romae apud Sanctum Petrum sub annulo Piscatoris, die 8 Sept. 1901, Pontificatus Nostri anno vicesimo quarto. A. CARD. MACCHI.",
-        "header": "193"
+        "header": "193",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Slavorum gentem, fidei ac pietatis laude nobilissimam, qua",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die 1 Augusti 1901, Pontificatus Nostri anno vicesimo quarto.",
-        "header": "196                                                       LITTERAE APOSTOLICAE"
+        "header": "196                                                       LITTERAE APOSTOLICAE",
+        "subscription": "A. CARD. MACCHI"
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Urbanitatis veteris Graecia lumen atque omnium mater ar­",
         "dateline": "Datum Romae apud Sanctum Petrum die XX Novembris An. MDCCCCI, Pontificatus Nostri vicesimo quarto.",
-        "header": "257"
+        "header": "257",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Afferre iucundiora velimus: at contra impellimur ac pro­",
         "dateline": null,
-        "header": "260 LITTERAE"
+        "header": "260 LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Die 20 Augusti 1901.",
         "dateline": "Datum Romae, apud S. Petrum die XX Augusti MCMI, Pontificatus Nostri anno vicesimo quarto.",
-        "header": "321"
+        "header": "321",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": "LEONE PAPA XIII.",
         "opening": "Pervenuti all'anno vigesimoquinto del Nostro ministero apo­",
         "dateline": "Dato a Roma, presso S. Pietro il 19 Marzo 1902, anno vigesimaquinta del Nostro Pontificato.",
-        "header": "513"
+        "header": "513",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "ac Venerabiles Fratres",
         "dateline": "Datum Romae apud S. Petrum die xv Aprilis anno MDCCCCII, Pontificatus Nostri vicesimo quinto.",
-        "header": "625"
+        "header": "625",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Dilectus Filius Noster Georgius S. R. E. Presbyter Cardi­",
         "dateline": "Datum Romae, apud S. Petrum, sub annulo Piscatoris die 25 Martii 1901, Pontificatus Nostri vigesimo quarto.",
-        "header": "654"
+        "header": "654",
+        "subscription": "Pro Domino CARD. MACCHI"
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Oblatis Nobis precibus benigne annuentes, de Omnipotentis",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die 2 Decembris 1901, Pontificatus Nostri anno vigesimoquarto.",
-        "header": "636                                             EX SECRETARIA BREVIUM"
+        "header": "636                                             EX SECRETARIA BREVIUM",
+        "subscription": "Pro Domino Card. MACCHI"
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Ad fidelium cultum pietatemque erga divinum Cor Iesu at­",
         "dateline": "Datum Romae, apud S. Petrum, sub Annulo Piscatoris, die 17 martii 1901, Pontificatus Nostri anno vigesimo quarto.",
-        "header": "636                                             EX SECRETARIA BREVIUM"
+        "header": "636                                             EX SECRETARIA BREVIUM",
+        "subscription": "ALOIS. Card. MACCHI."
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": null,
         "opening": "Mirae cantatis in hominum salutem exempla, quae a Iesu",
         "dateline": "Datum Romae apud Sanctum Petrum, die xxvni Maii, in praeludio solemnitatis Corporis Christi, anno MDCCCCII, Pontificatus Nostri vicesimo quinto.",
-        "header": "641"
+        "header": "641",
+        "subscription": null
       }
     }
   ],

@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "La cura che incessantemente Ea animi sollicitudo, quae in",
         "dateline": "Dato in Roma dal Palazzo quoad formam, sive quoad subApostolico del Vaticano questo stantiam, perpetuo retinendum dì 4 luglio 1898, anno vigesimo est.",
-        "header": "3"
+        "header": "3",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Quum nonnullorum pietati placuisset, templum in Urbe loa­",
         "dateline": "Datum Romae apud S. Petrum die 20 Iulii 1898, Pontificatus Nostri anno vicesimo primo.",
-        "header": "4                                                       MOTU PROPRIO"
+        "header": "4                                                       MOTU PROPRIO",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Caritatis studium, quod Nos habet de salute dissidentium",
         "dateline": "Datum Romae apud S. Petrum die 25 Iulii 1898, Pontificatus Nostri anno vicesimo primo.",
-        "header": "6"
+        "header": "6",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Spesse volte, nel corso del Nostro Pontificato, mossi dalle",
         "dateline": "Dato a Roma presso S. Pietro, il 5 agosto 1898, anno vigesimo primo del Nostro Pontificato.",
-        "header": "129"
+        "header": "129",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Diuturni temporis spatium animo respicientes, quod in Pon­",
         "dateline": "Datum Romae apud S. Petrum die 5 Septembris 1898, Pontificatus Nostri anno vicesimo primo.",
-        "header": "146                                              EPISTOLA ENCYCLICA"
+        "header": "146                                              EPISTOLA ENCYCLICA",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Con viva soddisfazione ab­ Maximo cum animi nostri",
         "dateline": "Datum Romae ad S. Petri, die 20 Augusti; anno 1898, Pontificatus nostri vicesimo primo.",
-        "header": "193"
+        "header": "193",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "Nostra erga Fratres Minores pridem sane suscepta ac mul­",
         "dateline": "' Datum Romae apud S. Petrum die xxv Nov. an. MDCCCXCVIII, Pontificatus Nostri vicesimo primo.",
-        "header": "264"
+        "header": "264",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "Priusquam referamus hodierno die ad amplissimum Colle­",
         "dateline": null,
-        "header": "LITTERAE 267"
+        "header": "LITTERAE 267",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "Testem benevolentiae Nostrae hanc ad te epistolam mitti­",
         "dateline": "Datum Romae apud S. Petrum die 22 mensis Ianuarii 1899, Pontificatus Nostri anno vicesimo primo.",
-        "header": "470                                                          EX S. C. RITUUM"
+        "header": "470                                                          EX S. C. RITUUM",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": null,
         "opening": "Ex",
         "dateline": "Datum Romae apud Sanctum Petrum, die VIII Aprilis anno MDCCCXCIX, Pontificatus Nostri vicesimo secundo.",
-        "header": "513"
+        "header": "513",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": null,
         "opening": "Annum Sacrum, more institutoque maiorum in hac alma",
         "dateline": "Datum Romae apud Sanctum Petrum die 25 Maii, An. 1899, Pontificatus Nostri vicesimo secundo.",
-        "header": "646                                                                 INDICTIO"
+        "header": "646                                                                 INDICTIO",
+        "subscription": null
       }
     }
   ],

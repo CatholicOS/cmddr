@@ -1,6 +1,6 @@
 {
   "source": "ass-19",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-19-1886.txt (768 pages)",
   "volume": 19,
   "year": 1886,
@@ -26,7 +26,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Dolemus inter alia, quibus cor nostrum in tanta rerum per­",
         "dateline": "Datum Romae, apud S. Petrum, sub annulo Piscatoris, die XIII Iulii MDCCCLXXXVI, Pontificatus Nostri anno nono.",
-        "header": "49"
+        "header": "49",
+        "subscription": "M. CARD. LEDOCHOWSKI."
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Validis firmisque doctrinae praesidiis Cleri institutioni iuvan-",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die xxx Iulii MDCCCLXXXVI, Pontificatus Nostri anno nono.",
-        "header": "5i"
+        "header": "5i",
+        "subscription": "M. CARD. LEDOCHOWSKI"
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Quod multum diuque optabamus, ut litteris Nostris opportune",
         "dateline": "Datum Romae apud S. Petrum, die XXII Augusti An. MDCCCLXXXVI Pontificatus Nostri Nono. LEO PP. XIII.",
-        "header": "97"
+        "header": "97",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Pergrata nobis accidit communis epistola vestra, quam supe­",
         "dateline": "Datum Romae apud S. Petrum die 14 Septembris An. 1886, Pontificatus Nostri Nono.",
-        "header": "209"
+        "header": "209",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Ex litteris tuis XIII. Cal. April, datis facile agnovimus, id quod",
         "dateline": "Datum Romae apud S. Petrum, die VII. Aprilis an. MDCCCLXXXVIIPontificatus Nostri Decimo.",
-        "header": "465"
+        "header": "465",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Quod iampridem Praedecessoribus Nostris in votis fuit, ut Ec­",
         "dateline": "Datum Romae apud S. Petrum sub Annulo Piscatoris, die xx Maii MDcccLxxxvii, Pontificatus Nostri Anno Decimo.",
-        "header": "513"
+        "header": "513",
+        "subscription": "M. Card. LEDOCHOWSKI."
       }
     }
   ],

@@ -1,6 +1,6 @@
 {
   "source": "ass-18",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-18-1885.txt (768 pages)",
   "volume": 18,
   "year": 1885,
@@ -26,7 +26,8 @@
         "salutation": "LEO EPISCOPUS",
         "opening": "La vostra lettera, piena dei Literae tuae filialis erga Nos",
         "dateline": "Dato a Roma, presso S. Pie­ Lat. Romae apud S. Petrum tro, il 17 giugno 1885, anno ot­ die 17 Iunii anni 1885. Pontifitavo del Nostro Pontificato. catus nostri VIII.",
-        "header": "LITTERAE SSmi D. N. LEONIS Papae- XIII. de subiectione quae scri­"
+        "header": "LITTERAE SSmi D. N. LEONIS Papae- XIII. de subiectione quae scri­",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Cum multa Jesus Christus humano generi praecepta tradidit,",
         "dateline": "sentibus si forent exhibitae vel ostensae. Datum Romae apud S. Petrum sub Annulo Piscatoris die XII Maii MDCCCLXXXV. Pontificatus Nostri Anno Octavo.",
-        "header": "45"
+        "header": "45",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Ex quo Nos in hac ipsa dignitate loci postremo verba fecimus,",
         "dateline": null,
-        "header": "49"
+        "header": "49",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Immortale Dei miserentis opus, quod est Ecclesia, quamquam",
         "dateline": "Datum Romae apud S. Petrum die 1 Nov. an. MDCCCLXXXVPontificatus Nostri Anno octavo.",
-        "header": "161"
+        "header": "161",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Quod auctoritate Apostolica semel iam atque iterum decrevi­",
         "dateline": "Datum Romae apud S. Petrum, die XXII Decembris anno MDCCCLXXXV, Pontificatus Nostri Octavo.",
-        "header": "257"
+        "header": "257",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Gratissimae extiterunt Nobis litterae a Vobis datae, nec non eae",
         "dateline": "Datum Romae.apud Sanctum Petrum die XXIII Novembris Anno MDCCCLXXXV, Pontificatus Nostri Octavo.",
-        "header": "262 LITTERAE"
+        "header": "262 LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "Spectata fides et singularis in hanc Sedem Apostolicam. pietas",
         "dateline": "Datum Romae apud S. Petrum die XXVII Novembris anno MDCCCLXXXV, Pontificatus Nostri octavo.",
-        "header": "305"
+        "header": "305",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "Quod uni­",
         "dateline": "Datum Romae, apud S. Petrum, die 13 Decembris, anno 1885, Pontificatus Nostri octavo. LEO PP. XIII.",
-        "header": "LITTERAE 307"
+        "header": "LITTERAE 307",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "Etsi res, de qua dicere instituimus, in communi iam cognitione",
         "dateline": null,
-        "header": "309"
+        "header": "309",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": null,
         "opening": "De conditione rei catholicae in Germania.",
         "dateline": "Datum Romae apud S. Petrum, die VI Ian. a. MDCCCLXXXVI. Pontificatus Nostri Octavo.",
-        "header": "387"
+        "header": "387",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": null,
         "opening": "Cum de Carolinis insulis in eas, quae a Nobis propositae fuerant,",
         "dateline": "Datum Romae apud S. Petrum die XXXI. Decembris Anno MDCCCLXXXV. , Pontificatus Nostri Octavo. LEO PP. XIII.",
-        "header": "417"
+        "header": "417",
+        "subscription": null
       }
     }
   ],

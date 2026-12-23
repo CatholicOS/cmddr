@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Depuis le jour où Nous avons été élevé à la Chaire pon­",
         "dateline": "Donné à Rome, près Saint Pierre, le 8 Septembre de l'année 1899, de Notre Pontificat la vingt-deuxième.",
-        "header": "193"
+        "header": "193",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Auspicandae celebritatis sacrae, quam mense Maio per apo­",
         "dateline": null,
-        "header": "EX ACTIS CONSISTORIALIBUS"
+        "header": "EX ACTIS CONSISTORIALIBUS",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Ad perpetuam rei memoriam. Inter subsidia religionis,",
         "dateline": "pensione indulgentiarum hoc anno Iubilaei. Datum Romae apud S. Petrum sub Annulo Piscatoris die III Aprilis MDCCCC , Pontificatus Nostri Anno Vigesimo tertio.",
-        "header": "700 EX S. G. NEG. ECCL. EXTRA ORD. PRAEPOSITA"
+        "header": "700 EX S. G. NEG. ECCL. EXTRA ORD. PRAEPOSITA",
+        "subscription": "Pro Dno Card. MACCHI"
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Oblatis Nobis precibus a dilecto filio Caesare Cagherò pro­",
         "dateline": "laei. Datum Romae apud S. Petrum sub Annulo Piscatoris die X Martii MCM, Pontificatus Nostri Anno Vigesimotertio.",
-        "header": "EX S. C. RITUUM 757"
+        "header": "EX S. C. RITUUM 757",
+        "subscription": "Pro Dno Card. MACCHI"
       }
     }
   ],

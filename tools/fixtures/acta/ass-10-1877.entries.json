@@ -26,7 +26,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Universis Christifidelibus praesentes Litteras inspecturis",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XXVII Februarii MDCCCLXXVII. Pontificatus Nostri anno trigesimo primo.",
-        "header": "69"
+        "header": "69",
+        "subscription": "PRO D. CARD. ASQUINIO"
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Gratissimum est Nobis hodie conspectu frui frequentiaque",
         "dateline": null,
-        "header": "Í6Í"
+        "header": "Í6Í",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "PIUS PP. IX",
         "opening": "Pium sane et gloriae Deiparae et Immaculatae opportu­",
         "dateline": "Datum Romae, apud S. Petrum, die 24 Martii An. 1877. Pontificatus Nostri Anno Trigesimoprimo.",
-        "header": "Ì09"
+        "header": "Ì09",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Frequentia et conspectus vester iucundissimam Nobis op­",
         "dateline": null,
-        "header": "iii"
+        "header": "iii",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Ubi primum superiori mense, Vobis suffragia ferentibus,",
         "dateline": null,
-        "header": "877"
+        "header": "877",
+        "subscription": null
       }
     }
   ],

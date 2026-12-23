@@ -1,6 +1,6 @@
 {
   "source": "ass-26",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-26-1893.txt (768 pages)",
   "volume": 26,
   "year": 1893,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Nihil Nobis optatius accidit quam opportunitatem nancisci",
         "dateline": "Datum Romae apud S. Petrum die VI mensis Augusti Anno MDCCCXCIII. Pontificatus Nostri decimo sexto.",
-        "header": "74"
+        "header": "74",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Gratae vehementer Nobis litterae extiterunt quas die XXVI",
         "dateline": "Datum Romae apud S. Petrum die III augusti anno MDCCGXCIII. Pontificatus Nostri decimo sexto.",
-        "header": "76 LITTERAE"
+        "header": "76 LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Totum mundum martyribus plenum Magnus sanctaeque",
         "dateline": "Datum Romae apud Sanctum Petrum sub annulo Piscatoris die XVIII Aprilis MDCCCXCIII, Pontificatus Nostri Anno .Decimosexto.",
-        "header": "79"
+        "header": "79",
+        "subscription": "SERAPHINUS CARD. VANNUTELLI."
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Constanti H unga PO rum in hanc Apostolicam Sedem pietati",
         "dateline": "Datum Romae apud S. Petrum, die 11 Septembris An. 1893, Pontificatus Nostri decimo sexto.",
-        "header": "129"
+        "header": "129",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Pastoralis muneris officio admoniti Romani Pontifices in",
         "dateline": "licis, ceterisque contrariis quibuscumque. Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die 17 Martii 1893. Pontificatus Nostri anno decimo sexto.",
-        "header": "168 DECRETUM"
+        "header": "168 DECRETUM",
+        "subscription": "S. CARD. VANNUTELLI."
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Non mediocri cura vigilantiaque, ut nostis, vixdum ad Ec­",
         "dateline": "Datum Romae apud S. Petrum, die xxv Oct. an. MDCCCXCIII, Pontificatus Nostri decimo sexto.",
-        "header": "EPISTOLA ENCYCLICA 199"
+        "header": "EPISTOLA ENCYCLICA 199",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "Communis gratulationis testis eademque laeta faustitatis nun­",
         "dateline": "Datum Romae apud Sanctum Petrum sub annulo Piscatoris die XXIII ianuarii anno MDCCCXCIV Pontificatus Nostri xvi.",
-        "header": "HABANEN. 439"
+        "header": "HABANEN. 439",
+        "subscription": "Pro Domino CARD. SERAFINI"
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "Die 29 Ianuarii 1894.",
         "dateline": "Datum Romae apud S. Petrum sub Annulo Piscatoris die xxix Ianuarii MDCCCXCIV. Pontificatus Nostri Anno Decimosexto.",
-        "header": "449"
+        "header": "449",
+        "subscription": "M. CARD. RAMPOLLA."
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "Caritatis pro vid entiaeque Nostrae peculiare testimonium quod",
         "dateline": "Datum Romae apud S. Petrum die xix martii an. MDCCCXCIV Pontificatus Nostri decimo septimo.",
-        "header": "52a"
+        "header": "52a",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": null,
         "opening": "Inter graves ac multiplices curas, quibus, ex supremi Apo­",
         "dateline": "Datum Romae apud S. Petrum die i Maii anno MDCCGXCIV, Pontificatus Nostri decimo septimo.",
-        "header": "648"
+        "header": "648",
+        "subscription": null
       }
     }
   ],

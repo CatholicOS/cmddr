@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Convocare ad Nos maturavimus amplissimum Collegium Vestrum,",
         "dateline": null,
-        "header": "49"
+        "header": "49",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Dilecte Fili Noster et Venerabiles Fratres salutem et Aposto­",
         "dateline": "Datum Romae apud S. Petrum die 3 Augusti 1881. Pontificatus Nostri Anno Quarto.",
-        "header": "!"
+        "header": "!",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Singulare praesidium et decus semper Ecclesia catholica sibi sensit",
         "dateline": "Datum Romae apud s. Petrum sub annulo Piscatoris die 12 Maii 1882 Pontificatus Nostri anno Quinto.",
-        "header": "4SI"
+        "header": "4SI",
+        "subscription": null
       }
     }
   ],

@@ -10,7 +10,7 @@ import { matchActa, type ActaMatchResult } from './match.js';
 import { ACTA_CURATED_REFERENCES, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS, overrideKey, type AssReading, type CuratedReference } from './curation.js';
 import { applyPageCorrections, applyPageRows, sidecarPath, type PagesSidecar } from './recover.js';
 import { categoryForHeading } from './categories.js';
-import type { AssEntry, AssScan } from './ass.js';
+import { subscriptionOfEvidence, type AssEntry, type AssScan } from './ass.js';
 import type { DocumentRecord } from '../types.js';
 
 /**
@@ -329,7 +329,7 @@ export function applyAssReadings(scan: Pick<AssScan, 'entries' | 'defects' | 'su
       series: 'ASS', volume, year, page, pope: row.pope, category: row.category, date: row.date,
       incipit: null, quoted: false, toponym: null, description: row.description, raw: row.evidence,
       opening: row.opening, anchor: 'reading',
-      evidence: { heading: row.evidence, salutation: null, opening: row.opening, dateline: null, header: '' },
+      evidence: { heading: row.evidence, salutation: null, opening: row.opening, dateline: null, header: '', subscription: subscriptionOfEvidence(row.evidence) },
     };
     if (at >= 0) entries[at] = entry; else entries.push(entry);
   }

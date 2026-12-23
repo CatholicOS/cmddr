@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "«Non semel, Venerabiles Fratres, afflictas iamdiu in Italia",
         "dateline": null,
-        "header": "2G1"
+        "header": "2G1",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "AD PERPETUAM REI MEMORIAM. — « Ad augendam fidelium religio­",
         "dateline": "» Datum Romae apud S. Petrum sub annulo Piscatoris die XIII. Aprilis MDCCCLXVI. Pontificatus Nostri an. Vicesimo.)) Loco >J3 Signi",
-        "header": "365"
+        "header": "365",
+        "subscription": "Card. PARACCIANI CLARELLI."
       }
     }
   ],

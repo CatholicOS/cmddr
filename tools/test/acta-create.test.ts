@@ -472,7 +472,7 @@ describe('createFromActa on the volumes of 1979-2002 and the index PDFs of 2010-
 
 describe('createFromActa on the Acta Sanctae Sedis (ass volumes spec, decision 1)', () => {
   it('holds every unmatched ASS entry as series-not-created and creates nothing from the ASS', () => {
-    const ass: ActaEntry = { series: 'ASS', volume: 33, year: 1900, page: 286, pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1900-10-20', incipit: null, quoted: false, toponym: null, description: 'de Collegio Clericorum Lusitanorum', raw: '', opening: 'Quod iam diu optabamus, ut Collegium Lusitanum', anchor: 'dateline', evidence: { heading: '', salutation: null, opening: '', dateline: null, header: '' } };
+    const ass: ActaEntry = { series: 'ASS', volume: 33, year: 1900, page: 286, pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1900-10-20', incipit: null, quoted: false, toponym: null, description: 'de Collegio Clericorum Lusitanorum', raw: '', opening: 'Quod iam diu optabamus, ut Collegium Lusitanum', anchor: 'dateline', evidence: { heading: '', salutation: null, opening: '', dateline: null, header: '', subscription: null } };
     const result = matchActa([ass], []);
     const creation = createFromActa(result, []);
     expect(creation.created).toEqual([]);

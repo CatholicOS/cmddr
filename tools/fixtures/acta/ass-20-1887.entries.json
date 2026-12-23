@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Quantunque Le siano abbastanza noti gl'intendimenti che Ci",
         "dateline": "Dal Vaticano, 15 Giugno 1887.",
-        "header": "4"
+        "header": "4",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Tanto Nobis epistola vestra gratior, quanto plus indigemus, in hac",
         "dateline": "Datum Romae apud Sanctum Petrum die 6 Octobris an. 1887, Pontificatus Nostri Decimo.",
-        "header": "161"
+        "header": "161",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Vi è noto quanta fiducia, in Vos probe nostis, his luetuosis tem­",
         "dateline": "Datum Romae apud S. Petrum, sub Annulo Piscatoris, die 1 Octobris MDCCCLXXXVII, Pontificatus Nostri anno x.",
-        "header": "209"
+        "header": "209",
+        "subscription": "M. Card. LEDOCHOWSKI."
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Merito existimasti gaudio nobis fore quae nunciabas per litteras",
         "dateline": "Datum Romae apud S. Petrum die v Octobris anno MDCCCLXXXVII, Pontificatus Nostri Decimo.",
-        "header": "217"
+        "header": "217",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Officio sanctissimo adducti muneris Apostolici, multum diuque,",
         "dateline": "Datum Romae apud S. Petrum, die XXII. Dec. an. MDCCCLXXXVII. Pontificatus Nostri Decimo.",
-        "header": "257"
+        "header": "257",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Praeclaro divinae gratiae munere effectum est, ut sacerdotalis",
         "dateline": "trarium facientibus quibuscumque. Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die III februarii MDCCCLXXXVIII Pontificatus Nostri Anno Decimo.",
-        "header": "369"
+        "header": "369",
+        "subscription": "M. Card LEDOCHOWSKI"
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "A perpetuo ricordo delia cosa Ad perpetuam rei memoriam",
         "dateline": "Dato a Roma, presso S. Pietro, tissime transmittat. sotto l'anello del Pescatore, il 26 Dat. Romae ad S. Petri sub andicembre 1887, anno X del No­ nulo Piscatoris die 26 Decembris",
-        "header": "LITTERAE 419"
+        "header": "LITTERAE 419",
+        "subscription": "M. Card. LEDOCHOWSKI.                                                    M. Card. LEDOCHOWSKIUS."
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Agnovimus libenter ex litteris vestris postridie Kalendas No­",
         "dateline": "Datum Romae apud S. Petrum die x Ianuarii MDCCCLXXXVII F Pontificatus nostri anno nono.",
-        "header": "LITTERAE 5o$"
+        "header": "LITTERAE 5o$",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "LEO x",
         "dateline": "Datum Romae apud S. Petrum die xx. Iunii An. MDCCCLXXXVIII. Pontificatus Nostri Undecimo. LEO PP. XIII.",
-        "header": "893"
+        "header": "893",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": null,
         "opening": "Mirandum sane fidei pietatisque publicae exemplum toto hoc",
         "dateline": null,
-        "header": "614"
+        "header": "614",
+        "subscription": null
       }
     }
   ],

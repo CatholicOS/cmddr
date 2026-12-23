@@ -1,6 +1,6 @@
 {
   "source": "ass-5",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-05-1869.txt (712 pages)",
   "volume": 5,
   "year": 1869,
@@ -26,7 +26,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "te, num in futuro Concilio dissidentibus facienda sit potestas ea proferendi argumenta« Per ephemerides accepimus, Doctorem Gumming Scotum quaesivisse a",
         "dateline": "anno XXIV. Datum Romae apud S. Petrum die 4 Septembris 1869. Pontificatus Nostri",
-        "header": "EPISTOLA. SANCTISSIMI PATRIS"
+        "header": "EPISTOLA. SANCTISSIMI PATRIS",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "« Sacri Oecumenici Vaticani Concilii conventus post paucos",
         "dateline": null,
-        "header": "VATICANI CONCILII                                                                 245"
+        "header": "VATICANI CONCILII                                                                 245",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "PIUS PAPA IX",
         "opening": "« Multiplices inter, quibus divexamur angustias, ad Divinae",
         "dateline": "« Datum Romae apud S. Petrum sub Annulo Piscatoris, die XXVII Novembris anno MDCCGLXIX. Pontificatus Nostri anno Vigesimo quarto ».",
-        "header": "VATICANI CONCILII                                                     249"
+        "header": "VATICANI CONCILII                                                     249",
+        "subscription": "N. Card. PARACCIANI GLARELLI."
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "PIUS PAPA IX",
         "opening": "« Supremi Apostolatus officium humilitati Nostrae in persona",
         "dateline": "« Datum Romae apud Sanctum Petrum sub annulo Piscatoris die 22 Martii 1869, Pontificatus Nostri anno vigesimo tertio ».",
-        "header": "EX SECRETARIA BREVIUM"
+        "header": "EX SECRETARIA BREVIUM",
+        "subscription": "N. CARD. PARACCIANI CLARELLI."
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "« Apostolici ministerii ratio postulat, ut peculiarem curam",
         "dateline": "« Datum Romae apud S. Petrum sub Annulo Piscatoris die v Aprilis MDCCCLXX Pontificatus Nostri anno XXIV ».",
-        "header": "526                                      LITTERAE APOSTOLICAE"
+        "header": "526                                      LITTERAE APOSTOLICAE",
+        "subscription": "N. Card. PARACCIANI-CLARELLI."
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "« Quo impensiore studio afflictas Armenorum Ecclesiae res",
         "dateline": "« Datum Romae apud S. Petrum die vigesima Maii MDCCCLXX Pontificatus Nostri anno XXIV ».",
-        "header": "LITTERAE APOSTOLICAE"
+        "header": "LITTERAE APOSTOLICAE",
+        "subscription": null
       }
     }
   ],

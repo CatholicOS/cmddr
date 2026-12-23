@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Fidentem piumque animum erga Virginem beatissimam,",
         "dateline": "Datum Romae apud Sanctum Petrum die xx Septembris anno MDCCCXCVI, Pontificatus Nostri decimo nono.",
-        "header": "204"
+        "header": "204",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Très Puissant Negus Negesti, Potentissime Negus Negesti,",
         "dateline": "Pierre, le 11 Mai de l'année Dat. Romae apud S. Petrum, 1896, de Notre Pontificat la dix- die XX Maii, anno MDCCCXCVI. neuvième. Pontificatus nostri anno xix.",
-        "header": "268"
+        "header": "268",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Ad futurum rei memoriam.",
         "dateline": "Datum Romae apud S. Petrum sub Annulo Piscatoris die XXIII Februarii MDCCGXGVII Pontificatus Nostri Anno Decimonono.",
-        "header": "636"
+        "header": "636",
+        "subscription": "Pro Dno Card. MACCHI"
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "— Religioni apud Anglos aeternaeque animarum saluti pro mu­",
         "dateline": "Datum Romae apud Sanctum Petrum, die v Novembris anno MDCCCXCVI, Pontificatus Nostri decimo nono.",
-        "header": "664"
+        "header": "664",
+        "subscription": null
       }
     }
   ],

@@ -1,6 +1,6 @@
 {
   "source": "ass-33",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-33-1900.txt (768 pages)",
   "volume": 33,
   "year": 1900,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "I luttuosi avvenimenti, che si succedono in Gina, oltre al­",
         "dateline": "Dal Vaticano 16 luglio 1900.",
-        "header": "3"
+        "header": "3",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Quas Tu caeterique provinciae Antistites ad nos commu­",
         "dateline": "Datum Romae, apud S. Petrum die VIII Iunii MCM Pontificatus Nostri anno vigesimo tertio.",
-        "header": "3"
+        "header": "3",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Omnibus compertum exploratumque est, Venerabiles Fra­",
         "dateline": "Datum Romae apud S. Petrum die XXI Iulii anno MDCCCC, Pontificatus Nostri XXIII.",
-        "header": "65"
+        "header": "65",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Ad Catholicorum conventum vobis proxime in Urbe cele­",
         "dateline": "Datum Romae apud S. Petrum die XXXI Augusti an. MCM, Pontificatus Nostri vicesimo tertio. LEO -PP. XIII.",
-        "header": "129"
+        "header": "129",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Già fin dagli esordii del Nostro Pontificato Noi dovemmo",
         "dateline": "Dal Vaticano li 19 agosto 1900.",
-        "header": "194 LITTERAE"
+        "header": "194 LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": "LEO PAPA XIII.",
         "opening": "Venerabilis Frater Augustinus Episcopus Papiae una cum",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XIV Septembris MCM. Pontificatus Nostri Anno Vigesimo tertio. De speciali mandato SSmi.",
-        "header": "198 LITTERAE"
+        "header": "198 LITTERAE",
+        "subscription": "ALOIS. CARD. MACCHI."
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Qua mente quove animo prosequuti fuerimus coetum, quem",
         "dateline": "Datum Romae apud S. Petrum die 4 octobris 1900, Pontificatus Nostri anno vicesimo tertio. LEO PP. XIII.",
-        "header": "LITTERAE 201"
+        "header": "LITTERAE 201",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Cum, sicuti accepimus, pia Christifidelium Confraternitas",
         "dateline": "Datum Romae apud Sanctum Petrum sub Annulo Piscatoris, die I Maii MDCCCXCIII, Pontificatus Nostri anno sexto decimo^ S. CARD. VANNUTELLI, Praef.",
-        "header": "212"
+        "header": "212",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Romanorum Pontificum praedecessorum Nostrorum vesti­",
         "dateline": "Datum Romae apud S. Petrum sub Annulo Piscatoris die XXI Augusti MDCCCXCIV, Pontificatus Nostri anno decimo» septimo.",
-        "header": "EX SECRETARIA BREVIUM                                                        215"
+        "header": "EX SECRETARIA BREVIUM                                                        215",
+        "subscription": "C. CARD. DE RUGGIERO"
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": "LEO PP. XIII",
         "opening": "Tametsi futura prospicientibus, vacuo a sollicitudine animo",
         "dateline": "Datum Romae apud S. Petrum die i Novembris An. MDCGCC, Pontificatus Nostri vicesimo tertio.",
-        "header": "EPISTOLA ENCYCLICA Sanctissimi Domini Nostri LEONIS PAPAE XIII."
+        "header": "EPISTOLA ENCYCLICA Sanctissimi Domini Nostri LEONIS PAPAE XIII.",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Rei catholicae apud Lusitanos iuvandae ducimur studio, nec",
         "dateline": "Datum Romae apud Sanctum Petrum, sub anulo Piscatoris, die 20 octobris anno 1900, Pontificatus Nostri vicesimo tertio.",
-        "header": "286                                           LITTERAE APOSTOLICAE"
+        "header": "286                                           LITTERAE APOSTOLICAE",
+        "subscription": "A. CARD. MACCHI."
       }
     },
     {
@@ -279,7 +290,8 @@
         "salutation": null,
         "opening": "Alias iam, et voce et scriptis, speciatim vero in Litteris « Ex",
         "dateline": "Datum Romae apud S. Petrum, die xix Decembris MCM, Pontificatus Nostri anno vicesimo tertio.",
-        "header": "348"
+        "header": "348",
+        "subscription": null
       }
     },
     {
@@ -302,7 +314,8 @@
         "salutation": null,
         "opening": "Au milieu des consolations que Nous procurait l'Année",
         "dateline": "Donné à Rome, près de Saint-Pierre, le 23 Décembre de l'an 1900, de Notre Pontificat le vingt-troisième.",
-        "header": "LITTERAE 555"
+        "header": "LITTERAE 555",
+        "subscription": null
       }
     },
     {
@@ -325,7 +338,8 @@
         "salutation": null,
         "opening": "Graves de communi re oeconomica disceptationes, quae",
         "dateline": "Datum Romae apud Sanctum Petrum die 18 ianuarii anno 1901, Pontificatus Nostri vicesimo tertio.",
-        "header": "585"
+        "header": "585",
+        "subscription": null
       }
     },
     {
@@ -348,7 +362,8 @@
         "salutation": null,
         "opening": "Prope iam exegimus piacularis anni urbana solemnia : spa-",
         "dateline": null,
-        "header": "396 EPISTOLA ENCYCLICA"
+        "header": "396 EPISTOLA ENCYCLICA",
+        "subscription": null
       }
     },
     {
@@ -371,7 +386,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Quum, sicuti Nobis relatum est, a quodam Sacerdote Con­",
         "dateline": "ostensae. Datum Romae apud S. Petrum sub anulo Piscatoris die 18 decembris 1899, Pontificatus Nostri anno vigesimo secundo.",
-        "header": "EX ACTIS CONSISTORIALIBUS                                                          401"
+        "header": "EX ACTIS CONSISTORIALIBUS                                                          401",
+        "subscription": "Pro Dno CARD. MACCHI"
       }
     },
     {
@@ -394,7 +410,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Saecu­",
         "dateline": "trariis quibuscumque. Datum Romae apud Sanctum Petrum sub Annulo Piscatoris die 11 maii 1901. Pontificatus Nostri Anno Vicesimo quarto.",
-        "header": "577"
+        "header": "577",
+        "subscription": "ALOIS. CARD. MACCHI."
       }
     },
     {
@@ -417,7 +434,8 @@
         "salutation": null,
         "opening": "De",
         "dateline": "Datum Romae apud Sanctum Petrum die 20 februarii 1901, Pontificatus Nostri vicesimo quarto.",
-        "header": "641"
+        "header": "641",
+        "subscription": null
       }
     },
     {
@@ -440,7 +458,8 @@
         "salutation": null,
         "opening": "Le nostre ferme speranze di quattro anni fa, quando scri­",
         "dateline": "Dato a Roma, presso S. Pietro, il giorno 28 marzo dell'anno 1901, vigesimoquarto del Nostro Pontificato.",
-        "header": "641"
+        "header": "641",
+        "subscription": null
       }
     },
     {
@@ -463,7 +482,8 @@
         "salutation": null,
         "opening": "Nos quidem et novimus et alias « laudavimus positam a vo­",
         "dateline": "Datum Romae apud S. Petrum, die 17 Maii anno 1901. Pontificatus Nostri vicesimo quarto.",
-        "header": "642 LITTERAE"
+        "header": "642 LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -486,7 +506,8 @@
         "salutation": null,
         "opening": "Al compimento delle riforme richieste dalle presenti circo­",
         "dateline": "Dato a Roma presso S. Pietro il giorno 11 Giugno 1901, del Nostro Pontificato anno vigesimo quarto.",
-        "header": "714"
+        "header": "714",
+        "subscription": null
       }
     },
     {
@@ -509,7 +530,8 @@
         "salutation": null,
         "opening": "En tout temps les familles religieuses ont reçu de ce Siège",
         "dateline": "Donné à Rome près Saint Pierre le 29 Juin de l'année 1901, vingtqUatrième de Notre Pontificat.",
-        "header": "716"
+        "header": "716",
+        "subscription": null
       }
     }
   ],

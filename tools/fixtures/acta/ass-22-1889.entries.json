@@ -1,6 +1,6 @@
 {
   "source": "ass-22",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-22-1889.txt (767 pages)",
   "volume": 22,
   "year": 1889,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Quamquam pluries iam singulares toto orbe deprecationes fieri,",
         "dateline": "Datum Romae apud S. Petrum die xv. Augusti An. MDCCCLXXXIX. Pontificatus Nostri Duodecimo.",
-        "header": "65"
+        "header": "65",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Quemadmodum Christiana religio ab ipsa origine innumerorum",
         "dateline": "litteris ostensis haberetur. Datum Romae, apud Sanctum Petrum sub Annulo Piscatoris die XVI Novembris MDCCCLXXXIX, Pontificatus Nostri Anno decimo secundo.",
-        "header": "257"
+        "header": "257",
+        "subscription": "M. CARD. LEDOCHOWSKI."
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Sapientiae christianae revocari praecepta, eisque vitam, mores,",
         "dateline": "Datum Romae apud S. Petrum die 10 Ianuarii An. 1890. Pontificatus Nostri Duodecimo.",
-        "header": "385"
+        "header": "385",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Vicariam potestatem Eius in terris gerentes, qui via, veritas",
         "dateline": "Datum Romae apud S. Petrum sub anulo Piscatoris die I Ianuarii MDCCCLXXXX, Pontificatus Nostri anno duodecimo. M. Card. LEDOCHOWSKI.",
-        "header": "458                                                   BULLA"
+        "header": "458                                                   BULLA",
+        "subscription": "LITTERAE in forma Brevis, quibus constituitur ut dies decimanona Martii"
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Graviter molesteque tulimus allatum Nobis nuncium de gravi",
         "dateline": "Datum Romae apud S. Petrum die XIII Iunii anno MDCCCXC, Pontificatus Nostri decimotertio. LEO PP. XIII.",
-        "header": "705"
+        "header": "705",
+        "subscription": null
       }
     }
   ],
