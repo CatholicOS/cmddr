@@ -1842,7 +1842,7 @@ describe('the whole corpus', () => {
     // apostolatus-officium, quod-singulari, pietate-nos, benigne-annuentes, quod-ioannes) and three
     // ASS-born apostolic letters whose readings now carry their ring dateline (gravissimum-supremi,
     // quamvis-urbs, ecclesiasticis-viris). The run-on rule (owner ruling 2026-12-23, AAS precedent):
-    // 121 -> 120, Pius X's brief *Salvator ac D. N. I. Christus* (ASS 40 (1906) 325) held
+    // 121 -> 120, Pius X's brief *Salvator ac D. N. I. Christus* (ASS 40 (1907) 325) held
     // incipit-suspect, its run-on after *ac* reaching the abbreviation *D.*
     const brevis = everything.filter((d) => d.characteristics?.includes('in-forma-brevis'));
     const assBorn = brevis.filter((d) => isAssShelf(d.source?.shelf));
@@ -4243,7 +4243,7 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // possible identity by its ASS_DISTINCT row), and 2 stay held: ASS 37 (1904) 369, whose opening
     // prints the abbreviation 'S. Alphonsus', and ASS 36 (1903) 347, the Latin version of an Italian
     // brief whose two texts are dated 7 and 8 December 1903.
-    // The run-on rule (owner ruling 2026-12-23, AAS precedent): 168 -> 167 created, ASS 40 (1906)
+    // The run-on rule (owner ruling 2026-12-23, AAS precedent): 168 -> 167 created, ASS 40 (1907)
     // 325 held incipit-suspect by the guard (*Salvator ac D*, the abbreviation *D.*).
     const reasons = new Map<string, number>();
     for (const h of creation.held) reasons.set(h.reason, (reasons.get(h.reason) ?? 0) + 1);

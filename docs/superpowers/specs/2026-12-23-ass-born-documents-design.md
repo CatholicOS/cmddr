@@ -131,7 +131,7 @@ et officia`; *In mezzo alle ragioni* → `In mezzo`; *Cum Nobis nihil* → `Cum 
   use (`openingLanguage`): Italian *dei* is Latin *Dei*, and *Postquam Dei* is two words.
 - Owner exceptions (2026-12-23): ASS 36 (1903) 285 is `Mentre Ci accingiamo` by an
   `ASS_INCIPITS` row (8 of the index's 9 vernacular incipits with *Ci / Nous* in second place
-  run on to the verb); ASS 40 (1906) 325, *Salvator ac D. N. I. Christus*, is held: the run-on
+  run on to the verb); ASS 40 (1907) 325, *Salvator ac D. N. I. Christus*, is held: the run-on
   after *ac* reaches the abbreviation *D.*, which the sanity guard holds, as it holds the
   *S. Alphonsus* of ASS 37:369.
 - The rule was adopted before any ASS-born id was published, so the ids it moves were re-pinned
