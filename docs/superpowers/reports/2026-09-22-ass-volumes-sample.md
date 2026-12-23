@@ -83,8 +83,9 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
 6. **The 26 unmatched divide three ways, and none of them is the join's doing.** 25 have **no shelf record at all on their
    date** (§3.3's "Same date" column is empty for every one), and they are ASS 1 pp. 578, 744; ASS 12 pp. 273, 275, 481, 588, 636; ASS 23 pp. 427, 513, 522; ASS 33 pp. 212, 213, 401, 404; ASS 41 pp. 37, 65, 134, 300, 301, 580, 581, 623, 748, 757, 766
    — ASS 1's two apostolic letters of 1866, three acts of ASS 12 and three of ASS 23 the letters shelf does not hold,
-   the Lourdes letter of ASS 41 p. 65, and 16 of class `BREVE`: the two the volumes head with the class word
-   (ASS 12 p. 588, ASS 33 p. 401) and the 14 phase 2c-ii-a read from the ring, not one of which the briefs shelves
+   the Lourdes letter of ASS 41 p. 65, and 16 of class `BREVE`: the 2 the volumes head with the class word
+   (ASS 12 p. 588; ASS 33 p. 401), the 12 phase 2c-ii-a read from the ring and the 2 curated readings of phase 2c-iii
+   (ASS 12 p. 636; ASS 33 p. 404), not one of which the briefs shelves
    hold. These are the registry's gap, not the scanner's: the act is printed, read, dated and
    quoted here, and the shelf has never carried it. None is the `LITTERAE IN FORMA BREVIS` of ASS 23 and 33 (finding 9),
    none is held by the class rule against an encyclical (finding 7), and 1 is the Latin printing whose one candidate the

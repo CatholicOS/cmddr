@@ -95,6 +95,11 @@ const SAINT_RE = /beatific|canoniz|decretal/i;
 const saints: Saint[] = [];
 const indexHeads = new Map<number, number>();
 for (const r of briefRows) if (SAINT_RE.test(r.description)) saints.push({ v: r.v, where: `summa, ${r.heading}`, text: r.description, page: r.page });
+// A brief row whose page token the OCR leaves unreadable (`parseSummaUnreadBriefRows`) still enters, with no
+// page: it is counted as page-unresolved, not as missed.
+for (const v of loaded) {
+  for (const r of parseSummaUnreadBriefRows(v.summa)) if (SAINT_RE.test(r.description)) saints.push({ v, where: `summa, ${r.heading} (page unreadable)`, text: r.description, page: null });
+}
 for (const v of loaded) {
   for (const r of parseSummaPapalPart(v.summa).rows) if (SAINT_RE.test(r.description)) saints.push({ v, where: 'summa, papal part', text: r.description, page: r.page });
 }
@@ -141,16 +146,19 @@ const reasons = new Map<string, number>();
 for (const r of rings.filter((x) => !x.held)) reasons.set(r.reason.replace(/^defect:.*/, 'defect'), (reasons.get(r.reason.replace(/^defect:.*/, 'defect')) ?? 0) + 1);
 const claimed2 = briefRows.filter((r) => claims(r.v, r.page)).length;
 const claimed3 = saints.filter((r) => claims(r.v, r.page)).length;
+const unresolved3 = saints.filter((r) => r.page === null).length;
+const missed3 = saints.length - claimed3 - unresolved3;
+const saintMark = (r: Saint) => (r.page === null ? 'page unresolved' : claims(r.v, r.page) ? 'yes' : 'no');
 const beatBrief = briefRows.filter((r) => /beatific/i.test(r.description));
 const firstBeat = Math.min(...beatBrief.map((r) => r.v.s.volume), 99);
 
 out.push('# The ASS briefs the scan misses', '');
 out.push('A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`) does not yet find among the pope\'s briefs and saints\' acts, taken against the local volume store ' + span(loaded) + ' and the committed entries and summa fixtures. It changes no scanner behaviour; each later rule of phase 2c-iii quotes the count it drives down.', '');
 out.push('*Claimed* in sections 2 and 3 means only that a scanned entry stands on the row\'s page of its volume; a page that carries several acts may be over-claimed.', '');
-out.push('| Section | Total | Held / claimed | Missed |', '|---|---:|---:|---:|');
-out.push(`| 1. Ring datelines in the store | ${total1} | ${held1} | ${total1 - held1} |`);
-out.push(`| 2. Brief rows of the summa outside the papal part | ${briefRows.length} | ${claimed2} | ${briefRows.length - claimed2} |`);
-out.push(`| 3. Saints' acts (summa rows and Index alphabeticus) | ${saints.length} | ${claimed3} | ${saints.length - claimed3} |`, '');
+out.push('| Section | Total | Held / claimed | Missed | Page unresolved |', '|---|---:|---:|---:|---:|');
+out.push(`| 1. Ring datelines in the store | ${total1} | ${held1} | ${total1 - held1} | - |`);
+out.push(`| 2. Brief rows of the summa outside the papal part | ${briefRows.length} | ${claimed2} | ${briefRows.length - claimed2} | - |`);
+out.push(`| 3. Saints' acts (summa rows and Index alphabeticus) | ${saints.length} | ${claimed3} | ${missed3} | ${unresolved3} |`, '');
 
 out.push('## 1. Ring datelines', '');
 out.push(`${total1} lines of the store text read \`sub Annulo Piscatoris\` (all four capitalisations, \`RING_RE\`); ${held1} sit in the dateline of a scanned entry and ${total1 - held1} do not. A line is *held* when a scanned entry's \`evidence.dateline\`, on its page or up to sixty pages before it, contains the ring and the words after it. For the rest the reason is, in this order, \`not-at-rome\` (a \`Datum\` in the five lines around it that is not \`Datum Romae\`), \`no-pontificatus\` (no *Pontificatus Nostri* in them), \`defect:<reason>\` (the scan wrote a defect row for that page) or \`unexplained\`.`, '');
@@ -197,8 +205,8 @@ const beatVols = loaded.filter((v) => beatBrief.some((r) => r.v === v));
 out.push(`Beatification briefs among them, by volume: ${beatVols.length === 0 ? 'none' : beatVols.map((v) => `ASS ${v.s.volume} (${v.s.year}) ${beatBrief.filter((r) => r.v === v).length}`).join(', ')}. The earliest is ASS ${firstBeat}; ${volList(loaded.filter((v) => v.s.volume < firstBeat))} ${loaded.filter((v) => v.s.volume < firstBeat).length === 0 ? '' : 'list none'}. Volumes after it with none: ${volList(loaded.filter((v) => v.s.volume > firstBeat && !beatVols.includes(v)))}.`, '');
 
 out.push("## 3. Saints' acts", '');
-out.push(`${saints.length} entries name a beatification, a canonisation or decretal letters: the rows of section 2 and of the papal part that read \`beatific\`, \`canoniz\` or \`decretal\`, and the entries under BEATIFICATIONES and CANONIZATIONES in the *Index alphabeticus* of ${volList(loaded.filter((v) => (indexHeads.get(v.s.volume) ?? 0) > 0))}. ${claimed3} stand on a page a scanned entry claims and ${saints.length - claimed3} do not. The Index alphabeticus also lists decrees of the Congregation of Rites, which are not papal acts: they are counted here so that the scanner's own pages can be told from them. The BEATIFICATIONES and CANONIZATIONES heads found: ${loaded.filter((v) => (indexHeads.get(v.s.volume) ?? 0) > 0).map((v) => `ASS ${v.s.volume} ${indexHeads.get(v.s.volume)}`).join(', ')}.`, '');
+out.push(`${saints.length} entries name a beatification, a canonisation or decretal letters: the rows of section 2 and of the papal part that read \`beatific\`, \`canoniz\` or \`decretal\`, and the entries under BEATIFICATIONES and CANONIZATIONES in the *Index alphabeticus* of ${volList(loaded.filter((v) => (indexHeads.get(v.s.volume) ?? 0) > 0))}. The section 2 rows include those whose page the OCR leaves unreadable. ${claimed3} stand on a page a scanned entry claims and ${missed3} do not; ${unresolved3} have no readable page (the summa's or the index's page token is unreadable), so they are marked *page unresolved*, neither claimed nor missed. The Index alphabeticus also lists decrees of the Congregation of Rites, which are not papal acts: they are counted here so that the scanner's own pages can be told from them. The BEATIFICATIONES and CANONIZATIONES heads found: ${loaded.filter((v) => (indexHeads.get(v.s.volume) ?? 0) > 0).map((v) => `ASS ${v.s.volume} ${indexHeads.get(v.s.volume)}`).join(', ')}.`, '');
 out.push('| Volume | Page | Where | Text | Claimed |', '|---|---:|---|---|---|');
-for (const r of saints) out.push(`| ${label(r.v.s)} | ${r.page ?? '?'} | ${cell(r.where)} | ${cell(clip(r.text))} | ${claims(r.v, r.page) ? 'yes' : 'no'} |`);
+for (const r of saints) out.push(`| ${label(r.v.s)} | ${r.page ?? '?'} | ${cell(r.where)} | ${cell(clip(r.text))} | ${saintMark(r)} |`);
 out.push('');
 process.stdout.write(out.join('\n'));

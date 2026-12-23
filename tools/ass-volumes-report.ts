@@ -149,6 +149,16 @@ const umClassHold = umWithCandidate.filter((u) => !umBrevis.includes(u) && !umCl
 /** Of the unmatched with no shelf record at all, how many are of class `BREVE` (finding 6). */
 const umNoBrevia = umNoCandidate.filter((u) => u.entry.category === 'BREVE').length;
 /**
+ * Finding 6's briefs by how the scan reached them: the volumes' class heading (`BREVE …`), the
+ * ring rule of phase 2c-ii-a (the other dateline-anchored ones), or a curated reading of phase
+ * 2c-iii (`anchor: 'reading'`), so that the prose credits the ring rule only with the briefs it
+ * read (CodeRabbit on PR #70).
+ */
+const umBrevia = umNoCandidate.filter((u) => u.entry.category === 'BREVE');
+const umBreviaRead = umBrevia.filter((u) => u.entry.anchor === 'reading');
+const umBreviaHeaded = umBrevia.filter((u) => u.entry.anchor !== 'reading' && /^BREVE\b/.test(u.entry.evidence.heading));
+const umBreviaRing = umBrevia.length - umBreviaRead.length - umBreviaHeaded.length;
+/**
  * `ASS 12 pp. 273, 275; ASS 33 p. 401` — a set of entries listed by volume and page, in
  * volume then page order. The findings that must name *every* member of a computed set
  * enumerate it through this rather than in prose, so that the list cannot fall out of step
@@ -279,8 +289,9 @@ p(`   so both of each pair are written rather than both withheld by invariant 25
 p(`6. **The ${um.length} unmatched divide three ways, and ${umClassHold.length + umBrevis.length === 0 ? 'none of them is' : `only ${umClassHold.length + umBrevis.length} of them are`} the join's doing.** ${umNoCandidate.length} have **no shelf record at all on their`);
 p(`   date** (§3.3's "Same date" column is empty for every one), and they are ${byVolumeAndPage(umNoCandidate.map((u) => u.entry))}`);
 p(`   — ASS 1's two apostolic letters of 1866, three acts of ASS 12 and three of ASS 23 the letters shelf does not hold,`);
-p(`   the Lourdes letter of ASS 41 p. 65, and ${umNoBrevia} of class \`BREVE\`: the two the volumes head with the class word`);
-p(`   (ASS 12 p. 588, ASS 33 p. 401) and the ${umNoBrevia - 2} phase 2c-ii-a read from the ring, not one of which the briefs shelves`);
+p(`   the Lourdes letter of ASS 41 p. 65, and ${umNoBrevia} of class \`BREVE\`: the ${umBreviaHeaded.length} the volumes head with the class word`);
+p(`   (${byVolumeAndPage(umBreviaHeaded.map((u) => u.entry))}), the ${umBreviaRing} phase 2c-ii-a read from the ring and the ${umBreviaRead.length} curated readings of phase 2c-iii`);
+p(`   (${byVolumeAndPage(umBreviaRead.map((u) => u.entry))}), not one of which the briefs shelves`);
 p(`   hold. These are the registry's gap, not the scanner's: the act is printed, read, dated and`);
 p(`   quoted here, and the shelf has never carried it. ${umBrevis.length === 0 ? 'None is' : `${umBrevis.length} are`} the \`LITTERAE IN FORMA BREVIS\` of ASS 23 and 33 (finding 9),`);
 p(`   ${umClassHold.length === 0 ? 'none is' : `${umClassHold.length} ${umClassHold.length === 1 ? 'is' : 'are'}`} held by the class rule against an encyclical (finding 7), and ${umClaimedElsewhere.length} is the Latin printing whose one candidate the`);

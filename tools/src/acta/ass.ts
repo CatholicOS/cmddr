@@ -51,20 +51,39 @@ export interface AssEvidence {
 export const SUBSCRIPTION_RE = /\bCARD\b|\bCard\b|a Brev|a Secretis|Secretari/;
 
 /**
- * The subscription of the act whose dateline occupies `lines[from .. from + span)`: the first
- * line of the four after it that SUBSCRIPTION_RE reads, trimmed (the store's wide column
- * gaps, where a running head shares the line, left as they are). A line the OCR broke inside
- * a word (`Famulus FRANCISCUS MER­` over `CURIALI SS. D. N. a Brev. ad Pr.`) is joined to the
- * line above it when that line ends in a hyphen and lies in the window, so the name is whole.
+ * The subscription of the act whose dateline opens at `lines[from]`: the first line of the
+ * four after the dateline's end (datelineEnd) that SUBSCRIPTION_RE reads, trimmed (the
+ * store's wide column gaps, where a running head shares the line, left as they are). The
+ * search stops at the next act's heading (headingOf), so a cardinal the next act addresses
+ * (`LITTERAE … / AD EMUM CARD. NINA`) is never the previous act's subscriber. A line the OCR
+ * broke inside a word (`Famulus FRANCISCUS MER­` over `CURIALI SS. D. N. a Brev. ad Pr.`) is
+ * joined to the line above it when that line ends in a hyphen and lies in the window, so the
+ * name is whole.
  */
-export function subscriptionAfter(lines: readonly string[], from: number, span: number): string | null {
-  const start = from + span;
+export function subscriptionAfter(lines: readonly string[], from: number): string | null {
+  const start = datelineEnd(lines, from);
   for (let k = start; k < Math.min(lines.length, start + 4); k++) {
+    if (headingOf(lines[k]!)) break;
     if (!SUBSCRIPTION_RE.test(lines[k]!)) continue;
     const above = k > start ? lines[k - 1]! : '';
     return (/[-\u00AD]\s*$/.test(above) ? joinBreaks([above, lines[k]!]) : lines[k]!.trim());
   }
   return null;
+}
+
+/**
+ * The line after the dateline that opens at `lines[from]`: the one after the line that
+ * completes `Pontificatus Nostri` (its breaks joined), within the dateline's first four lines
+ * and before a blank; else, for a dateline that names no pontificate (the signed one), after
+ * its quoted lines. It is not quotedLines' length, which runs on through a signature set
+ * under a two-line dateline with no blank between them (CodeRabbit on PR #70).
+ */
+export function datelineEnd(lines: readonly string[], from: number): number {
+  for (let k = from; k < Math.min(lines.length, from + 4); k++) {
+    if (k > from && lines[k]!.trim() === '') break;
+    if (PONTIFICATUS_RE.test(joinBreaks(lines.slice(from, k + 1)))) return k + 1;
+  }
+  return from + quotedLines(lines, from).length;
 }
 
 export interface AssEntry extends ActaEntry {
@@ -447,7 +466,7 @@ function readAct(pages: readonly string[], anchor: Anchor, floor: Located | null
   // 6. The page: the PDF page, which the running header must not contradict
   // (headerAgreesASS, the ASS-only relaxation of headerAgrees; 2c-ii Task 6).
   const header = headerOf(pages[heading.page - 1]!);
-  const subscription = anchor.kind === 'dateline' ? subscriptionAfter(at(anchor.page), anchor.line, quotedLines(at(anchor.page), anchor.line).length) : null;
+  const subscription = anchor.kind === 'dateline' ? subscriptionAfter(at(anchor.page), anchor.line) : null;
   if (!headerAgreesASS(header, heading.page, opts.volume)) return { defect: { page: heading.page, reason: 'header-mismatch', lines: [header, headingText] } };
   const description = block.slice(0, 1).map((l) => unaccent(l).replace(HEADING_RE, '$3').trim()).concat(block.slice(1)).join(' ').replace(/\s+/g, ' ').trim();
   return {

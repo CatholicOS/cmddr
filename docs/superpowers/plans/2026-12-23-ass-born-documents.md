@@ -6,8 +6,8 @@
 documents, after the scanner learns the briefs it misses.
 
 **Architecture:** There are two PRs.
-- **PR 1** is the scanner only. It widens the dateline anchor, records the subscription,
-  strips formula openings, makes the summa check see brief rows outside the papal part, and
+- **PR 1** is the scanner only. It keeps the dateline anchor as it is (Task 3's widening was
+  measured and not adopted), records the subscription, strips formula openings, makes the summa check see brief rows outside the papal part, and
   writes a briefs-gap report. No document is created.
 - **PR 2** extends `createFromActa` (`tools/src/acta/create.ts`). It lifts the ASS hold,
   drops the shelf gate for ASS entries, widens the duplicate guard, mints the incipit from
@@ -80,7 +80,7 @@ documents, after the scanner learns the briefs it misses.
      `Breve`, `Litterae in forma brevis` or `Litterae decretales`, under any heading, with
      the heading, and whether a scanned entry claims the page.
   3. **Saints' acts.** The rows of section 2 and of the papal part that name `beatific`,
-     `canoniz` or `decretal`, plus ASS 39–40's *Index alphabeticus* BEATIFICATIONES and
+     `canoniz` or `decretal`, plus ASS 38–39's *Index alphabeticus* BEATIFICATIONES and
      CANONIZATIONES pages, each claimed or not.
 
 Measured while planning (2026-12-23, `main`), as the report's first baseline:
@@ -90,8 +90,8 @@ Measured while planning (2026-12-23, `main`), as the report's first baseline:
 - 3 saints' rows in the papal part, all unclaimed (ASS 36:257 and 36:641 under
   `Litterae Apostolicae Canonizationis`, ASS 39:513 under `Litterae Decretales`).
 
-Before ASS 36 the summae list no beatification brief at all: the ASS of 1865–1902 did not
-print them. The report must say so in its own words, from its counts.
+The report states, from its own counts, which volume holds the earliest beatification brief
+row and which list none. (As built: ASS 27 (1894) p. 75, *Ioannes de Avila*; ASS 1–26 list none.)
 
 - [ ] **Step 1:** Write `tools/ass-briefs-report.ts`, which prints Markdown to stdout like
   the other generators. Register it in `regenerate-reports.ts` with `store: true`.
@@ -139,6 +139,10 @@ print them. The report must say so in its own words, from its counts.
 - Modify: `tools/src/acta/ass.ts:99` (`DATUM_RE`)
 - Test: `tools/test/acta-ass.test.ts`, `describe('findAnchors (spec §3)')`
 
+> **As built: not adopted.** The widening was measured over all 41 volumes: it added 0 acts and
+> 1 false anchor (ASS 5 (1869) p. 42). `DATUM_RE` is unchanged, and the measurement is recorded
+> in spec §5.2 and on `DATUM_RE`. The steps below are kept as the plan was written.
+
 - [ ] **Step 1: Write the failing tests** for `findAnchors`:
   - anchors: `['Datum Bononiae die xv Maii MDCCCLXXII,', 'Pontificatus Nostri anno vigesimo sexto.']`
   - anchors: `['Datum Castelli Gandulphi die …', 'Pontificatus Nostri anno …']`
@@ -163,7 +167,8 @@ print them. The report must say so in its own words, from its counts.
   trimmed, or `null`. It is recorded and never interpreted here.
 
 - [ ] **Step 1: Write the failing tests**, from the store reading of ASS 8 (`ASS:8:622`,
-  `ASS:8:623`, quoted in their `ASS_READINGS` rows):
+  `ASS:8:623`). *As built:* those `ASS_READINGS` rows come with #65, not yet merged, so the
+  tests read the scanned ASS 8 p. 622 entry and synthetic pages:
   - for 623, `evidence.subscription` is `'F. CARD. ASQUINIUS'`;
   - for 622, it contains `'a Brev. ad Pr.'`;
   - for an act signed by the pope alone, it is `null`.
@@ -204,6 +209,10 @@ print them. The report must say so in its own words, from its counts.
 ---
 
 ## PR 2: creation (branch `feat/ass-born-documents`, from `main` after PR 1 merges)
+
+**Prerequisite:** #65 (ASS 8's transposed leaves) must also be merged. Its `ASS_READINGS` rows
+`ASS:8:622` and `ASS:8:623` are the curated inputs of Task 8's tests and of the two rulings;
+neither row exists on `main` without it.
 
 ### Task 6: The `ass/` shelf
 

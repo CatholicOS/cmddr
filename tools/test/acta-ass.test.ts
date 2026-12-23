@@ -764,6 +764,13 @@ describe('the subscription (2c-iii spec §4.4): the first line within four after
     expect(scanVolume(PAGES, opts).entries[0]!.evidence.subscription).toBeNull();
     expect(scanVolume(withTail(['', '', '', '', 'F. CARD. ASQUINIUS']), opts).entries[0]!.evidence.subscription).toBeNull();
   });
+  it('stops at the next act\'s heading: a cardinal addressed under it is not the previous act\'s subscriber (CodeRabbit, PR #70)', () => {
+    expect(scanVolume(withTail(['', 'LITTERAE Sanctissimi D. N. Leonis XIII', 'AD EMUM CARD. NINA']), opts).entries[0]!.evidence.subscription).toBeNull();
+    expect(scanVolume(withTail(['', 'F. CARD. ASQUINIUS', 'LITTERAE Sanctissimi D. N. Leonis XIII', 'AD EMUM CARD. NINA']), opts).entries[0]!.evidence.subscription).toBe('F. CARD. ASQUINIUS');
+  });
+  it('reads a signature set right under a two-line dateline, with no blank between them (the dateline\'s end is not quotedLines\' length; CodeRabbit, PR #70)', () => {
+    expect(scanVolume(withTail(['FRANCISCUS MERCURIALI SS. D. N. a Brev. ad Pr.']), opts).entries[0]!.evidence.subscription).toBe('FRANCISCUS MERCURIALI SS. D. N. a Brev. ad Pr.');
+  });
   it('is null for an allocution (heading-anchored: no dateline to read from)', () => {
     const page = ['  la', '', '  ALLOCUTIO', '', '  SANCTISSIMI DOMINI NOSTRI LEONIS XIII', '', '  Ingenti sane laetitia suavique animi iucunditate hodie per-', '  fundimur ex conspectu, Card. X.'].join('\n');
     expect(scanVolume([page], { volume: 12, year: 1879, yearTo: 1879, lastBodyPage: 1 }).entries[0]!.evidence.subscription).toBeNull();

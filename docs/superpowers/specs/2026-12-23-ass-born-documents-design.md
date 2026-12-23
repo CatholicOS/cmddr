@@ -57,7 +57,7 @@ beatificationis Ven. Iuliae Billiart » 195`, `… VV. Martyrum Tunquinensium . 
   pope, so their 57 + 1 unmatched entries stay held.
 - **Reprints of earlier popes' acts** registered under their own issuers (ASS spec
   §8). They remain held, as today.
-- **Reading the subject indexes.** The *Index alphabeticus* of ASS 39–40 and the *Index
+- **Reading the subject indexes.** The *Index alphabeticus* of ASS 38–39 and the *Index
   generalis conclusionum* of ASS 12 serve as a cross-check (§5.4), not as a source of
   entries.
 
@@ -89,7 +89,7 @@ The owner chose A and this order on 2026-12-23.
 ### 4.1 The incipit: the first two words of the opening
 
 The ASS print **no index with incipits**. The summae give a description and a page. The
-*Index alphabeticus* of ASS 39–40 is a subject index whose BEATIFICATIONES and
+*Index alphabeticus* of ASS 38–39 is a subject index whose BEATIFICATIONES and
 CANONIZATIONES entries name the beatus and the page. ASS entries therefore carry
 `incipit: null` and an `opening`, the first eight words after the salutation.
 
@@ -197,8 +197,11 @@ constitutions remain joined, never created.
 pope's own acts, *sub anulo Piscatoris*, and ASS 41's seven beatification briefs carry
 `Ex Secretaria Brevium` as their running head.
 
-- In the **summa**, `EX SECRETARIA BREVIUM` no longer closes the papal part. It opens a
-  papal sub-part whose rows are claimed by the briefs the body scan finds.
+- In the **summa**, `EX SECRETARIA BREVIUM` still pauses the papal part, and
+  `parseSummaPapalPart`'s pause logic is unchanged. A separate parser, `parseSummaBriefRows`,
+  reads the brief rows (`Breve`, `Litterae in forma brevis`, `Litterae decretales`) under any
+  heading outside the papal part, and the summa check (`summa.briefs`) reports each as claimed
+  or not by the briefs the body scan finds.
 - In the **body**, the scanner already anchors on the pope's datelines (`DATUM_RE` +
   `PONTIFICATUS_RE`). The change is to make sure an act under that running head is not
   dropped on the header check (`header-mismatch`). The builder measures which of today's
@@ -239,7 +242,7 @@ pope's own acts, *sub anulo Piscatoris*, and ASS 41's seven beatification briefs
 ### 5.4 Cross-check
 
 Each summa row naming a `Breve … beatificationis` or `Litterae decretales …
-canonizationis` (and ASS 39–40's BEATIFICATIONES / CANONIZATIONES entries) is checked
+canonizationis` (and ASS 38–39's BEATIFICATIONES / CANONIZATIONES entries) is checked
 against the scan, and the report lists the ones still missed with their page. This is a
 finding, not a gate. Coverage of the saints' acts is the consumer's question, so the
 report answers it directly.
@@ -311,7 +314,8 @@ reports, each gains the section.
   evidence shows to be a brief becomes `apostolic-letter` + `in-forma-brevis`, and the
   report lists each one with its previous genre.
 - The two acts of ASS 8 that prompted the rulings (`ASS:8:622`, `ASS:8:623`) are created
-  under them. Their curated rows already carry the evidence.
+  under them. Their curated `ASS_READINGS` rows come with #65 (ASS 8's transposed leaves),
+  which PR 2 therefore requires; they are not on `main` before it merges.
 - #53 (three shelf acts filed as both apostolic letters and briefs) is the shelf-side
   parallel. It is closed here only if ruling 2's evidence reaches those three. Otherwise it
   is left open.

@@ -4,11 +4,11 @@ A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`)
 
 *Claimed* in sections 2 and 3 means only that a scanned entry stands on the row's page of its volume; a page that carries several acts may be over-claimed.
 
-| Section | Total | Held / claimed | Missed |
-|---|---:|---:|---:|
-| 1. Ring datelines in the store | 191 | 124 | 67 |
-| 2. Brief rows of the summa outside the papal part | 51 | 26 | 25 |
-| 3. Saints' acts (summa rows and Index alphabeticus) | 32 | 8 | 24 |
+| Section | Total | Held / claimed | Missed | Page unresolved |
+|---|---:|---:|---:|---:|
+| 1. Ring datelines in the store | 191 | 124 | 67 | - |
+| 2. Brief rows of the summa outside the papal part | 51 | 26 | 25 | - |
+| 3. Saints' acts (summa rows and Index alphabeticus) | 34 | 8 | 23 | 3 |
 
 ## 1. Ring datelines
 
@@ -252,7 +252,7 @@ Beatification briefs among them, by volume: ASS 27 (1894) 1, ASS 37 (1904) 1, AS
 
 ## 3. Saints' acts
 
-32 entries name a beatification, a canonisation or decretal letters: the rows of section 2 and of the papal part that read `beatific`, `canoniz` or `decretal`, and the entries under BEATIFICATIONES and CANONIZATIONES in the *Index alphabeticus* of ASS 38-39 (1905-1906). 8 stand on a page a scanned entry claims and 24 do not. The Index alphabeticus also lists decrees of the Congregation of Rites, which are not papal acts: they are counted here so that the scanner's own pages can be told from them. The BEATIFICATIONES and CANONIZATIONES heads found: ASS 38 2, ASS 39 2.
+34 entries name a beatification, a canonisation or decretal letters: the rows of section 2 and of the papal part that read `beatific`, `canoniz` or `decretal`, and the entries under BEATIFICATIONES and CANONIZATIONES in the *Index alphabeticus* of ASS 38-39 (1905-1906). The section 2 rows include those whose page the OCR leaves unreadable. 8 stand on a page a scanned entry claims and 23 do not; 3 have no readable page (the summa's or the index's page token is unreadable), so they are marked *page unresolved*, neither claimed nor missed. The Index alphabeticus also lists decrees of the Congregation of Rites, which are not papal acts: they are counted here so that the scanner's own pages can be told from them. The BEATIFICATIONES and CANONIZATIONES heads found: ASS 38 2, ASS 39 2.
 
 | Volume | Page | Where | Text | Claimed |
 |---|---:|---|---|---|
@@ -266,6 +266,8 @@ Beatification briefs among them, by volume: ASS 27 (1894) 1, ASS 37 (1904) 1, AS
 | ASS 40 | 457 | summa, EX SECRETARIA BREVIUM | Breve solemnis beatificationis VV. Monialium Compendiensium | yes |
 | ASS 41 | 748 | summa, EX SECRETARIA BREVIUM | Breve beatificationis Ven. Servae Dei Mariae Magdalenae Postel, in- stitutricis sororum scholarum christianar… | yes |
 | ASS 41 | 766 | summa, EX SECRETARIA BREVIUM | Breve beatificationis Ven. Servi Dei Gabrielis a dolorosa Virgine, clerici professi congregationis Clericorum… | yes |
+| ASS 40 | ? | summa, EX SECRETARIA BREVIUM (page unreadable) | Breve solemnis beatificationis Ven. Bonaventurae a Barcinone | page unresolved |
+| ASS 41 | ? | summa, EX SECRETARIA BREVIUM (page unreadable) | Breve beatificationis Ven. Servae Dei Magdalenae Sophiae Barat, institutricis Societatis sororum a S. Corde I… | page unresolved |
 | ASS 14 | 241 | summa, papal part | Responsum Leonis XIII allocutione quam coram Eodem habuerunt Praesules quiRomam convenerant, solemnis canoniz… | no |
 | ASS 30 | 10 | summa, papal part | Epistola SSmi D. N. Leonis XIII ad Emum Card. Oreglia, decanum s. Collegii, aliosque Emos Cardinales et Episc… | yes |
 | ASS 36 | 257 | summa, papal part | Litterae Apostolicae Canonizationis B. Petri Fourier | no |
@@ -284,7 +286,7 @@ Beatification briefs among them, by volume: ASS 27 (1894) 1, ASS 37 (1904) 1, AS
 | ASS 39 | 233 | Index alphabeticus BEATIFICATIONES | nec non Ven. Francisci Iosephi Rodigier 233 | no |
 | ASS 39 | 166 | Index alphabeticus BEATIFICATIONES | Decretum super cultu Ven. Ignatii Falzon 166 | no |
 | ASS 39 | 230 | Index alphabeticus BEATIFICATIONES | Decretum super confirmatione cultus SS. Placidi M. et Sigis- berti A. 23o | no |
-| ASS 39 | ? | Index alphabeticus BEATIFICATIONES | Breve solemnis beatificationis Venn. Marci Crisini, Stephani Pongraczii et Melchioris Grodeczii 14Ó | no |
+| ASS 39 | ? | Index alphabeticus BEATIFICATIONES | Breve solemnis beatificationis Venn. Marci Crisini, Stephani Pongraczii et Melchioris Grodeczii 14Ó | page unresolved |
 | ASS 39 | 263 | Index alphabeticus BEATIFICATIONES | item VeN. Stephani Bellesini 2 63. | yes |
 | ASS 39 | 390 | Index alphabeticus CANONIZATIONES | Litterae decretales canonizationis B. Alexandri Sauli 390 | no |
 | ASS 39 | 513 | Index alphabeticus CANONIZATIONES | et B. Gerardi Majella 513. | no |
