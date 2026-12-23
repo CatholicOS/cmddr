@@ -169,54 +169,54 @@ Of the 98 rows, 10 are answered by a curated reading at the same page (§5.1). T
 
 ### 3.4 Created (ASS-born documents)
 
-45 documents carry an ASS shelf (`source.shelf` `ass/{year}`) in these volumes, 0 of them with an incipit an `ASS_INCIPITS` row quotes (marked †; the rest are the first two words of the opening). Read from `data/documents/`.
+45 documents carry an ASS shelf (`source.shelf` `ass/{year}`) in these volumes, 9 of them with an incipit an `ASS_INCIPITS` row quotes (marked †; the rest are the first two words of the opening, run on past a function word in second place to the next word, spec §4.1). Read from `data/documents/`.
 
 | Document | Incipit | Reference | Genre | Characteristics | Opening |
 |---|---|---|---|---|---|
 | `mag:leo-xiii/ad-cultum-1878` | Ad cultum | ASS 11 (1878) 594 | apostolic-letter | in-forma-brevis | *Ad cultum erga Immaculatam Virginem Mariam Matrem Salvatoris* |
 | `mag:leo-xiii/in-mezzo-1878` | In mezzo | ASS 11 (1878) 99 | letter | — | *In mezzo alle ragioni di letizia e di conforto che* |
 | `mag:leo-xiii/sacrorum-concentuum-1878` | Sacrorum concentuum | ASS 11 (1878) 289 | apostolic-letter | in-forma-brevis | *Sacrorum concentuum dignitati consulere, potissimum vero Gregoriani Cantus* |
-| `mag:leo-xiii/solatio-nobis-1878` | Solatio Nobis | ASS 11 (1878) 323 | letter | — | *Solatio Nobis et oblectationi fuerunt officiosae litterae, quibus* |
+| `mag:leo-xiii/solatio-nobis-et-oblectationi-1878` | Solatio Nobis et oblectationi | ASS 11 (1878) 323 | letter | — | *Solatio Nobis et oblectationi fuerunt officiosae litterae, quibus* |
 | `mag:pius-ix/ad-augendam-1866` | Ad augendam | ASS 2 (1867) 365 | apostolic-letter | in-forma-brevis | *Ad augendam fidelium religionem, animarumque salutem caelestibus Ecclesiae* |
 | `mag:pius-ix/ad-catholicam-1872` | Ad Catholicam | ASS 7 (1872) 25 | apostolic-letter | in-forma-brevis | *Ad Catholicam Fidem inter populos interioris Africae inducendam* |
 | `mag:pius-ix/apostolici-nostri-1868` | Apostolici Nostri | ASS 3 (1867) 380 | apostolic-letter | in-forma-brevis | *Apostolici Nostri officii memores per similes in forma Brevis* |
 | `mag:pius-ix/cum-omnes-1876` | Cum omnes | ASS 9 (1876) 513 | apostolic-letter | in-forma-brevis | *Cum omnes religiosae actus pietatis, tum illi sunt* |
 | `mag:pius-ix/dolendum-profecto-1870` | Dolendum profecto | ASS 5 (1869) 532 | letter | — | *Dolendum profecto est, dilecte fili, nonnullos esse inter* |
-| `mag:pius-ix/ea-quae-1875` | Ea quae | ASS 8 (1874) 687 | apostolic-letter | — | *Ea, quae ad Nos retulisti tuis litteris die* |
+| `mag:pius-ix/ea-quae-ad-nos-retulisti-tuis-litteris-1875` | Ea quae ad Nos retulisti tuis litteris † | ASS 8 (1874) 687 | apostolic-letter | — | *Ea, quae ad Nos retulisti tuis litteris die* |
 | `mag:pius-ix/ecclesiae-universae-1876` | Ecclesiae universae | ASS 9 (1876) 451 | apostolic-letter | in-forma-brevis | *Ecclesiae universae cura divinitus Nobis commissa postulat, ut* |
 | `mag:pius-ix/ecclesiasticis-viris-1875` | Ecclesiasticis viris | ASS 8 (1874) 375 | apostolic-letter | in-forma-brevis | *Ecclesiasticis viris, quos nostra haec tulit aetas, religione,* |
-| `mag:pius-ix/existit-ut-1866` | Existit ut | ASS 2 (1867) 181 | apostolic-letter | in-forma-brevis | *Existit, ut nuper Nobis exponendum curavit Dilectus Filius* |
-| `mag:pius-ix/exponendum-nobis-1876` | Exponendum nobis | ASS 9 (1876) 511 | apostolic-letter | in-forma-brevis | *Exponendum nobis curaverunt, venerabiles fratres, Felix Episcopus Nanneten,* |
+| `mag:pius-ix/existit-ut-nuper-nobis-exponendum-curavit-dilectus-filius-1866` | Existit ut nuper Nobis exponendum curavit Dilectus Filius † | ASS 2 (1867) 181 | apostolic-letter | in-forma-brevis | *Existit, ut nuper Nobis exponendum curavit Dilectus Filius* |
+| `mag:pius-ix/exponendum-nobis-curaverunt-venerabiles-fratres-1876` | Exponendum nobis curaverunt venerabiles fratres † | ASS 9 (1876) 511 | apostolic-letter | in-forma-brevis | *Exponendum nobis curaverunt, venerabiles fratres, Felix Episcopus Nanneten,* |
 | `mag:pius-ix/faustissimo-illucescente-1867` | Faustissimo illucescente | ASS 3 (1867) 157 | apostolic-letter | in-forma-brevis | *Faustissimo illucescente die, quo ante annos MDCCC. Beatissimi* |
-| `mag:pius-ix/gratulamur-tibi-1866` | Gratulamur tibi | ASS 2 (1867) 273 | letter | — | *Gratulamur tibi, Dilecte Fili, quod semen a te* |
+| `mag:pius-ix/gratulamur-tibi-dilecte-fili-1866` | Gratulamur tibi Dilecte Fili † | ASS 2 (1867) 273 | letter | — | *Gratulamur tibi, Dilecte Fili, quod semen a te* |
 | `mag:pius-ix/gravissimum-supremi-1866` | Gravissimum supremi | ASS 1 (1865) 578 | apostolic-letter | in-forma-brevis | *Gravissimum supremi Nostri Apostolici ministerii munus omnino postulat,* |
 | `mag:pius-ix/in-ecclesiae-1875` | In Ecclesiae | ASS 8 (1874) 622 | apostolic-letter | in-forma-brevis | *In Ecclesiae vexatione tam acri tantaque veritatis oppugnatione* |
 | `mag:pius-ix/in-tot-1870` | In tot | ASS 6 (1870) 129 | apostolic-letter | in-forma-brevis | *In tot tantisque rerum asperitatibus atque angustiis temporum,* |
 | `mag:pius-ix/in-universa-1875` | In universa | ASS 8 (1874) 493 | apostolic-letter | — | *In universa Dei Ecclesia custodes ac vindices catholicae* |
 | `mag:pius-ix/inclytum-patriarcham-1871` | Inclytum Patriarcham | ASS 6 (1870) 324 | apostolic-letter | in-forma-brevis | *Inclytum Patriarcham Beatum Iosephum, quem Deus Omnipotens prae* |
 | `mag:pius-ix/interest-ecclesiae-1876` | Interest Ecclesiae | ASS 9 (1876) 235 | apostolic-letter | in-forma-brevis | *Interest Ecclesiae germina praecidere quaestionum, earum maxime, quae* |
-| `mag:pius-ix/maximas-sine-1872` | Maximas sine | ASS 6 (1870) 481 | apostolic-letter | in-forma-brevis | *Maximas sine intermissione in humilitate nostra reddimus grates* |
+| `mag:pius-ix/maximas-sine-intermissione-1872` | Maximas sine intermissione | ASS 6 (1870) 481 | apostolic-letter | in-forma-brevis | *Maximas sine intermissione in humilitate nostra reddimus grates* |
 | `mag:pius-ix/muliebre-sodalitium-1875` | Muliebre sodalitium | ASS 9 (1876) 8 | apostolic-letter | in-forma-brevis | *Muliebre sodalitium cui a Bma Maria Virgine Lapurdensi* |
 | `mag:pius-ix/non-levi-1869` | Non levi | ASS 4 (1868) 552 | letter | — | *Non levi Nobis consolationi fuit, dum filialis animi* |
 | `mag:pius-ix/per-ephemerides-1869` | Per ephemerides | ASS 5 (1869) 121 | letter | — | *Per ephemerides accepimus, Doctorem Cumming Scotum quaesivisse a* |
-| `mag:pius-ix/pervenerunt-ad-1875` | Pervenerunt ad | ASS 8 (1874) 685 | apostolic-letter | — | *Pervenerunt ad Nos tuae litterae, quibus Nobis significasti* |
+| `mag:pius-ix/pervenerunt-ad-nos-tuae-litterae-1875` | Pervenerunt ad Nos tuae litterae † | ASS 8 (1874) 685 | apostolic-letter | — | *Pervenerunt ad Nos tuae litterae, quibus Nobis significasti* |
 | `mag:pius-ix/pictaviensem-ecclesiam-1875` | Pictaviensem Ecclesiam | ASS 9 (1876) 68 | apostolic-letter | in-forma-brevis | *Pictaviensem Ecclesiam, iam inde a primis temporibus quibus* |
 | `mag:pius-ix/pium-sane-1877` | Pium sane | ASS 10 (1877) 209 | apostolic-letter | — | *Pium sane et gloriae Deiparae et Immaculatae opportunum* |
 | `mag:pius-ix/postquam-dei-1870` | Postquam Dei | ASS 6 (1870) 65 | apostolic-letter | in-forma-brevis | *Postquam Dei munere oecumenici Vaticani Concilii celebrationem inire* |
-| `mag:pius-ix/quae-in-1876` | Quae in | ASS 9 (1876) 279 | apostolic-letter | in-forma-brevis | *Quae in animis Christifidelium erga Deiparam Immaculatam amori* |
+| `mag:pius-ix/quae-in-animis-1876` | Quae in animis | ASS 9 (1876) 279 | apostolic-letter | in-forma-brevis | *Quae in animis Christifidelium erga Deiparam Immaculatam amori* |
 | `mag:pius-ix/quamvis-urbs-1866` | Quamvis Urbs | ASS 1 (1865) 744 | apostolic-letter | in-forma-brevis | *Quamvis Urbs Roma Beatissimos Apostolorum Principes tamquam praecipuos* |
 | `mag:pius-ix/quandoquidem-catholica-1877` | Quandoquidem Catholica | ASS 10 (1877) 69 | apostolic-letter | in-forma-brevis | *Quandoquidem Catholica Iuventutis Italicae Societas, praeter alia permulta* |
 | `mag:pius-ix/qui-animi-1875` | Qui animi | ASS 8 (1874) 623 | apostolic-letter | in-forma-brevis | *Qui animi causa bonas excolunt artes, easdemque in* |
 | `mag:pius-ix/qui-ecclesiae-1871` | Qui Ecclesiae | ASS 6 (1870) 320 | apostolic-letter | in-forma-brevis | *Qui Ecclesiae suae numquam se defuturum spopondit Christus* |
-| `mag:pius-ix/qui-iam-1876` | Qui iam | ASS 9 (1876) 394 | apostolic-letter | — | *Qui iam ab ineunte martio anni 1874 iniustitiam* |
-| `mag:pius-ix/qui-vel-1875` | Qui vel | ASS 9 (1876) 167 | apostolic-letter | in-forma-brevis | *Qui vel a teneris annis singulari obsequio, intimoque* |
-| `mag:pius-ix/quisque-vestrum-1868` | Quisque vestrum | ASS 4 (1868) 118 | apostolic-letter | in-forma-brevis | *Quisque vestrum optime noscit, Nos pro supremi Nostri* |
-| `mag:pius-ix/quod-e-1876` | Quod e | ASS 9 (1876) 449 | apostolic-letter | in-forma-brevis | *Quod e re catholica maxime fore videbatur, Bengalae* |
-| `mag:pius-ix/quod-in-1869` | Quod in | ASS 4 (1868) 443 | apostolic-letter | in-forma-brevis | *Quod in maximis Nostris acerbissimisque curis vix fore* |
-| `mag:pius-ix/quum-in-1869` | Quum in | ASS 5 (1869) 220 | letter | — | *Quum in litteris ad te, Venerabilis Frater, datis* |
+| `mag:pius-ix/qui-iam-ab-ineunte-martio-anni-1876` | Qui iam ab ineunte martio anni † | ASS 9 (1876) 394 | apostolic-letter | — | *Qui iam ab ineunte martio anni 1874 iniustitiam* |
+| `mag:pius-ix/qui-vel-a-teneris-annis-1875` | Qui vel a teneris annis † | ASS 9 (1876) 167 | apostolic-letter | in-forma-brevis | *Qui vel a teneris annis singulari obsequio, intimoque* |
+| `mag:pius-ix/quisque-vestrum-optime-noscit-nos-pro-supremi-nostri-apostolici-muneris-1868` | Quisque vestrum optime noscit Nos pro supremi Nostri Apostolici muneris † | ASS 4 (1868) 118 | apostolic-letter | in-forma-brevis | *Quisque vestrum optime noscit, Nos pro supremi Nostri* |
+| `mag:pius-ix/quod-e-re-1876` | Quod e re | ASS 9 (1876) 449 | apostolic-letter | in-forma-brevis | *Quod e re catholica maxime fore videbatur, Bengalae* |
+| `mag:pius-ix/quod-in-maximis-nostris-acerbissimisque-curis-1869` | Quod in maximis Nostris acerbissimisque curis † | ASS 4 (1868) 443 | apostolic-letter | in-forma-brevis | *Quod in maximis Nostris acerbissimisque curis vix fore* |
+| `mag:pius-ix/quum-in-litteris-1869` | Quum in litteris | ASS 5 (1869) 220 | letter | — | *Quum in litteris ad te, Venerabilis Frater, datis* |
 | `mag:pius-ix/spirituali-fidelium-1876` | Spirituali Fidelium | ASS 9 (1876) 515 | apostolic-letter | in-forma-brevis | *Spirituali Fidelium bono et consolationi quantum in Domino* |
 | `mag:pius-ix/supremi-apostolatus-1869` | Supremi Apostolatus | ASS 5 (1869) 395 | apostolic-letter | in-forma-brevis | *Supremi Apostolatus officium humilitati Nostrae in persona B.mi* |
-| `mag:pius-ix/synodus-ipsa-1876` | Synodus ipsa | ASS 9 (1876) 455 | apostolic-letter | — | *Synodus ipsa, e qua litteras nobis dedistis, dilecti* |
+| `mag:pius-ix/synodus-ipsa-e-qua-litteras-1876` | Synodus ipsa e qua litteras | ASS 9 (1876) 455 | apostolic-letter | — | *Synodus ipsa, e qua litteras nobis dedistis, dilecti* |
 | `mag:pius-ix/universi-dominici-1866` | Universi Dominici | ASS 3 (1867) 322 | apostolic-letter | in-forma-brevis | *Universi Dominici gregis cura Nobis utpote Beatissimi Petri* |
 
 By genre: apostolic-letter 38, letter 7.
@@ -352,4 +352,4 @@ A year with no record is a year no reading can reach: the join writes a referenc
 
 ## 7. Corpus
 
-Documents: 8737; carrying a reference into ASS 1–11: 18; carrying any ASS reference: 300; shelf documents dated 1865–1878: 37.
+Documents: 8735; carrying a reference into ASS 1–11: 18; carrying any ASS reference: 300; shelf documents dated 1865–1878: 37.

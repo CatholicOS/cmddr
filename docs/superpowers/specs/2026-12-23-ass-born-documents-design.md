@@ -86,7 +86,7 @@ The owner chose A and this order on 2026-12-23.
 
 ## 4. Decisions
 
-### 4.1 The incipit: the first two words of the opening
+### 4.1 The incipit: the first two words of the opening, run on to a noun
 
 The ASS print **no index with incipits**. The summae give a description and a page. The
 *Index alphabeticus* of ASS 38–39 is a subject index whose BEATIFICATIONES and
@@ -95,8 +95,39 @@ CANONIZATIONES entries name the beatus and the page. ASS entries therefore carry
 
 The owner's rule (2026-12-23): **the incipit is the first two words of `opening`**, unless
 a curated row says otherwise. This fits the registry's practice in the era (records
-1846–1939: 1,118 two-word incipits, 550 of three words, 57 of four or more). The cut is
-exactly two words: there is no extension past function words.
+1846–1939: 1,118 two-word incipits, 550 of three words, 57 of four or more). ~~The cut is
+exactly two words: there is no extension past function words.~~ Amended by the noun rule below.
+
+**The noun rule** (owner ruling, 2026-12-23, asked whether ids whose second word is a little
+function word — `fra-le-1904`, `in-mezzo-1878`, `in-hac-1907`, `quae-in-1876`, `ut-te-1907`,
+`opus-a-1905`, `quod-e-1876` — should stand or be extended; verbatim answer: **"Continue
+until we have a noun"**). The incipit is still the first two words of `opening`, except when the
+second word is a **function word** — a preposition, an article (with its elided forms), a
+personal, relative or demonstrative pronoun, a conjunction, or a particle. Then the incipit is
+extended word by word until the last word taken is a noun; an adjective, a numeral or another
+function word met on the way is passed over. When the second word is a noun, a verb, an
+adjective or any other word of content, nothing changes (`Neminem fugit`, `Dilectus filius`,
+`Ad cultum`; `In suprema`, whose *suprema* is an adjective, stays two words). Examples:
+*Fra le tante dimostrazioni* → `Fra le tante dimostrazioni`; *Opus a Praeservatione Fidei* →
+`Opus a Praeservatione`; *Quod e re catholica* → `Quod e re`; *In mezzo alle ragioni* → `In
+mezzo` (the noun *mezzo* is already second).
+
+- The code (`assIncipit`, `tools/src/acta/ass-incipit.ts`) holds a function-word list per
+  language (Latin, Italian, French: `ASS_FUNCTION_WORDS`), tells the opening's language by words
+  only Italian or French use (`openingLanguage`: Italian *dei* is Latin *Dei*), and when the
+  second word is in the list walks on to the first word that is not. Possessives (*Nostri*,
+  *tuam*), indefinites (*quodam*), adverbs (*nuper*, *sane*) and *tot* are not function words.
+- A computer cannot tell a noun from an adjective, a verb or an adverb, so where the word the
+  walk stops at is not a noun, a curated `ASS_INCIPITS` row carries the incipit on to the noun,
+  quoting `Owner ruling 2026-12-23: continue until we have a noun` and the opening. Thirty such
+  rows, among them `Cum sicut accepimus in parochiali ecclesia` (verbs and adverbs met on the
+  way are passed over as adjectives are).
+- Where the noun cannot be read cleanly the entry is held `incipit-suspect`: ASS 36 (1903) 285,
+  *Mentre Ci accingiamo a restaurare Turnan genere* (the OCR's `Turnan` before the noun;
+  `ASS_INCIPIT_HOLDS`), and ASS 40 (1906) 325, *Salvator ac D. N. I. Christus*, whose next word
+  is the abbreviation *D.* (the sanity guard, as for the held *S. Alphonsus* of ASS 37:369).
+- The rule was applied before any ASS-born id was published, so the ids it moves were re-pinned
+  (`tools/fixtures/acta/ass-born-ids.json`).
 
 - The words are taken as printed, after the curated readings (`ASS_READINGS`) have
   corrected the OCR. Punctuation is dropped, and the slug follows `slugify` as for every id.
