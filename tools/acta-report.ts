@@ -20,7 +20,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_YEARS, applyCuratedReferences, loadActaIndexes } from './src/acta/join.js';
 import { matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
-import { createFromActa, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason } from './src/acta/create.js';
+import { createFromActa, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
 import type { ActaEntry } from './src/acta/index.js';
@@ -35,7 +35,7 @@ const allDocs = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
 /** The shelf records: what the join and the creator see. */
 const docs = allDocs.filter((d) => !isActaShelf(d.source?.shelf));
 /** The records the harvest created from the index, as the data carries them. */
-const bornInDataAll = allDocs.filter((d) => isActaShelf(d.source?.shelf));
+const bornInDataAll = allDocs.filter((d) => isAasShelf(d.source?.shelf));
 const francis = docs.filter((d) => d.issuerId === 'rp:franciscus-i');
 const { parsed: parsedAll, missing: missingAll } = loadActaIndexes();
 const allEntries = [...parsedAll.values()].flatMap((p) => p.entries);
@@ -600,7 +600,9 @@ const HOLD_LABELS: Record<HoldReason, string> = {
   'ocr-damaged': 'OCR-damaged incipit or toponym',
   'page-shared': 'Page cited by another act (invariant 25)',
   'reprint': 'Printed more than once, or cited at more than one page: the citation of record is the other printing or awaits an ACTA_REPRINTS row',
-  'series-not-created': 'An Acta Sanctae Sedis entry: joined as a reference only, never created (ass volumes spec, decision 1)',
+  'series-not-created': 'A conciliar constitution the Acta Sanctae Sedis print: joined to the council\'s record, never created from the gazette',
+  'incipit-suspect': 'An Acta Sanctae Sedis entry whose two-word incipit fails the sanity guard, or is held by name (ASS_INCIPIT_HOLDS): a reading of the store must settle the text',
+  'date-suspect': 'An Acta Sanctae Sedis entry whose date falls outside the pontifical year its own dateline names: a reading of the store must settle it',
 };
 {
   const byReason = new Map<HoldReason, ActaHoldRow[]>();

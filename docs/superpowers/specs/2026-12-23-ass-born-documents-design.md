@@ -86,7 +86,7 @@ The owner chose A and this order on 2026-12-23.
 
 ## 4. Decisions
 
-### 4.1 The incipit: the first two words of the opening
+### 4.1 The incipit: the first two words of the opening, run on past a word that cannot end a phrase
 
 The ASS print **no index with incipits**. The summae give a description and a page. The
 *Index alphabeticus* of ASS 38–39 is a subject index whose BEATIFICATIONES and
@@ -95,8 +95,47 @@ CANONIZATIONES entries name the beatus and the page. ASS entries therefore carry
 
 The owner's rule (2026-12-23): **the incipit is the first two words of `opening`**, unless
 a curated row says otherwise. This fits the registry's practice in the era (records
-1846–1939: 1,118 two-word incipits, 550 of three words, 57 of four or more). The cut is
-exactly two words: there is no extension past function words.
+1846–1939: 1,118 two-word incipits, 550 of three words, 57 of four or more). ~~The cut is
+exactly two words: there is no extension past function words.~~ Amended 2026-12-23 below.
+
+**A second word that cannot end a phrase** (owner ruling, 2026-12-23: follow the precedent of
+clearly defined incipits rather than rules of our own; the rule adopted from the AAS index's
+practice, measured in `incipit-precedent-report.md` of the build notes). The incipit is the first
+two words of `opening`. If the second word cannot end a phrase, the incipit takes the next word
+too, and keeps going while each new word is also one of these. Words that cannot end a phrase:
+
+- a preposition placed before its object (Latin *a, ab, abs, ad, cum, coram, de, e, ex, in, ob,
+  per, prae, pro, sine, sub, super*; Italian *a, di, da, in, con, su, per, tra, fra* and the
+  articulated forms *del, della, dei, alla, nel…*; French *à, de, du, des, au, aux, en, dans, sur,
+  pour, par, avec…*);
+- an article (Italian *il, lo, la, i, gli, le, l', un, uno, una*; French *le, la, les, l', un, une*);
+- the coordinators *et, ac, atque* (Italian *e, ed*), and *non*.
+
+Any other second word ends the incipit at two words: a noun, verb, adjective or adverb, a
+pronoun (*Cum Nobis*, *Ut te*), a possessive, a particle (*sane, quidem, iam*), a relative or
+demonstrative (*Ea quae*, *In hac*), and a preposition that follows its noun or stands as an
+adverb (*Praeclara inter monumenta*; Latin *inter, intra, ante, post, erga, usque* are not in
+the list for that reason: the index splits on them, 42 stop at two and 34 run on).
+
+The precedent: in the AAS chronological index (7,624 incipits of acts that open with one,
+1909–2024) the incipit runs on after such a second word 651 times in 663 (98%), stopping at
+exactly the next word 580 times; and it ends on such a word 17 times in 7,422 incipits of two
+or more words (0.2%). For any other second word its majority practice is to stop at two (75%;
+79% in the registry's 1865–1908 titles). Examples: *Quod e re catholica* → `Quod e re`; *Opus
+a Praeservatione Fidei* → `Opus a Praeservatione`; *Fra le tante dimostrazioni* → `Fra le
+tante`; *Non sine magna animi* → `Non sine magna`; *Gratulationes et officia* → `Gratulationes
+et officia`; *In mezzo alle ragioni* → `In mezzo`; *Cum Nobis nihil* → `Cum Nobis`.
+
+- The code (`assIncipit`, `tools/src/acta/ass-incipit.ts`) holds the lists per language
+  (`ASS_RUN_ON_WORDS`) and tells the language of the opening by words only Italian or French
+  use (`openingLanguage`): Italian *dei* is Latin *Dei*, and *Postquam Dei* is two words.
+- Owner exceptions (2026-12-23): ASS 36 (1903) 285 is `Mentre Ci accingiamo` by an
+  `ASS_INCIPITS` row (8 of the index's 9 vernacular incipits with *Ci / Nous* in second place
+  run on to the verb); ASS 40 (1907) 325, *Salvator ac D. N. I. Christus*, is held: the run-on
+  after *ac* reaches the abbreviation *D.*, which the sanity guard holds, as it holds the
+  *S. Alphonsus* of ASS 37:369.
+- The rule was adopted before any ASS-born id was published, so the ids it moves were re-pinned
+  (`tools/fixtures/acta/ass-born-ids.json`).
 
 - The words are taken as printed, after the curated readings (`ASS_READINGS`) have
   corrected the OCR. Punctuation is dropped, and the slug follows `slugify` as for every id.

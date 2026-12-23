@@ -302,7 +302,9 @@ export function withinNoHeadingSpan(scan: Pick<AssScan, 'entries' | 'defects'>, 
  * the scanner keys to the dateline's page while the act's heading stands somewhere between
  * the previous anchor and it -- any page from the previous anchor's page through the
  * defect's page, the previous anchor being the scanned entry or defect that precedes the
- * defect in page order (or page 1 for the first); or the volume's scan and summa are both
+ * defect in page order (or page 1 for the first); or, for a row that names it in `withinEntry`,
+ * a page inside a scanned entry the scan merged it into (withinEntryOf: curated, never inferred);
+ * or the volume's scan and summa are both
  * empty (ASS 1 (1865-66): no class heading of the list, no papal part in the summa), where
  * every act is a reading. Returns the entries sorted by page.
  */
@@ -310,6 +312,26 @@ export function applyAssReadings(scan: Pick<AssScan, 'entries' | 'defects' | 'su
   const entries = [...scan.entries];
   const nothingScanned = scan.entries.length === 0 && scan.summa.rows.length === 0;
   const withinNoHeading = (page: number): boolean => withinNoHeadingSpan(scan, page);
+  const anchors = [...new Set([...scan.entries.map((e) => e.page), ...scan.defects.map((d) => d.page)])].sort((a, b) => a - b);
+  /**
+   * A row's `withinEntry` checked strictly (a hard error otherwise): the named key is a reading
+   * of the table in the same volume, at a page the scan has an entry for (so that reading
+   * replaces it); the scanned entry carries THIS row's dateline, so the scan anchored on this
+   * act and walked back past its heading to the other's; and this row's page lies after the
+   * entry's and before the next anchor (entry or defect). ASS 20 (1887) 215 alone, the one
+   * case in the 41 volumes.
+   */
+  const withinEntryOf = (key: string, row: AssReading, page: number): boolean => {
+    const named = row.withinEntry!;
+    const fail = (why: string): never => { throw new Error(`reading ${key}: withinEntry ${named} ${why}`); };
+    if (!named.startsWith(`ASS:${volume}:`) || !(named in table)) fail('names no reading of this volume');
+    const at = Number(named.split(':')[2]);
+    const merged = scan.entries.find((e) => e.page === at) ?? fail('replaces no scanned entry');
+    const flat = (t: string | null | undefined) => (t ?? '').replace(/\s+/g, ' ').trim();
+    if (row.dateline === undefined || flat(merged.evidence.dateline) !== flat(row.dateline)) fail(`is not the entry that carries this row's dateline`);
+    if (page <= at || anchors.some((a) => a > at && a <= page)) fail(`does not span p. ${page}`);
+    return true;
+  };
   for (const [key, row] of Object.entries(table)) {
     if (!key.startsWith(`ASS:${volume}:`)) continue;
     const page = Number(key.split(':')[2]);
@@ -322,14 +344,19 @@ export function applyAssReadings(scan: Pick<AssScan, 'entries' | 'defects' | 'su
     // a shared page; the same page is the one finding 9 of the sample report would make
     // doubly matched if the owner rules the brevia into the letters.
     const at = entries.findIndex((e) => e.page === page);
+    // A reading that names a `withinEntry` is validated whenever it does, before any other
+    // admission path can succeed: an unclaimed summa row or a defect at the page must not
+    // mask a missing target or a mismatched dateline.
+    const within = row.withinEntry !== undefined && withinEntryOf(key, row, page);
     const answers = nothingScanned || at >= 0 || scan.defects.some((d) => d.page === page)
-      || scan.summa.unclaimed.some((r) => r.page === page) || scan.summa.briefs.unclaimed.some((r) => r.page === page) || withinNoHeading(page);
-    if (!answers) throw new Error(`stale reading ${key}: no scanned entry, defect, unclaimed summa row (papal or brief) or no-heading span at that page`);
+      || scan.summa.unclaimed.some((r) => r.page === page) || scan.summa.briefs.unclaimed.some((r) => r.page === page) || withinNoHeading(page)
+      || within;
+    if (!answers) throw new Error(`stale reading ${key}: no scanned entry, defect, unclaimed summa row (papal or brief) or no-heading span at that page, and no withinEntry`);
     const entry: AssEntry = {
       series: 'ASS', volume, year, page, pope: row.pope, category: row.category, date: row.date,
       incipit: null, quoted: false, toponym: null, description: row.description, raw: row.evidence,
       opening: row.opening, anchor: 'reading',
-      evidence: { heading: row.evidence, salutation: null, opening: row.opening, dateline: null, header: '', subscription: subscriptionOfEvidence(row.evidence) },
+      evidence: { heading: row.evidence, salutation: null, opening: row.opening, dateline: row.dateline ?? null, header: '', subscription: subscriptionOfEvidence(row.evidence) },
     };
     if (at >= 0) entries[at] = entry; else entries.push(entry);
   }

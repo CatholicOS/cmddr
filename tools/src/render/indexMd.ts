@@ -1,5 +1,5 @@
 import { POPES, isUnconfirmedCandidate } from '../mappings/index.js';
-import { isActaShelf } from '../acta/create.js';
+import { isAasShelf, isActaShelf, isAssShelf } from '../acta/create.js';
 import { issuerLocalPart } from '../ids.js';
 import type { DocumentRecord } from '../types.js';
 
@@ -48,10 +48,20 @@ export function renderIndexMd(docs: DocumentRecord[]): string {
   // from the AAS index (source.shelf `aas/{year}`) says so beside his shelves, with the
   // count and the volume years, so the column cannot drift from the data.
   const actaSourceOf = (ds: DocumentRecord[]): string => {
-    const born = ds.filter((d) => isActaShelf(d.source?.shelf));
-    if (born.length === 0) return '';
-    const years = [...new Set(born.map((d) => d.source!.shelf!.slice('aas/'.length)))].sort();
-    return `; AAS index ${years[0]}–${years[years.length - 1]} (${born.length} AAS-only)`;
+    const span = (born: DocumentRecord[]): string[] =>
+      [...new Set(born.map((d) => d.source!.shelf!.slice(d.source!.shelf!.indexOf('/') + 1)))].sort();
+    const aas = ds.filter((d) => isAasShelf(d.source?.shelf));
+    const ass = ds.filter((d) => isAssShelf(d.source?.shelf));
+    let out = '';
+    if (aas.length > 0) {
+      const y = span(aas);
+      out += `; AAS index ${y[0]}–${y[y.length - 1]} (${aas.length} AAS-only)`;
+    }
+    if (ass.length > 0) {
+      const y = span(ass);
+      out += `; ASS volumes ${y[0]}–${y[y.length - 1]} (${ass.length} ASS-only)`;
+    }
+    return out;
   };
 
   const issuerRows = byIssuer.map(([local, ds]) => {
@@ -63,7 +73,8 @@ export function renderIndexMd(docs: DocumentRecord[]): string {
     return `| [${label}](documents/by-issuer/${local}.md) | ${ds.length} `
       + `| ${range(ds)} | ${shelves} |`;
   });
-  const actaBorn = docs.filter((d) => isActaShelf(d.source?.shelf)).length;
+  const actaBorn = docs.filter((d) => isAasShelf(d.source?.shelf)).length;
+  const assBorn = docs.filter((d) => isAssShelf(d.source?.shelf)).length;
 
   const genreRows = byGenre.map(([genre, ds]) =>
     `| [\`${genre ?? 'unmapped'}\`](documents/by-genre/${genreFile(genre)}.md) `
@@ -125,13 +136,14 @@ This registry covers the **formal document shelves** of vatican.va. Deliberately
   harvested; the occasional residue is not yet.
 - **Year-partitioned \`letters\` shelves** — John XXIII, Benedict XV, and Paul VI onward. The
   \`letters\` shelf is harvested only where the aggregate index carries its items.
-- **The shelves are selections, and the *Acta* fill them only where a shelf is harvested.** ${actaBorn === 0
+- **The shelves are selections, and the *Acta Apostolicae Sedis* fill them only where a shelf is harvested.** ${actaBorn === 0
     ? 'No document is yet created from the *Acta Apostolicae Sedis* index.'
     : `${actaBorn} documents are created from the annual *Acta Apostolicae Sedis* index (2015–2024) for acts the
   harvested shelves lack — constitutions, apostolic letters, canonisation decretals; \`source.shelf\` is
   \`aas/{year}\`, the AAS column is their source as well as their citation, and their titles are the index's
-  Latin entries.`} An act in a category whose shelf is not harvested (letters, homilies, speeches, occasional
-  messages) waits for that harvest; the join report lists every entry held and why.
+  Latin entries.`} An AAS act in a category whose shelf is not harvested (letters, homilies, speeches, occasional
+  messages) waits for that harvest; the join report lists every entry held and why.${assBorn === 0 ? '' : `
+  The *Acta Sanctae Sedis* need no harvested shelf: ${assBorn} documents are created from the ASS volumes (\`source.shelf\` \`ass/{year}\`); the category table and the duplicate guards, not a shelf, decide which entries are created and which are held.`}
 - **Bishops' conferences and dicasterial documents**, which remain outside the repository's scope.
 - **Councils before 1870.** vatican.va's council archive publishes only Vatican I and Vatican II;
   the other nineteen ecumenical councils have no source there, so a registry holding two councils

@@ -20,6 +20,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, loadActaIndexes, withinNoHeadingSpan } from './src/acta/join.js';
 import { matchActa, POPE_ISSUERS } from './src/acta/match.js';
 import { createFromActa, isActaShelf } from './src/acta/create.js';
+import { asFiled } from './src/acta/ass-rulings.js';
+import { assBorn, createdSection, heldSection, reclassifiedSection } from './src/acta/ass-born-report.js';
 import { ACTA_CATEGORIES } from './src/acta/categories.js';
 import { ASS_READINGS, ACTA_MATCH_OVERRIDES, ASS_PAGE_OFFSETS } from './src/acta/curation.js';
 import { POPES } from './src/mappings/pontiffs.js';
@@ -52,7 +54,10 @@ const creation = createFromActa(result, docs);
 const years = sources.flatMap((s) => [s.year, s.yearTo ?? s.year]);
 const [firstYear, lastYear] = [Math.min(...years), Math.max(...years)];
 /** Documents citing a volume of this era. */
-const cited = allDocs.filter((d) => d.acta?.series === 'ASS' && d.acta.volume >= from && d.acta.volume <= to);
+// The references the join wrote on registered documents: an ASS-born document cites its own entry (Review Focus 4).
+const cited = docs.filter((d) => d.acta?.series === 'ASS' && d.acta.volume >= from && d.acta.volume <= to);
+/** Every document citing a volume of this era, shelf records and ASS-born alike: `cited` above is the shelf records only (the join's own statistics), this is the corpus's citation total. */
+const refAll = allDocs.filter((d) => d.acta?.series === 'ASS' && d.acta.volume >= from && d.acta.volume <= to);
 /** The era's readings and overrides, keyed by a volume of the era. */
 const inEra = (key: string) => { const v = Number(key.split(':')[1]); return key.startsWith('ASS:') && v >= from && v <= to; };
 const readings = Object.entries(ASS_READINGS).filter(([k]) => inEra(k));
@@ -66,7 +71,7 @@ const md = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' / ').replace(
 const pct = (n: number, d: number) => (d === 0 ? '—' : `${((n / d) * 100).toFixed(1)} %`);
 const cite = (e: AssEntry) => `ASS ${e.volume} (${e.year}) ${e.page}`;
 const sum = (f: (s: AssScan) => number) => [...scans.values()].reduce((a, s) => a + f(s), 0);
-const name = (id: string) => { const d = docs.find((x) => x.id === id); return md(d?.incipit ?? d?.title ?? id); };
+const name = (id: string) => { const d = allDocs.find((x) => x.id === id); return md(d?.incipit ?? d?.title ?? id); };
 const byRule = (b: string) => result.matches.filter((m) => m.by === b).length;
 const summaPages = (sc: AssScan) => (sc.summa.pages ? `${sc.summa.pages.from}–${sc.summa.pages.to}` : '—');
 /**
@@ -126,16 +131,18 @@ const inheritedVolumes = [...new Set(inheritedRows.map(([k]) => rowVolume(k)))].
  * The era pope's own briefs shelf, counted from the registry: what the brevia can match
  * against. Keyed to the era pope alone and not to every issuer the range prints -- ASS 36
  * carries Leo XIII as well as Pius X, and counting both put Leo XIII's 13 records into the
- * Pius X report under Pius X's name (CodeRabbit on PR #55).
+ * Pius X report under Pius X's name (CodeRabbit on PR #55). Each record is read as its shelf
+ * filed it (asFiled): a record #66's rulings made a brief after the join (ASS_BRIEF_FORM) is
+ * not on a briefs shelf, and the join does not match brevia against it.
  */
 const eraIssuer = POPE_ISSUERS[eraPope];
-const briefsShelf = docs.filter((d) => d.issuerId === eraIssuer && d.characteristics?.includes('in-forma-brevis')).length;
+const briefsShelf = docs.filter((d) => d.issuerId === eraIssuer && asFiled(d).characteristics?.includes('in-forma-brevis')).length;
 /** The holds by reason: `series-not-created` is the era's ordinary case, anything else is named. */
 const heldReasons = [...creation.held.reduce((m, h) => m.set(h.reason, (m.get(h.reason) ?? 0) + 1), new Map<string, number>())].sort();
 const heldNotCreated = heldReasons.find(([r]) => r === 'series-not-created')?.[1] ?? 0;
 const heldOther = heldReasons.filter(([r]) => r !== 'series-not-created');
 /** Each pope's briefs-shelf size, for the eras still to come (finding 7). Counted, never typed. */
-const briefsOf = (issuer: string) => docs.filter((d) => d.issuerId === issuer && d.characteristics?.includes('in-forma-brevis')).length;
+const briefsOf = (issuer: string) => docs.filter((d) => d.issuerId === issuer && asFiled(d).characteristics?.includes('in-forma-brevis')).length;
 const perVolumeCited = (volume: number) => cited.filter((d) => d.acta!.volume === volume).length;
 const topCount = Math.max(...sources.map((s) => perVolumeCited(s.volume)));
 /**
@@ -235,7 +242,7 @@ const offsetVolumes = sources.filter((s) => ASS_PAGE_OFFSETS[s.volume] !== undef
   return {
     volume: s.volume, ranges,
     entries: (parsed.get(s.key)!.entries as AssEntry[]).filter((e) => inside(e.page)).map((e) => e.page),
-    references: cited.filter((d) => d.acta!.volume === s.volume && inside(d.acta!.page)).map((d) => d.acta!.page),
+    references: refAll.filter((d) => d.acta!.volume === s.volume && inside(d.acta!.page)).map((d) => d.acta!.page),
     unclaimed: sc.summa.unclaimed.filter((r) => inside(r.page)).map((r) => r.page),
   };
 });
@@ -253,6 +260,11 @@ const lagOf = (e: AssEntry) => sources.find((s) => s.volume === e.volume)!.year 
 const lags = entries.filter((e) => !e.date.startsWith('????')).map(lagOf).sort((a, b) => a - b);
 const medianLag = lags.length === 0 ? 0 : lags[Math.floor(lags.length / 2)]!;
 const reprinted = entries.filter((e) => !e.date.startsWith('????') && lagOf(e) > 2);
+/** How many reprinted entries carry a reference, split by whether the join matched a shelf record or the creator made an ASS-born one. */
+const reprintRefs = (rs: typeof reprinted) => {
+  const at = (set: typeof refAll) => rs.filter((e) => set.some((d) => d.acta!.volume === e.volume && d.acta!.page === e.page)).length;
+  return { all: at(refAll), shelf: at(cited), born: at(refAll.filter((d) => !cited.some((c) => c.id === d.id))) };
+};
 /** Entries the matcher never attempted, their category being one the registry does not harvest. */
 const skippedEntries = result.skipped as AssEntry[];
 const skippedWithRecord = skippedEntries.filter((e) => docs.some((d) => d.issuerId === POPE_ISSUERS[e.pope] && d.date === e.date));
@@ -272,6 +284,7 @@ const [seriesFrom, seriesTo] = [Math.min(...seriesYears), Math.max(...seriesYear
 const seriesShelf = docs.filter((d) => inYears(d, seriesFrom, seriesTo));
 const seriesGap = seriesShelf.filter((d) => d.acta === undefined);
 const seriesRefs = allDocs.filter((d) => d.acta?.series === 'ASS').length;
+const seriesShelfRefs = docs.filter((d) => d.acta?.series === 'ASS').length;
 const seriesIssuers = [...new Set(seriesShelf.map((d) => d.issuerId))]
   .sort((a, b) => seriesGap.filter((d) => d.issuerId === b).length - seriesGap.filter((d) => d.issuerId === a).length);
 
@@ -282,19 +295,19 @@ p();
 
 p('## 1. Reading');
 p();
-p(`1. **${sources.length} volumes, ${entries.length} entries, ${result.matches.length} references — ${pct(result.matches.length, entries.length)} of what the scanner read now cites the shelf.** ${sum((s) => s.summa.claimed.length)} of ${sum((s) => s.summa.rows.length)} summa rows claimed (${pct(sum((s) => s.summa.claimed.length), sum((s) => s.summa.rows.length))}), and **${cited.length} documents** now carry a reference into these volumes (§4). Per volume: ${sources.map((s) => `ASS ${s.volume} ${cited.filter((d) => d.acta!.volume === s.volume).length}`).join(', ')}.${sampledHere.length === 0 ? '' : ` Of these volumes ${sampledHere.map((v) => `ASS ${v}`).join(' and ')} ${sampledHere.length === 1 ? 'was' : 'were'} joined by phase 2c-i, one volume a decade, and ${sampledHere.length === 1 ? 'carries' : 'carry'} ${sampledRefs} of the references above; the ${sources.length - sampledHere.length} the era itself added carry ${cited.length - sampledRefs}.`}`);
-p(`2. **The yield is not spread evenly, and the reason is the shelf rather than the scan.** ${topClause}${twoPopeVolumes.length === 0 && otherPopeVolumes.length === 0 ? '.' : `. The era's volumes do not divide by pontificate: ${twoPopeVolumes.length === 0 ? '' : `${twoPopeVolumes.map((v) => `ASS ${v.volume} prints ${v.popes.join(' and ')}`).join('; ')}`}${twoPopeVolumes.length > 0 && otherPopeVolumes.length > 0 ? ', and ' : ''}${otherPopeVolumes.length === 0 ? '' : `${otherPopeVolumes.map((v) => `the scan read no act of ${eraPope} in ASS ${v.volume} at all (every entry it read there is ${v.popes.join(' and ')}'s; whether the volume prints any of his is a question for its defects, §2.2, and not one this table answers)`).join('; ')}`} -- a volume's fascicles run past its title year and past a death. So the ${cited.length} references are not all ${eraPope}'s: by issuer they are ${[...new Set(cited.map((d) => d.issuerId))].sort().map((i) => `\`${i}\` ${cited.filter((d) => d.issuerId === i).length}`).join(', ')}.`}`);
+p(`1. **${sources.length} volumes, ${entries.length} entries, ${result.matches.length} references — ${pct(result.matches.length, entries.length)} of what the scanner read now cites the shelf.** ${sum((s) => s.summa.claimed.length)} of ${sum((s) => s.summa.rows.length)} summa rows claimed (${pct(sum((s) => s.summa.claimed.length), sum((s) => s.summa.rows.length))}), and **${cited.length} shelf documents** now carry a reference into these volumes (§4; ${refAll.length - cited.length} ASS-born documents cite their own entries besides, ${refAll.length} references in all). Per volume: ${sources.map((s) => `ASS ${s.volume} ${cited.filter((d) => d.acta!.volume === s.volume).length}`).join(', ')}.${sampledHere.length === 0 ? '' : ` Of these volumes ${sampledHere.map((v) => `ASS ${v}`).join(' and ')} ${sampledHere.length === 1 ? 'was' : 'were'} joined by phase 2c-i, one volume a decade, and ${sampledHere.length === 1 ? 'carries' : 'carry'} ${sampledRefs} of the references above; the ${sources.length - sampledHere.length} the era itself added carry ${cited.length - sampledRefs}.`}`);
+p(`2. **The yield is not spread evenly, and the reason is the shelf rather than the scan.** ${topClause}${twoPopeVolumes.length === 0 && otherPopeVolumes.length === 0 ? '.' : `. The era's volumes do not divide by pontificate: ${twoPopeVolumes.length === 0 ? '' : `${twoPopeVolumes.map((v) => `ASS ${v.volume} prints ${v.popes.join(' and ')}`).join('; ')}`}${twoPopeVolumes.length > 0 && otherPopeVolumes.length > 0 ? ', and ' : ''}${otherPopeVolumes.length === 0 ? '' : `${otherPopeVolumes.map((v) => `the scan read no act of ${eraPope} in ASS ${v.volume} at all (every entry it read there is ${v.popes.join(' and ')}'s; whether the volume prints any of his is a question for its defects, §2.2, and not one this table answers)`).join('; ')}`} -- a volume's fascicles run past its title year and past a death. So the ${cited.length} shelf references are not all ${eraPope}'s: by issuer they are ${[...new Set(cited.map((d) => d.issuerId))].sort().map((i) => `\`${i}\` ${cited.filter((d) => d.issuerId === i).length}`).join(', ')}.`}`);
 p(`3. **${result.matches.length} matched, ${result.ambiguous.length} ambiguous, ${creation.held.length} held.** ${byRule('unique')} matched by the unique rule — one shelf record of the pope, the class and the day — ${byRule('opening')} by the opening rule and ${byRule('curated')} by a curated override (\`ACTA_MATCH_OVERRIDES\`). ${result.ambiguous.length === 0 ? `**No ambiguity survives the curation round** (§5), and the series' totals for ambiguity and double claiming stand where they did before this era joined: it introduced none.` : `**${result.ambiguous.length} ambiguous entr${result.ambiguous.length === 1 ? 'y survives' : 'ies survive'} the curation round** (§5), which §5 must name one by one before the era's totals for ambiguity and double claiming can be set beside the series'.`}`);
-p(`4. **${creation.held.length} entries held, ${heldNotCreated} of them \`series-not-created\`${heldOther.length === 0 ? '' : ` and ${heldOther.map(([r, n]) => `${n} \`${r}\``).join(', ')}`}${breviaHeld === 0 ? '' : '; the largest single group is the brevia'}.** The creator writes no document from the ASS at all (spec decision 1: the series is joined, never created), so an entry with no shelf record is held \`series-not-created\`${heldOther.length === 0 ? '' : ', and the rest for the reason named'}.${breviaHeld === 0 ? '' : ` **${breviaHeld} of the ${creation.held.length} holds are briefs**, from ${breviaVolumes.map((v) => `ASS ${v}`).join(', ')}. `
-  + `${briefsShelf === 0 ? `${eraPope} has no briefs shelf at all (\`pontiffs.ts\`), so every brief these volumes print is held for want of one.` : `${eraPope}'s briefs shelf holds ${briefsShelf} records, and that is the whole of what ${breviaHeld} printed brevia can match against: the shelf is thin, not absent.`} `
-  + `Either way the gap is the registry's and not the scanner's -- the act is printed, read, dated and quoted here, and no shelf has carried it.`}`);
+p(`4. **${creation.held.length} entries held${[...(heldNotCreated === 0 ? [] : [`${heldNotCreated} \`series-not-created\``]), ...heldOther.map(([r, n]) => `${n} \`${r}\``)].map((x, i) => (i === 0 ? ': ' : ', ') + x).join('')}${breviaHeld === 0 ? '' : `; ${breviaHeld} of them brevia`}.** ${creation.created.length === 0 ? 'No documents were created for this range; each held entry is listed with its reason in §3.3.' : `The creator writes a document for ${creation.created.length} entries no shelf record carries (ASS-born documents spec §6), and holds the rest for the reason named.`}${breviaHeld === 0 ? '' : ` **${breviaHeld} of the ${creation.held.length} holds are briefs**, from ${breviaVolumes.map((v) => `ASS ${v}`).join(', ')}. `
+  + `${briefsShelf === 0 ? `${eraPope} has no briefs shelf at all (\`pontiffs.ts\`); that does not hold a brief (an ASS entry passes no shelf gate), so a brief is held only by a guard (the reason is printed beside each hold), never for want of a shelf.` : `${eraPope}'s briefs shelf holds ${briefsShelf} records, and that is the whole of what ${breviaHeld} printed brevia can match against: the shelf is thin, not absent.`} `
+  + `Either way the act is printed, read, dated and quoted here; a brief no shelf carries is created like any other act of the ASS unless a guard holds it.`}`);
 p(`5. **${readings.length} curated reading${readings.length === 1 ? '' : 's'} and ${overrides.length} match override${overrides.length === 1 ? '' : 's'} keyed inside the era's volumes -- the curation round.** ${readings.length + overrides.length} rows for ${entries.length} entries, the parser of 2c-ii-a having already been taught what the series prints.${inheritedRows.length === 0 ? '' : ` ${inheritedRows.length} of the ${readings.length + overrides.length} ${inheritedRows.length === 1 ? 'is' : 'are'} phase 2c-i's, keyed in the ${inheritedVolumes.length === 1 ? 'volume' : 'volumes'} it sampled (${inheritedVolumes.length === 1 ? `ASS ${inheritedVolumes[0]}` : inheritedVolumes.map((v) => `ASS ${v} ${inheritedRows.filter(([k]) => rowVolume(k) === v).length}`).join(', ')}; §5 keys each), so the era itself wrote ${readings.length + overrides.length - inheritedRows.length}.`} §5 quotes each, with the finding it answers and the lines it rests on. Where a shape recurred across volumes the round wrote a rule and measured it over all 41 volumes before accepting it; the phase's own commits say which.`);
 p(`6. **The reverse gap is ${gap.length} documents of ${firstYear}–${lastYear}.** The shelf records of the era's years that still carry no reference of either series (§6.2). ${gapWithEntry.length} of them have an entry of the same issuer and date in these very volumes, and each is refused for a reason the tables print: ${nearMisses.filter((u) => gap.some((d) => u.sameDate.some((c) => c.id === d.id))).length} where the volume's class heading and the registry's genre disagree (§3.2 names the record beside the entry), ${skippedWithRecord.filter((e) => gap.some((d) => d.date === e.date && d.issuerId === POPE_ISSUERS[e.pope])).length} in a category the registry does not harvest (${[...new Set(skippedEntries.map((e) => e.category))].sort().join(', ')}: skipped before the class rule is ever asked). The other ${gap.length - gapWithEntry.length} the gazette did not print on their day at all: the ASS published the Holy See's acts selectively, and what the shelf holds and what the gazette printed are two different collections.`);
-p(`7. **The shelf is the ceiling, and §6.1 counts it.** The registry holds ${shelfInYears.length} records dated ${firstYear}–${lastYear} against the ${entries.length} entries the scanner read, and ${citedInYears} of them now carry a reference: ${shelfIssuers.map((i) => `\`${i}\` ${shelfOf(i).length}, ${shelfOf(i).filter((d) => citedIds.has(d.id)).length} cited`).join('; ')}.${flatIssuers.length === 0 ? '' : ` ${flatIssuers.map((i) => `\`${i}\` is a flat-era pope (pontiffs.ts: \`era: 'flat'\`, no shelves), so all ${recordsOf(i)} of his records carry \`source.shelf: null\` and the class the join matches on is the genre alone`).join('; ')}.`}${eraIssuer === undefined || eraYears.filter((y) => shelfOf(eraIssuer, y).length === 0).length === 0 ? '' : ` ${eraYears.filter((y) => shelfOf(eraIssuer!, y).length === 0).map(String).join(', ')} hold no record of \`${eraIssuer}\` at all, so no reference of his can ever be written on a date in one of them. It does not follow that a volume of those years can match nothing of his: a volume's fascicles reprint older acts, so a better reading of one may still reach a record of an earlier year (finding 10, and the final review's I1 on ASS 11).`}${cited.length - citedInYears === 0 ? '' : ` ${cited.length - citedInYears} of the ${cited.length} references ${cited.length - citedInYears === 1 ? 'is' : 'are'} on a record dated outside the era's years: the volumes reprint older acts (finding 10).`}`);
+p(`7. **The shelf is the ceiling, and §6.1 counts it.** The registry holds ${shelfInYears.length} shelf records dated ${firstYear}–${lastYear} against the ${entries.length} entries the scanner read, and ${citedInYears} of them now carry a reference: ${shelfIssuers.map((i) => `\`${i}\` ${shelfOf(i).length}, ${shelfOf(i).filter((d) => citedIds.has(d.id)).length} cited`).join('; ')}.${flatIssuers.length === 0 ? '' : ` ${flatIssuers.map((i) => `\`${i}\` is a flat-era pope (pontiffs.ts: \`era: 'flat'\`, no shelves), so all ${recordsOf(i)} of his shelf records carry \`source.shelf: null\` (an ASS-born record of his carries \`ass/{year}\`) and the class the join matches on is the genre alone`).join('; ')}.`}${eraIssuer === undefined || eraYears.filter((y) => shelfOf(eraIssuer, y).length === 0).length === 0 ? '' : ` ${eraYears.filter((y) => shelfOf(eraIssuer!, y).length === 0).map(String).join(', ')} hold no shelf record of \`${eraIssuer}\`, so the join matches none of his there (an ASS-born record may still be created on such a date, §3.4). It does not follow that a volume of those years can match nothing of his: a volume's fascicles reprint older acts, so a better reading of one may still reach a record of an earlier year (finding 10, and the final review's I1 on ASS 11).`}${cited.length - citedInYears === 0 ? '' : ` ${cited.length - citedInYears} of the ${cited.length} shelf-record references ${cited.length - citedInYears === 1 ? 'is' : 'are'} on a record dated outside the era's years: the volumes reprint older acts (finding 10).`}`);
 p(`8. **The ${unclaimedRows.length} unclaimed summa rows are not ${unclaimedRows.length} acts the scanner missed.** Grouped by what the scan did at the row's page (§2.2): ${UNCLAIMED_GROUPS.map((g) => `${unclaimedIn(g).length} ${g}`).join(', ')}. The ${unclaimedIn('a defect on the page').length} the scanner reached and refused with a printed reason (${defectReasonsAtRows.map(([r, n]) => `${r} ${n}`).join(', ')}${defectReasonsAtRows.reduce((a, [, n]) => a + n, 0) === unclaimedIn('a defect on the page').length ? '' : `; these sum to ${defectReasonsAtRows.reduce((a, [, n]) => a + n, 0)}, a page carrying two defects being counted under each`}); the ${unclaimedIn('inside a no-heading span').length} it found the act's closing dateline for and could not walk back to a heading from, so the defect is keyed to the dateline's page and the summa's row to the act's opening page; the ${unclaimedIn('not a page').length} name no act at all, the summa having wrapped the row so that its last token -- the act's year -- is read as its page. Only ${unclaimedIn('never reached').length} are rows the scan never reached, and ${unclaimedRows.filter((r) => r.reading).length} of the ${unclaimedRows.length} are answered by a curated reading (§5.1).`);
 p(`9. **${blindVolumes.length === 0 ? 'Every volume of the era has a papal part its summa can be read for' : `${blindVolumes.length} volume${blindVolumes.length === 1 ? '' : 's'} of the era ${blindVolumes.length === 1 ? 'finds' : 'find'} no papal part in the summa, and there the completeness check is blind`}${blindVolumes.length === 0 ? '' : ` (${blindVolumes.map((v) => `ASS ${v}`).join(', ')}: 0 rows, every act reported as omitted)`}.** The summa is the check and not the source: a volume with no readable papal part still scans and still joins, and the count of what it omits is an artefact of the check rather than a statement about the volume.${offsetVolumes.length === 0 ? '' : ` ${offsetVolumes.map((o) => `ASS ${o.volume} carries the series' one genuine page offset (\`ASS_PAGE_OFFSETS\`: PDF pp. ${o.ranges.map((r) => `${r.from}–${r.to}`).join(', ')}, printing ${o.ranges.map((r) => (r.delta > 0 ? `+${r.delta}` : String(r.delta))).join('/')}), and today ${o.entries.length === 0 ? 'no entry opens inside it' : `${o.entries.length} entr${o.entries.length === 1 ? 'y opens' : 'ies open'} inside it (pp. ${o.entries.join(', ')})`} and ${o.references.length === 0 ? 'no reference cites a page in it' : `${o.references.length} reference${o.references.length === 1 ? '' : 's'} cites a page in it (pp. ${o.references.join(', ')})`}; ${o.unclaimed.length} of its unclaimed rows cite a printed page inside the range (${o.unclaimed.join(', ')}), which is where the offset is visible from the summa's side`).join('. ')}.`}`);
-p(`10. **The volumes reprint acts of earlier years, and the join cites the act at the volume that reprints it.** ${reprinted.length === 0 ? 'No entry of this era is dated earlier than the year before its volume\'s first, so the class does not arise here.' : `${reprinted.length} entr${reprinted.length === 1 ? 'y is' : 'ies are'} dated more than two years before their volume's first year, two years being the gazette's own lag (the median entry of this era is ${medianLag} year${medianLag === 1 ? '' : 's'} older than its volume and ${lags.filter((l) => l === 1 || l === 2).length} stand at one or two) -- ${reprinted.slice(0, 12).map((e) => `${cite(e)}, ${e.date}`).join('; ')}${reprinted.length > 12 ? `, and ${reprinted.length - 12} more (§3.1 and §3.2 carry every date)` : ''} -- and ${reprinted.filter((e) => cited.some((d) => d.acta!.volume === e.volume && d.acta!.page === e.page)).length} of them carr${reprinted.filter((e) => cited.some((d) => d.acta!.volume === e.volume && d.acta!.page === e.page)).length === 1 ? 'ies' : 'y'} a reference today, with the act's own date and the reprinting volume's page.`}${reprinted.length === 0 ? '' : ' That is the practice: a gazette citation claims only where an act is printed, so a reprint is cited at the volume that prints it under the act\'s own date. `ACTA_REPRINTS` is not engaged, governing an act the *Acta* print twice, which a printing earlier than the series itself cannot be -- the ASS begins in 1865. An entry of this class carrying no reference wants a shelf record or a readable date, not a rule.'}`);
-p(`11. **What 2c-iii inherits.** ${leftIn(1, 41).length === 0 ? `All ${joined.length} volumes of the series are joined, and they have written ${seriesRefs} references between them.` : `${leftIn(1, 41).length} volumes of the 41 are still unjoined, and spec §10 splits them by pontificate: **${leftIn(12, 35).length}** of Leo XIII (ASS 12–35, the sampled excepted) and **${leftIn(1, 11).length}** of Pius IX (ASS 1–11, ASS 1 excepted).`} What is left is the reverse gap over the whole series: **${seriesGap.length} of the ${seriesShelf.length} shelf records dated ${seriesFrom}–${seriesTo} carry no reference of either series** -- ${seriesIssuers.map((i) => `\`${i}\` ${seriesGap.filter((d) => d.issuerId === i).length} of ${seriesShelf.filter((d) => d.issuerId === i).length}`).join(', ')}. That is not a scanning residue: it is the difference between what vatican.va shelves and what the gazette printed, and closing any of it means reading the volumes for acts the summa never listed.`);
+p(`10. **The volumes reprint acts of earlier years, and the registry cites the act at the volume that reprints it.** ${reprinted.length === 0 ? 'No entry of this era is dated earlier than the year before its volume\'s first, so the class does not arise here.' : `${reprinted.length} entr${reprinted.length === 1 ? 'y is' : 'ies are'} dated more than two years before their volume's first year, two years being the gazette's own lag (the median entry of this era is ${medianLag} year${medianLag === 1 ? '' : 's'} older than its volume and ${lags.filter((l) => l === 1 || l === 2).length} stand at one or two) -- ${reprinted.slice(0, 12).map((e) => `${cite(e)}, ${e.date}`).join('; ')}${reprinted.length > 12 ? `, and ${reprinted.length - 12} more (§3.1 and §3.2 carry every date)` : ''} -- and ${reprintRefs(reprinted).all} of them carr${reprintRefs(reprinted).all === 1 ? 'ies' : 'y'} a reference today, with the act's own date and the reprinting volume's page: ${reprintRefs(reprinted).shelf} on a shelf record the join matched, ${reprintRefs(reprinted).born} on an ASS-born record the creator made from the entry.`}${reprinted.length === 0 ? '' : ' That is the practice: a gazette citation claims only where an act is printed, so a reprint is cited at the volume that prints it under the act\'s own date. `ACTA_REPRINTS` is not engaged, governing an act the *Acta* print twice, which a printing earlier than the series itself cannot be -- the ASS begins in 1865. An entry of this class carrying no reference wants a shelf record or a readable date, not a rule.'}`);
+p(`11. **What 2c-iii inherits.** ${leftIn(1, 41).length === 0 ? `All ${joined.length} volumes of the series are joined, and the registry carries ${seriesRefs} ASS references in all (${seriesShelfRefs} on shelf records, ${seriesRefs - seriesShelfRefs} on ASS-born documents).` : `${leftIn(1, 41).length} volumes of the 41 are still unjoined, and spec §10 splits them by pontificate: **${leftIn(12, 35).length}** of Leo XIII (ASS 12–35, the sampled excepted) and **${leftIn(1, 11).length}** of Pius IX (ASS 1–11, ASS 1 excepted).`} What is left is the reverse gap over the whole series: **${seriesGap.length} of the ${seriesShelf.length} shelf records dated ${seriesFrom}–${seriesTo} carry no reference of either series** -- ${seriesIssuers.map((i) => `\`${i}\` ${seriesGap.filter((d) => d.issuerId === i).length} of ${seriesShelf.filter((d) => d.issuerId === i).length}`).join(', ')}. That is not a scanning residue: it is the difference between what vatican.va shelves and what the gazette printed, and closing any of it means reading the volumes for acts the summa never listed.`);
 p();
 
 p('## 2. The scan and the summa, per volume (spec §3, §4)');
@@ -383,26 +396,26 @@ for (const u of result.unmatched) {
   p(`| ${cite(e)} | ${md(e.category)} | ${e.date} | *${md(e.opening ?? '')}* | ${u.sameDate.length === 0 ? '—' : u.sameDate.map((c) => `\`${c.id}\``).join(', ')} |`);
 }
 p();
-p('### 3.3 Held, by reason');
+const inRange = (v: number) => v >= from && v <= to;
+for (const l of heldSection('### 3.3 Held, by reason', creation.held)) p(l);
+p(creation.created.length === 0
+  ? `**No documents were created for this range**; each held entry is listed with its reason in §3.3.`
+  : `**${creation.created.length} documents were created** from the entries no shelf record carries (ASS-born documents spec §6); the rest are held, each for the reason above.`);
 p();
-const heldBy = new Map<string, number>();
-for (const h of creation.held) heldBy.set(h.reason, (heldBy.get(h.reason) ?? 0) + 1);
-p('| Reason | Entries |');
-p('|---|---|');
-for (const [r, n] of [...heldBy].sort()) p(`| ${r} | ${n} |`);
-p();
-p(`**${creation.created.length} documents were created**, as the spec intends: the ASS joins, it does not harvest.`);
-p();
+for (const l of createdSection('### 3.4 Created (ASS-born documents)', assBorn(allDocs, inRange), entries)) p(l);
+for (const l of reclassifiedSection('### 3.5 Reclassified (`ASS_BRIEF_FORM`, `GENRE_OVERRIDES`)', allDocs, entries, inRange)) p(l);
 
 p('## 4. The references written');
 p();
-p('| Document | Genre | Date | Reference |');
-p('|---|---|---|---|');
-for (const d of [...cited].sort((a, b) => (a.date < b.date ? -1 : 1))) {
-  p(`| \`${d.id}\` | ${d.genre ?? '—'} | ${d.date} | ASS ${d.acta!.volume} (${d.acta!.year}) ${d.acta!.page} |`);
+p(`All ${refAll.length} documents citing these volumes: ${cited.length} shelf records (matched by the join) and ${refAll.length - cited.length} ASS-born (§3.4, each citing its own entry).`);
+p();
+p('| Document | Source | Genre | Date | Reference |');
+p('|---|---|---|---|---|');
+for (const d of [...refAll].sort((a, b) => (a.date < b.date ? -1 : 1))) {
+  p(`| \`${d.id}\` | ${isActaShelf(d.source?.shelf) ? 'ASS-born' : 'shelf'} | ${d.genre ?? '—'} | ${d.date} | ASS ${d.acta!.volume} (${d.acta!.year}) ${d.acta!.page} |`);
 }
 p();
-p(`By issuer: ${[...new Set(cited.map((d) => d.issuerId))].sort().map((i) => `${i} ${cited.filter((d) => d.issuerId === i).length}`).join(', ')}. By genre: ${[...new Set(cited.map((d) => d.genre ?? 'none'))].sort().map((g) => `${g} ${cited.filter((d) => (d.genre ?? 'none') === g).length}`).join(', ')}.`);
+p(`By issuer (all ${refAll.length}): ${[...new Set(refAll.map((d) => d.issuerId))].sort().map((i) => `${i} ${refAll.filter((d) => d.issuerId === i).length}`).join(', ')}. By genre: ${[...new Set(refAll.map((d) => d.genre ?? 'none'))].sort().map((g) => `${g} ${refAll.filter((d) => (d.genre ?? 'none') === g).length}`).join(', ')}.`);
 p();
 
 p('## 5. Curation (spec §6)');
@@ -426,9 +439,9 @@ else {
 }
 p();
 
-p(`## 6. The shelf of ${firstYear}–${lastYear}: the ceiling, and the reverse gap`);
+p(`## 6. The shelf of ${firstYear}–${lastYear}: the ceiling of the join, and the reverse gap (shelf records only)`);
 p();
-p('### 6.1 What the shelf holds of the era\'s years, and what now cites the volumes');
+p('### 6.1 What the shelf holds of the era\'s years, and what now cites the volumes (shelf records; ASS-born records are §3.4)');
 p();
 p(`| Year | ${shelfIssuers.map((i) => `\`${i}\``).join(' | ')} |`);
 p(`|---|${shelfIssuers.map(() => '---').join('|')}|`);
@@ -440,7 +453,7 @@ for (const y of eraYears) {
 }
 p(`| **total** | ${shelfIssuers.map((i) => `**${shelfOf(i).length}** (${shelfOf(i).filter((d) => citedIds.has(d.id)).length} cited)`).join(' | ')} |`);
 p();
-p(`A year with no record is a year no reading can reach: the join writes a reference on a record that exists, and mints none (spec decision 1). ${shelfInYears.length} records, ${citedInYears} of them cited, against the ${entries.length} entries the scanner read and the ${sum((s) => s.summa.rows.length)} rows the volumes' own summae list.`);
+p(`A year with no shelf record is a year the join has nothing to match; only the creator can mint a record there (§3.4). ${shelfInYears.length} shelf records, ${citedInYears} of them cited, against the ${entries.length} entries the scanner read and the ${sum((s) => s.summa.rows.length)} rows the volumes' own summae list.`);
 p();
 p('### 6.2 Shelf documents with no reference (the reverse gap)');
 p();
@@ -456,6 +469,6 @@ p();
 
 p('## 7. Corpus');
 p();
-p(`Documents: ${allDocs.length}; carrying a reference into ASS ${from}–${to}: ${cited.length}; carrying any ASS reference: ${allDocs.filter((d) => d.acta?.series === 'ASS').length}; shelf documents dated ${firstYear}–${lastYear}: ${docs.filter((d) => d.date >= `${firstYear}-01-01` && d.date <= `${lastYear}-12-31`).length}.`);
+p(`Documents: ${allDocs.length}; carrying a reference into ASS ${from}–${to}: ${refAll.length} (${cited.length} shelf records, ${refAll.length - cited.length} ASS-born); carrying any ASS reference: ${allDocs.filter((d) => d.acta?.series === 'ASS').length} (${docs.filter((d) => d.acta?.series === 'ASS').length} shelf records); shelf documents dated ${firstYear}–${lastYear}: ${docs.filter((d) => d.date >= `${firstYear}-01-01` && d.date <= `${lastYear}-12-31`).length}.`);
 
 console.log(out.join('\n'));

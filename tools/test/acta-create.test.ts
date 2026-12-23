@@ -1,11 +1,19 @@
 import { describe, it, expect } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
-  createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf,
-  CREATED_CATEGORIES, NOT_CREATED,
+  createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
+  assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED,
 } from '../src/acta/create.js';
-import { matchActa } from '../src/acta/match.js';
+import { matchActa, incipitSlug, POPE_ISSUERS } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
-import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES } from '../src/acta/curation.js';
+import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ASS_BRIEF_FORM, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, ASS_READINGS, overrideKey } from '../src/acta/curation.js';
+import { assIncipit } from '../src/acta/ass-incipit.js';
+import { briefEvidence } from '../src/acta/ass-rulings.js';
+import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
+import { resolveIncipitCollisions } from '../src/harvest/collisions.js';
+import { mintId } from '../src/ids.js';
+import { slugify } from '../src/slug.js';
+import type { AssEntry } from '../src/acta/ass.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { DocumentRecord } from '../src/types.js';
 
@@ -470,18 +478,462 @@ describe('createFromActa on the volumes of 1979-2002 and the index PDFs of 2010-
   });
 });
 
-describe('createFromActa on the Acta Sanctae Sedis (ass volumes spec, decision 1)', () => {
-  it('holds every unmatched ASS entry as series-not-created and creates nothing from the ASS', () => {
-    const ass: ActaEntry = { series: 'ASS', volume: 33, year: 1900, page: 286, pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1900-10-20', incipit: null, quoted: false, toponym: null, description: 'de Collegio Clericorum Lusitanorum', raw: '', opening: 'Quod iam diu optabamus, ut Collegium Lusitanum', anchor: 'dateline', evidence: { heading: '', salutation: null, opening: '', dateline: null, header: '', subscription: null } };
-    const result = matchActa([ass], []);
-    const creation = createFromActa(result, []);
-    expect(creation.created).toEqual([]);
-    expect(creation.held).toMatchObject([{ reason: 'series-not-created', entry: { page: 286 } }]);
-    // Held before the class and shelf rules: a same-date shelf record of the class is a match, not a hold.
-    const shelf = doc({ id: 'mag:leo-xiii/quod-iam-diu-1900', issuerId: 'rp:leo-xiii', date: '1900-10-20', incipit: 'Quod iam diu' });
-    const matched = run([ass], [shelf]);
-    expect(matched.created).toEqual([]);
-    expect(matched.held).toEqual([]);
+describe('ASS-born documents (2c-iii spec §6)', () => {
+  const evidence = (over: Partial<AssEntry['evidence']> = {}): AssEntry['evidence'] => ({
+    heading: 'BREVE', salutation: 'PIUS PP. IX', opening: '', dateline: null, header: '', subscription: null, ...over,
+  });
+  const ass = (over: Partial<Omit<AssEntry, 'evidence'>> & { evidence?: Partial<AssEntry['evidence']> }): AssEntry => {
+    const { evidence: ev, ...rest } = over;
+    return {
+      series: 'ASS', volume: 8, year: 1874, page: 100, pope: 'Pius IX', category: 'BREVE', date: '1874-05-12',
+      incipit: null, quoted: false, toponym: null, description: 'Breve quo indulgentiae conceduntur', raw: '',
+      opening: 'Cum sicut accepimus in ecclesia', anchor: 'dateline', ...rest, evidence: evidence(ev),
+    };
+  };
+
+  it('creates a Pius IX brief with no shelf behind it: no shelf gate, though his page is flat (shelves: [])', () => {
+    const r = run([ass({})], []);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record)).toEqual([{
+      id: 'mag:pius-ix/cum-sicut-1874',
+      title: 'Breve quo indulgentiae conceduntur',
+      idStatus: 'minted',
+      genre: 'apostolic-letter',
+      issuerId: 'rp:pius-ix',
+      issuerType: 'pope',
+      date: '1874-05-12',
+      source: { url: 'https://www.vatican.va/archive/ass/documents/ASS-08-1874-75-ocr.pdf', shelf: 'ass/1874', retrieved: '2026-09-12' },
+      incipit: 'Cum sicut',
+      characteristics: ['in-forma-brevis'],
+      sourceGenreLabel: 'Brevia',
+      acta: { series: 'ASS', volume: 8, year: 1874, page: 100 },
+    }]);
+  });
+
+  it('mints Pius X\'s brief *Christiani nominis* of 22 January 1908 from the first two words of its opening', () => {
+    const r = run([ass({
+      volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-01-22',
+      opening: 'Christiani nominis dum nullo quidem tempore acerrimi desunt', evidence: { salutation: 'PIUS PP. X' },
+    })], []);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-x/christiani-nominis-1908']);
+    expect(r.created[0]!.record.source!.shelf).toBe('ass/1908');
+  });
+
+  it('holds an entry whose opening starts with the incipit of a record of another genre, on another date of the pontificate', () => {
+    const shelf = doc({ id: 'mag:leo-xiii/quod-iam-diu-1899', issuerId: 'rp:leo-xiii', genre: 'encyclical', date: '1899-05-01', incipit: 'Quod iam diu' });
+    const e = ass({ volume: 33, year: 1900, page: 286, pope: 'Leo XIII', category: 'LITTERAE APOSTOLICAE', date: '1900-10-20', opening: 'Quod iam diu optabamus, ut Collegium Lusitanum' });
+    const r = run([e], [shelf]);
+    expect(r.created).toEqual([]);
+    expect(r.held).toMatchObject([{ reason: 'same-incipit-elsewhere', candidates: [{ id: 'mag:leo-xiii/quod-iam-diu-1899' }] }]);
+    // A word-boundary prefix only: `quod-iam-d` is no incipit of `quod-iam-diu-…`.
+    expect(run([e], [{ ...shelf, incipit: 'Quod iam d' }]).created).toHaveLength(1);
+  });
+
+  it('holds an entry beside a same-date record of any genre that prints no incipit (possible identity across genres)', () => {
+    const shelf = doc({ id: 'mag:leo-xiii/letter-1900-10-20', idStatus: 'provisional', issuerId: 'rp:leo-xiii', genre: 'letter', date: '1900-10-20' });
+    const r = run([ass({ volume: 33, year: 1900, page: 286, pope: 'Leo XIII', date: '1900-10-20', opening: 'Quod iam diu optabamus' })], [shelf]);
+    expect(r.held.map((h) => h.reason)).toEqual(['possible-identity']);
+  });
+
+  it('holds an entry beside a same-date registered record of the pope whatever its incipit or genre (fix round 1: one act printed in two languages)', () => {
+    // ASS 23 (1890) 193 prints *Dall'alto dell'Apostolico Seggio* and 206 its Latin text, *Ab Apostolici Solii*, both of 15 October 1890.
+    // Since Task 9b an ACTA_REPRINTS row keys the real p. 206 (a reprint, below), so the rule is shown at a page no table names.
+    const shelf = doc({ id: 'mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890', issuerId: 'rp:leo-xiii', genre: 'encyclical', date: '1890-10-15', incipit: "Dall'alto dell'Apostolico Seggio" });
+    const italian = ass({ volume: 23, year: 1890, page: 193, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: "Dall'alto dell'Apostolico Seggio, ove la Provvidenza" });
+    const latin = ass({ volume: 23, year: 1890, page: 207, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: 'Ab apostolici Solii celsitudine, ubi Nos ad prospiciendum' });
+    const r = run([italian, latin], [shelf]);
+    expect(r.created).toEqual([]);
+    expect(r.held).toMatchObject([{ reason: 'possible-identity', entry: { page: 207 }, candidates: [{ id: 'mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890' }] }]);
+    // The real p. 206 is the later printing of the act (ACTA_REPRINTS 'ASS:23:206', citation of record ASS:23:193).
+    expect(run([italian, { ...latin, page: 206 }], [shelf]).held.map((h) => h.reason)).toEqual(['reprint']);
+    // A same-date record of another genre with another incipit holds it just the same.
+    expect(run([latin], [{ ...shelf, genre: 'letter', incipit: 'Quod auctoritate' }]).held.map((h) => h.reason)).toEqual(['possible-identity']);
+  });
+
+  it('lets an ASS_DISTINCT row, quoting two acts, create an entry beside a same-date record', () => {
+    // A record of another class, so the join does not match the entry to it.
+    const shelf = doc({ id: 'mag:leo-xiii/quod-auctoritate-1890', issuerId: 'rp:leo-xiii', genre: 'letter', date: '1890-10-15', incipit: 'Quod auctoritate' });
+    const latin = ass({ volume: 23, year: 1890, page: 207, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: 'Ab apostolici Solii celsitudine' });
+    expect(run([latin], [shelf]).held.map((h) => h.reason)).toEqual(['possible-identity']);
+    const table = { 'ASS:23:207': { distinctFrom: ['mag:leo-xiii/quod-auctoritate-1890'], evidence: 'synthetic' } };
+    expect(createFromActa(matchActa([latin], [shelf]), [shelf], '2026-09-12', table).created.map((c) => c.record.id)).toEqual(['mag:leo-xiii/ab-apostolici-1890']);
+  });
+
+  it('holds an entry whose date falls outside the pontifical year its own dateline names (date-suspect; ASS 4 (1868) 675)', () => {
+    const e = ass({
+      volume: 4, year: 1868, page: 675, date: '1859-06-11', opening: 'Iam alias ab hac Sancta Sede indulgentias plenarias',
+      evidence: { dateline: 'um. Datum Romae apud S. Petrum sub annulo Piscatoris die xi. Iunii MDCCCLIX. Pontificatus Nostri anno vicesimo tertio. »' },
+    });
+    const r = run([e], []);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => h.reason)).toEqual(['date-suspect']);
+    // The same dateline dated within the 23rd year (16 June 1868 to 21 June 1869) is created.
+    expect(run([{ ...e, date: '1869-06-11' }], []).created.map((c) => c.record.id)).toEqual(['mag:pius-ix/iam-alias-1869']);
+  });
+
+  it('reads the pontifical year as the datelines spell it, and admits either the election or the coronation as its start', () => {
+    expect(pontificalYear('Pontificatus Nostri anno vicesimo tertio. »')).toBe(23);
+    expect(pontificalYear('Pontificatus Nostri anno decimo» septimo.')).toBe(17);
+    expect(pontificalYear('Pontificatus Nostri Anno Decimoctavo.')).toBe(18);
+    expect(pontificalYear('Pontificatus Nostri vicesimoctavo.')).toBe(28);
+    expect(pontificalYear('pontificatus Nostri sextodecimo.')).toBe(16);
+    expect(pontificalYear('Pontificatus Nostri xvi.')).toBe(16);
+    expect(pontificalYear('Pontificatus Nostri An. XXIII. »')).toBe(23);
+    expect(pontificalYear('Pontificatus nostri anno decimoséptimo.')).toBe(17);
+    expect(pontificalYear('Pontificatus Nostri anni vicesimoquinto.')).toBe(25);
+    expect(pontificalYear('Dato a Roma presso S. Pietro, il 28 Luglio 1906, anno terzo del Nostro Pontificato.')).toBeNull();
+    // Leo XIII: 24 February 1880 is *anno tertio* (from the election), 1 March 1898 *anno vigesimo* (from the coronation).
+    const third = pontificalYearRange('rp:leo-xiii', 3)!;
+    expect('1880-02-24' >= third.from && '1880-02-24' < third.before).toBe(true);
+    const twentieth = pontificalYearRange('rp:leo-xiii', 20)!;
+    expect('1898-03-01' >= twentieth.from && '1898-03-01' < twentieth.before).toBe(true);
+  });
+
+  it('holds an ASS entry whose slug and year an AAS-born record of the same run takes, so the collision pass re-mints neither', () => {
+    const aas = entry({ pope: 'Pius X', category: 'LITTERAE APOSTOLICAE', incipit: 'Christiani nominis', date: '1908-11-30', year: 1909, volume: 1, page: 9 });
+    const e = ass({ volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-01-22', opening: 'Christiani nominis dum nullo quidem tempore' });
+    const r = run([aas, e], []);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-x/christiani-nominis-1908']);
+    expect(r.created[0]!.entry.series).toBe('AAS');
+    expect(r.held).toMatchObject([{ reason: 'id-collision', entry: { series: 'ASS', page: 5 } }]);
+  });
+
+  it('keeps the AAS-born record when the rejected ASS candidate shares its exact date', () => {
+    const aas = entry({ pope: 'Pius X', category: 'LITTERAE APOSTOLICAE', incipit: 'Christiani nominis', date: '1908-11-30', year: 1909, volume: 1, page: 9 });
+    const e = ass({ volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-11-30', opening: 'Christiani nominis dum nullo quidem tempore' });
+    const r = run([aas, e], []);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-x/christiani-nominis-1908']);
+    expect(r.created[0]!.entry.series).toBe('AAS');
+    expect(r.held).toMatchObject([{ reason: 'id-collision', entry: { series: 'ASS', page: 5 } }]);
+    expect(r.held).toHaveLength(1);
+  });
+
+  it('creates two entries of one year with one slug, and the collision pass gives both the full-date form', () => {
+    const r = run([
+      ass({ volume: 35, year: 1902, page: 39, pope: 'Leo XIII', date: '1902-06-10', opening: 'Oblatis Nobis precibus annuentes a dilecto filio Petro' }),
+      ass({ volume: 35, year: 1902, page: 40, pope: 'Leo XIII', date: '1902-06-17', opening: 'Oblatis Nobis precibus annuentes a dilecto filio Paulo' }),
+    ], []);
+    expect(r.held).toEqual([]);
+    const records = r.created.map((c) => c.record);
+    resolveIncipitCollisions(records);
+    expect(records.map((d) => d.id)).toEqual(['mag:leo-xiii/oblatis-nobis-1902-06-10', 'mag:leo-xiii/oblatis-nobis-1902-06-17']);
+  });
+
+  it('holds, rather than re-mints a shelf id, an entry whose slug and year an existing record of the issuer carries', () => {
+    // A shelf record with no incipit whose minted id comes from its title (the collision pass keys on `incipit ?? title`).
+    const shelf = doc({ id: 'mag:leo-xiii/oblatis-nobis-1902', title: 'Oblatis Nobis', issuerId: 'rp:leo-xiii', genre: 'letter', date: '1902-01-15' });
+    const r = run([ass({ volume: 35, year: 1902, page: 39, pope: 'Leo XIII', date: '1902-06-10', opening: 'Oblatis Nobis precibus' })], [shelf]);
+    expect(r.created).toEqual([]);
+    expect(r.held).toMatchObject([{ reason: 'id-collision', candidates: [{ id: 'mag:leo-xiii/oblatis-nobis-1902' }] }]);
+  });
+
+  it('makes a LITTERAE entry with brief evidence (#66 ruling 1, nomine) an apostolic letter in forma brevis', () => {
+    const e = ass({ category: 'LITTERAE', description: 'Litterae nomine Pii Papae IX missae', evidence: { heading: 'LITTERAE NOMINE PII PAPAE IX MISSAE' } });
+    expect(briefEvidence(e)).toBe('nomine');
+    const d = run([e], []).created[0]!.record;
+    expect(d.genre).toBe('apostolic-letter');
+    expect(d.characteristics).toEqual(['in-forma-brevis']);
+    expect(d.sourceGenreLabel).toBe('Epistulae');
+    // Without the evidence the heading's class stands.
+    expect(run([ass({ category: 'LITTERAE' })], []).created[0]!.record.genre).toBe('letter');
+  });
+
+  it('still holds a conciliar constitution as series-not-created, and never creates an allocution', () => {
+    const r = run([
+      ass({ category: 'CONSTITUTIO DOGMATICA', date: '1870-04-24', volume: 5, year: 1869, opening: 'Dei Filius et generis humani' }),
+      ass({ category: 'ALLOCUTIO', date: '1874-05-13', page: 101, opening: 'Multiplices inter machinationes artesque' }),
+    ], []);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => h.reason)).toEqual(['series-not-created']);
+    // An allocution's category is not harvested (categories.ts): the join passes it over, so
+    // the creator never sees it; were it to, the category gate holds it.
+    const allocution = ass({ category: 'ALLOCUTIO', date: '1874-05-13', page: 101, opening: 'Multiplices inter machinationes artesque' });
+    const forced = createFromActa({ ...matchActa([], []), unmatched: [{ entry: allocution, sameDate: [], nearMisses: [] }] }, [], '2026-09-12');
+    expect(forced.created).toEqual([]);
+    expect(forced.held.map((h) => h.reason)).toEqual(['not-created-category']);
+  });
+
+  it('holds an entry whose incipit fails the sanity guard as incipit-suspect, and creates nothing from it', () => {
+    const r = run([ass({ opening: 'Die 12 Maii 1867' }), ass({ page: 101, opening: 'te num quae' })], []);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => h.reason)).toEqual(['incipit-suspect', 'incipit-suspect']);
+  });
+
+  describe('the incipit sanity guard (Task 7 ruling), on every flagged entry of the Task 7 measurement but the allocutions', () => {
+    // [key, opening as the fixture reads it, held?]
+    const flagged: [string, string, boolean][] = [
+      ['ASS:3:322', 'Die 12 Iulii', true],
+      ['ASS:11:274', '27 augusti 1878', true],
+      ['ASS:11:420', '1 num quae', true],
+      ['ASS:26:449', 'Die 29 Iunii', true],
+      ['ASS:34:321', 'Die 20 Maii', true],
+      ['ASS:21:65', 'RJRA.3Vr EE', true],
+      ['ASS:26:129', 'Constanti H ungarorum', true],
+      ['ASS:24:641', 'FLORIAN CARD. LANGÉNIEUX', true],
+      ['ASS:3:380', 'u Apostolici muneris', true],
+      ['ASS:5:121', 'te num tibi', true],
+      ['ASS:13:337', 'commissum quo fungimur', true],
+      ['ASS:13:529', 'dictionem Gratulamur tibi', true],
+      ['ASS:39:3', 'PIUS PP. X', true],
+      // The guard reads the shape, not the Latin: the address line passes it, and a curated hold
+      // (ASS_INCIPIT_HOLDS) stops it. The other three are matched to their shelf records
+      // (mag:leo-xiii/libet-quidem-1897, mag:pius-x/aere-nefariumque-1905, mag:pius-x/hagnae-virginis-1908)
+      // and never reach the creator.
+      ['ASS:11:99', 'Ad Emum Card. MONACO LA VALLETTA', false],
+      ['ASS:30:10', 'Libet qaidem affari te his litteris', false],
+      ['ASS:41:66', 'Hagnae virginis Aedem', false],
+      ['ASS:40:662', 'Aere nefariumque bellum', false],
+      // Correct incipits the measurement flagged: a date phrase in words, a word set in capitals, the vocatives.
+      ['ASS:29:636', 'Die trigesimo proximi mensis Maii', false],
+      ['ASS:20:593', 'LIBERTAS praestantissimum naturae donum', false],
+      ['ASS:3:197', 'Levate Venerabiles Fratres', false],
+      ['ASS:6:337', 'Saepe Venerabiles Fratres', false],
+      ['ASS:33:198', 'Venerabilis Frater', false],
+      ['ASS:38:140', 'Dilectus filius Bonaventura Marrani', false],
+    ];
+    for (const [key, opening, suspect] of flagged) {
+      it(`${key} «${opening}» is ${suspect ? 'held' : 'passed'}`, () => {
+        const inc = assIncipit({ series: 'ASS', volume: 1, page: 1, opening }, {});
+        expect(inc === null ? null : assIncipitSuspect(inc.incipit, opening) !== null).toBe(suspect);
+      });
+    }
+    it('allows the one-letter prepositions a and e (mag:pius-x/quas-e-1903, mag:pius-x/opus-a-catechismis-1903), and no other lone letter', () => {
+      expect(assIncipitSuspect('Quas e', 'Quas e Mexicana')).toBeNull();
+      expect(assIncipitSuspect('Opus a', 'Opus a catechismis')).toBeNull();
+      expect(assIncipitSuspect('S Alphonsus', 'S. Alphonsus Maria')).not.toBeNull();
+      expect(assIncipitSuspect('Constanti H', 'Constanti H unga')).not.toBeNull();
+      expect(assIncipitSuspect('A Noi', 'A Noi')).not.toBeNull();
+    });
+    it('passes a vernacular opening as a Latin one (mag:leo-xiii/il-divisamento-1893, mag:pius-x/le-moment-1908)', () => {
+      expect(assIncipitSuspect('Il divisamento', 'Il divisamento di celebrare')).toBeNull();
+      expect(assIncipitSuspect("Le moment", 'Le moment est venu')).toBeNull();
+      expect(assIncipitSuspect("Nous n'avons", "Nous n'avons pas")).toBeNull();
+    });
+    it('ASS_INCIPIT_HOLDS is empty: Task 9b replaced its two rows (ASS:2:181, ASS:11:99) by readings of the store', () => {
+      expect(ASS_INCIPIT_HOLDS).toEqual({});
+      for (const key of ['ASS:2:181', 'ASS:11:99']) expect(key in ASS_READINGS, key).toBe(true);
+    });
+  });
+});
+
+describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', () => {
+  const everything = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+    .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
+  const born = everything.filter((d) => isAssShelf(d.source?.shelf));
+  const shelf = everything.filter((d) => !isActaShelf(d.source?.shelf));
+  const { parsed } = loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind === 'ass'));
+  const entries = new Map([...parsed.values()].flatMap((p) => p.entries).map((e) => [overrideKey(e), e as AssEntry]));
+  const entryOf = (d: DocumentRecord) => entries.get(overrideKey(d.acta!))!;
+
+  // The ids below are PERMANENT. tools/fixtures/acta/ass-born-ids.json lists every ASS-born
+  // record of data/documents with its ASS reference. The harvest re-derives these records on
+  // every run, so a later shelf, reading or curation change could silently drop one; this
+  // test is the tripwire. REGENERATE THE FIXTURE ONLY BY HAND, and only to ADD ids a reviewed
+  // change created: a pinned id that disappears (or moves) is a permanent-id regression, never
+  // to be "fixed" by editing the fixture without the owner's ruling.
+  it('every pinned ASS-born id is still in data/ with its ASS reference, and every ASS-born record is pinned', () => {
+    const pinned = JSON.parse(readFileSync('tools/fixtures/acta/ass-born-ids.json', 'utf8')) as Array<{ id: string; acta: { volume: number; year: number; page: number } }>;
+    const ids = pinned.map((p) => p.id);
+    expect(ids, 'the fixture is sorted and has no duplicate').toEqual([...new Set(ids)].sort());
+    const byId = new Map(everything.map((d) => [d.id, d]));
+    for (const p of pinned) {
+      const d = byId.get(p.id);
+      expect(d, `${p.id} left data/ (a permanent-id regression)`).toBeDefined();
+      expect(d!.acta, p.id).toMatchObject({ series: 'ASS', ...p.acta });
+      expect(isAssShelf(d!.source?.shelf), `${p.id} is no longer ASS-born`).toBe(true);
+    }
+    const pinnedIds = new Set(ids);
+    expect(born.map((d) => d.id).filter((id) => !pinnedIds.has(id)), 'ASS-born records not yet pinned (add them by hand, with the review that minted them)').toEqual([]);
+  });
+
+  // The guard reads an entry's incipit only as a PREFIX of a record's opening. The other
+  // direction (the entry's two words as the start of a record's LONGER incipit, same issuer)
+  // is not guarded, so these pairs are pinned with the verdict read in the store: all distinct
+  // acts, of other dates. A new pair fails here until someone reads it and adds it. The
+  // run-on rule (owner ruling 2026-12-23, AAS precedent) took four of the seven read pairs out:
+  // *quae-in*, *opus-a* and *quae-de* now take their third word, which the longer incipits do not share.
+  it('the ASS-born incipits that begin a longer incipit of the same issuer are the three read pairs, all distinct acts', () => {
+    const slug = (id: string) => id.split('/')[1]!.replace(/-\d{4}(-\d\d-\d\d)?$/, '');
+    const pairs: string[] = [];
+    for (const d of born) {
+      for (const r of everything) {
+        if (r.id !== d.id && r.issuerId === d.issuerId && slug(r.id).startsWith(`${slug(d.id)}-`)) pairs.push(`${d.id} ~ ${r.id}`);
+      }
+    }
+    expect(pairs.sort()).toEqual([
+      'mag:leo-xiii/cum-multa-1885 ~ mag:leo-xiii/cum-multa-sint-1882',
+      'mag:pius-x/in-hac-1907 ~ mag:pius-x/in-hac-beatissimi-petri-1910',
+      'mag:pius-x/per-similes-1906 ~ mag:pius-x/per-similes-litteras-1913',
+    ]);
+    // The verdict, distinct: no pair shares a date.
+    for (const p of pairs) {
+      const [a, b] = p.split(' ~ ').map((id) => everything.find((d) => d.id === id)!);
+      expect(a!.date, p).not.toBe(b!.date);
+    }
+  });
+
+  it('the registry carries ASS-born documents, each with its entry', () => {
+    expect(born.length).toBeGreaterThan(0);
+    for (const d of born) {
+      expect(d.acta?.series, d.id).toBe('ASS');
+      expect(entryOf(d), d.id).toBeDefined();
+      expect(d.source!.shelf, d.id).toBe(`ass/${d.acta!.year}`);
+    }
+  });
+
+  it('every minted slug is slugify of assIncipit(entry), curated only where ASS_INCIPITS names it', () => {
+    for (const d of born) {
+      const e = entryOf(d);
+      const inc = assIncipit(e);
+      if (d.idStatus === 'provisional') { expect(inc, d.id).toBeNull(); continue; }
+      expect(inc, d.id).not.toBeNull();
+      expect(inc!.curated, d.id).toBe(overrideKey(e) in ASS_INCIPITS);
+      expect(d.incipit, d.id).toBe(inc!.incipit);
+      expect([mintId(d.issuerId, inc!.incipit, d.date), mintId(d.issuerId, inc!.incipit, d.date, { fullDate: true })], d.id).toContain(d.id);
+    }
+  });
+
+  it('no shelf record of the same issuer and date carries an incipit that prefixes an ASS-born document\'s opening (a future shelf joins, never mints)', () => {
+    for (const d of born) {
+      const os = slugify(entryOf(d).opening);
+      const twins = shelf.filter((s) => s.issuerId === d.issuerId && s.date === d.date && s.incipit !== undefined)
+        .filter((s) => { const ss = incipitSlug(s.incipit!); return ss !== '' && (os === ss || os.startsWith(`${ss}-`)); });
+      expect(twins.map((s) => s.id), d.id).toEqual([]);
+      expect(shelf.some((s) => s.id === d.id), d.id).toBe(false);
+    }
+  });
+
+  it('no ASS-born document derives from an entry the join matched (ASS 20 (1887) 419\'s curated reading among them)', () => {
+    const cited = new Set(everything.filter((d) => !isAssShelf(d.source?.shelf) && d.acta?.series === 'ASS').map((d) => overrideKey(d.acta!)));
+    for (const d of born) expect(cited.has(overrideKey(d.acta!)), d.id).toBe(false);
+    expect(cited.has('ASS:20:419')).toBe(true);
+  });
+
+  it('creates no document for *Ab Apostolici Solii* (ASS 23 (1890) 206), the Latin text of mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890', () => {
+    expect(born.filter((d) => overrideKey(d.acta!) === 'ASS:23:206' || d.id === 'mag:leo-xiii/ab-apostolici-1890')).toEqual([]);
+  });
+
+  it('creates no ASS-born document on a date a registered record of the pope bears, unless ASS_DISTINCT quotes two acts', () => {
+    for (const d of born) {
+      const twins = shelf.filter((s) => s.issuerId === d.issuerId && s.date === d.date && !(ASS_DISTINCT[overrideKey(d.acta!)]?.distinctFrom ?? []).includes(s.id));
+      expect(twins.map((s) => s.id), d.id).toEqual([]);
+    }
+  });
+
+  it('creates no document for *Militans Iesu* (ASS 13 (1881) 385): it joins mag:leo-xiii/militans-iesu-1881 or is held', () => {
+    expect(born.filter((d) => overrideKey(d.acta!) === 'ASS:13:385')).toEqual([]);
+  });
+
+  it('every ASS_INCIPIT_HOLDS row quotes the opening its entry carries, and its entry is neither ASS-born nor matched (a row the creator never reads is stale)', () => {
+    const matched = new Set(everything.filter((d) => !isAssShelf(d.source?.shelf) && d.acta?.series === 'ASS').map((d) => overrideKey(d.acta!)));
+    for (const [key, row] of Object.entries(ASS_INCIPIT_HOLDS)) {
+      expect(matched.has(key), key).toBe(false);
+      const e = entries.get(key);
+      expect(e, key).toBeDefined();
+      expect(e!.opening.startsWith(row.opening) || row.opening.startsWith(e!.opening), key).toBe(true);
+      expect(born.some((d) => overrideKey(d.acta!) === key), key).toBe(false);
+    }
+  });
+
+  it('creates no ASS-born document dated outside the pontifical year its dateline names; ASS 4 (1868) 675 is held', () => {
+    for (const d of born) {
+      const dl = entryOf(d).evidence.dateline;
+      const y = dl === null ? null : pontificalYear(dl);
+      const rg = y === null ? null : pontificalYearRange(d.issuerId, y);
+      if (rg !== null) expect(d.date >= rg.from && d.date < rg.before, `${d.id} ${d.date} vs year ${y}`).toBe(true);
+    }
+    expect(born.filter((d) => overrideKey(d.acta!) === 'ASS:4:675')).toEqual([]);
+  });
+
+  it('pins the ASS-born documents whose dateline closes on a quotation mark: whole acts the early volumes print in guillemets, each under its own heading and salutation', () => {
+    expect(born.filter((d) => quotedDateline(entryOf(d).evidence.dateline)).map((d) => overrideKey(d.acta!)).sort())
+      .toEqual(['ASS:3:157', 'ASS:3:322', 'ASS:4:118', 'ASS:4:443', 'ASS:6:324', 'ASS:6:481', 'ASS:6:65']);
+    // ASS:3:322 (Task 9b, *Universi Dominici gregis*, 12 June 1866): the same typography -- the volume
+    // reprints the brief, every line in guillemets, under 'LITTERAE APOSTOLICAE.' and 'PIUS PP. IX.'.
+  });
+
+  it('pins the ASS-born documents that share an issuer and a date (each pair read as two acts, Task 9 review)', () => {
+    const by = new Map<string, string[]>();
+    for (const d of born) by.set(`${d.issuerId}|${d.date}`, [...(by.get(`${d.issuerId}|${d.date}`) ?? []), d.id]);
+    expect([...by.values()].filter((g) => g.length > 1).map((g) => g.sort().join(' + ')).sort()).toEqual([
+      'mag:leo-xiii/admotae-nobis-1903 + mag:leo-xiii/cum-sicut-1903-02-16',
+      'mag:leo-xiii/oblatis-nobis-1902-03-13 + mag:leo-xiii/supplices-ad-nos-1902',
+      'mag:pius-ix/ad-augendam-1866 + mag:pius-ix/quamvis-urbs-1866',
+      'mag:pius-ix/inclytum-patriarcham-1871 + mag:pius-ix/qui-ecclesiae-1871',
+      'mag:pius-x/de-fortissimis-1904 + mag:pius-x/euge-serve-1904',
+      'mag:pius-x/piam-archisodalitatem-1903 + mag:pius-x/valde-gratum-1903',
+    ]);
+  });
+
+  it('creates ASS 8 (1874) 622 and 623 as apostolic letters in forma brevis (#66)', () => {
+    for (const key of ['ASS:8:622', 'ASS:8:623']) {
+      const d = born.find((x) => overrideKey(x.acta!) === key);
+      expect(d, key).toBeDefined();
+      expect(d!.genre, key).toBe('apostolic-letter');
+      expect(d!.characteristics, key).toEqual(['in-forma-brevis']);
+    }
+  });
+});
+
+describe('Task 9b: the curated rows that release the held ASS acts', () => {
+  const everything = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+    .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
+  const shelf = everything.filter((d) => !isActaShelf(d.source?.shelf));
+  const byId = new Map(everything.map((d) => [d.id, d]));
+  /** The readings Task 9b added, and the rows it gave a `dateline` (ring prose read in the store). */
+  const ADDED = ['ASS:3:322', 'ASS:3:380', 'ASS:5:121', 'ASS:11:99', 'ASS:13:337', 'ASS:13:529', 'ASS:21:65', 'ASS:26:129', 'ASS:26:439', 'ASS:26:449'];
+  const DATED = ['ASS:1:578', 'ASS:1:744', 'ASS:2:181', 'ASS:8:375', 'ASS:9:513', 'ASS:9:515', 'ASS:11:289', 'ASS:12:636', 'ASS:13:565',
+    'ASS:15:49', 'ASS:15:54', 'ASS:15:449', 'ASS:25:8', 'ASS:27:58', 'ASS:27:75', 'ASS:29:753', 'ASS:30:282', 'ASS:35:659', 'ASS:35:661',
+    'ASS:37:634', 'ASS:38:133', 'ASS:40:195', 'ASS:40:203', 'ASS:40:325'];
+
+  it('pins the rows: 10 readings added, 24 datelines filled, 6 ASS_DISTINCT, 4 overrides, 1 reprint, 1 brief form', () => {
+    for (const k of [...ADDED, ...DATED]) expect(ASS_READINGS[k], k).toBeDefined();
+    expect(Object.keys(ASS_READINGS)).toHaveLength(102);
+    expect(Object.keys(ASS_DISTINCT).sort()).toEqual(['ASS:36:349', 'ASS:36:578', 'ASS:37:16', 'ASS:39:531', 'ASS:40:193', 'ASS:40:195']);
+    for (const k of ['ASS:24:203', 'ASS:26:129', 'ASS:26:449', 'ASS:36:10']) expect(ACTA_MATCH_OVERRIDES[k], k).toBeDefined();
+    expect(ACTA_REPRINTS['ASS:23:206']).toMatchObject({ kind: 'reissue', citationOf: 'ASS:23:193' });
+    expect(ASS_BRIEF_FORM['ASS:26:449']).toMatchObject({ documentId: 'mag:leo-xiii/illud-est-1894', was: 'letter' });
+  });
+
+  it('every reading Task 9b added or dated states its PDF page and the act\'s own dateline, quoted in its evidence', () => {
+    for (const k of [...ADDED, ...DATED]) {
+      const r = ASS_READINGS[k]!;
+      expect(Number.isInteger(r.pdfPage) && r.pdfPage > 0, k).toBe(true);
+      expect(r.dateline, k).toBeDefined();
+      expect(r.dateline!.length, k).toBeGreaterThan(10);
+    }
+  });
+
+  it('every ASS_DISTINCT row names registered records of the entry\'s own issuer and date, and the entry is created or held, never joined, beside them', () => {
+    const { parsed } = loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind === 'ass'));
+    const entries = new Map([...parsed.values()].flatMap((p) => p.entries).map((e) => [overrideKey(e), e]));
+    for (const [key, row] of Object.entries(ASS_DISTINCT)) {
+      const e = entries.get(key);
+      expect(e, key).toBeDefined();
+      expect(row.distinctFrom.length, key).toBeGreaterThan(0);
+      // created (an ASS-born record cites it) or held (none does, e.g. ASS:39:531, same-incipit-elsewhere): never joined to a shelf record
+      expect(shelf.some((x) => x.acta !== undefined && overrideKey(x.acta) === key), key).toBe(false);
+      for (const id of row.distinctFrom) {
+        const d = shelf.find((x) => x.id === id);
+        expect(d, `${key} ${id}`).toBeDefined();
+        expect(d!.issuerId, `${key} ${id}`).toBe(POPE_ISSUERS[e!.pope]);
+        expect(d!.date, `${key} ${id}`).toBe(e!.date);
+      }
+    }
+  });
+
+  it('mints the fourteen acts the rows release, and joins the four the shelf holds', () => {
+    for (const id of ['mag:pius-ix/existit-ut-1866', 'mag:pius-ix/universi-dominici-1866', 'mag:pius-ix/apostolici-nostri-1868', 'mag:pius-ix/per-ephemerides-1869',
+      'mag:leo-xiii/in-mezzo-1878', 'mag:leo-xiii/apostolatus-officium-1880', 'mag:leo-xiii/gratulamur-vobis-1880', 'mag:leo-xiii/quod-singulari-1888',
+      'mag:leo-xiii/communis-gratulationis-1894', 'mag:pius-x/pietate-nos-1903', 'mag:pius-x/fra-le-tante-1904', 'mag:pius-x/benigne-annuentes-1904',
+      'mag:pius-x/quod-ioannes-1906', 'mag:pius-x/ut-te-1907']) {
+      expect(isAssShelf(byId.get(id)?.source?.shelf), id).toBe(true);
+    }
+    for (const [id, key] of [['mag:leo-xiii/pastoralis-officii-1891', 'ASS:24:203'], ['mag:leo-xiii/constanti-hungarorum-1893', 'ASS:26:129'],
+      ['mag:leo-xiii/illud-est-1894', 'ASS:26:449'], ['mag:leo-xiii/praestans-fidei-1903', 'ASS:36:10']] as const) {
+      expect(overrideKey(byId.get(id)!.acta!), id).toBe(key);
+    }
+    expect(byId.get('mag:leo-xiii/illud-est-1894')).toMatchObject({ genre: 'apostolic-letter', characteristics: ['in-forma-brevis'] });
   });
 });
 
@@ -533,7 +985,24 @@ describe('helpers', () => {
     expect(titleContainsIncipit('Fondi pensionistici', 'Fondo Pensioni')).toBe(false);
   });
 
-  it('isActaShelf recognises the aas/{year} form only', () => {
+  it('ass/ shelves: isActaShelf covers both series, isAssShelf only ASS', () => {
+    expect(assShelf(1900)).toBe('ass/1900');
+    expect(isActaShelf('ass/1900')).toBe(true);
+    expect(isAssShelf('ass/1900')).toBe(true);
+    expect(isAssShelf('aas/1923')).toBe(false);
+    expect(isAssShelf(null)).toBe(false);
+  });
+
+  it('no tool tests a literal aas/ or ass/ shelf prefix outside create.ts (a join must use isActaShelf)', () => {
+    const files = [
+      ...readdirSync('tools').filter((f) => f.endsWith('.ts')).map((f) => `tools/${f}`),
+      ...readdirSync('tools/src', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).map((f) => `tools/src/${f}`),
+    ].filter((f) => f !== 'tools/src/acta/create.ts');
+    const offenders = files.filter((f) => /startsWith\(\s*['"`]a[as]s\//.test(readFileSync(f, 'utf8')));
+    expect(offenders).toEqual([]);
+  });
+
+  it('isActaShelf recognises the aas/{year} form and the ass/{year} form', () => {
     expect(isActaShelf('aas/2023')).toBe(true);
     expect(isActaShelf('apost_letters')).toBe(false);
     expect(isActaShelf(null)).toBe(false);

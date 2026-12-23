@@ -16,6 +16,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, applyCuratedReferences, citeRef, loadActaIndexes } from './src/acta/join.js';
 import { matchActa, POPE_ISSUERS, type ActaCandidate, type ActaUnmatched } from './src/acta/match.js';
 import { createFromActa, isActaShelf } from './src/acta/create.js';
+import { assBorn, createdSection, heldSection, reclassifiedSection } from './src/acta/ass-born-report.js';
 import { categoryForHeading } from './src/acta/categories.js';
 import { ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_READINGS, ASS_PAGE_OFFSETS } from './src/acta/curation.js';
 import type { AssScan, AssEntry } from './src/acta/ass.js';
@@ -202,7 +203,7 @@ const eraDocs = docs.filter((d) => d.date >= '1865-01-01' && d.date <= '1908-12-
  * phase 2c-ii-b's five volumes of Pius X carry references of their own, and counting them
  * here would make the sample's yield read as the series' (the era report has that figure).
  */
-const assCited = allDocs.filter((d) => d.acta?.series === 'ASS' && SAMPLE_VOLUMES.includes(d.acta.volume));
+const assCited = docs.filter((d) => d.acta?.series === 'ASS' && SAMPLE_VOLUMES.includes(d.acta.volume));
 // Finding 10 names the two readings whose date rests on an emendation of the OCR: matched on
 // the phrase each row's evidence states the emendation in, and asserted so the prose cannot
 // go stale against the table.
@@ -295,8 +296,11 @@ p(`   (${byVolumeAndPage(umBreviaRead.map((u) => u.entry))}), not one of which t
 p(`   hold. These are the registry's gap, not the scanner's: the act is printed, read, dated and`);
 p(`   quoted here, and the shelf has never carried it. ${umBrevis.length === 0 ? 'None is' : `${umBrevis.length} are`} the \`LITTERAE IN FORMA BREVIS\` of ASS 23 and 33 (finding 9),`);
 p(`   ${umClassHold.length === 0 ? 'none is' : `${umClassHold.length} ${umClassHold.length === 1 ? 'is' : 'are'}`} held by the class rule against an encyclical (finding 7), and ${umClaimedElsewhere.length} is the Latin printing whose one candidate the`);
-p(`   Italian printing already claimed (finding 8). Every one of the ${um.length} is held \`series-not-created\` by the creator (§4):`);
-p(`   **${creation.created.length} documents were created**, as phase 2c-i intends — the ASS joins, it does not harvest.`);
+p(`   Italian printing already claimed (finding 8). ${creation.created.length === 0 ? `No documents were created for this range; each held entry is listed with its reason in §4:` : `The creator makes a document of each the guards let through, and holds the rest (§4):`}`);
+const bornN = assBorn(allDocs, (v) => SAMPLE_VOLUMES.includes(v)).length;
+p(creation.created.length === 0
+  ? `   **No documents were created for this range**; each held entry is listed with its reason in §4.`
+  : `   **${bornN} documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2).${creation.created.length === bornN ? '' : ` This sample run alone creates ${creation.created.length}: the full run holds ${creation.created.length - bornN} of them (ASS 33 p. 404, *Oblatis Nobis* of 10 March 1900, which it also sees printed in ASS 32: an id-collision on both printings), so it is not among the ${bornN} listed.`}`);
 p(`7. **The two acts the class rule held are both resolved, and neither needed a match override.**`);
 p(`   *Catholicae Ecclesiae* of 20 November 1890, on the slave trade in Africa, is headed \`LITTERAE circulares\` at ASS 23`);
 p(`   p. 257 and shelved as an encyclical (\`mag:leo-xiii/catholicae-ecclesiae-1890\`). The join refused it while *letter* and`);
@@ -506,11 +510,10 @@ for (const sp of result.sharedPages) p(`- page ${sp.page} cited by ${sp.matches.
 p();
 p('## 4. Held by the creator');
 p();
-const byReason = new Map<string, number>();
-for (const h of creation.held) byReason.set(h.reason, (byReason.get(h.reason) ?? 0) + 1);
-p('| Reason | Entries |'); p('|---|---|');
-for (const [r, n] of [...byReason].sort()) p(`| ${r} | ${n} |`);
-p(); p(`Created: ${creation.created.length} (expected 0: phase 2c-i joins only).`); p();
+for (const l of heldSection('### 4.1 Held, by reason', creation.held)) p(l);
+const inSample = (v: number) => SAMPLE_VOLUMES.includes(v);
+for (const l of createdSection('### 4.2 Created (ASS-born documents)', assBorn(allDocs, inSample), entries)) p(l);
+for (const l of reclassifiedSection('### 4.3 Reclassified (`ASS_BRIEF_FORM`, `GENRE_OVERRIDES`)', allDocs, entries, inSample)) p(l);
 p('## 5. Shelf documents of the volume years with no reference (the reverse gap)');
 p();
 for (const s of sources) {
@@ -533,5 +536,5 @@ for (const d of docs.filter((d) => d.idStatus === 'provisional' && d.date >= '18
 p();
 p('## 7. Corpus');
 p();
-p(`Documents: ${allDocs.length}; with an ASS reference: ${assCited.length}; shelf documents dated 1865–1908: ${eraDocs.length}, of which with a reference of either series: ${eraDocs.filter((d) => d.acta).length}.`);
+p(`Documents: ${allDocs.length}; with an ASS reference: ${allDocs.filter((d) => d.acta?.series === 'ASS').length} (${docs.filter((d) => d.acta?.series === 'ASS').length} shelf records, the rest ASS-born; ${assCited.length} shelf records cite these five volumes); shelf documents dated 1865–1908: ${eraDocs.length}, of which with a reference of either series: ${eraDocs.filter((d) => d.acta).length}.`);
 process.stdout.write(out.join('\n') + '\n');

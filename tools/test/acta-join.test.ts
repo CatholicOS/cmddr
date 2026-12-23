@@ -353,6 +353,43 @@ describe('loadActaIndexes with an ASS source (ass volumes spec §5)', () => {
     expect(applyAssReadings({ ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [row], omitted: [], briefs: { claimed: [], unclaimed: [] } } }, 33, 1900, { 'ASS:33:3': reading }))
       .toMatchObject([{ page: 3, anchor: 'reading', series: 'ASS', volume: 33, year: 1900, incipit: null, opening: 'a b c' }]);
   });
+  it('accepts a reading inside a scanned entry the scan merged it into only by its curated withinEntry, checked strictly', () => {
+    // ASS 20 (1887): the scan anchored on the brief's ring dateline at p. 216 and walked back
+    // past its heading (p. 215, OCR 'LITTEME in forma Brevis') to the Rosary letter's at p. 209.
+    // The reading ASS:20:209 replaces that entry, and the brief at p. 215 is the act it swallowed.
+    const ring = 'Datum Romae apud S. Petrum, sub Annulo Piscatoris, die 1 Octobris MDCCCLXXXVII, Pontificatus Nostri anno x.';
+    const scanned = (page: number, dateline: string | null = null) => ({ ...reading, series: 'ASS' as const, volume: 20, year: 1887, page, incipit: null, quoted: false, toponym: null, raw: '', anchor: 'dateline' as const, evidence: { heading: '', salutation: null, opening: '', dateline, header: '', subscription: null } });
+    const summa = { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [] } };
+    const scan = { ...emptyScan(), entries: [scanned(209, ring), scanned(217)], summa };
+    const brief = { ...reading, dateline: ring, withinEntry: 'ASS:20:209' };
+    expect(applyAssReadings(scan, 20, 1887, { 'ASS:20:209': reading, 'ASS:20:215': brief }).map((e) => [e.page, e.anchor]))
+      .toEqual([[209, 'reading'], [215, 'reading'], [217, 'dateline']]);
+    // Without the field, the same row at the same page is stale: no general rule admits it.
+    expect(() => applyAssReadings(scan, 20, 1887, { 'ASS:20:209': reading, 'ASS:20:215': { ...reading, dateline: ring } })).toThrow(/stale reading ASS:20:215/);
+    // The named reading must be in the table, and must replace a scanned entry.
+    expect(() => applyAssReadings(scan, 20, 1887, { 'ASS:20:215': brief })).toThrow(/withinEntry ASS:20:209 names no reading/);
+    const atDefect = { ...scan, defects: [{ page: 205, reason: 'no-date' as const, lines: [] }] };
+    expect(() => applyAssReadings(atDefect, 20, 1887, { 'ASS:20:205': reading, 'ASS:20:215': { ...brief, withinEntry: 'ASS:20:205' } })).toThrow(/replaces no scanned entry/);
+    // The scanned entry must carry this row's dateline: the merge is evidenced, not assumed.
+    expect(() => applyAssReadings(scan, 20, 1887, { 'ASS:20:209': reading, 'ASS:20:215': { ...brief, dateline: 'Datum Romae die 5 Octobris' } })).toThrow(/carries this row's dateline/);
+    // And the page must lie inside the entry: not past the next anchor, an entry or a defect.
+    expect(() => applyAssReadings(scan, 20, 1887, { 'ASS:20:209': reading, 'ASS:20:218': brief })).toThrow(/does not span p. 218/);
+    const withDefect = { ...scan, defects: [{ page: 212, reason: 'no-date' as const, lines: [] }] };
+    expect(() => applyAssReadings(withDefect, 20, 1887, { 'ASS:20:209': reading, 'ASS:20:215': brief })).toThrow(/does not span p. 215/);
+  });
+  it('validates a withinEntry even where an unclaimed summa row at the page would admit the reading anyway', () => {
+    const ring = 'Datum Romae apud S. Petrum, sub Annulo Piscatoris, die 1 Octobris MDCCCLXXXVII, Pontificatus Nostri anno x.';
+    const scanned = (page: number, dateline: string | null = null) => ({ ...reading, series: 'ASS' as const, volume: 20, year: 1887, page, incipit: null, quoted: false, toponym: null, raw: '', anchor: 'dateline' as const, evidence: { heading: '', salutation: null, opening: '', dateline, header: '', subscription: null } });
+    const unclaimed = { description: 'Litterae', page: 215, raw: 'Litterae 215' };
+    const summa = { pages: null, rows: [unclaimed], claimed: [], unclaimed: [unclaimed], omitted: [], briefs: { claimed: [], unclaimed: [] } };
+    const scan = { ...emptyScan(), entries: [scanned(209, ring), scanned(217)], summa };
+    const brief = { ...reading, dateline: ring, withinEntry: 'ASS:20:209' };
+    // Valid: the nested reading still passes.
+    expect(applyAssReadings(scan, 20, 1887, { 'ASS:20:209': reading, 'ASS:20:215': brief }).map((e) => e.page)).toEqual([209, 215, 217]);
+    // Without the check the unclaimed row would have admitted each of these.
+    expect(() => applyAssReadings(scan, 20, 1887, { 'ASS:20:215': brief })).toThrow(/withinEntry ASS:20:209 names no reading/);
+    expect(() => applyAssReadings(scan, 20, 1887, { 'ASS:20:209': reading, 'ASS:20:215': { ...brief, dateline: 'Datum Romae die 5 Octobris' } })).toThrow(/carries this row's dateline/);
+  });
   it('accepts a reading at an unclaimed brief row\'s page (phase 2c-iii)', () => {
     const brief = { description: 'Breve', page: 5, raw: 'Breve 5' };
     const scan = { ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [brief] } } };
