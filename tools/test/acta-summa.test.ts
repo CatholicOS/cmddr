@@ -388,6 +388,17 @@ describe('parseSummaBriefRows (phase 2c-iii): the brief rows outside the papal p
     }
     expect(found).toEqual(['ass-40 Breve solemnis beatificationis Ven. Bona', 'ass-41 Breve beatificationis Ven. Servae Dei Ma']);
   });
+  it('sweeps every volume: no brief row has a page and description the papal part already lists (ASS 21 (1888) 65, whose papal row ends in a leader, `... sui sacerdotii .`)', () => {
+    // Letters only, so a trailing leader, sign or space on either side cannot hide a duplicate.
+    const fold = (d: string) => d.toLowerCase().replace(/[^a-z]/g, '');
+    const dupes: string[] = [];
+    for (const f of readdirSync(new URL('../fixtures/acta/', import.meta.url)).filter((x) => x.endsWith('.summa.txt'))) {
+      const text = readFileSync(new URL(`../fixtures/acta/${f}`, import.meta.url), 'utf8');
+      const papal = new Set(parseSummaPapalPart(text).rows.map((r) => `${r.page}|${fold(r.description)}`));
+      for (const r of parseSummaBriefRows(text)) if (papal.has(`${r.page}|${fold(r.description)}`)) dupes.push(`${f.slice(0, 6)} p. ${r.page} ${r.heading}`);
+    }
+    expect(dupes).toEqual([]);
+  });
   it("ASS 38: Vianney's row (page 133, past the OCR's stray dash) and Agathangelus's (197), both filed under EX SACRO CONSISTORIO by column-read order, past the running head's `II` residue", () => {
     const rows = parseSummaBriefRows(fixture(38));
     expect(rows.map((r) => [r.page, r.heading])).toEqual([[133, 'EX SACRO CONSISTORIO'], [197, 'EX SACRO CONSISTORIO']]);

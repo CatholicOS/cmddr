@@ -214,6 +214,13 @@ pope's own acts, *sub anulo Piscatoris*, and ASS 41's seven beatification briefs
   non-Rome papal act in the store, ASS 8 (1874) pp. 445-448 (`Datum Bononiae`, `pon- /
   tificatus nostri`), is already a curated reading (`ASS_READINGS`, `ASS:8:445`). The rule is
   not adopted on that measurement.
+  The measurement covered only ring datelines (`sub annulo Piscatoris`) and `Datum …
+  Pontificatus` lines. The final review of PR 1 then found a motu proprio, which carries no
+  ring, dated `Datum e Nostro Palatio Apostolico Vaticano die 25 Maii 1882` (ASS 15 (1882)
+  p. 194, *In perdifficili*). `DATUM_RE` does not read this form, and the scan had given the
+  act the dateline of the encyclical *Cum multa* (p. 246). The form occurs nowhere else in
+  the store, so the date is curated (`ASS:15:193`, with `ASS:15:241` for *Cum multa*), not a
+  rule.
 - The scanner records a sixth evidence line: the **subscription**, the first line after
   the dateline that names an office or a cardinal (`F. CARD. ASQUINIUS`, `FRANCISCUS
   MERCURIALI SS. D. N. a Brev. ad Pr.`, `R. Card. MERRY DEL VAL`), or `null`. It is

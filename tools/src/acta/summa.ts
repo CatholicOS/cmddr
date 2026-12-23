@@ -400,7 +400,11 @@ export function parseSummaUnreadBriefRows(text: string): (Omit<SummaRow, 'page'>
 const UNREAD_END_RE = /^(.*?)(?:\s*(?:pag\.|»|>|\*|·|\.+))\s*(?=\S{0,5}\d)\S{1,6}\s*\.?\s*$/;
 
 function briefRowsOf(text: string): (Omit<SummaRow, 'page'> & { page: number | null; heading: string })[] {
-  const papal = new Set(parseSummaPapalPart(text).rows.map((r) => `${r.page}|${r.description}`));
+  // The brief row's description loses its trailing leaders and signs (below); the papal part's
+  // keeps them (`... sui sacerdotii .`, ASS 21 (1888) 65), so both are keyed tidied, or the
+  // papal row is counted again as a brief row.
+  const tidy = (d: string): string => d.replace(/­\s*/g, '').replace(/(?:\s*[.»>*·])+\s*$/, '').replace(/\s+/g, ' ').trim();
+  const papal = new Set(parseSummaPapalPart(text).rows.map((r) => `${r.page}|${tidy(r.description)}`));
   const out: (Omit<SummaRow, 'page'> & { page: number | null; heading: string })[] = [];
   let heading = '(before any heading)';
   let acc: string[] = [];
@@ -417,7 +421,7 @@ function briefRowsOf(text: string): (Omit<SummaRow, 'page'> & { page: number | n
     if (!m && !u) continue;
     const page = m ? normalisePage(m[2]!) : null;
     const raw = acc.join(' / ');
-    const description = acc.slice(0, -1).concat((m ?? u)![1]!.trim()).join(' ').replace(/­\s*/g, '').replace(/(?:\s*[.»>*·])+\s*$/, '').replace(/\s+/g, ' ').trim();
+    const description = tidy(acc.slice(0, -1).concat((m ?? u)![1]!.trim()).join(' '));
     acc = [];
     if (!BRIEF_ROW_RE.test(description) || (page !== null && papal.has(`${page}|${description}`))) continue;
     out.push({ description, page, raw, heading });

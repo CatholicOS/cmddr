@@ -7,7 +7,7 @@ A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`)
 | Section | Total | Held / claimed | Missed |
 |---|---:|---:|---:|
 | 1. Ring datelines in the store | 191 | 124 | 67 |
-| 2. Brief rows of the summa outside the papal part | 52 | 27 | 25 |
+| 2. Brief rows of the summa outside the papal part | 51 | 26 | 25 |
 | 3. Saints' acts (summa rows and Index alphabeticus) | 32 | 8 | 24 |
 
 ## 1. Ring datelines
@@ -138,7 +138,7 @@ A measurement of what the *Acta Sanctae Sedis* scanner (`tools/src/acta/ass.ts`)
 
 ## 2. Brief rows of the summa outside the papal part
 
-52 rows of the summae, outside the papal part `parseSummaPapalPart` reads, begin `Breve`, `Litterae in forma brevis` or `Litterae decretales`; 27 stand on a page a scanned entry claims and 25 do not. 10 of them name a beatification.
+51 rows of the summae, outside the papal part `parseSummaPapalPart` reads, begin `Breve`, `Litterae in forma brevis` or `Litterae decretales`; 26 stand on a page a scanned entry claims and 25 do not. 10 of them name a beatification.
 
 Read by `parseSummaBriefRows` (`tools/src/acta/summa.ts`). A row's heading is the last section heading before it in column-read order (`splitColumns` reads the left column, then the right), so a right-column row can carry the heading of the left column's last section: ASS 38 (1905) 417 files its two `EX SECRETARIA BREVIUM` beatification briefs (133, 197) under `EX SACRO CONSISTORIO`.
 
@@ -152,7 +152,6 @@ Read by `parseSummaBriefRows` (`tools/src/acta/summa.ts`). A row's heading is th
 | EX S. CONGREGATIONE BREVIUM. | 2 | 1 |
 | EX SACRO CONSISTORIO | 2 | 1 |
 | EX SECRETARIA BREVIUM | 34 | 18 |
-| LITTERAE | 1 | 1 |
 
 | Volume | Page | Heading | Row | Claimed |
 |---|---:|---|---|---|
@@ -173,7 +172,6 @@ Read by `parseSummaBriefRows` (`tools/src/acta/summa.ts`). A row's heading is th
 | ASS 15 | 54 | EX SECRETARIA BREVIUM | Breve; quo nonnulla inseruntur sanctorum officia ^Kalendario tum universali , tum cleri Romani ; simulque pra… | no |
 | ASS 15 | 449 | EX SECRETARIA BREVIUM | Breve; quo Sodalitio ab adoratione reparatrice nuncupato variae conceduntur Indulgentiae | no |
 | ASS 20 | 369 | (before any heading) | Litterae in forma Brevis, quibus SS. Pater concedit ut Patriarhaè, Archiepiscopi et Episcopi birreto violacei… | yes |
-| ASS 21 | 65 | LITTERAE | Litterae in forma Brevis SSmi D. N. Leonis XIII, quibus iubetur conflari insigne, habens formam crucis, in me… | yes |
 | ASS 25 | 8 | EX SECRETARIA BREVIUM | Litterae in forma brevis ; de institutione Consociationis Sacrae Familiae unicae et universalis | no |
 | ASS 26 | 168 | EX S. C. EP. ET REG. | Litterae in forma brevis, quibus validatur decretum praecedens | yes |
 | ASS 26 | 440 | EX S. C. EP. ET REG. | Litterae in forma Brevis, quibus privilegia et indulgentiae conceduntur | no |
