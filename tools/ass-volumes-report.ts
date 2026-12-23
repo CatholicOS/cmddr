@@ -296,10 +296,10 @@ p(`   (${byVolumeAndPage(umBreviaRead.map((u) => u.entry))}), not one of which t
 p(`   hold. These are the registry's gap, not the scanner's: the act is printed, read, dated and`);
 p(`   quoted here, and the shelf has never carried it. ${umBrevis.length === 0 ? 'None is' : `${umBrevis.length} are`} the \`LITTERAE IN FORMA BREVIS\` of ASS 23 and 33 (finding 9),`);
 p(`   ${umClassHold.length === 0 ? 'none is' : `${umClassHold.length} ${umClassHold.length === 1 ? 'is' : 'are'}`} held by the class rule against an encyclical (finding 7), and ${umClaimedElsewhere.length} is the Latin printing whose one candidate the`);
-p(`   Italian printing already claimed (finding 8). ${creation.created.length === 0 ? `Every one of the ${um.length} is held \`series-not-created\` by the creator (§4):` : `The creator makes a document of each the guards let through, and holds the rest (§4):`}`);
+p(`   Italian printing already claimed (finding 8). ${creation.created.length === 0 ? `No documents were created for this range; each held entry is listed with its reason in §4:` : `The creator makes a document of each the guards let through, and holds the rest (§4):`}`);
 const bornN = assBorn(allDocs, (v) => SAMPLE_VOLUMES.includes(v)).length;
 p(creation.created.length === 0
-  ? `   **0 documents were created**, as phase 2c-i intends — the ASS joins, it does not harvest.`
+  ? `   **No documents were created for this range**; each held entry is listed with its reason in §4.`
   : `   **${bornN} documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2).${creation.created.length === bornN ? '' : ` This sample run alone creates ${creation.created.length}: the full run holds ${creation.created.length - bornN} of them (ASS 33 p. 404, *Oblatis Nobis* of 10 March 1900, which it also sees printed in ASS 32: an id-collision on both printings), so it is not among the ${bornN} listed.`}`);
 p(`7. **The two acts the class rule held are both resolved, and neither needed a match override.**`);
 p(`   *Catholicae Ecclesiae* of 20 November 1890, on the slave trade in Africa, is headed \`LITTERAE circulares\` at ASS 23`);
