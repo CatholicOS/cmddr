@@ -353,3 +353,18 @@ export function stripFormula(opening: string): string {
   }
   return opening;
 }
+
+const ADDRESS_WORD_RE = /^(?:venerabil\w+|dilect\w+|carissim\w+|dilett[oi]|figli[oa]|signor|cardinale|vénérables?|très|chers?|bien|aimés?|fils|frères?|frat\w+|fili\w*|noste?r\w*|nostri|nos|et|ac|ed|e|vir|nobilis|illustris|religios\w+)$/i;
+/**
+ * A line that holds only a vocative address and ends with `,` or `.` (`Vénérables Frères,
+ * Très Chers Fils,` ASS 24 (1891) 519; `Diletto figlio.` ASS 36 (1903) 578): the address
+ * set apart from the text, which begins on the next line, so the address is a salutation
+ * and is skipped (controller ruling, spec §4.1). A vocative that runs on into the
+ * sentence on the same line is the text.
+ */
+export function isOwnLineAddress(line: string): boolean {
+  const t = line.trim();
+  if (!/[,.]$/.test(t)) return false;
+  const words = t.replace(/[,.]+/g, ' ').split(/\s+/).filter((w) => w !== '');
+  return words.length > 0 && words.length <= 8 && words.every((w) => ADDRESS_WORD_RE.test(w));
+}

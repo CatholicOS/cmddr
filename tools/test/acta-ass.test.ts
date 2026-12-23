@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { stripFormula } from '../src/acta/ass-headings.js';
+import { isOwnLineAddress, stripFormula } from '../src/acta/ass-headings.js';
 import { assDate, findAnchors, headerAgreesASS, scanVolume } from '../src/acta/ass.js';
 import { headerAgrees } from '../src/acta/recover.js';
 import { ACTA_SOURCES } from '../src/acta/join.js';
@@ -700,5 +700,38 @@ describe('formula openings are salutations (2c-iii spec §4.1)', () => {
         expect(first8, `${s.key} p. ${e.page}`).not.toMatch(/salutem et Apostolicam/i);
       }
     }
+  });
+});
+
+describe('an address set on a line of its own is skipped (2c-iii spec §4.1, controller ruling)', () => {
+  it.each([
+    'Vénérables Frères, Très Chers Fils,',
+    'Vénérables Frères, très chers Fils.',
+    'Diletto figlio.',
+    'Dilecte Fili Noster et Venerabiles Fratres,',
+  ])('%j is an own-line address', (line) => {
+    expect(isOwnLineAddress(`      ${line}`)).toBe(true);
+  });
+  it.each([
+    'Venerabilis Frater, quas ad Nos',
+    'Dilectus filius Bonaventura Marrani, Ordinis Fratrum Minorum Procurator',
+    'Dilectus Filius Noster Georgius S. R. E. Presbyter Cardi\u00ad',
+    'Au milieu des sollicitudes de l\'Eglise universelle,',
+    '',
+  ])('%j is not', (line) => {
+    expect(isOwnLineAddress(line)).toBe(false);
+  });
+  const atPage = (page: number, lines: string[]): string[] => [...Array.from({ length: page - 1 }, () => ''), lines.join('\n')];
+  it('scanVolume reads the text from the line after an own-line address, and keeps a run-on vocative', () => {
+    const body = (first: string[]) => [
+      'LITTERAE Sanctissimi D. N. Leonis XIII ad omnes Antistites.', '',
+      ...first, '',
+      '           Au milieu des sollicitudes de l\'Eglise universelle, bien des fois,',
+      'dans le cours de Notre Pontificat, Nous Nous sommes plu.', '',
+      '   Datum Romae apud S. Petrum, die XX Maii MDCCCXCI, Pontificatus Nostri anno quarto decimo.',
+    ];
+    const run = (first: string[]) => scanVolume(atPage(519, body(first)), { volume: 24, year: 1891, yearTo: 1891, lastBodyPage: 519 }).entries.map((e) => e.opening);
+    expect(run(['    V\u00e9n\u00e9rables Fr\u00e8res, Tr\u00e8s Chers Fils,'])).toEqual(["Au milieu des sollicitudes de l'Eglise universelle, bien"]);
+    expect(run(['    V\u00e9n\u00e9rables Fr\u00e8res, Tr\u00e8s Chers Fils, Au milieu des sollicitudes de l\'Eglise'])[0]).toMatch(/^V\u00e9n\u00e9rables Fr\u00e8res/);
   });
 });

@@ -195,7 +195,7 @@ Of the 57 rows, 0 are answered by a curated reading at the same page (§5.1).
 | ASS 36 (1903) 535 | LITTERAE | 1904-03-03 | *Quae Nostra fuerit mens in indicenda Sacra Visitatione* | `mag:pius-x/quae-nostra-1904` |
 | ASS 36 (1903) 552 | BREVE | 1904-03-01 | *Curavit exponendum Nobis Venerabilis Frater Iosephus Episcopus Andegavensis,* | — |
 | ASS 36 (1903) 577 | LITTERAE APOSTOLICAE | 1903-09-09 | *Quae de Washingtoniensis Lycei magni fortuna, minus sane* | — |
-| ASS 36 (1903) 578 | LITTERAE APOSTOLICAE | 1904-03-19 | *Diletto figlio. Fra le tante dimostrazioni di affetto* | `mag:pius-x/arduum-sane-munus-1904` |
+| ASS 36 (1903) 578 | LITTERAE APOSTOLICAE | 1904-03-19 | *Fra le tante dimostrazioni di affetto alla Nostra* | `mag:pius-x/arduum-sane-munus-1904` |
 | ASS 36 (1903) 583 | LITTERAE APOSTOLICAE | 1904-04-19 | *Supremi pastoralis muneris, quo in Christo fungimur, pars* | — |
 | ASS 36 (1903) 591 | BREVE | 1903-09-26 | *Extat intra fines Parmensis dioeceseos in oppido, cui* | — |
 | ASS 36 (1903) 593 | BREVE | 1903-12-12 | *Scriptio hebdomadalis quam sub titulo Missionum catholicarum sedulo* | — |

@@ -27,7 +27,7 @@ import type { SummaCheck } from './summa.js';
 import { ASS_PAGE_OFFSETS, type AssPageOffset } from './curation.js';
 import { assDate } from './ass-dates.js';
 import {
-  HEADING_RE, SALUTATION_RE, ADDRESSEE_RE, GREETING_RE, INLINE_GREETING_RE, stripFormula, ABOVE_FORMULA_RE,
+  HEADING_RE, SALUTATION_RE, ADDRESSEE_RE, GREETING_RE, INLINE_GREETING_RE, stripFormula, isOwnLineAddress, ABOVE_FORMULA_RE,
   SIGNED_DATELINE_RE, SIGNATURE_RE, RING_RE,
   isCaps, isOpening, isBreveOpening, breveTitle, popeOf, unaccent, joinBreaks, quotedLines, headingOf, capsAbove, blanksAfter,
 } from './ass-headings.js';
@@ -386,6 +386,13 @@ function readAct(pages: readonly string[], anchor: Anchor, floor: Located | null
   const past = pastPreamble(hl, j, bodyEnd);
   const withOpening = hl.slice(j, Math.min(past + 1, bodyEnd)).findIndex((l) => INLINE_GREETING_RE.test(l) && GREETING_RE.test(l.match(INLINE_GREETING_RE)![1]!));
   if (withOpening >= 0) { j += withOpening; inline = hl[j]!.match(INLINE_GREETING_RE)![2]!; } else j = past;
+  // An address on a line of its own, the text on the next line, is a salutation too (isOwnLineAddress).
+  // (Not when the greeting follows on the next line: that address is stripFormula's.)
+  if (inline === null && j + 1 < bodyEnd && isOwnLineAddress(hl[j]!)) {
+    let n = j + 1;
+    while (n + 1 < bodyEnd && hl[n]!.trim() === '') n++;
+    if (!GREETING_RE.test(hl[n]!) && !/^\s*salut/i.test(hl[n]!)) j = n;
+  }
   // The opening: the first eight words from the opening line onward (line breaks joined,
   // the guillemets of ASS 1 dropped), from the text after an inline greeting when the
   // greeting shares the line (INLINE_GREETING_RE).

@@ -1984,6 +1984,16 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
       + 'the ablative idibus septembribus is the Ides themselves, 13 September 1896: the act is *Apostolicae '
       + 'curae*. Answers the scan\'s no-date defect at p. 193.'
   },
+  // The two-column Negus letter: the scan reads the greeting's first words, because the
+  // French and Latin columns are interleaved on every line and the greeting ('salut et
+  // prospérité.' / 'salutem prosperitatemque.') is a column pair, not a line the rule reads.
+  // One act prints the shape in the series, so it is a reading, not a rule (spec §6).
+  'ASS:29:268': {
+    pope: 'Leo XIII', category: 'LITTERAE', date: '1896-05-20',
+    opening: 'Placuit tibi olim Pontificatus Nostri exordia omnino sponte',
+    description: 'Sanctissimi D. N. Papae Leonis XIII ad Aethiopiae Imperatorem, quibus eum exorat ut captivos milites reddat Italiae.',
+    evidence: "ASS 29 (1896) 268-269, ass-29-1896.txt. p. 268 ll. 3-4 'LITTERAE Sanctissimi D. N. Papae Leonis XIII ad Aethiopiae Imperatorem, / quibus eum exorat ut captivos milites reddat Italiae.', then two columns, French left and Latin right, interleaved line by line: l. 8 'Très Puissant Negus Negesti, / Potentissime Negus Negesti,', l. 9 'salut et prospérité. / salutem prosperitatemque.', ll. 10-11 'Il vous a plu jadis de saluer / par un acte spontané le com- / mencement de Notre Pontificat,' (left) and 'Placuit tibi olim Pontificatus / Nostri exordia omnino sponte / fausto omine salutare;' (right). The Latin column's text opens 'Placuit tibi olim Pontificatus Nostri exordia omnino sponte', after its greeting 'Potentissime Negus Negesti, salutem prosperitatemque.'. Dated p. 269 ll. 37-39, left 'Pierre, le 11 Mai de l'année ... de Notre Pontificat la dix- / neuvième.', right 'Dat. Romae apud S. Petrum, die XX Maii, anno MDCCCXCVI. / Pontificatus nostri anno xix.', l. 41 'LEO PP. XIII. / LEO PAPA XIII.': the Latin column gives 20 May 1896, which the scan's dateline already reads; the French column prints 'le 11 Mai', a discrepancy within the printed act, and the row keeps the Latin date, as the scan does. The opening is the Latin column's, the Acta's own language and the precedent of the bilingual act ASS 6 (1870) 264 (`ASS:6:264`, which reads the Latin version). Why the scan misread it: the line-level greeting rule sees 'Très Puissant Negus Negesti, Potentissime Negus Negesti,' (both columns on one line) and the next line 'salut et prospérité. salutem prosperitatemque.', which it does not take for a greeting, so the opening came out as 'Très Puissant Negus Negesti, Potentissime Negus Negesti, salut'. Answers the scanned entry at p. 268, whose opening it replaces.",
+  },
   'ASS:29:388': {
     pope: 'Leo XIII', category: 'CONSTITUTIO APOSTOLICA', date: '1897-01-25',
     opening: 'Officiorum ac munerum, quae diligentissime sanctissimeque servari in hoc',
