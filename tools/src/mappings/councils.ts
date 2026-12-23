@@ -176,7 +176,7 @@ export const COUNCILS: readonly CouncilSource[] = [
   {
     pageSlug: 'ii_vatican_council',
     issuerId: 'oec:vatican-ii',
-    promulgatedBy: 'rp:paul-vi',
+    promulgatedBy: 'rp:paulus-vi',
     documents: VATICAN_II_DOCUMENTS,
     retrieved: '2026-09-08',
   },

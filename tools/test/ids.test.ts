@@ -45,44 +45,44 @@ describe('mintId', () => {
 describe('mintSeriesId', () => {
   it('mints issuer/series-id-occasion-year, with the occasion year rather than the signing year', () => {
     // The 2025 Peace message is signed 8 December 2024; its id carries 2025.
-    expect(mintSeriesId('rp:francis-i', 'world-day-of-peace', 2025))
-      .toBe('mag:francis-i/world-day-of-peace-2025');
-    expect(mintSeriesId('rp:paul-vi', 'world-day-of-peace', 1968))
-      .toBe('mag:paul-vi/world-day-of-peace-1968');
-    expect(mintSeriesId('rp:francis-i', 'lent', 2015)).toBe('mag:francis-i/lent-2015');
-    expect(mintSeriesId('rp:john-paul-ii', 'urbi-et-orbi-easter', 2005))
-      .toBe('mag:john-paul-ii/urbi-et-orbi-easter-2005');
+    expect(mintSeriesId('rp:franciscus-i', 'world-day-of-peace', 2025))
+      .toBe('mag:franciscus-i/world-day-of-peace-2025');
+    expect(mintSeriesId('rp:paulus-vi', 'world-day-of-peace', 1968))
+      .toBe('mag:paulus-vi/world-day-of-peace-1968');
+    expect(mintSeriesId('rp:franciscus-i', 'lent', 2015)).toBe('mag:franciscus-i/lent-2015');
+    expect(mintSeriesId('rp:ioannes-paulus-ii', 'urbi-et-orbi-easter', 2005))
+      .toBe('mag:ioannes-paulus-ii/urbi-et-orbi-easter-2005');
   });
 
   it('produces ids matching MINTED_ID_RE', () => {
-    expect(MINTED_ID_RE.test(mintSeriesId('rp:francis-i', 'world-day-of-peace', 2025))).toBe(true);
+    expect(MINTED_ID_RE.test(mintSeriesId('rp:franciscus-i', 'world-day-of-peace', 2025))).toBe(true);
   });
 
   it('rejects a series id that is not slug-form and a year that is not four digits', () => {
-    expect(() => mintSeriesId('rp:francis-i', 'consecrated_life', 2023)).toThrow(/slug/);
-    expect(() => mintSeriesId('rp:francis-i', 'lent', 15)).toThrow(/four-digit/);
-    expect(() => mintSeriesId('rp:francis-i', 'lent', 2015.5)).toThrow(/four-digit/);
+    expect(() => mintSeriesId('rp:franciscus-i', 'consecrated_life', 2023)).toThrow(/slug/);
+    expect(() => mintSeriesId('rp:franciscus-i', 'lent', 15)).toThrow(/four-digit/);
+    expect(() => mintSeriesId('rp:franciscus-i', 'lent', 2015.5)).toThrow(/four-digit/);
   });
 
   it('round-trips through parseId: the slug is the series id and the year the occasion year', () => {
-    expect(parseId(mintSeriesId('rp:francis-i', 'world-day-of-peace', 2025)))
-      .toEqual({ issuer: 'francis-i', slug: 'world-day-of-peace', year: '2025' });
-    expect(parseId(mintSeriesId('rp:francis-i', 'lent', 2015)))
-      .toEqual({ issuer: 'francis-i', slug: 'lent', year: '2015' });
+    expect(parseId(mintSeriesId('rp:franciscus-i', 'world-day-of-peace', 2025)))
+      .toEqual({ issuer: 'franciscus-i', slug: 'world-day-of-peace', year: '2025' });
+    expect(parseId(mintSeriesId('rp:franciscus-i', 'lent', 2015)))
+      .toEqual({ issuer: 'franciscus-i', slug: 'lent', year: '2015' });
   });
 });
 
 describe('mintProvisionalId', () => {
   it('uses genre plus full date', () => {
-    expect(mintProvisionalId('rp:francis-i', 'angelus', '2015-03-22'))
-      .toBe('mag:francis-i/angelus-2015-03-22');
+    expect(mintProvisionalId('rp:franciscus-i', 'angelus', '2015-03-22'))
+      .toBe('mag:franciscus-i/angelus-2015-03-22');
   });
   it('appends an ordinal when a date carries more than one', () => {
-    expect(mintProvisionalId('rp:francis-i', 'angelus', '2015-03-22', 2))
-      .toBe('mag:francis-i/angelus-2015-03-22-2');
+    expect(mintProvisionalId('rp:franciscus-i', 'angelus', '2015-03-22', 2))
+      .toBe('mag:franciscus-i/angelus-2015-03-22-2');
   });
   it('produces ids matching PROVISIONAL_ID_RE', () => {
-    expect(PROVISIONAL_ID_RE.test(mintProvisionalId('rp:francis-i', 'angelus', '2015-03-22')))
+    expect(PROVISIONAL_ID_RE.test(mintProvisionalId('rp:franciscus-i', 'angelus', '2015-03-22')))
       .toBe(true);
   });
 });
@@ -102,13 +102,13 @@ describe('parseId', () => {
   });
 
   it('parses an ordinal-free provisional id', () => {
-    expect(parseId('mag:francis-i/angelus-2015-03-22'))
-      .toEqual({ issuer: 'francis-i', slug: 'angelus', year: '2015' });
+    expect(parseId('mag:franciscus-i/angelus-2015-03-22'))
+      .toEqual({ issuer: 'franciscus-i', slug: 'angelus', year: '2015' });
   });
 
   it('parses an ordinal-suffixed provisional id', () => {
-    expect(parseId('mag:francis-i/angelus-2015-03-22-2'))
-      .toEqual({ issuer: 'francis-i', slug: 'angelus', year: '2015' });
+    expect(parseId('mag:franciscus-i/angelus-2015-03-22-2'))
+      .toEqual({ issuer: 'franciscus-i', slug: 'angelus', year: '2015' });
   });
 
   it('parses a collision-resolved minted id to its year', () => {

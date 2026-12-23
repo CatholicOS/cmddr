@@ -23,8 +23,8 @@ describe('examples/evangelium-vitae.json', () => {
   });
 
   it('uses the new document id and prefixed issuer', () => {
-    expect(bundle.document.id).toBe('mag:john-paul-ii/evangelium-vitae-1995');
-    expect(bundle.document.issuerId).toBe('rp:john-paul-ii');
+    expect(bundle.document.id).toBe('mag:ioannes-paulus-ii/evangelium-vitae-1995');
+    expect(bundle.document.issuerId).toBe('rp:ioannes-paulus-ii');
     expect(bundle.document.incipit).toBe('Evangelium Vitae');
     expect(bundle.document.sigla).toBe('EV');
     expect(bundle.document.idStatus).toBe('minted');
@@ -32,10 +32,10 @@ describe('examples/evangelium-vitae.json', () => {
 
   it('keys every assessment with a # locus on the parent document', () => {
     for (const a of bundle.assessments) {
-      expect(a.document).toBe('mag:john-paul-ii/evangelium-vitae-1995');
-      expect(a.id).toBe(`mag:john-paul-ii/evangelium-vitae-1995#${a.section}`);
+      expect(a.document).toBe('mag:ioannes-paulus-ii/evangelium-vitae-1995');
+      expect(a.id).toBe(`mag:ioannes-paulus-ii/evangelium-vitae-1995#${a.section}`);
     }
     expect(bundle.assessments.map((a: { id: string }) => a.id)).toContain(
-      'mag:john-paul-ii/evangelium-vitae-1995#*');
+      'mag:ioannes-paulus-ii/evangelium-vitae-1995#*');
   });
 });

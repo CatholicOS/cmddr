@@ -9,17 +9,17 @@ import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
 describe('the pope headings of the AAS index (acta volumes spec §2)', () => {
   it('maps every genitive heading of the sample to a CRPDR issuer the harvest knows', () => {
     expect(popeForGenitive('PII X')?.issuerId).toBe('rp:pius-x');
-    expect(popeForGenitive('BENEDICTI XV')?.issuerId).toBe('rp:benedict-xv');
+    expect(popeForGenitive('BENEDICTI XV')?.issuerId).toBe('rp:benedictus-xv');
     expect(popeForGenitive('PII XI')?.issuerId).toBe('rp:pius-xi');
     expect(popeForGenitive('PII XII')?.issuerId).toBe('rp:pius-xii');
-    expect(popeForGenitive('IOANNIS XXIII')?.issuerId).toBe('rp:john-xxiii');
-    expect(popeForGenitive('PAULI VI')?.issuerId).toBe('rp:paul-vi');
-    expect(popeForGenitive('IOANNIS PAULI I')?.issuerId).toBe('rp:john-paul-i');
-    expect(popeForGenitive('IOANNIS PAULI II')?.issuerId).toBe('rp:john-paul-ii');
-    expect(popeForGenitive('BENEDICTI XVI')?.issuerId).toBe('rp:benedict-xvi');
-    expect(popeForGenitive('FRANCISCI')?.issuerId).toBe('rp:francis-i');
+    expect(popeForGenitive('IOANNIS XXIII')?.issuerId).toBe('rp:ioannes-xxiii');
+    expect(popeForGenitive('PAULI VI')?.issuerId).toBe('rp:paulus-vi');
+    expect(popeForGenitive('IOANNIS PAULI I')?.issuerId).toBe('rp:ioannes-paulus-i');
+    expect(popeForGenitive('IOANNIS PAULI II')?.issuerId).toBe('rp:ioannes-paulus-ii');
+    expect(popeForGenitive('BENEDICTI XVI')?.issuerId).toBe('rp:benedictus-xvi');
+    expect(popeForGenitive('FRANCISCI')?.issuerId).toBe('rp:franciscus-i');
     // The OCR of AAS 51 (1959) reads John XXIII's name as `I0A1OTS`: listed beside the row.
-    expect(popeForGenitive('I0A1OTS XXIII')?.issuerId).toBe('rp:john-xxiii');
+    expect(popeForGenitive('I0A1OTS XXIII')?.issuerId).toBe('rp:ioannes-xxiii');
     // `LEONIS XIII` and `PII IX` are now listed too (the ASS's, ass volumes spec §2), so a
     // genitive the table truly does not list is one from before either gazette: Gregory XVI
     // (died 1846, before the ASS begins in 1865).
@@ -46,7 +46,7 @@ describe('the pope headings of the AAS index (acta volumes spec §2)', () => {
   it('renders the bracketed pope of the 2018-2021 indexes to the same label as the part heading', () => {
     expect(labelForBracket('Benedictus PP. XVI')).toBe('Benedictus XVI');
     expect(labelForBracket('Benedictus XVI')).toBe('Benedictus XVI');
-    expect(popeForLabel('Benedictus XVI')?.issuerId).toBe('rp:benedict-xvi');
+    expect(popeForLabel('Benedictus XVI')?.issuerId).toBe('rp:benedictus-xvi');
   });
 
   it('is printed in the fixtures: every row is a part heading of some source, and no source prints an unmapped one', () => {
