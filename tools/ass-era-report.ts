@@ -20,6 +20,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, loadActaIndexes, withinNoHeadingSpan } from './src/acta/join.js';
 import { matchActa, POPE_ISSUERS } from './src/acta/match.js';
 import { createFromActa, isActaShelf } from './src/acta/create.js';
+import { asFiled } from './src/acta/ass-rulings.js';
 import { ACTA_CATEGORIES } from './src/acta/categories.js';
 import { ASS_READINGS, ACTA_MATCH_OVERRIDES, ASS_PAGE_OFFSETS } from './src/acta/curation.js';
 import { POPES } from './src/mappings/pontiffs.js';
@@ -126,16 +127,18 @@ const inheritedVolumes = [...new Set(inheritedRows.map(([k]) => rowVolume(k)))].
  * The era pope's own briefs shelf, counted from the registry: what the brevia can match
  * against. Keyed to the era pope alone and not to every issuer the range prints -- ASS 36
  * carries Leo XIII as well as Pius X, and counting both put Leo XIII's 13 records into the
- * Pius X report under Pius X's name (CodeRabbit on PR #55).
+ * Pius X report under Pius X's name (CodeRabbit on PR #55). Each record is read as its shelf
+ * filed it (asFiled): a record #66's rulings made a brief after the join (ASS_BRIEF_FORM) is
+ * not on a briefs shelf, and the join does not match brevia against it.
  */
 const eraIssuer = POPE_ISSUERS[eraPope];
-const briefsShelf = docs.filter((d) => d.issuerId === eraIssuer && d.characteristics?.includes('in-forma-brevis')).length;
+const briefsShelf = docs.filter((d) => d.issuerId === eraIssuer && asFiled(d).characteristics?.includes('in-forma-brevis')).length;
 /** The holds by reason: `series-not-created` is the era's ordinary case, anything else is named. */
 const heldReasons = [...creation.held.reduce((m, h) => m.set(h.reason, (m.get(h.reason) ?? 0) + 1), new Map<string, number>())].sort();
 const heldNotCreated = heldReasons.find(([r]) => r === 'series-not-created')?.[1] ?? 0;
 const heldOther = heldReasons.filter(([r]) => r !== 'series-not-created');
 /** Each pope's briefs-shelf size, for the eras still to come (finding 7). Counted, never typed. */
-const briefsOf = (issuer: string) => docs.filter((d) => d.issuerId === issuer && d.characteristics?.includes('in-forma-brevis')).length;
+const briefsOf = (issuer: string) => docs.filter((d) => d.issuerId === issuer && asFiled(d).characteristics?.includes('in-forma-brevis')).length;
 const perVolumeCited = (volume: number) => cited.filter((d) => d.acta!.volume === volume).length;
 const topCount = Math.max(...sources.map((s) => perVolumeCited(s.volume)));
 /**

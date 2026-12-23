@@ -33,6 +33,7 @@ import { categoryForHeading, type GenreClass } from './categories.js';
 import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey, overrideKey } from './curation.js';
 import type { Reprint } from './curation.js';
 import { ACTA_POPES } from './popes.js';
+import { asFiled } from './ass-rulings.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
 
@@ -252,8 +253,13 @@ export function correctedEntry(entry: ActaEntry): ActaEntry {
   return row !== undefined && row.printed === entry.date ? { ...entry, date: row.date } : entry;
 }
 
-export function matchActa(rawEntries: ActaEntry[], docs: DocumentRecord[]): ActaMatchResult {
+export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[]): ActaMatchResult {
   const entries = rawEntries.map(correctedEntry);
+  // The class gate reads each record as its shelf filed it: a record #66's rulings made a
+  // brief after the join (ASS_BRIEF_FORM, ass-rulings.ts) is read back to its shelf genre, so
+  // a re-run of the join over data/ -- the reports, the data tests -- makes the match the row
+  // rests on, as the harvest did.
+  const docs = harvested.map((d) => asFiled(d));
   const byIssuerDate = new Map<string, DocumentRecord[]>();
   const byIssuerMonth = new Map<string, DocumentRecord[]>();
   for (const d of docs) {

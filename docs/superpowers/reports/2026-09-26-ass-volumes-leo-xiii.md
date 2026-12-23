@@ -380,7 +380,7 @@ Of the 144 rows, 21 are answered by a curated reading at the same page (§5.1).
 | `mag:leo-xiii/quantunque-le-siano-1887` | letter | 1887-06-15 | ASS 20 (1887) 4 |
 | `mag:leo-xiii/quod-primo-1887` | letter | 1887-10-01 | ASS 20 (1887) 209 |
 | `mag:leo-xiii/tanto-nobis-1887` | letter | 1887-10-06 | ASS 20 (1887) 161 |
-| `mag:leo-xiii/vicario-sulla-terra-1887` | letter | 1887-12-26 | ASS 20 (1887) 419 |
+| `mag:leo-xiii/vicario-sulla-terra-1887` | apostolic-letter | 1887-12-26 | ASS 20 (1887) 419 |
 | `mag:leo-xiii/libertas-1888` | encyclical | 1888-06-20 | ASS 20 (1887) 593 |
 | `mag:leo-xiii/paterna-caritas-1888` | encyclical | 1888-07-25 | ASS 21 (1888) 67 |
 | `mag:leo-xiii/augustum-sanctissimumque-1888` | apostolic-letter | 1888-10-01 | ASS 21 (1888) 193 |
@@ -388,7 +388,7 @@ Of the 144 rows, 21 are answered by a curated reading at the same page (§5.1).
 | `mag:leo-xiii/etsi-nec-dubia-1888` | letter | 1888-11-16 | ASS 21 (1888) 257 |
 | `mag:leo-xiii/est-sane-molestum-1888` | letter | 1888-12-17 | ASS 21 (1888) 321 |
 | `mag:leo-xiii/eximia-pietas-1889` | letter | 1889-01-30 | ASS 21 (1888) 449 |
-| `mag:leo-xiii/libentes-intelleximus-1889` | letter | 1889-04-19 | ASS 21 (1888) 577 |
+| `mag:leo-xiii/libentes-intelleximus-1889` | apostolic-letter | 1889-04-19 | ASS 21 (1888) 577 |
 | `mag:leo-xiii/quamquam-pluries-1889` | encyclical | 1889-08-15 | ASS 22 (1889) 65 |
 | `mag:leo-xiii/sapientiae-christianae-1890` | encyclical | 1890-01-10 | ASS 22 (1889) 385 |
 | `mag:leo-xiii/graviter-molesteque-1890` | letter | 1890-06-13 | ASS 22 (1889) 705 |
@@ -493,7 +493,7 @@ Of the 144 rows, 21 are answered by a curated reading at the same page (§5.1).
 | `mag:leo-xiii/quod-iubilaei-1903` | letter | 1903-05-16 | ASS 35 (1902) 641 |
 | `mag:leo-xiii/communes-litteras-1903` | letter | 1903-06-03 | ASS 35 (1902) 642 |
 
-By issuer: rp:leo-xiii 130. By genre: apostolic-letter 28, encyclical 33, letter 65, papal-bull 4.
+By issuer: rp:leo-xiii 130. By genre: apostolic-letter 30, encyclical 33, letter 63, papal-bull 4.
 
 ## 5. Curation (spec §6)
 

@@ -392,6 +392,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Scripturae Sanctae",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "apost_letters",
     "acta": {
       "series": "ASS",
@@ -505,6 +508,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "In Apostolicum",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "apost_letters",
     "acta": {
       "series": "ASS",
@@ -2918,6 +2924,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Quoniam in re",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "apost_letters",
     "acta": {
       "series": "ASS",

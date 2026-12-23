@@ -1741,6 +1741,14 @@ export interface AssReading {
   evidence: string;
   /** The PDF page of the store text the act was read at (its `\f`-separated page, counted from 1). Equal to the key's printed page unless the scan's leaves are out of order, and then the evidence says `the act was read at PDF p. N`. Every row states it, so a divergence can never be left unsaid. */
   pdfPage: number;
+  /**
+   * The act's own dateline, quoted as the volume prints it with its line breaks joined (as the
+   * scanner's `evidence.dateline` is), where #66's ruling 2 reads it (`sub annulo Piscatoris`,
+   * ASS-born documents spec §4.4). Optional: written where a row's act is dated under the
+   * ring, which the data test requires for every reading the join matches to a shelf record;
+   * absent, the entry's `evidence.dateline` is null.
+   */
+  dateline?: string;
 }
 
 /** A curated incipit for an ASS-born document. */
@@ -1758,6 +1766,96 @@ export interface AssIncipitRow {
  * `citation`: ids are permanent, so no row is written on the code's or the OCR's judgement.
  */
 export const ASS_INCIPITS: Readonly<Record<string, AssIncipitRow>> = {};
+
+/**
+ * #66's rulings on a record a shelf already holds (ASS-born documents spec §4.4; ass-rulings.ts).
+ * Keyed by `overrideKey` of the matched ASS entry (`ASS:{volume}:{page}`).
+ */
+export interface AssBriefFormRow {
+  /** The shelf record the join matched the entry to, which the row changes. */
+  documentId: string;
+  /** The record's genre as its shelf filed it (it carried no `in-forma-brevis`). */
+  was: string;
+  /** The evidence line `briefEvidence` fired on, quoted from the fixture, and where the store prints it. */
+  evidence: string;
+}
+
+/**
+ * The matched shelf records #66's rulings make briefs: each becomes `apostolic-letter` and
+ * gains `in-forma-brevis` (invariant 22 allows the characteristic on no other genre). The
+ * harvest applies the table after the join (applyAssBriefForm), and the data test holds it in
+ * agreement with `briefEvidence` both ways: one row per matched entry whose evidence fires and
+ * whose record its shelf did not file as a brief, and no other. The join reads each changed
+ * record as its shelf filed it (asFiled), so the match a row rests on survives a re-run of the
+ * join over data/.
+ */
+export const ASS_BRIEF_FORM: Readonly<Record<string, AssBriefFormRow>> = {
+  'ASS:20:419': {
+    documentId: 'mag:leo-xiii/vicario-sulla-terra-1887', was: 'letter',
+    evidence: "'Dat. Romae ad S. Petri sub annulo Piscatoris die 26 Decembris anno 1887 Pontificatus nostri X.' -- the act's own dateline, ASS 20 (1887) p. 422 ll. 34-36 (the Latin column; the Italian beside it reads 'sotto l'anello del Pescatore'), ass-20-1887.txt (read 2026-12-23), countersigned p. 422 l. 38 'M. Card. LEDOCHOWSKIUS.' (which the reading's prose does not quote, so its evidence.subscription is null). The volume heads it 'LITTERAE Sanctissimi D. N. Leonis XIII, quibus praecipitur cunctis / Locorum Ordinariis, ...' (p. 419 ll. 14-17, the curated reading ASS:20:419); the shelf files it `letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+  'ASS:21:577': {
+    documentId: 'mag:leo-xiii/libentes-intelleximus-1889', was: 'letter',
+    evidence: "'Datum Romae apud S. Petrum sub Annulo Piscatoris die 19 Aprilis Anno 1889, Pontificatus Nostri duodecimo.' -- the act's own dateline, ASS 21 (1888) p. 578 l. 8, ass-21-1888.txt (read 2026-12-23), signed by the Pope alone (no countersignature in the four lines after it). The volume heads it 'LITTERAE Sanctissimi D. N. Leonis XIII ad Episcopum Cremonae (i).'; the shelf files it `letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+  'ASS:24:264': {
+    documentId: 'mag:leo-xiii/sapienter-olim-1891', was: 'apostolic-letter',
+    evidence: "'Datum Romae apud S. Petrum sub anulo Piscatoris die xxx Novembris an. MDGGGXCI, Pontificatus Nostri decimoquarto.' -- the act's own dateline, ASS 24 (1891) p. 267 l. 16, ass-24-1891.txt (read 2026-12-23), signed by the Pope alone (no countersignature in the four lines after it). The volume heads it 'LITTERAE APOSTOLICAE Sanctissimi D. N. Leonis Papae XIII, quibus / Collegium clericis Maroniticis instituendis in urbe constituitur.'; the shelf files it `apostolic-letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+  'ASS:33:286': {
+    documentId: 'mag:leo-xiii/rei-catholicae-1900', was: 'apostolic-letter',
+    evidence: "'Datum Romae apud Sanctum Petrum, sub anulo Piscatoris, die 20 octobris anno 1900, Pontificatus Nostri vicesimo tertio.' -- the act's own dateline, ASS 33 (1900) p. 289 l. 5, ass-33-1900.txt (read 2026-12-23), countersigned 'A. CARD. MACCHI.'. The volume heads it 'LITTERAE APOSTOLICAE Sanctissimi Domini Nostri Leonis Papae XIII de Collegio / Clericorum Lusitanorum in Urbe condendo.'; the shelf files it `apostolic-letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+  'ASS:34:193': {
+    documentId: 'mag:leo-xiii/parta-humano-generi-1901', was: 'apostolic-letter',
+    evidence: "'Datum Romae apud Sanctum Petrum sub annulo Piscatoris, die 8 Sept. 1901, Pontificatus Nostri anno vicesimo quarto. A. CARD. MACCHI.' -- the act's own dateline, ASS 34 (1901) p. 195 l. 38, ass-34-1901.txt (read 2026-12-23), countersigned 'A. CARD. MACCHI.'. The volume heads it 'LITTERAE APOSTOLICAE Sanctissimi D. N. Leonis PP. XIII de consecratione novi / templi Beatae Mariae Virginis a Sacratissimo Rosario ad oppidum Lourdes in / Gallus mense Octobri 1901.'; the shelf files it `apostolic-letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+  'ASS:34:196': {
+    documentId: 'mag:leo-xiii/slavorum-gentem-1901', was: 'apostolic-letter',
+    evidence: "'Datum Romae apud S. Petrum sub annulo Piscatoris, die 1 Augusti 1901, Pontificatus Nostri anno vicesimo quarto.' -- the act's own dateline, ASS 34 (1901) p. 201 l. 28, ass-34-1901.txt (read 2026-12-23), countersigned 'A. CARD. MACCHI'. The volume heads it 'LITTERAE APOSTOLICAE SS. D. N. Leonis Pp. XIII quibus extinguitur capitulum / Ecclesiae Collegiatae S. Hieronymi Illyricorum et Collegium Hieronymianum / in urbe erigitur.'; the shelf files it `apostolic-letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+  'ASS:35:234': {
+    documentId: 'mag:leo-xiii/vigilantiae-studiique-1902', was: 'apostolic-letter',
+    evidence: "'Datum Romae apud S. Petrum sub anulo Piscatoris die 30 Octobris anno 1902, Pontificatus Nostri vicesimo quinto.' -- the act's own dateline, ASS 35 (1902) p. 238 l. 12, ass-35-1902.txt (read 2026-12-23), countersigned 'A. Card. MACCHI.'. The volume heads it 'LITTERAE APOSTOLICAE Ss.mi D. N. Leonis divina providentia Papae Xlil quibus / consilium instituitur studiis sacrae Scripturae provehendis'; the shelf files it `apostolic-letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+  'ASS:35:385': {
+    documentId: 'mag:leo-xiii/non-mediocri-1902', was: 'apostolic-letter',
+    evidence: "'Datum Romae apud S. Petrum sub anulo Piscatoris die XXX Iulii MDCCCCII, Pontificatus Nostri Anno xxv.' -- the act's own dateline, ASS 35 (1902) p. 388 l. 25, ass-35-1902.txt (read 2026-12-23), countersigned 'A. CARD. MACCHI'. The volume heads it 'LITTERAE APOSTOLICAE Sanctissimi Domini Nostri Leonis Divina Providentia Pa­ / pae XIII de Ordine Cisterciensium Reformatorum seu strictioris observantiae'; the shelf files it `apostolic-letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+  'ASS:36:530': {
+    documentId: 'mag:pius-x/scripturae-sanctae-1904', was: 'apostolic-letter',
+    evidence: "'Datum Romae apud S. Petrum sub annulo Piscatoris die XXIII Februarii, festo S. Petri Damiani, an. MDCGCCIV, Pontificatus Nostri anno primo.' -- the act's own dateline, ASS 36 (1903) p. 532 l. 2, ass-36-1903.txt (read 2026-12-23), countersigned 'A. CARD. MACCHI.'. The volume heads it 'LITTERAE APOSTOLICAE / SS.mi D. N. Pii PP. X de academicis in Sacra Scriptura gradibus a Commissione / Biblica conferendis.'; the shelf files it `apostolic-letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+  'ASS:36:580': {
+    documentId: 'mag:pius-x/in-apostolicum-1904', was: 'apostolic-letter',
+    evidence: "'Datum Romae apud S, Petrum sub annulo Piscatoris die XXV Martii MDCCCCIV, Pontificatus Nostri anno primo.' -- the act's own dateline, ASS 36 (1903) p. 582 l. 25, ass-36-1903.txt (read 2026-12-23), countersigned 'ALOIS. CARD. MACCHI.'. The volume heads it 'LITTERAE APOSTOLICAE / Quibus Pio Operi Propagationis Fidei Patronus caelestis datur Franciscus Xaverius, / huiusque sollemne ad ritum duplicem maiorem evehitur.'; the shelf files it `apostolic-letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+  'ASS:39:77': {
+    documentId: 'mag:pius-x/quoniam-in-re-1906', was: 'apostolic-letter',
+    evidence: "'Datum Romae apud S. Petrum sub anulo Piscatoris die xxvii Martii anno MDCCCCVI, Pontificatus Nostri tertio. L. «f* S. A. Card. MACCHI' -- the act's own dateline, ASS 39 (1906) p. 80 l. 32, ass-39-1906.txt (read 2026-12-23), countersigned 'L. «f* S. A. Card. MACCHI'. The volume heads it 'LITTERAE APOSTOLICAE / SS. D. Nostri Pii div. prov. Papae X, de ratione studiorum / Sacrae Scripturae in Seminariis Clericorum servanda.'; the shelf files it `apostolic-letter`. Ruling 2 (#66): evidence that an act's form is a brief carries `in-forma-brevis`, whatever class heading the volume prints over it.",
+  },
+};
+
+/**
+ * Matched readings whose evidence quotes a ring dateline that is NOT the act's own, held for
+ * the owner rather than given a `dateline` (and so a row): the data test excludes exactly these.
+ */
+export const ASS_BRIEF_FORM_HELD: Readonly<Record<string, string>> = {
+  'ASS:20:209': "The reading's ring dateline is the NEXT act's. Read 2026-12-23: the act at p. 209, the Rosary letter "
+    + "to the bishops of Italy (Latin 'Vos probe nostis', Italian 'Vi è noto'), closes p. 215 ll. 15-16 'Die vicesima "
+    + "septembris anno 1887.' / 'Dal Vaticano li 20 Sett. 1887.', signed 'LEO PP. XIII.', with no ring; the dateline the "
+    + "row quotes, p. 216 ll. 38-39 'Datum Romae apud S. Petrum, sub Annulo Piscatoris, die / 1 Octobris MDCCCLXXXVII', "
+    + "closes 'LITTEME in forma Brevis de Iubilaeo sacerdotali' (p. 215, 'Quod primo adventantis anni / die'), "
+    + "countersigned 'M. Card. LEDOCHOWSKI.'. So the reading's date (1887-10-01) is the brief's, and the join matches "
+    + "this entry to `mag:leo-xiii/quod-primo-1887` by that date: a pre-existing misreading, for the owner.",
+  'ASS:28:196': "The reading's ring dateline is the NEXT act's. Read 2026-12-23: the act at p. 196, the letter to Cardinal "
+    + "Rampolla ('Publici ac populares' / 'Le insolite manifestazioni'), closes p. 204 l. 5 'Dal Vaticano, 8 Ottobre "
+    + "1895.' with the Latin 'bris MDCCCXCV.' beside it, signed 'LEO PP. XIII.', with no ring; the dateline the row "
+    + "quotes, p. 205 ll. 11-13 'Datum Romae apud Sanctum Petrum sub annulo Pisca- / toris die xxiv Septembris MDCCCXCV', "
+    + "closes the next act, p. 204 l. 11 'LITTERAE SSmi D. N. Leonis XIII quibus conceduntur plures indulgentiae pro die "
+    + "15 …'. So the reading's date (1895-09-24) is that act's, and the join matches this entry to "
+    + "`mag:leo-xiii/universis-christi-1895` by it: a pre-existing misreading, for the owner.",
+};
 
 /**
  * The papal acts of the ASS the scanner (ass.ts) missed or misread, read by hand in the
@@ -1847,6 +1945,8 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   },
   'ASS:20:419': {
     pdfPage: 419,
+    // p. 422 ll. 34-36, right (Latin) column: 'Dat. Romae ad S. Petri sub an- / nulo Piscatoris die 26 Decembris / anno 1887 Pontificatus nostri X.'
+    dateline: 'Dat. Romae ad S. Petri sub annulo Piscatoris die 26 Decembris anno 1887 Pontificatus nostri X.',
     pope: 'Leo XIII', category: 'LITTERAE', date: '1887-12-26',
     opening: 'Domini et Salvatoris nostri Iesu Christi, qui ut',
     description: 'Sanctissimi D. N. Leonis XIII, quibus praecipitur cunctis Locorum Ordinariis, ut saltem semel quotannis indigentiae Terrae Sanctae commendentur fidelium claritati in unaquaque Ecclesia parochiali.',
@@ -2434,6 +2534,8 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   'ASS:8:623': {
     pope: 'Pius IX', category: 'LITTERAE APOSTOLICAE', date: '1875-06-22',
     pdfPage: 625,
+    // PDF p. 624 ll. 16-18: '— Datum Romae apud Sanctum Petrum sub an- / nulo Piscatoris die XXII iunii MDCCCLXXV, Pontificatus / Nostri anno trigesimo. — >fe Loco sigilli.'
+    dateline: 'Datum Romae apud Sanctum Petrum sub annulo Piscatoris die XXII iunii MDCCCLXXV, Pontificatus Nostri anno trigesimo.',
     opening: 'Qui animi causa bonas excolunt artes, easdemque in',
     description: 'Dilecto filio Eduardo Arborio Mella Comiti Verceliae',
     evidence: "ASS 8 (1874) 623-624, ass-08-1874.txt. ANSWERS the summa's unclaimed row at printed p. 623. **The key is "
@@ -2551,6 +2653,8 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
   },
   'ASS:26:440': {
     pdfPage: 440,
+    // p. 443 ll. 4-5: 'Datum Romae apud Sanctum Petrum sub annulo Piscato- / ris die XXIII ianuarii anno MDCCCXCIV Pontificatus Nostri xvi.'
+    dateline: 'Datum Romae apud Sanctum Petrum sub annulo Piscatoris die XXIII ianuarii anno MDCCCXCIV Pontificatus Nostri xvi.',
     pope: "Leo XIII", category: 'BREVE', date: "1894-01-23",
     opening: "Felix Nazarethana Domus, in qua designatam Dei Matrem",
     description: "Litterae in forma Brevis, quibus privilegia et indulgentiae concedantur.",

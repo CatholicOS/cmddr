@@ -13,7 +13,7 @@ import { easterSunday } from '../src/dates.js';
 import { slugify } from '../src/slug.js';
 import { isActaShelf, createFromActa, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
 import { matchActa } from '../src/acta/match.js';
-import { ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
+import { ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
 import { loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
@@ -1830,7 +1830,13 @@ describe('the whole corpus', () => {
     // apost_letters over briefs (Mirabilis Deus, Quod nobis, In Africam) record the briefs
     // filing only in alsoShelvedAs: carrying the characteristic onto them would move them
     // out of the AAS matches they hold as Litterae Apostolicae, which is decided on its own.
-    expect(everything.filter((d) => d.characteristics?.includes('in-forma-brevis'))).toHaveLength(35);
+    // The other eleven are #66's rulings on matched shelf records (ASS_BRIEF_FORM, ASS-born
+    // documents spec §4.4): each is dated under the ring in its ASS printing, and the join reads
+    // it as its shelf filed it (asFiled), so its ASS match is kept.
+    const ruled = new Set(Object.values(ASS_BRIEF_FORM).map((r) => r.documentId));
+    expect(ruled.size).toBe(11);
+    expect(everything.filter((d) => d.characteristics?.includes('in-forma-brevis') && !ruled.has(d.id))).toHaveLength(35);
+    expect(everything.filter((d) => d.characteristics?.includes('in-forma-brevis'))).toHaveLength(46);
   });
 
   it('carries the motu-proprio characteristic on every document also shelved as motu_proprio (#10)', () => {
@@ -4060,9 +4066,12 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     });
     const byGenre = new Map<string, number>();
     for (const d of cited) byGenre.set(d.genre ?? 'none', (byGenre.get(d.genre ?? 'none') ?? 0) + 1);
+    // #66's ruling 2 (ASS_BRIEF_FORM) moves two letters dated under the ring to
+    // `apostolic-letter` (*Vicario sulla terra*, ASS 20 p. 419; *Libentes intelleximus*, ASS 21
+    // p. 577): letter 182 -> 180, apostolic-letter 50 -> 52.
     expect(Object.fromEntries([...byGenre].sort())).toEqual({
-      'apostolic-exhortation': 1, 'apostolic-letter': 50, constitution: 2, encyclical: 53,
-      letter: 182, 'papal-bull': 6,
+      'apostolic-exhortation': 1, 'apostolic-letter': 52, constitution: 2, encyclical: 53,
+      letter: 180, 'papal-bull': 6,
     });
   });
 

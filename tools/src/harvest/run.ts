@@ -16,6 +16,7 @@ import { slugify } from '../slug.js';
 import { applyActa, citeKey, citeRef } from '../acta/join.js';
 import { categoryForHeading } from '../acta/categories.js';
 import { createFromActa } from '../acta/create.js';
+import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
 
 
@@ -390,6 +391,18 @@ for (const [year, parsed] of acta.parsed) {
     );
   }
   for (const e of r.reprints) console.log(`${citeRef(e)} is the later printing of an act printed twice (ACTA_REPRINTS); not a claim`);
+}
+
+// #66's rulings on the matched shelf records (ASS-born documents spec §4.4): a record the
+// join matched to an ASS entry whose evidence shows a brief (the ring in its dateline, a
+// heading `… NOMINE … MISSAE`, the Secretariat of Briefs' subscription) becomes
+// `apostolic-letter` + `in-forma-brevis`, by the curated rows of ASS_BRIEF_FORM -- never by
+// the shelf mapping -- each of which must still match what the join matched. Listed here
+// with the genre before; the data test holds the table and the rule in agreement.
+{
+  const changed = applyAssBriefForm(acta.result.matches, allDocs);
+  console.log(`ASS brief form (#66): ${changed.length} matched record(s) made apostolic-letter + in-forma-brevis`);
+  for (const c of changed) console.log(`  ${c.key} ${c.documentId}: ${c.was} -> apostolic-letter + in-forma-brevis (${c.fired})`);
 }
 
 // AAS-only documents (AAS-only documents spec §2-§6): the entries the join left

@@ -1267,7 +1267,7 @@
     "id": "mag:leo-xiii/vicario-sulla-terra-1887",
     "title": "Vicario sulla terra",
     "idStatus": "minted",
-    "genre": "letter",
+    "genre": "apostolic-letter",
     "issuerId": "rp:leo-xiii",
     "issuerType": "pope",
     "date": "1887-12-26",
@@ -1281,6 +1281,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Vicario sulla terra",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "letters",
     "acta": {
       "series": "ASS",
@@ -1774,7 +1777,7 @@
     "id": "mag:leo-xiii/libentes-intelleximus-1889",
     "title": "Libentes intelleximus",
     "idStatus": "minted",
-    "genre": "letter",
+    "genre": "apostolic-letter",
     "issuerId": "rp:leo-xiii",
     "issuerType": "pope",
     "date": "1889-04-19",
@@ -1787,6 +1790,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Libentes intelleximus",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "letters",
     "acta": {
       "series": "ASS",
@@ -2514,6 +2520,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Sapienter olim",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "apost_letters",
     "acta": {
       "series": "ASS",
@@ -5250,6 +5259,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Rei catholicae",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "apost_letters",
     "acta": {
       "series": "ASS",
@@ -5646,6 +5658,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Slavorum gentem",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "apost_letters",
     "acta": {
       "series": "ASS",
@@ -5702,6 +5717,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Parta humano generi",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "apost_letters",
     "acta": {
       "series": "ASS",
@@ -5876,6 +5894,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Non mediocri",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "apost_letters",
     "acta": {
       "series": "ASS",
@@ -5927,6 +5948,9 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Vigilantiae studiique",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
     "sourceGenreLabel": "apost_letters",
     "acta": {
       "series": "ASS",
