@@ -1,6 +1,6 @@
 {
   "source": "ass-15",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-15-1882.txt (623 pages)",
   "volume": 15,
   "year": 1882,
@@ -26,7 +26,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Benevolentiae caritas, qua Hibernos complectimur, et cuius au­",
         "dateline": "Datum Romae apud S. Petrum die 1 Augusti An. MDCCCLXXXII. Pontificatus Nostri anno quinto.",
-        "header": "97"
+        "header": "97",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "u Nella penosa e diffìcile si­ In per difficili aerumnisque",
         "dateline": "Datum Romae aquds.Petrum die VIII decem. A. MDCCCLXXXII. Pontificatus Nostri Anno Quinto.",
-        "header": "MOTU PROPRIO"
+        "header": "MOTU PROPRIO",
+        "subscription": null
       }
     }
   ],
@@ -213,6 +215,29 @@
         "raw": "Litterae Leonis XIII ad Equitem / F. Pustet ob novam susceptam / editionem operum Cosmae Ala­ / manni S. Iesu - Summa totius / philosophiae » 561"
       }
     ],
-    "omitted": []
+    "omitted": [],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": [
+        {
+          "description": "Breve; quo una eademque constituitur formula absolutionis, tum generalis, tum in articulo mortis, et benedictionis papalis, adhibenda penes tertiarios Franciscales , alias eiusdem ordinis familias, nec non penes alios regulares ordines ac Tertiarios, ad ipsos pertinentes",
+          "page": 49,
+          "raw": "Breve; quo una eademque con­ / stituitur formula absolutionis, / tum generalis, tum in articulo / mortis, et benedictionis papalis, / adhibenda penes tertiarios Fran­ / ciscales , alias eiusdem ordinis / familias, nec non penes alios / regulares ordines ac Tertiarios, / ad ipsos pertinentes . » 49",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve; quo nonnulla inseruntur sanctorum officia ^Kalendario tum universali , tum cleri Romani ; simulque praecipitur, quomodo mutanda sit rubrica generalis Breviarii Romani tit. x de translatione festorum, ut in utroque Kalendario habeantur sedes liberae ad nova officia introducenda",
+          "page": 54,
+          "raw": "Breve; quo nonnulla inseruntur san­ / ctorum officia ^Kalendario tum / universali , tum cleri Romani ; / simulque praecipitur, quomodo / mutanda sit rubrica generalis / Breviarii Romani tit. x de trans­ / latione festorum, ut in utroque / Kalendario habeantur sedes li­ / berae ad nova officia introdu­ / cenda » 54",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve; quo Sodalitio ab adoratione reparatrice nuncupato variae conceduntur Indulgentiae",
+          "page": 449,
+          "raw": "Breve; quo Sodalitio ab adoratione / reparatrice nuncupato variae / conceduntur Indulgentiae. 449",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

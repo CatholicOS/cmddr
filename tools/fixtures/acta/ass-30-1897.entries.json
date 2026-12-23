@@ -1,6 +1,6 @@
 {
   "source": "ass-30",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-30-1897.txt (767 pages)",
   "volume": 30,
   "year": 1897,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Militantis Ecclesiae suadet utilitas, non minus quam decus,",
         "dateline": "Datum Romae apud S. Petrum die i Augusti MDCCCXCVII, Pontificatus Nostri anno vigesimo. LEO PAPA XIII.",
-        "header": "3"
+        "header": "3",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Libet qaidem affari te his litteris, ut est consentaneum di­",
         "dateline": "Datum Romae apud Sanctum Petrum die 5 Iulii an. 1897, Pontificatus Nostri vigesimo.",
-        "header": "10"
+        "header": "10",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Augustissimae Virginis Mariae foveri assidue cultum et con-",
         "dateline": "Datum Romae apud S. Petrum die xn Septembris MDCCCXCVII, Pontificatus Nostri anno vicesimo. LEO PP. XIII.",
-        "header": "129"
+        "header": "129",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Sodalium Benedictinorum Ordinem, quem Nos in fidem",
         "dateline": "Datum Romae apud S. Petrum die 15 Decembris anno 1897, Pontificatus Nostri vicesimo.",
-        "header": "362 EPISTOLA ENCYCLICA"
+        "header": "362 EPISTOLA ENCYCLICA",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "LEO PP. XIII.",
         "opening": "Iucundo animum Nostrum sensu perfuderunt, Nostrisque",
         "dateline": "mem. die XXVIII dicti mensis probatum. Datum Romae apud S. Petrum sub annulo Piscatoris die I Martii MDCCCXCVIII Pontificatus Nostri Anno vigesimo.",
-        "header": "478 EX S. C. INQUISITIONIS"
+        "header": "478 EX S. C. INQUISITIONIS",
+        "subscription": "Pro Dno Card. MACCHI"
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Christianae reipublicae tam late fusa tamque operosa ad­",
         "dateline": "Datum Romae apud S. Petrum, die XXXI Octobris anno MDCCCLXXXXVII, Pontificatus Nostri Vigesimo.",
-        "header": "565"
+        "header": "565",
+        "subscription": null
       }
     }
   ],
@@ -314,6 +320,30 @@
     "omitted": [
       478,
       563
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve, quo indulgentia plenaria donatur fidelis, qui per tredecim ferias tertias, vel dominicas continuas vacaverit piis meditationes, vel supplicationibus, vel aliis pietatis exercitationibus ad Dei gloriam et s. Antonii Patavini honorem",
+          "page": 478,
+          "raw": "Breve, quo indulgentia plenaria do­ / natur fidelis, qui per tredecim / ferias tertias, vel dominicas con­ / tinuas vacaverit piis meditatio­ / nes, vel supplicationibus, vel / aliis pietatis exercitationibus ad / Dei gloriam et s. Antonii Pata­ / vini honorem 478",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Breve quo celestis patronus coetuum eucharisticorum constituitur S. Paschalis Baylon",
+          "page": 280,
+          "raw": "Breve quo celestis patronus coe­ / tuum eucharisticorum constitui­ / tur S. Paschalis Baylon . . 280",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve quoad solemnia celebranda Carpineti occasione sexti saeculi abeuntis ab obitu S. Ludovici Archiepiscopi Tolosani",
+          "page": 282,
+          "raw": "Breve quoad solemnia celebranda / Carpineti occasione sexti saeculi / abeuntis ab obitu S. Ludovici Ar­ / chiepiscopi Tolosani . . . 282",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

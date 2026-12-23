@@ -1,6 +1,6 @@
 {
   "source": "ass-41",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-41-1908.txt (810 pages)",
   "volume": 41,
   "year": 1908,
@@ -19,14 +19,15 @@
       "toponym": null,
       "description": "Qua Pontifex grati animi sensus profitetur erga imperatorem Sinarum.",
       "raw": "EPISTOLA / Qua Pontifex grati animi sensus profitetur erga imperatorem / Sinarum.",
-      "opening": "Augustissime et potentissime Imperator, salutem et prosperitatem.",
+      "opening": "Quibus Nos litteris septuagesimum aetatis annum faustum et",
       "anchor": "dateline",
       "evidence": {
         "heading": "EPISTOLA / Qua Pontifex grati animi sensus profitetur erga imperatorem / Sinarum.",
         "salutation": "PIUS PP. x",
         "opening": "Augustissime et potentissime Imperator,",
         "dateline": "Datum Romae apud S. Petrum, die VIII Iunii MDCCCCV, Pontificatus Nostri anno secundo.",
-        "header": "12                                                      Epistola"
+        "header": "12                                                      Epistola",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Qui eucharisticum ex universis populis coetum, Romae",
         "dateline": "Datum Romae apud S. Petrum, die ix Iunii MDCCCCV, Pontificatus Nostri anno secundo.",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Sancti doctoris Alfonsi de Ligorio ea est in Ecclesia",
         "dateline": "Datum Romae apud S. Petrum, die xn Iunii MDCCCCV, Pontificatus Nostri anno secundo.",
-        "header": "Epistola                                                                    i5"
+        "header": "Epistola                                                                    i5",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Vestras e Fuldensi congressione litteras, summi erga Nos",
         "dateline": "Datum Romae apud S. Petrum, die xv Iunii MDCCCCV, Pontificatus Nostri secundo.",
-        "header": "i6                                                     Epistola"
+        "header": "i6                                                     Epistola",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Quae bona, fausta ac felix procul dubio futura est res,,",
         "dateline": "Datum Romae apud S. Petrum, die xix Iunii a. MDCCCCV» Pontificatus Nostri secundo.",
-        "header": "i8                                                            Epistola"
+        "header": "i8                                                            Epistola",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "La benevolenza, che nutriamo verso il Pontificio Semi­",
         "dateline": "Dalle stanze del Vaticano, il 23 Giugno 1905.",
-        "header": "Epistola                                                                          l9"
+        "header": "Epistola                                                                          l9",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quem Burgensem Antistitem manu tantum Romani Pon­",
         "dateline": "Datum Romae apud S. Petrum, die xxv Iunii a. MDCCCCV, Pontificatus Nostri secundo.",
-        "header": "20                                                                    Epistola"
+        "header": "20                                                                    Epistola",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "Relicturus Ecclesiam, quam sanguine suo acquisiverat, ac",
         "dateline": null,
-        "header": "Allocutio                                                                 21"
+        "header": "Allocutio                                                                 21",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "Vi ringrazio, Signor Cardinale, dei sentimenti di devozione",
         "dateline": null,
-        "header": "Allocutio                                                                                 3i"
+        "header": "Allocutio                                                                                 3i",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Singulari curare studio, ut praeclarus Ordo Fratrum Mi­",
         "dateline": "Datum Romae apud S. Petrum, die xvn Septembris anno MCMVII, Pontificatus Nostri quinto.",
-        "header": "•H                                                              Motu Proprio"
+        "header": "•H                                                              Motu Proprio",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": "PIUS PP. X",
         "opening": "In domibus Ordinum religiosorum illud permagni sane",
         "dateline": "Datum Romae apud S. Petrum, die xvn Septembris anno MCMVII, Pontificatus Nostri quinto.",
-        "header": "Motu Proprio                                                                  35"
+        "header": "Motu Proprio                                                                  35",
+        "subscription": null
       }
     },
     {
@@ -279,7 +290,8 @@
         "salutation": "PIUS PP. X",
         "opening": "In hac Beati Petri Principis Apostolorum Cathedra, nullis",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, -die XIX Iulii MCMVii, Pontificatus Nostri anno quarto.",
-        "header": "Ex Secretaria Brevium                                                                    37"
+        "header": "Ex Secretaria Brevium                                                                    37",
+        "subscription": "R. Card. MERRY DEL VAL a Secretis Status."
       }
     },
     {
@@ -302,7 +314,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Solemnia sacra, quae in mensem Februarium proximum",
         "dateline": "Datum Romae apud S. Petrum, die xxiv Decembris anno MCMVH, Pontificatus Nostri quinto.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -325,7 +338,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Hagnae virginis Aedem, quae in Foro agonali est, nihil",
         "dateline": "Datum Romae die xix Ianuarii MCMVIII, Pontificatus Nostri anno quinto.",
-        "header": "66                                                            Epistola"
+        "header": "66                                                            Epistola",
+        "subscription": null
       }
     },
     {
@@ -348,7 +362,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Habitus, biennio ante, a catholicis Austriae conventus,",
         "dateline": "Datum Romae apud S. Petrum, die VIII Octobris MCMVII, Pontificatus Nostri anno quinto. PIUS PP. X",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -371,7 +386,8 @@
         "salutation": null,
         "opening": "Ringraziamo vivamente Lei, Signor Cardinale e con Lei",
         "dateline": null,
-        "header": "Allocutio"
+        "header": "Allocutio",
+        "subscription": null
       }
     },
     {
@@ -387,14 +403,15 @@
       "toponym": null,
       "description": "Indulgentia plenaria in forma iubilaei conceditur visitantibus cryptam de \" Massabielle „ civitatis Lapurdensis.",
       "raw": "Indulgentia plenaria in forma iubilaei conceditur visitantibus / cryptam de \" Massabielle „ civitatis Lapurdensis.",
-      "opening": "Universis Xtifidelibus praesentes Litteras inspecturis, salutem et Apostolicam",
+      "opening": "Summa Deus hominum miseratione motus, mirifica subinde facit,",
       "anchor": "dateline",
       "evidence": {
         "heading": "Indulgentia plenaria in forma iubilaei conceditur visitantibus / cryptam de \" Massabielle „ civitatis Lapurdensis.",
         "salutation": "PIUS PP. X",
         "opening": "Universis Xtifidelibus praesentes Litteras inspecturis,",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die XXVII Novembris MCMVII, Pontificatus Nostri anno quinto. R. Card. MERRY DEL VAL, a Secretis Status.",
-        "header": "Ex Secretaria Brevium"
+        "header": "Ex Secretaria Brevium",
+        "subscription": "R. Card. MERRY DEL VAL, a Secretis Status."
       }
     },
     {
@@ -417,7 +434,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Qua tu prudentia et vigilantia Archidioecesim regas tuam,",
         "dateline": "Datum Romae apud S. Petrum, die xxvn Maii an. MCMVII, Pontificatus Nostri quarto.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -440,7 +458,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Progredientem aetatis nostrae maiorum venenatum fon­",
         "dateline": "Datum Romae apud S. Petrum, die x Ianuarii MCMVIII, Pontificatus Nostri anno quinto.",
-        "header": "198                                                      Epistola"
+        "header": "198                                                      Epistola",
+        "subscription": null
       }
     },
     {
@@ -463,7 +482,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Tuum illud opusculum, in quo scripta Cardinalis Newman",
         "dateline": "Datum Romae apud S. Petrum, die x Martii anno MCMVIII, Pontificatus Nostri quinto. PIUS PP. X",
-        "header": "200                                                             Epistola"
+        "header": "200                                                             Epistola",
+        "subscription": null
       }
     },
     {
@@ -486,7 +506,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Laeti libentesque, redeunte prope diem memoria anni quin­",
         "dateline": "Datum Romae apud S. Petrum, die xix Februarii MCMVHI, Pontificatus nostri anno quinto.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -509,7 +530,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Studiosa erga Iesu Christi Vicarium voluntas Argentino-",
         "dateline": "Datum Romae apud S. Petrum, die xxiv Aprilis MCMVIII, Pontificatus Nostri anno quinto.",
-        "header": "Epistola                                                                 299"
+        "header": "Epistola                                                                 299",
+        "subscription": null
       }
     },
     {
@@ -532,7 +554,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Neminem latet festum SSmi Corporis Christi Domini in­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die xxx Iulii MCMVi, Pontificatus Nostri anno tertio.",
-        "header": "3oo                                               Ex Secretaria Brevium"
+        "header": "3oo                                               Ex Secretaria Brevium",
+        "subscription": "Pro Dno Card. MACCHI"
       }
     },
     {
@@ -555,7 +578,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Cum Nobis Apostolorum Principis Cathedram obtinenti-",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die i Februarii MDCCCCVIII, Pontificatus Nostri anno quinto.",
-        "header": "Ex Secretaria Brevium                                                             3oi"
+        "header": "Ex Secretaria Brevium                                                             3oi",
+        "subscription": "R. Card. MERRY DEL VAL, a Secretis Status."
       }
     },
     {
@@ -578,7 +602,8 @@
         "salutation": "PIUS PP. X",
         "opening": "VICTOR-LUCIEN Card. LECOT, Archevêque de Bordeaux.",
         "dateline": "Donné à Rome, 17 Mai de l'année 1908, de Notre Pontificat la cinquième. PIUS PP. X",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -601,7 +626,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Immortalia promerita aut praeclare facta maiorum certis",
         "dateline": "Datum Romae apud S. Petrum, die xxxi Martii MCMVIÌI, Pontificatus Nostri anno quinto.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -624,7 +650,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Iucunda valde memoratu sunt nobis quum omnium dioe­",
         "dateline": "Datum Romae apud S. Petrum, die III Aprilis MCMVIII, Pontificatus Nostri anno quinto.",
-        "header": "578                                                      Epistola"
+        "header": "578                                                      Epistola",
+        "subscription": null
       }
     },
     {
@@ -647,7 +674,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Saecularis ab ortu Archidioecesis celebritas fidelibus ec­",
         "dateline": "Datum Romae apud S. Petrum, die xvi Aprilis MCMVIII, Pontificatus Nostri anno quinto. PIUS PP. X.",
-        "header": "Epistola                                                              579"
+        "header": "Epistola                                                              579",
+        "subscription": null
       }
     },
     {
@@ -663,14 +691,15 @@
       "toponym": null,
       "description": "Indulgentia plenaria favore archidioecesis Quebecensis.",
       "raw": "Indulgentia plenaria favore archidioecesis Quebecensis.",
-      "opening": "Universis christifidelibus praesentes litteras inspecturis, salutem et Apostolicam",
+      "opening": "Retulit ad nos Quebecensis Archiepiscopus proximo Iunio mense,",
       "anchor": "dateline",
       "evidence": {
         "heading": "Indulgentia plenaria favore archidioecesis Quebecensis.",
         "salutation": "PIUS PP. X",
         "opening": "Universis christifidelibus praesentes litteras inspecturis,",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die ix Martii MCMVIII, Pontificatus Nostri anno quinto. R. Card. MERRY DEL VAL, a Secretis Status.",
-        "header": "58o                                                Ex Secretaria Brevium"
+        "header": "58o                                                Ex Secretaria Brevium",
+        "subscription": "R. Card. MERRY DEL VAL, a Secretis Status."
       }
     },
     {
@@ -693,7 +722,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Cum sicuti ad Nos retulit hodiernus rector Diaconiae ad",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die XXV Maii MDCCCCVIII, Pontificatus Nostri anno quinto. R. Card. MERRY DEL VAL, a Secretis Status.",
-        "header": "Ex Secretaria Brevium                                                                  58i"
+        "header": "Ex Secretaria Brevium                                                                  58i",
+        "subscription": "R. Card. MERRY DEL VAL, a Secretis Status."
       }
     },
     {
@@ -716,7 +746,8 @@
         "salutation": null,
         "opening": "Me taedet preces tuas exaudiré non posse eo quod S. Ri­",
         "dateline": "Ex aedibus Vaticanis, die 9 Iulii 1908. PIUS PP. X",
-        "header": "Epistola                                                          621"
+        "header": "Epistola                                                          621",
+        "subscription": null
       }
     },
     {
@@ -739,7 +770,8 @@
         "salutation": null,
         "opening": "L'emozione che, voi Monsignore Arcivescovo, provate",
         "dateline": null,
-        "header": "622                                                                           Allocutio"
+        "header": "622                                                                           Allocutio",
+        "subscription": null
       }
     },
     {
@@ -762,7 +794,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Romani Pontifices qui universa in Ecclesiam sibi divini­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die xiv Aprilis MCMViii, Pontificatus Nostri anno quinto.",
-        "header": "Ex Secretaria Brevium                                                                        623"
+        "header": "Ex Secretaria Brevium                                                                        623",
+        "subscription": "R. Card. MERRY DEL VAL,"
       }
     },
     {
@@ -785,7 +818,8 @@
         "salutation": null,
         "opening": "Solatium Nos, illudque tam grande quam fuerat ante ex-",
         "dateline": "Datum Romae die xv Octobris MCMVIII, Pontificatus Nostri anno sexto. PIUS PP. X",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -808,7 +842,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Christiani nominis dum nullo quidem tempore acerrimi",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die XXII Ianuarii MDCCCCVIII, Pontificatus Nostri anno quinto. R. Card. MERRY DEL VAL.",
-        "header": "74«                                          Ex Secretaria Brevium"
+        "header": "74«                                          Ex Secretaria Brevium",
+        "subscription": "R. Card. MERRY DEL VAL."
       }
     },
     {
@@ -831,7 +866,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Inexhausta Deus charitate non desinit in Ecclesia sua sub­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die xi Ianuarii MDCCCCVIII, Pontificatus Nostri anno quinto.",
-        "header": "Ex Secretaria Brevium                                                                      757"
+        "header": "Ex Secretaria Brevium                                                                      757",
+        "subscription": "R. Card. MERRY DEL VAL."
       }
     },
     {
@@ -854,7 +890,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Mirabilis in Sanctis suis Deus, omni tempore Ecclesiae",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die III Maii MDCCCCVIII, Pontificatus Nostri anno quinto. R. Card. MERRY DEL VAL.",
-        "header": "766                                             Ex Secretaria Brevium"
+        "header": "766                                             Ex Secretaria Brevium",
+        "subscription": "R. Card. MERRY DEL VAL."
       }
     }
   ],
@@ -1209,6 +1246,29 @@
       748,
       757,
       766
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve quo sacerdotibus qui operam suam impendent pio Operi Propagationis Fidei facultas benedicendi Rosaria eisque adnectendi indulgentias a Patribus Crucigeris appellatas conceditur",
+          "page": 301,
+          "raw": "Breve quo sacerdotibus qui operam suam impendent pio Operi Pro­ / pagationis Fidei facultas benedicendi Rosaria eisque adnectendi / indulgentias a Patribus Crucigeris appellatas conceditur . . » 3oi",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve beatificationis Ven. Servae Dei Mariae Magdalenae Postel, in- stitutricis sororum scholarum christianarum a Misericordia,",
+          "page": 748,
+          "raw": "Breve beatificationis Ven. Servae Dei Mariae Magdalenae Postel, in- / stitutricis sororum scholarum christianarum a Misericordia, pag. 748",
+          "heading": "EX SECRETARIA BREVIUM"
+        },
+        {
+          "description": "Breve beatificationis Ven. Servi Dei Gabrielis a dolorosa Virgine, clerici professi congregationis Clericorum regularium excalcea- torum SS. Crucis et Passionis D. N. I. C",
+          "page": 766,
+          "raw": "Breve beatificationis Ven. Servi Dei Gabrielis a dolorosa Virgine, / clerici professi congregationis Clericorum regularium excalcea- / torum SS. Crucis et Passionis D. N. I. C » 766",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "source": "ass-29",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-29-1896.txt (768 pages)",
   "volume": 29,
   "year": 1896,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Fidentem piumque animum erga Virginem beatissimam,",
         "dateline": "Datum Romae apud Sanctum Petrum die xx Septembris anno MDCCCXCVI, Pontificatus Nostri decimo nono.",
-        "header": "204"
+        "header": "204",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Très Puissant Negus Negesti, Potentissime Negus Negesti,",
         "dateline": "Pierre, le 11 Mai de l'année Dat. Romae apud S. Petrum, 1896, de Notre Pontificat la dix- die XX Maii, anno MDCCCXCVI. neuvième. Pontificatus nostri anno xix.",
-        "header": "268"
+        "header": "268",
+        "subscription": null
       }
     },
     {
@@ -65,14 +67,15 @@
       "toponym": null,
       "description": "quo conceditur indulgentia plenaria occasione exeuntis anni quinti et vige­ sima quo R. Pontifex Leo XIU adscitus est in tertio ordine s. Francisci.",
       "raw": "BREVE quo conceditur indulgentia plenaria occasione exeuntis anni quinti et vige­ / sima quo R. Pontifex Leo XIU adscitus est in tertio ordine s. Francisci.",
-      "opening": "Ad futurum rei memoriam. Die trigesimo proximi mensis",
+      "opening": "Die trigesimo proximi mensis Maii, exeunte feliciter anno",
       "anchor": "dateline",
       "evidence": {
         "heading": "BREVE quo conceditur indulgentia plenaria occasione exeuntis anni quinti et vige­ / sima quo R. Pontifex Leo XIU adscitus est in tertio ordine s. Francisci.",
         "salutation": "LEO PP. XIII",
         "opening": "Ad futurum rei memoriam.",
         "dateline": "Datum Romae apud S. Petrum sub Annulo Piscatoris die XXIII Februarii MDCCGXGVII Pontificatus Nostri Anno Decimonono.",
-        "header": "636"
+        "header": "636",
+        "subscription": "Pro Dno Card. MACCHI"
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "— Religioni apud Anglos aeternaeque animarum saluti pro mu­",
         "dateline": "Datum Romae apud Sanctum Petrum, die v Novembris anno MDCCCXCVI, Pontificatus Nostri decimo nono.",
-        "header": "664"
+        "header": "664",
+        "subscription": null
       }
     }
   ],
@@ -240,6 +244,24 @@
     ],
     "omitted": [
       636
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Breve quo conceditur indulgentia plenaria occasione exeuntis anni 25, quo Leo XIII adscriptus fuit in tertio ordine s. Francisci",
+          "page": 636,
+          "raw": "Breve quo conceditur indulgentia / plenaria occasione exeuntis an­ / ni 25, quo Leo XIII adscriptus / fuit in tertio ordine s. Fran­ / cisci 636",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": [
+        {
+          "description": "Breve SSmi D. N. Leonis XIII, quo ad dignitatem Archisodalitatis e- vehitur Sodalitas erecta in Aede ss. Andreae et Claudii Romae, eo fine ut honor et cultus SSmi Sacramenti longe lateque proferatur per solemnem atque perpetuam Eius expositionem et adorationem",
+          "page": 753,
+          "raw": "Breve SSmi D. N. Leonis XIII, quo / ad dignitatem Archisodalitatis e- / vehitur Sodalitas erecta in Aede / ss. Andreae et Claudii Romae, / eo fine ut honor et cultus SSmi / Sacramenti longe lateque profe­ / ratur per solemnem atque per­ / petuam Eius expositionem et / adorationem 753",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "source": "ass-8",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-08-1874.txt (748 pages)",
   "volume": 8,
   "year": 1874,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Conspici ente s Nos quo acerbitates et gravitatis tribulationes",
         "dateline": null,
-        "header": "(77"
+        "header": "(77",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": null,
         "opening": "Curarum nostrarum partem esse agnoso.mles his praeser­",
         "dateline": null,
-        "header": "ùÔÎ"
+        "header": "ùÔÎ",
+        "subscription": null
       }
     },
     {
@@ -65,14 +67,15 @@
       "toponym": null,
       "description": "",
       "raw": "LITTERAE APOSTOLICAE",
-      "opening": "Venerabiles Fratres et Dilecti Filii, salutem et Apostolicam",
+      "opening": "In universa Dei Ecclesia custodes ac vindices catholicae",
       "anchor": "dateline",
       "evidence": {
         "heading": "LITTERAE APOSTOLICAE",
         "salutation": "PIUS PP. IX.",
         "opening": "Venerabiles Fratres et Dilecti Filii, salutem et Apostoli­",
         "dateline": "Datum Romae apud S. Petrum die 31 Martii an. 1875. Pontificatus Nostri Anno Vigesimonono.",
-        "header": "493"
+        "header": "493",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Perillustres et adm. Rendi Domini.",
         "dateline": "mandamus. — Datum Romae apud Sanctum Petrum sub annulo Piscatoris die XXII iunii MDCCCLXXV, Pontificatus Nostri anno trigesimo. — >fe Loco sigilli.",
-        "header": "622 LITTERAE AÍ'OSiOLlCAE"
+        "header": "622 LITTERAE AÍ'OSiOLlCAE",
+        "subscription": "F. CARD. ASQUINIUS."
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Pervenerunt ad Nos tuae litterae, quibus Nobis significa­",
         "dateline": "Datum Romae apud S. Petrum die 11 Augusti 1875, Pontificatus Nostri anno tricesimo. Acta Tom. VIII, fase. X.OVU Ih",
-        "header": "C85"
+        "header": "C85",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": "PIUS PP. IX.",
         "opening": "Ea, quae ad Nos retulisti tuis litteris die 16 elapsi Iunii",
         "dateline": "Datum Romae apud S. Petrum die 3 Iulii 1875, Pontificatus Nostri anno tricesimo.",
-        "header": "6S7"
+        "header": "6S7",
+        "subscription": null
       }
     }
   ],
@@ -501,6 +507,10 @@
     "omitted": [
       177,
       301
-    ]
+    ],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": []
+    }
   }
 }

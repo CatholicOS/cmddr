@@ -27,7 +27,7 @@ import type { SummaCheck } from './summa.js';
 import { ASS_PAGE_OFFSETS, type AssPageOffset } from './curation.js';
 import { assDate } from './ass-dates.js';
 import {
-  HEADING_RE, SALUTATION_RE, ADDRESSEE_RE, GREETING_RE, INLINE_GREETING_RE, ABOVE_FORMULA_RE,
+  HEADING_RE, SALUTATION_RE, ADDRESSEE_RE, GREETING_RE, INLINE_GREETING_RE, stripFormula, isOwnLineAddress, ABOVE_FORMULA_RE,
   SIGNED_DATELINE_RE, SIGNATURE_RE, RING_RE,
   isCaps, isOpening, isBreveOpening, breveTitle, popeOf, unaccent, joinBreaks, quotedLines, headingOf, capsAbove, blanksAfter,
 } from './ass-headings.js';
@@ -43,7 +43,59 @@ export interface AssEvidence {
   dateline: string | null;
   /** The first non-blank line of the page the heading is on (its running header or page number). */
   header: string;
+  /** The countersignature: the first line, within the four after the dateline, that names an office or a cardinal (SUBSCRIPTION_RE), trimmed; null when there is none. Recorded, never interpreted here. */
+  subscription: string | null;
 }
+
+/** A line that names the subscriber: a cardinal, or the Secretariat of Briefs' office phrase (`a Brev.`, `a Secretis Brevium`). */
+export const SUBSCRIPTION_RE = /\bCARD\b|\bCard\b|a Brev|a Secretis|Secretari/;
+
+/**
+ * The subscription of the act whose dateline opens at `lines[from]`: the first line of the
+ * four after the dateline's end (datelineEnd) that SUBSCRIPTION_RE reads, trimmed (the
+ * store's wide column gaps, where a running head shares the line, left as they are). The
+ * search stops at the next act's heading (headingOf), so a cardinal the next act addresses
+ * (`LITTERAE … / AD EMUM CARD. NINA`) is never the previous act's subscriber. A line the OCR
+ * broke inside a word (`Famulus FRANCISCUS MER­` over `CURIALI SS. D. N. a Brev. ad Pr.`) is
+ * joined to the line above it when that line ends in a hyphen and lies in the window, so the
+ * name is whole.
+ */
+export function subscriptionAfter(lines: readonly string[], from: number): string | null {
+  const start = datelineEnd(lines, from);
+  for (let k = start; k < Math.min(lines.length, start + 4); k++) {
+    if (headingOf(lines[k]!)) break;
+    if (!SUBSCRIPTION_RE.test(lines[k]!)) continue;
+    const above = k > start ? lines[k - 1]! : '';
+    return (/[-\u00AD]\s*$/.test(above) ? joinBreaks([above, lines[k]!]) : lines[k]!.trim());
+  }
+  return null;
+}
+
+/**
+ * The line after the dateline that opens at `lines[from]`: the one after the line that
+ * completes `Pontificatus Nostri` (its breaks joined), within the dateline's first four lines
+ * and before a blank; else, for a dateline that names no pontificate (the signed one), after
+ * its quoted lines. It is not quotedLines' length, which runs on through a signature set
+ * under a two-line dateline with no blank between them (CodeRabbit on PR #70).
+ *
+ * When the pontificate's year does not close on that line (`… Pontificatus Nostri` over
+ * `anno vicesimo tertio.`, 75 datelines of the store; CodeRabbit on PR #70, round 2), the
+ * next line is the dateline's too, unless it is blank, a heading, a subscription or the
+ * pope's signature, so that the four lines after the dateline start after the year.
+ */
+export function datelineEnd(lines: readonly string[], from: number): number {
+  for (let k = from; k < Math.min(lines.length, from + 4); k++) {
+    if (k > from && lines[k]!.trim() === '') break;
+    if (!PONTIFICATUS_RE.test(joinBreaks(lines.slice(from, k + 1)))) continue;
+    const next = lines[k + 1];
+    const open = !YEAR_CLOSED_RE.test(lines[k]!.replace(/^.*?(?:Pontificatus\s+[NnÑ]ostri|(?:del|Del)\s+Nostro\s+Pontificato)/, ''));
+    const continues = open && next !== undefined && next.trim() !== '' && !headingOf(next) && !SUBSCRIPTION_RE.test(next) && !SIGNATURE_RE.test(next);
+    return k + (continues ? 2 : 1);
+  }
+  return from + quotedLines(lines, from).length;
+}
+/** The rest of a `Pontificatus Nostri` line once the year is closed: it ends in a period, a guillemet or a footnote mark (`anno vicesimotertio,» (1)`, ASS 4 (1868) 121). */
+const YEAR_CLOSED_RE = /[.»>]\s*(?:\(\d\))?\s*$/;
 
 export interface AssEntry extends ActaEntry {
   series: 'ASS';
@@ -386,11 +438,22 @@ function readAct(pages: readonly string[], anchor: Anchor, floor: Located | null
   const past = pastPreamble(hl, j, bodyEnd);
   const withOpening = hl.slice(j, Math.min(past + 1, bodyEnd)).findIndex((l) => INLINE_GREETING_RE.test(l) && GREETING_RE.test(l.match(INLINE_GREETING_RE)![1]!));
   if (withOpening >= 0) { j += withOpening; inline = hl[j]!.match(INLINE_GREETING_RE)![2]!; } else j = past;
+  // An address on a line of its own, the text on the next line, is a salutation too (isOwnLineAddress).
+  // (Not when the greeting follows on the next line: that address is stripFormula's.)
+  if (inline === null && j + 1 < bodyEnd && isOwnLineAddress(hl[j]!)) {
+    let n = j + 1;
+    while (n + 1 < bodyEnd && hl[n]!.trim() === '') n++;
+    if (!GREETING_RE.test(hl[n]!) && !/^\s*salut/i.test(hl[n]!)) j = n;
+  }
   // The opening: the first eight words from the opening line onward (line breaks joined,
   // the guillemets of ASS 1 dropped), from the text after an inline greeting when the
   // greeting shares the line (INLINE_GREETING_RE).
   const openingLines = inline !== null ? [inline, ...hl.slice(j + 1, Math.min(bodyEnd, j + 3))] : hl.slice(j, Math.min(bodyEnd, j + 3));
-  const words = joinBreaks(openingLines).split(' ').filter((w) => /[A-Za-z0-9]/.test(w)).map((w) => w.replace(/^[«»<>]+|[«»<>]+$/g, '')).filter((w) => w !== '');
+  // A formula that runs into the opening (perpetuity clause, greeting-closed address) is a salutation: skipped, from a window long enough for the formula to break across lines (spec §4.1).
+  const formulaLines = inline !== null ? [inline, ...hl.slice(j + 1, Math.min(bodyEnd, j + 6))] : hl.slice(j, Math.min(bodyEnd, j + 6));
+  const plain = joinBreaks(openingLines);
+  const stripped = stripFormula(joinBreaks(formulaLines));
+  const words = (stripped !== joinBreaks(formulaLines).replace(/\s+/g, ' ') ? stripped : plain).split(' ').filter((w) => /[A-Za-z0-9]/.test(w)).map((w) => w.replace(/^[«»<>]+|[«»<>]+$/g, '')).filter((w) => w !== '');
   if (words.length < 3) return { defect: { page: heading.page, reason: 'no-opening', lines: [headingText, ...(salutation ? [salutation] : []), ...openingLines.map((l) => l.trim())] } };
   const opening = words.slice(0, 8).join(' ');
   // 4. The pope, from the block (its line breaks joined: `Pa­ / pae XIII`, ASS 33 (1900) 385), the salutation or the description.
@@ -414,6 +477,7 @@ function readAct(pages: readonly string[], anchor: Anchor, floor: Located | null
   // 6. The page: the PDF page, which the running header must not contradict
   // (headerAgreesASS, the ASS-only relaxation of headerAgrees; 2c-ii Task 6).
   const header = headerOf(pages[heading.page - 1]!);
+  const subscription = anchor.kind === 'dateline' ? subscriptionAfter(at(anchor.page), anchor.line) : null;
   if (!headerAgreesASS(header, heading.page, opts.volume)) return { defect: { page: heading.page, reason: 'header-mismatch', lines: [header, headingText] } };
   const description = block.slice(0, 1).map((l) => unaccent(l).replace(HEADING_RE, '$3').trim()).concat(block.slice(1)).join(' ').replace(/\s+/g, ' ').trim();
   return {
@@ -421,7 +485,7 @@ function readAct(pages: readonly string[], anchor: Anchor, floor: Located | null
       series: 'ASS', volume: opts.volume, year: opts.year, page: heading.page, pope, category, date,
       incipit: null, quoted: false, toponym: null, description, raw: headingText,
       opening, anchor: anchor.kind,
-      evidence: { heading: headingText, salutation, opening: joinBreaks(openingLines.slice(0, 1)), dateline, header },
+      evidence: { heading: headingText, salutation, opening: joinBreaks(openingLines.slice(0, 1)), dateline, header, subscription },
     },
   };
 }
@@ -442,4 +506,19 @@ export function scanVolume(pages: readonly string[], opts: { volume: number; yea
     previous = { page: a.page, line: a.line };
   }
   return { entries, defects };
+}
+
+/**
+ * The subscription of a curated reading (ASS_READINGS): the first short single-quoted passage
+ * of its evidence that SUBSCRIPTION_RE reads and that the prose introduces as a signature
+ * (`countersigned l. 15 'L. Card. NINA.'`, `'N. Card. Paracciani Claretti.' under it`), else
+ * null. The evidence quotes the volume's lines as prose, and a cardinal named in an addressee
+ * or in the body is not a subscription, so a quotation the prose does not call one is left.
+ */
+export function subscriptionOfEvidence(evidence: string): string | null {
+  for (const m of evidence.matchAll(/(?<![A-Za-z])'([^']{1,60})'(?![A-Za-z])/g)) {
+    const around = evidence.slice(Math.max(0, m.index! - 40), m.index!) + evidence.slice(m.index! + m[0].length, m.index! + m[0].length + 12);
+    if (SUBSCRIPTION_RE.test(m[1]!) && /countersign|signed|under it/i.test(around)) return m[1]!.trim();
+  }
+  return null;
 }

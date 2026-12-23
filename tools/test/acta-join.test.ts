@@ -6,7 +6,8 @@ import { conciliarPartLines } from '../src/acta/conciliar.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import { pagelessKey, sidecarPath, type PagesSidecar } from '../src/acta/recover.js';
 import type { ActaEntry } from '../src/acta/index.js';
-import type { ActaMatch, ActaMatchResult } from '../src/acta/match.js';
+import { matchActa, type ActaMatch, type ActaMatchResult } from '../src/acta/match.js';
+import { isActaShelf } from '../src/acta/create.js';
 import type { DocumentRecord } from '../src/types.js';
 
 describe('loadActaIndexes with the sidecars (spec §10.3)', () => {
@@ -292,15 +293,21 @@ describe('loadActaIndexes with an ASS source (ass volumes spec §5)', () => {
   const row = { description: 'Litterae', page: 3, raw: 'Litterae 3' };
   it('rejects a reading that answers no finding', () => {
     // A summa with a row, so the scan is not the empty one every reading answers (ASS 1).
-    expect(() => applyAssReadings({ ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [row], omitted: [] } }, 33, 1900, { 'ASS:33:999': reading }))
+    expect(() => applyAssReadings({ ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [row], omitted: [], briefs: { claimed: [], unclaimed: [] } } }, 33, 1900, { 'ASS:33:999': reading }))
       .toThrow(/stale reading ASS:33:999/);
     // The unclaimed row's page answers.
-    expect(applyAssReadings({ ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [row], omitted: [] } }, 33, 1900, { 'ASS:33:3': reading }))
+    expect(applyAssReadings({ ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [row], omitted: [], briefs: { claimed: [], unclaimed: [] } } }, 33, 1900, { 'ASS:33:3': reading }))
       .toMatchObject([{ page: 3, anchor: 'reading', series: 'ASS', volume: 33, year: 1900, incipit: null, opening: 'a b c' }]);
   });
+  it('accepts a reading at an unclaimed brief row\'s page (phase 2c-iii)', () => {
+    const brief = { description: 'Breve', page: 5, raw: 'Breve 5' };
+    const scan = { ...emptyScan(), summa: { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [brief] } } };
+    expect(applyAssReadings(scan, 33, 1900, { 'ASS:33:5': reading })).toMatchObject([{ page: 5, anchor: 'reading' }]);
+    expect(() => applyAssReadings(scan, 33, 1900, { 'ASS:33:6': reading })).toThrow(/stale reading ASS:33:6/);
+  });
   it('accepts a reading at any page from the previous anchor through a no-heading defect\'s page, which is the dateline\'s, not the heading\'s (the Task 4 ruling)', () => {
-    const scanned = (page: number) => ({ ...reading, series: 'ASS' as const, volume: 23, year: 1890, page, incipit: null, quoted: false, toponym: null, raw: '', anchor: 'dateline' as const, evidence: { heading: '', salutation: null, opening: '', dateline: null, header: '' } });
-    const scan = { ...emptyScan(), entries: [scanned(518)], defects: [{ page: 526, reason: 'no-heading' as const, lines: [] }], summa: { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [] } };
+    const scanned = (page: number) => ({ ...reading, series: 'ASS' as const, volume: 23, year: 1890, page, incipit: null, quoted: false, toponym: null, raw: '', anchor: 'dateline' as const, evidence: { heading: '', salutation: null, opening: '', dateline: null, header: '', subscription: null } });
+    const scan = { ...emptyScan(), entries: [scanned(518)], defects: [{ page: 526, reason: 'no-heading' as const, lines: [] }], summa: { pages: null, rows: [row], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [] } } };
     // ASS 23 (1890-91): the motu proprio at p. 522, whose dateline the scanner found at p. 526 (ASS_READINGS).
     expect(applyAssReadings(scan, 23, 1890, { 'ASS:23:522': reading }).map((e) => [e.page, e.anchor])).toEqual([[518, 'dateline'], [522, 'reading']]);
     expect(applyAssReadings(scan, 23, 1890, { 'ASS:23:518': reading }).map((e) => [e.page, e.anchor])).toEqual([[518, 'reading']]);
@@ -318,5 +325,39 @@ describe('loadActaIndexes with an ASS source (ass volumes spec §5)', () => {
     expect(applyAssReadings(emptyScan(), 1, 1865, { 'ASS:1:193': reading, 'ASS:1:744': reading }).map((e) => e.page)).toEqual([193, 744]);
     // Defects alone do not make a scan non-empty: ASS 1's three no-heading defects sit beside no entry and no summa row.
     expect(applyAssReadings({ ...emptyScan(), defects: [{ page: 325, reason: 'no-heading', lines: [] }] }, 1, 1865, { 'ASS:1:744': reading }).map((e) => e.page)).toEqual([744]);
+  });
+});
+
+describe('the ASS entries PR 2 would mint from (2c-iii final review: an unmatched entry\'s date and opening become a permanent id)', () => {
+  it('gives every curated reading a calendar date (ASS 25 (1892) 8 carried `????-??-??` past a fix round that quoted its dateline)', () => {
+    // No row today marks its date unreadable; one that must would need its own exemption here.
+    const bad: string[] = [];
+    for (const [key, row] of Object.entries(ASS_READINGS)) {
+      const m = row.date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const d = m ? new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))) : null;
+      if (d === null || d.toISOString().slice(0, 10) !== row.date) bad.push(`${key} ${row.date}`);
+    }
+    expect(bad).toEqual([]);
+  });
+  it('dates ASS 15 (1882) 193 by its own dateline (p. 194, 25 May 1882), not by the one closing *Cum multa* (p. 246), which has its own reading', () => {
+    expect(ASS_READINGS['ASS:15:193']!.date).toBe('1882-05-25');
+    expect(ASS_READINGS['ASS:15:241']!.date).toBe('1882-12-08');
+    expect(ASS_READINGS['ASS:25:8']!.date).toBe('1892-06-14');
+  });
+  it('leaves no unmatched entry opening on a bare address (Venerabiles Fratres, Dilecte Fili, Vénérables Frères ...), the nominative `Dilectus filius X` of a brief excepted (ASS 13 (1880) 385)', () => {
+    const docs = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+      .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[])
+      .filter((d) => !isActaShelf(d.source?.shelf));
+    const { parsed } = loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind === 'ass'));
+    const result = matchActa([...parsed.values()].flatMap((p) => p.entries), docs);
+    // The vocatives of the address; `Dilectus`/`Dilecti filius` in the nominative is the brief's subject, kept by ruling.
+    const address = /^(Venerabil(?:es|is) Frat(?:res|er)\b|Dilect(?:e|i) Fili(?:i)?\b(?!us)|V[ée]n[ée]rables? Fr[èe]res?\b|Dilett[oi] [Ff]igli|Venerabil[ei] Fratell)/i;
+    const at = result.unmatched.map((u) => u.entry).filter((e) => e.opening !== undefined && address.test(e.opening))
+      .map((e) => `ASS:${e.volume}:${e.page} ${e.opening}`);
+    expect(at).toEqual([]);
+    // The rule sees the shape: the scan's own opening of ASS 13:385, and the matched ASS 39:3 (*Vehementer Nos*).
+    expect(address.test('Venerabiles Fratres, et dilecti Filii Militans Iesu Christi')).toBe(true);
+    expect(address.test('Dilectus filius Bonaventura Marrani, Ordinis Fratrum Minorum Procurator')).toBe(false);
+    expect(ASS_READINGS['ASS:13:385']!.opening).toMatch(/^Militans Iesu Christi/);
   });
 });

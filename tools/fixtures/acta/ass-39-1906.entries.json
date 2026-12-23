@@ -1,6 +1,6 @@
 {
   "source": "ass-39",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-39-1906.txt (640 pages)",
   "volume": 39,
   "year": 1906,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "PIUS PP. x",
         "dateline": "Datum Romae apud Sanctum Petrum, die xi Februarii anno MDCCCCVI, Pontificatus Nostri tertio. PIUS PP. X",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Haud ita pridem nobilem istam dioecesim suscejDisti Ar­",
         "dateline": "Datum Romae apud S. Petrum, die xxvi Februarii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "Epistola                                                                21"
+        "header": "Epistola                                                                21",
+        "subscription": null
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Exemplar libentissime excepimus Divinae AUigherii Co-",
         "dateline": "Datum Romae apud S. Petrum, die VIII Aprilis MDCCCCIV, Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "Epistola                                                              2.3"
+        "header": "Epistola                                                              2.3",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quod tibi vehementer ista probetur consociatio, cui no­",
         "dateline": "Datum Romae apud S. Petrum, die xxi Aprilis MDCCCCIV> Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "2                                                           Epistola"
+        "header": "2                                                           Epistola",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Navitas egregia tua, quae in opere parando condendoque",
         "dateline": "Datum Romae apud S. Petrum, die xxv Aprilis MDCCCCIV, Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "Epistola                                                                        23"
+        "header": "Epistola                                                                        23",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "I sentimenti, che Voi, Venerabile Fratello, mi avete",
         "dateline": null,
-        "header": "28                                                                            Allocutio"
+        "header": "28                                                                            Allocutio",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "Gravissimum apostolici muneris officium impleturi, vos",
         "dateline": null,
-        "header": "Allocutio"
+        "header": "Allocutio",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Non ignota Nobis quidem erant insignia erga Ecclesiam",
         "dateline": "Datum Romae apud S. Petrum, die i Maii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Vehementer Nos delectarunt communes litterae, a mode­",
         "dateline": "Datum Romae apud S. Petrum, die II Maii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "Epistola                                                  67"
+        "header": "Epistola                                                  67",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Missale a te tuisque oblatum, vario pretiosoque ornatu",
         "dateline": "Datum Romae apud S. Petrum, die v Maii MDCCCCIV, Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "68                                                     Epistola"
+        "header": "68                                                     Epistola",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Edita typis Friderici Pustet, reddita sunt Nobis volumina,",
         "dateline": "Datum Romae apud S. Petrum, die vi Maii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "Epìstola                                                 69"
+        "header": "Epìstola                                                 69",
+        "subscription": null
       }
     },
     {
@@ -279,7 +290,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Primum operis volumen, quod ad Xystinum illustrandum",
         "dateline": "Datum Romae apud S. Petrum, die ix Maii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "Epistola                                                   71"
+        "header": "Epistola                                                   71",
+        "subscription": null
       }
     },
     {
@@ -302,7 +314,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Ex opere, cui a S. Francisco Salesio nomen, iucundita-",
         "dateline": "Datum Romae apud S. Petrum, die ix Maii MDCCCCIV, Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "72                                                     Epistola"
+        "header": "72                                                     Epistola",
+        "subscription": null
       }
     },
     {
@@ -325,7 +338,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Magnam equidem habet utilitatem inter alumnos qui in",
         "dateline": "Datum Romae apud S. Petrum, die ix Maii MDCCCCIV, Pontificatus Nostri anno primo. PIUS PP. X",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -348,7 +362,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Novum Beati Alberti Magni collegium, sodalitatis a S. Pio V",
         "dateline": "Datum Romae apud S. Petrum, die vi Februarii a. MCMVI, Pontificatus Nostri tertio. PIUS PP. X",
-        "header": "74                                                    Epistola"
+        "header": "74                                                    Epistola",
+        "subscription": null
       }
     },
     {
@@ -371,7 +386,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Inter catholicos Hispaniae concertationes quasdam novi­",
         "dateline": "Datum Romae apud S. Petrum, die xx Februarii anno MCMvi, Pontificatus Nostri tertio. PIUS PP. X",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -394,7 +410,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Quoniam in re biblica tantum est hodie momenti, quan­",
         "dateline": "Datum Romae apud S. Petrum sub anulo Piscatoris die xxvii Martii anno MDCCCCVI, Pontificatus Nostri tertio. L. «f* S. A. Card. MACCHI",
-        "header": "Litterae Apostolicae                                              77"
+        "header": "Litterae Apostolicae                                              77",
+        "subscription": "L. «f* S. A. Card. MACCHI"
       }
     },
     {
@@ -417,7 +434,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Tribus circiter abhinc annis huic Apostolicae Sedi rite",
         "dateline": "Datum Romae apud S. Petrum, die v Aprilis MDCCCCVI, Pontificatus Nostri anno tertio.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -440,7 +458,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Primum post impositum Nobis universae pondus Eccle­",
         "dateline": "Datum Romae apud S. Petrum, die xi Maii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "Epistola                                                i35"
+        "header": "Epistola                                                i35",
+        "subscription": null
       }
     },
     {
@@ -463,7 +482,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Sodalitatem sacerdotum a Missione, cuius summum obti-",
         "dateline": "Datum Romae apud S. Petrum, die xxiii Maii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "j 36 Epistola"
+        "header": "j 36 Epistola",
+        "subscription": null
       }
     },
     {
@@ -486,7 +506,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Librum, quem Nos ipsi ut conscriberes desideravimus,",
         "dateline": "Datum Romae apud S. Petrum, die xxvn Iunii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -502,14 +523,15 @@
       "toponym": null,
       "description": "Qua Pius PP. X gratulatur cum Imperatrice Sinarum septua­ gesimum aetatis annum proxime initura. AUGUSTISSIMAE POTENTISSIMAEQUE PRINCIPI IMPERATRICI SINARUM PEKINUM",
       "raw": "EPISTOLA / Qua Pius PP. X gratulatur cum Imperatrice Sinarum septua­ / gesimum aetatis annum proxime initura. / AUGUSTISSIMAE POTENTISSIMAEQUE PRINCIPI / IMPERATRICI SINARUM / PEKINUM",
-      "opening": "Augustissima et potentissima Imperatrix, salutem et prosperitatem.",
+      "opening": "Nunciatum est Nobis Maiestatem Tuam proximo Octobri mense",
       "anchor": "dateline",
       "evidence": {
         "heading": "EPISTOLA / Qua Pius PP. X gratulatur cum Imperatrice Sinarum septua­ / gesimum aetatis annum proxime initura. / AUGUSTISSIMAE POTENTISSIMAEQUE PRINCIPI / IMPERATRICI SINARUM / PEKINUM",
         "salutation": "PIUS PP. x",
         "opening": "Augustissima et potentissima Imperatrix,",
         "dateline": "Datum Romae apud S. Petrum, die vi Iulii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -532,7 +554,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Vigere in Seminario Theologico Mediolanensi fidem, ob­",
         "dateline": "Datum Romae apud S. Petrum, die x Aprilis a. MDCCCCVI, Pontificatus Nostri tertio.",
-        "header": "140                                                  Epistola"
+        "header": "140                                                  Epistola",
+        "subscription": null
       }
     },
     {
@@ -555,7 +578,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Praestito Nobis a te atque a collegis tuis e spectabili",
         "dateline": "Datum Romae apud S. Petrum, die xxvi Aprilis a. MCMVI, Pontificatus Nostri tertio.",
-        "header": "Epistola                                                    143"
+        "header": "Epistola                                                    143",
+        "subscription": null
       }
     },
     {
@@ -578,7 +602,8 @@
         "salutation": "PIUS PP. X",
         "opening": "De fortissimis Hieromartyribus verba facturis obversantur",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris die i novembris MCMIV, Pontificatus Nostri anno secundo.",
-        "header": "Ex Secretaria Brevium                                             i45"
+        "header": "Ex Secretaria Brevium                                             i45",
+        "subscription": "ALOIS. Card. MACCHI."
       }
     },
     {
@@ -601,7 +626,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Conventui apparando, quem praesenti hoc anno Augu-",
         "dateline": "Datum Romae apud S. Petrum, die xxv Iulii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -624,7 +650,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Oblatum dono volumen, quod de Ioanna Arcensi deque",
         "dateline": "Datum Romae apud S. Petrum, die xxvin Iulii MDCCCCIV, Pontificatus Nostri anno primo.",
-        "header": "194                                                                    Epistola"
+        "header": "194                                                                    Epistola",
+        "subscription": null
       }
     },
     {
@@ -647,7 +674,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quod publicus rumor iam detulerat tuae Nobis litterae",
         "dateline": "Datum Romae apud S. Petrum, die ix Augusti MDCCCCIV, Pontificatus Nostri anno secundo.",
-        "header": "Epistola                                                            ìgS"
+        "header": "Epistola                                                            ìgS",
+        "subscription": null
       }
     },
     {
@@ -670,7 +698,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Exposuisti Nobis, vixdum a benignitate Nostra ad munus",
         "dateline": "Datum Romae apud S. Petrum, die xv Augusti MDCCCCIV, Pontificatus Nostri anno secundo.",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -693,7 +722,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Nuncium sane gratum accepimus, Octobri proximo in­",
         "dateline": "Datum Romae apud S. Petrum, die n Septembris MDCCCCIV, Pontificatus Nostri anno secundo.",
-        "header": "Epistola                                                            197"
+        "header": "Epistola                                                            197",
+        "subscription": null
       }
     },
     {
@@ -716,7 +746,8 @@
         "salutation": "PIUS PP. x",
         "opening": "E peractis Fulginii solemnibus convolasse vos animo ad",
         "dateline": "Datum Romae apud S. Petrum, die xvn Octobris MDCCCCIV, , Pontificatus Nostri anno secundo.",
-        "header": "f"
+        "header": "f",
+        "subscription": null
       }
     },
     {
@@ -739,7 +770,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Opportunum valde arbitramur, quod proxime edidisti,",
         "dateline": "Datum Romae apud S. Petrum, die xi Ianuarii a. MDCCCCVI, Pontificatus Nostri tertio.",
-        "header": "Epistola                                                                    201"
+        "header": "Epistola                                                                    201",
+        "subscription": null
       }
     },
     {
@@ -762,7 +794,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Barcinonem conventuris propemodum ex Hispania et Ame­",
         "dateline": "Datum Romae apud S. Petrum, die xi Nov. MDCCCCIV, Pontificatus Nostri anno secundo.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -785,7 +818,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quae de istius Societatis a te institutae rationibus, deque",
         "dateline": "Datum Romae apud S. Petrum, die xxn Novembris, festo S. Caeciliae Virginis Martyris, anno MDCCCCIV, Pontificatus Nostri anno secundo.",
-        "header": "258                                                      Epistola"
+        "header": "258                                                      Epistola",
+        "subscription": null
       }
     },
     {
@@ -808,7 +842,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Quum centum ante annos primus Baltimorensium Archie­",
         "dateline": "Datum Romae apud S. Petrum, die II Martii anno MCMVI, Pontificatus Nostri tertio.",
-        "header": "Epistola                                                                  261"
+        "header": "Epistola                                                                  261",
+        "subscription": null
       }
     },
     {
@@ -831,7 +866,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Euge serve bone et fidelis quia super pauca fuisti fidelis,",
         "dateline": "tur. Datum Romae apud S. Petrum sub annulo Piscatoris die i Novembris MCMIV, Pontificatus Nostri anno secundo.",
-        "header": "Ex Secretaria Brevium                                                                    263"
+        "header": "Ex Secretaria Brevium                                                                    263",
+        "subscription": "L. «$* S. ALOIS. Card. MACCHI"
       }
     },
     {
@@ -854,7 +890,8 @@
         "salutation": "PIO PP. x",
         "opening": "Pieni l'animo di salutare timore per la ragione severis­",
         "dateline": "Dato a Roma presso S. Pietro, il 28 Luglio 1906, anno terzo del Nostro Pontificato.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -877,7 +914,8 @@
         "salutation": null,
         "opening": "Sempre cari Ci son gli omaggi e le congratulazioni dei",
         "dateline": null,
-        "header": "33o                                                                           Allocutio"
+        "header": "33o                                                                           Allocutio",
+        "subscription": null
       }
     },
     {
@@ -900,7 +938,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Gratiam tibi collegisque tuis bene multis et agimus et",
         "dateline": "Datum Romae apud S. Petrum, die VIII Decembris, festo Immaculatae Conceptionis Mariae, anno MDCCCCIV, Pontificatus Nostri anno secundo.",
-        "header": "332                                                                        Epistola"
+        "header": "332                                                                        Epistola",
+        "subscription": null
       }
     },
     {
@@ -923,7 +962,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Exercitiorum Spiritualium consuetudinem, qualem prae­",
         "dateline": "Datum Romae apud S. Petrum, die VIII Decembris, per sacra sollemnia Virginis Immaculatae, anno MDCCCCIV, Pontificatus Nostri anno secundo.",
-        "header": "334                                                              Epistola"
+        "header": "334                                                              Epistola",
+        "subscription": null
       }
     },
     {
@@ -946,7 +986,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Magnopere Nos vestra vel in pastorali officio diligentia,",
         "dateline": "Datum Romae apud S. Petrum, die xxiv Septembris a. MCMV, Pontificatus Nostri tertio.",
-        "header": "336                                                       Epistola"
+        "header": "336                                                       Epistola",
+        "subscription": null
       }
     },
     {
@@ -969,7 +1010,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Tuos de morali theologia libros quemadmodum iucundo",
         "dateline": "Datum Romae apud S. Petrum, die II Maii anno MCMVI, Pontificatus Nostri tertio. PIUS PP. X",
-        "header": "338                                                           Epistola"
+        "header": "338                                                           Epistola",
+        "subscription": null
       }
     },
     {
@@ -992,7 +1034,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Quum tu magisterium sacrae theologiae in scholis Col­",
         "dateline": "Datum Romae apud S. Petrum, die xxxi Maii an. MCMVI, Pontificatus Nostri tertio. PIUS PP. X",
-        "header": "Epistola                                                             339"
+        "header": "Epistola                                                             339",
+        "subscription": null
       }
     },
     {
@@ -1015,7 +1058,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Pergratus Nobis, ut intelligitis, nuntius fuit, communi",
         "dateline": "Datum Romae apud S. Petrum, die VIII Iunii anno MCMVI, Pontificatus Nostri tertio. PIUS PP. X",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -1038,7 +1082,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Illustria atque explorata Sodalitatis Bonifacianae prome­",
         "dateline": "Datum Romae apud S. Petrum, die VIII Iunii MCMVI, Pontificatus Nostri anno tertio.",
-        "header": "Epistola                                                               341"
+        "header": "Epistola                                                               341",
+        "subscription": null
       }
     },
     {
@@ -1061,7 +1106,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Exacto societatis istius anno tricesimo, fecistis vos quidem",
         "dateline": "Datum Romae apud S. Petrum die xxx Iunii, in Commemoratione S. Pauli Ap., anno MCMVI, Pontificatus Nostri tertio.",
-        "header": "342                                                          Epistola"
+        "header": "342                                                          Epistola",
+        "subscription": null
       }
     },
     {
@@ -1084,7 +1130,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Dei providentis benignitatem, opportune Ecclesiae tem­",
         "dateline": "Datum Romae apud S. Petrum, die xvi Iulii anno MCMVI, Pontificatus Nostri tertio. PIUS PP. X",
-        "header": "344                                                      Motu Proprio"
+        "header": "344                                                      Motu Proprio",
+        "subscription": null
       }
     },
     {
@@ -1107,7 +1154,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Gravissimo officii munere defungimur, eoque iamdudum",
         "dateline": "Datum Romae apud S. Petrum, die x Augusti, in festo Sancti Laurentii Martyris, anno MCMVI, Pontificatus Nostri quarto.",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -1130,7 +1178,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Ad suppetias expetitionibus sacris ferendas convertere",
         "dateline": "Datum Romae apud S. Petrum, die xn Decembris MDCCCCIV, Pontificatus Nostri anno secundo.",
-        "header": "Epistola                                                               40 5"
+        "header": "Epistola                                                               40 5",
+        "subscription": null
       }
     },
     {
@@ -1153,7 +1202,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Habitum a vobis haud ita pridem conventum et consulta",
         "dateline": "Datum Romae apud S. Petrum, die xx Decembris MDCCCCIV, Pontificatus Nostri anno secundo.",
-        "header": "4o6                                                       Epistola"
+        "header": "4o6                                                       Epistola",
+        "subscription": null
       }
     },
     {
@@ -1176,7 +1226,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Propositum urgentes, quod in suscipiendo Pontificatu ma­",
         "dateline": "Datum Romae apud S. Petrum, die v Augusti anno MCMVI, Pontificatus Nostri quarto.",
-        "header": "4IO                                                     Motu Proprio"
+        "header": "4IO                                                     Motu Proprio",
+        "subscription": null
       }
     },
     {
@@ -1199,7 +1250,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Per similes Nostras Literas die xx Februarii mensis ver­",
         "dateline": "cumque. Praesentibus perpetuo valituris. Datum Romae apud S. Petrum sub annulo Piscatoris die xxv Iunii MCMVI, Pontificatus Nostri anno tertio.",
-        "header": "45o                                                Ex Sa er etari a Brevium"
+        "header": "45o                                                Ex Sa er etari a Brevium",
+        "subscription": "Pro Dno Card. MACCHI"
       }
     },
     {
@@ -1222,7 +1274,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Legimus laeto cum animo quibus ipse et collegae tui",
         "dateline": "Datum Romae apud S. Petrum, die II Augusti MCMVI, Pontificatus Nostri anno tertio.",
-        "header": "Epistola                                                            527"
+        "header": "Epistola                                                            527",
+        "subscription": null
       }
     },
     {
@@ -1245,7 +1298,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Dilectus filius Iosephus Angelucci, sacerdos Ordinis Ser­",
         "dateline": "Datum Romae apud S. Petrum sub annulo Piscatoris, die xi Iulii MCMVI, Pontificatus Nostri anno tertio.",
-        "header": "529"
+        "header": "529",
+        "subscription": "Pro Dno Card. MACCHI"
       }
     },
     {
@@ -1268,7 +1322,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Romanorum Pontificum Decessorum Nostrorum vestigiis",
         "dateline": "Datum Romae apud S. Petrum, sub annulo Piscatoris die x Augusti MCMVI, Pontificatus Nostri quarto.",
-        "header": "Ex Secretaria Brevium 5.3 i"
+        "header": "Ex Secretaria Brevium 5.3 i",
+        "subscription": "L. «f»- S. Pro Dno Card. MACCHI"
       }
     },
     {
@@ -1291,7 +1346,8 @@
         "salutation": "PIUS PP. x",
         "opening": "Quod te ac fideles tibi créditos angustiae Nostrae mo-",
         "dateline": "Datum Romae apud S. Petrum, die xni Augusti anno MCMVI, Pontificatus Nostri quarto. PIUS PP. X",
-        "header": "ACTA ROMANI PONTIFICIS"
+        "header": "ACTA ROMANI PONTIFICIS",
+        "subscription": null
       }
     },
     {
@@ -1314,7 +1370,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Provinciale Antistitum Mediolanense Concilium nuper",
         "dateline": "Datum Romae, apud S. Petrum, die xvii Septembris MCMVI. Pontificatus Nostri anno quarto.",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -1337,7 +1394,8 @@
         "salutation": "PIUS PP. X",
         "opening": "Quod felices exitus sortitus fuerit catholicorum Germaniae",
         "dateline": "Datum Romae apud S. Petrum, die xxx Octobris MCMVI, Pontificatus Nostri anno quarto.",
-        "header": "Epistola"
+        "header": "Epistola",
+        "subscription": null
       }
     },
     {
@@ -1360,7 +1418,8 @@
         "salutation": "PIUS PP. X",
         "opening": "De vita et moribus Ven. Dei Famulae Mariae Magda­",
         "dateline": "Datum Romae apud S. Petrum, die xxn Novembris anno MCMVI, Pontificatus nostri quarto.",
-        "header": "Epistola                                                               58i"
+        "header": "Epistola                                                               58i",
+        "subscription": null
       }
     },
     {
@@ -1383,7 +1442,8 @@
         "salutation": null,
         "opening": "Nobis cum animo reputantibus quid hodie potius cum",
         "dateline": null,
-        "header": "582                                                              Allocutio"
+        "header": "582                                                              Allocutio",
+        "subscription": null
       }
     },
     {
@@ -1406,7 +1466,8 @@
         "salutation": "PIUS PP. X",
         "opening": "De more Romanorum Pontificum Decessorum Nostrorum",
         "dateline": "Datum Romae, apud S. Petrum sub annulo Piscatoris, die XXX Augusti MCMVI, Pontificatus Nostri anno quarto.",
-        "header": "58                                         Ex Secretaria Brevium"
+        "header": "58                                         Ex Secretaria Brevium",
+        "subscription": "ALOIS. Card. MACCHI"
       }
     }
   ],
@@ -2110,6 +2171,17 @@
       529,
       531,
       584
-    ]
+    ],
+    "briefs": {
+      "claimed": [
+        {
+          "description": "Brevia solemnis beatificationis Venn. Marci Crisini, Stephani Pongra- czii et Melchioris Grodeczii; nec non Ven. Stephani Bellesini» 14.5;",
+          "page": 263,
+          "raw": "Brevia solemnis beatificationis Venn. Marci Crisini, Stephani Pongra- / czii et Melchioris Grodeczii; nec non Ven. Stephani Bellesini» 14.5; 263",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ],
+      "unclaimed": []
+    }
   }
 }

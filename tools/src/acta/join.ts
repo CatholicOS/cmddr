@@ -10,7 +10,7 @@ import { matchActa, type ActaMatchResult } from './match.js';
 import { ACTA_CURATED_REFERENCES, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS, overrideKey, type AssReading, type CuratedReference } from './curation.js';
 import { applyPageCorrections, applyPageRows, sidecarPath, type PagesSidecar } from './recover.js';
 import { categoryForHeading } from './categories.js';
-import type { AssEntry, AssScan } from './ass.js';
+import { subscriptionOfEvidence, type AssEntry, type AssScan } from './ass.js';
 import type { DocumentRecord } from '../types.js';
 
 /**
@@ -277,7 +277,7 @@ export const citeKey = (key: string): string => {
 export const ACTA_FIXTURES_RETRIEVED = '2026-09-12';
 
 /** An empty scan -- no entry, no defect, no summa row: the shape applyAssReadings reads, for the tests. */
-export const emptyScan = (): Omit<AssScan, 'source' | 'generated' | 'text' | 'volume' | 'year' | 'pages'> => ({ entries: [], defects: [], summa: { pages: null, rows: [], claimed: [], unclaimed: [], omitted: [] } });
+export const emptyScan = (): Omit<AssScan, 'source' | 'generated' | 'text' | 'volume' | 'year' | 'pages'> => ({ entries: [], defects: [], summa: { pages: null, rows: [], claimed: [], unclaimed: [], omitted: [], briefs: { claimed: [], unclaimed: [] } } });
 
 /**
  * Whether a page falls inside a `no-heading` span: the scanner keys such a defect to the
@@ -298,7 +298,7 @@ export function withinNoHeadingSpan(scan: Pick<AssScan, 'entries' | 'defects'>, 
  * a row at a page the scan has no entry for is added; a row at a scanned entry's page
  * replaces it. A row is stale (a hard error) unless it answers a finding of the scan
  * (the controller's ruling of the Task 4 fix round): its page is a scanned entry's page,
- * an unclaimed summa row's page, a defect's page, or -- for a `no-heading` defect, which
+ * an unclaimed summa row's page (a brief row of `summa.briefs` included, phase 2c-iii), a defect's page, or -- for a `no-heading` defect, which
  * the scanner keys to the dateline's page while the act's heading stands somewhere between
  * the previous anchor and it -- any page from the previous anchor's page through the
  * defect's page, the previous anchor being the scanned entry or defect that precedes the
@@ -323,13 +323,13 @@ export function applyAssReadings(scan: Pick<AssScan, 'entries' | 'defects' | 'su
     // doubly matched if the owner rules the brevia into the letters.
     const at = entries.findIndex((e) => e.page === page);
     const answers = nothingScanned || at >= 0 || scan.defects.some((d) => d.page === page)
-      || scan.summa.unclaimed.some((r) => r.page === page) || withinNoHeading(page);
-    if (!answers) throw new Error(`stale reading ${key}: no scanned entry, defect, unclaimed summa row or no-heading span at that page`);
+      || scan.summa.unclaimed.some((r) => r.page === page) || scan.summa.briefs.unclaimed.some((r) => r.page === page) || withinNoHeading(page);
+    if (!answers) throw new Error(`stale reading ${key}: no scanned entry, defect, unclaimed summa row (papal or brief) or no-heading span at that page`);
     const entry: AssEntry = {
       series: 'ASS', volume, year, page, pope: row.pope, category: row.category, date: row.date,
       incipit: null, quoted: false, toponym: null, description: row.description, raw: row.evidence,
       opening: row.opening, anchor: 'reading',
-      evidence: { heading: row.evidence, salutation: null, opening: row.opening, dateline: null, header: '' },
+      evidence: { heading: row.evidence, salutation: null, opening: row.opening, dateline: null, header: '', subscription: subscriptionOfEvidence(row.evidence) },
     };
     if (at >= 0) entries[at] = entry; else entries.push(entry);
   }

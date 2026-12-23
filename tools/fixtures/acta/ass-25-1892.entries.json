@@ -1,6 +1,6 @@
 {
   "source": "ass-25",
-  "generated": "2026-09-26",
+  "generated": "2026-12-23",
   "text": "~/development/sources/ASS/txt/ass-25-1892.txt (767 pages)",
   "volume": 25,
   "year": 1892,
@@ -26,7 +26,8 @@
         "salutation": null,
         "opening": "Quarto abeunte saeculo, postea quam homo Ligur ad ignotas",
         "dateline": "Datum Romae apud S. Petrum, die XVI Iulii An. MDCCCXCII, Pontificatus Nostri Decimoquinto.",
-        "header": "3"
+        "header": "3",
+        "subscription": null
       }
     },
     {
@@ -49,7 +50,8 @@
         "salutation": "LEO PAPA XIII.",
         "opening": "Quum nuper Nobis obtigisset, ut nova Statuta Consociatio­",
         "dateline": "Datum Romae apud S. Petrum, sub annulo Piscatoris die xx Iunii anno MDCCCXCII. Pontificatus Nostri anno decimo quinto. L. S.",
-        "header": "LITTERAE                                                      15"
+        "header": "LITTERAE                                                      15",
+        "subscription": "S. CARD. VANNÜTELLI."
       }
     },
     {
@@ -72,7 +74,8 @@
         "salutation": null,
         "opening": "Alumnis Seminarii Vaticani, qui prope sub oculis Nostris",
         "dateline": "Datum Romae apud S. Petrum die xxv iulii, an. MDCCCLXXXXII, Pontificatus Nostri quintodecimo.",
-        "header": "65"
+        "header": "65",
+        "subscription": null
       }
     },
     {
@@ -95,7 +98,8 @@
         "salutation": null,
         "opening": "Nous ne voulons pas tarder à vous exprimer, Vénérable",
         "dateline": "i Dat. Romae, die XXII Iunii Anno Dñi MDCCCXCII, Pontificatus nostri XV. LEO PP. XIII.",
-        "header": "66 LITTERAE"
+        "header": "66 LITTERAE",
+        "subscription": null
       }
     },
     {
@@ -118,7 +122,8 @@
         "salutation": null,
         "opening": "Magnae Dei Matris amorem et cultum quoties ex occasione",
         "dateline": "Datum Romae apud S. Petrum die VIII septembris anno MDCCCXCII, Pontificatus Nostri quintodecimo.",
-        "header": "139"
+        "header": "139",
+        "subscription": null
       }
     },
     {
@@ -141,7 +146,8 @@
         "salutation": null,
         "opening": "Suffra­",
         "dateline": "Datum Romae apud S. Petrum die 12 Octobris anno 1892, Pontificatus Nostri quintodecimo.",
-        "header": "193"
+        "header": "193",
+        "subscription": null
       }
     },
     {
@@ -164,7 +170,8 @@
         "salutation": null,
         "opening": "Vos lettres en date du 25 octobre ont admirablement ré­",
         "dateline": "Dat. Romae ad S. Petri die xxxi Octobris anno Dñi MDCCCXCII. Pontificatus nostri xv. LEO PAPA XIII.",
-        "header": "267"
+        "header": "267",
+        "subscription": null
       }
     },
     {
@@ -187,7 +194,8 @@
         "salutation": null,
         "opening": "Agnovimus libenter ex litteris tuis die XXV octobris datis",
         "dateline": "Datum Romae apud Sanctum Petrum die III Novembris anno MDCCCXCII. Pontificatus Nostri decimo quinto",
-        "header": "LITTERAE                                                        273"
+        "header": "LITTERAE                                                        273",
+        "subscription": null
       }
     },
     {
@@ -210,7 +218,8 @@
         "salutation": null,
         "opening": "Quod scribis peregrinationem Hyerosolimitanam, superio­",
         "dateline": "Datum Romae apud Sanet. Petrum die I Februarii anno MDCCCLXXXXIII, Pontificatus Nostri Decimoquinto.",
-        "header": "385"
+        "header": "385",
+        "subscription": null
       }
     },
     {
@@ -233,7 +242,8 @@
         "salutation": null,
         "opening": "Clara saepenumero edidimus argumenta tum sollicitudinis",
         "dateline": "Datum Romae apud S. Petrum die 31 Maii an. MDCCCXCIII. Pontificatus Nostri decimo sexto.",
-        "header": "713"
+        "header": "713",
+        "subscription": null
       }
     },
     {
@@ -256,7 +266,8 @@
         "salutation": null,
         "opening": "Ad extremas Orientis oras, Lusitanorum felicitate virtuteque",
         "dateline": "Dat. Romae apud S. Petrum die XXIV Iunii an. MDCCCXCIII Pontificatus Nostri decimo sexto.",
-        "header": "716 LITTERAE"
+        "header": "716 LITTERAE",
+        "subscription": null
       }
     }
   ],
@@ -376,6 +387,17 @@
     "omitted": [
       15,
       65
-    ]
+    ],
+    "briefs": {
+      "claimed": [],
+      "unclaimed": [
+        {
+          "description": "Litterae in forma brevis ; de institutione Consociationis Sacrae Familiae unicae et universalis",
+          "page": 8,
+          "raw": "Litterae in forma brevis ; de insti­ / tutione Consociationis Sacrae Fa­ / miliae unicae et universalis » 8",
+          "heading": "EX SECRETARIA BREVIUM"
+        }
+      ]
+    }
   }
 }

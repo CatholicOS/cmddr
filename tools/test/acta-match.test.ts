@@ -302,7 +302,7 @@ describe('the opening-prefix rule for ASS entries (ass volumes spec §5)', () =>
   const assEntry = (opening: string, page = 273): ActaEntry => ({
     series: 'ASS', volume: 33, year: 1900, page, pope: 'Leo XIII', category: 'EPISTOLA ENCYCLICA', date: '1900-11-01',
     incipit: null, quoted: false, toponym: null, description: 'De Iesu Christo Redemptore', raw: '', opening, anchor: 'dateline',
-    evidence: { heading: '', salutation: null, opening, dateline: null, header: '' },
+    evidence: { heading: '', salutation: null, opening, dateline: null, header: '', subscription: null },
   });
   const tametsi = doc({ id: 'mag:leo-xiii/tametsi-futura-1900', issuerId: 'rp:leo-xiii', date: '1900-11-01', genre: 'encyclical', characteristics: [], incipit: 'Tametsi futura', title: 'Tametsi futura' });
   const other = doc({ id: 'mag:leo-xiii/other-1900', issuerId: 'rp:leo-xiii', date: '1900-11-01', genre: 'encyclical', characteristics: [], incipit: 'Tametsi', title: 'Tametsi' });

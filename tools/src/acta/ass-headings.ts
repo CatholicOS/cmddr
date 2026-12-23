@@ -335,3 +335,36 @@ export const popeOf = (text: string, year: number): string | null => {
 
 /** Words of a line with the soft hyphens and the `letter-` line breaks joined. */
 export const joinBreaks = (lines: readonly string[]): string => lines.join('\n').replace(/­\s*\n\s*/g, '').replace(/([a-z])-\s*\n\s*([a-z])/gi, '$1$2').replace(/\s+/g, ' ').trim();
+
+const PERPETUITY_RE = /^\s*Ad\s+(?:perpetuam|futur[au]m)\s+rei\s+memoriam\s*[.,:;]?\s*/i;
+/** The greeting that closes an address (`salutem et Apostolicam Benedictionem`, `salute ed Apostolica Benedizione`, `salut et Bénédiction Apostolique`, `salutem et prosperitatem`), after at most twelve words and no full stop. */
+const ADDRESS_GREETING_RE = /^\s*(?:[^\s.]+\s+){0,12}?salut(?:em|e)?\s+(?:et|ed|e)\s+(?:(?:Apostolicam|Apostolica)\s+[Bb]ened\w+|prosperitatem|[Bb]énédiction\s+Apostolique)\.?\s*/i;
+/**
+ * An opening without its salutation formula (2c-iii spec §4.1): a leading perpetuity
+ * clause (`Ad perpetuam / futuram rei memoriam`) or an address closed by the greeting
+ * (`Universis Christifidelibus … salutem et Apostolicam Benedictionem.`) is removed, once;
+ * the rest is returned as it is. A vocative with no greeting after it is the text, and stays.
+ */
+export function stripFormula(opening: string): string {
+  const text = opening.replace(/\s+/g, ' ');
+  for (const re of [PERPETUITY_RE, ADDRESS_GREETING_RE]) {
+    const m = text.match(re);
+    if (m) return text.slice(m[0].length);
+  }
+  return opening;
+}
+
+const ADDRESS_WORD_RE = /^(?:venerabil\w+|dilect\w+|carissim\w+|dilett[oi]|figli[oa]|signor|cardinale|vénérables?|très|chers?|bien|aimés?|fils|frères?|frat\w+|fili\w*|noste?r\w*|nostri|nos|et|ac|ed|e|vir|nobilis|illustris|religios\w+)$/i;
+/**
+ * A line that holds only a vocative address and ends with `,` or `.` (`Vénérables Frères,
+ * Très Chers Fils,` ASS 24 (1891) 519; `Diletto figlio.` ASS 36 (1903) 578): the address
+ * set apart from the text, which begins on the next line, so the address is a salutation
+ * and is skipped (controller ruling, spec §4.1). A vocative that runs on into the
+ * sentence on the same line is the text.
+ */
+export function isOwnLineAddress(line: string): boolean {
+  const t = line.trim();
+  if (!/[,.]$/.test(t)) return false;
+  const words = t.replace(/[,.]+/g, ' ').split(/\s+/).filter((w) => w !== '');
+  return words.length > 0 && words.length <= 8 && words.every((w) => ADDRESS_WORD_RE.test(w));
+}
