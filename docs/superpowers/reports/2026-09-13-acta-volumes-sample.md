@@ -1667,9 +1667,9 @@ era and in total; the AAS-only records of every other era are in the *after* col
 | `rp:benedictus-xvi` | 301 | 134 | 13 | 435 |
 | `rp:franciscus-i` | 366 | 260 | 0 | 626 |
 | **Popes of the AAS** | **4536** | **3594** | **166** | **8130** |
-| **Registry** | **4975** | **3594** | **166** | **8730** |
+| **Registry** | **4975** | **3594** | **166** | **8724** |
 
-The registry total also counts the 161 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
+The registry total also counts the 155 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
 
 ## 11. Documents of the era's popes with no AAS entry
 

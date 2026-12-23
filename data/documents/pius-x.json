@@ -313,31 +313,6 @@
     }
   },
   {
-    "id": "mag:pius-x/pietate-nos-1903",
-    "title": "ROMANA ADMINISTRATIO Sixtini Sacrarii in Basilica S. Mariae Maioris de Urbe existentis committitur Cardinali Archipresbytero et Capitulo Liberiano.",
-    "idStatus": "minted",
-    "genre": "apostolic-letter",
-    "issuerId": "rp:pius-x",
-    "issuerType": "pope",
-    "date": "1903-12-08",
-    "source": {
-      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
-      "shelf": "ass/1903",
-      "retrieved": "2026-09-22"
-    },
-    "incipit": "Pietate Nos",
-    "characteristics": [
-      "in-forma-brevis"
-    ],
-    "sourceGenreLabel": "Brevia",
-    "acta": {
-      "series": "ASS",
-      "volume": 36,
-      "year": 1903,
-      "page": 349
-    }
-  },
-  {
     "id": "mag:pius-x/quas-e-1903",
     "title": "Quas e",
     "idStatus": "minted",
@@ -360,31 +335,6 @@
       "volume": 38,
       "year": 1905,
       "page": 379
-    }
-  },
-  {
-    "id": "mag:pius-x/quidquid-boni-1903",
-    "title": "(Versio fidelis)",
-    "idStatus": "minted",
-    "genre": "apostolic-letter",
-    "issuerId": "rp:pius-x",
-    "issuerType": "pope",
-    "date": "1903-12-08",
-    "source": {
-      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
-      "shelf": "ass/1903",
-      "retrieved": "2026-09-22"
-    },
-    "incipit": "Quidquid boni",
-    "characteristics": [
-      "in-forma-brevis"
-    ],
-    "sourceGenreLabel": "Brevia",
-    "acta": {
-      "series": "ASS",
-      "volume": 36,
-      "year": 1903,
-      "page": 347
     }
   },
   {
@@ -806,28 +756,6 @@
       "motu-proprio"
     ],
     "sourceGenreLabel": "motu_proprio"
-  },
-  {
-    "id": "mag:pius-x/fra-le-1904",
-    "title": "Sanctissimi Pii PP. X de actione populari christiana moderanda.",
-    "idStatus": "minted",
-    "genre": "apostolic-letter",
-    "issuerId": "rp:pius-x",
-    "issuerType": "pope",
-    "date": "1904-03-19",
-    "source": {
-      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
-      "shelf": "ass/1903",
-      "retrieved": "2026-09-22"
-    },
-    "incipit": "Fra le",
-    "sourceGenreLabel": "Litterae Apostolicae",
-    "acta": {
-      "series": "ASS",
-      "volume": 36,
-      "year": 1903,
-      "page": 578
-    }
   },
   {
     "id": "mag:pius-x/in-apostolicum-1904",
@@ -1461,31 +1389,6 @@
       "volume": 36,
       "year": 1903,
       "page": 711
-    }
-  },
-  {
-    "id": "mag:pius-x/benigne-annuentes-1904",
-    "title": "Conceditur indulgentia recitantibus invocationem : «Nostra Domina a Sacro Corde, ora pro nobis ».",
-    "idStatus": "minted",
-    "genre": "apostolic-letter",
-    "issuerId": "rp:pius-x",
-    "issuerType": "pope",
-    "date": "1904-06-28",
-    "source": {
-      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
-      "shelf": "ass/1904",
-      "retrieved": "2026-09-22"
-    },
-    "incipit": "Benigne annuentes",
-    "characteristics": [
-      "in-forma-brevis"
-    ],
-    "sourceGenreLabel": "Brevia",
-    "acta": {
-      "series": "ASS",
-      "volume": 37,
-      "year": 1904,
-      "page": 16
     }
   },
   {
@@ -3353,6 +3256,31 @@
     "sourceGenreLabel": "letters"
   },
   {
+    "id": "mag:pius-x/opus-a-1905",
+    "title": "Sodales pii Operis a \" Praeservatione Fidei „ pluribus indul­ gentiis ac privilegiis ditantur.",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1905-11-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-38-1905-6-ocr.pdf",
+      "shelf": "ass/1905",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Opus a",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Brevia",
+    "acta": {
+      "series": "ASS",
+      "volume": 38,
+      "year": 1905,
+      "page": 259
+    }
+  },
+  {
     "id": "mag:pius-x/summo-sane-1905",
     "title": "Summo sane",
     "idStatus": "minted",
@@ -3609,31 +3537,6 @@
       "volume": 39,
       "year": 1906,
       "page": 261
-    }
-  },
-  {
-    "id": "mag:pius-x/quod-ioannes-1906",
-    "title": "Breve solemnis beatificationis Ven. Iuliae Billiart, institutricis Congregationis Sororum Beatae Mariae Virginis.",
-    "idStatus": "minted",
-    "genre": "apostolic-letter",
-    "issuerId": "rp:pius-x",
-    "issuerType": "pope",
-    "date": "1906-03-19",
-    "source": {
-      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
-      "shelf": "ass/1907",
-      "retrieved": "2026-09-22"
-    },
-    "incipit": "Quod Ioannes",
-    "characteristics": [
-      "in-forma-brevis"
-    ],
-    "sourceGenreLabel": "Brevia",
-    "acta": {
-      "series": "ASS",
-      "volume": 40,
-      "year": 1907,
-      "page": 195
     }
   },
   {

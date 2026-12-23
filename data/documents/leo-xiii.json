@@ -2976,28 +2976,6 @@
     }
   },
   {
-    "id": "mag:leo-xiii/ab-apostolici-1890",
-    "title": "SS. D. N. Leonis XIII ad Episcopos, Clerum et Populum Italiae.",
-    "idStatus": "minted",
-    "genre": "encyclical",
-    "issuerId": "rp:leo-xiii",
-    "issuerType": "pope",
-    "date": "1890-10-15",
-    "source": {
-      "url": "https://www.vatican.va/archive/ass/documents/ASS-23-1890-91-ocr.pdf",
-      "shelf": "ass/1890",
-      "retrieved": "2026-09-21"
-    },
-    "incipit": "Ab apostolici",
-    "sourceGenreLabel": "Litterae Encyclicae",
-    "acta": {
-      "series": "ASS",
-      "volume": 23,
-      "year": 1890,
-      "page": 206
-    }
-  },
-  {
     "id": "mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890",
     "title": "Dall'alto dell'Apostolico Seggio",
     "idStatus": "minted",
@@ -4211,31 +4189,6 @@
     },
     "incipit": "Providentissimus Deus",
     "sourceGenreLabel": "encyclicals"
-  },
-  {
-    "id": "mag:leo-xiii/communis-gratulationis-1894",
-    "title": "SSmi 0. N. Leonis XIII ad Episcopum Recinetensem et Lauretanum de celebranda memoria saeculi sexti expleti, ex quo illa Dioecesis nobilitatur alma Domo B. M. V.",
-    "idStatus": "minted",
-    "genre": "apostolic-letter",
-    "issuerId": "rp:leo-xiii",
-    "issuerType": "pope",
-    "date": "1894-01-23",
-    "source": {
-      "url": "https://www.vatican.va/archive/ass/documents/ASS-26-1893-94-ocr.pdf",
-      "shelf": "ass/1893",
-      "retrieved": "2026-09-22"
-    },
-    "incipit": "Communis gratulationis",
-    "characteristics": [
-      "in-forma-brevis"
-    ],
-    "sourceGenreLabel": "Epistulae",
-    "acta": {
-      "series": "ASS",
-      "volume": 26,
-      "year": 1893,
-      "page": 439
-    }
   },
   {
     "id": "mag:leo-xiii/felix-nazarethana-1894",
@@ -8042,28 +7995,6 @@
       "volume": 35,
       "year": 1902,
       "page": 642
-    }
-  },
-  {
-    "id": "mag:leo-xiii/l-eclatant-exemple-1903",
-    "title": "quibus LEO PP. XIII gratulatur Archiepiscopo Cameracen, de felici exitu Incorona- tionis B. Mariae Virginis « Des Dunes ».",
-    "idStatus": "minted",
-    "genre": "apostolic-letter",
-    "issuerId": "rp:leo-xiii",
-    "issuerType": "pope",
-    "date": "1903-06-10",
-    "source": {
-      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
-      "shelf": "ass/1903",
-      "retrieved": "2026-09-22"
-    },
-    "incipit": "L'éclatant exemple",
-    "sourceGenreLabel": "Litterae Apostolicae",
-    "acta": {
-      "series": "ASS",
-      "volume": 36,
-      "year": 1903,
-      "page": 10
     }
   },
   {

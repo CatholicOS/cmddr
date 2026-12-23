@@ -6,7 +6,7 @@ import {
 } from '../src/acta/create.js';
 import { matchActa, incipitSlug } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
-import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ASS_INCIPITS, ASS_INCIPIT_HOLDS, overrideKey } from '../src/acta/curation.js';
+import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, overrideKey } from '../src/acta/curation.js';
 import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
@@ -535,6 +535,18 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     expect(r.held.map((h) => h.reason)).toEqual(['possible-identity']);
   });
 
+  it('holds an entry beside a same-date registered record of the pope whatever its incipit or genre (fix round 1: one act printed in two languages)', () => {
+    // ASS 23 (1890) 193 prints *Dall'alto dell'Apostolico Seggio* and 206 its Latin text, *Ab Apostolici Solii*, both of 15 October 1890.
+    const shelf = doc({ id: 'mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890', issuerId: 'rp:leo-xiii', genre: 'encyclical', date: '1890-10-15', incipit: "Dall'alto dell'Apostolico Seggio" });
+    const italian = ass({ volume: 23, year: 1890, page: 193, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: "Dall'alto dell'Apostolico Seggio, ove la Provvidenza" });
+    const latin = ass({ volume: 23, year: 1890, page: 206, pope: 'Leo XIII', category: 'LITTERAE ENCYCLICAE', date: '1890-10-15', opening: 'Ab apostolici Solii celsitudine, ubi Nos ad prospiciendum' });
+    const r = run([italian, latin], [shelf]);
+    expect(r.created).toEqual([]);
+    expect(r.held).toMatchObject([{ reason: 'possible-identity', entry: { page: 206 }, candidates: [{ id: 'mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890' }] }]);
+    // A same-date record of another genre with another incipit holds it just the same.
+    expect(run([latin], [{ ...shelf, genre: 'letter', incipit: 'Quod auctoritate' }]).held.map((h) => h.reason)).toEqual(['possible-identity']);
+  });
+
   it('creates two entries of one year with one slug, and the collision pass gives both the full-date form', () => {
     const r = run([
       ass({ volume: 35, year: 1902, page: 39, pope: 'Leo XIII', date: '1902-06-10', opening: 'Oblatis Nobis precibus annuentes a dilecto filio Petro' }),
@@ -624,6 +636,13 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
         expect(inc === null ? null : assIncipitSuspect(inc.incipit, opening) !== null).toBe(suspect);
       });
     }
+    it('allows the one-letter prepositions a and e (mag:pius-x/quas-e-1903, mag:pius-x/opus-a-catechismis-1903), and no other lone letter', () => {
+      expect(assIncipitSuspect('Quas e', 'Quas e Mexicana')).toBeNull();
+      expect(assIncipitSuspect('Opus a', 'Opus a catechismis')).toBeNull();
+      expect(assIncipitSuspect('S Alphonsus', 'S. Alphonsus Maria')).not.toBeNull();
+      expect(assIncipitSuspect('Constanti H', 'Constanti H unga')).not.toBeNull();
+      expect(assIncipitSuspect('A Noi', 'A Noi')).not.toBeNull();
+    });
     it('passes a vernacular opening as a Latin one (mag:leo-xiii/il-divisamento-1893, mag:pius-x/le-moment-1908)', () => {
       expect(assIncipitSuspect('Il divisamento', 'Il divisamento di celebrare')).toBeNull();
       expect(assIncipitSuspect("Le moment", 'Le moment est venu')).toBeNull();
@@ -679,6 +698,17 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
     const cited = new Set(everything.filter((d) => !isAssShelf(d.source?.shelf) && d.acta?.series === 'ASS').map((d) => overrideKey(d.acta!)));
     for (const d of born) expect(cited.has(overrideKey(d.acta!)), d.id).toBe(false);
     expect(cited.has('ASS:20:419')).toBe(true);
+  });
+
+  it('creates no document for *Ab Apostolici Solii* (ASS 23 (1890) 206), the Latin text of mag:leo-xiii/dall-alto-dell-apostolico-seggio-1890', () => {
+    expect(born.filter((d) => overrideKey(d.acta!) === 'ASS:23:206' || d.id === 'mag:leo-xiii/ab-apostolici-1890')).toEqual([]);
+  });
+
+  it('creates no ASS-born document on a date a registered record of the pope bears, unless ASS_DISTINCT quotes two acts', () => {
+    for (const d of born) {
+      const twins = shelf.filter((s) => s.issuerId === d.issuerId && s.date === d.date && !(ASS_DISTINCT[overrideKey(d.acta!)]?.distinctFrom ?? []).includes(s.id));
+      expect(twins.map((s) => s.id), d.id).toEqual([]);
+    }
   });
 
   it('creates no document for *Militans Iesu* (ASS 13 (1881) 385): it joins mag:leo-xiii/militans-iesu-1881 or is held', () => {

@@ -31,7 +31,7 @@ import { mintId, mintProvisionalId } from '../ids.js';
 import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
 import {
-  ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_INCIPIT_HOLDS, curationKey, overrideKey,
+  ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS, curationKey, overrideKey,
 } from './curation.js';
 import { assIncipit } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
@@ -335,7 +335,9 @@ const isAllCaps = (w: string): boolean => w.length > 1 && w === w.toUpperCase() 
 export function assIncipitSuspect(incipit: string, opening: string): string | null {
   const words = incipit.split(' ');
   if (words.some((w) => /\p{N}/u.test(w))) return 'a digit in the incipit';
-  if (words.some((w) => [...w].length < 2)) return 'a one-letter word';
+  // The Latin prepositions *a* and *e* are words of the registry's incipits (`mag:pius-x/quas-e-1903`,
+  // `mag:pius-x/opus-a-catechismis-1903`); any other lone letter is a split word or a mark (`S`, `u`, `i`, `H`).
+  if (words.some((w) => [...w].length < 2 && w !== 'a' && w !== 'e')) return 'a one-letter word other than the prepositions a and e';
   if (!/^\p{L}/u.test(words[0]!)) return 'the first word does not begin with a letter';
   if (!words.every((w) => /^\p{L}+(?:['’-]\p{L}+)*$/u.test(w))) return 'a character other than a letter inside a word';
   if (words.some((w) => HEADER_WORDS.has(w.toUpperCase()))) return 'a header or signature word (PP, PAPA, CARD, CARDINALIS)';
@@ -448,6 +450,14 @@ export function createFromActa(
   const on = (issuer: string, date: string) => byIssuerDate.get(`${issuer}|${date}`) ?? [];
   const byIssuer = new Map<string, DocumentRecord[]>();
   for (const d of docs) byIssuer.set(d.issuerId, [...(byIssuer.get(d.issuerId) ?? []), d]);
+  const docById = new Map(docs.map((d) => [d.id, d]));
+  const assMatchedOn = new Map<string, DocumentRecord[]>();
+  for (const m of result.matches) {
+    const d = docById.get(m.documentId);
+    if (m.entry.series !== 'ASS' || d === undefined) continue;
+    const k = `${d.issuerId}|${m.entry.date}`;
+    assMatchedOn.set(k, [...(assMatchedOn.get(k) ?? []), d]);
+  }
   const byCollisionKey = new Map<string, DocumentRecord[]>();
   for (const d of docs) {
     if (d.idStatus !== 'minted' || d.series) continue;
@@ -469,11 +479,22 @@ export function createFromActa(
       return { reason: 'incipit-suspect', note: `the incipit *${inc!.incipit}* cut from the opening '${entry.opening}' fails the sanity guard (${suspect}); a reading of the store must settle the text, never a guess`, candidates: [] };
     }
     const sameDate = on(issuerId, entry.date);
-    // Possible identity: any same-date record of the pope that prints no incipit -- or, for an
-    // entry with no usable opening, any same-date record of the genre.
-    const unnamed = sameDate.filter((d) => d.incipit === undefined || (inc === null && ofGenre(d, cls)));
-    if (unnamed.length) {
-      return { reason: 'possible-identity', note: `a same-date record prints no incipit (${unnamed.map((d) => d.genre).join(', ')}); only the documents' own text can say whether it is this act (#31)`, candidates: unnamed };
+    // Possible identity (fix round 1): any registered record of the pope on the date, whatever
+    // its incipit or genre -- the volumes print one act in two languages, and an opening that
+    // differs from the shelf's incipit is no evidence of a second act -- unless ASS_DISTINCT
+    // quotes the store showing two acts. A same-date record that carries the entry's incipit
+    // is the class mismatch below, which says more.
+    const distinct = new Set(ASS_DISTINCT[key]?.distinctFrom ?? []);
+    const others = sameDate.filter((d) => !distinct.has(d.id) && !incipitAgrees(entry, d)
+      && !(inc !== null && titleContainsIncipit(d.title, inc.incipit)));
+    if (others.length) {
+      return { reason: 'possible-identity', note: `a registered record of the pope bears the date (${others.map((d) => `${d.id}, ${d.genre}`).join('; ')}); only the documents' own text can say whether it is this act, and an ASS_DISTINCT row quoting it lets the entry through`, candidates: others };
+    }
+    // … and another ASS entry of the date that the join matched to a registered record (the
+    // bilingual double printing, whose other text the shelf files under another date).
+    const printedTwice = (assMatchedOn.get(`${issuerId}|${entry.date}`) ?? []).filter((d) => !distinct.has(d.id) && !sameDate.includes(d));
+    if (printedTwice.length) {
+      return { reason: 'possible-identity', note: `another ASS entry of ${entry.date} is matched to ${printedTwice.map((d) => d.id).join(', ')}: the volume may print one act twice`, candidates: printedTwice };
     }
     // Same incipit: any record of the pontificate whose incipit slug is a word-boundary prefix
     // of the entry's opening slug -- the rule the ASS join uses, not the two-word cut, so a

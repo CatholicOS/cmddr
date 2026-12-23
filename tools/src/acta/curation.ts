@@ -1812,6 +1812,25 @@ export const ASS_INCIPIT_HOLDS: Readonly<Record<string, AssIncipitHold>> = {
   },
 };
 
+/** Two acts of one issuer and date, evidenced as distinct, so an ASS entry may be created beside the registered record. */
+export interface AssDistinctRow {
+  /** The registered records of the date the entry is not. */
+  distinctFrom: readonly string[];
+  /** Quoted from the store: the two acts' own openings and datelines, showing two different acts. */
+  evidence: string;
+}
+
+/**
+ * ASS entries created beside a same-date record of their issuer (ASS-born documents, Task 9
+ * fix round 1), keyed by `overrideKey`. Without a row, a would-mint ASS entry is held
+ * `possible-identity` whenever a registered record of the pope bears its date, whatever that
+ * record's incipit or genre: the volumes print one act in two languages (ASS 23 (1890) 193 and
+ * 206, *Dall'alto dell'Apostolico Seggio* and *Ab Apostolici Solii*), and an opening that
+ * differs from the shelf's incipit is no evidence of a second act. Empty until a reading of
+ * the store shows one.
+ */
+export const ASS_DISTINCT: Readonly<Record<string, AssDistinctRow>> = {};
+
 /**
  * #66's rulings on a record a shelf already holds (ASS-born documents spec §4.4; ass-rulings.ts).
  * Keyed by `overrideKey` of the matched ASS entry (`ASS:{volume}:{page}`).

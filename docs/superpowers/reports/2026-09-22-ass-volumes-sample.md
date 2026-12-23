@@ -90,7 +90,7 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    quoted here, and the shelf has never carried it. None is the `LITTERAE IN FORMA BREVIS` of ASS 23 and 33 (finding 9),
    none is held by the class rule against an encyclical (finding 7), and 1 is the Latin printing whose one candidate the
    Italian printing already claimed (finding 8). The creator makes a document of each the guards let through, and holds the rest (§4):
-   **24 documents were created** from the entries no shelf record carries (ASS-born documents spec §6).
+   **23 documents were created** from the entries no shelf record carries (ASS-born documents spec §6).
 7. **The two acts the class rule held are both resolved, and neither needed a match override.**
    *Catholicae Ecclesiae* of 20 November 1890, on the slave trade in Africa, is headed `LITTERAE circulares` at ASS 23
    p. 257 and shelved as an encyclical (`mag:leo-xiii/catholicae-ecclesiae-1890`). The join refused it while *letter* and
@@ -601,9 +601,10 @@ reading with a narrower correction. That is a curation decision for the era that
 
 | Reason | Entries |
 |---|---|
+| possible-identity | 1 |
 | same-incipit-elsewhere | 2 |
 
-Created: 24 (phase 2c-i created none; the ASS-born documents are 2c-iii's, spec §6).
+Created: 23 (phase 2c-i created none; the ASS-born documents are 2c-iii's, spec §6).
 
 ## 5. Shelf documents of the volume years with no reference (the reverse gap)
 
@@ -690,4 +691,4 @@ Created: 24 (phase 2c-i created none; the ASS-born documents are 2c-iii's, spec 
 
 ## 7. Corpus
 
-Documents: 8730; with an ASS reference: 64; shelf documents dated 1865–1908: 496, of which with a reference of either series: 293.
+Documents: 8724; with an ASS reference: 64; shelf documents dated 1865–1908: 496, of which with a reference of either series: 293.

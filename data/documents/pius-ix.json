@@ -2269,6 +2269,31 @@
     }
   },
   {
+    "id": "mag:pius-ix/quod-e-1876",
+    "title": "QUIBUS MISSIO BENGALAE ORIENTALIS TRADITUR CONGREGATIONI BENEDICTINORUM CASSINENSIUM PRIMITIVAE OBSERVANTIAE PRO­ VINCIAE ANGLO BELGICAE",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1876-08-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-09-1876-ocr.pdf",
+      "shelf": "ass/1876",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quod e",
+    "characteristics": [
+      "in-forma-brevis"
+    ],
+    "sourceGenreLabel": "Litterae Apostolicae",
+    "acta": {
+      "series": "ASS",
+      "volume": 9,
+      "year": 1876,
+      "page": 449
+    }
+  },
+  {
     "id": "mag:pius-ix/quae-in-patriarchatu-1876",
     "title": "Quae in Patriarchatu",
     "idStatus": "minted",
