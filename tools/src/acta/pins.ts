@@ -8,6 +8,7 @@
 import { readFileSync } from 'node:fs';
 import type { DocumentRecord } from '../types.js';
 import { mintId } from '../ids.js';
+import { collisionKey } from '../harvest/collisions.js';
 import type { ActaEntry } from './index.js';
 import type { AssEntry } from './ass.js';
 import { assIncipit } from './ass-incipit.js';
@@ -47,6 +48,8 @@ export function isActaBornIn(d: DocumentRecord): boolean {
   return isActaShelf(d.source?.shelf) || (d.source?.alsoShelvedAs ?? []).some((s) => isAasShelf(s) || isAssShelf(s));
 }
 
+const FULL_DATE_SUFFIX = /-\d{4}-\d{2}-\d{2}$/;
+
 /** One shelf record that took a pinned id: the reference, both ids, and the shelf's incipit where its slug differed from the pin's. */
 export interface PinJoin { key: string; shelfId: string; pinnedId: string; shelfIncipit?: string }
 
@@ -54,27 +57,26 @@ export interface PinJoin { key: string; shelfId: string; pinnedId: string; shelf
  * The minted pin an entry's reference carries, if any. A provisional pin is never imposed
  * (a shelf record with an id of its own keeps it). Where a shared page carries two minted
  * pins, the entry's own incipit slug (AAS) or the opening's computed one (ASS) picks the
- * pin whose id it would mint, by year or by full date; a pair no entry fits throws.
+ * pin whose id it would mint, by year or by full date; two or more pins none fits throws. With no
+ * incipit, or a lone pin the entry would not mint, there is no pin (undefined).
  */
 export function pinFor(entry: ActaEntry, issuerId: string, pins: Map<string, ActaPin[]>): ActaPin | undefined {
   const key = pinKey(entry);
   const minted = (pins.get(key) ?? []).filter((p) => p.idStatus === 'minted');
   if (minted.length === 0) return undefined;
   const inc = entry.series === 'ASS' ? assIncipit(entry as AssEntry)?.incipit : entry.incipit ?? undefined;
-  if (minted.length === 1) {
-    // The key is a page: a lone pin is the entry's only if the entry would mint it. With no
-    // incipit to test, the lone pin stands.
-    const [only] = minted as [ActaPin];
-    if (!inc) return only;
-    const would = mintId(issuerId, inc, entry.date);
-    if (only.id === would || only.id === mintId(issuerId, inc, entry.date, { fullDate: true })) return only;
-    throw new Error(`${key}: the pin ${only.id} does not fit this entry, which would mint ${would}`);
-  }
-  if (inc) {
-    const fits = new Set([mintId(issuerId, inc, entry.date), mintId(issuerId, inc, entry.date, { fullDate: true })]);
-    const hit = minted.find((p) => fits.has(p.id));
-    if (hit) return hit;
-  }
+  // With no incipit to test there is nothing to say the pin is this entry's: a shelf record
+  // matching another incipit-less entry on the same page must not take it. Returning
+  // undefined stays loud: the shelf keeps its own id, and either the pinned entry stays
+  // unmatched and is created under its pin, or the pin goes unclaimed and the harvest warns.
+  if (!inc) return undefined;
+  const fits = new Set([mintId(issuerId, inc, entry.date), mintId(issuerId, inc, entry.date, { fullDate: true })]);
+  const hit = minted.find((p) => fits.has(p.id));
+  if (hit) return hit;
+  // A lone pin the entry would not mint belongs to another act on the page: undefined, loud
+  // for the same reason (the shelf keeps its id; the pin is created or reported unclaimed,
+  // and the data test fails on an unclaimed pin). Two or more pins and none fits is ambiguous.
+  if (minted.length === 1) return undefined;
   throw new Error(`${key}: ${minted.length} minted pins (${minted.map((p) => p.id).join(', ')}) and the entry's incipit fits none`);
 }
 
@@ -117,20 +119,35 @@ export function applyPins(matches: ActaMatch[], docs: DocumentRecord[], pins: Ma
  */
 export function assertPinnedIdsKept(before: Map<DocumentRecord, string>, pinned: ReadonlySet<string>): void {
   const all = [...before.keys()];
+  const sharing = (d: DocumentRecord): string[] => {
+    const key = collisionKey(d);
+    return all.filter((o) => o.idStatus === 'minted' && !o.series && collisionKey(o) === key).map((o) => o.id);
+  };
   for (const [d, was] of before) {
-    if (!pinned.has(was) || d.id === was) continue;
-    const stem = d.id.replace(/-\d{4}-\d{2}-\d{2}$/, '');
-    const sharing = all.filter((o) => o.issuerId === d.issuerId && o.id.replace(/-\d{4}-\d{2}-\d{2}$/, '') === stem).map((o) => o.id);
-    throw new Error(
-      `the collision pass re-minted the pinned id ${was} as ${d.id}; docs of ${d.issuerId} now sharing the stem ${stem}: ${sharing.join(', ')}. `
-      + 'Decide by owner ruling (edit the pin) or a curated row; the harvest does not move a pin.',
-    );
+    if (pinned.has(was) && d.id !== was) {
+      const stem = d.id.replace(FULL_DATE_SUFFIX, '');
+      const same = all.filter((o) => o.issuerId === d.issuerId && o.id.replace(FULL_DATE_SUFFIX, '') === stem).map((o) => o.id);
+      throw new Error(
+        `the collision pass re-minted the pinned id ${was} as ${d.id}; docs of ${d.issuerId} now sharing the stem ${stem}: ${same.join(', ')}. `
+        + 'Decide by owner ruling (edit the pin) or a curated row; the harvest does not move a pin.',
+      );
+    }
+    // The snapshot holds year-form ids, so a pinned full-date id is guarded here: the doc
+    // that would mint it must end with it.
+    if (d.idStatus !== 'minted' || d.series || !d.incipit) continue;
+    const fullId = mintId(d.issuerId, d.incipit, d.date, { fullDate: true });
+    if (pinned.has(fullId) && d.id !== fullId) {
+      throw new Error(
+        `the pinned full-date id ${fullId} was lost: the doc that mints it ended as ${d.id}; docs sharing its collision key: ${sharing(d).join(', ')}. `
+        + 'Decide by owner ruling (edit the pin) or a curated row; the harvest does not move a pin.',
+      );
+    }
   }
 }
 
-export interface PinCheck { unclaimed: ActaPin[]; changedProvisional: Array<{ pin: ActaPin; nowIds: string[] }> }
+export interface PinCheck { unclaimed: ActaPin[]; goneProvisional: ActaPin[]; changedProvisional: Array<{ pin: ActaPin; nowIds: string[] }> }
 
-/** Pins no record answers to: a minted pin whose id no doc has, a provisional pin whose reference now carries other ids. */
+/** Pins no record answers to: a minted pin whose id no doc has, a provisional pin whose reference now carries other ids (changed) or no doc at all (gone). */
 export function checkPins(docs: DocumentRecord[], pins: readonly ActaPin[]): PinCheck {
   const ids = new Set(docs.map((d) => d.id));
   const byRef = new Map<string, string[]>();
@@ -141,6 +158,7 @@ export function checkPins(docs: DocumentRecord[], pins: readonly ActaPin[]): Pin
     if (g) g.push(d.id); else byRef.set(k, [d.id]);
   }
   const unclaimed: ActaPin[] = [];
+  const goneProvisional: ActaPin[] = [];
   const changedProvisional: PinCheck['changedProvisional'] = [];
   for (const p of pins) {
     if (p.idStatus === 'minted') {
@@ -148,8 +166,9 @@ export function checkPins(docs: DocumentRecord[], pins: readonly ActaPin[]): Pin
     } else {
       const now = byRef.get(pinKey(p.acta)) ?? [];
       const others = now.filter((i) => i !== p.id);
-      if (others.length && !now.includes(p.id)) changedProvisional.push({ pin: p, nowIds: others });
+      if (now.length === 0) goneProvisional.push(p);
+      else if (others.length && !now.includes(p.id)) changedProvisional.push({ pin: p, nowIds: others });
     }
   }
-  return { unclaimed, changedProvisional };
+  return { unclaimed, goneProvisional, changedProvisional };
 }

@@ -17,7 +17,7 @@ import { slugify } from '../slug.js';
 import { applyActa, citeKey, citeRef } from '../acta/join.js';
 import { categoryForHeading } from '../acta/categories.js';
 import { createFromActa } from '../acta/create.js';
-import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, checkPins } from '../acta/pins.js';
+import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, checkPins, pinKey } from '../acta/pins.js';
 import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
 
@@ -425,8 +425,11 @@ assertPinnedIdsKept(idsBeforeCollisions, new Set(pins.filter((p) => p.idStatus =
   for (const p of check.unclaimed) {
     console.warn(`Pinned id ${p.id} (${p.acta.series} ${p.acta.volume}${p.acta.part ? '-' + p.acta.part : ''} p. ${p.acta.page}) has no record: add a curated ACTA_MATCH_OVERRIDES row or get an owner ruling on the pin`);
   }
+  for (const p of check.goneProvisional) {
+    console.warn(`Provisional pin ${p.id} (${pinKey(p.acta)}): its reference has left the data altogether`);
+  }
   for (const c of check.changedProvisional) {
-    console.warn(`Provisional pin ${c.pin.id} (${c.pin.acta.series} ${c.pin.acta.volume} p. ${c.pin.acta.page}) now reads ${c.nowIds.join(', ')}`);
+    console.warn(`Provisional pin ${c.pin.id} (${pinKey(c.pin.acta)}) now reads ${c.nowIds.join(', ')}`);
   }
 }
 

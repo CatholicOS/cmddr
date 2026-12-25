@@ -53,6 +53,7 @@ describe('applyPins', () => {
     const pin: ActaPin = { id: 'mag:leo-xiii/cum-sicut-1887', idStatus: 'minted', incipit: 'Cum sicut', acta: { series: 'ASS', volume: 20, year: 1887, page: 209 } };
     applyPins([m], [d], indexPins([pin]));
     expect(d.id).toBe('mag:leo-xiii/cum-sicut-1887');
+    expect(d.incipit).toBe('Cum sicut');
     expect(d.source?.alsoShelvedAs).toEqual(['ass/1887']);
     const d2 = doc({ id: 'mag:leo-xiii/zzz-1887', issuerId: 'rp:leo-xiii', date: '1887-05-12', incipit: 'Zzz', source: { url: null, shelf: 'briefs', retrieved: '2026-01-01' } });
     applyPins([match(assEntry(), d2)], [d2], indexPins([pin]));
@@ -115,12 +116,15 @@ describe('Acta pins', () => {
     for (const p of pins) expect(['AAS', 'ASS'], p.id).toContain(p.acta.series);
   });
 
-  it('a lone pin is returned when the entry would mint it, and throws when the entry is another act on the page', () => {
+  it('a lone pin is returned when the entry would mint it, and undefined when the entry is another act on the page or has no incipit', () => {
     const pins = indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]);
     expect(pinFor(entry({}), 'rp:pius-xii', pins)?.id).toBe('mag:pius-xii/inter-cetera-1950');
-    expect(() => pinFor(entry({ incipit: 'Alia res' }), 'rp:pius-xii', pins)).toThrow(/AAS:42:512.*inter-cetera-1950.*alia-res-1950/);
-    // no incipit to test: the lone pin stands
-    expect(pinFor(entry({ incipit: null }), 'rp:pius-xii', pins)?.id).toBe('mag:pius-xii/inter-cetera-1950');
+    expect(pinFor(entry({ incipit: 'Alia res' }), 'rp:pius-xii', pins)).toBeUndefined();
+    // no incipit to test: no pin is handed out, lone or not
+    expect(pinFor(entry({ incipit: null }), 'rp:pius-xii', pins)).toBeUndefined();
+    const acta = { series: 'AAS', volume: 42, year: 1950, page: 512 } as const;
+    const two = indexPins([aasPin('mag:pius-xii/a-b-1950', 'A b'), aasPin('mag:pius-xii/c-d-1950', 'C d', { acta })]);
+    expect(pinFor(entry({ incipit: null }), 'rp:pius-xii', two)).toBeUndefined();
   });
 
   it('two ASS pins on one reference: the opening-derived incipit chooses', () => {
@@ -145,20 +149,29 @@ describe('Acta pins', () => {
 describe('assertPinnedIdsKept and checkPins', () => {
   const leo = (over: Partial<DocumentRecord> & { id: string }) => doc({ issuerId: 'rp:leo-xiii', date: '1890-03-04', incipit: 'X Y', ...over });
 
-  it('assertPinnedIdsKept throws when the collision pass re-mints a pinned id, and passes a pinned full-date pair unchanged', () => {
+  it('assertPinnedIdsKept throws when the collision pass re-mints a pinned id', () => {
     const pinned = leo({ id: 'mag:leo-xiii/x-y-1890', source: { url: null, shelf: 'aas/1890', retrieved: '2026-01-01' } });
     const fresh = leo({ id: 'mag:leo-xiii/x-y-1890-b', date: '1890-06-01', source: { url: 'https://x/z', shelf: 'letters', retrieved: '2026-01-01' } });
     const docs = [pinned, fresh];
     const before = new Map(docs.map((d) => [d, d.id]));
     resolveIncipitCollisions(docs);
     expect(() => assertPinnedIdsKept(before, new Set(['mag:leo-xiii/x-y-1890']))).toThrow(/x-y-1890/);
+  });
 
-    const a = leo({ id: 'mag:leo-xiii/x-y-1890-03-04' });
-    const b = leo({ id: 'mag:leo-xiii/x-y-1890-06-01', date: '1890-06-01' });
-    const pair = [a, b];
+  it('a pinned full-date pair, starting from year-form docs, passes the real collision pass; losing one of the pair throws naming the full-date pin', () => {
+    const mk = () => [leo({ id: 'mag:leo-xiii/x-y-1890' }), leo({ id: 'mag:leo-xiii/x-y-1890', date: '1890-06-01' })];
+    const pins = new Set(['mag:leo-xiii/x-y-1890-03-04', 'mag:leo-xiii/x-y-1890-06-01']);
+    const pair = mk();
     const snap = new Map(pair.map((d) => [d, d.id]));
     resolveIncipitCollisions(pair);
-    expect(() => assertPinnedIdsKept(snap, new Set([a.id, b.id]))).not.toThrow();
+    expect(pair.map((d) => d.id)).toEqual([...pins]);
+    expect(() => assertPinnedIdsKept(snap, pins)).not.toThrow();
+
+    const lone = mk().slice(0, 1);
+    const snap2 = new Map(lone.map((d) => [d, d.id]));
+    resolveIncipitCollisions(lone);
+    expect(lone[0]!.id).toBe('mag:leo-xiii/x-y-1890');
+    expect(() => assertPinnedIdsKept(snap2, pins)).toThrow(/x-y-1890-03-04/);
   });
 
   it('checkPins lists an unclaimed minted pin and a provisional pin whose ordinal moved', () => {
@@ -168,7 +181,10 @@ describe('assertPinnedIdsKept and checkPins', () => {
     const r = checkPins([moved], [A, B]);
     expect(r.unclaimed).toEqual([A]);
     expect(r.changedProvisional).toEqual([{ pin: B, nowIds: ['mag:pius-xii/1950-03-04-apostolic-letter-2'] }]);
+    expect(r.goneProvisional).toEqual([]);
+    const gone = checkPins([doc({ id: A.id })], [A, B]);
+    expect(gone.goneProvisional).toEqual([B]);
     const ok = checkPins([doc({ id: A.id }), { ...moved, id: B.id }], [A, B]);
-    expect(ok).toEqual({ unclaimed: [], changedProvisional: [] });
+    expect(ok).toEqual({ unclaimed: [], goneProvisional: [], changedProvisional: [] });
   });
 });
