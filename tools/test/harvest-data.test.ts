@@ -3128,6 +3128,9 @@ describe('the AAS reference (acta reference spec)', () => {
         return d !== undefined && !isActaShelf(d.source?.shelf) && d.acta !== undefined && pinKey(d.acta) === pinKey(p.acta);
       });
       expect(ids.has(row.documentId) || joinedPin, key).toBe(true);
+      // And the record the row names is the one carrying its reference (not an act renumbered onto that id).
+      const carriers = everything.filter((d) => d.acta !== undefined && `${d.acta.series}:${d.acta.volume}:${d.acta.page}` === key);
+      expect(carriers.some((d) => d.id === row.documentId) || joinedPin, `${key}: ${row.documentId} carries the reference`).toBe(true);
     }
   });
 

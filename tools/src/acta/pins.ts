@@ -100,6 +100,11 @@ export function applyPins(matches: ActaMatch[], docs: DocumentRecord[], pins: Ma
     if (!src || isActaShelf(src.shelf)) continue; // no source to file under; or an Acta-born record, already its pin
     const pin = pinFor(m.entry, d.issuerId, pins);
     if (!pin) continue;
+    // A series record's id is keyed by its occasion (invariant 23), not by an incipit: an
+    // incipit pin cannot replace it without a ruling on which identity the act keeps.
+    if (d.series) {
+      throw new Error(`${pinKey(m.entry)}: the series record ${d.id} matched the entry pinned as ${pin.id}. Rule on the series identity or on the pin before the harvest carries it.`);
+    }
     // The pin was chosen by the entry's date; the record keeps its shelf date. Where the two
     // would not mint the same id (another year, or another day for a full-date pin: a match a
     // curated override forced across a date disagreement), carrying the pin would break
@@ -159,6 +164,28 @@ export function assertPinnedIdsKept(before: Map<DocumentRecord, string>, pinned:
         + 'Decide by owner ruling (edit the pin) or a curated row; the harvest does not move a pin.',
       );
     }
+  }
+}
+
+/** A curated override's subject as the join resolved it: the row's key, the id it names, the record. */
+export interface OverrideSubject { key: string; named: string; doc: DocumentRecord }
+
+/**
+ * A curated override names its record by id, and the reports and data tests re-run the join
+ * over the saved records. A record the final passes renumbered (a provisional ordinal that
+ * moved when another act of its group took a pin) would leave the row naming another act:
+ * this throws for a ruling. The record's own pin (#71, `joins`) is the one change the replay
+ * follows (MatchOptions.successor).
+ */
+export function assertOverrideSubjectsKept(subjects: readonly OverrideSubject[], joins: readonly PinJoin[]): void {
+  const carried = new Map(joins.map((j) => [j.shelfId, j.pinnedId]));
+  const moved = subjects.filter((o) => o.doc.id !== o.named && o.doc.id !== carried.get(o.named));
+  if (moved.length) {
+    throw new Error(
+      'ACTA_MATCH_OVERRIDES rows whose record changed id after the join: '
+      + moved.map((o) => `${o.key} names ${o.named}, now ${o.doc.id}`).join('; ')
+      + ". Rule on the record's id (a curated row, or the pin) so the row and the data name one act.",
+    );
   }
 }
 

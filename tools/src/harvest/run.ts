@@ -17,7 +17,7 @@ import { slugify } from '../slug.js';
 import { applyActa, citeKey, citeRef } from '../acta/join.js';
 import { categoryForHeading } from '../acta/categories.js';
 import { createFromActa } from '../acta/create.js';
-import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, checkPins, pinKey, pinSuccessor } from '../acta/pins.js';
+import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, assertOverrideSubjectsKept, checkPins, pinKey, pinSuccessor } from '../acta/pins.js';
 import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
 
@@ -349,6 +349,13 @@ for (const [year, parsed] of acta.parsed) {
   }
 }
 
+// The subject of every curated override, by record, as the join resolved it: the row names
+// this id, so the id must still be the record's when the harvest writes it
+// (assertOverrideSubjectsKept, below).
+const overrideSubjects = (() => {
+  const byId = new Map(allDocs.map((d) => [d.id, d]));
+  return acta.result.matches.filter((m) => m.by === 'curated').map((m) => ({ key: pinKey(m.entry), named: m.documentId, doc: byId.get(m.documentId)! }));
+})();
 // #71: where the join matched a shelf record to an entry whose reference carries a pinned
 // Acta-born id, the record takes the pinned id (and incipit) and files the Acta shelf in
 // `alsoShelvedAs`. See tools/src/acta/pins.ts.
@@ -423,6 +430,7 @@ for (const [doc, before] of shelfIdsBefore) {
 }
 assertPinnedIdsKept(idsBeforeCollisions, new Set(pins.filter((p) => p.idStatus === 'minted').map((p) => p.id)));
 assertIdsUnique(allDocs);
+assertOverrideSubjectsKept(overrideSubjects, pinJoins);
 {
   const check = checkPins(allDocs, pins);
   for (const p of check.unclaimed) {

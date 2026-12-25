@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { applyPins, pinFor, indexPins, loadActaPins, pinKey, assertPinnedIdsKept, checkPins, type ActaPin } from '../src/acta/pins.js';
+import { applyPins, pinFor, indexPins, loadActaPins, pinKey, assertPinnedIdsKept, assertOverrideSubjectsKept, checkPins, type ActaPin } from '../src/acta/pins.js';
 import { assertIdsUnique, resolveIncipitCollisions } from '../src/harvest/collisions.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { AssEntry } from '../src/acta/ass.js';
@@ -88,6 +88,20 @@ describe('applyPins', () => {
     const m = match(entry({}), d);
     expect(() => applyPins([m], [d], indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]))).toThrow(/AAS:42:512.*dated 1949-12-30.*DATE_CORRECTIONS/);
     expect(d.id).toBe('mag:pius-xii/inter-cetera-1949');
+  });
+
+  it('a full-date pin and a record of the same year but another day throws too', () => {
+    const d = doc({ id: 'mag:pius-xii/inter-cetera-1950', date: '1950-03-05', incipit: 'Inter cetera', source: { url: null, shelf: 'letters', retrieved: '2026-01-01' } });
+    const m = match(entry({}), d);
+    expect(() => applyPins([m], [d], indexPins([aasPin('mag:pius-xii/inter-cetera-1950-03-04', 'Inter cetera')]))).toThrow(/dated 1950-03-05.*DATE_CORRECTIONS/);
+    expect(d.id).toBe('mag:pius-xii/inter-cetera-1950');
+  });
+
+  it('a series record matched to a pinned reference throws for a ruling on its identity', () => {
+    const d = doc({ id: 'mag:pius-xii/quadragesima-1950', incipit: 'Inter cetera', series: { id: 'lent', year: 1950 }, source: { url: null, shelf: 'messages', retrieved: '2026-01-01' } });
+    const m = match(entry({}), d);
+    expect(() => applyPins([m], [d], indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]))).toThrow(/series record mag:pius-xii\/quadragesima-1950/);
+    expect(d.id).toBe('mag:pius-xii/quadragesima-1950');
   });
 
   it("two pins on one reference: the entry's slug chooses, and neither fitting throws", () => {
@@ -196,6 +210,16 @@ describe('assertPinnedIdsKept and checkPins', () => {
     expect(() => assertPinnedIdsKept(snap, new Set([joined.id]))).not.toThrow();
     expect(() => assertIdsUnique(docs)).toThrow(/x-y-1890-03-04 \(2 records\)/);
     expect(() => assertIdsUnique([joined])).not.toThrow();
+  });
+
+  it('assertOverrideSubjectsKept: an override record renumbered after the join throws; one that took its own pin does not', () => {
+    const renumbered = doc({ id: 'mag:pius-xii/1950-03-04-apostolic-letter-1', idStatus: 'provisional' });
+    expect(() => assertOverrideSubjectsKept([{ key: 'AAS:42:600', named: 'mag:pius-xii/1950-03-04-apostolic-letter-2', doc: renumbered }], []))
+      .toThrow(/AAS:42:600 names mag:pius-xii\/1950-03-04-apostolic-letter-2, now mag:pius-xii\/1950-03-04-apostolic-letter-1/);
+    const pinned = doc({ id: 'mag:pius-xii/inter-cetera-1950' });
+    const join = { key: 'AAS:42:512', shelfId: 'mag:pius-xii/1950-03-04-apostolic-letter-1', pinnedId: pinned.id };
+    expect(() => assertOverrideSubjectsKept([{ key: 'AAS:42:512', named: join.shelfId, doc: pinned }], [join])).not.toThrow();
+    expect(() => assertOverrideSubjectsKept([{ key: 'AAS:42:512', named: pinned.id, doc: pinned }], [])).not.toThrow();
   });
 
   it('checkPins lists an unclaimed minted pin and a provisional pin whose ordinal moved', () => {
