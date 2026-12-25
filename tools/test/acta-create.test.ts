@@ -11,6 +11,7 @@ import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
 import { resolveIncipitCollisions } from '../src/harvest/collisions.js';
+import { isActaBornIn, loadActaPins, pinKey } from '../src/acta/pins.js';
 import { mintId } from '../src/ids.js';
 import { slugify } from '../src/slug.js';
 import type { AssEntry } from '../src/acta/ass.js';
@@ -725,25 +726,36 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
   const entries = new Map([...parsed.values()].flatMap((p) => p.entries).map((e) => [overrideKey(e), e as AssEntry]));
   const entryOf = (d: DocumentRecord) => entries.get(overrideKey(d.acta!))!;
 
-  // The ids below are PERMANENT. tools/fixtures/acta/ass-born-ids.json lists every ASS-born
-  // record of data/documents with its ASS reference. The harvest re-derives these records on
-  // every run, so a later shelf, reading or curation change could silently drop one; this
-  // test is the tripwire. REGENERATE THE FIXTURE ONLY BY HAND, and only to ADD ids a reviewed
-  // change created: a pinned id that disappears (or moves) is a permanent-id regression, never
-  // to be "fixed" by editing the fixture without the owner's ruling.
-  it('every pinned ASS-born id is still in data/ with its ASS reference, and every ASS-born record is pinned', () => {
-    const pinned = JSON.parse(readFileSync('tools/fixtures/acta/ass-born-ids.json', 'utf8')) as Array<{ id: string; acta: { volume: number; year: number; page: number } }>;
+  // The ids below are PERMANENT once published, and pinned while still in draft.
+  // tools/fixtures/acta/acta-born-ids.json lists every Acta-born record of data/documents (AAS
+  // and ASS) with its Acta reference. The harvest re-derives these records on every run, so a
+  // later shelf, reading or curation change could silently drop one; this test is the
+  // tripwire. While the ids are still in draft a deliberate change edits the fixture IN THE
+  // SAME COMMIT as the change; once published, a pinned id that disappears (or moves) is a
+  // permanent-id regression, never to be "fixed" by editing the fixture without the owner's ruling.
+  it('every pinned Acta-born id is in data/ on its reference, and every Acta-born record is pinned', () => {
+    const pinned = loadActaPins();
     const ids = pinned.map((p) => p.id);
     expect(ids, 'the fixture is sorted and has no duplicate').toEqual([...new Set(ids)].sort());
     const byId = new Map(everything.map((d) => [d.id, d]));
+    const keys = new Set(everything.filter((d) => d.acta).map((d) => pinKey(d.acta!)));
     for (const p of pinned) {
-      const d = byId.get(p.id);
-      expect(d, `${p.id} left data/ (a permanent-id regression)`).toBeDefined();
-      expect(d!.acta, p.id).toMatchObject({ series: 'ASS', ...p.acta });
-      expect(isAssShelf(d!.source?.shelf), `${p.id} is no longer ASS-born`).toBe(true);
+      if (p.idStatus === 'minted') {
+        const d = byId.get(p.id);
+        expect(d, `${p.id} left data/ (a permanent-id regression)`).toBeDefined();
+        expect(d!.acta, p.id).toMatchObject(p.acta);
+        expect(isActaBornIn(d!), `${p.id} is no longer Acta-born, nor shelved with the Acta`).toBe(true);
+      } else {
+        expect(keys.has(pinKey(p.acta)), `${p.id}: its reference ${pinKey(p.acta)} left data/`).toBe(true);
+      }
     }
     const pinnedIds = new Set(ids);
-    expect(born.map((d) => d.id).filter((id) => !pinnedIds.has(id)), 'ASS-born records not yet pinned (add them by hand, with the review that minted them)').toEqual([]);
+    const provisionalKeys = new Set(pinned.filter((p) => p.idStatus === 'provisional').map((p) => pinKey(p.acta)));
+    const acta = everything.filter((d) => isActaShelf(d.source?.shelf));
+    expect(acta.filter((d) => d.idStatus === 'minted' && !pinnedIds.has(d.id)).map((d) => d.id),
+      'Acta-born records not yet pinned (add them with the change that minted them)').toEqual([]);
+    expect(acta.filter((d) => d.idStatus === 'provisional' && !provisionalKeys.has(pinKey(d.acta!))).map((d) => d.id),
+      'provisional Acta-born records whose reference is not pinned').toEqual([]);
   });
 
   // The guard reads an entry's incipit only as a PREFIX of a record's opening. The other
@@ -793,6 +805,9 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
     }
   });
 
+  // Once the shelf join (#71) is in, a shelf act the join matches stops being ASS-born, so this
+  // test now detects only a MISSED join: a shelf record the ASS-born one duplicates, which is
+  // exactly the duplicate it should catch.
   it('no shelf record of the same issuer and date carries an incipit that prefixes an ASS-born document\'s opening (a future shelf joins, never mints)', () => {
     for (const d of born) {
       const os = slugify(entryOf(d).opening);

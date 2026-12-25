@@ -45,21 +45,8 @@ import { ACTA_POPES } from './popes.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
 
-/** The `source.shelf` prefix of a document created from the *Acta*: `aas/2023`. */
-export const ACTA_SHELF_PREFIX = 'aas/';
-export const actaShelf = (volumeYear: number): string => `${ACTA_SHELF_PREFIX}${volumeYear}`;
-/** The `source.shelf` prefix of a document created from the *Acta Sanctae Sedis*: `ass/1900`. */
-export const ASS_SHELF_PREFIX = 'ass/';
-export const assShelf = (volumeYear: number): string => `${ASS_SHELF_PREFIX}${volumeYear}`;
-/** The AAS-born form only (`aas/{year}`). */
-export const isAasShelf = (shelf: string | null | undefined): shelf is string =>
-  typeof shelf === 'string' && shelf.startsWith(ACTA_SHELF_PREFIX);
-/** The ASS-born form only (`ass/{year}`). */
-export const isAssShelf = (shelf: string | null | undefined): shelf is string =>
-  typeof shelf === 'string' && shelf.startsWith(ASS_SHELF_PREFIX);
-/** Born of either Acta series: `aas/` or `ass/`. Every caller that excludes Acta-born records uses this. */
-export const isActaShelf = (shelf: string | null | undefined): shelf is string =>
-  isAasShelf(shelf) || isAssShelf(shelf);
+import { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
+export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 
 /** The Brevia row's measurement (ASS-born documents, Task 9, 2026-12-23, over the 41 ASS volumes). */
 const BRIEFS_NOTE = '127 ASS entries 1865-1908: 13 matched to a shelf record, 94 created, 20 held by the guards; no AAS index prints the heading';
