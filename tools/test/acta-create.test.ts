@@ -292,6 +292,20 @@ describe('the curated match override', () => {
     expect(createFromActa(m, [decree, letter], '2026-09-12').created).toEqual([]);
   });
 
+  it('on a re-run over saved records, the row is met by the shelf record that took the entry\'s pin (#71), and only by such a record', () => {
+    const pinnedId = 'mag:franciscus-i/finis-et-modus-2024';
+    const successor = () => pinnedId;
+    const joined = { ...letter, id: pinnedId, idStatus: 'minted' as const, incipit: 'Finis et modus',
+      source: { url: 'https://x/y', shelf: 'motu_proprio', alsoShelvedAs: ['aas/2024'], retrieved: '2026-01-01' } };
+    const m = matchActa([finis], [decree, joined], { successor });
+    expect(m.matches.map((x) => [x.documentId, x.by])).toEqual([[pinnedId, 'curated']]);
+    // Without the pins the row names no record and the class rule decides, as before the join.
+    expect(matchActa([finis], [decree, joined]).matches.map((x) => [x.documentId, x.by])).toEqual([[decree.id, 'unique']]);
+    // An Acta-born record under the pinned id is not the shelf record the row names.
+    const born = { ...joined, source: { url: null, shelf: 'aas/2024', retrieved: '2026-01-01' } };
+    expect(matchActa([finis], [decree, born], { successor }).matches.map((x) => x.by)).not.toContain('curated');
+  });
+
   it('is ignored when the named document is not among the shelf records', () => {
     const m = matchActa([finis], [decree]);
     expect(m.matches.map((x) => [x.documentId, x.by])).toEqual([[decree.id, 'unique']]);
@@ -744,6 +758,8 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
         const d = byId.get(p.id);
         expect(d, `${p.id} left data/ (a permanent-id regression)`).toBeDefined();
         expect(d!.acta, p.id).toMatchObject(p.acta);
+        // toMatchObject lets the record carry a key the pin lacks (a `part`): the key must agree too.
+        expect(pinKey(d!.acta!), `${p.id}: its reference changed`).toBe(pinKey(p.acta));
         expect(isActaBornIn(d!), `${p.id} is no longer Acta-born, nor shelved with the Acta`).toBe(true);
       } else {
         expect(keys.has(pinKey(p.acta)), `${p.id}: its reference ${pinKey(p.acta)} left data/`).toBe(true);

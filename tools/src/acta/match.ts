@@ -36,6 +36,7 @@ import { ACTA_POPES } from './popes.js';
 import { asFiled } from './ass-rulings.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
+import { isActaShelf } from './shelves.js';
 
 /**
  * The index's pope heading (nominative, as the parser renders it) to the CRPDR issuer,
@@ -253,7 +254,20 @@ export function correctedEntry(entry: ActaEntry): ActaEntry {
   return row !== undefined && row.printed === entry.date ? { ...entry, date: row.date } : entry;
 }
 
-export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[]): ActaMatchResult {
+export interface MatchOptions {
+  /**
+   * The id a matched record will carry once the *Acta* pins apply (pins.ts `pinSuccessor`).
+   * The harvest gives a shelf record its pinned id after this join (#71), and the reports and
+   * data tests re-run the join over the saved records, so a curated row has to resolve on both
+   * sides of that handoff: an ACTA_SHARED_PAGES row lists the surviving (pinned) ids and is
+   * met by a shelf record that will take one; an ACTA_MATCH_OVERRIDES row names the shelf
+   * record and, once that record carries the pin, is met by it under the pinned id. Omitted,
+   * there are no pins.
+   */
+  successor?: (entry: ActaEntry, issuerId: string) => string | undefined;
+}
+
+export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], opts: MatchOptions = {}): ActaMatchResult {
   const entries = rawEntries.map(correctedEntry);
   // The class gate reads each record as its shelf filed it: a record #66's rulings made a
   // brief after the join (ASS_BRIEF_FORM, ass-rulings.ts) is read back to its shelf genre, so
@@ -271,6 +285,13 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[]):
   const on = (issuer: string, date: string) => byIssuerDate.get(`${issuer}|${date}`) ?? [];
   const inMonth = (issuer: string, month: string) => byIssuerMonth.get(`${issuer}|${month}`) ?? [];
   const byId = new Map(docs.map((d) => [d.id, d]));
+  // A shelf record that already took the entry's pin (a re-run over saved records): the
+  // record's id is the pinned one and it files the Acta shelf in `alsoShelvedAs`.
+  const joinedUnderPin = (entry: ActaEntry, issuerId: string): DocumentRecord | undefined => {
+    const id = opts.successor?.(entry, issuerId);
+    const d = id === undefined ? undefined : byId.get(id);
+    return d !== undefined && !isActaShelf(d.source?.shelf) && (d.source?.alsoShelvedAs ?? []).some((s) => isActaShelf(s)) ? d : undefined;
+  };
 
   const result: ActaMatchResult = {
     matches: [], ambiguous: [], unmatched: [], skipped: [], unknownPope: [], conflicts: [], reprints: [], sharedPages: [], superseded: [],
@@ -294,7 +315,7 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[]):
     // class rule: it exists precisely where the class rule picked the wrong act. A row
     // whose document is not in `docs` is ignored here and caught by the data tests.
     const override = ACTA_MATCH_OVERRIDES[overrideKey(entry)];
-    const overridden = override === undefined ? undefined : byId.get(override.documentId);
+    const overridden = override === undefined ? undefined : byId.get(override.documentId) ?? joinedUnderPin(entry, issuer);
     if (overridden !== undefined) {
       result.matches.push({ entry, documentId: overridden.id, by: 'curated' });
       continue;
@@ -409,7 +430,14 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[]):
   for (const [page, ms] of byPage) {
     if (ms.length < 2) continue;
     const curated = ACTA_SHARED_PAGES[page];
-    if (curated !== undefined && ms.every((m) => curated.documentIds.includes(m.documentId))) continue;
+    // A listed id is met by the record itself or by the pinned id it will take (opts.successor).
+    const listed = (ids: readonly string[], m: ActaMatch): boolean => {
+      if (ids.includes(m.documentId)) return true;
+      const issuerId = byId.get(m.documentId)?.issuerId;
+      const next = issuerId === undefined ? undefined : opts.successor?.(m.entry, issuerId);
+      return next !== undefined && ids.includes(next);
+    };
+    if (curated !== undefined && ms.every((m) => listed(curated.documentIds, m))) continue;
     for (const m of ms) withheld.add(m);
     result.sharedPages.push({ page, matches: ms });
   }

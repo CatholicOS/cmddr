@@ -7,7 +7,7 @@ import { fixtureName } from './fixtures.js';
 import { keepMoreSpecific } from './merge.js';
 import { parseCouncilIndex } from './council.js';
 import { assignProvisionalOrdinals } from './ordinals.js';
-import { resolveIncipitCollisions } from './collisions.js';
+import { assertIdsUnique, resolveIncipitCollisions } from './collisions.js';
 import {
   POPES, COUNCILS, DATE_CORRECTIONS, DUPLICATE_MERGES, ADJUDICATED_DISTINCT, isErectionCandidate,
   isMessagesShelf,
@@ -17,7 +17,7 @@ import { slugify } from '../slug.js';
 import { applyActa, citeKey, citeRef } from '../acta/join.js';
 import { categoryForHeading } from '../acta/categories.js';
 import { createFromActa } from '../acta/create.js';
-import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, checkPins, pinKey } from '../acta/pins.js';
+import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, checkPins, pinKey, pinSuccessor } from '../acta/pins.js';
 import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
 
@@ -334,7 +334,11 @@ for (const [issuer, docs] of byIssuer) {
 // never writes what it cannot evidence: an ambiguous entry, an entry the shelves lack, a
 // document two entries claim -- each is counted here and listed in the join report
 // (docs/superpowers/reports/), not resolved by loosening the matcher.
-const acta = applyActa(allDocs);
+// The pins (#71) are read before the join, so a curated shared page or override that names
+// a pinned id is met by the shelf record that will take it (MatchOptions.successor).
+const pins = loadActaPins();
+const pinIndex = indexPins(pins);
+const acta = applyActa(allDocs, { successor: pinSuccessor(pinIndex) });
 if (acta.missing.length) console.warn(`AAS index fixture missing for ${acta.missing.join(', ')}`);
 for (const [year, parsed] of acta.parsed) {
   for (const heading of parsed.unseenHeadings) {
@@ -348,8 +352,6 @@ for (const [year, parsed] of acta.parsed) {
 // #71: where the join matched a shelf record to an entry whose reference carries a pinned
 // Acta-born id, the record takes the pinned id (and incipit) and files the Acta shelf in
 // `alsoShelvedAs`. See tools/src/acta/pins.ts.
-const pins = loadActaPins();
-const pinIndex = indexPins(pins);
 const pinJoins = applyPins(acta.result.matches, allDocs, pinIndex);
 console.log(`Pinned Acta ids carried to shelf records: ${pinJoins.length}`);
 for (const j of pinJoins) {
@@ -420,6 +422,7 @@ for (const [doc, before] of shelfIdsBefore) {
   if (doc.id !== before) console.warn(`Shelf id re-minted beside an AAS-only record: ${before} -> ${doc.id}`);
 }
 assertPinnedIdsKept(idsBeforeCollisions, new Set(pins.filter((p) => p.idStatus === 'minted').map((p) => p.id)));
+assertIdsUnique(allDocs);
 {
   const check = checkPins(allDocs, pins);
   for (const p of check.unclaimed) {

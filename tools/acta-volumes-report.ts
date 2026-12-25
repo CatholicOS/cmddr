@@ -35,6 +35,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, actaSource, applyCuratedReferences, citeKey, citeRef, loadActaIndexes, sourceKeyOf, type ActaSource } from './src/acta/join.js';
 import { matchActa, correctedEntry, POPE_ISSUERS, isMonthOnly, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
+import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import { createFromActa, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { ACTA_POPES } from './src/acta/popes.js';
@@ -1185,7 +1186,7 @@ const SAMPLE: readonly ActaSource[] = AAS_SOURCES.filter(ERA.covers);
 const sampleKeys = SAMPLE.map((s) => s.key);
 const { parsed: parsedAll, missing } = loadActaIndexes(AAS_SOURCES);
 const allEntries = [...parsedAll.values()].flatMap((p) => p.entries);
-const resultAll = matchActa(allEntries, docs);
+const resultAll = matchActa(allEntries, docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
 // The curated references, as the harvest applies them (join.ts): a match a row supersedes leaves `matches` before the creator runs.
 applyCuratedReferences(resultAll, docs);
 const creationAll = createFromActa(resultAll, docs);

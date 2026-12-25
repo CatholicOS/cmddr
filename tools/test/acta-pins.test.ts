@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { applyPins, pinFor, indexPins, loadActaPins, pinKey, assertPinnedIdsKept, checkPins, type ActaPin } from '../src/acta/pins.js';
-import { resolveIncipitCollisions } from '../src/harvest/collisions.js';
+import { assertIdsUnique, resolveIncipitCollisions } from '../src/harvest/collisions.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { AssEntry } from '../src/acta/ass.js';
 import type { ActaMatch } from '../src/acta/match.js';
@@ -172,6 +172,18 @@ describe('assertPinnedIdsKept and checkPins', () => {
     resolveIncipitCollisions(lone);
     expect(lone[0]!.id).toBe('mag:leo-xiii/x-y-1890');
     expect(() => assertPinnedIdsKept(snap2, pins)).toThrow(/x-y-1890-03-04/);
+  });
+
+  it('a shelf record that took a full-date pin and its incipit, beside another act of the day and incipit: the pin survives, and assertIdsUnique stops the duplicate', () => {
+    const joined = leo({ id: 'mag:leo-xiii/x-y-1890-03-04', source: { url: 'https://x/a', shelf: 'letters', alsoShelvedAs: ['aas/1890'], retrieved: '2026-01-01' } });
+    const other = leo({ id: 'mag:leo-xiii/x-y-1890', source: { url: 'https://x/b', shelf: 'letters', retrieved: '2026-01-01' } });
+    const docs = [joined, other];
+    const snap = new Map(docs.map((d) => [d, d.id]));
+    resolveIncipitCollisions(docs);
+    expect(docs.map((d) => d.id)).toEqual(['mag:leo-xiii/x-y-1890-03-04', 'mag:leo-xiii/x-y-1890-03-04']);
+    expect(() => assertPinnedIdsKept(snap, new Set([joined.id]))).not.toThrow();
+    expect(() => assertIdsUnique(docs)).toThrow(/x-y-1890-03-04 \(2 records\)/);
+    expect(() => assertIdsUnique([joined])).not.toThrow();
   });
 
   it('checkPins lists an unclaimed minted pin and a provisional pin whose ordinal moved', () => {

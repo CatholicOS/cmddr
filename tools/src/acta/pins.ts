@@ -80,6 +80,10 @@ export function pinFor(entry: ActaEntry, issuerId: string, pins: Map<string, Act
   throw new Error(`${key}: ${minted.length} minted pins (${minted.map((p) => p.id).join(', ')}) and the entry's incipit fits none`);
 }
 
+/** The lookup matchActa takes (MatchOptions.successor): the id of the minted pin pinFor gives the entry. */
+export const pinSuccessor = (pins: Map<string, ActaPin[]>) =>
+  (entry: ActaEntry, issuerId: string): string | undefined => pinFor(entry, issuerId, pins)?.id;
+
 /**
  * The id carry-over (#71): where the Acta join matched a shelf record to an entry whose
  * reference carries a minted pin, the record takes the pinned id and incipit and files the

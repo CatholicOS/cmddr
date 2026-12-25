@@ -245,6 +245,24 @@ describe('matchActa on the volumes of 1979-2002 (phase 2b-ii-c)', () => {
     expect(r.matches.map((m) => m.documentId).sort()).toEqual(['mag:ioannes-paulus-ii/pro-nostro-1979', 'mag:ioannes-paulus-ii/qui-a-pueris-1979']);
     expect(r.sharedPages.map((sp) => [sp.page, sp.matches.map((m) => m.documentId)])).toEqual([['AAS:76:946', ['mag:ioannes-paulus-ii/portus-blairensis-1984', 'mag:ioannes-paulus-ii/cabindana-1984']]]);
   });
+
+  it('a curated shared page listing the pinned ids is met by shelf records that will take those pins (#71), and withheld without the pins', () => {
+    // AAS 65 (1973) 237 lists the two Acta-born ids; here vatican.va has shelved both acts under ids of its own.
+    const p6 = (over: Partial<DocumentRecord> & { id: string }) => doc({ issuerId: 'rp:paulus-vi', characteristics: [], ...over });
+    const docs = [
+      p6({ id: 'mag:paulus-vi/quam-ardens-studium-1973', incipit: 'Quam ardens studium', date: '1973-03-10' }),
+      p6({ id: 'mag:paulus-vi/quoniam-universae-ecclesiae-1973', incipit: 'Quoniam universae Ecclesiae', date: '1973-03-12' }),
+    ];
+    const pv = (incipit: string, date: string) => entry({ pope: 'Paulus VI', category: 'LITTERAE APOSTOLICAE', incipit, date, year: 1973, volume: 65, page: 237 });
+    const entries = [pv('Quam ardens', '1973-03-10'), pv('Quoniam universae', '1973-03-12')];
+    const successor = (e: ActaEntry) => (e.incipit === 'Quam ardens' ? 'mag:paulus-vi/quam-ardens-1973' : 'mag:paulus-vi/quoniam-universae-1973');
+    const r = matchActa(entries, docs, { successor });
+    expect(r.matches.map((m) => m.documentId).sort()).toEqual(docs.map((d) => d.id).sort());
+    expect(r.sharedPages).toEqual([]);
+    const none = matchActa(entries, docs);
+    expect(none.matches).toEqual([]);
+    expect(none.sharedPages.map((sp) => sp.page)).toEqual(['AAS:65:237']);
+  });
 });
 
 describe('toponymStems', () => {
