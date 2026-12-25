@@ -17,6 +17,7 @@ import { slugify } from '../slug.js';
 import { applyActa, citeKey, citeRef } from '../acta/join.js';
 import { categoryForHeading } from '../acta/categories.js';
 import { createFromActa } from '../acta/create.js';
+import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, checkPins } from '../acta/pins.js';
 import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
 
@@ -343,6 +344,17 @@ for (const [year, parsed] of acta.parsed) {
     console.warn(`AAS ${year}: unmapped pope heading '${heading}' -- add it to tools/src/acta/popes.ts`);
   }
 }
+
+// #71: where the join matched a shelf record to an entry whose reference carries a pinned
+// Acta-born id, the record takes the pinned id (and incipit) and files the Acta shelf in
+// `alsoShelvedAs`. See tools/src/acta/pins.ts.
+const pins = loadActaPins();
+const pinIndex = indexPins(pins);
+const pinJoins = applyPins(acta.result.matches, allDocs, pinIndex);
+console.log(`Pinned Acta ids carried to shelf records: ${pinJoins.length}`);
+for (const j of pinJoins) {
+  console.log(`  ${j.key} ${j.shelfId} -> ${j.pinnedId}${j.shelfIncipit !== undefined ? ` (shelf incipit '${j.shelfIncipit}')` : ''}`);
+}
 {
   const r = acta.result;
   const harvested = (e: { category: string }) => categoryForHeading(e.category)?.harvested !== 'no';
@@ -400,11 +412,22 @@ const creation = createFromActa(acta.result, allDocs);
 }
 const shelfIdsBefore = new Map(allDocs.map((d) => [d, d.id]));
 allDocs.push(...creation.created.map((c) => c.record));
+const idsBeforeCollisions = new Map(allDocs.map((d) => [d, d.id]));
 resolveIncipitCollisions(allDocs);
 byIssuer = groupByIssuer(allDocs);
 for (const docs of byIssuer.values()) assignProvisionalOrdinals(docs);
 for (const [doc, before] of shelfIdsBefore) {
   if (doc.id !== before) console.warn(`Shelf id re-minted beside an AAS-only record: ${before} -> ${doc.id}`);
+}
+assertPinnedIdsKept(idsBeforeCollisions, new Set(pins.filter((p) => p.idStatus === 'minted').map((p) => p.id)));
+{
+  const check = checkPins(allDocs, pins);
+  for (const p of check.unclaimed) {
+    console.warn(`Pinned id ${p.id} (${p.acta.series} ${p.acta.volume}${p.acta.part ? '-' + p.acta.part : ''} p. ${p.acta.page}) has no record: add a curated ACTA_MATCH_OVERRIDES row or get an owner ruling on the pin`);
+  }
+  for (const c of check.changedProvisional) {
+    console.warn(`Provisional pin ${c.pin.id} (${c.pin.acta.series} ${c.pin.acta.volume} p. ${c.pin.acta.page}) now reads ${c.nowIds.join(', ')}`);
+  }
 }
 
 // Regenerate from scratch so a stale file from a removed reassignment cannot linger

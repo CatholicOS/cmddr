@@ -107,3 +107,49 @@ export function applyPins(matches: ActaMatch[], docs: DocumentRecord[], pins: Ma
   }
   return joins;
 }
+
+/**
+ * Guard for the collision pass: a pinned (minted) id must come through
+ * `resolveIncipitCollisions` unchanged. A new shelf record sharing a pinned record's
+ * issuer, incipit and year would make the pass re-mint the pinned id with its full date;
+ * this throws, naming the old and new ids and every doc of the issuer now carrying the
+ * same full-date stem, so the owner can decide (a pin edit is a ruling, never automatic).
+ */
+export function assertPinnedIdsKept(before: Map<DocumentRecord, string>, pinned: ReadonlySet<string>): void {
+  const all = [...before.keys()];
+  for (const [d, was] of before) {
+    if (!pinned.has(was) || d.id === was) continue;
+    const stem = d.id.replace(/-\d{4}-\d{2}-\d{2}$/, '');
+    const sharing = all.filter((o) => o.issuerId === d.issuerId && o.id.replace(/-\d{4}-\d{2}-\d{2}$/, '') === stem).map((o) => o.id);
+    throw new Error(
+      `the collision pass re-minted the pinned id ${was} as ${d.id}; docs of ${d.issuerId} now sharing the stem ${stem}: ${sharing.join(', ')}. `
+      + 'Decide by owner ruling (edit the pin) or a curated row; the harvest does not move a pin.',
+    );
+  }
+}
+
+export interface PinCheck { unclaimed: ActaPin[]; changedProvisional: Array<{ pin: ActaPin; nowIds: string[] }> }
+
+/** Pins no record answers to: a minted pin whose id no doc has, a provisional pin whose reference now carries other ids. */
+export function checkPins(docs: DocumentRecord[], pins: readonly ActaPin[]): PinCheck {
+  const ids = new Set(docs.map((d) => d.id));
+  const byRef = new Map<string, string[]>();
+  for (const d of docs) {
+    if (!d.acta) continue;
+    const k = pinKey(d.acta);
+    const g = byRef.get(k);
+    if (g) g.push(d.id); else byRef.set(k, [d.id]);
+  }
+  const unclaimed: ActaPin[] = [];
+  const changedProvisional: PinCheck['changedProvisional'] = [];
+  for (const p of pins) {
+    if (p.idStatus === 'minted') {
+      if (!ids.has(p.id)) unclaimed.push(p);
+    } else {
+      const now = byRef.get(pinKey(p.acta)) ?? [];
+      const others = now.filter((i) => i !== p.id);
+      if (others.length && !now.includes(p.id)) changedProvisional.push({ pin: p, nowIds: others });
+    }
+  }
+  return { unclaimed, changedProvisional };
+}

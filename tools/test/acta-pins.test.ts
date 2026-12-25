@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { applyPins, pinFor, indexPins, loadActaPins, pinKey, type ActaPin } from '../src/acta/pins.js';
+import { applyPins, pinFor, indexPins, loadActaPins, pinKey, assertPinnedIdsKept, checkPins, type ActaPin } from '../src/acta/pins.js';
+import { resolveIncipitCollisions } from '../src/harvest/collisions.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { AssEntry } from '../src/acta/ass.js';
 import type { ActaMatch } from '../src/acta/match.js';
@@ -138,5 +139,36 @@ describe('Acta pins', () => {
     const born = doc({ id: 'mag:pius-xii/other-1950', source: { url: null, shelf: 'aas/1950', retrieved: '2026-01-01' } });
     const pins = indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]);
     expect(applyPins([match(entry({ incipit: 'Alia res' }), born)], [born], pins)).toEqual([]);
+  });
+});
+
+describe('assertPinnedIdsKept and checkPins', () => {
+  const leo = (over: Partial<DocumentRecord> & { id: string }) => doc({ issuerId: 'rp:leo-xiii', date: '1890-03-04', incipit: 'X Y', ...over });
+
+  it('assertPinnedIdsKept throws when the collision pass re-mints a pinned id, and passes a pinned full-date pair unchanged', () => {
+    const pinned = leo({ id: 'mag:leo-xiii/x-y-1890', source: { url: null, shelf: 'aas/1890', retrieved: '2026-01-01' } });
+    const fresh = leo({ id: 'mag:leo-xiii/x-y-1890-b', date: '1890-06-01', source: { url: 'https://x/z', shelf: 'letters', retrieved: '2026-01-01' } });
+    const docs = [pinned, fresh];
+    const before = new Map(docs.map((d) => [d, d.id]));
+    resolveIncipitCollisions(docs);
+    expect(() => assertPinnedIdsKept(before, new Set(['mag:leo-xiii/x-y-1890']))).toThrow(/x-y-1890/);
+
+    const a = leo({ id: 'mag:leo-xiii/x-y-1890-03-04' });
+    const b = leo({ id: 'mag:leo-xiii/x-y-1890-06-01', date: '1890-06-01' });
+    const pair = [a, b];
+    const snap = new Map(pair.map((d) => [d, d.id]));
+    resolveIncipitCollisions(pair);
+    expect(() => assertPinnedIdsKept(snap, new Set([a.id, b.id]))).not.toThrow();
+  });
+
+  it('checkPins lists an unclaimed minted pin and a provisional pin whose ordinal moved', () => {
+    const A = aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera');
+    const B: ActaPin = { id: 'mag:pius-xii/1950-03-04-apostolic-letter-1', idStatus: 'provisional', acta: { series: 'AAS', volume: 42, year: 1950, page: 600 } };
+    const moved = doc({ id: 'mag:pius-xii/1950-03-04-apostolic-letter-2', idStatus: 'provisional', acta: { series: 'AAS', volume: 42, year: 1950, page: 600 } });
+    const r = checkPins([moved], [A, B]);
+    expect(r.unclaimed).toEqual([A]);
+    expect(r.changedProvisional).toEqual([{ pin: B, nowIds: ['mag:pius-xii/1950-03-04-apostolic-letter-2'] }]);
+    const ok = checkPins([doc({ id: A.id }), { ...moved, id: B.id }], [A, B]);
+    expect(ok).toEqual({ unclaimed: [], changedProvisional: [] });
   });
 });
