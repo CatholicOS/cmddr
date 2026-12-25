@@ -100,6 +100,19 @@ export function applyPins(matches: ActaMatch[], docs: DocumentRecord[], pins: Ma
     if (!src || isActaShelf(src.shelf)) continue; // no source to file under; or an Acta-born record, already its pin
     const pin = pinFor(m.entry, d.issuerId, pins);
     if (!pin) continue;
+    // The pin was chosen by the entry's date; the record keeps its shelf date. Where the two
+    // would not mint the same id (another year, or another day for a full-date pin: a match a
+    // curated override forced across a date disagreement), carrying the pin would break
+    // invariants 10 and 11. That needs a ruling on the date or on the pin, never a silent carry.
+    if (pin.incipit !== undefined) {
+      const own = [mintId(d.issuerId, pin.incipit, d.date), mintId(d.issuerId, pin.incipit, d.date, { fullDate: true })];
+      if (!own.includes(pin.id)) {
+        throw new Error(
+          `${pinKey(m.entry)}: ${d.id} (dated ${d.date}) matched the entry pinned as ${pin.id}, which the record's own date does not mint. `
+          + 'Rule on the date (a DATE_CORRECTIONS row) or on the pin before the harvest carries it.',
+        );
+      }
+    }
     const shelfIncipit = d.incipit !== undefined && pin.incipit !== undefined && incipitSlug(d.incipit) !== incipitSlug(pin.incipit) ? d.incipit : undefined;
     const filed = m.entry.series === 'ASS' ? assShelf(m.entry.year) : actaShelf(m.entry.year);
     const join: PinJoin = { key: pinKey(m.entry), shelfId: d.id, pinnedId: pin.id };
@@ -151,9 +164,11 @@ export function assertPinnedIdsKept(before: Map<DocumentRecord, string>, pinned:
 
 export interface PinCheck { unclaimed: ActaPin[]; goneProvisional: ActaPin[]; changedProvisional: Array<{ pin: ActaPin; nowIds: string[] }> }
 
-/** Pins no record answers to: a minted pin whose id no doc has, a provisional pin whose reference now carries other ids (changed) or no doc at all (gone). */
+/** Pins no record answers to: a minted pin whose id no doc carries on the pin's reference, a provisional pin whose reference now carries other ids (changed) or no doc at all (gone). */
 export function checkPins(docs: DocumentRecord[], pins: readonly ActaPin[]): PinCheck {
-  const ids = new Set(docs.map((d) => d.id));
+  // A minted pin is claimed by a record carrying its id on its own reference: a record of
+  // another reference that minted the same id does not answer to it.
+  const claimed = new Set(docs.filter((d) => d.acta).map((d) => `${d.id}|${pinKey(d.acta!)}`));
   const byRef = new Map<string, string[]>();
   for (const d of docs) {
     if (!d.acta) continue;
@@ -166,7 +181,7 @@ export function checkPins(docs: DocumentRecord[], pins: readonly ActaPin[]): Pin
   const changedProvisional: PinCheck['changedProvisional'] = [];
   for (const p of pins) {
     if (p.idStatus === 'minted') {
-      if (!ids.has(p.id)) unclaimed.push(p);
+      if (!claimed.has(`${p.id}|${pinKey(p.acta)}`)) unclaimed.push(p);
     } else {
       const now = byRef.get(pinKey(p.acta)) ?? [];
       const others = now.filter((i) => i !== p.id);

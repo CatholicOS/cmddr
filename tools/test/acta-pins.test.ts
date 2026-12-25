@@ -69,13 +69,25 @@ describe('applyPins', () => {
   });
 
   it('a provisional pin is never imposed: the shelf record keeps its own id', () => {
-    const d = doc({ id: 'mag:pius-xii/inter-cetera-nobis-1950', incipit: 'Inter cetera Nobis' });
+    // A source, so applyPins reaches pinFor; and a minted pin beside it the entry does not fit:
+    // were the provisional pin counted, two pins would fit none and pinFor would throw.
+    const d = doc({ id: 'mag:pius-xii/inter-cetera-nobis-1950', incipit: 'Inter cetera Nobis', source: { url: null, shelf: 'letters', retrieved: '2026-01-01' } });
     const before = structuredClone(d);
     const m = match(entry({}), d);
-    const joins = applyPins([m], [d], indexPins([aasPin('mag:pius-xii/litterae-1950-03-04', '', { idStatus: 'provisional' })]));
+    const joins = applyPins([m], [d], indexPins([
+      aasPin('mag:pius-xii/litterae-1950-03-04', '', { idStatus: 'provisional' }),
+      aasPin('mag:pius-xii/alia-res-1950', 'Alia res'),
+    ]));
     expect(joins).toEqual([]);
     expect(d).toEqual(before);
     expect(m.documentId).toBe(before.id);
+  });
+
+  it("a pin the record's own date would not mint (a forced match across a year) throws for a ruling", () => {
+    const d = doc({ id: 'mag:pius-xii/inter-cetera-1949', date: '1949-12-30', incipit: 'Inter cetera', source: { url: null, shelf: 'letters', retrieved: '2026-01-01' } });
+    const m = match(entry({}), d);
+    expect(() => applyPins([m], [d], indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]))).toThrow(/AAS:42:512.*dated 1949-12-30.*DATE_CORRECTIONS/);
+    expect(d.id).toBe('mag:pius-xii/inter-cetera-1949');
   });
 
   it("two pins on one reference: the entry's slug chooses, and neither fitting throws", () => {
@@ -196,7 +208,10 @@ describe('assertPinnedIdsKept and checkPins', () => {
     expect(r.goneProvisional).toEqual([]);
     const gone = checkPins([doc({ id: A.id })], [A, B]);
     expect(gone.goneProvisional).toEqual([B]);
-    const ok = checkPins([doc({ id: A.id }), { ...moved, id: B.id }], [A, B]);
+    // A record carrying the pinned id on another reference does not claim it.
+    const elsewhere = checkPins([doc({ id: A.id, acta: { series: 'AAS', volume: 42, year: 1950, page: 700 } })], [A]);
+    expect(elsewhere.unclaimed).toEqual([A]);
+    const ok = checkPins([doc({ id: A.id, acta: A.acta }), { ...moved, id: B.id }], [A, B]);
     expect(ok).toEqual({ unclaimed: [], goneProvisional: [], changedProvisional: [] });
   });
 });

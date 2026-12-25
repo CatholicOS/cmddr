@@ -261,7 +261,8 @@ export interface MatchOptions {
    * data tests re-run the join over the saved records, so a curated row has to resolve on both
    * sides of that handoff: an ACTA_SHARED_PAGES row lists the surviving (pinned) ids and is
    * met by a shelf record that will take one; an ACTA_MATCH_OVERRIDES row names the shelf
-   * record and, once that record carries the pin, is met by it under the pinned id. Omitted,
+   * record and, once that record carries the pin, is met by it under the pinned id (ahead of
+   * whatever record now carries the id the row names). Omitted,
    * there are no pins.
    */
   successor?: (entry: ActaEntry, issuerId: string) => string | undefined;
@@ -315,7 +316,10 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], 
     // class rule: it exists precisely where the class rule picked the wrong act. A row
     // whose document is not in `docs` is ignored here and caught by the data tests.
     const override = ACTA_MATCH_OVERRIDES[overrideKey(entry)];
-    const overridden = override === undefined ? undefined : byId.get(override.documentId) ?? joinedUnderPin(entry, issuer);
+    // On a re-run over saved records the record that took the entry's pin is the row's subject,
+    // ahead of the id the row names: a provisional id the record gave up can be renumbered
+    // onto another record of its group.
+    const overridden = override === undefined ? undefined : joinedUnderPin(entry, issuer) ?? byId.get(override.documentId);
     if (overridden !== undefined) {
       result.matches.push({ entry, documentId: overridden.id, by: 'curated' });
       continue;

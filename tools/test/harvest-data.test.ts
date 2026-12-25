@@ -17,6 +17,7 @@ import { ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ASS_BRIEF_FOR
 import { loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
+import { loadActaPins, pinKey } from '../src/acta/pins.js';
 import type { DocumentRecord } from '../src/types.js';
 
 /** Every record of one issuer's file, whichever shelf or source it came from. */
@@ -3099,6 +3100,10 @@ describe('the AAS reference (acta reference spec)', () => {
   it('keeps every curated match override live: each row names a parsed entry and an existing shelf document', () => {
     const entries = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries);
     const ids = new Set(everything.filter((d) => !isActaShelf(d.source?.shelf)).map((d) => d.id));
+    const docById = new Map(everything.map((d) => [d.id, d]));
+    const pins = loadActaPins();
+    // An override key carries no part: the pins of every part of the page.
+    const pinsOn = (key: string) => pins.filter((p) => p.idStatus === 'minted' && `${p.acta.series}:${p.acta.volume}:${p.acta.page}` === key);
     // The table's size, so a row added or lost is a deliberate act and not a diff nobody read.
     // 14 rows: 5 of the AAS (the Finis et modus letter, the two vernacular reprints of 1933 and
     // 1937, the Santaremensis constitution, the Credo of the People of God) and 9 of the ASS --
@@ -3117,7 +3122,12 @@ describe('the AAS reference (acta reference spec)', () => {
     for (const [key, row] of Object.entries(ACTA_MATCH_OVERRIDES)) {
       const [series, volume, page] = key.split(':');
       expect(entries.some((e) => e.series === series && e.volume === Number(volume) && e.page === Number(page)), key).toBe(true);
-      expect(ids.has(row.documentId), key).toBe(true);
+      // Or, once vatican.va's record took the entry's pin (#71), that pin on a shelf record of this reference.
+      const joinedPin = pinsOn(key).some((p) => {
+        const d = docById.get(p.id);
+        return d !== undefined && !isActaShelf(d.source?.shelf) && d.acta !== undefined && pinKey(d.acta) === pinKey(p.acta);
+      });
+      expect(ids.has(row.documentId) || joinedPin, key).toBe(true);
     }
   });
 

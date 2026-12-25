@@ -299,6 +299,9 @@ describe('the curated match override', () => {
       source: { url: 'https://x/y', shelf: 'motu_proprio', alsoShelvedAs: ['aas/2024'], retrieved: '2026-01-01' } };
     const m = matchActa([finis], [decree, joined], { successor });
     expect(m.matches.map((x) => [x.documentId, x.by])).toEqual([[pinnedId, 'curated']]);
+    // Another record renumbered onto the id the row names does not displace the record that took the pin.
+    const renumbered = { ...decree, id: letter.id };
+    expect(matchActa([finis], [renumbered, joined], { successor }).matches.map((x) => [x.documentId, x.by])).toEqual([[pinnedId, 'curated']]);
     // Without the pins the row names no record and the class rule decides, as before the join.
     expect(matchActa([finis], [decree, joined]).matches.map((x) => [x.documentId, x.by])).toEqual([[decree.id, 'unique']]);
     // An Acta-born record under the pinned id is not the shelf record the row names.

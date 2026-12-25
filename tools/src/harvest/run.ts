@@ -426,7 +426,7 @@ assertIdsUnique(allDocs);
 {
   const check = checkPins(allDocs, pins);
   for (const p of check.unclaimed) {
-    console.warn(`Pinned id ${p.id} (${p.acta.series} ${p.acta.volume}${p.acta.part ? '-' + p.acta.part : ''} p. ${p.acta.page}) has no record: add a curated ACTA_MATCH_OVERRIDES row or get an owner ruling on the pin`);
+    console.warn(`Pinned id ${p.id} (${p.acta.series} ${p.acta.volume}${p.acta.part ? '-' + p.acta.part : ''} p. ${p.acta.page}) has no record on its reference: add a curated ACTA_MATCH_OVERRIDES row or get an owner ruling on the pin`);
   }
   for (const p of check.goneProvisional) {
     console.warn(`Provisional pin ${p.id} (${pinKey(p.acta)}): its reference has left the data altogether`);
