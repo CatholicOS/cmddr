@@ -11,9 +11,8 @@ import { mintId } from '../ids.js';
 import type { ActaEntry } from './index.js';
 import type { AssEntry } from './ass.js';
 import { assIncipit } from './ass-incipit.js';
-import type { ActaMatch } from './match.js';
+import { incipitSlug, type ActaMatch } from './match.js';
 import { actaShelf, assShelf, isActaShelf, isAasShelf, isAssShelf } from './shelves.js';
-import { incipitSlug } from './match.js';
 
 export interface ActaPin {
   id: string;
@@ -60,8 +59,17 @@ export interface PinJoin { key: string; shelfId: string; pinnedId: string; shelf
 export function pinFor(entry: ActaEntry, issuerId: string, pins: Map<string, ActaPin[]>): ActaPin | undefined {
   const key = pinKey(entry);
   const minted = (pins.get(key) ?? []).filter((p) => p.idStatus === 'minted');
-  if (minted.length <= 1) return minted[0];
+  if (minted.length === 0) return undefined;
   const inc = entry.series === 'ASS' ? assIncipit(entry as AssEntry)?.incipit : entry.incipit ?? undefined;
+  if (minted.length === 1) {
+    // The key is a page: a lone pin is the entry's only if the entry would mint it. With no
+    // incipit to test, the lone pin stands.
+    const [only] = minted as [ActaPin];
+    if (!inc) return only;
+    const would = mintId(issuerId, inc, entry.date);
+    if (only.id === would || only.id === mintId(issuerId, inc, entry.date, { fullDate: true })) return only;
+    throw new Error(`${key}: the pin ${only.id} does not fit this entry, which would mint ${would}`);
+  }
   if (inc) {
     const fits = new Set([mintId(issuerId, inc, entry.date), mintId(issuerId, inc, entry.date, { fullDate: true })]);
     const hit = minted.find((p) => fits.has(p.id));
@@ -81,10 +89,11 @@ export function applyPins(matches: ActaMatch[], docs: DocumentRecord[], pins: Ma
   const joins: PinJoin[] = [];
   for (const m of matches) {
     const d = byId.get(m.documentId);
-    const src = d?.source;
-    if (!d || !src) continue; // every shelf record carries a source
+    if (!d) throw new Error(`applyPins: match on ${pinKey(m.entry)} names ${m.documentId}, which is not among the documents`);
+    const src = d.source;
+    if (!src || isActaShelf(src.shelf)) continue; // no source to file under; or an Acta-born record, already its pin
     const pin = pinFor(m.entry, d.issuerId, pins);
-    if (!pin || isActaShelf(d.source?.shelf)) continue; // an Acta-born record already is its pin
+    if (!pin) continue;
     const shelfIncipit = d.incipit !== undefined && pin.incipit !== undefined && incipitSlug(d.incipit) !== incipitSlug(pin.incipit) ? d.incipit : undefined;
     const filed = m.entry.series === 'ASS' ? assShelf(m.entry.year) : actaShelf(m.entry.year);
     const join: PinJoin = { key: pinKey(m.entry), shelfId: d.id, pinnedId: pin.id };

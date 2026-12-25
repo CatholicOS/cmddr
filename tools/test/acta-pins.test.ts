@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { applyPins, indexPins, loadActaPins, pinKey, type ActaPin } from '../src/acta/pins.js';
+import { applyPins, pinFor, indexPins, loadActaPins, pinKey, type ActaPin } from '../src/acta/pins.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { AssEntry } from '../src/acta/ass.js';
 import type { ActaMatch } from '../src/acta/match.js';
@@ -112,5 +112,31 @@ describe('Acta pins', () => {
     const ids = pins.map((p) => p.id);
     expect(ids).toEqual([...new Set(ids)].sort());
     for (const p of pins) expect(['AAS', 'ASS'], p.id).toContain(p.acta.series);
+  });
+
+  it('a lone pin is returned when the entry would mint it, and throws when the entry is another act on the page', () => {
+    const pins = indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]);
+    expect(pinFor(entry({}), 'rp:pius-xii', pins)?.id).toBe('mag:pius-xii/inter-cetera-1950');
+    expect(() => pinFor(entry({ incipit: 'Alia res' }), 'rp:pius-xii', pins)).toThrow(/AAS:42:512.*inter-cetera-1950.*alia-res-1950/);
+    // no incipit to test: the lone pin stands
+    expect(pinFor(entry({ incipit: null }), 'rp:pius-xii', pins)?.id).toBe('mag:pius-xii/inter-cetera-1950');
+  });
+
+  it('two ASS pins on one reference: the opening-derived incipit chooses', () => {
+    const acta = { series: 'ASS', volume: 20, year: 1887, page: 209 } as const;
+    const pins = indexPins([
+      { id: 'mag:leo-xiii/cum-sicut-1887', idStatus: 'minted', incipit: 'Cum sicut', acta },
+      { id: 'mag:leo-xiii/alia-res-1887', idStatus: 'minted', incipit: 'Alia res', acta },
+    ]);
+    expect(pinFor(assEntry(), 'rp:leo-xiii', pins)?.id).toBe('mag:leo-xiii/cum-sicut-1887');
+    expect(() => pinFor(assEntry({ opening: 'Nulla vox ad nos' }), 'rp:leo-xiii', pins)).toThrow(/ASS:20:209/);
+  });
+
+  it('applyPins throws on a match whose document is missing, and skips an Acta-born record before consulting the pins', () => {
+    const e = entry({});
+    expect(() => applyPins([{ entry: e, documentId: 'mag:x/none-1950', by: 'unique' }], [], new Map())).toThrow(/mag:x\/none-1950/);
+    const born = doc({ id: 'mag:pius-xii/other-1950', source: { url: null, shelf: 'aas/1950', retrieved: '2026-01-01' } });
+    const pins = indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]);
+    expect(applyPins([match(entry({ incipit: 'Alia res' }), born)], [born], pins)).toEqual([]);
   });
 });
