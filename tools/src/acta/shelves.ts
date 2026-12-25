@@ -1,6 +1,6 @@
 /**
  * The `source.shelf` forms of Acta-born documents, kept apart from create.ts so that pins.ts
- * can read them without importing create.ts (which imports pins.ts: that would be a cycle).
+ * can read them without importing create.ts (which will import pins.ts once the id carry-over is wired in: that would be a cycle).
  */
 /** The `source.shelf` prefix of a document created from the *Acta*: `aas/2023`. */
 export const ACTA_SHELF_PREFIX = 'aas/';

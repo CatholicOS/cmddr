@@ -7,7 +7,13 @@
  */
 import { readFileSync } from 'node:fs';
 import type { DocumentRecord } from '../types.js';
-import { isActaShelf, isAasShelf, isAssShelf } from './shelves.js';
+import { mintId } from '../ids.js';
+import type { ActaEntry } from './index.js';
+import type { AssEntry } from './ass.js';
+import { assIncipit } from './ass-incipit.js';
+import type { ActaMatch } from './match.js';
+import { actaShelf, assShelf, isActaShelf, isAasShelf, isAssShelf } from './shelves.js';
+import { incipitSlug } from './match.js';
 
 export interface ActaPin {
   id: string;
@@ -40,4 +46,55 @@ export function indexPins(pins: readonly ActaPin[]): Map<string, ActaPin[]> {
 /** True for a record born of the *Acta*, or a shelf record that carries an *Acta* shelf in `alsoShelvedAs`. */
 export function isActaBornIn(d: DocumentRecord): boolean {
   return isActaShelf(d.source?.shelf) || (d.source?.alsoShelvedAs ?? []).some((s) => isAasShelf(s) || isAssShelf(s));
+}
+
+/** One shelf record that took a pinned id: the reference, both ids, and the shelf's incipit where its slug differed from the pin's. */
+export interface PinJoin { key: string; shelfId: string; pinnedId: string; shelfIncipit?: string }
+
+/**
+ * The minted pin an entry's reference carries, if any. A provisional pin is never imposed
+ * (a shelf record with an id of its own keeps it). Where a shared page carries two minted
+ * pins, the entry's own incipit slug (AAS) or the opening's computed one (ASS) picks the
+ * pin whose id it would mint, by year or by full date; a pair no entry fits throws.
+ */
+export function pinFor(entry: ActaEntry, issuerId: string, pins: Map<string, ActaPin[]>): ActaPin | undefined {
+  const key = pinKey(entry);
+  const minted = (pins.get(key) ?? []).filter((p) => p.idStatus === 'minted');
+  if (minted.length <= 1) return minted[0];
+  const inc = entry.series === 'ASS' ? assIncipit(entry as AssEntry)?.incipit : entry.incipit ?? undefined;
+  if (inc) {
+    const fits = new Set([mintId(issuerId, inc, entry.date), mintId(issuerId, inc, entry.date, { fullDate: true })]);
+    const hit = minted.find((p) => fits.has(p.id));
+    if (hit) return hit;
+  }
+  throw new Error(`${key}: ${minted.length} minted pins (${minted.map((p) => p.id).join(', ')}) and the entry's incipit fits none`);
+}
+
+/**
+ * The id carry-over (#71): where the Acta join matched a shelf record to an entry whose
+ * reference carries a minted pin, the record takes the pinned id and incipit and files the
+ * Acta shelf in `alsoShelvedAs`. Title, genre, characteristics, url, shelf and languages
+ * stay the shelf's own. Rewrites the records and `m.documentId` in place.
+ */
+export function applyPins(matches: ActaMatch[], docs: DocumentRecord[], pins: Map<string, ActaPin[]>): PinJoin[] {
+  const byId = new Map(docs.map((d) => [d.id, d]));
+  const joins: PinJoin[] = [];
+  for (const m of matches) {
+    const d = byId.get(m.documentId);
+    const src = d?.source;
+    if (!d || !src) continue; // every shelf record carries a source
+    const pin = pinFor(m.entry, d.issuerId, pins);
+    if (!pin || isActaShelf(d.source?.shelf)) continue; // an Acta-born record already is its pin
+    const shelfIncipit = d.incipit !== undefined && pin.incipit !== undefined && incipitSlug(d.incipit) !== incipitSlug(pin.incipit) ? d.incipit : undefined;
+    const filed = m.entry.series === 'ASS' ? assShelf(m.entry.year) : actaShelf(m.entry.year);
+    const join: PinJoin = { key: pinKey(m.entry), shelfId: d.id, pinnedId: pin.id };
+    if (shelfIncipit !== undefined) join.shelfIncipit = shelfIncipit;
+    d.id = pin.id;
+    d.idStatus = 'minted';
+    if (pin.incipit !== undefined) d.incipit = pin.incipit;
+    d.source = { ...src, alsoShelvedAs: [...new Set([...(src.alsoShelvedAs ?? []), filed])].sort() };
+    m.documentId = pin.id;
+    if (join.shelfId !== pin.id) joins.push(join);
+  }
+  return joins;
 }

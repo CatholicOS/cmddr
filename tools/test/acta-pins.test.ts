@@ -1,5 +1,96 @@
 import { describe, it, expect } from 'vitest';
-import { indexPins, loadActaPins, pinKey, type ActaPin } from '../src/acta/pins.js';
+import { applyPins, indexPins, loadActaPins, pinKey, type ActaPin } from '../src/acta/pins.js';
+import type { ActaEntry } from '../src/acta/index.js';
+import type { AssEntry } from '../src/acta/ass.js';
+import type { ActaMatch } from '../src/acta/match.js';
+import type { DocumentRecord } from '../src/types.js';
+import { parseId } from '../src/ids.js';
+import { slugify } from '../src/slug.js';
+
+const entry = (over: Partial<ActaEntry>): ActaEntry => ({
+  series: 'AAS', volume: 42, year: 1950, page: 512, pope: 'Pius XII',
+  category: 'LITTERAE APOSTOLICAE', date: '1950-03-04',
+  incipit: 'Inter cetera', quoted: false, toponym: null, description: '', raw: '', ...over,
+});
+const assEntry = (over: Partial<AssEntry> = {}): AssEntry => ({
+  series: 'ASS', volume: 20, year: 1887, page: 209, pope: 'Leo XIII', category: 'BREVE', date: '1887-05-12',
+  incipit: null, quoted: false, toponym: null, description: '', raw: '',
+  opening: 'Cum sicut accepimus in ecclesia', anchor: 'dateline',
+  evidence: { heading: 'BREVE', salutation: 'LEO PP. XIII', opening: '', dateline: null, header: '', subscription: null },
+  ...over,
+});
+const doc = (over: Partial<DocumentRecord> & { id: string }): DocumentRecord => ({
+  title: 'Lettera a un vescovo', idStatus: 'minted', genre: 'apostolic-letter', issuerId: 'rp:pius-xii',
+  issuerType: 'pope', date: '1950-03-04', characteristics: [], ...over,
+});
+const match = (e: ActaEntry, d: DocumentRecord): ActaMatch => ({ entry: e, documentId: d.id, by: 'unique' });
+const aasPin = (id: string, incipit: string, over: Partial<ActaPin> = {}): ActaPin => ({
+  id, idStatus: 'minted', incipit, acta: { series: 'AAS', volume: 42, year: 1950, page: 512 }, ...over,
+});
+
+describe('applyPins', () => {
+  it('a shelf act newly matched to a pinned AAS reference takes the pinned id, keeps its own title, url and genre, and files aas/{year} in alsoShelvedAs', () => {
+    const d = doc({ id: 'mag:pius-xii/inter-cetera-nobis-1950', incipit: 'Inter cetera Nobis', source: { url: 'https://x/y', shelf: 'letters', retrieved: '2026-01-01' } });
+    const m = match(entry({}), d);
+    const pins = indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]);
+    const joins = applyPins([m], [d], pins);
+    expect(d.id).toBe('mag:pius-xii/inter-cetera-1950');
+    expect(d.incipit).toBe('Inter cetera');
+    expect(d.idStatus).toBe('minted');
+    expect(d.source?.shelf).toBe('letters');
+    expect(d.source?.url).toBe('https://x/y');
+    expect(d.source?.alsoShelvedAs).toEqual(['aas/1950']);
+    expect(d.title).toBe('Lettera a un vescovo');
+    expect(d.genre).toBe('apostolic-letter');
+    expect(m.documentId).toBe('mag:pius-xii/inter-cetera-1950');
+    expect(joins).toEqual([{ key: 'AAS:42:512', shelfId: 'mag:pius-xii/inter-cetera-nobis-1950', pinnedId: 'mag:pius-xii/inter-cetera-1950', shelfIncipit: 'Inter cetera Nobis' }]);
+  });
+
+  it('the same for an ASS reference, filing ass/{year}', () => {
+    const d = doc({ id: 'mag:leo-xiii/cum-sicut-accepimus-1887', issuerId: 'rp:leo-xiii', date: '1887-05-12', incipit: 'Cum sicut accepimus', source: { url: null, shelf: 'briefs', alsoShelvedAs: ['ass/1887'], retrieved: '2026-01-01' } });
+    const m = match(assEntry(), d);
+    const pin: ActaPin = { id: 'mag:leo-xiii/cum-sicut-1887', idStatus: 'minted', incipit: 'Cum sicut', acta: { series: 'ASS', volume: 20, year: 1887, page: 209 } };
+    applyPins([m], [d], indexPins([pin]));
+    expect(d.id).toBe('mag:leo-xiii/cum-sicut-1887');
+    expect(d.source?.alsoShelvedAs).toEqual(['ass/1887']);
+    const d2 = doc({ id: 'mag:leo-xiii/zzz-1887', issuerId: 'rp:leo-xiii', date: '1887-05-12', incipit: 'Zzz', source: { url: null, shelf: 'briefs', retrieved: '2026-01-01' } });
+    applyPins([match(assEntry(), d2)], [d2], indexPins([pin]));
+    expect(d2.source?.alsoShelvedAs).toEqual(['ass/1887']);
+  });
+
+  it("a provisional shelf record with no incipit becomes minted with the pin's incipit", () => {
+    const d = doc({ id: 'mag:pius-xii/litterae-apostolicae-1950-03-04', idStatus: 'provisional', source: { url: null, shelf: 'letters', retrieved: '2026-01-01' } });
+    applyPins([match(entry({}), d)], [d], indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]));
+    expect(d.idStatus).toBe('minted');
+    expect(d.incipit).toBe('Inter cetera');
+    expect(slugify(d.incipit!)).toBe(parseId(d.id)!.slug);
+  });
+
+  it('a provisional pin is never imposed: the shelf record keeps its own id', () => {
+    const d = doc({ id: 'mag:pius-xii/inter-cetera-nobis-1950', incipit: 'Inter cetera Nobis' });
+    const before = structuredClone(d);
+    const m = match(entry({}), d);
+    const joins = applyPins([m], [d], indexPins([aasPin('mag:pius-xii/litterae-1950-03-04', '', { idStatus: 'provisional' })]));
+    expect(joins).toEqual([]);
+    expect(d).toEqual(before);
+    expect(m.documentId).toBe(before.id);
+  });
+
+  it("two pins on one reference: the entry's slug chooses, and neither fitting throws", () => {
+    const acta = { series: 'AAS', volume: 65, year: 1973, page: 237 } as const;
+    const pins = indexPins([
+      { id: 'mag:paulus-vi/a-b-1973', idStatus: 'minted', incipit: 'A b', acta },
+      { id: 'mag:paulus-vi/c-d-1973', idStatus: 'minted', incipit: 'C d', acta },
+    ]);
+    const e = (incipit: string) => entry({ volume: 65, year: 1973, page: 237, date: '1973-06-01', incipit });
+    const d = doc({ id: 'mag:paulus-vi/x-1973', issuerId: 'rp:paulus-vi', date: '1973-06-01', source: { url: null, shelf: 'letters', retrieved: '2026-01-01' } });
+    applyPins([match(e('C d'), d)], [d], pins);
+    expect(d.id).toBe('mag:paulus-vi/c-d-1973');
+    const d2 = doc({ id: 'mag:paulus-vi/y-1973', issuerId: 'rp:paulus-vi', date: '1973-06-01', source: { url: null, shelf: 'letters', retrieved: '2026-01-01' } });
+    expect(() => applyPins([match(e('E f'), d2)], [d2], pins)).toThrow(/AAS:65:237/);
+  });
+});
+
 
 describe('Acta pins', () => {
   it('pinKey names series, volume, part and page', () => {
