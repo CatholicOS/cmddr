@@ -1529,7 +1529,7 @@ export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
     evidence: "AAS 11 (1919), the store text ~/development/sources/AAS/txt/aas-11-1919.txt (read 2026-12-26): p. 111 ('Acta Benedicti PP. XV "
       + "111', PDF page 111 of AAS-11-1919-ocr.pdf), in Num. 4 (12 Martii 1919), prints after a brief dated 23 January 1919 'SERMO / "
       + "AD PAROCHOS ET AD QUADRAG-ESIMALES IN URBE CONCIONATORES / (ni martii MCMXIX) / Ai dilettissimi figli convenuti in quest'alma "
-      + "Città per annunziarvi la divina parola nell'imminente quaresima' (ll. 3744-3747); the analytical index cites it at 'III' (the "
+      + "Città per annunziarvi la divina parola nell'imminente quaresima' (ll. 3744-3748); the analytical index cites it at 'III' (the "
       + "OCR's 111). The dateline's day, OCR'd 'ni', is the small capitals 'iii': 3 March 1919, as vatican.va dates the sermon "
       + "(hf_ben-xv_spe_19190303_dilettissimi-figli, https://www.vatican.va/content/benedict-xv/it/speeches/documents/"
       + "hf_ben-xv_spe_19190303_dilettissimi-figli.html). A sermon of its own, incipit *Ai dilettissimi figli*, 3 March 1919, at p. 111, "
