@@ -305,6 +305,11 @@ const LEGACY_NOT_CREATED: ReadonlySet<string> = new Set(['Epistulae Apostolicae'
  * every hold that run makes of the address categories and the ACTA_CREATE_AS entries.
  */
 export const ADDRESSES_OFF_NOTE = 'before the homilies and addresses spec';
+/**
+ * The opening of the note the in-run guard's possible-identity rule writes (another entry of the
+ * run on the date, one of the two printing no incipit): the addresses report tells its holds by it.
+ */
+export const IN_RUN_DATE_NOTE = 'another entry of the run bears the date on another reference, and one of the two prints no incipit';
 /** The internal options of createFromActa: never passed by the harvest. */
 export interface ActaCreateOptions {
   /** Restore the shelf gate #72 removed, for tools/aas-ungated-report.ts's comparison. */
@@ -1139,7 +1144,7 @@ export function createFromActa(
       reason: 'possible-identity',
       others: (c) => (byDate.get(dateKey(c)) ?? [])
         .filter((o) => pinKey(o.entry) !== pinKey(c.entry) && (c.record.incipit === undefined || o.record.incipit === undefined)),
-      note: (others) => `another entry of the run bears the date on another reference, and one of the two prints no incipit (${others.map(ref).join('; ')}); only the documents' own text can say whether they are one act (#31)`,
+      note: (others) => `${IN_RUN_DATE_NOTE} (${others.map(ref).join('; ')}); only the documents' own text can say whether they are one act (#31)`,
     },
   ];
   for (const rule of rules) {

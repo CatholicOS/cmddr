@@ -7,7 +7,7 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 ## 0. The comparison run reproduces the committed data
 
 - *Acta*-born records in the committed `data/documents/`: 4485. Created by the comparison run: 4485. Ids in one set and not the other: 0 of the comparison run, 0 of the committed data.
-- **Reproduced:** the comparison run's created ids equal the committed *Acta*-born ids, by count and by id.
+- **Reproduced:** the comparison run's created ids equal the committed *Acta*-born ids, by count and by id (the generator throws where they do not).
 - Shelf records read: 4975. Pins: 4485.
 
 ## 1. Totals
@@ -101,6 +101,17 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | same-incipit-elsewhere | 30 | 407 | 30 | 407 |
 
 ### 1.4 New flags (444)
+
+By the flagged record's genre:
+
+| Genre | Split | New flags |
+|---|---|---:|
+| apostolic-letter | §4.1 | 193 |
+| letter | §4.1 | 98 |
+| papal-bull | §4.1 | 69 |
+| papal-bull+apostolic-constitution | §4.1 | 68 |
+| message | §4.1 | 15 |
+| apostolic-letter+motu-proprio | §4.1 | 1 |
 
 | Reference | Id | Check | Split | Candidates | Note |
 |---|---|---|---|---|---|
@@ -612,7 +623,20 @@ A hold with several candidates counts once under each distinct genre and shelf a
 | message | messages/bambini | 1 |
 | message | messages/nonni | 1 |
 
-By guard: 217 by the shelf guard (a same-date shelf record of the pope); 1760 by the in-run guard (another entry of the run on the date, one of the two printing no incipit), of which 1328 against other new entries only (every candidate *held, not minted*) and 432 against a pinned *Acta*-born record of the run (which is kept and flagged, §1.4).
+By guard: 217 by the shelf guard (a same-date shelf record of the pope); 1760 by the in-run guard (another entry of the run on the date, one of the two printing no incipit). Of the in-run holds, by their candidates: 1320 against other held entries of the three categories or ACTA_CREATE_AS only; 8 against held entries of other categories among them (every candidate *held, not minted*, one at least outside the address categories); 432 against a pinned *Acta*-born record of the run among them (which is kept and flagged, §1.4).
+
+The in-run holds against held entries of other categories:
+
+| Reference | Date | Category | Index line | Candidates |
+|---|---|---|---|---|
+| AAS 60 (1968) 271 | 1968-04-27 | Allocutiones | `» » 27 Ad sodales Pontificii Sophorum Collegii, per hebdomadam Coe­ tum habentes, proposita quaestione: « La materia organica e la fertilità del suolo » 271` | `mag:paulus-vi/intima-consolazione-1968` (held, not minted) |
+| AAS 62 (1970) 838 | 1970-11-19 | Allocutiones | `» » 19 Ad Excellentissimum Virum Alvarum Logroño Batlle, Do- minicianae Reipublicae apud Sedem Apostolicam cum auctoritate Legatum, Summo Pontifici Litteras deman­ dati muneris testes tradentem 838` | `mag:paulus-vi/evangelicum-illud-1970` (held, not minted) |
+| AAS 66 (1974) 77 | 1974-01-27 | Allocutiones | `» » 27 In Basilica Vaticana habita a Beatissimo Patre Sacrum conce­ lebrante, ad eos qui sollemni Canonizationi Beatae Theresiae a Iesu Jornet et Ibars, Virginis, Fundatricis Congregationis Parvarum Sororum Senum Derelictorum, interfuerunt …` | `mag:paulus-vi/ex-quo-christus-1974` (held, not minted) |
+| AAS 77 (1985) 1148 | 1985-06-28 | Allocutiones | `» » 28 Ad Patres Cardinales Romanaeque Curiae Praelatos et Officia­ les coram admissos .1148` | `mag:ioannes-paulus-ii/letter-1985-06-28` (held, not minted), `mag:ioannes-paulus-ii/letter-1985-06-28` (held, not minted) |
+| AAS 99 (2007) 1044 | 2007-11-24 | Homiliae | `» Nov. 24 In Consistorio Ordinario Publico ad creandos tres et viginti novos Cardinales .............. 1044` | `mag:benedictus-xvi/papal-bull-2007-11-24` (held, not minted), `mag:benedictus-xvi/papal-bull-2007-11-24` (held, not minted) |
+| AAS 102 (2010) 887 | 2010-11-20 | Homiliae | `» » 20 In Consistorio Ordinario Publico ad viginti quattuor novos Cardinales nominandos ............ 887` | `mag:benedictus-xvi/papal-bull-2010-11-20` (held, not minted), `mag:benedictus-xvi/papal-bull-2010-11-20` (held, not minted), `mag:benedictus-xvi/papal-bull-2010-11-20` (held, not minted) |
+| AAS 109 (2017) 910 | 2017-08-24 | Allocutiones | `24 Aug. » Ad participes LXVIII Hebdomadae Liturgicae Nationalis . . 910` | `mag:franciscus-i/message-2017-08-24` (held, not minted), `mag:franciscus-i/message-2017-08-24` (held, not minted) |
+| AAS 116 (2024) 33 | 2023-12-07 | Allocutiones | `» » » Ad Membra Consociationis Nationalis s. Pauli Italiae (ANSPI) occasione LX anniversariae memoriae a fundatione . . 33` | `mag:franciscus-i/letter-2023-12-07` (held, not minted), `mag:franciscus-i/ad-archieparchiam-ernakulamensem-2023` (held, not minted) |
 
 Up to 5 examples per candidate genre, by reference:
 
@@ -1893,5 +1917,5 @@ The ACTA_CREATE_AS rows (curation.ts), which create Pius XII's Lenten address to
 
 Two more addresses of the series the parser reads no entry for, so no ACTA_CREATE_AS row can name them: each needs a curated entry. The fixture lines, quoted:
 
-- **AAS 37 (1945) 33**, heading `IUSTRUCTIO PASTORALIS` (the OCR's *Instructio*), no date on the line: aas-37-1945.txt l. 278: 'IX - IUSTRUCTIO PASTORALIS'; l. 279: 'PAG.'; l. 280: 'Ad Parochos Urbis et concionatores sacri temporis qua­'; l. 281: 'dragesimalis : de Sacramentis . 33'. Entries the parser reads at AAS 37 (1945) 33 under *Hortationes*: 0.
-- **AAS 41 (1949) 182**, 23 March, a date and a page but no head: aas-41-1949.txt l. 475: 'XII - HORTATIO'; l. 477: '1949 Martii 23 182'. Entries the parser reads at AAS 41 (1949) 182 under *Hortationes*: 0.
+- **AAS 37 (1945) 33**, heading `IUSTRUCTIO PASTORALIS` (the OCR's *Instructio*), no date on the line: aas-37-1945.txt l. 278: 'IX - IUSTRUCTIO PASTORALIS'; l. 279: 'PAG.'; l. 280: 'Ad Parochos Urbis et concionatores sacri temporis qua­'; l. 281: 'dragesimalis : de Sacramentis . 33'. Entries the parser reads at AAS 37 (1945) 33, of any category: 0.
+- **AAS 41 (1949) 182**, 23 March, a date and a page but no head: aas-41-1949.txt l. 475: 'XII - HORTATIO'; l. 477: '1949 Martii 23 182'. Entries the parser reads at AAS 41 (1949) 182, of any category: 0.
