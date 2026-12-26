@@ -374,6 +374,25 @@ const ERAS: Record<string, Era> = {
     partsSkippedNote: 'dicasteries, tribunals, offices, the death of Pius XI and the conclave of 1939',
   },
 };
+/**
+ * What the creator makes of the era's *Itinera Apostolica* entries, counted for the narratives (PR #83, third review):
+ * records the class rule reads from the line's own words, records a curated ACTA_CREATE_AS row gives a class (the
+ * rite-only homilies: AAS 63 (1971) 81, 73 (1981) 340), and holds by reason (`fused-entry` the combined entries,
+ * AAS 63 (1971) 12). Reads the module's `creation` when called, after the run.
+ */
+function journeyOutcomes(): string {
+  const isJourney = (e: ActaEntry) => categoryForHeading(e.category)?.id === 'Itinera Apostolica';
+  const created = creation.created.filter((c) => isJourney(c.entry));
+  const curatedRows = created.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)] !== undefined);
+  const held = creation.held.filter((h) => isJourney(h.entry));
+  const byReason = new Map<string, number>();
+  for (const h of held) byReason.set(h.reason, (byReason.get(h.reason) ?? 0) + 1);
+  const cite1 = (e: ActaEntry) => `AAS ${e.volume} (${e.year}) ${e.page}`;
+  const fused = held.filter((h) => h.reason === 'fused-entry');
+  return `the creator makes ${created.length - curatedRows.length} records where the line names its act`
+    + (curatedRows.length ? ` and ${curatedRows.length} where a curated \`ACTA_CREATE_AS\` row gives the class the line's words do not, as for the homilies whose line names only the rite (${curatedRows.slice(0, 2).map((c) => cite1(c.entry)).join(', ')}${curatedRows.length > 2 ? ', among others' : ''})` : '')
+    + `, and holds ${held.length} (${[...byReason].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${n} \`${r}\``).join(', ')}${fused.length ? `; the \`fused-entry\` holds are lines that combine two entries, as ${cite1(fused[0]!.entry)}` : ''}) (§8, §9)`;
+}
 /** The ACTA_SHARED_PAGES keys of the AAS volumes of the years lo-hi (the volume's year is its number + 1908, its part dropped). */
 const sharedPagesOfYears = (lo: number, hi: number): string[] => Object.keys(ACTA_SHARED_PAGES).filter((k) => k.startsWith('AAS:'))
   .filter((k) => { const y = Number(k.split(':')[1]!.replace(/-I+$/, '')) + 1908; return y >= lo && y <= hi; });
@@ -421,7 +440,7 @@ ERAS['1959-1977'] = {
       `   the volumes head one by one (*Peregrinatio Summi Pontificis in Palaestinam*, 1964; India, 1965; Fatima and Turkey, 1967;`,
       `   Bogotá, 1968; Asia and Oceania, 1971, and the *Dies N.* lines under them that the 2015–2024 journeys section`,
       `   prints too), the consistories' numbered items, and the head of his allocutions in AAS 55 and 56, which prints a ditto for the`,
-      `   year with nothing above it (reported, not harvested). The ${journeys} journey entries the parser reads are not outside the join: *Itinera Apostolica* is create-only since the deferred addresses spec (ruling 4), so the creator makes a record of each whose line names its act and holds the rest (§8, §9). What made the era readable at all is a change of extraction mode:`,
+      `   year with nothing above it (reported, not harvested). The ${journeys} journey entries the parser reads are not outside the join: *Itinera Apostolica* is create-only since the deferred addresses spec (ruling 4), so ${journeyOutcomes()}. What made the era readable at all is a change of extraction mode:`,
       `   in AAS 52, 54–58, 60 and 68 pypdf's layout mode fuses two physical lines into one with no gap between them -- the seam a`,
       `   word the OCR broke at the line end, its soft hyphen followed at once by the next line's text (\`Basilicae Mino­ris evehitur`,
       `   ecclesia cathedralis\`, AAS 52 (1960) 1035) -- so that continuations and page numbers landed on the wrong entries and the`,
@@ -613,8 +632,8 @@ ERAS['1979-2014'] = {
       `   over a list of the year's journeys from 1997), the *Dies N.* lines of the 2013–2014 journeys section, the`,
       `   consistories' numbered items and the 2013 index's inaugural ceremonies (*Pontificatus exordia*, *Sollemne initium ministerii*).`,
       `   Outside the denominator is not outside the join: *Itinera Apostolica* is a create-only category since the deferred addresses spec`,
-      `   (ruling 4), so each of the ${journeys} journey entries the parser reads goes to the creator, which makes a record where the line names`,
-      `   its act and holds the rest (§8, §9); the lines it cannot read (the *Dies N.* lines among them) are the ones the overall rate counts against.`,
+      `   (ruling 4), so each of the ${journeys} journey entries the parser reads goes to the creator: ${journeyOutcomes()};`,
+      `   the lines it cannot read (the *Dies N.* lines among them) are the ones the overall rate counts against.`,
       `   The lowest three over the harvested categories after 1988: ${lowest.slice(1, 4).map(([k, v]) => `${k} (${pct(v)})`).join(', ')}.`,
       `2. **The 2010 and 2011 index PDFs are set in another hand than 2012–2024, and their text layer spaces the digits.** Their pages`,
       `   print the page number as spaced digits (\`.... 6 8 1\`, \`. . . 5 2 4\`; 132 and 159 lines of the two fixtures, none in any other`,
