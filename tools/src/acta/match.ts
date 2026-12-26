@@ -268,6 +268,12 @@ export interface MatchOptions {
   successor?: (entry: ActaEntry, issuerId: string) => string | undefined;
   /** The curated match overrides the join reads (ACTA_MATCH_OVERRIDES by default; a test passes its own). */
   overrides?: Readonly<Record<string, MatchOverride>>;
+  /**
+   * For comparison only (the reports' runs before the homilies and addresses spec): read a
+   * create-only category (categories.ts `createOnly`) as the not-harvested category it was,
+   * so its entries are skipped as before Task 2 of that spec. Never passed by the harvest.
+   */
+  noCreateOnly?: boolean;
 }
 
 export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], opts: MatchOptions = {}): ActaMatchResult {
@@ -306,7 +312,7 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], 
     // though not harvested: a curated override joins its entry, and nothing else does -- the
     // class rule is not run for it, so the entry reaches the creator as unmatched, with the
     // same-date records its guards read (controller ruling on Task 2, 2026-12-26).
-    if (category === null || (category.harvested === 'no' && !category.createOnly) || category.classes.length === 0) {
+    if (category === null || (category.harvested === 'no' && (!category.createOnly || opts.noCreateOnly === true)) || category.classes.length === 0) {
       result.skipped.push(raw);
       continue;
     }

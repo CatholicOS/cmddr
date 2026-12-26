@@ -387,6 +387,14 @@ describe('matchActa: the create-only categories (homilies, sermons and allocutio
     expect(r.unmatched).toEqual([]);
   });
 
+  it('skips it as before the spec under noCreateOnly, the reports\' comparison run, even where an override row names it', () => {
+    const overrides = { 'AAS:40:73': { documentId: shelf.id, indexLine: allocution.raw, evidence: 'test' } };
+    const r = matchActa([allocution], [shelf], { overrides, noCreateOnly: true });
+    expect(r.skipped).toHaveLength(1);
+    expect(r.matches).toEqual([]);
+    expect(r.unmatched).toEqual([]);
+  });
+
   it('still skips a category the registry neither harvests nor creates', () => {
     const r = matchActa([entry({ category: 'ORATIO', pope: 'Pius XII', date: '1948-01-08' })], [shelf]);
     expect(r.skipped).toHaveLength(1);

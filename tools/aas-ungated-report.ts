@@ -35,14 +35,17 @@ const bornAss = allDocs.filter((d) => isAssShelf(d.source?.shelf)).length;
 
 const pins = loadActaPins();
 const pinIndex = indexPins(pins);
-const acta = applyActa(docs, { successor: pinSuccessor(pinIndex) });
+// The report measures #72 alone: both runs read the homilies, sermons and allocutions as before
+// that spec (the join skips them, `noCreateOnly`; the creator holds the Lenten addresses,
+// `withoutAddresses`), so the output stands as committed. tools/acta-addresses-report.ts measures them.
+const acta = applyActa(docs, { successor: pinSuccessor(pinIndex), noCreateOnly: true });
 // The harvest's pin transfer (run.ts), with its throws: a pin the harvest would refuse to carry
 // (a shelf record of another day, a series record) fails the report as it fails the harvest (PR #79).
 // Idempotent on the committed records, which the last harvest already carried.
 applyPins(acta.result.matches, docs, pinIndex);
 // The comparison first: the creator with the shelf gate restored, over the same join.
-const legacy = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { legacyGate: true });
-const now = createFromActa(acta.result, docs, undefined, undefined, pinIndex);
+const legacy = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { legacyGate: true, withoutAddresses: true });
+const now = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { withoutAddresses: true });
 
 // The ids the harvest would write: the collision and ordinal passes over the merged set, as
 // run.ts runs them. A candidate's id was captured before them, so it is printed as final.
