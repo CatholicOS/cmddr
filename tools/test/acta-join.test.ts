@@ -470,3 +470,20 @@ describe('the ASS entries PR 2 would mint from (2c-iii final review: an unmatche
     expect(ASS_READINGS['ASS:13:385']!.opening).toMatch(/^Militans Iesu Christi/);
   });
 });
+
+describe('a known heading the OCR set inside a line (CodeRabbit, PR #80)', () => {
+  const load = (year: number) => [...loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind !== 'ass' && s.year === year)).parsed.values()].flatMap((r) => r.entries);
+  it('reads `\' \' VIII - ALLOCUTIONES` (AAS 33 (1941)) as the heading: the allocutions are not filed under the SERMO before it', () => {
+    const es = load(1941);
+    // The SERMO heading's own entry (Christmas 1940) prints no page, so the parser reads none under it.
+    expect(es.filter((e) => e.category === 'SERMO')).toEqual([]);
+    expect(es.filter((e) => e.category === 'ALLOCUTIONES').map((e) => e.page)).toEqual([117, 155, 184, 191, 356, 359, 421, 450, 496, 502, 504]);
+  });
+  it('opens ALLOCUTIONES before the line `… Ad quosdaXI - ALLOCUTIONES` (AAS 85 (1993)), and cuts the heading out of its entry', () => {
+    const es = load(1993);
+    const at = (page: number) => es.find((e) => e.page === page)!;
+    for (const page of [23, 26, 33, 130, 135]) expect(at(page).category, String(page)).toBe('ALLOCUTIONES');
+    expect(at(26).description).toBe('Ad quosda m Hispaniae episcopos limina Apostolorum visitantes');
+    expect(es.filter((e) => e.category === 'HOMILIAE')).toHaveLength(6);
+  });
+});
