@@ -543,10 +543,19 @@ describe('checkDocuments: place (invariant 26)', () => {
       puebla: { status: 'auto' }, rome: { status: 'reviewed' }, laci: { status: 'unresolved' },
     });
     expect([...ids].sort()).toEqual(['puebla', 'rome']);
-    expect(rules26([homily, { ...homily, id: 'mag:x/homily-1', place: { ...homily.place!, id: 'rome' } }], ids)).toEqual([]);
+    // Each on its own record of a valid id: an id of no valid form fails rule 8 and is never read for rule 26.
+    expect(rules26([homily], ids)).toEqual([]);
+    expect(rules26([{ ...homily, place: { ...homily.place!, id: 'rome' } }], ids)).toEqual([]);
     const v = rules26([{ ...homily, place: { ...homily.place!, id: 'laci' } }], ids);
     expect(v).toHaveLength(1);
     expect(v[0]!.message).toMatch(/'laci' is not a resolved place/);
+  });
+
+  it('leaves a null place to the schema, reading the other records on', () => {
+    const nulled = { ...homily, place: null } as unknown as DocumentRecord;
+    const astray = { ...homily, id: 'mag:ioannes-paulus-ii/homily-1979-01-29', date: '1979-01-29', place: { ...homily.place!, id: 'atlantis' } };
+    const v = rules26([nulled, astray], places);
+    expect(v.map((x) => x.id)).toEqual([astray.id]);
   });
 
   it('fails a place on a genre other than homily and discourse-address', () => {
