@@ -404,9 +404,19 @@ p();
 // Parser defects
 p('## 3. Parser defects');
 p();
-p('Lines the parser could not read into an entry. The journeys section (*Itinera Apostolica*) re-lists each journey\'s homilies');
-p('and addresses under `Dies N.` lines with no date and is entirely of this kind; the Secretariat of State\'s sub-headings');
-p('(*Rescripta ex Audientia:*) likewise. Those are counted; everything else is listed.');
+{
+  // The journeys' entries and defects, counted rather than typed: since the deferred addresses spec the parser
+  // reads some journey lines as entries, and the creator makes records of some of them (§8).
+  const itin = (e: { category: string }) => categoryForHeading(e.category)?.id === 'Itinera Apostolica';
+  const itinEntries = years.reduce((n, y) => n + parsed.get(y)!.entries.filter(itin).length, 0);
+  const itinDefects = years.reduce((n, y) => n + parsed.get(y)!.defects.filter(itin).length, 0);
+  const itinCreated = creation.created.filter((c) => itin(c.entry)).length;
+  p('Lines the parser could not read into an entry. The journeys section (*Itinera Apostolica*) re-lists each journey\'s homilies');
+  p(`and addresses under \`Dies N.\` lines with no date: ${itinDefects} of its lines are of this kind, counted below.${itinEntries === 0 ? '' : ` They are not the`}`);
+  if (itinEntries > 0) p(`${itinEntries} journey lines the parser does read as entries (§2's row), ${itinCreated} of which become records (§8) and the rest are held (§9). The Secretariat of State's sub-headings`);
+  else p('The Secretariat of State\'s sub-headings');
+  p('(*Rescripta ex Audientia:*) are counted likewise; everything else is listed.');
+}
 p();
 const defectRows: string[] = [];
 const defectCounts = new Map<string, number>();
