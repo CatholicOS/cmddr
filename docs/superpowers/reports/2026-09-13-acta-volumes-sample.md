@@ -103,10 +103,10 @@ is listed under §9, *Page not recovered*.
 | 1909 | Pius X | 5 | 5 | 1 | 0 | 0 | 2 | 2 | 2 | 0 | 0 | 13 |
 | 1917-I | Benedictus XV | 94 | 92 | 6 | 0 | 0 | 87 | 55 | 32 | 2 | 16 | 2 |
 | 1931 | Pius XI | 76 | 73 | 4 | 0 | 0 | 69 | 61 | 9 | 3 | 6 | 2 |
-| 1958 | Pius XII, Ioannes XXIII | 179 | 132 | 73 | 7 | 0 | 90 | 72 | 25 | 47 | 1 | 7 |
+| 1958 | Pius XII, Ioannes XXIII | 179 | 132 | 73 | 7 | 0 | 90 | 73 | 24 | 47 | 1 | 7 |
 | 1978 | Paulus VI, Ioannes Paulus I, Ioannes Paulus II | 162 | 72 | 29 | 0 | 0 | 124 | 105 | 19 | 90 | 0 | 7 |
 | 2012 | Benedictus XVI | 151 | 61 | 24 | 2 | 0 | 112 | 90 | 24 | 90 | 17 | 15 |
-| **Total** | | **667** | **435** | **137** | **9** | **0** | **484** | **385** | **111** | **232** | **40** | **46** |
+| **Total** | | **667** | **435** | **137** | **9** | **0** | **484** | **386** | **110** | **232** | **40** | **46** |
 
 *Claimed twice* counts the documents two entries both match (§5), as the 2015–2024 report does; a document claimed from
 two sources counts in each. *Unmatched* counts the entries of a harvested or partly harvested category the join left without a document (each is
@@ -122,10 +122,10 @@ shelf documents of the source's popes dated in the volume year that carry no `ac
    evidence rule resolved (`match.ts`): where several constitutions of one day are entered against one shelf record of the
    day (10 November 1977: *Avkaënsis*, *Mohaleshoekensis*, *Ambikapurensis* against the shelf's *Avkaensis*), the entry the
    record names keeps the match and the others are released to the creator instead of all three being withheld.
-2. **385 documents created** (§8) -- `rp:benedictus-xv` 55, `rp:benedictus-xvi` 90, `rp:ioannes-paulus-i` 8, `rp:ioannes-paulus-ii` 7, `rp:paulus-vi` 90, `rp:pius-x` 2, `rp:pius-xi` 61, `rp:pius-xii` 72 -- and 111 entries held (§9), 20 of them by the
-   duplicate guard and 4 by the OCR rule, 8 by the page rule, 3 by the reprint rule. 61 constitutions print toponym and incipit both (§1.5), so almost no provisional id is minted from the
+2. **386 documents created** (§8) -- `rp:benedictus-xv` 55, `rp:benedictus-xvi` 90, `rp:ioannes-paulus-i` 8, `rp:ioannes-paulus-ii` 7, `rp:paulus-vi` 90, `rp:pius-x` 2, `rp:pius-xi` 61, `rp:pius-xii` 73 -- and 110 entries held (§9), 20 of them by the
+   duplicate guard and 3 by the OCR rule, 8 by the page rule, 3 by the reprint rule. 61 constitutions print toponym and incipit both (§1.5), so almost no provisional id is minted from the
    volumes but for the addresses below; the *Epistulae* are created for every pope, the letters shelf gating nothing since #72 (44 created,
-   21 held by the guard and the rules, §9). Since the homilies and addresses spec (the owner's rulings of 2026-12-26) the creator also makes the era's 187 homilies, sermons and allocutions (*Allocutiones* 141, *Homiliae* 44, *Sermones* 2), 186 of them provisional: an address takes the provisional id unless `ACTA_ADDRESS_INCIPITS` names its incipit (the owner's ruling 1).
+   21 held by the guard and the rules, §9). Since the homilies and addresses spec (the owner's rulings of 2026-12-26) the creator also makes the era's 188 homilies, sermons and allocutions (*Allocutiones* 142, *Homiliae* 44, *Sermones* 2), 187 of them provisional: an address takes the provisional id unless `ACTA_ADDRESS_INCIPITS` names its incipit (the owner's ruling 1).
 3. **A volume can reprint an act another volume already published, and a page can open two acts.** The 2020 index lists
    Benedict XVI's *Ibi vacabimus* (3 July 2011) at AAS 112 (2020) 479, and the 2012 index the same letter at AAS 104 (2012)
    482: two references to one act. On this PR's first run neither was created -- the id-collision rule held both -- and
@@ -1332,7 +1332,7 @@ None among the era's sources.
 
 ## 8. Created from the Acta
 
-The data carries **385** AAS-only records from the era and the creator, re-run here over the shelf records, produces **385** — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign).
+The data carries **386** AAS-only records from the era and the creator, re-run here over the shelf records, produces **386** — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign).
 
 Each record carries `source.url` = the whole-volume PDF for a volume source and `null` for an index PDF (spec 2a §4), the
 fixture's `retrieved` date, `source.shelf` `aas/{year}`, and `acta.part` for a double volume (`"I"` for 1917).
@@ -1346,12 +1346,12 @@ fixture's `retrieved` date, `source.shelf` `aas/{year}`, and `acta.part` for a d
 | Litterae Decretales | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | Epistulae | 0 | 26 | 14 | 1 | 3 | 0 | 44 |
 | Homiliae | 0 | 0 | 0 | 0 | 10 | 34 | 44 |
-| Allocutiones | 0 | 0 | 0 | 36 | 64 | 41 | 141 |
+| Allocutiones | 0 | 0 | 0 | 37 | 64 | 41 | 142 |
 | Sermones | 0 | 1 | 1 | 0 | 0 | 0 | 2 |
 | Nuntii televisifici | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
-| **Total** | **2** | **55** | **61** | **72** | **105** | **90** | **385** |
+| **Total** | **2** | **55** | **61** | **73** | **105** | **90** | **386** |
 
-By class: apostolic-letter+motu-proprio 3; apostolic-letter 118; discourse-address 143; homily 44; letter 44; message 1; papal-bull+apostolic-constitution 31; papal-bull 1. Provisional (no incipit read): 195.
+By class: apostolic-letter+motu-proprio 3; apostolic-letter 118; discourse-address 144; homily 44; letter 44; message 1; papal-bull+apostolic-constitution 31; papal-bull 1. Provisional (no incipit read): 196.
 
 **Circumscription material.** Of the 31 AAS-born constitutions of the era, the index describes 20 with an erection or elevation
 verb (*conditur*, *erigitur*, *constituitur*, *dismembrato*, *evehitur*, *attollitur*, *extollitur*); none carries `keywords` or `actKind` (spec 2a §4).
@@ -1502,7 +1502,7 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 
 </details>
 
-<details><summary><b>1958</b> — 72 created</summary>
+<details><summary><b>1958</b> — 73 created</summary>
 
 | Reference | Category | Id | Title | Index line | Note |
 |---|---|---|---|---|---|
@@ -1561,6 +1561,7 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 50 (1958) 318 | Allocutiones | `mag:pius-xii/discourse-address-1958-04-26` † | Iis quae interfuerunt Conventui IV nationali ex Foederatione Italica « Congregationum Marialium » puellarum, Romae habito | ` » » 26 Iis quae interfuerunt Conventui IV nationali ex Foederatione Ita­ / lica « Congregationum Marialium » puellarum, Romae habito . 318` |  |
 | AAS 50 (1958) 322 | Allocutiones | `mag:pius-xii/discourse-address-1958-04-28` † | Iis qui convenerant ad Beatificationem Ven. Servae Dei Teresiae a Iesu Jornet Ibars, fundatricis Congregationis Parvarum Sororum Senum Derelictorum | ` » » 28 Iis qui convenerant ad Beatificationem Ven. Servae Dei Teresiae a / Iesu Jornet Ibars, fundatricis Congregationis Parvarum Soro­ / rum Senum Derelictorum 322` |  |
 | AAS 50 (1958) 361 | Allocutiones | `mag:pius-xii/discourse-address-1958-04-29` † | Dirigentibus et alumnis Comitatus nationalis italici pro orbatis ex operariis natis | ` » » 29 Dirigentibus et alumnis Comitatus nationalis italici pro orbatis ex / operariis natis 361` |  |
+| AAS 50 (1958) 365 | Allocutiones | `mag:pius-xii/discourse-address-1958-05-01` † | Sodalibus Societatis christianae operariorum italicorum (A.C.L.I.) ex Urbe et Romana Provincia in festo S._ Ioseph Opificis, in Basilica Vaticana coadunatis | ` » Maii 1 Sodalibus Societatis christianae operariorum italicorum (A.C.L.I.) / ex Urbe et Romana Provincia in festo S._ Ioseph Opificis, in / Basilica Vaticana coadunatis 365` |  |
 | AAS 50 (1958) 369 | Allocutiones | `mag:pius-xii/discourse-address-1958-05-16` † | Dirigentibus virorum Consilii, quod « N.A.T.O. Defence College » vocatur | ` » » 16 Dirigentibus virorum Consilii, quod « N.A.T.O. Defence College » / vocatur . . 369` |  |
 | AAS 50 (1958) 370 | Allocutiones | `mag:pius-xii/discourse-address-1958-05-21` † | Iis, quae spirituale auxilium praestant italicis militum copiis | ` » » 21 Iis, quae spirituale auxilium praestant italicis militum copiis . . 370` |  |
 | AAS 50 (1958) 514 | Allocutiones | `mag:pius-xii/discourse-address-1958-06-22` † | Iis qui interfuerunt Conventui alteri Foederationis Italicae e negotiorum conciliatoribus et procuratoribus, Romae coadunatis | ` » Iunii 22 Iis qui interfuerunt Conventui alteri Foederationis Italicae e nego­ / tiorum conciliatoribus et procuratoribus, Romae coadunatis . 514` |  |
@@ -1803,10 +1804,10 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | Guard: class mismatch | 8 | 1917-I 2; 1978 2; 2012 4 |
 | Guard: possible identity | 5 | 1958 1; 2012 4 |
 | Guard: same incipit elsewhere | 7 | 1931 5; 1958 1; 1917-I 1 |
-| OCR-damaged incipit or toponym | 4 | 1958 1; 1978 3 |
+| OCR-damaged incipit or toponym | 3 | 1978 3 |
 | Page cited by another act (invariant 25) | 8 | 1917-I 4; 1978 4 |
 | Printed more than once, or cited at more than one page: the citation of record is the other printing or awaits an ACTA_REPRINTS row | 3 | 1909 2; 1931 1 |
-| **Total** | **111** | |
+| **Total** | **110** | |
 | Page not recovered (§1b; outside the total: never reached the join) | 113 | 1909 108; 1917-I 5 |
 
 <details><summary><b>Category not created from the Acta</b> — 32</summary>
@@ -1954,11 +1955,10 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 
 </details>
 
-<details><summary><b>OCR-damaged incipit or toponym</b> — 4</summary>
+<details><summary><b>OCR-damaged incipit or toponym</b> — 3</summary>
 
 | Reference | Pope | Date | Category | Entry | Candidates | Note |
 |---|---|---|---|---|---|---|
-| AAS 50 (1958) 365 | Pius XII | 1958-05-01 | Allocutiones | Sodalibus Societatis christianae operariorum italicorum (A.C.L.I.) ex  | — | the extracted head of the entry 'Sodalibus Societatis christianae operariorum italicorum (A.C' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 70 (1978) 280 | Paulus VI | 1978-02-27 | Constitutiones Apostolicae | B (IARENSIS. - Peramplum Berberatensis. In Africae Mediae natione dioe | — | the extracted head of the entry 'B (IARENSIS. - Peramplum Berberatensis' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 70 (1978) 446 | Paulus VI | 1978-06-08 | Constitutiones Apostolicae | *ut Pater* | — | the extracted incipit 'ut Pater' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 70 (1978) 423 | Paulus VI | 1978-06-15 | Allocutiones | Ad Exc.um Virum A_lha.ji Sir Dawda Kairaba Jawara, Gam-* biae Praeside | — | the extracted head of the entry 'Ad Exc.um Virum A_lha.ji Sir Dawda Kairaba Jawara, Gam-* bia' carries a character the index does not print; needs a curated reading, never a guess |
@@ -2120,15 +2120,15 @@ era and in total; the AAS-only records of every other era are in the *after* col
 | `rp:pius-x` | 306 | 164 | 2 | 470 |
 | `rp:benedictus-xv` | 63 | 271 | 55 | 334 |
 | `rp:pius-xi` | 158 | 1016 | 61 | 1174 |
-| `rp:pius-xii` | 260 | 1649 | 72 | 1909 |
-| `rp:ioannes-xxiii` | 193 | 594 | 0 | 787 |
+| `rp:pius-xii` | 260 | 1651 | 73 | 1911 |
+| `rp:ioannes-xxiii` | 193 | 595 | 0 | 788 |
 | `rp:paulus-vi` | 777 | 1575 | 90 | 2352 |
 | `rp:ioannes-paulus-i` | 7 | 8 | 8 | 15 |
 | `rp:ioannes-paulus-ii` | 2105 | 2228 | 7 | 4333 |
 | `rp:benedictus-xvi` | 301 | 841 | 90 | 1142 |
-| `rp:franciscus-i` | 366 | 1735 | 0 | 2101 |
-| **Popes of the AAS** | **4536** | **10081** | **385** | **14617** |
-| **Registry** | **4975** | **10081** | **385** | **15233** |
+| `rp:franciscus-i` | 366 | 1812 | 0 | 2178 |
+| **Popes of the AAS** | **4536** | **10161** | **386** | **14697** |
+| **Registry** | **4975** | **10161** | **386** | **15313** |
 
 The registry total also counts the 177 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
 

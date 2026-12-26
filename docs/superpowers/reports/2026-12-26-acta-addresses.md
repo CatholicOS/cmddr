@@ -6,15 +6,15 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 
 ## 0. The committed data is reproduced
 
-- *Acta*-born records in the committed `data/documents/`: 10258. Created by the comparison run: 4485; by the plain run: 10258.
-- **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned (the generator throws where neither run reproduces them).
-- Shelf records read: 4975. Pins: 10258.
+- *Acta*-born records in the committed `data/documents/`: 10338. Created by the comparison run: 4485; by the plain run: 10338.
+- **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned. Every id the comparison run creates is committed, and the committed ids it does not create are exactly the plain run's new records (the generator throws where neither run reproduces them, or where either of these fails).
+- Shelf records read: 4975. Pins: 10338.
 
 ## 1. Totals
 
-- Created by the plain run: 10258 — 4485 re-created (created by both runs), **5773 new** (33 minted, 5740 provisional). Of the new, 5773 are entries of the five address categories or ACTA_CREATE_AS, 0 other entries.
+- Created by the plain run: 10338 — 4485 re-created (created by both runs), **5853 new** (34 minted, 5819 provisional). Of the new, 5853 are entries of the five address categories or ACTA_CREATE_AS, 0 other entries.
 - Records the comparison run creates and the plain run does not: 0.
-- Held by the plain run: 2998 rows on 2998 entries; of these, 357 rows on 357 entries of the five address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2644 rows.
+- Held by the plain run: 2919 rows on 2919 entries; of these, 278 rows on 278 entries of the five address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2644 rows.
 - Flags on pinned records: 779 by the plain run (52 §4.1, 727 §4.2 of the ungated report's split), 775 by the comparison run; new flags: 4 (§1.4).
 - ACTA_CREATE_AS rows: 3; created by the plain run: 3 (§10).
 
@@ -25,18 +25,18 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 | `rp:pius-ix` | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 3 |
 | `rp:leo-xiii` | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
 | `rp:pius-x` | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 9 |
-| `rp:benedictus-xv` | 3 | 0 | 0 | 0 | 3 | 0 | 5 | 1 | 6 |
+| `rp:benedictus-xv` | 3 | 0 | 0 | 0 | 3 | 0 | 6 | 0 | 6 |
 | `rp:pius-xi` | 2 | 0 | 5 | 0 | 6 | 0 | 7 | 6 | 13 |
-| `rp:pius-xii` | 380 | 0 | 5 | 3 | 18 | 13 | 8 | 411 | 419 |
-| `rp:ioannes-xxiii` | 189 | 0 | 7 | 0 | 0 | 4 | 0 | 200 | 200 |
+| `rp:pius-xii` | 382 | 0 | 5 | 3 | 18 | 13 | 8 | 413 | 421 |
+| `rp:ioannes-xxiii` | 190 | 0 | 7 | 0 | 0 | 4 | 0 | 201 | 201 |
 | `rp:paulus-vi` | 964 | 2 | 53 | 0 | 0 | 1 | 0 | 1020 | 1020 |
 | `rp:ioannes-paulus-i` | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | 8 |
 | `rp:ioannes-paulus-ii` | 1783 | 0 | 297 | 0 | 0 | 0 | 0 | 2080 | 2080 |
 | `rp:benedictus-xvi` | 399 | 0 | 274 | 0 | 0 | 0 | 0 | 673 | 673 |
-| `rp:franciscus-i` | 917 | 0 | 424 | 0 | 0 | 0 | 0 | 1341 | 1341 |
-| **Total** | 4658 | 2 | 1065 | 3 | 27 | 18 | 33 | 5740 | 5773 |
+| `rp:franciscus-i` | 977 | 0 | 441 | 0 | 0 | 0 | 0 | 1418 | 1418 |
+| **Total** | 4721 | 2 | 1082 | 3 | 27 | 18 | 34 | 5819 | 5853 |
 
-The per-pope rows total 5773, the new count (the generator throws where they differ).
+The per-pope rows total 5853, the new count (the generator throws where they differ).
 
 ### 1.2 Every entry of the five address categories, by outcome
 
@@ -44,31 +44,31 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 
 | Category | Pope | Index entries | Matched | New | Re-created | Held |
 |---|---|---:|---:|---:|---:|---:|
-| Allocutiones | Benedictus XV | 10 | 0 | 3 | 0 | 7 |
+| Allocutiones | Benedictus XV | 11 | 0 | 3 | 0 | 8 |
 | Allocutiones | Benedictus XVI | 411 | 0 | 399 | 0 | 12 |
-| Allocutiones | Franciscus | 997 | 0 | 917 | 0 | 80 |
+| Allocutiones | Franciscus | 997 | 0 | 977 | 0 | 20 |
 | Allocutiones | Ioannes Paulus I | 9 | 0 | 8 | 0 | 1 |
 | Allocutiones | Ioannes Paulus II | 1836 | 0 | 1783 | 0 | 53 |
-| Allocutiones | Ioannes XXIII | 214 | 0 | 189 | 0 | 25 |
+| Allocutiones | Ioannes XXIII | 214 | 0 | 190 | 0 | 24 |
 | Allocutiones | Leo XIII | 18 | 2 | 1 | 0 | 15 |
 | Allocutiones | Paulus VI | 1020 | 0 | 964 | 0 | 56 |
 | Allocutiones | Pius IX | 15 | 1 | 3 | 0 | 11 |
 | Allocutiones | Pius X | 29 | 0 | 9 | 0 | 20 |
 | Allocutiones | Pius XI | 2 | 0 | 2 | 0 | 0 |
-| Allocutiones | Pius XII | 391 | 0 | 380 | 0 | 11 |
-| **Allocutiones** | **all** | 4952 | 3 | 4658 | 0 | 291 |
+| Allocutiones | Pius XII | 391 | 0 | 382 | 0 | 9 |
+| **Allocutiones** | **all** | 4953 | 3 | 4721 | 0 | 229 |
 | Concilium Vaticanum II (ritus) | Ioannes XXIII | 1 | 0 | 0 | 0 | 1 |
 | Concilium Vaticanum II (ritus) | Paulus VI | 2 | 0 | 2 | 0 | 0 |
 | **Concilium Vaticanum II (ritus)** | **all** | 3 | 0 | 2 | 0 | 1 |
 | Homiliae | Benedictus XVI | 277 | 0 | 274 | 0 | 3 |
-| Homiliae | Franciscus | 459 | 10 | 424 | 0 | 25 |
+| Homiliae | Franciscus | 459 | 10 | 441 | 0 | 8 |
 | Homiliae | Ioannes Paulus I | 1 | 0 | 0 | 0 | 1 |
 | Homiliae | Ioannes Paulus II | 309 | 0 | 297 | 0 | 12 |
 | Homiliae | Ioannes XXIII | 7 | 0 | 7 | 0 | 0 |
 | Homiliae | Paulus VI | 55 | 0 | 53 | 0 | 2 |
 | Homiliae | Pius XI | 7 | 0 | 5 | 0 | 2 |
 | Homiliae | Pius XII | 6 | 0 | 5 | 0 | 1 |
-| **Homiliae** | **all** | 1121 | 10 | 1065 | 0 | 46 |
+| **Homiliae** | **all** | 1121 | 10 | 1082 | 0 | 29 |
 | Sermones | Benedictus XV | 5 | 0 | 3 | 0 | 2 |
 | Sermones | Pius XI | 6 | 0 | 6 | 0 | 0 |
 | Sermones | Pius XII | 19 | 0 | 18 | 0 | 1 |
@@ -87,20 +87,20 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | ambiguous | 447 | 447 | 0 |
 | claimed-twice | 84 | 84 | 0 |
 | class-mismatch | 156 | 156 | 0 |
-| curated | 42 | 14 | 28 |
+| curated | 43 | 14 | 29 |
 | date-before-pontificate | 1 | 1 | 0 |
 | date-suspect | 1 | 1 | 0 |
 | id-collision | 17 | 17 | 0 |
 | incipit-suspect | 2 | 2 | 0 |
 | near-miss | 4 | 4 | 0 |
 | not-created-category | 879 | 882 | 0 |
-| ocr-damaged | 267 | 133 | 134 |
+| ocr-damaged | 187 | 133 | 54 |
 | page-shared | 108 | 49 | 59 |
 | possible-identity | 202 | 202 | 0 |
 | reprint | 8 | 7 | 1 |
 | same-incipit-elsewhere | 166 | 164 | 2 |
 | unresolvable-date | 614 | 481 | 133 |
-| **Total** | 2998 | 2644 | 357 |
+| **Total** | 2919 | 2644 | 278 |
 
 | Flag reason | Plain §4.1 | Plain §4.2 | Comparison §4.1 | Comparison §4.2 |
 |---|---:|---:|---:|---:|
@@ -124,7 +124,7 @@ By the flagged record's genre:
 | AAS 51 (1959) 190 | `mag:ioannes-xxiii/octogesimum-natalem-1959` | possible-identity | §4.1 | `mag:ioannes-xxiii/discourse-address-1959-02-10` (held, not minted) | 1 other entry of the index cites the same page (AAS:51:190); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page; kept, its id being permanent, and the new entries of the page held |
 | AAS 68 (1976) 489 | `mag:paulus-vi/ut-de-latere-1975` | possible-identity | §4.1 | `mag:paulus-vi/discourse-address-1976-07-10` (held, not minted) | 1 other entry of the index cites the same page (AAS:68:489); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page; kept, its id being permanent, and the new entries of the page held |
 
-### 1.5 New minted records (33)
+### 1.5 New minted records (34)
 
 Ruling 1 gives an AAS entry of the five address categories a provisional id; a minted new record is an ASS entry, whose incipit is the scanner's (assIncipit), or an AAS one an ACTA_ADDRESS_INCIPITS row names.
 
@@ -148,6 +148,7 @@ Ruling 1 gives an AAS entry of the five address categories a provisional id; a m
 | AAS 11 (1919) 97 | `mag:benedictus-xv/antequam-ordinem-1919` | Allocutiones | `i » Martii 10 Antequam Ordinem. - Allocutio SS. D. N. Benedi­ 3 3 cti PP. XV, habita in Consistorio diei 10 martii 1919 98 j` |
 | AAS 11 (1919) 111 | `mag:benedictus-xv/ai-dilettissimi-figli-1919` | Sermones | `co Ai dilettissimi figli. - Ad parochos et ad quadragesi-` |
 | AAS 11 (1919) 257 | `mag:benedictus-xv/nobis-quidem-1919` | Allocutiones | `Iulii 3 Nobis quidem. - Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. 1. I » Mart.` |
+| AAS 12 (1920) 585 | `mag:benedictus-xv/cum-multa-hoc-tempore-1920` | Allocutiones | `1920 Dec. 16 Consistorium secretum. 585 Camerariatus sacri S. R. E. Cardinalium Collegii . . Allocutio` |
 | AAS 18 (1926) 432 | `mag:pius-xi/iam-finis-1926` | Homiliae | `1926 oct. 28 Iam finis. - Ad novensiles Episcopos e clero indigena Si­ nensi, habita inter Missarum solemnia consecrationis eorumdem in festo SS. App. Simonis et Iudae die xxviii octobris MDCCCCXXVI in Basilica Vaticana . . . 432` |
 | AAS 21 (1929) 103 | `mag:pius-xi/il-nostro-benvenuto-1929` | Sermones | `1929 Febr. 11 II Nostro benvenuto. - Ad Parochos Urbis et concionato­ res sacri temporis quadragesimalis 103` |
 | AAS 21 (1929) 110 | `mag:pius-xi/vogliamo-anzitutto-1929` | Sermones | `» » 13 Vogliamo anzitutto. - Ad antecessores et alumnos Mediola­ nensis catholicae Universitatis a Ssmo Corde Iesu . . 110` |
@@ -164,13 +165,13 @@ Ruling 1 gives an AAS entry of the five address categories a provisional id; a m
 | AAS 38 (1946) 15 | `mag:pius-xii/negli-ultimi-sei-anni-1945` | Sermones | `1945 Dec. 24 Negli ultimi sei anni. - A Ssmo D. N. Pio Pp. XII habitus, in pervigilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis . .. 15` |
 | AAS 45 (1953) 181 | `mag:pius-xii/vous-savez-1953` | Allocutiones | `1953 Mart. 15 Vous savez. - Ad Docentes et Alumnos Collegii Brugensis, vulgo « Collège d'Europe » nuncupati 181` |
 
-### 1.7 What rule A releases (1968)
+### 1.7 What rule A releases (2054)
 
-The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 1968, of which 1968 of the five address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 462.
+The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2054, of which 2054 of the five address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 466.
 
 ## 2. Held, by reason
 
-The plain run's 357 holds of the five address categories and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.
+The plain run's 278 holds of the five address categories and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.
 
 ### 2.1 *possible-identity* (0), by candidate genre and shelf
 
@@ -188,11 +189,12 @@ Up to 5 examples per candidate genre, by reference:
 
 ### 2.2 The other reasons
 
-#### curated (28)
+#### curated (29)
 
 | Reference | Date | Category | Index line | Candidates | Note |
 |---|---|---|---|---|---|
-| AAS 12 (1920) 585 | 1920-12-16 | Allocutiones | `1920 Dec. 16 Consistorium secretum. 585` | — | AAS 12 (1920) 585, aas-12-1920.txt l. 378: the secret consistory of 16 December 1920 itself. One of the three acts of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)). |
+| AAS 12 (1920) 585 | 1920-12-16 | Allocutiones | `1920 Dec. 16 Consistorium secretum. 585` | — | AAS 12 (1920) 585, aas-12-1920.txt l. 378: the line names the secret consistory of 16 December 1920 itself, whose acts open at p. 585 -- the volume (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26) prints there 'Consistorium secretum, cuius Acta ex ordine referuntur: / I. - CAMERARIATUS SACRI S. R. E. CARDINALIUM COLLEGII', then on the same page 'II. - ALLOCUTIO SS. D. N. BENEDICTI PP. XV / Cum multa hoc tempore'. The line is the consistory, not an address: the allocution it opens with is created from its own curated entry (ACTA_CURATED_ENTRIES '1920:585', the index's l. 380 'Allocutio'). The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings; the line reworded by ruling A of the final review)). |
+| AAS 12 (1920) 588 | 1920-12-16 | Allocutiones | `Optio ad Ecclesiam suburbicariam Tusculanam . . 588` | — | AAS 12 (1920) 588, aas-12-1920.txt l. 381: the option of Cardinal Cagliero for the suburbicarian church of Frascati in the consistory of 16 December 1920. The parser reads the line under the index's l. 380 'Allocutio', but the volume (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26) prints it as the consistory's third act, after the allocution: 'III. - OPTIO AD TUSCULANAM ECCLESIAM / Postea Emus et Rmus D. Ioannes, tituli Sancti Bernardi ad Thermas, S. R. E. Presbyter Cardinalis Cagliero, optavit ecclesiam suburbicariam Tusculanam.' An act of the consistory, as the provision (589) and the pallium (593) are, not an address. Held, not created (owner, 2026-12-26 (ruling A of the final review)). |
 | AAS 12 (1920) 589 | 1920-12-16 | Allocutiones | `Provisio ecclesiarum 589` | — | AAS 12 (1920) 589, aas-12-1920.txt l. 382: the provision of churches made in the consistory of 16 December 1920. One of the three acts of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)). |
 | AAS 12 (1920) 593 | 1920-12-16 | Allocutiones | `Sacri Pallii expostulatio et concessio 593` | — | AAS 12 (1920) 593, aas-12-1920.txt l. 383: the petition for the sacred pallium and its grant in the consistory of 16 December 1920. One of the three acts of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)). |
 | AAS 32 (1940) 169 | 1940-05-02 | Sollemnes canonizationes | `1940 Maii 2 Sanctarum Mariae a S. Euphrasia Pelletier et Gem- mae Galgani, Vv 169` | — | AAS 32 (1940) 169, aas-32-1940.txt ll. 340-341 under l. 339 'VII - SOLLEMNIA CANONIZATIONUM': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1940-05-02, not the homily. The homily of the day is the *Homiliae* entry at AAS 32 (1940) 171 (owner). Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)). |
@@ -221,7 +223,7 @@ Up to 5 examples per candidate genre, by reference:
 | AAS 104 (2012) 808 | 2012-09-14 | Allocutiones | `» » 14 Iter apostolicum in Libanum: Colloquium Beatissimi Patris cum diurnariis dum iter aërium suscipit . . . . . . . 808` | — | AAS 104 (2012) 808, aas-indice-2012.txt ll. 354-355 under l. 305 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Lebanon. An in-flight press conference, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)). |
 | AAS 106 (2014) 362 | 2014-03-31 | Allocutiones | `» » 31 Colloquium Beatissimi Patris Francisci cum aliquibus Belgicis iuvenibus . . . . . . . . . . . . . . . . . . . 362` | — | AAS 106 (2014) 362, aas-indice-2014.txt ll. 320-321 under l. 291 'VIII – ALLOCUTIONES': the question-and-answer dialogue (`colloquium`) of Pope Francis with young people from Belgium. A question-and-answer dialogue, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)). |
 
-#### ocr-damaged (134)
+#### ocr-damaged (54)
 
 | Reference | Date | Category | Index line | Candidates | Note |
 |---|---|---|---|---|---|
@@ -229,10 +231,7 @@ Up to 5 examples per candidate genre, by reference:
 | AAS 26 (1934) 285 | 1934-10-19 | Homiliae | `19 mensis Martii 1934 peracta 169 Beati Ioannis Bosco, confessoris, in Basilica Vaticana Pa­ schate Resurrectionis D. IST. I. C, 1 Aprilis anno sacro 1934 peracta 217 Beati Conradi a Parzham, confessoris, in Basilica Vaticana die 20 mensis …` | — | the extracted head of the entry 'mensis Martii 1934 peracta 169 Beati Ioannis Bosco, confesso' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 37 (1945) 159 | 1945-06-02 | Allocutiones | `» Iunii 2 Ad Emos PP. DD. Gardinales, in Festo ¡S. Eugenii I Pp. Beatissime Patri fausta ominantes 159` | — | the extracted head of the entry 'Ad Emos PP. DD. Gardinales, in Festo ¡S. Eugenii I Pp' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 47 (1955) 501 | 1955-06-21 | Allocutiones | `Iunii 21 Cultoribus cinematographicae artis ex Italia Romae [coadunatis. 501` | — | the extracted head of the entry 'Cultoribus cinematographicae artis ex Italia Romae [coadunatis' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 48 (1956) 287 | 1956-05-01 | Allocutiones | `» Maii 1 Sodalibus Societatum Christianarum Operariorum Italicorum (A.C.L.I.) 287` | — | the extracted head of the entry 'Sodalibus Societatum Christianarum Operariorum Italicorum (A' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 50 (1958) 365 | 1958-05-01 | Allocutiones | `» Maii 1 Sodalibus Societatis christianae operariorum italicorum (A.C.L.I.) ex Urbe et Romana Provincia in festo S._ Ioseph Opificis, in Basilica Vaticana coadunatis 365` | — | the extracted head of the entry 'Sodalibus Societatis christianae operariorum italicorum (A.C' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 52 (1960) 966 | 1960-11-23 | Allocutiones | `» » 23 Ad Excellentissimum Virum Haroldum MacMillan, Supremi Consilii publicae rei administrandae in Anglia Praesidem 966` | — | the extracted head of the entry 'Ad Excellentissimum Virum Haroldum MacMillan, Supremi Consil' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 54 (1962) 661 | 1962-09-01 | Allocutiones | `» Sept. 1 Religiosis sodalibus e familia Cisterciensium Reformatorum (v. « Trappisti »), qui Romae generali Ordinis Consilio interfuerunt 661` | — | the extracted head of the entry 'Religiosis sodalibus e familia Cisterciensium Reformatorum (' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 54 (1962) 723 | 1962-10-04 | Allocutiones | `» Oct. 4 In Basilica Lam*etana habita, quo primus curru viae ferreae e Civi­ tate Vaticana discedens, christifidelibus toto itinere plaudentibus, Summus Pontifex peregrinatus est ut proximo iam die Concilii Oecumenici ineundi, tanto aggredi…` | — | the extracted head of the entry 'In Basilica Lam*etana habita, quo primus curru viae ferreae ' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 54 (1962) 786 | 1962-10-11 | Concilium Vaticanum II (ritus) | `1962 Oct. 11 Summi Pontificis Allocutio • 786` | — | the extracted head of the entry 'Summi Pontificis Allocutio •' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 57 (1965) 651 | 1965-07-07 | Allocutiones | `» » 7 lis qui interfuerunt Coetui decimosexto Romae habito a Sodalitate v. d. « Union Internationale des Organismes Familiaux » . . 651` | — | the extracted head of the entry 'lis qui interfuerunt Coetui decimosexto Romae habito a Sodal' carries a character the index does not print; needs a curated reading, never a guess |
@@ -264,10 +263,6 @@ Up to 5 examples per candidate genre, by reference:
 | AAS 99 (2007) 420 | 2007-05-11 | Homiliae | `» » 11 In canonizatione beati Antonii de Sant’Ana Galva˜ o Paulo- poli habita in « Campo de Marte » ........ 420` | — | the extracted head of the entry 'In canonizatione beati Antonii de Sant’Ana Galva˜ o Paulopol' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 101 (2009) 305 | 2009-03-19 | Allocutiones | `» » 19 Ad Yaundense Centrum Cardinalis Pauli Aemilii Le´ ger, nempe « Centrum Nationale invalidis rehabilitandis » . 305` | — | the extracted head of the entry 'Ad Yaundense Centrum Cardinalis Pauli Aemilii Le´ ger, nempe' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 101 (2009) 910 | 2009-10-11 | Homiliae | `» » 11 In ritu canonizationis Beatorum Sigismundi Szcze˛sny Felin´ ski, Francisci Coll y Guitart, Iosephi Damiani De Veuster, Raphae¨ lis Arna´ iz Baro´ n et Mariae a Cruce (Jeanne) Jugan ............... 910` | — | the extracted head of the entry 'In ritu canonizationis Beatorum Sigismundi Szcze˛sny Felin´ ' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 106 (2014) 773 | 2014-09-21 | Allocutiones | `» » 21 Ad Publicas Auctoritates apud Aedes Praesidiales Tiranae (Albania). . . . . . . . . . . . . . . . . . . . 773` | — | the extracted head of the entry 'Ad Publicas Auctoritates apud Aedes Praesidiales Tiranae (Al' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 107 (2015) 537 | 2015-05-07 | Allocutiones | `» Maii 7 Ad Sodales Consilii coniuncti Coetus Ecclesiarum Europae (CEC) atque Consilii Coetuum Episcoporum Europae (CCEE) . . . . . . . . . . . . . . . . . . . 537` | — | the extracted head of the entry 'Ad Sodales Consilii coniuncti Coetus Ecclesiarum Europae (CE' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 107 (2015) 617 | 2015-06-15 | Allocutiones | `» » » Ad Plenarium Conventum Foederationis Biblicae Catholicae (FEBIC) . . . . . . . . . . . . . . . . . . 617` | — | the extracted head of the entry 'Ad Plenarium Conventum Foederationis Biblicae Catholicae (FE' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 108 (2016) 28 | 2015-12-05 | Allocutiones | `» » 5 Ad Sodales Associationis parentum scholarum catholicarum (AGESC) . . . . . . . . . . . . . . . . . . . . 28` | — | the extracted head of the entry 'Ad Sodales Associationis parentum scholarum catholicarum (AG' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 108 (2016) 1126 | 2016-09-20 | Allocutiones | `» » » Dum Oecumenica precatio apud plateam “San Francesco” concluditur. . . . . . . . . . . . . . . . . . . 1126` | — | the extracted head of the entry 'Dum Oecumenica precatio apud plateam “San Francesco” conclud' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 108 (2016) 1226 | 2016-10-27 | Allocutiones | `» » 27 Ad Academicam Communitatem Pontificii Instituti “Ioannes Paulus II” Studiorum Matrimonii ac Familiae . . . . . 1226` | — | the extracted head of the entry 'Ad Academicam Communitatem Pontificii Instituti “Ioannes Pau' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 108 (2016) 1375 | 2016-11-17 | Allocutiones | `» » » Ad Sodales Consilii Legatorum Consociationis quae “Caritas Internationalis” dicitur . . . . . . . . . . . . . . 1375` | — | the extracted head of the entry 'Ad Sodales Consilii Legatorum Consociationis quae “Caritas I' carries a character the index does not print; needs a curated reading, never a guess |
@@ -282,83 +277,10 @@ Up to 5 examples per candidate genre, by reference:
 | AAS 109 (2017) 588 | 2017-05-20 | Allocutiones | `20 » » Ad participes Conventus promoti ab Opere Fundato “Centesi- mus annus - Pro Pontifice” . . . . . . . . . . . . 588` | — | the extracted head of the entry 'Ad participes Conventus promoti ab Opere Fundato “Centesimus' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 109 (2017) 748 | 2017-06-22 | Allocutiones | `22 » » Ad participes Coetus “Unionis Operum pro Ecclesiis Orienta- libus iuvandis” (ROACO) . . . . . . . . . . . . . 748` | — | the extracted head of the entry 'Ad participes Coetus “Unionis Operum pro Ecclesiis Orientali' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 109 (2017) 750 | 2017-06-23 | Allocutiones | `23 » » Ad participes LXXV Conventus Consociationis “Serra Inter - national” . . . . . . . . . . . . . . . . . . . 750` | — | the extracted head of the entry 'Ad participes LXXV Conventus Consociationis “Serra Internati' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 109 (2017) 755 | 2017-06-28 | Allocutiones | `28 » » Ad Delegatos Confoederationis Italicae Collegii Opificum (CISL) 755` | — | the extracted head of the entry 'Ad Delegatos Confoederationis Italicae Collegii Opificum (CI' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 109 (2017) 1002 | 2017-09-30 | Allocutiones | `30 » » Ad Sodales Consociationis Nationalis Municipiorum Italiae (ANCI) . . . . . . . . . . . . . . . . . . . . 1002` | — | the extracted head of the entry 'Ad Sodales Consociationis Nationalis Municipiorum Italiae (A' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 110 (2018) 518 | 2018-03-11 | Allocutiones | `11 » » In visitatione Communitatis Sancti Aegidii occurrente “L’an- niversaria memoria” ab eius fundatione . . . . . . . 518` | — | the extracted head of the entry 'In visitatione Communitatis Sancti Aegidii occurrente “L’ann' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 110 (2018) 1434 | 2018-09-21 | Allocutiones | `21 » » Ad Presbyteros et Sodales Curiae Archidioecesis Valentinae (in Hispania) . . . . . . . . . . . . . . . . . . 1434` | — | the extracted head of the entry 'Ad Presbyteros et Sodales Curiae Archidioecesis Valentinae (' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 111 (2019) 201 | 2019-01-26 | Allocutiones | `26 Ian. 2019 Vigilia cum iuvenibus in Campo Sancti Ioannis Pauli II (Metro Park) . . . . . . . . . . . . . . . . . . . . . 201` | — | the extracted head of the entry 'Vigilia cum iuvenibus in Campo Sancti Ioannis Pauli II (Metr' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 111 (2019) 341 | 2019-02-04 | Allocutiones | `4 » » Occursus Privatus cum Sodalibus “Muslim Council of Elders” et Occursus Interreligiosus apud « Founder’s Memorial» 341` | — | the extracted head of the entry 'Occursus Privatus cum Sodalibus “Muslim Council of Elders” e' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 111 (2019) 1120 | 2019-06-28 | Allocutiones | `» » » Ad Delegationes Retis Mundialis Precis ad mentem Papae (Apostolatus Precis) occasione CLXXV anniversarii . . 1120` | — | the extracted head of the entry 'Ad Delegationes Retis Mundialis Precis ad mentem Papae (Apos' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 111 (2019) 1409 | 2019-09-02 | Allocutiones | `2 Sept. » Ad sodales Consociationis Italianae Oncologiae Medicae (AIOM) . . . . . . . . . . . . . . . . . . . . 1409` | — | the extracted head of the entry 'Ad sodales Consociationis Italianae Oncologiae Medicae (AIOM' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 418 | 2021-03-06 | Homiliae | `6 Mar. » Sancta Missa (in ecclesia cathedrali Chaldaea Sancti Ioseph, Bagdati) . . . . . . . . . . . . . . . . . . . . 418` | — | the extracted head of the entry 'Sancta Missa (in ecclesia cathedrali Chaldaea Sancti Ioseph,' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 424 | 2021-03-07 | Allocutiones | `7 » » Visitatio ad communitatem Qaraqosh (in ecclesia Immacula- tae Conceptionis, Qaraqosh) . . . . . . . . . . . . 424` | — | the extracted head of the entry 'Visitatio ad communitatem Qaraqosh (in ecclesia Immaculatae ' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 427 | 2021-03-07 | Homiliae | `» » » Sancta Missa (in campo institutionis athleticae « Franso Hari- ri », Arbelae) . . . . . . . . . . . . . . . . . . 427` | — | the extracted head of the entry 'Sancta Missa (in campo institutionis athleticae « Franso Har' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 961 | 2021-09-25 | Allocutiones | `25 » » Ad Episcopos amicos Societatis « Opus Mariae » nuncupatae (v.d. Focolari) . . . . . . . . . . . . . . . . . . 961` | — | the extracted head of the entry 'Ad Episcopos amicos Societatis « Opus Mariae » nuncupatae (v' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 993 | 2021-09-12 | Allocutiones | `12 Sep. » Occursus cum Episcopis (apud Musaeum Artium Liberalium, Budapestini) . . . . . . . . . . . . . . . . . . 993` | — | the extracted head of the entry 'Occursus cum Episcopis (apud Musaeum Artium Liberalium, Buda' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 1007 | 2021-09-12 | Allocutiones | `» » » Occursus Oecumenicus (in Nuntiatura Apostolica, Bratisla - viae) . . . . . . . . . . . . . . . . . . . . . 1007` | — | the extracted head of the entry 'Occursus Oecumenicus (in Nuntiatura Apostolica, Bratislaviae' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 113 (2021) 1021 | 2021-09-13 | Allocutiones | `» » » Occursus cum communitate Hebraica (apud forum Rybné ná- mestie, Bratislaviae . . . . . . . . . . . . . . . 1021` | — | the extracted head of the entry 'Occursus cum communitate Hebraica (apud forum Rybné námestie' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 1027 | 2021-09-14 | Allocutiones | `14 Sep. 2021 Occursus cum communitate Cingarorum (apud vicum Luník IX, Cassoviae) . . . . . . . . . . . . . . . . . 1027` | — | the extracted head of the entry 'Occursus cum communitate Cingarorum (apud vicum Luník IX, Ca' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 1030 | 2021-09-14 | Allocutiones | `» » » Occursus cum iuvenibus (apud campum institutionis athleti - cae Luník IX, Cassoviae) . . . . . . . . . . . . . 1030` | — | the extracted head of the entry 'Occursus cum iuvenibus (apud campum institutionis athleticae' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 1035 | 2021-09-15 | Homiliae | `15 » » Sancta Missa (apud forum prospiciens Sanctuarium Nationa - le, loci v.d. Šaštin) . . . . . . . . . . . . . . . . 1035` | — | the extracted head of the entry 'Sancta Missa (apud forum prospiciens Sanctuarium Nationale, ' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 1286 | 2021-12-03 | Allocutiones | `3 » » Occursus cum Sancto Synodo (in cathedrali orthodoxa, Nicosiae) . . . . . . . . . . . . . . . . . . . 1286` | — | the extracted head of the entry 'Occursus cum Sancto Synodo (in cathedrali orthodoxa, Nicosia' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 1290 | 2021-12-03 | Homiliae | `3 Dec. » Sancta Missa (in campo institutionis athleticae GSP, Nico - siae) . . . . . . . . . . . . . . . . . . . . . 1290` | — | the extracted head of the entry 'Sancta Missa (in campo institutionis athleticae GSP, Nicosia' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 113 (2021) 1294 | 2021-12-03 | Homiliae | `» » » Prex Oecumenica cum Migrantibus (in ecclesia Sanctae Cru- cis, Nicosiae) . . . . . . . . . . . . . . . . . . 1294` | — | the extracted head of the entry 'Prex Oecumenica cum Migrantibus (in ecclesia Sanctae Crucis,' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 86 | 2021-12-04 | Allocutiones | `» » » Occursus cum Sua Beatitudine Hieronymo II (in aula Throni Palatii Archiepiscopalis Orthodoxi Graeciae, Athenis) . 86` | — | the extracted head of the entry 'Occursus cum Sua Beatitudine Hieronymo II (in aula Throni Pa' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 96 | 2021-12-05 | Allocutiones | `5 » » Visitatio profugorum (in sede acceptationis et agnitionis, Mytilenis) . . . . . . . . . . . . . . . . . . . 96` | — | the extracted head of the entry 'Visitatio profugorum (in sede acceptationis et agnitionis, M' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 101 | 2021-12-05 | Homiliae | `5 Dec. 2021 In Sancta Missa (in aula v.d. Megaron Concert Hall, Athenis) 101` | — | the extracted head of the entry 'In Sancta Missa (in aula v.d' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 105 | 2021-12-06 | Allocutiones | `6 » » Occursus cum Iuvenibus (apud scholam Sancti Dionysii So - rorum Ursulinarum in loco v.d. Maroussi, Athenis). . . 105` | — | the extracted head of the entry 'Occursus cum Iuvenibus (apud scholam Sancti Dionysii Sororum' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 632 | 2022-04-02 | Allocutiones | `2 » » Occursus cum Auctoritatibus et Corpore Legatorum (in Aula Magna Concilii apud Palatium Magni Magistri, Vallet - tae) . . . . . . . . . . . . . . . . . . . . . . 632` | — | the extracted head of the entry 'Occursus cum Auctoritatibus et Corpore Legatorum (in Aula Ma' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 638 | 2022-04-02 | Homiliae | `2 Apr. » In Occursu precis (in Sanctuario Nationali « Ta’ Pinu », Gauli) 638` | — | the extracted head of the entry 'In Occursu precis (in Sanctuario Nationali « Ta’ Pinu », Gau' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 643 | 2022-04-03 | Allocutiones | `3 » » Visitatio cavernae Sancti Pauli (in Basilica Sancti Pauli, Raba- ti Melitae) . . . . . . . . . . . . . . . . . . . 643` | — | the extracted head of the entry 'Visitatio cavernae Sancti Pauli (in Basilica Sancti Pauli, R' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 650 | 2022-04-03 | Allocutiones | `» » » Occursus cum Profugis (in Instituto pro Profugis « Giovanni XXIII Peace Lab », in loco v.d. Hal Far) . . . . . . . 650` | — | the extracted head of the entry 'Occursus cum Profugis (in Instituto pro Profugis « Giovanni ' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 1026 | 2022-07-26 | Homiliae | `» » » In Liturgia Verbi (in loco v.d. Lac Ste. Anne) . . . . . . . 1026` | — | the extracted head of the entry 'In Liturgia Verbi (in loco v.d' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 1038 | 2022-07-28 | Homiliae | `28 » » In Sancta Missa (in Sanctuario v.d. Sainte-Anne-de-Beaupré) 1038` | — | the extracted head of the entry 'In Sancta Missa (in Sanctuario v.d' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 1050 | 2022-07-29 | Allocutiones | `29 » » Occursus cum Delegatione Indigenarum adstantium in Que - beco (in Domo Archiepiscopi Quebeci) . . . . . . . . 1050` | — | the extracted head of the entry 'Occursus cum Delegatione Indigenarum adstantium in Quebeco (' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 1053 | 2022-07-29 | Allocutiones | `» » » Occursus cum Iuvenibus et cum Senibus (in Foro scholae pri - mariae in oppido Iqaluit) . . . . . . . . . . . . . 1053` | — | the extracted head of the entry 'Occursus cum Iuvenibus et cum Senibus (in Foro scholae prima' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 1248 | 2022-10-06 | Allocutiones | `6 Oct. » Ad participes Conventus « Sanctitas hodie » (Istitutum Patri- sticum Augustinianum, Romae, 3-6 Octobris 2022). . . 1248` | — | the extracted head of the entry 'Ad participes Conventus « Sanctitas hodie » (Istitutum Patri' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 1404 | 2022-11-04 | Allocutiones | `» » » Occursus cum Membris Muslims Council of Elders (in meschi- ta Palatii Regalis Sakhir, Awali) . . . . . . . . . . 1404` | — | the extracted head of the entry 'Occursus cum Membris Muslims Council of Elders (in meschita ' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 1408 | 2022-11-04 | Allocutiones | `» » » Occursus Oecumenicus et Prex pro Pace (in cathedrali templo Nostrae Dominae Arabiae, Awali). . . . . . . . . . 1408` | — | the extracted head of the entry 'Occursus Oecumenicus et Prex pro Pace (in cathedrali templo ' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 1413 | 2022-11-05 | Homiliae | `5 Nov. » In Sancta Missa (in Nationali Campo institutionis athleticae Baharini, Awali). . . . . . . . . . . . . . . . . 1413` | — | the extracted head of the entry 'In Sancta Missa (in Nationali Campo institutionis athleticae' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 1417 | 2022-11-05 | Allocutiones | `5 » » Occursus cum Iuvenibus (in schola Sacratissimi Cordis, Awa - li). . . . . . . . . . . . . . . . . . . . . . . 1417` | — | the extracted head of the entry 'Occursus cum Iuvenibus (in schola Sacratissimi Cordis, Awali' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 114 (2022) 1515 | 2022-11-26 | Allocutiones | `26 » » Ad participes XCVIII Coetus Unionis Superiorum Genera - lium (U.S.G.) de argumento: « Fratres omnes: qui ut pacis sint opifices vocantur » (Romae, 23-25 Novembris 2022) 1515` | — | the extracted head of the entry 'Ad participes XCVIII Coetus Unionis Superiorum Generalium (U' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 208 | 2023-02-01 | Homiliae | `1 Feb. » Sancta Missa pro pace et iustitia (in Aëroporto « N’dolo », Kinshasae) . . . . . . . . . . . . . . . . . . . 208` | — | the extracted head of the entry 'Sancta Missa pro pace et iustitia (in Aëroporto « N’dolo », ' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 219 | 2023-02-01 | Allocutiones | `» » » Occursus cum Legatis Operum Caritatis (in sede Nuntiaturae Apostolicae, Kinshasae) . . . . . . . . . . . . . 219` | — | the extracted head of the entry 'Occursus cum Legatis Operum Caritatis (in sede Nuntiaturae A' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 224 | 2023-02-02 | Allocutiones | `2 » » Occursus cum Iuvenibus et Catechistis (in « Campo institutio- nis athleticae Martyrum », Kinshasae) . . . . . . . . 224` | — | the extracted head of the entry 'Occursus cum Iuvenibus et Catechistis (in « Campo institutio' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 237 | 2023-02-03 | Allocutiones | `3 » » Occursus cum Episcopis (in sede Conferentiae Episcopalis Na- tionalis Congensis, Kinshasae) . . . . . . . . . . . 237` | — | the extracted head of the entry 'Occursus cum Episcopis (in sede Conferentiae Episcopalis Nat' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 540 | 2023-04-29 | Allocutiones | `29 » » Occursus cum pauperibus et profugis (in ecclesia S. Elisabeth Hungariae, Budapestini) . . . . . . . . . . . . . 540` | — | the extracted head of the entry 'Occursus cum pauperibus et profugis (in ecclesia S. Elisabet' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 544 | 2023-04-29 | Allocutiones | `» » » Occursus cum Iuvenibus (in campo institutionis athleticae Papp László, Budapestini). . . . . . . . . . . . . 544` | — | the extracted head of the entry 'Occursus cum Iuvenibus (in campo institutionis athleticae Pa' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 555 | 2023-04-30 | Allocutiones | `30 » » Occursus cum Procuratoribus Universitatum et Culturae (in Facultate Disciplinae Informaticae et Scientiarum Bio - nicarum Universitatis Catholicae Petri Pázmány, Buda- pestini) . . . . . . . . . . . . . . . . . . . . 555` | — | the extracted head of the entry 'Occursus cum Procuratoribus Universitatum et Culturae (in Fa' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 115 (2023) 765 | 2023-06-10 | Allocutiones | `10 » » Ad participes « Occursus Mundialis de Fraternitate Humana #NotAlone » provecti et praeparati ab Opere fundato Va- ticano Fratelli tutti in consociata opera cum Basilica S. Petri, cum Dicasterio pro Integra Humana Progressione fovenda…` | — | the extracted head of the entry 'Ad participes « Occursus Mundialis de Fraternitate Humana #N' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 874 | 2023-08-03 | Allocutiones | `3 » » Occursus cum Iuvenibus alumnis Universitatum Stu - diorum (apud Universitatem Catholicam Lusitanam, Olisipone) . . . . . . . . . . . . . . . . . . . 874` | — | the extracted head of the entry 'Occursus cum Iuvenibus alumnis Universitatum Studiorum (apud' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 880 | 2023-08-03 | Allocutiones | `» » » Occursus cum Iuvenibus Operis fundati Scholas Occurrentes (Cascale) . . . . . . . . . . . . . . . . . . . . 880` | — | the extracted head of the entry 'Occursus cum Iuvenibus Operis fundati Scholas Occurrentes (C' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 886 | 2023-08-03 | Allocutiones | `» » » Caeremonia Inaugurationis XXXVII Diei Mundialis Iuvenum (apud Hortos Eduardi VII, Olisipone) . . . . . . . . 886` | — | the extracted head of the entry 'Caeremonia Inaugurationis XXXVII Diei Mundialis Iuvenum (apu' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 894 | 2023-08-04 | Allocutiones | `» » » Via Crucis cum Iuvenibus (apud Hortos Eduardi VII, Olisi - pone) . . . . . . . . . . . . . . . . . . . . . 894` | — | the extracted head of the entry 'Via Crucis cum Iuvenibus (apud Hortos Eduardi VII, Olisipone' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 896 | 2023-08-05 | Allocutiones | `5 » » Prex Rosarii cum Iuvenibus aegrotis (apud Sacellum Apparitio- num Sanctuarii Dominae Nostrae de Fatima, Fatimae) . 896` | — | the extracted head of the entry 'Prex Rosarii cum Iuvenibus aegrotis (apud Sacellum Apparitio' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 901 | 2023-08-06 | Homiliae | `6 » » Sancta Missa in Die Mundiali Iuvenum (apud Hortos Tagi, Olisipone) . . . . . . . . . . . . . . . . . . . 901` | — | the extracted head of the entry 'Sancta Missa in Die Mundiali Iuvenum (apud Hortos Tagi, Olis' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 907 | 2023-08-06 | Allocutiones | `» » » Occursus cum Voluntariis Diei Mundialis Iuvenum (apud Am- bulacrum maritimum, in loco v.d. Algés) . . . . . . . 907` | — | the extracted head of the entry 'Occursus cum Voluntariis Diei Mundialis Iuvenum (apud Ambula' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 1116 | 2023-09-03 | Allocutiones | `3 Sep. 2023 Occursus Oecumenicus et Interreligiosus (in theatro Hun, Ulanbatoriae). . . . . . . . . . . . . . . . . . 1116` | — | the extracted head of the entry 'Occursus Oecumenicus et Interreligiosus (in theatro Hun, Ula' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 1121 | 2023-09-03 | Homiliae | `3 Sep. » Sancta Missa (in campo institutionis athleticae v.d. Steppe Arena, Ulanbatoriae) . . . . . . . . . . . . . . . 1121` | — | the extracted head of the entry 'Sancta Missa (in campo institutionis athleticae v.d' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 1130 | 2023-09-22 | Homiliae | `22 » » Prex Mariana cum Clericis dioecesanis (in basilica BMV Do - minae Nostrae a Custodia, Massiliae) . . . . . . . . 1130` | — | the extracted head of the entry 'Prex Mariana cum Clericis dioecesanis (in basilica BMV Domin' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 115 (2023) 1147 | 2023-09-23 | Homiliae | `23 » » Sancta Missa (in campo institutionis athleticae v.d. Vélodro- me, Massiliae). . . . . . . . . . . . . . . . . . 1147` | — | the extracted head of the entry 'Sancta Missa (in campo institutionis athleticae v.d' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 30 | 2023-12-07 | Allocutiones | `7 » » Ad Membra Societatis « Opus Mariae » nuncupatae (v.d. Focolari) 30` | — | the extracted head of the entry 'Ad Membra Societatis « Opus Mariae » nuncupatae (v.d' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 573 | 2024-04-28 | Allocutiones | `28 » » In Occursu cum detentis (in Domo reclusionis pro Feminis, Venetiis, Insula Spinalonga) . . . . . . . . . . . . 573` | — | the extracted head of the entry 'In Occursu cum detentis (in Domo reclusionis pro Feminis, Ve' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 575 | 2024-04-28 | Allocutiones | `» » » In Occursu cum Artificibus (in Ecclesia S. Mariae Magdale - nae, Venetiis, Insula Spinalonga) . . . . . . . . . . 575` | — | the extracted head of the entry 'In Occursu cum Artificibus (in Ecclesia S. Mariae Magdalenae' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 577 | 2024-04-28 | Allocutiones | `» » » In Occursu cum Iuvenibus (in Foro ante Basilicam Sanctae Mariae a Salute, Venetiis) . . . . . . . . . . . . . 577` | — | the extracted head of the entry 'In Occursu cum Iuvenibus (in Foro ante Basilicam Sanctae Mar' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 707 | 2024-05-25 | Allocutiones | `» » » Occasione I Diei Mundialis Puerorum (in Stadio Olympiaco, Romae) . . . . . . . . . . . . . . . . . . . . 707` | — | the extracted head of the entry 'Occasione I Diei Mundialis Puerorum (in Stadio Olympiaco, Ro' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 750 | 2024-05-18 | Allocutiones | `» » » In Occursu cum Pueris et Adulescentulis (in Foro Sancti Zeno- nis, Veronae) . . . . . . . . . . . . . . . . . . 750` | — | the extracted head of the entry 'In Occursu cum Pueris et Adulescentulis (in Foro Sancti Zeno' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1142 | 2024-09-05 | Allocutiones | `» » » In Occursu cum iis qui ab operibus Caritatis adiuvantur (in sede Conferentiae Episcoporum Indonesiae, Iacartae) 1142` | — | the extracted head of the entry 'In Occursu cum iis qui ab operibus Caritatis adiuvantur (in ' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1261 | 2024-09-08 | Homiliae | `8 » » In Sancta Missa in Stadio Sir John Guise (Portu Moresbiensi, Papua Nova Guinea) . . . . . . . . . . . . . . . 1261` | — | the extracted head of the entry 'In Sancta Missa in Stadio Sir John Guise (Portu Moresbiensi,' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1264 | 2024-09-08 | Allocutiones | `8 » » In Occursu cum fidelibus dioecesis Uanimitanae (in planitia ante ecclesiam cathedralem Sanctae Crucis, Uanimi, Pa- pua Nova Guinea) . . . . . . . . . . . . . . . . 1264` | — | the extracted head of the entry 'In Occursu cum fidelibus dioecesis Uanimitanae (in planitia ' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1267 | 2024-09-09 | Allocutiones | `9 Sep. 2024 In Occursu cum Iuvenibus (in Stadio Sir John Guise , Portu Moresbiensi, Papua Nova Guinea) . . . . . . . . . 1267` | — | the extracted head of the entry 'In Occursu cum Iuvenibus (in Stadio Sir John Guise , Portu M' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1276 | 2024-09-10 | Allocutiones | `10 » » In Visitatione Puerorum inhabilium (in Schola Irmãs Alma , Dilii, Timoria Orientalis) . . . . . . . . . . . . . 1276` | — | the extracted head of the entry 'In Visitatione Puerorum inhabilium (in Schola Irmãs Alma , D' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1287 | 2024-09-11 | Allocutiones | `11 » » In Occursu cum Iuvenibus (in Sede Congressuum Centro de Convenções, Dilii, Timoria Orientalis) . . . . . . . . 1287` | — | the extracted head of the entry 'In Occursu cum Iuvenibus (in Sede Congressuum Centro de Conv' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1300 | 2024-09-13 | Allocutiones | `13 » » In Occursu Interreligioso cum Iuvenibus (in Collegio Catholic Junior College, Singapurae) . . . . . . . . . . . . 1300` | — | the extracted head of the entry 'In Occursu Interreligioso cum Iuvenibus (in Collegio Catholi' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1307 | 2024-09-26 | Allocutiones | `» » » In Occursu cum Communitate catholica (in templo cathedrali Dominae Nostrae, Luxemburgi) . . . . . . . . . . 1307` | — | the extracted head of the entry 'In Occursu cum Communitate catholica (in templo cathedrali D' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1311 | 2024-09-27 | Allocutiones | `27 » » In Occursu cum Auctoritatibus, Societate Civili (in Castello v.d Laeken, Bruxellis) . . . . . . . . . . . . . . 1311` | — | the extracted head of the entry 'In Occursu cum Auctoritatibus, Societate Civili (in Castello' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1315 | 2024-09-27 | Allocutiones | `» » » In Occursu cum Magistris Universitariis (« Promotiezaal » in Universitate Catholica Lovaniensi) . . . . . . . . . 1315` | — | the extracted head of the entry 'In Occursu cum Magistris Universitariis (« Promotiezaal » in' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1319 | 2024-09-28 | Allocutiones | `28 » » In Occursu in paroecia Sancti Aegidii (in ecclesia Sancti Aegi- dii, Bruxellis) . . . . . . . . . . . . . . . . . . 1319` | — | the extracted head of the entry 'In Occursu in paroecia Sancti Aegidii (in ecclesia Sancti Ae' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1325 | 2024-09-28 | Allocutiones | `» » » In Occursu cum Alumnis Universitariis (in Universitate Ca - tholica Lovaniensi) . . . . . . . . . . . . . . . 1325` | — | the extracted head of the entry 'In Occursu cum Alumnis Universitariis (in Universitate Catho' carries a character the index does not print; needs a curated reading, never a guess |
-| AAS 116 (2024) 1444 | 2024-10-06 | Homiliae | `6 » » In Prece sacratissimi Rosarii pro Pace invocanda (in Papali Basilica S. Mariae Maioris) . . . . . . . . . . . . 1444` | — | the extracted head of the entry 'In Prece sacratissimi Rosarii pro Pace invocanda (in Papali ' carries a character the index does not print; needs a curated reading, never a guess |
 
 #### page-shared (59)
 
@@ -750,9 +672,9 @@ A report filter, not a rule: an entry of the five address categories is listed u
 
 ## 5. Ordinals (ruling 3)
 
-Same-day groups of the five address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 758 groups, 1717 entries, the largest of 18. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1523 are created and 194 held (0 of them `possible-identity` by the in-run guard). Of the groups, 652 are created whole, 31 held whole, and 75 created in part. Page-ordered ordinals number the members of a stem that are created.
+Same-day groups of the five address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 758 groups, 1718 entries, the largest of 18. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1587 are created and 131 held (0 of them `possible-identity` by the in-run guard). Of the groups, 694 are created whole, 21 held whole, and 43 created in part. Page-ordered ordinals number the members of a stem that are created.
 
-Provisional stems (genre and date) with more than one record and at least one new: 553. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
+Provisional stems (genre and date) with more than one record and at least one new: 581. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
 
 | Stem | Records | Id | Reference | Title |
 |---|---:|---|---|---|
@@ -778,6 +700,10 @@ Provisional stems (genre and date) with more than one record and at least one ne
 |  |  | `mag:franciscus-i/discourse-address-2018-01-19-2` | AAS 110 (2018) 304 | Summus Pontifex convenit populos apud « Institutum Georgii Basadre » in Portu Maldonado |
 |  |  | `mag:franciscus-i/discourse-address-2018-01-19-3` | AAS 110 (2018) 308 | Summus Pontifex invisit Institutum Horti Parvi Principis in Portu Maldonado |
 |  |  | `mag:franciscus-i/discourse-address-2018-01-19-4` | AAS 110 (2018) 311 | Summus Pontifex salutat Auctoritates, cum Societate Civili et cum Corpore Legatorum in Palatio Gubernationis Limae |
+| `mag:franciscus-i/discourse-address-2024-05-18` | 4 | `mag:franciscus-i/discourse-address-2024-05-18-1` | AAS 116 (2024) 744 | In Occursu. cum Sacerdotibus necnon Viribus et Mulieribus Consecratis (in Basilica S. Zenonis, Veronae) |
+|  |  | `mag:franciscus-i/discourse-address-2024-05-18-2` | AAS 116 (2024) 750 | In Occursu cum Pueris et Adulescentulis (in Foro Sancti Zenonis, Veronae) |
+|  |  | `mag:franciscus-i/discourse-address-2024-05-18-3` | AAS 116 (2024) 753 | In Occursu « Arena Pacis – Iustitia et Pax se osculabuntur » (in Arena Veronae) |
+|  |  | `mag:franciscus-i/discourse-address-2024-05-18-4` | AAS 116 (2024) 766 | In Occursu cum Custodibus paenitentiariis publicae securitatis, cum detentis et Voluntariis (apud Domum detentionis in municipio v.d. Montorio, Veronae) |
 | `mag:ioannes-paulus-ii/discourse-address-1987-05-15` | 4 | `mag:ioannes-paulus-ii/discourse-address-1987-05-15-1` | AAS 79 (1987) 1464 | Ad Aethiopiae episcopos |
 |  |  | `mag:ioannes-paulus-ii/discourse-address-1987-05-15-2` | AAS 79 (1987) 1469 | Quibusdam sodalibus consociationis a Spirito Sancto |
 |  |  | `mag:ioannes-paulus-ii/discourse-address-1987-05-15-3` | AAS 79 (1987) 1472 | Ad Madagascariae episcopos |
@@ -822,9 +748,6 @@ Provisional stems (genre and date) with more than one record and at least one ne
 | `mag:franciscus-i/discourse-address-2016-06-02` | 3 | `mag:franciscus-i/discourse-address-2016-06-02-1` | AAS 108 (2016) 646 | Ad presbyteros et sacerdotii candidatos occasione primae meditationis exercitationis spiritalis apud Basilicam Lateranensem, Romae |
 |  |  | `mag:franciscus-i/discourse-address-2016-06-02-2` | AAS 108 (2016) 657 | Ad presbyteros et sacerdotii candidatos occasione secundae meditationis exercitationis spiritalis apud Basilicam Liberianam, Romae |
 |  |  | `mag:franciscus-i/discourse-address-2016-06-02-3` | AAS 108 (2016) 668 | Ad presbyteros et sacerdotii candidatos occasione tertiae meditationis exercitationis spiritalis apud Basilicam Sancti Pauli extramuros, Romae |
-| `mag:franciscus-i/discourse-address-2016-06-16` | 3 | `mag:franciscus-i/discourse-address-2016-06-16-1` | AAS 108 (2016) 745 | Ad participantes Conventum Congressionis Operum Auxilii pro Ecclesiis Orientalibus |
-|  |  | `mag:franciscus-i/discourse-address-2016-06-16-2` | AAS 108 (2016) 747 | Ad participantes Iubilaeum artificum itinerantium |
-|  |  | `mag:franciscus-i/discourse-address-2016-06-16-3` | AAS 108 (2016) 749 | Ecclesiali Conventu Dioecesis Romae apud Basilicam Lateranensem ineunte |
 
 ### 5.1 Existing records whose id the new records move (0)
 
@@ -1503,40 +1426,40 @@ No entry of *Allocutiones*, *Homiliae*, *Sermones* shares the pope and the date:
 
 ## 9. A sample of 30 provisional ids
 
-Every 191th of the 5740 new provisional records, by id, from the first.
+Every 193th of the 5819 new provisional records, by id, from the first.
 
 | Id | Reference | Index line |
 |---|---|---|
-| `mag:benedictus-xv/discourse-address-1920-12-16` | AAS 12 (1920) 588 | `Optio ad Ecclesiam suburbicariam Tusculanam . . 588` |
-| `mag:benedictus-xvi/discourse-address-2009-02-12` | AAS 101 (2009) 166 | `» » 12 Ad Conferentias eorum qui praesunt Maximis Consiliis Hebraeo Americanis ............. 166` |
-| `mag:benedictus-xvi/discourse-address-2012-11-15` | AAS 104 (2012) 1019 | `» » 15 Occasione Plenariae Sessionis Pontificii Consilii ad Unitatem Christianorum Fovendam . . . . . . . . . . . . . 1019` |
-| `mag:benedictus-xvi/homily-2010-04-16` | AAS 102 (2010) 276 | `» » 16 Ad participes Pontificiae Commissionis Biblicae .... 276` |
-| `mag:franciscus-i/discourse-address-2014-06-21` | AAS 106 (2014) 548 | `» » 21 Occasione Pastoralis Visitationis ad Cassanensem Dioecesim, dum presbyteros apud Cathedralem ecclesiam convenit 548` |
-| `mag:franciscus-i/discourse-address-2016-09-22` | AAS 108 (2016) 1114 | `» » 22 Audientia concessa Consilio Nationali Ordinis Diurnariorum Italiae . . . . . . . . . . . . . . . . . . . . . 1114` |
-| `mag:franciscus-i/discourse-address-2018-09-27` | AAS 110 (2018) 1439 | `27 » » Ad participantes curriculum formationis de Matrimonio et Familia a Tribunali Rotae Romanae provectum . . . . 1439` |
-| `mag:franciscus-i/discourse-address-2021-12-18` | AAS 114 (2022) 27 | `18 » » Ad delegationem Iuvenum Actionis Catholicae Italiae . . . 27` |
-| `mag:franciscus-i/discourse-address-2024-05-02-2` | AAS 116 (2024) 572 | `» » » Mandatum ad Curiones participes Occursus Internationalis, cui argumentum « Curiones pro Synodo » . . . . . . . 572` |
-| `mag:franciscus-i/homily-2016-06-03` | AAS 108 (2016) 616 | `» Iun. 3 Occasione Iubilaei presbyterorum et sacerdotii candidatorum 616` |
-| `mag:franciscus-i/homily-2021-05-16` | AAS 113 (2021) 567 | `16 Maii » In Sancta Missa pro communitate fidelium de Myanmar in Urbe degentium. . . . . . . . . . . . . . . . . 567` |
-| `mag:ioannes-paulus-ii/discourse-address-1979-11-26` | AAS 71 (1979) 1522 | `» » 26 Ad victores xxn Certaminis Vaticani 1522` |
-| `mag:ioannes-paulus-ii/discourse-address-1982-06-17` | AAS 74 (1982) 854 | `» » 17 Ad Exc.mum Virum Enoch Kwayeb, Rei publicae Cammaru- niensis apud Sanctam Sedem constitutum Legatum, crediti sibi muneris testes Litteras Summo Pontifici tradentem . . 854` |
-| `mag:ioannes-paulus-ii/discourse-address-1984-08-12` | AAS 77 (1985) 467 | `1984 Aug. 12 Fani, in Italia, ad Christifideles congregatos habita .... 467` |
-| `mag:ioannes-paulus-ii/discourse-address-1986-06-21-3` | AAS 79 (1987) 34 | `» » » Romae, in novis aedibus consociationis « Centro Italiano di Solidarietà » 34` |
-| `mag:ioannes-paulus-ii/discourse-address-1988-05-02` | AAS 80 (1988) 689 | `» » 2 In Consistorio secreto habita 689` |
-| `mag:ioannes-paulus-ii/discourse-address-1990-02-26` | AAS 82 (1990) 952 | `» » 26 Ad Romanae provinciae administratores 952` |
-| `mag:ioannes-paulus-ii/discourse-address-1993-04-17` | AAS 86 (1994) 151 | `» » 17 Ad episcopos Madagascariae limina Apostolorum visitantes . . 151` |
-| `mag:ioannes-paulus-ii/discourse-address-1997-06-14` | AAS 90 (1998) 414 | `» Iun. 14 Ad Namibiae episcopos habita 414` |
-| `mag:ioannes-paulus-ii/discourse-address-2001-05-17` | AAS 93 (2001) 609 | `» » 17 Ad Italiae episcopos 609` |
-| `mag:ioannes-paulus-ii/homily-1979-04-29` | AAS 71 (1979) 583 | `» » 29 In Basilica Vaticana habita, die beatificationis Iacobi Deside­ rati Laval et Francisci Coli 583` |
-| `mag:ioannes-paulus-ii/homily-1992-11-20-2` | AAS 85 (1993) 903 | `» » » Ad eos qui plenario coetui Congregationis pro Institutis vitae consecratae et Societatibus vitae apostolicae interfuerunt . 903` |
-| `mag:ioannes-xxiii/discourse-address-1961-02-19` | AAS 53 (1961) 159 | `» 19 Sodalibus Societatis Sancti Pauli, quadragesimo exeunte anno ab eadem constituta Societate et a piissimo Andreae Caroli S. E. E. Cardinalis Ferrari obitu 159` |
-| `mag:paulus-vi/discourse-address-1965-01-11` | AAS 57 (1965) 233 | `» 11 Ad Praelatos Auditores, Officiales et Advocatos Tribunalis Sacrae Romanae Rotae, novo litibus iudicandis ineunte anno . . . 233` |
-| `mag:paulus-vi/discourse-address-1967-05-12-2` | AAS 59 (1967) 617 | `» » » Cardiologis paediatris Romae quintum internationalem Conventum habentibus 617` |
-| `mag:paulus-vi/discourse-address-1970-05-09` | AAS 62 (1970) 439 | `» » 9 In Aede Sixtina habita, ad Sanctitatem Suam Vasken I, Catholicos de Etchmindzine, Patriarcham Supremum Armeniorum, quem comiter Beatissimus Pater excepit, pias cum eo fundens preces 439` |
-| `mag:paulus-vi/discourse-address-1974-03-14` | AAS 66 (1974) 235 | `» » 14 Membris Pontificiae Commissionis Biblicae Romae plenarium coetum habentibus 235` |
-| `mag:paulus-vi/discourse-address-1977-02-17-2` | AAS 69 (1977) 342 | `» » 17 Ad provinciae eccles. Compostellanae, in Hispania, sacros Praesules 342` |
-| `mag:pius-xii/discourse-address-1941-04-20` | AAS 33 (1941) 155 | `» : Apr. 20 Ad laborantes in Actione Catholica ex Studiorum Ita­ liae Universitatibus Romae coadunatos 155` |
-| `mag:pius-xii/discourse-address-1953-03-19` | AAS 45 (1953) 230 | `» » 19 Docentibus atque Alumnis popularium scholarum ob Conven­ tum de adultorum institutione ex Italia Romae coadunatis 230` |
+| `mag:benedictus-xvi/discourse-address-2005-04-20` | AAS 97 (2005) 694 | `2005 Apr. 20 Sermo ad S.R.E. Cardinales ad universumque orbem catho- licum................... 694` |
+| `mag:benedictus-xvi/discourse-address-2009-02-20-2` | AAS 101 (2009) 175 | `» » » Ad Plenariam Sessionem Pontificiae Commissionis pro America Latina ............... 175` |
+| `mag:benedictus-xvi/discourse-address-2012-12-03-1` | AAS 104 (2012) 1033 | `» » 3 Ad XXVII Plenariam Sessionem Pontificii Consilli de Iustitia et Pace . . . . . . . . . . . . . . . . . . . . 1033` |
+| `mag:benedictus-xvi/homily-2010-06-05` | AAS 102 (2010) 369 | `» » 5 Iter Apostolicum in Cyprum:In eucharistica celebratione cum presbyteris, diaconis, viris mulieribusque conse- cratis, catechistis necnon membris motuum ecclesia- lium catholicorum Cypri ........... 369` |
+| `mag:franciscus-i/discourse-address-2014-08-16-1` | AAS 106 (2014) 707 | `» » 16 Ad communitates religiosas Coreanas apud Institutoriam Se- dem School of Love in loco vulgo Kkottongnae conventas 707` |
+| `mag:franciscus-i/discourse-address-2016-10-05-1` | AAS 108 (2016) 1120 | `» » » Occasione audientiae ad participantes primum mundialem conventum “Sport e Fede” . . . . . . . . . . . . 1120` |
+| `mag:franciscus-i/discourse-address-2018-10-23` | AAS 110 (2018) 1553 | `23 » » « Sapientia temporis » – Occursus iuvenum et senum cum Sancto Patre Francisco . . . . . . . . . . . . . . 1553` |
+| `mag:franciscus-i/discourse-address-2021-12-04-3` | AAS 114 (2022) 91 | `» » » Occursus cum Episcopis, Sacerdotibus, Viris et Mulieribus re- ligiosis, Seminarii Tironibus et Catechistis (in Cathedra- le Sancti Dionysii, Athenis) . . . . . . . . . . . . 91` |
+| `mag:franciscus-i/discourse-address-2024-01-13` | AAS 116 (2024) 230 | `13 » » Ad Consociationem Athleticam « Athletica Vaticana » . . . . 230` |
+| `mag:franciscus-i/homily-2015-07-11` | AAS 107 (2015) 760 | `» » 11 Dum Summus Pontifex apud Mariale Sanctuarium in urbe vulgo Caacupé (in Paraguaia) Eucharistiam celebrat . 760` |
+| `mag:franciscus-i/homily-2019-12-12` | AAS 112 (2020) 9 | `12 Dec. 2019 Occasione celebrationis liturgicae Beatae Mariae Virginis de Guadalupe . . . . . . . . . . . . . . . . . . . 9` |
+| `mag:ioannes-paulus-ii/discourse-address-1979-01-13` | AAS 71 (1979) 359 | `» » 13 Ad diurnarios Europae scriptores, inito «Anno Internationali Pueri » 359` |
+| `mag:ioannes-paulus-ii/discourse-address-1981-12-19` | AAS 74 (1982) 287 | `» » 19 Ad Exc.mum Virum Carolum Dobal Marquez, Dominicianae Rei publicae apud Sanctam Sedem constitutum Legatum, crediti sibi muneris testes Litteras Summo Pontifici tra­ dentem 287` |
+| `mag:ioannes-paulus-ii/discourse-address-1983-12-03-2` | AAS 76 (1984) 456 | `» » » Ad quosdam episcopos e Civitatibus Foederatis Americae Septem­ trionalis occasione oblata « ad Limina » visitationis coram admissos 456` |
+| `mag:ioannes-paulus-ii/discourse-address-1986-03-21-2` | AAS 78 (1986) 1081 | `» » » Ad quosdam Polonos iurisperitos 1081` |
+| `mag:ioannes-paulus-ii/discourse-address-1988-01-11` | AAS 80 (1988) 1143 | `» » 11 Ad Nederlandiae episcopos 1143` |
+| `mag:ioannes-paulus-ii/discourse-address-1989-10-21` | AAS 82 (1990) 356 | `» » 21 Ad Paraquariae episcopos 356` |
+| `mag:ioannes-paulus-ii/discourse-address-1991-09-30` | AAS 84 (1992) 848 | `» » 30 Ad exc.mum virum Rolandum Hugonem van Limburg Stimm, Nederlandiae Legatum 848` |
+| `mag:ioannes-paulus-ii/discourse-address-1996-07-05` | AAS 89 (1997) 97 | `» » 5 Ad episcopos Birmaniae coram admissos 97` |
+| `mag:ioannes-paulus-ii/discourse-address-2000-11-03` | AAS 93 (2001) 163 | `» » 3 Ad sodales Consilii Europae 163` |
+| `mag:ioannes-paulus-ii/discourse-address-2004-04-29` | AAS 96 (2004) 656 | `» » 29 Ad episcopos quosdam ex America Septentrionali .... 656` |
+| `mag:ioannes-paulus-ii/homily-1992-04-30-3` | AAS 85 (1993) 490 | `» » » In vetusto et perinsigni olim patriarchali templo Dei Genetrici dicato quod nunc Basilica Aquileiae cognominatur ad Chri­ stifideles ibi congregatos habita 490` |
+| `mag:ioannes-xxiii/discourse-address-1960-04-02` | AAS 52 (1960) 349 | `» Apr. 2 Iis qui interfuerunt Conventui Neapoli habito a Societate v. « Association Internationale de la Presse Sportive »... 349` |
+| `mag:paulus-vi/discourse-address-1964-07-21` | AAS 56 (1964) 689 | `» » 21 Ad Excellentissimum Virum Marcum Agajyellew, ab Aethiopiae Imperatore ad Apostolicam Sedem missum liberis cum man­ datis Legatum, qui Summo Pontifici Litteras sui muneris fidem facientes tradidit 689` |
+| `mag:paulus-vi/discourse-address-1967-01-25` | AAS 59 (1967) 147 | `» » 25 Habita in Aula Sixtina sedecim diaconis e Pont. Collegio « Beda », quibus Beatissimus Pater sacrum presbyteratus ordinem contulit 147` |
+| `mag:paulus-vi/discourse-address-1969-12-25` | AAS 62 (1970) 48 | `» » 25 In Aede Sixtina habita ad Excellentissimus Viros e Legato­ rum Coetu apud Sedem Apostolicam, qui nocte Nativi­ tatis Domini nostri Iesu Christi Sacro interfuerunt a Beatissimo Patre peracto 48` |
+| `mag:paulus-vi/discourse-address-1973-10-25` | AAS 65 (1973) 598 | `» » 25 Sodalibus e Congregatione Missionariorum Filiorum Immaculati Cordis Beatae Mariae Virginis, qui generali Coetui religiosae suae communitatis interfuerunt 598` |
+| `mag:paulus-vi/discourse-address-1976-12-09` | AAS 68 (1976) 733 | `» » 9 Ad Exc.mum Virum Sunarso Wongsonegoro, Indonesianae Rei­ publicae apud Sedem Apostolicam Legatum 733` |
+| `mag:pius-xi/homily-1935-05-19` | AAS 27 (1935) 202 | `1935 Maii 19 Beatorum martyrum Ioannis S. B. E. Card. Fisheri, Epi­ scopi Roffensis, ac Thomae Mori, Magni Angliae Can­ cellarii 202` |
+| `mag:pius-xii/discourse-address-1952-05-19` | AAS 44 (1952) 473 | `t) Maii 19 Ad christifideles qui Romae convenerant ad beatificationem Vene­ rabilis Servae Dei Raphaëlae Mariae a Sacro Corde Iesu . . . 473` |
 
 ## 10. The Lenten addresses under *Hortationes*
 

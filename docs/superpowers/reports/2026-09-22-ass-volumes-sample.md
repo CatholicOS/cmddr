@@ -157,9 +157,9 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    volume of 672–810 pages yields between 3 entries here (ASS 1, all three read by hand) and 44 (ASS 41). For the era as a whole the registry holds
    496 shelf documents dated 1865–1908 and **300 of them now carry a reference** (§7), of which **65** are these five
    volumes' yield, phase 2c-ii-b's five of Pius X carrying the rest. That is the number 2c-ii moves, with 0 volumes left.
-13. **The allocutions were the one category the sample could not decide, and the homilies and addresses spec decided it.** Since
-   that spec (the owner's rulings of 2026-12-26) the registry creates them from the *Acta* (`Allocutiones` is `createOnly`, categories.ts),
-   so the join reads the sample's 8: 1 matched (ASS 1 p. 193 to `mag:pius-ix/multiplices-inter-1865`, by a curated override, the owner's ruling E), 1 created (`mag:pius-x/ringraziamo-vivamente-1908`, ASS 41 p. 130)
+13. **The allocutions were the one category the sample could not decide, and the homilies and addresses spec decided it.** The
+   homilies and addresses spec brought them into scope (§7.1): the registry creates them from the *Acta* (`Allocutiones` is `createOnly`,
+   categories.ts), so the join reads the sample's 8: 1 matched (ASS 1 p. 193 to `mag:pius-ix/multiplices-inter-1865`, by a curated override, one of the three the owner's ruling E joined), 1 created (`mag:pius-x/ringraziamo-vivamente-1908`, ASS 41 p. 130)
    and 6 held (6 `unresolvable-date`): 6 of the 8 carry no date the scanner could
    read (`????-??-??`), the ASS printing an allocution under its consistorial heading with the date in the heading, not in a dateline.
    1 entry is skipped as a category the registry does not harvest (§3.4): the chirograph of ASS 33 p. 714.
@@ -732,4 +732,4 @@ By genre: apostolic-letter 19, discourse-address 1, letter 3.
 
 ## 7. Corpus
 
-Documents: 15233; with an ASS reference: 480 (303 shelf records, the rest ASS-born; 65 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 300.
+Documents: 15313; with an ASS reference: 480 (303 shelf records, the rest ASS-born; 65 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 300.

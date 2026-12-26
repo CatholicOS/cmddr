@@ -492,7 +492,7 @@ ERAS['1959-1977'] = {
     `   heading *Sollemnis professio fidei*, against the other motu proprio of the day), *Populorum progressio* and *Sacrae laudis*`,
     `   (§1.2).`,
     `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
-    `   duplicate guard and ${c.otherRulesText}. ${c.createdAddresses.length ? 'The homilies and allocutions aside (below), the' : 'The'} creations fall where the shelves stop: of the constitutions and apostolic`,
+    `   duplicate guard and ${c.otherRulesText}. ${c.createdAddresses.length ? 'The entries of the address categories aside (below), the' : 'The'} creations fall where the shelves stop: of the constitutions and apostolic`,
     `   letters, ${quiet === 0 ? 'none' : quiet} from 1967–1970 and 1972, where Paul VI's shelves hold what the index prints, and`,
     `   ${Math.min(...late)}–${Math.max(...late)} a year from 1973, where vatican.va's apost_constitutions`,
     `   shelf carries no act of 1973, 1974 or 1976 and two of 1975 against the 40, 15, 2, 18 and 34 the index prints, and its`,
@@ -647,7 +647,7 @@ ERAS['1979-2014'] = {
     `   uniquely and none doubly -- the description-to-title rule phase 2b-ii-b declined for the *Urbis* titles, left here to the owner`,
     `   with the count.`,
     `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
-    `   duplicate guard and ${c.otherRulesText}. ${c.createdAddresses.length ? 'The homilies and allocutions aside (below), the' : 'The'} creations fall where the shelves stop or`,
+    `   duplicate guard and ${c.otherRulesText}. ${c.createdAddresses.length ? 'The entries of the address categories aside (below), the' : 'The'} creations fall where the shelves stop or`,
     `   never reached: John Paul II's constitutions of 1982–1983 and 1989 (AAS 75 and 81, eighteen and nine, where his`,
     `   apost_constitutions shelf is thin), ${c.createdIn('Litterae Decretales', 'rp:ioannes-paulus-ii')} of his canonisation decretals (*Litterae Decretales* are created for every pope, no shelf`,
     `   gating creation since #72 -- but the guard holds ${c.heldIn('Litterae Decretales', 'class-mismatch', 'rp:ioannes-paulus-ii')} of his as class mismatches, since vatican.va files the decretals on`,
@@ -1237,7 +1237,7 @@ ERAS['2003-2009'] = {
     later[1]! < later[0]!
       ? `   The rise is not monotonic -- 2007 falls back to ${later[1]}, its index the era's shortest at 63 harvested page lines -- but the direction is the one phase`
       : `   The direction is the one phase`,
-    `   2b-ii-c found on the far side of the same pontificate. ${c.createdAddresses.length ? 'The homilies and allocutions aside (finding 3), what' : 'What'} is created is ${2 * beatification > c.created - c.createdAddresses.length ? 'mostly' : 'in its largest part'} one genre: ${beatification} apostolic letters of the`,
+    `   2b-ii-c found on the far side of the same pontificate. ${c.createdAddresses.length ? 'The entries of the address categories aside (finding 3), what' : 'What'} is created is ${2 * beatification > c.created - c.createdAddresses.length ? 'mostly' : 'in its largest part'} one genre: ${beatification} apostolic letters of the`,
     `   \`Litterae Apostolicae\` beatification series, against ${c.byGenre.get('Constitutiones Apostolicae') ?? 0} constitutions, ${c.byGenre.get('Litterae Decretales') ?? 0} decretal letters, ${c.byGenre.get('Litterae Apostolicae Motu proprio datae') ?? 0} motu proprio`,
     `   and, since #72, ${c.byGenre.get('Epistulae') ?? 0} letters, ${c.byGenre.get('Epistulae Apostolicae') ? `${nOf(c.byGenre.get('Epistulae Apostolicae')!, '*Epistula Apostolica*', '*Epistulae Apostolicae*')}, ` : ''}${c.byGenre.get('Nuntii televisifici') ?? 0} messages and ${c.byGenre.get('Litterae Apostolicae sub plumbo datae') ?? 0} *sub plumbo* letter${c.byGenre.get('Litterae Apostolicae sub plumbo datae') === 1 ? '' : 's'} (§8).`,
     `3. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,

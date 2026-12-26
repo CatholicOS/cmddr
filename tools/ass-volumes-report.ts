@@ -384,9 +384,9 @@ if (allocutions.length === 0 && sampleAllocutions.length > 0) {
   // what became of them, not what could not be decided.
   const reasons = new Map<string, number>();
   for (const h of allocHeld) reasons.set(h.reason, (reasons.get(h.reason) ?? 0) + 1);
-  p(`13. **The allocutions were the one category the sample could not decide, and the homilies and addresses spec decided it.** Since`);
-  p(`   that spec (the owner's rulings of 2026-12-26) the registry creates them from the *Acta* (\`Allocutiones\` is \`createOnly\`, categories.ts),`);
-  p(`   so the join reads the sample's ${sampleAllocutions.length}: ${allocMatched.length} matched${allocMatched.length ? ` (${allocMatched.map((m) => `ASS ${m.entry.volume} p. ${m.entry.page} to \`${m.documentId}\`, by ${m.by === 'curated' ? 'a curated override, the owner\'s ruling E' : `the ${m.by} rule`}`).join('; ')})` : ''}, ${allocCreated.length} created${allocCreated.length ? ` (${allocCreated.map((c) => `\`${c.record.id}\`, ASS ${c.entry.volume} p. ${c.entry.page}`).join('; ')})` : ''}`);
+  p(`13. **The allocutions were the one category the sample could not decide, and the homilies and addresses spec decided it.** The`);
+  p(`   homilies and addresses spec brought them into scope (§7.1): the registry creates them from the *Acta* (\`Allocutiones\` is \`createOnly\`,`);
+  p(`   categories.ts), so the join reads the sample's ${sampleAllocutions.length}: ${allocMatched.length} matched${allocMatched.length ? ` (${allocMatched.map((m) => `ASS ${m.entry.volume} p. ${m.entry.page} to \`${m.documentId}\`, by ${m.by === 'curated' ? 'a curated override, one of the three the owner\'s ruling E joined' : `the ${m.by} rule`}`).join('; ')})` : ''}, ${allocCreated.length} created${allocCreated.length ? ` (${allocCreated.map((c) => `\`${c.record.id}\`, ASS ${c.entry.volume} p. ${c.entry.page}`).join('; ')})` : ''}`);
   p(`   and ${new Set(allocHeld.map((h) => h.entry)).size} held (${[...reasons].sort().map(([k, n]) => `${n} \`${k}\``).join(', ')}): ${sampleAllocutions.filter((e) => e.date.includes('?')).length} of the ${sampleAllocutions.length} carry no date the scanner could`);
   p(`   read (\`????-??-??\`), the ASS printing an allocution under its consistorial heading with the date in the heading, not in a dateline.`);
   p(`   ${nOf(skipped.length, 'entry is', 'entries are')} skipped as a category the registry does not harvest (§3.4): ${skipped.map((e) => `${e.category === 'CHIROGRAPHUM' ? 'the chirograph' : `\`${e.category}\``} of ASS ${e.volume} p. ${e.page}`).join(', ')}.`);

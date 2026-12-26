@@ -168,6 +168,17 @@ if (reproducedBy === null) {
   const diff = (ids: string[]) => { const s = new Set(ids); return `${ids.filter((id) => !bornSet.has(id)).slice(0, 10).join(', ') || 'none'} only in the run, ${bornIds.filter((id) => !s.has(id)).slice(0, 10).join(', ') || 'none'} only in data/`; };
   throw new Error(`neither run reproduces the committed Acta-born records (${bornIds.length} committed): the comparison run creates ${beforeIds.length} (${diff(beforeIds)}); the plain run creates ${nowIds.length} (${diff(nowIds)})`);
 }
+// After the harvest, the comparison run's records are still all committed, and the new records are
+// exactly the committed ones it does not create: the plain run adds, and moves or drops nothing.
+if (reproducedBy === 'plain') {
+  const bornSet = new Set(bornIds);
+  const beforeSet = new Set(beforeIds);
+  const missing = beforeIds.filter((id) => !bornSet.has(id));
+  if (missing.length) throw new Error(`the comparison run creates ${missing.length} records not committed: ${missing.slice(0, 10).join(', ')}`);
+  const added = bornIds.filter((id) => !beforeSet.has(id));
+  const freshIds = fresh.map((c) => c.record.id).sort();
+  if (!sameIds(added, freshIds)) throw new Error(`the committed records beyond the comparison run's (${added.length}) are not the plain run's new ones (${freshIds.length})`);
+}
 
 const nowFlagKeys = (fs: ActaFlag[]) => new Set(fs.map((f) => `${runKey(f.entry)}|${f.reason}`));
 const beforeFlags = nowFlagKeys(before.creation.flagged);
@@ -231,7 +242,7 @@ p();
 p(`- *Acta*-born records in the committed \`data/documents/\`: ${bornIds.length}. Created by the comparison run: ${beforeIds.length}; by the plain run: ${nowIds.length}.`);
 p(reproducedBy === 'comparison'
   ? '- **Reproduced by the comparison run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest stands as before the spec (the generator throws where neither run reproduces them).'
-  : '- **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned (the generator throws where neither run reproduces them).');
+  : '- **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned. Every id the comparison run creates is committed, and the committed ids it does not create are exactly the plain run\'s new records (the generator throws where neither run reproduces them, or where either of these fails).');
 p(`- Shelf records read: ${now.docs.length}. Pins: ${pins.length}.`);
 p();
 
