@@ -3144,10 +3144,13 @@ describe('the AAS reference (acta reference spec)', () => {
     // letter the volume heads `LITTERAE` and vatican.va files as the encyclical *Vi è ben noto*.
     // Task 9b adds four of the ASS, entries the creator held whose act the shelf holds under
     // another day (*Pastoralis officii*, *Constanti Hungarorum*) or another class (*Illud est*, and
-    // *Praestans fidei*, whose French text the volume prints first).
-    expect(Object.keys(ACTA_MATCH_OVERRIDES)).toHaveLength(19);
+    // *Praestans fidei*, whose French text the volume prints first). The owner's ruling E of
+    // 2026-12-26 (homilies and addresses spec §5.7) adds thirteen: three allocutions of the ASS
+    // (*Multiplices inter*, *Ubi primum*, *Auspicandae celebritatis sacrae*) and Francis's homily of
+    // the World Day for Consecrated Life on ten dates.
+    expect(Object.keys(ACTA_MATCH_OVERRIDES)).toHaveLength(32);
     expect(Object.keys(ACTA_MATCH_OVERRIDES).filter((k) => k.startsWith('ASS:')).sort())
-      .toEqual(['ASS:11:420', 'ASS:20:209', 'ASS:24:203', 'ASS:26:129', 'ASS:26:449', 'ASS:36:10', 'ASS:37:145', 'ASS:40:130', 'ASS:4:129', 'ASS:4:131', 'ASS:5:481', 'ASS:5:594', 'ASS:6:40', 'ASS:7:629']);
+      .toEqual(['ASS:10:577', 'ASS:11:420', 'ASS:1:193', 'ASS:20:209', 'ASS:24:203', 'ASS:26:129', 'ASS:26:449', 'ASS:32:321', 'ASS:36:10', 'ASS:37:145', 'ASS:40:130', 'ASS:4:129', 'ASS:4:131', 'ASS:5:481', 'ASS:5:594', 'ASS:6:40', 'ASS:7:629']);
     for (const [key, row] of Object.entries(ACTA_MATCH_OVERRIDES)) {
       const [series, volume, page] = key.split(':');
       expect(entries.some((e) => e.series === series && e.volume === Number(volume) && e.page === Number(page)), key).toBe(true);

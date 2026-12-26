@@ -1033,6 +1033,84 @@ export const ACTA_MATCH_OVERRIDES: Readonly<Record<string, MatchOverride>> = {
       + "fede' (`mag:paulus-vi/credo-del-popolo-di-dio-1968`, 1968-06-30, …/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html). "
       + 'The other motu proprio of the day, *Romanae dioecesis* (…/hf_p-vi_motu-proprio_19680630_romanae-dioecesis.html), is a different act.',
   },
+  // The owner's ruling E of 2026-12-26 (homilies and addresses spec §5.7): thirteen entries of the address
+  // categories joined to the shelf record the addresses report (§6) names beside them. The join runs no
+  // class rule for those categories, so each reached the creator unmatched and was held against the
+  // record. Three allocutions of the ASS, each read in the store, and Francis's homily of the World Day
+  // for Consecrated Life on ten dates -- not 2023, whose entry is a message (NUNTII, AAS 115 (2023) 199),
+  // and not the other addresses of 2 February 2018 and 2019. Declined by the same ruling, no row: the
+  // message of 1998 (AAS 90 (1998) 786) and ASS 2 (1867) 261 against *Non semel* (1848).
+  'ASS:1:193': {
+    documentId: 'mag:pius-ix/multiplices-inter-1865',
+    indexLine: "SANCTISSIMI DOMINI NOSTRI / PII / DIVINA PROVIDENTIA / PAPAE IX. / ALLOCVTIO / HABITA IN CONSISTORIO SECRETO / DIE XXV SEPTEMBRIS MDCCCLXV. / VENERABILES FRATRES / « Multiplices inter machinationes artesque, quibus Christiani / nominis hostes adoriri Ecclesiam Dei",
+    evidence: "ASS 1 (1865) 193, ass-01-1865.txt (the store text, read 2026-12-26; the curated reading ASS:1:193): l. 2 the running head 'EX ACTIS COMTOBIALIBE' (the OCR's reading of CONSISTORIALIBUS), ll. 6-10 'SANCTISSIMI DOMINI NOSTRI / PII / DIVINA PROVIDENTIA / PAPAE IX.', l. 12 'ALLOCVTIO', l. 14 'HABITA IN CONSISTORIO SECRETO', l. 17 'DIE XXV SEPTEMBRIS MDCCCLXV.', l. 21 the addressees 'VENERABILES FRATRES', ll. 22-23 the act's first words '« Multiplices inter machinationes artesque, quibus Christiani / nominis hostes adoriri Ecclesiam Dei' -- the allocution of the secret consistory of 25 September 1865 on the Masonic sects. "
+      + "WHAT AGREES: the pope, the day, the class and the incipit -- `mag:pius-ix/multiplices-inter-1865` is Pius IX's allocution (discourse-address) of 1865-09-25, incipit 'Multiplices inter' (…/pius-ix/it/documents/allocutio-multiplices-inter-25-septembris-1865.html), and the page opens with those words, addressed to the cardinals ('Venerabiles Fratres') in consistory. "
+      + "Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held (class-mismatch) beside this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'ASS:10:577': {
+    documentId: 'mag:leo-xiii/ubi-primum-1878',
+    indexLine: 'SANCTISSIMI DOMINI NOSTRI / LEONIS / DIVINA PROVIDENTIA / PAPAE XIII. / ALLOCUTIO / HABITA IN CONSISTORIO SECRETO DIE XXVIII MARTII 1878«',
+    evidence: "ASS 10 (1877) 577, ass-10-1877.txt (the store text, read 2026-12-26): l. 1 the page number '877' (the OCR's 8 for 5), ll. 2-6 'SANCTISSIMI DOMINI NOSTRI / LEONIS / DIVINA PROVIDENTIA / PAPAE XIII.', l. 8 'ALLOCUTIO', l. 10 'HABITA IN CONSISTORIO SECRETO DIE XXVIII MARTII 1878«', l. 14 the addressees 'Venerabiles Fratres,', ll. 16-17 the act's first words 'Ubi primum superiori mense, Vobis suffragia ferentibus, / ad suscipienda Ecclesiae universae gubernacula' -- Leo XIII's first consistorial allocution, 28 March 1878 (the volume is titled 1877 and runs into 1878). "
+      + "WHAT AGREES: the pope, the day, the class and the incipit -- `mag:leo-xiii/ubi-primum-1878` is Leo XIII's discourse-address of 1878-03-28 on the speeches shelf, incipit 'Ubi primum' (…/leo-xiii/it/speeches/documents/hf_l-xiii_speeches_18780328_ubi-primum.html), and the page opens with those words to the cardinals in consistory. "
+      + "Why a row: as ASS:1:193, the entry reached the creator unmatched and was held (class-mismatch) beside this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'ASS:32:321': {
+    documentId: 'mag:leo-xiii/auspicandae-celebritatis-sacrae-1899',
+    indexLine: 'ALLOCUTIO Sanctissimi Domini Nostri Leonis Papae XIII habita in Consistorio / diei 14 Decembris 1899.',
+    evidence: "ASS 32 (1899) 321, ass-32-1899.txt (the store text, read 2026-12-26): l. 1 the running head 'EX ACTIS CONSISTORIALIBUS', ll. 6-7 'ALLOCUTIO Sanctissimi Domini Nostri Leonis Papae XIII habita in Consistorio / diei 14 Decembris 1899.', l. 9 the addressees 'Venerabiles Fratres', ll. 10-11 the act's first words 'Auspicandae celebritatis sacrae, quam mense Maio per apo- / stolicas Litteras indixeramus, iam prope sumus in limine.' -- the allocution of the consistory of 14 December 1899 before the opening of the Holy Year. "
+      + "WHAT AGREES: the pope, the day, the class and the incipit -- `mag:leo-xiii/auspicandae-celebritatis-sacrae-1899` is Leo XIII's discourse-address of 1899-12-14 on the speeches shelf, incipit 'Auspicandae celebritatis sacrae' (…/leo-xiii/la/speeches/documents/hf_l-xiii_speeches_18991214_auspicandae.html), and the page opens with those three words to the cardinals in consistory. "
+      + "Why a row: as ASS:1:193, the entry reached the creator unmatched and was held (class-mismatch) beside this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:106:72': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2014',
+    indexLine: "» Febr. 2 In Die Vitae Consecratae Dicato . . . . . . . . . . . . 72",
+    evidence: "AAS 106 (2014) 72, aas-indice-2014.txt l. 222 under l. 209 'VII – HOMILIAE': the homily of the 18th World Day for Consecrated Life, 2014-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2014` is vatican.va's homily of that day (messages/consecrated_life, 2014-02-02, 'XVIII Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20140202_omelia-vita-consacrata.html), member 2014 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:107:152': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2015',
+    indexLine: "» Febr. 2 Occasione Diei Vitae Consecratae . . . . . . . . . 152",
+    evidence: "AAS 107 (2015) 152, aas-indice-2015.txt l. 340 under l. 320 'VIII – HOMILIAE': the homily of the 19th World Day for Consecrated Life, 2015-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2015` is vatican.va's homily of that day (messages/consecrated_life, 2015-02-02, 'XIX Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20150202_omelia-vita-consacrata.html), member 2015 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:108:113': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2016',
+    indexLine: "» Febr. 2 Occasione Diei Vitae Consecratae Dicati . . . . . . . . . 113",
+    evidence: "AAS 108 (2016) 113, aas-indice-2016.txt l. 336 under l. 312 'X – HOMILIAE': the homily of the 20th World Day for Consecrated Life, 2016-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2016` is vatican.va's homily of that day (messages/consecrated_life, 2016-02-02, 'XX Giornata Mondiale della Vita Consacrata - Giubileo Straordinario della Misericordia: Giubileo della Vita Consacrata e Chiusura dell’Anno della Vita Consacrata', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20160202_omelia-vita-consacrata.html), member 2016 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:109:125': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2017',
+    indexLine: "2 Feb. » In Praesentatione Domini et XXI Die Vitae Consacratae di - / cato. . . . . . . . . . . . . . . . . . . . . . 125",
+    evidence: "AAS 109 (2017) 125, aas-indice-2017.txt ll. 313-314 under l. 297 'VIII – HOMILIAE': the homily of the 21th World Day for Consecrated Life, 2017-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2017` is vatican.va's homily of that day (messages/consecrated_life, 2017-02-02, 'XXI Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20170202_omelia-vita-consacrata.html), member 2017 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:110:205': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2018',
+    indexLine: "2 Feb. » In Sancta Missa celebrata in Festo Praesentationis Domini et / XXII Die Mundiali Vitae Consecratae dicato . . . . . 205",
+    evidence: "AAS 110 (2018) 205, aas-indice-2018.txt ll. 340-341 under l. 316 'X – HOMILIAE': the homily of the 22th World Day for Consecrated Life, 2018-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2018` is vatican.va's homily of that day (messages/consecrated_life, 2018-02-02, 'XXII Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20180202_omelia-vita-consacrata.html), member 2018 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)). The index's other entry of 2 February 2018, under ALLOCUTIONES, is another act and is not joined: 'Ad participes Sessionis « De consideranda violentia in nomine religionis commissa »' (AAS 110 (2018) 241, aas-indice-2018.txt ll. 439-440).",
+  },
+  'AAS:111:279': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2019',
+    indexLine: "2 Feb. » In Missa occasione XXIII Diei Mundialis Vitae Consecratae 279",
+    evidence: "AAS 111 (2019) 279, aas-indice-2019.txt l. 488 under l. 470 'XII – HOMILIAE': the homily of the 23th World Day for Consecrated Life, 2019-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2019` is vatican.va's homily of that day (messages/consecrated_life, 2019-02-02, 'XXIII Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20190202_omelia-vita-consacrata.html), member 2019 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)). The index's other entries of 2 February 2019, under ALLOCUTIONES, are other acts and are not joined: 'Ad Coetum Legatorum Consilii Nationalis Principatus Monoecensis' (AAS 111 (2019) 286, aas-indice-2019.txt ll. 586-587) and 'Ad Sodales Consilii Directionis Motus Italici pro Vita' (AAS 111 (2019) 289, l. 588).",
+  },
+  'AAS:112:144': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2020',
+    indexLine: "1 Feb. » Occasione celebrationis in festo Praesentationis Domini et / XXIV Diei Mundialis Vitae Consecratae . . . . . . . 144",
+    evidence: "AAS 112 (2020) 144, aas-indice-2020.txt ll. 314-315 under l. 299 'XII – HOMILIAE': the homily of the 24th World Day for Consecrated Life, 2020-02-01. The record `mag:franciscus-i/world-day-for-consecrated-life-2020` is vatican.va's homily of that day (messages/consecrated_life, 2020-02-01, 'XXIV Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20200201_omelia-vitaconsacrata.html), member 2020 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:113:193': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2021',
+    indexLine: "2 Feb. » Occasione celebrationis in festo Praesentationis Domini et / XXV Diei Mundialis Vitae Consecratae . . . . . . . 193",
+    evidence: "AAS 113 (2021) 193, aas-indice-2021.txt ll. 333-334 under l. 318 'VIII – HOMILIAE': the homily of the 25th World Day for Consecrated Life, 2021-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2021` is vatican.va's homily of that day (messages/consecrated_life, 2021-02-02, 'XXV Giornata Mondiale della Vita Consacrata - Festa della presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20210202_omelia-vitaconsacrata.html), member 2021 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:114:227': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2022',
+    indexLine: "2 Feb. » In festo Praesentationis Domini et XXVI Die Mundiali Vitae / Consecratae . . . . . . . . . . . . . . . . . . 227",
+    evidence: "AAS 114 (2022) 227, aas-indice-2022.txt ll. 365-366 under l. 352 'IX – HOMILIAE': the homily of the 26th World Day for Consecrated Life, 2022-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2022` is vatican.va's homily of that day (messages/consecrated_life, 2022-02-02, 'XXVI Giornata Mondiale della Vita Consacrata - Festa della presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/20220202_omelia-vitaconsacrata.html), member 2022 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:116:207': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2024',
+    indexLine: "2 Feb. » In festo Praesentationis Domini et in XXVIII Die Mundiali / Vitae Consecratae . . . . . . . . . . . . . . . . 207",
+    evidence: "AAS 116 (2024) 207, aas-indice-2024.txt ll. 376-377 under l. 363 'XIII – HOMILIAE': the homily of the 28th World Day for Consecrated Life, 2024-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2024` is vatican.va's homily of that day (messages/consecrated_life, 2024-02-02, 'XXVIII Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/20240202_omelia-vita-consacrata.html), member 2024 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
 };
 
 /** The override key of an entry: the index's own reference, series, volume and first page. */
@@ -1175,6 +1253,98 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
       + "into the page number and the running header 'Index documentorum' (aas-10-1918.txt l. 270; the store text "
       + "~/development/sources/AAS/txt/aas-10-1918.txt reads the same line, 'Acta, vol. X, n. 12. - 5-12-918. 35 538 Index documentorum'). "
       + 'The parser read it as an Epistula dated 1918-05-12 at p. 35.',
+  },
+  // The owner's ruling C of 2026-12-26 (homilies and addresses spec §5.7): the entries of the address
+  // categories the addresses report (§4) lists as consistory acts (7) and press conferences (15) are
+  // held, each by its own row. Never created; the excerpt of 1932 and the undelivered address of 1958,
+  // listed beside them, are created.
+  '1920:585': {
+    indexLine: "1920 Dec. 16 Consistorium secretum. 585",
+    reason: "AAS 12 (1920) 585, aas-12-1920.txt l. 378: the secret consistory of 16 December 1920 itself, not an address. The addresses report (§4) lists it under *consistory* (`Consistorium`, `Provisio Ecclesiarum`, `Pallii`, `Camerariatus`), and the owner rules the consistory entries (7) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '1920:589': {
+    indexLine: "Provisio ecclesiarum 589",
+    reason: "AAS 12 (1920) 589, aas-12-1920.txt l. 382: the provision of churches made in the consistory of 16 December 1920, not an address. The addresses report (§4) lists it under *consistory* (`Consistorium`, `Provisio Ecclesiarum`, `Pallii`, `Camerariatus`), and the owner rules the consistory entries (7) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '1920:593': {
+    indexLine: "Sacri Pallii expostulatio et concessio 593",
+    reason: "AAS 12 (1920) 593, aas-12-1920.txt l. 383: the petition for the sacred pallium and its grant in the consistory of 16 December 1920, not an address. The addresses report (§4) lists it under *consistory* (`Consistorium`, `Provisio Ecclesiarum`, `Pallii`, `Camerariatus`), and the owner rules the consistory entries (7) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '1946:152': {
+    indexLine: "» » 25 Ad Legatos Nationum post Consistorium obsequii gra­ / tique animi sensus Beatissimo Patri exhibentes . .152",
+    reason: "AAS 38 (1946) 152, aas-38-1946.txt ll. 254-255 under l. 249 'VIII - ALLOCUTIONES': the envoys' homage to the Pope after the consistory of February 1946, as the index names it. The addresses report (§4) lists it under *consistory* (`Consistorium`, `Provisio Ecclesiarum`, `Pallii`, `Camerariatus`), and the owner rules the consistory entries (7) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2014:77': {
+    indexLine: "2014 Ian. 12 Dum R. P. Consistorium ad novos Cardinales creandos nuntiat 77",
+    reason: "AAS 106 (2014) 77, aas-indice-2014.txt l. 298 under l. 291 'VIII – ALLOCUTIONES': the announcement of the consistory for the creation of new cardinals, as the index names it. The addresses report (§4) lists it under *consistory* (`Consistorium`, `Provisio Ecclesiarum`, `Pallii`, `Camerariatus`), and the owner rules the consistory entries (7) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2014:173': {
+    indexLine: "» » 13 Dum Consistorium Ordinarium Publicum habetur ad XIX no- / vos Cardinales creandos . . . . . . . . . . . . . 173",
+    reason: "AAS 106 (2014) 173, aas-indice-2014.txt ll. 306-307 under l. 291 'VIII – ALLOCUTIONES': the ordinary public consistory for the creation of nineteen cardinals, as the index names it. The addresses report (§4) lists it under *consistory* (`Consistorium`, `Provisio Ecclesiarum`, `Pallii`, `Camerariatus`), and the owner rules the consistory entries (7) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2015:155': {
+    indexLine: "2015 Ian. 4 Summo Pontifice ad novos Cardinales faciendos Consistorium / nuntiante . . . . . . . . . . . . . . . . . . 155",
+    reason: "AAS 107 (2015) 155, aas-indice-2015.txt ll. 403-404 under l. 398 'X – ALLOCUTIONES': the announcement of the consistory for the creation of new cardinals, as the index names it. The addresses report (§4) lists it under *consistory* (`Consistorium`, `Provisio Ecclesiarum`, `Pallii`, `Camerariatus`), and the owner rules the consistory entries (7) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '1960:1014': {
+    indexLine: "» » 4 Catholicis ex Italia diurnariis scriptoribus, qui Coetui II inter­ / fuerunt a v. « Unione Cattolica della Stampa Italiana » Ro­ / mae habito 1014",
+    reason: "AAS 52 (1960) 1014, aas-52-1960.txt ll. 551-553 under l. 427 'XIII - ALLOCUTIONES': to the Catholic journalists of Italy. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '1963:675': {
+    indexLine: "» » » Diurnariis scriptoribus e variis nationibus, ab Augusto Pontifice / recens electo comiter admissis 675",
+    reason: "AAS 55 (1963) 675, aas-55-1963.txt ll. 647-648 under l. 636 'VI - ALLOCUTIONES': to journalists of many nations received by the newly elected Pope. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '1963:864': {
+    indexLine: ".» Oct. 1 Diurnariis scriptoribus publice missis, ut suos cives de rebus actis / in Oecumenica Synodo certiores faciant 864",
+    reason: "AAS 55 (1963) 864, aas-55-1963.txt ll. 699-700 under l. 636 'VI - ALLOCUTIONES': to journalists sent to report on the Council. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '1967:505': {
+    indexLine: "» » 6 Habita in Basilica Vaticana, permultis coram admissis moderato­ / ribus, peritis, scriptoribus, actoribus, scaenarum artificibus, / diurnariis, criticis, effectoribus, distributoribus, qui ludis scae- / nicis dant operam, vel arti cinematographicae atque radiote- / levisificae, ceterisque communicationis socialis instrumentis . 505",
+    reason: "AAS 59 (1967) 505, aas-59-1967.txt ll. 662-666 under l. 508 'ALLOCUTIONES': to those who work in film, radio, television and the press (`diurnariis`) in St Peter's. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2008:718': {
+    indexLine: "» » 12 Dialogus cum diurnariis habitus in aereo itinere ex urbe / Roma in urbem Lutetiam Parisiorum ...... 718",
+    reason: "AAS 100 (2008) 718, aas-indice-2008.txt ll. 450-451 under l. 381 'VIII – ALLOCUTIONES': the dialogue with journalists on the flight from Rome to Paris. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2009:297': {
+    indexLine: "» » 17 Colloquium cum diurnariis dum iter aereum Roma in / urbem Yaundensem suscipitur ......... 297",
+    reason: "AAS 101 (2009) 297, aas-indice-2009.txt ll. 432-433 under l. 404 'XI – ALLOCUTIONES': the conversation with journalists on the flight from Rome to Yaoundé. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2010:397': {
+    indexLine: "» » 10 Colloquium Summi Pontificis cum quibusdam presbyteris / dum celebratur Vigilia intercessionis occasione conven- / tus internationalis Presbyterorum Sacerdotali exeunte / Iubilaeo.................. 397",
+    reason: "AAS 102 (2010) 397, aas-indice-2010.txt ll. 396-399 under l. 341 'X – ALLOCUTIONES': the Pope's conversation (`colloquium`) with priests at the vigil closing the Year for Priests. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2010:625': {
+    indexLine: "» » 16 Itinere perdurante aerio in Regnum Unitum, Summi Pon- / tificis colloquium cum diurnariis ........ 625",
+    reason: "AAS 102 (2010) 625, aas-indice-2010.txt ll. 407-408 under l. 341 'X – ALLOCUTIONES': the conversation with journalists on the flight to the United Kingdom. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2010:635': {
+    indexLine: "» » » Iter Apostolicum Summi Pontificis in Regnum Unitum: / Londinii in Aula Vestmonasteriensi colloquium cum / primoribus Societatis Civilis; cum doctis viris culturae, / scientiis et operum conductioni deditis; cum Corpore / Legatorum et Religiosis Auctoritatibus ...... 635",
+    reason: "AAS 102 (2010) 635, aas-indice-2010.txt ll. 409-413 under l. 341 'X – ALLOCUTIONES': the London meeting (`colloquium`) in Westminster Hall with British society, the diplomatic corps and religious leaders. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2011:470': {
+    indexLine: "» Iun. 4 Colloquium cum diurnariis in aerio itinere in Croatiam . . 470",
+    reason: "AAS 103 (2011) 470, aas-indice-2011.txt l. 359 under l. 316 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Croatia. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2011:659': {
+    indexLine: "» » 22 Iter apostolicum in Germaniam - Colloquium Summi Pon- / tificis cum diurnariis, itinere perdurante aerio in / Germaniam ................ 659",
+    reason: "AAS 103 (2011) 659, aas-indice-2011.txt ll. 386-388 under l. 316 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Germany. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2012:338': {
+    indexLine: "» Mart. 23 Iter apostolicum in Mexicum et Cubam. Colloquium Beatissi - / mi Patris cum diurnariis dum iter aërium suscipit . . . 338",
+    reason: "AAS 104 (2012) 338, aas-indice-2012.txt ll. 329-330 under l. 305 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Mexico and Cuba. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2012:808': {
+    indexLine: "» » 14 Iter apostolicum in Libanum: Colloquium Beatissimi Patris / cum diurnariis dum iter aërium suscipit . . . . . . . 808",
+    reason: "AAS 104 (2012) 808, aas-indice-2012.txt ll. 354-355 under l. 305 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Lebanon. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2014:362': {
+    indexLine: "» » 31 Colloquium Beatissimi Patris Francisci cum aliquibus Belgicis / iuvenibus . . . . . . . . . . . . . . . . . . . 362",
+    reason: "AAS 106 (2014) 362, aas-indice-2014.txt ll. 320-321 under l. 291 'VIII – ALLOCUTIONES': the conversation (`colloquium`) of Pope Francis with young people from Belgium. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
+  },
+  '2015:189': {
+    indexLine: "» » » Oecumenicum colloquium religiosorum virorum et mulierum / constitutum Congregatione pro Institutis vitae conse - / cratae et Societatibus vitae apostolicae . . . . . . 189",
+    reason: "AAS 107 (2015) 189, aas-indice-2015.txt ll. 425-427 under l. 398 'X – ALLOCUTIONES': the ecumenical meeting (`colloquium`) of religious men and women convened by the Congregation for Institutes of Consecrated Life. The addresses report (§4) lists it under *press* (`Colloquium`, `diurnariis`), and the owner rules the press entries (15) of that list held by curated rows. Held, not created (owner, 2026-12-26 (spec §5.7 C)).",
   },
 };
 
