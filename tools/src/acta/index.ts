@@ -1692,7 +1692,12 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       // alone: elsewhere such a line moves the dates of acts created before the homilies and
       // addresses spec (the measurement of Task 4b's fix round), which a curated row settles.
       const wordless: DateLine | null = categoryForHeading(category)?.id === 'Itinera Apostolica' && WORDLESS_DATED_RE.test(line) ? readDateLine(line.replace(/\d{1,4}\s*$/, 'X'), prev, columnar, year) : null;
-      if (wordless?.date) prev = { ...wordless.date, wordless: line.replace(/\s+/g, ' ').trim() };
+      // A line that only repeats the date in force (AAS 76 (1984) `» » » 971`, all dittos, after the
+      // entry of 4 May at 967) changes nothing, and marks no ditto after it: the dittos keep the mark
+      // of the line that set the date.
+      const repeats = wordless?.date != null && prev !== null && prev.year === wordless.date.year
+        && prev.month === wordless.date.month && prev.day === wordless.date.day;
+      if (wordless?.date && !repeats) prev = { ...wordless.date, wordless: line.replace(/\s+/g, ' ').trim() };
       continue;
     } else {
       // A continuation; a repeated date at a page top is dropped from the text.

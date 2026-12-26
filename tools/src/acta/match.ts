@@ -264,6 +264,12 @@ export function correctedEntry(entry: ActaEntry, table: Readonly<Record<string, 
  * confirmation of its noted date. A row in the middle of the chain confirms the entries before it
  * too, since all inherit one blank; an entry of another chain is never reached. A chain row whose
  * entry is in no such chain, and two chain rows of one chain that give two years, are errors.
+ * A confirmed chain must not cross a year end: the row gives one year to the whole chain, so a
+ * chain whose acts run from December into January would date half of them a year wrong. No guard
+ * checks this in page order, because the chain of 1963:671 is interleaved: its acts run 641 (July),
+ * 645 (June) … 671 (June), so in page order its months decrease without a year end. In the
+ * index's own order the months of both chains (1963:89, 1963:671) never decrease (the deferred
+ * addresses' final review, 2026-12-26).
  */
 export function correctedEntries(entries: readonly ActaEntry[], table: Readonly<Record<string, IndexCorrection>> = ACTA_INDEX_CORRECTIONS): ActaEntry[] {
   const chainOf = (e: ActaEntry) => (e.date.startsWith('????') && e.dateNoteRef !== undefined

@@ -891,6 +891,8 @@ export function createFromActa(
       hold(entry, 'not-created-category', `${ADDRESSES_OFF_NOTE}: ${category.id} was not created from the Acta`, u.sameDate);
       continue;
     }
+    // An ACTA_CREATE_AS journeys line skips the journeys' checks, listed-twice among them: its row
+    // decides it (acta-create.test.ts, 'does not hold an ACTA_CREATE_AS journeys line as listed-twice').
     if (journey !== undefined && createAs === undefined) {
       // The same act listed under the journeys and under an address category, at one date and page
       // (ruling 4): the address category's entry is the act's, whatever becomes of it.

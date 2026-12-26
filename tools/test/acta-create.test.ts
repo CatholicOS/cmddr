@@ -1811,6 +1811,18 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     expect(r.held.map((h) => [h.entry.category, h.reason])).toEqual([['ALLOCUTIONES', 'curated']]);
   });
 
+  it('does not hold an ACTA_CREATE_AS journeys line as listed-twice: the row, not the address category, decides it (create.ts)', () => {
+    // AAS 98 (2006) 712, the Munich Vespers (ACTA_CREATE_AS '2006:712'), beside a synthetic *Homiliae* entry at its date and page.
+    const vespers = journey('Vesperarum celebratione in cathedrali templo Monacensi', { volume: 98, year: 2006, date: '2006-09-10', page: 712, pope: 'Benedictus XVI' });
+    const twin = entry({ volume: 98, year: 2006, date: '2006-09-10', page: 712, pope: 'Benedictus XVI', category: 'HOMILIAE', incipit: null, description: 'In Vesperis Monachii', raw: '» » 10 In Vesperis Monachii 712' });
+    const r = create([vespers, twin]);
+    // The row's entry reaches the page check, which holds both as page-shared; it is never held listed-twice.
+    expect(r.held.map((h) => [h.entry.category, h.reason])).toEqual([['ITINERA APOSTOLICA', 'page-shared'], ['HOMILIAE', 'page-shared']]);
+    // The same pair on a page no row names: the journeys line is held listed-twice, as the rule holds it.
+    const off = create([{ ...vespers, page: 713, raw: vespers.raw.replace('712', '713') }, { ...twin, page: 713, raw: twin.raw.replace('712', '713') }]);
+    expect(off.held.map((h) => [h.entry.category, h.reason])).toEqual([['ITINERA APOSTOLICA', 'listed-twice']]);
+  });
+
   it('reads no homily in *Sacrum … peragente*, which names the setting (owner, 2026-12-26: AAS 60 (1968) 636)', () => {
     expect(itineraClass(journey('Infirmis habita in paroeciali ecclesia S. Caeciliae, Beatissimo Patre Sacrum ibidem peragente'))).toEqual({ unread: 'no-act' });
   });
@@ -1848,6 +1860,7 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       '1994:265': 'homily', '1994:281': 'homily', '2006:712': 'homily',
     };
     expect(Object.fromEntries(Object.entries(ACTA_CREATE_AS).map(([k, r]) => [k, r.genre]))).toEqual(PINNED);
+    const created: (string | null)[] = [];
     for (const [key] of Object.entries(ACTA_CREATE_AS)) {
       const at = entries.filter((e) => keyOf(e) === key && (!(key in ACTA_CURATED_ENTRIES) || e.pageSource === 'curated'));
       expect(at, key).toHaveLength(1);
@@ -1855,8 +1868,11 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       expect(r.held.map((h) => h.reason), key).toEqual([]);
       expect(r.created.map((c) => [c.record.genre, c.record.acta?.page, c.record.date]), key)
         .toEqual([[PINNED[key], at[0]!.page, correctedEntry(at[0]!).date]]);
+      created.push(...r.created.map((c) => c.record.genre));
     }
-    expect(Object.values(PINNED).filter((g) => g === 'homily')).toHaveLength(44);
+    // Counted from the created records, not the literal: 44 homilies, 4 addresses.
+    expect(created.filter((g) => g === 'homily')).toHaveLength(44);
+    expect(created.filter((g) => g === 'discourse-address')).toHaveLength(4);
   });
 
   it('holds the journeys as before the spec under withoutAddresses, the comparison run', () => {

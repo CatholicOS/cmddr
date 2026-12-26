@@ -138,7 +138,7 @@ export function applyIndexSplits(
       ...(row.entry.category !== undefined ? { category: row.entry.category } : {}),
       date: row.entry.date, page: row.entry.page, raw: from > 0 ? lines.slice(from).join('\n') : e.raw, incipitCurated: true, pageSource: 'split',
     };
-    delete second.printedPage; delete second.dateNote; delete second.dateNoteRef; delete second.alsoPages;
+    delete second.printedPage; delete second.dateNote; delete second.dateNoteRef; delete second.alsoPages; delete second.dateFromWordless;
     e.description = e.description.slice(0, at).trim();
     if (row.firstPage !== undefined) e.page = row.firstPage;
     if (from > 0) e.raw = lines.slice(0, from).join('\n');

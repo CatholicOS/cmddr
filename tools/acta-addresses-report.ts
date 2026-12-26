@@ -295,12 +295,18 @@ const referenceCorrected = remapped.moved.filter((m) => actRef(m.from).page !== 
     if (expect instanceof RegExp && !expect.test(message)) throw new Error(`pending check self-test (${label}): threw for another reason: ${message}`);
   };
   const otherStem = /^pending check: the committed \S+ would be renumbered to another stem /;
+  /** The first record of the run the predicate accepts, or a named error: the self-test has no record of the shape it needs. */
+  const pick = (shape: string, pred: (r: PendingRecord) => boolean): PendingRecord => {
+    const r = runPending.find(pred);
+    if (r === undefined) throw new Error(`pending self-test: no record of shape ${shape} to test on`);
+    return r;
+  };
   const stateOf = (committed: PendingRecord[], redated?: ReadonlySet<string>) => pendingState(committed, runPending, redated)!;
   const dateOf = (r: PendingRecord) => r.act.split('|').slice(-2, -1)[0]!;
   // A record of the run, dated, whose id carries its date (a provisional stem), and another record to leave
   // uncommitted, so the state is pending (something to add).
-  const dated = runPending.find((r) => r.idStatus === 'provisional' && bareProvisionalId(r.id).endsWith(dateOf(r)))!;
-  const spare = runPending.find((r) => r !== dated && r.act !== dated.act)!;
+  const dated = pick('provisional, its id ending in its date', (r) => r.idStatus === 'provisional' && bareProvisionalId(r.id).endsWith(dateOf(r)));
+  const spare = pick('another act than the dated record', (r) => r !== dated && r.act !== dated.act);
   const less = runPending.filter((r) => r !== spare);
   // (a) A re-dated record (committed under the printed date, which the corrections change) is listed apart,
   // its new id on the stem of the new date; one that would land on another stem throws.
@@ -322,13 +328,15 @@ const referenceCorrected = remapped.moved.filter((m) => actRef(m.from).page !== 
     const pair = runPending.filter((r) => r.idStatus === 'provisional' && r !== spare);
     const byStem = new Map<string, PendingRecord[]>();
     for (const r of pair) byStem.set(bareProvisionalId(r.id), [...(byStem.get(bareProvisionalId(r.id)) ?? []), r]);
-    const [x, y] = [...byStem.values()].find((g) => g.length >= 2 && g[0]!.act !== g[1]!.act)!;
-    const swapped = less.map((r) => (r === x ? { ...r, id: y!.id } : r === y ? { ...r, id: x!.id } : r));
+    const group = [...byStem.values()].find((g) => g.length >= 2 && g[0]!.act !== g[1]!.act);
+    if (group === undefined) throw new Error('pending self-test: no record of shape two provisional records of one stem on two acts to test on');
+    const [x, y] = [group[0]!, group[1]!];
+    const swapped = less.map((r) => (r === x ? { ...r, id: y.id } : r === y ? { ...r, id: x.id } : r));
     const st = stateOf(swapped);
     const listed = new Map(st.renumbered.map((z) => [z.from, z.to.join()]));
-    if (listed.get(x!.id) !== y!.id || listed.get(y!.id) !== x!.id) throw new Error('pending check self-test (cross-act swap): the swapped ids are not listed as renumbered');
+    if (listed.get(x.id) !== y.id || listed.get(y.id) !== x.id) throw new Error('pending check self-test (cross-act swap): the swapped ids are not listed as renumbered');
   }
-  const prov = runPending.find((r) => r.idStatus === 'provisional')!;
+  const prov = pick('provisional', (r) => r.idStatus === 'provisional');
   // A harvest that wrote every record: nothing to add, so no pending state (the plain state's check then applies).
   throws('nothing added', runPending, runPending, 'null');
   // A committed provisional id on another stem than the run gives its act.
@@ -337,13 +345,14 @@ const referenceCorrected = remapped.moved.filter((m) => actRef(m.from).page !== 
   throws('duplicate', [...runPending, { ...prov, id: `${bareProvisionalId(prov.id)}-99` }], runPending, /^pending check: the committed \S+ has no new id to take on its act /);
   // One record committed twice under its own id (a harvest that wrote it twice): each copy keeps the id, so
   // only the count of the act's records tells them apart -- more committed than the run creates.
-  const once = less.find((r) => runPending.filter((x) => x.act === r.act).length === 1)!;
+  const once = less.find((r) => runPending.filter((x) => x.act === r.act).length === 1);
+  if (once === undefined) throw new Error('pending self-test: no record of shape the only record of its act to test on');
   throws('more committed than created', [...less, once], runPending, /^pending check: 2 committed records of the act .*, and the run creates 1$/);
   // A harvest that wrote the new records but skipped a renumbering (a bare id where the run gives `-1`): nothing to add, so not pending.
-  const suffixed = runPending.find((r) => r.idStatus === 'provisional' && r.id.endsWith('-1'))!;
+  const suffixed = pick('provisional, its id ending in -1', (r) => r.idStatus === 'provisional' && r.id.endsWith('-1'));
   throws('skipped renumbering', runPending.map((r) => (r === suffixed ? { ...r, id: bareProvisionalId(r.id) } : r)), runPending, 'null');
   // A minted id that moved: not pending.
-  const minted = runPending.find((r) => r.idStatus === 'minted')!;
+  const minted = pick('minted', (r) => r.idStatus === 'minted');
   throws('minted moved', runPending.map((r) => (r === minted ? { ...r, id: `${minted.id}-moved` } : r)), runPending, 'null');
 }
 const redatedIds = new Set(remapped.moved.filter((m) => m.from.split('|').slice(-2, -1)[0] !== m.to.split('|').slice(-2, -1)[0]).map((m) => m.id));
