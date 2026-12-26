@@ -34389,27 +34389,6 @@
     }
   },
   {
-    "id": "mag:pius-xii/discourse-address-1956-02-24",
-    "title": "Summus Pontifex, coram praeclaris medicis, chirurgis atque studiosis, quaesitis respondit de catholica doctrina quoad änaesthesiam, a Societate Italica de anaesthesiologia propositis",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:pius-xii",
-    "issuerType": "pope",
-    "date": "1956-02-24",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-49-1957-ocr.pdf",
-      "shelf": "aas/1957",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 49,
-      "year": 1957,
-      "page": 129
-    }
-  },
-  {
     "id": "mag:pius-xii/cum-christus-iesus-1956",
     "title": "Belizensis. Cum Christus Iesus. Vicariatus Apostolicus Belizensis ad dignitatem dioecesis evehitur",
     "idStatus": "minted",
@@ -36998,27 +36977,6 @@
     }
   },
   {
-    "id": "mag:pius-xii/discourse-address-1956-12-19",
-    "title": "Ad Excmum Virum Selwyn Lloyd, C. B. E., T. D., Q. C, M. P., Ministrum ab Exteris Negotiis Magnae Britanniae",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:pius-xii",
-    "issuerType": "pope",
-    "date": "1956-12-19",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-49-1957-ocr.pdf",
-      "shelf": "aas/1957",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 49,
-      "year": 1957,
-      "page": 67
-    }
-  },
-  {
     "id": "mag:pius-xii/discourse-address-1956-12-31",
     "title": "Docentibus Sodalitatum pro Schola Catholica in Bavaria",
     "idStatus": "provisional",
@@ -37106,6 +37064,27 @@
       "volume": 49,
       "year": 1957,
       "page": 393
+    }
+  },
+  {
+    "id": "mag:pius-xii/discourse-address-1957-01-19",
+    "title": "Ad Excmum Virum Selwyn Lloyd, C. B. E., T. D., Q. C, M. P., Ministrum ab Exteris Negotiis Magnae Britanniae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1957-01-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-49-1957-ocr.pdf",
+      "shelf": "aas/1957",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 49,
+      "year": 1957,
+      "page": 67
     }
   },
   {
@@ -37341,6 +37320,27 @@
       "volume": 49,
       "year": 1957,
       "page": 993
+    }
+  },
+  {
+    "id": "mag:pius-xii/discourse-address-1957-02-24",
+    "title": "Summus Pontifex, coram praeclaris medicis, chirurgis atque studiosis, quaesitis respondit de catholica doctrina quoad änaesthesiam, a Societate Italica de anaesthesiologia propositis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1957-02-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-49-1957-ocr.pdf",
+      "shelf": "aas/1957",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 49,
+      "year": 1957,
+      "page": 129
     }
   },
   {

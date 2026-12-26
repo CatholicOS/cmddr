@@ -22,7 +22,7 @@ import { ACTA_YEARS, applyCuratedReferences, loadActaIndexes } from './src/acta/
 import { isUnprintedYear, matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
-  ADDRESS_CATEGORIES, candidateKey, createFromActa, CREATED_CATEGORIES, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason,
+  ADDRESS_CATEGORIES, addressIncipit, candidateKey, createFromActa, CREATED_CATEGORIES, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason,
 } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
@@ -141,8 +141,11 @@ function belief(u: ActaUnmatched): string {
   }
   // A same-date document of the genre is the act filed under another class only if it
   // could be the same act: one that prints a different incipit is a different act.
+  // The incipit the creator reads (addressIncipit): an address category's uncurated head is none, so a
+  // same-genre record of the date stays a candidate, as the creator's possible-identity guard holds it.
+  const incipit = addressIncipit(e);
   const sameGenre = u.sameDate.filter((d) => c.classes.some((k) => k.genre === d.genre)
-    && !(e.incipit !== null && d.incipit !== undefined && slugify(d.incipit) !== slugify(e.incipit)));
+    && !(incipit !== null && d.incipit !== undefined && slugify(d.incipit) !== slugify(incipit)));
   if (sameGenre.length && createOnly) {
     return `**create-only, not joined by class**: the shelf has \`${sameGenre.map((d) => d.id).join('`, `')}\` (${sameGenre.map(cls).join(', ')}) on ${e.date}; `
       + 'a curated ACTA_MATCH_OVERRIDES row alone joins it, and the creator\'s guard decides (§8, §9)';

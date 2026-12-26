@@ -35713,43 +35713,13 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-07-1",
+  "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-07",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 78,
    "year": 1986,
    "page": 176
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-07-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 78,
-   "year": 1986,
-   "page": 335
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-09-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 78,
-   "year": 1986,
-   "page": 342
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-09-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 78,
-   "year": 1986,
-   "page": 346
   }
  },
  {
@@ -35793,16 +35763,6 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-16",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 78,
-   "year": 1986,
-   "page": 362
-  }
- },
- {
   "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-17",
   "idStatus": "provisional",
   "acta": {
@@ -35833,33 +35793,13 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-22-1",
+  "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-22",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 78,
    "year": 1986,
    "page": 318
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-22-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 78,
-   "year": 1986,
-   "page": 423
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-24",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 78,
-   "year": 1986,
-   "page": 426
   }
  },
  {
@@ -35893,6 +35833,36 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 78,
+   "year": 1986,
+   "page": 335
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-09-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 78,
+   "year": 1986,
+   "page": 342
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-09-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 78,
+   "year": 1986,
+   "page": 346
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-14",
   "idStatus": "provisional",
   "acta": {
@@ -35900,6 +35870,36 @@
    "volume": 78,
    "year": 1986,
    "page": 192
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-16",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 78,
+   "year": 1986,
+   "page": 362
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 78,
+   "year": 1986,
+   "page": 423
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 78,
+   "year": 1986,
+   "page": 426
   }
  },
  {
@@ -49836,7 +49836,7 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/homily-1985-10-17",
+  "id": "mag:ioannes-paulus-ii/homily-1985-11-17",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -95282,16 +95282,6 @@
   }
  },
  {
-  "id": "mag:pius-xii/discourse-address-1956-02-24",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 49,
-   "year": 1957,
-   "page": 129
-  }
- },
- {
   "id": "mag:pius-xii/discourse-address-1956-03-04",
   "idStatus": "provisional",
   "acta": {
@@ -95592,7 +95582,17 @@
   }
  },
  {
-  "id": "mag:pius-xii/discourse-address-1956-12-19",
+  "id": "mag:pius-xii/discourse-address-1956-12-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 49,
+   "year": 1957,
+   "page": 63
+  }
+ },
+ {
+  "id": "mag:pius-xii/discourse-address-1957-01-19",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -95602,13 +95602,13 @@
   }
  },
  {
-  "id": "mag:pius-xii/discourse-address-1956-12-31",
+  "id": "mag:pius-xii/discourse-address-1957-02-24",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 49,
    "year": 1957,
-   "page": 63
+   "page": 129
   }
  },
  {

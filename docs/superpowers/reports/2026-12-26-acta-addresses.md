@@ -166,9 +166,9 @@ Ruling 1 gives an AAS entry of the five address categories a provisional id; a m
 | AAS 38 (1946) 15 | `mag:pius-xii/negli-ultimi-sei-anni-1945` | Sermones | `1945 Dec. 24 Negli ultimi sei anni. - A Ssmo D. N. Pio Pp. XII habitus, in pervigilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis . .. 15` |
 | AAS 45 (1953) 181 | `mag:pius-xii/vous-savez-1953` | Allocutiones | `1953 Mart. 15 Vous savez. - Ad Docentes et Alumnos Collegii Brugensis, vulgo « Collège d'Europe » nuncupati 181` |
 
-### 1.7 What rule A releases (2052)
+### 1.7 What rule A releases (2047)
 
-The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2052, of which 2052 of the five address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 466.
+The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2047, of which 2047 of the five address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 467.
 
 ## 2. Held, by reason
 
@@ -685,9 +685,9 @@ A report filter, not a rule: an entry of the five address categories is listed u
 
 ## 5. Ordinals (ruling 3)
 
-Same-day groups of the five address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 758 groups, 1718 entries, the largest of 18. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1585 are created and 133 held (0 of them `possible-identity` by the in-run guard). Of the groups, 693 are created whole, 22 held whole, and 43 created in part. Page-ordered ordinals number the members of a stem that are created.
+Same-day groups of the five address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 755 groups, 1712 entries, the largest of 18. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1579 are created and 133 held (0 of them `possible-identity` by the in-run guard). Of the groups, 690 are created whole, 22 held whole, and 43 created in part. Page-ordered ordinals number the members of a stem that are created.
 
-Provisional stems (genre and date) with more than one record and at least one new: 581. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
+Provisional stems (genre and date) with more than one record and at least one new: 579. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
 
 | Stem | Records | Id | Reference | Title |
 |---|---:|---|---|---|

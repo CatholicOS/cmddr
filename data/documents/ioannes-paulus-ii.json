@@ -28578,7 +28578,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-07-1",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-07",
     "title": "Ad quosdam sodales Ordinis Praemonstratensis",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -28596,69 +28596,6 @@
       "volume": 78,
       "year": 1986,
       "page": 176
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-07-2",
-    "title": "Ad Exc.mum virum Eldon Pattyson Black, Canadae apud Se-",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1985-10-07",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
-      "shelf": "aas/1986",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 78,
-      "year": 1986,
-      "page": 335
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-09-1",
-    "title": "Ad eos qui plenario coetui Pont. Commissionis «Iustitia et",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1985-10-09",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
-      "shelf": "aas/1986",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 78,
-      "year": 1986,
-      "page": 342
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-09-2",
-    "title": "Ad sodales Societatis Iesu qui Universitates et alia academica",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1985-10-09",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
-      "shelf": "aas/1986",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 78,
-      "year": 1986,
-      "page": 346
     }
   },
   {
@@ -28795,27 +28732,6 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-16",
-    "title": "Ad Exc.mum virum Gundisalvum Puente Ojea, apud Sedem",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1985-10-16",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
-      "shelf": "aas/1986",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 78,
-      "year": 1986,
-      "page": 362
-    }
-  },
-  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-17",
     "title": "Ad quosdam Philippinarum Insularum episcopos",
     "idStatus": "provisional",
@@ -28834,27 +28750,6 @@
       "volume": 78,
       "year": 1986,
       "page": 307
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/homily-1985-10-17",
-    "title": "Ob decretos Pio a S. Aloisio, M. Teresiae a Iesu et Rebeccae",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1985-10-17",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
-      "shelf": "aas/1986",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 78,
-      "year": 1986,
-      "page": 302
     }
   },
   {
@@ -28900,7 +28795,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-22-1",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-22",
     "title": "Calari ad iuventam totius Sardiniae",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -28918,48 +28813,6 @@
       "volume": 78,
       "year": 1986,
       "page": 318
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-22-2",
-    "title": "Ad eos qui conventui de re oeconomica in mundo huius temporis",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1985-10-22",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
-      "shelf": "aas/1986",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 78,
-      "year": 1986,
-      "page": 423
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1985-10-24",
-    "title": "Ineunte secundo extraordinario coetu Synodi episcoporum, viginti post annos quam Concilium Vaticanum II est con-",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1985-10-24",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
-      "shelf": "aas/1986",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 78,
-      "year": 1986,
-      "page": 426
     }
   },
   {
@@ -29101,6 +28954,69 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-07",
+    "title": "Ad Exc.mum virum Eldon Pattyson Black, Canadae apud Se-",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-11-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 335
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-09-1",
+    "title": "Ad eos qui plenario coetui Pont. Commissionis «Iustitia et",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-11-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 342
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-09-2",
+    "title": "Ad sodales Societatis Iesu qui Universitates et alia academica",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-11-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 346
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-14",
     "title": "Em.mo P. D. Ovenio S. R. E. Presbytero Card. McCann, Archiepiscopo Civitatis Capitis emerito",
     "idStatus": "provisional",
@@ -29119,6 +29035,27 @@
       "volume": 78,
       "year": 1986,
       "page": 192
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-16",
+    "title": "Ad Exc.mum virum Gundisalvum Puente Ojea, apud Sedem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-11-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 362
     }
   },
   {
@@ -29166,6 +29103,27 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1985-11-17",
+    "title": "Ob decretos Pio a S. Aloisio, M. Teresiae a Iesu et Rebeccae",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-11-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 302
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/iustorum-semita-1985",
     "title": "Iustorum semita",
     "idStatus": "minted",
@@ -29183,6 +29141,48 @@
     },
     "incipit": "Iustorum semita",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-22",
+    "title": "Ad eos qui conventui de re oeconomica in mundo huius temporis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-11-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 423
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-11-24",
+    "title": "Ineunte secundo extraordinario coetu Synodi episcoporum, viginti post annos quam Concilium Vaticanum II est con-",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-11-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 426
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/divisiones-vero-1985",

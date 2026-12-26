@@ -37,7 +37,7 @@ import { ACTA_SOURCES, actaSource, applyCuratedReferences, citeKey, citeRef, loa
 import { matchActa, correctedEntry, POPE_ISSUERS, isMonthOnly, isUnprintedYear, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
-  ADDRESS_CATEGORIES, candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
+  ADDRESS_CATEGORIES, addressIncipit, candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
 } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { ACTA_POPES } from './src/acta/popes.js';
@@ -1407,8 +1407,11 @@ function belief(u: ActaUnmatched): string {
       ? `**month-only date**: the pope has ${u.sameDate.length} document(s) of the class in ${e.date} (${candidateList(u.sameDate)})${how ? `; ${how}` : ', none with this incipit'}`
       : `**month-only date**: nothing of the class in ${e.date} is harvested${how ? `; ${how}` : ''}`;
   }
+  // The incipit the creator reads (addressIncipit): an address category's uncurated head is none, so a
+  // same-genre record of the date stays a candidate, as the creator's possible-identity guard holds it.
+  const incipit = addressIncipit(e);
   const sameGenre = u.sameDate.filter((d) => c.classes.some((k) => k.genre === d.genre)
-    && !(e.incipit !== null && d.incipit !== undefined && slugify(d.incipit) !== slugify(e.incipit)));
+    && !(incipit !== null && d.incipit !== undefined && slugify(d.incipit) !== slugify(incipit)));
   if (sameGenre.length && createOnly) {
     return `**create-only, not joined by class**: the shelf has \`${sameGenre.map((d) => d.id).join('`, `')}\` (${sameGenre.map(cls).join(', ')}) on ${e.date}; a curated ACTA_MATCH_OVERRIDES row alone joins it, and the creator's guard decides (§8, §9)`;
   }

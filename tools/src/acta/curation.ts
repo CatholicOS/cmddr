@@ -778,6 +778,74 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + 'index OCR sets the month as `i apr.`, which the parser reads as the incipit, and the entry takes August from the line before '
       + 'it; the shelf record is `mag:pius-xi/post-datam-1923`, dated 1923-04-20.',
   },
+  // PR #80 (CodeRabbit, round 5): addresses whose dittos inherit a year or a month from the entry before a
+  // dated index line the parser drops -- an OCR year (`1.957`) or a line whose text the OCR lost -- each read
+  // against the volume's own dating note.
+  '1957:67': {
+    printed: '1956-12-19',
+    date: '1957-01-19',
+    indexLine: '» » 19 Ad Excmum Virum Selwyn Lloyd, C. B. E., T. D., Q. C, M. / P., Ministrum ab Exteris Negotiis Magnae Britanniae . . 67',
+    evidence: "The volume's dating note to the address reads '* Die 19 Ianuarii mensis a. 1957.' (AAS 49 (1957) 67, PDF page 67 of "
+      + "AAS-49-1957-ocr.pdf, read with pypdf on 2026-12-26) -- 19 January 1957. The index line before the entry, `1.957 Ian. 16 Docentibus atque alumnis Universitatis studiorum Ibero-Ame- / ricanae in Mexico 65` (aas-49-1957.txt l. 474), prints the year as `1.957`, which the parser does not read as a year: the line is dropped (reported, §3) and the dittos after it inherit the year 1956 (and, on the next line, December) from *Docentibus Sodalitatum pro Schola Catholica in Bavaria* (31 December 1956). CodeRabbit, PR #80.",
+  },
+  '1957:129': {
+    printed: '1956-02-24',
+    date: '1957-02-24',
+    indexLine: '» Febr. 24 Summus Pontifex, coram praeclaris medicis, chirurgis atque / studiosis, quaesitis respondit de catholica doctrina quoad / '
+      + 'änaesthesiam, a Societate Italica de anaesthesiologia pro\u00ad / positis 129',
+    evidence: "The volume's dating note to the address reads '* Habita die 24 Februarii mensis, a. 1957.' (AAS 49 (1957) 129, PDF page 129 of "
+      + "AAS-49-1957-ocr.pdf, read with pypdf on 2026-12-26) -- 24 February 1957. The index line before the entry, `1.957 Ian. 16 Docentibus atque alumnis Universitatis studiorum Ibero-Ame- / ricanae in Mexico 65` (aas-49-1957.txt l. 474), prints the year as `1.957`, which the parser does not read as a year: the line is dropped (reported, §3) and the dittos after it inherit the year 1956 (and, on the next line, December) from *Docentibus Sodalitatum pro Schola Catholica in Bavaria* (31 December 1956). "
+      + "CodeRabbit, PR #80.",
+  },
+  '1986:302': {
+    printed: '1985-10-17',
+    date: '1985-11-17',
+    indexLine: '» » 17 Ob decretos Pio a S. Aloisio, M. Teresiae a Iesu et Rebeccae / 302',
+    evidence: "The volume's dating note to the homily reads '* Die 17 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 302, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 17 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:335': {
+    printed: '1985-10-07',
+    date: '1985-11-07',
+    indexLine: '» » 7 Ad Exc.mum virum Eldon Pattyson Black, Canadae apud Se- / 335',
+    evidence: "The volume's dating note to the address reads '* Die 7 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 335, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 7 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:342': {
+    printed: '1985-10-09',
+    date: '1985-11-09',
+    indexLine: '» » 9 Ad eos qui plenario coetui Pont. Commissionis «Iustitia et / 342',
+    evidence: "The volume's dating note to the address reads '* Die 9 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 342, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 9 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:346': {
+    printed: '1985-10-09',
+    date: '1985-11-09',
+    indexLine: '» Ad sodales Societatis Iesu qui Universitates et alia academica / 346',
+    evidence: "The volume's dating note to the address reads '* Die 9 m. Novembris a. 1980. (the OCR's `1980` for 1985)' (AAS 78 (1986), the act opening at p. 346, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 9 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:362': {
+    printed: '1985-10-16',
+    date: '1985-11-16',
+    indexLine: '» » 16 Ad Exc.mum virum Gundisalvum Puente Ojea, apud Sedem / 362',
+    evidence: "The volume's dating note to the address reads '* Die 16 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 362, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 16 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:423': {
+    printed: '1985-10-22',
+    date: '1985-11-22',
+    indexLine: '» 22 Ad eos qui conventui de re oeconomica in mundo huius temporis / 423',
+    evidence: "The volume's dating note to the address reads '* Die 22 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 423, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 22 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:426': {
+    printed: '1985-10-24',
+    date: '1985-11-24',
+    indexLine: '» » 24 Ineunte secundo extraordinario coetu Synodi episcoporum, / viginti post annos quam Concilium Vaticanum II est con- / 426',
+    evidence: "The volume's dating note to the address reads '* Die 24 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 426, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 24 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
 };
 
 export interface MatchOverride {
