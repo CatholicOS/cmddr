@@ -4,6 +4,7 @@ import { renderGenreMd } from '../src/render/genreMd.js';
 import { renderIndexMd } from '../src/render/indexMd.js';
 import { renderKeywordMd } from '../src/render/keywordMd.js';
 import { renderCountryMd, renderPlaceMd, groupByCountry, groupByPlace, countriesOf } from '../src/render/placeMd.js';
+import { placeCitation } from '../src/render/table.js';
 import { COUNTRY_NAMES } from '../src/render/countries.js';
 import { Gazetteer, loadGazetteer, type GazetteerEntry } from '../src/places/gazetteer.js';
 import type { DocumentRecord } from '../src/types.js';
@@ -213,6 +214,23 @@ describe('renderIndexMd', () => {
     expect(none).toMatch(/No document is yet created from the \*Acta Apostolicae Sedis\* index/);
   });
 
+  it('counts the homilies and addresses created from the Acta in Coverage, with their span and their places, from the data', () => {
+    const homily: DocumentRecord = {
+      ...docs[0]!, id: 'mag:ioannes-paulus-ii/homily-1979-01-28', title: 'Homilia', incipit: undefined, idStatus: 'provisional',
+      genre: 'homily', issuerId: 'rp:ioannes-paulus-ii', date: '1979-01-28',
+      source: { url: null, shelf: 'aas/1979', retrieved: '2026-09-12' },
+      acta: { series: 'AAS', volume: 71, year: 1979, page: 200 },
+      place: { id: 'puebla', printed: 'Pueblae', source: 'aas-index' },
+    };
+    const md = renderIndexMd([...docs, homily]);
+    expect(md).toMatch(/1 is created from the AAS index, 1979-01-28 – 1979-01-28/);
+    expect(md).toMatch(/1 homily or address carries the `place` its/);
+    expect(md).toMatch(/index \(1979–1979\)/);
+    expect(md).toContain('1 `homily`');
+    expect(md).not.toMatch(/2015–2024|waits for that harvest/);
+    expect(renderIndexMd(docs)).not.toMatch(/the \*Acta\* print\s+are in the registry/);
+  });
+
   it('reports the remaining candidate count in Coverage, generated from the data', () => {
     // A toponym-shaped apostolic constitution of a pope whose headings are not textually
     // tagged, and which carries no keyword yet, is exactly what the harvest itself flags
@@ -274,17 +292,23 @@ describe('the place views (places and journeys spec §5.4)', () => {
   });
   const puebla = homily('homily-1979-01-28', '1979-01-28', { id: 'puebla', printed: 'Pueblae', source: 'aas-index', venue: 'in seminario Palafoxiano' });
   const guadalupe = homily('homily-1979-01-27', '1979-01-27', { id: 'basilica-of-guadalupe', printed: 'in Basilica Guadalupensi', source: 'aas-index' });
-  const near = homily('discourse-address-1979-01-29', '1979-01-29', { id: 'mexico-city', printed: 'Mexicopolim', source: 'aas-index', near: true });
+  const near = { ...homily('discourse-address-1979-01-29', '1979-01-29', { id: 'mexico-city', printed: 'Mexicopolim', source: 'aas-index', near: true }), genre: 'discourse-address' };
   const carried = homily('discourse-address-1979-06-04', '1979-06-04', { id: 'czestochowa', printed: 'Clari Montis', source: 'aas-index', carried: true });
   const jerusalem = homily('homily-2000-03-26', '2000-03-26', { id: 'jerusalem', printed: 'Hierosolymis', source: 'aas-index' });
   const unplaced = homily('homily-1979-10-01', '1979-10-01', undefined);
   const all = [puebla, guadalupe, near, carried, jerusalem, unplaced];
 
-  it('puts the gazetteer label in the Place column of a placed record, with its venue after it', () => {
+  it('cites a placed act with the gazetteer label, at it or near it (spec §5.4: *Homily at Puebla, 28 January 1979*)', () => {
+    expect(placeCitation(puebla, g)).toBe('Homily at Puebla, 28 January 1979');
+    expect(placeCitation(near, g)).toBe('Address near Mexico City, 29 January 1979');
+    expect(placeCitation(unplaced, g)).toBeNull();
+  });
+
+  it('puts the citation, with the gazetteer label, in the Place column of a placed record, with its venue after it', () => {
     const md = renderIssuerMd('ioannes-paulus-ii', all, g);
     expect(md).toContain('| ID | Title | Incipit | Genre | Date | Promulgated by | Acta | Place |');
     const row = md.split('\n').find((l) => l.includes('homily-1979-01-28'))!;
-    expect(row).toMatch(/\| \[Puebla\]\(\.\.\/\.\.\/places\/by-place\/puebla\.md\), \*in seminario Palafoxiano\* \|$/);
+    expect(row.endsWith('| *Homily at [Puebla](../../places/by-place/puebla.md), 28 January 1979*, in seminario Palafoxiano |')).toBe(true);
     expect(renderGenreMd('homily', all, g)).toContain('[Puebla](../../places/by-place/puebla.md)');
     // A record without a place leaves the cell empty.
     expect(md.split('\n').find((l) => l.includes('homily-1979-10-01'))!.endsWith('|  |')).toBe(true);
@@ -297,8 +321,8 @@ describe('the place views (places and journeys spec §5.4)', () => {
 
   it('shows a place read after apud as near it, and marks a carried place unobtrusively, with its footnote', () => {
     const md = renderIssuerMd('ioannes-paulus-ii', all, g);
-    expect(md).toContain('| near [Mexico City](../../places/by-place/mexico-city.md) |');
-    expect(md).toContain('| [Częstochowa](../../places/by-place/czestochowa.md) ‡ |');
+    expect(md).toContain('| *Address near [Mexico City](../../places/by-place/mexico-city.md), 29 January 1979* |');
+    expect(md).toContain('| *Homily at [Częstochowa](../../places/by-place/czestochowa.md), 4 June 1979* ‡ |');
     expect(md).toMatch(/‡ A carried place/);
     expect(renderIssuerMd('ioannes-paulus-ii', [puebla], g)).not.toContain('‡');
   });
@@ -313,7 +337,11 @@ describe('the place views (places and journeys spec §5.4)', () => {
     expect(mx).toContain('discourse-address-1979-01-29');
     expect(mx).not.toContain('czestochowa');
     expect(mx).toContain('| [Basilica of Our Lady of Guadalupe](../by-place/basilica-of-guadalupe.md) | [Mexico City](../by-place/mexico-city.md) | 1 |');
+    // A place counts the acts at its sites too: Mexico City holds the basilica's act and its own.
+    expect(mx).toContain('| [Mexico City](../by-place/mexico-city.md) |  | 2 |');
     expect(mx).toContain('3 documents at 3 places.');
+    expect(renderCountryMd('PL', groupByCountry(all, g).get('PL')!, g)).toContain('1 document at 1 place.');
+    expect(renderPlaceMd('puebla', [puebla], g)).toContain('\n1 document.\n');
     expect(mx.indexOf('homily-1979-01-27')).toBeLessThan(mx.indexOf('homily-1979-01-28'));
   });
 

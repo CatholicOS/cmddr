@@ -142,3 +142,19 @@ export function applyPlaces(docs: DocumentRecord[], entries: readonly ActaEntry[
   }
   return out;
 }
+
+/**
+ * The additivity check (places phase 1 plan, Global Constraints): the records with their places taken off, a deep
+ * copy, and applyPlaces run over it again. `bare` then equals `docs` exactly where the harvest's places are all
+ * the reader gives and nothing else changed; `drift` lists the records whose recomputed place differs. The places
+ * report prints it (§8) and the harvest-data test asserts it.
+ */
+export function reapplyPlaces(
+  docs: readonly DocumentRecord[], entries: readonly ActaEntry[], gazetteer: Map<string, GazetteerEntry>,
+): { bare: DocumentRecord[]; applied: PlacesApplied; drift: string[] } {
+  const bare = docs.map((d) => { const { place: _p, ...rest } = structuredClone(d); return rest as DocumentRecord; });
+  const applied = applyPlaces(bare, entries, gazetteer);
+  const drift = docs.filter((d, i) => JSON.stringify(d.place) !== JSON.stringify(bare[i]!.place)).map((d) => d.id)
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  return { bare, applied, drift };
+}

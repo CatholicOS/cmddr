@@ -64,6 +64,23 @@ export function groupByPlace(docs: readonly DocumentRecord[], g: Places): Map<st
   return out;
 }
 
+/**
+ * The places of a country's records, to the number of its records at each: a record counts at its own place and
+ * at every place that place lies within (the Lateran's act at Rome too), the same roll-up as groupByPlace. The
+ * index's Places count and a country page's Places table both read this, so they cannot disagree.
+ */
+export function placesOfCountry(docs: readonly DocumentRecord[], g: Places): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const d of docs) {
+    if (d.place === undefined) continue;
+    for (const p of [d.place.id, ...chainOf(g, d.place.id)]) out.set(p, (out.get(p) ?? 0) + 1);
+  }
+  return out;
+}
+
+/** `n` and its noun, singular for one. */
+export const count = (n: number, noun: string): string => `${n} ${noun}${n === 1 ? '' : 's'}`;
+
 const label = (g: Places, id: string): string => g.get(id)?.label ?? id;
 const countryLink = (cc: string, prefix: string): string => `[${countryName(cc)}](${prefix}${cc}.md)`;
 
@@ -76,14 +93,14 @@ const sharedNote = (g: Places, ids: Iterable<string>, prefix: string): string =>
 };
 
 const HOW = 'The place is the `place` the harvest reads from the act\'s line in the AAS index, mapped to '
-  + '`data/gazetteer.json`; *near* marks a place the line reads after *apud*, and the venue, where the line '
-  + 'prints one, follows the place as printed.';
+  + '`data/gazetteer.json`; the Place column cites the act with the gazetteer label (*Homily at Puebla, '
+  + '28 January 1979*), *near* where the line reads the place after *apud*, and the venue, where the line prints '
+  + 'one, follows it as printed.';
 
 /** A country's page: its places, then every homily and address given there, at a place or a site within one. */
 export function renderCountryMd(cc: string, docs: readonly DocumentRecord[], g: Places): string {
   const rows = [...docs].sort(byDateThenId);
-  const byPlace = new Map<string, number>();
-  for (const d of rows) byPlace.set(d.place!.id, (byPlace.get(d.place!.id) ?? 0) + 1);
+  const byPlace = placesOfCountry(rows, g);
   const places = [...byPlace].sort((a, b) => byName(label(g, a[0]), label(g, b[0])) || cmp(a[0], b[0]));
   // The Within column only where a place of the page is a site within another.
   const sited = places.some(([id]) => chainOf(g, id).length > 0);
@@ -102,7 +119,7 @@ ${GENERATED}
 Every homily and address whose place lies in ${countryName(cc)}: at a place there, or at a site within one,
 a site taking the country of the place it lies within (places and journeys spec §7.2). ${HOW}
 
-${sharedNote(g, byPlace.keys(), '')}${rows.length} documents at ${places.length} places.
+${sharedNote(g, byPlace.keys(), '')}${count(rows.length, 'document')} at ${count(places.length, 'place')}. A place's count includes the acts at the sites within it.
 
 ## Places
 
@@ -151,7 +168,7 @@ The Printed column gives the place as the line prints it (\`place.printed\`).
 
 ${facts.join('\n')}
 
-${sharedNote(g, [id], '../by-country/')}${rows.length} documents.
+${sharedNote(g, [id], '../by-country/')}${count(rows.length, 'document')}.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |

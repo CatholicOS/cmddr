@@ -1,7 +1,7 @@
 import { POPES, isUnconfirmedCandidate } from '../mappings/index.js';
 import { isAasShelf, isActaShelf, isAssShelf } from '../acta/create.js';
 import { issuerLocalPart } from '../ids.js';
-import { byName, chainOf, countriesOf, groupByCountry } from './placeMd.js';
+import { byName, countriesOf, groupByCountry, placesOfCountry } from './placeMd.js';
 import { countryName } from './countries.js';
 import type { Places } from './table.js';
 import type { DocumentRecord } from '../types.js';
@@ -78,6 +78,19 @@ export function renderIndexMd(docs: DocumentRecord[], g?: Places): string {
   });
   const actaBorn = docs.filter((d) => isAasShelf(d.source?.shelf)).length;
   const assBorn = docs.filter((d) => isAssShelf(d.source?.shelf)).length;
+  // The Coverage notes, read off the documents (volume years from source.shelf, genres by count).
+  const aasDocs = docs.filter((d) => isAasShelf(d.source?.shelf));
+  const aasYears = aasDocs.map((d) => d.source!.shelf!.slice(d.source!.shelf!.indexOf('/') + 1)).sort();
+  const actaSpan = aasYears.length === 0 ? '' : `${aasYears[0]}–${aasYears[aasYears.length - 1]}`;
+  const actaGenres = [...group(aasDocs, (d) => d.genre ?? 'unmapped')]
+    .sort((a, b) => b[1].length - a[1].length || cmp(String(a[0]), String(b[0])))
+    .map(([genre, ds]) => `${ds.length} \`${genre}\``).join(', ');
+  const occasional = docs.filter((d) => (d.genre === 'homily' || d.genre === 'discourse-address')
+    && (isAasShelf(d.source?.shelf) || isAssShelf(d.source?.shelf)));
+  const occasionalSources = [
+    ...(occasional.some((d) => isAasShelf(d.source?.shelf)) ? ['the AAS index'] : []),
+    ...(occasional.some((d) => isAssShelf(d.source?.shelf)) ? ['the ASS volumes'] : []),
+  ].join(' and ');
 
   const genreRows = byGenre.map(([genre, ds]) =>
     `| [\`${genre ?? 'unmapped'}\`](documents/by-genre/${genreFile(genre)}.md) `
@@ -112,7 +125,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2).$
 | --- | --- | --- |
 ${[...byCountry].sort((a, b) => byName(countryName(a[0]), countryName(b[0])) || cmp(a[0], b[0])).map(([cc, ds]) =>
     `| [${countryName(cc)}](places/by-country/${cc}.md) (\`${cc}\`) | ${ds.length} `
-    + `| ${new Set(ds.flatMap((d) => [d.place!.id, ...chainOf(g!, d.place!.id)])).size} |`).join('\n')}
+    + `| ${placesOfCountry(ds, g!).size} |`).join('\n')}
 `;
 
   const provisionalLine = provisional === 0
@@ -148,25 +161,27 @@ ${genreRows.join('\n')}
 ${keywordSection}${placeSection}
 ## Coverage
 
-This registry covers the **formal document shelves** of vatican.va. Deliberately absent:
+This registry covers the **formal document shelves** of vatican.va and the acts the *Acta* print. Deliberately absent:
 
-- **Occasional acts** — speeches (after Leo XIII, whose are genuine Latin allocutions), homilies,
-  general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly
-  99% of the archive by volume and need an identifier rule for documents whose heading is a bare
-  date, which this registry does not yet have.
+- **Occasional acts on vatican.va's own shelves** — speeches (after Leo XIII, whose are genuine Latin allocutions),
+  homilies, general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly 99% of the
+  archive by volume, and those shelves are not harvested.${occasional.length === 0 ? '' : ` The homilies and addresses the *Acta* print
+  are in the registry nonetheless: ${occasional.length} ${occasional.length === 1 ? 'is' : 'are'} created from ${occasionalSources}, ${range(occasional)}, a heading
+  that prints no incipit taking a provisional genre-and-date id${placed.length === 0 ? '' : `; ${placed.length} ${placed.length === 1 ? 'homily or address carries' : 'homilies and addresses carry'} the \`place\` ${placed.length === 1 ? 'its' : 'their'}
+  index line prints (By country above)`}. The acts of those shelves the *Acta* do not print remain absent.`}
 - **Occasional messages** — the year-partitioned \`pont-messages\` / \`pont_messages\` shelf under
   *Messaggi*, and John Paul I's three messages, which sit directly on his *Messaggi* landing page.
   The annual series sub-shelves (World Day of Peace, Lent, …) and the Urbi et Orbi sub-shelf are
   harvested; the occasional residue is not yet.
 - **Year-partitioned \`letters\` shelves** — John XXIII, Benedict XV, and Paul VI onward. The
   \`letters\` shelf is harvested only where the aggregate index carries its items.
-- **The shelves are selections, and the *Acta Apostolicae Sedis* fill them only where a shelf is harvested.** ${actaBorn === 0
+- **The shelves are selections, and the *Acta Apostolicae Sedis* fill what they lack.** ${actaBorn === 0
     ? 'No document is yet created from the *Acta Apostolicae Sedis* index.'
-    : `${actaBorn} documents are created from the annual *Acta Apostolicae Sedis* index (2015–2024) for acts the
-  harvested shelves lack — constitutions, apostolic letters, canonisation decretals; \`source.shelf\` is
+    : `${actaBorn} documents are created from the annual *Acta Apostolicae Sedis* index (${actaSpan}) for acts the
+  harvested shelves lack — ${actaGenres}; \`source.shelf\` is
   \`aas/{year}\`, the AAS column is their source as well as their citation, and their titles are the index's
-  Latin entries.`} An AAS act in a category whose shelf is not harvested (letters, homilies, speeches, occasional
-  messages) waits for that harvest; the join report lists every entry held and why.${assBorn === 0 ? '' : `
+  Latin entries.`} An entry the creator cannot evidence (an act a shelf may already hold, a line it cannot date or
+  name) is held, not created; the join reports list every entry held and why.${assBorn === 0 ? '' : `
   The *Acta Sanctae Sedis* need no harvested shelf: ${assBorn} documents are created from the ASS volumes (\`source.shelf\` \`ass/{year}\`); the category table and the duplicate guards, not a shelf, decide which entries are created and which are held.`}
 - **Bishops' conferences and dicasterial documents**, which remain outside the repository's scope.
 - **Councils before 1870.** vatican.va's council archive publishes only Vatican I and Vatican II;

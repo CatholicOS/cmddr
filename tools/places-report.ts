@@ -23,7 +23,7 @@ import { entryText, lineWords, placeKey, placesForEntries, readPlaceForms, type 
 import { formStatus, loadGazetteer, resolveForm, resolveReading, resolveUnread, REVIEW_PATH, type ReviewItem } from './src/places/gazetteer.js';
 import { PLACE_OVERRIDES, PLACE_ROWS } from './src/places/curation.js';
 import { readFileSync, readdirSync } from 'node:fs';
-import { applyPlaces } from './src/places/apply.js';
+import { reapplyPlaces } from './src/places/apply.js';
 import { ACTA_REPRINTS, overrideKey } from './src/acta/curation.js';
 import type { DocumentRecord } from './src/types.js';
 import type { ActaEntry } from './src/acta/index.js';
@@ -273,9 +273,7 @@ for (const r of queue) {
 // 8. The records (Task 3): the places the harvest wrote, and what it withheld.
 const docs = readdirSync('data/documents').filter((f) => f.endsWith('.json')).sort(cmp)
   .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
-const bare = docs.map((d) => { const { place: _p, ...rest } = d; return structuredClone(rest) as DocumentRecord; });
-const applied = applyPlaces(bare, all, g);
-const drift = docs.filter((d, i) => JSON.stringify(d.place) !== JSON.stringify(bare[i]!.place)).map((d) => d.id).sort(cmp);
+const { applied, drift } = reapplyPlaces(docs, all, g);
 const placedDocs = docs.filter((d) => d.place !== undefined);
 const placedBy = new Map<string, number>();
 for (const d of placedDocs) placedBy.set(d.genre!, (placedBy.get(d.genre!) ?? 0) + 1);

@@ -1,6 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { checkDocuments, expectedOrdinal } from '../src/validate/invariants.js';
 import { parseShelfIndex } from '../src/harvest/shelf.js';
 import {
@@ -23,6 +22,8 @@ import { applyActa, applyCuratedEntries, citeRef, loadActaIndexes, ACTA_SOURCES 
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
 import { indexPins, loadActaPins, pinKey, pinSuccessor } from '../src/acta/pins.js';
+import { reapplyPlaces } from '../src/places/apply.js';
+import { loadGazetteer } from '../src/places/gazetteer.js';
 import type { DocumentRecord } from '../src/types.js';
 
 /** Every record of one issuer's file, whichever shelf or source it came from. */
@@ -4971,15 +4972,12 @@ describe('the place field (places phase 1 plan, Task 4)', () => {
     .flatMap((f) => loadAll(f.replace(/\.json$/, '')));
   const placed = everything.filter((d) => d.place !== undefined);
 
-  it('changes no id: the id set equals that of the plan\'s base commit (feat/acta-deferred 257dbee)', () => {
-    // The Global Constraint: `place` is purely additive. The count and the SHA-256 of the sorted ids joined by
-    // newlines, computed from `git show 257dbee:data/documents/*.json` (CI checks out one commit, so the base is
-    // pinned here rather than read from git). A later reviewed change of ids updates both, saying why.
-    const ids = everything.map((d) => d.id).sort();
-    expect(ids).toHaveLength(15766);
-    expect(new Set(ids).size).toBe(15766);
-    expect(createHash('sha256').update(ids.join('\n')).digest('hex'))
-      .toBe('df801c0944c69e57e3dbb322a5e2a91a4fe3904dc7dd6ffb913461dcf75b00be');
+  it('is purely additive: the records with their places taken off and applied again are the records on disk', () => {
+    // The Global Constraint, permanently: applyPlaces writes `place` and nothing else, so no id, title, date, genre or
+    // `acta` changes, and every place on disk is the one the reader, the gazetteer and the curated rows give now.
+    const { bare, drift } = reapplyPlaces(everything, [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries), loadGazetteer());
+    expect(drift).toEqual([]);
+    expect(bare).toEqual(everything);
   });
 
   it('places as many records as the places report counts (§8)', () => {

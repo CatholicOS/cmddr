@@ -211,8 +211,12 @@ describe('the curated rows (liveness)', () => {
       if (o.printed === null) {
         expect(o.from, o.key).toBeDefined();
         const before = all[all.indexOf(e) - 1]!;
+        // The line before in the same volume's index, never the last line of the volume before.
+        expect([before.series, before.volume, before.part, before.year], `${o.key}: the line before is in its volume`)
+          .toEqual([e.series, e.volume, e.part, e.year]);
         expect(formsOf(before), `${o.key}: the line before`).toEqual([o.from]);
-        const q = /(\S+ [\dI-]+ \(\d{4}\) \d+): '([^']+)'/u.exec(o.note);
+        // The quote closes at an apostrophe before punctuation or the end, so one inside it (*de' Liguori*) does not end it.
+        const q = /(\S+ [\dI-]+ \(\d{4}\) \d+): '(.+?)'(?=[.,;:)]|$)/u.exec(o.note);
         expect(q, `${o.key}: the note quotes the line before`).not.toBeNull();
         expect(q![1], o.key).toBe(citeRef(before));
         expect(entryText(before), o.key).toBe(q![2]);
