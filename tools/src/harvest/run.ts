@@ -303,7 +303,7 @@ const groupByIssuer = (docs: DocumentRecord[]): Map<string, DocumentRecord[]> =>
 };
 let byIssuer = groupByIssuer(allDocs);
 
-// See ordinals.ts for the ordinal-assignment rules (dense, 1-based, sorted by title).
+// See ordinals.ts for the ordinal-assignment rules (dense, 1-based; homily and discourse-address groups by Acta page, Acta-born first; every other genre by title).
 for (const docs of byIssuer.values()) {
   assignProvisionalOrdinals(docs);
 }
