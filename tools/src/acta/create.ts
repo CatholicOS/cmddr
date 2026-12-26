@@ -44,6 +44,7 @@ import {
   POPE_ISSUERS, incipitAgrees, incipitSlug, isMonthOnly, shiftDate, titleHasToponym, type ActaCandidate, type ActaMatchResult,
 } from './match.js';
 import { ACTA_POPES } from './popes.js';
+import { pagelessKey } from './recover.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
 import { indexPins, loadActaPins, pinKey, type ActaPin } from './pins.js';
@@ -1012,7 +1013,9 @@ export function createFromActa(
     // §5 -- the owner's holds.
     // A curated entry is the ruling that adds it: a hold at its key holds the parsed line
     // beside it (ACTA_HOLDS '1920:585', the consistory; the allocution is curated there).
-    const curated = entry.pageSource === 'curated' ? undefined : ACTA_HOLDS[key];
+    // A row naming one entry (`entry`, the act listed twice on one page) holds that entry alone.
+    const holdRow = entry.pageSource === 'curated' ? undefined : ACTA_HOLDS[key];
+    const curated = holdRow !== undefined && (holdRow.entry === undefined || holdRow.entry === pagelessKey(entry)) ? holdRow : undefined;
     if (curated !== undefined) {
       hold(entry, 'curated', curated.reason);
       continue;

@@ -1791,6 +1791,15 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     expect(r.held.map((h) => [h.reason, h.note.slice(0, 22)])).toEqual([['curated', 'AAS 73 (1981) 64, aas-']]);
   });
 
+  it('holds only the entry a curated row names by its pageless key, where the index lists one act twice on a page (AAS 110 (2018) 315)', () => {
+    const at315 = { pope: 'Franciscus', volume: 110, year: 2018, date: '2018-01-20', page: 315, incipit: null };
+    const homily = entry({ ...at315, category: 'HOMILIAE', description: 'In Sancta Missa in planitie urbis Huanchacensis', raw: '20 » »  In Sancta Missa in planitie urbis Huanchacensis.  .  .  .  .  .  315' });
+    const address = entry({ ...at315, category: 'ALLOCUTIONES', description: 'In Sancta Missa in planities urbis Huanchacensis', raw: '20 » » In Sancta Missa in planities urbis Huanchacensis   .  .  .  .  .  315' });
+    const r = create([homily, address]);
+    expect(r.created.map((c) => [c.record.id, c.record.genre])).toEqual([['mag:franciscus-i/homily-2018-01-20', 'homily']]);
+    expect(r.held.map((h) => [h.entry.category, h.reason])).toEqual([['ALLOCUTIONES', 'curated']]);
+  });
+
   it('reads no homily in *Sacrum … peragente*, which names the setting (owner, 2026-12-26: AAS 60 (1968) 636)', () => {
     expect(itineraClass(journey('Infirmis habita in paroeciali ecclesia S. Caeciliae, Beatissimo Patre Sacrum ibidem peragente'))).toEqual({ unread: 'no-act' });
   });

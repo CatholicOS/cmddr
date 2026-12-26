@@ -16,6 +16,7 @@ import { categoryForHeading } from '../src/acta/categories.js';
 import { incipitSlug, matchActa } from '../src/acta/match.js';
 import { parseActaIndex } from '../src/acta/index.js';
 import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_DISTINCT, ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey as actaCurationKey, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
+import { pagelessKey } from '../src/acta/recover.js';
 import { applyActa, applyCuratedEntries, citeRef, loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
@@ -3198,9 +3199,15 @@ describe('the AAS reference (acta reference spec)', () => {
       if (row.date === row.printed) expect(entry!.dateNote, key).toBeDefined();
       else expect(row.date, key).not.toBe(row.printed);
     }
-    for (const key of Object.keys(ACTA_HOLDS)) {
+    for (const [key, row] of Object.entries(ACTA_HOLDS)) {
       const [year, page] = key.split(':').map(Number);
-      expect(entries.some((e) => e.year === year && e.page === page), key).toBe(true);
+      const at = entries.filter((e) => e.year === year && e.page === page);
+      expect(at.length, key).toBeGreaterThan(0);
+      // A row naming one entry (the act listed twice on one page) names exactly one of two or more at its key.
+      if (row.entry !== undefined) {
+        expect(at.length, key).toBeGreaterThan(1);
+        expect(at.filter((e) => pagelessKey(e) === row.entry), key).toHaveLength(1);
+      }
     }
   });
 

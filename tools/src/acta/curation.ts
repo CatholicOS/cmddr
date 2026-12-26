@@ -1190,6 +1190,13 @@ export interface ActaHold {
   indexLine: string;
   /** Why the owner has decided the entry is not to become a document. */
   reason: string;
+  /**
+   * Where the page carries the same act twice and one entry is to stand (the deferred addresses'
+   * ruling 2): the held entry's pageless key (`{date}|{CATEGORY}|{incipit}|{description, 60
+   * characters}`, recover.ts pagelessKey). The row holds that entry alone, and the others at the
+   * key are not held by it. Absent, the row holds every unmatched entry at the key.
+   */
+  entry?: string;
 }
 
 /**
@@ -1476,6 +1483,37 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
     indexLine: '» » 16 Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad audiendi sacrum praeceptum observandum, ad benevolen­ tiam in spe unitatis erga Christianos fratres a Sede Apo­ stolica seiunctos omnes Summus Pontifex hortatur . . 64',
     reason: "AAS 73 (1981) 64, aas-73-1981.txt ll. 392-397 (*Itinera Apostolica*, the German journey of November 1980): the head addresses a crowd, `ad Christifideles in diaspora … commorantes habita`, which the journeys' class rule holds; the *Christianos fratres a Sede Apostolica seiunctos* it would read as a named addressee are the words of the summary the volume prints after *habita*, not the addressee. Held for the later round that reads the crowd lines in the store (owner, 2026-12-26, the deferred addresses' ruling 4).",
   },
+  // The deferred addresses (owner, 2026-12-26, ruling 2): one act the index lists twice on a page, the
+  // duplicate line held by its pageless key (`entry`) and the other kept; and the two acts of John
+  // Paul I's possession of the Lateran, whose date is disputed (issue #81).
+  "1977:47": {
+    indexLine: "» » 25 In sollemnitate Nativitatis D.N.I.Ch., Apostolicam Benedictio­ / nem «Urbi et Orbi» impertiens . 47",
+    entry: "1976-12-25|ALLOCUTIONES||In sollemnitate Nativitatis D.N.I.Ch., Apostolicam Benedicti",
+    reason: "AAS 69 (1977) 47, aas-69-1977.txt ll. 271-272 under l. 256 'VIII - ALLOCUTIONES': the Christmas message *Urbi et Orbi* of 25 December 1976, which the index also lists under l. 445 'X - NUNTII RADIOTELEVISIFICI' (l. 447 '1976 Dec. 25 In sollemnitate Nativitatis D.N.I.C, ex externo Basilicae Vaticanae podio 47'), the entry matched to the shelf record `mag:paulus-vi/urbi-et-orbi-christmas-1976`. The volume prints one act at p. 47 (PDF page 47 of AAS-69-1977-ocr.pdf, read 2026-12-26, pdftotext ll. 5-8: 'II / Ad universos Christifideles, in sollemnitate Nativitatis D. N. I. Ch., antequam ex externo Basilicae Vaticanae podio « Urbi et Orbi » Beatissimus Pater impertiit Benedictionem Apostolicam. *'; footnote l. 80 'Die 25 m. decembris a. 1976'). The same act listed twice: held, the message's entry being the act's (owner, 2026-12-26, the deferred addresses' ruling 2).",
+  },
+  "2017:605": {
+    indexLine: "12 Maii » Fatimae, Benedictio candelarum in Sacello Apparitionum / Sanctuarii Nostrae Dominae de Fátima . . . . . . . 605",
+    entry: "2017-05-12|HOMILIAE||Fatimae, Benedictio candelarum in Sacello Apparitionum Sanct",
+    reason: "AAS 109 (2017) 605, aas-indice-2017.txt ll. 322-323 under l. 297 'VIII – HOMILIAE': the blessing of candles at Fatima, 12 May 2017, listed out of order (between 1 March, l. 320, and 25 March, l. 326) and again in order at l. 344 ('12 » » Fatima, Benedictio candelarum in sacello Apparitionum . . 605'), and a third time under l. 670 'XIII – ITINERA APOSTOLICA' (ll. 690-691, held listed-twice). The fascicle acta-giugno2017.pdf prints one act at p. 605 (PDF page 55, read 2026-12-26, pdftotext ll. 5-12: 'ITINERA APOSTOLICA / PEREGRINATIO IN “SANCTUARIUM NOSTRAE DOMINAE DE FATIMA” / (12-13 MAII) / I / Benedictio candelarum in Sacello Apparitionum Sanctuarii Nostrae Dominae de Fatima.*'; footnote l. 33 '* Die 12 Maii 2017.'). The same act listed twice: this line held, the in-order line at l. 344 the act's (owner, 2026-12-26, the deferred addresses' ruling 2).",
+  },
+  "2017:607": {
+    indexLine: "13 » » Fatimae, Sancta Missa et Canonizatio Beatorum Francisci / Marto et Hyacinthae Marto . . . . . . . . . . . . 607",
+    entry: "2017-05-13|HOMILIAE||Fatimae, Sancta Missa et Canonizatio Beatorum Francisci Mart",
+    reason: "AAS 109 (2017) 607, aas-indice-2017.txt ll. 324-325 under l. 297 'VIII – HOMILIAE': the Mass and canonisation of Francisco and Jacinta Marto at Fatima, 13 May 2017, listed out of order (between 1 March, l. 320, and 25 March, l. 326) and again in order at ll. 345-346 ('13 » » Fatima, Sancta Missa et Canonizatio beatorum Francisci et Hyacinthae Marto . . 607'), and a third time under l. 670 'XIII – ITINERA APOSTOLICA' (held listed-twice). The fascicle acta-giugno2017.pdf prints one act at p. 607 (PDF page 57, read 2026-12-26, pdftotext ll. 5-6: 'II / Sancta Missa et Canonizatio beatorum Francisci Marto et Hyacinthae Marto.*'; footnote l. 34 '* Die 13 Maii 2017.'). The same act listed twice: this line held, the in-order line at ll. 345-346 the act's (owner, 2026-12-26, the deferred addresses' ruling 2).",
+  },
+  "2018:315": {
+    indexLine: "20 » » In Sancta Missa in planities urbis Huanchacensis . . . . . 315",
+    entry: "2018-01-20|ALLOCUTIONES||In Sancta Missa in planities urbis Huanchacensis",
+    reason: "AAS 110 (2018) 315, aas-indice-2018.txt l. 420 under l. 382 'XI – ALLOCUTIONES': the Mass at Huanchaco, 20 January 2018, which the index also lists under l. 316 'X – HOMILIAE' (l. 331 '20 » » In Sancta Missa in planitie urbis Huanchacensis. . . . . . . 315'). The fascicle acta-febbraio2018.pdf prints one act at p. 315 (PDF page 141, read 2026-12-26, pdftotext ll. 1-6: '315 / Acta Francisci Pp. / XIV / In Sancta Missa in planitie urbis Huanchacensis.*'; footnote l. 37 '* Die 20 Ianuarii 2018.'), a homily. The same act listed twice: held, the *Homiliae* entry being the act's (owner, 2026-12-26, the deferred addresses' ruling 2).",
+  },
+  "1978:747": {
+    indexLine: "» » 13 In Lateranensi Basilica, die quo eiusdem possessionem cepit, / Romanae dioecesis Episcopus . 747",
+    reason: "AAS 70 (1978) 747, aas-70-1978.txt ll. 400-401 under l. 396 'III - HOMILIAE': John Paul I's homily at his possession of the Lateran. The index and the volume's narrative (p. 745, PDF page 745 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext l. 31: 'Statuto die 13 m. septembris, e Vaticanis Aedibus profectus, Patriarchalem Basilicam Lateranensem Ioannes Paulus I adiit') date it 13 September 1978; vatican.va dates the day 23 September 1978. A disputed date: held until a third source (L'Osservatore Romano, or a historian) settles it, issue #81 part 1 (owner, 2026-12-26).",
+  },
+  "1978:746": {
+    indexLine: "» » 13 Ad Romanae Civitatis supremum Moderatorem 747",
+    reason: "AAS 70 (1978) 746 (the index prints 747; ACTA_PAGE_CORRECTIONS), aas-70-1978.txt l. 417 under l. 404 'IV - ALLOCUTIONES': John Paul I's greeting to the Mayor of Rome at the Capitol, on his way to the Lateran the same day (p. 746, PDF page 746 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext ll. 5-7: 'Consistens ad Capitolium, Civitatis Moderatorem his verbis salutavit : / Onorevole Signor Sindaco,'). Its date is the narrative's, 13 September 1978 (p. 745 l. 31); vatican.va dates the address 23 September 1978 ('Al sindaco di Roma', https://www.vatican.va/content/john-paul-i/it/speeches/documents/hf_jp-i_spe_23091978_rome-mayor.html, read 2026-12-26). A disputed date, the Lateran homily's (ACTA_HOLDS '1978:747'): held until a third source settles it, issue #81 part 1 (owner, 2026-12-26).",
+  },
 };
 
 export interface PageCorrection {
@@ -1496,9 +1534,10 @@ export interface PageCorrection {
  * opens the act at, with both pages read. Applied first of all in the join (join.ts,
  * applyPageCorrections), so the matcher, the creator and the shared-page check see the
  * act's page; a row whose entry the parser no longer opens, or whose printed page the
- * index no longer reads, is a hard error. The eight rows are the cases phases 2b-ii-c,
+ * index no longer reads, is a hard error. The first eight rows are the cases phases 2b-ii-c,
  * 2b-iii-a and 2b-iii-b named for this table (PR #37, #40, #41); every page was read in
- * the volume text on 2026-09-21.
+ * the volume text on 2026-09-21. The sixteen after them are the deferred addresses' (ruling 2),
+ * read on 2026-12-26.
  */
 export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
   // AAS 17 (1925): the index gives *Ex Apostolico officio* (Valença, 27 March 1925) the page
@@ -1564,6 +1603,121 @@ export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
     page: 42,
     indexLine: '   » » 10 Fidelem populum. - B.M.V, in caelum Assumpta dioecesis Ba- / taënsis Patrona confirmatur 43',
     evidence: "AAS 82 (1990) p. 42 (PDF page 42 of AAS-82-1990-ocr.pdf, read 2026-09-21) prints, after a letter dated 23 September 1989, 'II / Beata Maria Virgo in caelum Assumpta dioecesis Bataënsis Patrona confirmatur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Fidelem populum, ad beatam patriam …' (10 October 1989). P. 43 opens *Inter sacras aedes* (Ouidah, 9 November 1989), which the index cites there.",
+  },
+  // The deferred addresses (owner, 2026-12-26, ruling 2): an address or homily the index cites at its
+  // neighbour's page, each held page-shared until now; every page read in the volume on 2026-12-26. The
+  // correction releases the neighbour too.
+  // AAS 32 (1940): the index's `116` for the Easter homily, which opens at 146 (p. 116 opens the constitution *Aleppensis*).
+  "1940|1940-03-24|HOMILIAE||A Sanctissimo D. N. Pio Pp. XII, in Basilica Vaticana habita": {
+    printed: 116,
+    page: 146,
+    indexLine: "1940 Martii 24 A Sanctissimo D. N. Pio Pp. XII, in Basilica Vaticana / habita, inter sacra Paschatis sollemnia .... 116",
+    evidence: "AAS 32 (1940) p. 146 (PDF page 146 of AAS-32-1940-ocr.pdf, read 2026-12-26, pdftotext ll. 28-30) prints 'HOMILIA / A SANCTISSIMO D. N. PIO PP. XII, DIE XXIV MENSIS MARTII ANNI MDCCCCXXXX IN BASILICA VATICANA HABITA, INTER SACRA PASCHATIS SOLLEMNIA.' and opens 'Venerabiles Fratres ac Dilecti Filii,' (l. 32). P. 116 (ll. 26-41) opens 'IV / ALEPPENSIS (DE ISTANBUL) / A VICARIATU APOSTOLICO ALEPPENSI TERRITORIA URBIUM « ADANA », « MERSINA » AC « TARSO » SEPARANTUR ATQUE VICARIATUI APOSTOLICO DE ISTANBUL ADIUNGUNTUR' (9 December 1939), which the index cites there (aas-32-1940.txt l. 91) and the pinned `mag:pius-xii/papal-bull-1939-12-09` carries. The homily's line is aas-32-1940.txt l. 345 under l. 344 'VIII - HOMILIAE'.",
+  },
+  // AAS 47 (1955): the index's `755` for the address to the European Broadcasting Union, which opens at 775 (p. 755 opens *Etsi paterna*).
+  "1955|1955-10-21|ALLOCUTIONES||Iis qui interfuerunt Conventui totius Unionis Europaeae de R": {
+    printed: 755,
+    page: 775,
+    indexLine: "» 21 Iis qui interfuerunt Conventui totius Unionis Europaeae de / Radiodiffusione, Romae habito 755",
+    evidence: "AAS 47 (1955) p. 775 (PDF page 775 of AAS-47-1955-ocr.pdf, read 2026-12-26, pdftotext ll. 31-32) prints 'II / Iis qui interfuerunt Conventui totius Unionis Europaeae de Radiodiffusione, Romae habito. *', opening 'En vous souhaitant une cordiale bienvenue, Messieurs' (l. 33), the footnote 'Habita die 21 Octobris mensis a. 1955' (l. 37). P. 755 (ll. 58-68) opens 'II / S. IOSEPHI DE AMAZONES / APOSTOLICA PRAEFECTURA S. IOSEPHI DE AMAZONES AD GRADUM PERDUCITUR APOSTOLICI VICARIATUS …' (3 July 1956), which the index cites there (aas-47-1955.txt l. 165) and the pinned `mag:pius-xii/etsi-paterna-1956` carries. The address's line is aas-47-1955.txt l. 490 under l. 441 'VIII - ALLOCUTIONES'.",
+  },
+  // AAS 52 (1960): the index's `1001` for the address to the preparatory commissions of Vatican II, which opens at 1004 (p. 1001 opens *Quemadmodum Apostolici*).
+  "1960|1960-11-14|ALLOCUTIONES||Habita in Petriana Basilica ad consilia coetusque Concilio V": {
+    printed: 1001,
+    page: 1004,
+    indexLine: "» » 14 Habita in Petriana Basilica ad consilia coetusque Concilio Va­ / ticano II apparando . 1001",
+    evidence: "AAS 52 (1960) p. 1004 (PDF page 1004 of AAS-52-1960-ocr.pdf, read 2026-12-26, pdftotext ll. 5-9) prints 'ALLOCUTIONES / I / Habita in Petriana Basilica ad consilia coetusque Concilio Vaticano II apparando. * / Venerabiles Fratres, dilecti filii,', the footnote 'Die 14 Novembris mensis a. 1960' (l. 33). P. 1001 (ll. 14-18) opens 'II / NOVA DELEGATIO APOSTOLICA INSULAE MADAGASCARIAE ERIGITUR / IOANNES PP. XXIII / Ad perpetuam rei memoriam. — Quemadmodum Apostolici officii' (3 May 1960), which the index cites there (aas-52-1960.txt l. 287) and the shelf record `mag:ioannes-xxiii/quemadmodum-apostolici-1960` carries. The address's line is aas-52-1960.txt l. 540 under l. 427 'XIII - ALLOCUTIONES'.",
+  },
+  // AAS 68 (1976): the index's `489` for the address to the Libreria Editrice Vaticana, which opens at 498, the digits transposed (p. 489 opens *Ut de latere*).
+  "1976|1976-07-10|ALLOCUTIONES||Ad Moderatorem et administros Officinae Librariae, cui est v": {
+    printed: 489,
+    page: 498,
+    indexLine: "» » 10 Ad Moderatorem et administros Officinae Librariae, cui est vulgo / appellatio « Libreria Editrice Vaticana », quinquaginta exactis / annis ab eius constitutione 489",
+    evidence: "AAS 68 (1976) p. 498 (PDF page 498 of AAS-68-1976-ocr.pdf, read 2026-12-26, pdftotext ll. 19-24) prints 'ALLOCUTIONES / I / Ad Moderatorem et administros Officinae Librariae, cui vulgo appellatio « Libreria Editrice Vaticana », quinquaginta exactis annis ab eius constitutione. * / Carissimi figli della Libreria Editrice Vaticana,', the footnote 'Die 10 mensis iulii a. 1976' (l. 31). P. 489 (ll. 17-20) opens the apostolic letter '… Mariae Droste zu Vischering a divino Corde Iesu honores Beatorum deferuntur. / PAULUS PP. VI / Ad perpetuam rei memoriam. — Ut de latere Christi' (1 November 1975), which the index cites there (aas-68-1976.txt l. 141) and the pinned `mag:paulus-vi/ut-de-latere-1975` carries. The address's line is aas-68-1976.txt l. 474 under l. 389 'XIV - ALLOCUTIONES'.",
+  },
+  // AAS 69 (1977): the index's `528` for the address to the bishops of Provence-Méditerranée, which opens at 523 (p. 528 opens the next address, to Madagascar's bishops, which the index also cites at 528).
+  "1977|1977-05-05|ALLOCUTIONES||Ad sacros Praesules Galliae ecclesiasticarum circumscription": {
+    printed: 528,
+    page: 523,
+    indexLine: "» » 5 Ad sacros Praesules Galliae ecclesiasticarum circumscriptionum / Mediterraneam Provinciam spectantium, occasione visitationis / 528",
+    evidence: "AAS 69 (1977) p. 523 (PDF page 523 of AAS-69-1977-ocr.pdf, read 2026-12-26, pdftotext ll. 5-7) prints 'VI / Ad sacros Praesules ecclesiasticarum Galliae circumscriptionum Mediterraneam Provinciam spectantium, occasione visitationis « Ad limina » coram admissos. / Chers Frères', the footnote 'Die 5 m. maii a. 1977' (l. 34). P. 528 (ll. 19-21) opens 'VII / Ad Madagascariae sacros Praesules, occasione visitationis « Ad limina » coram admissos.*' (6 May 1977), cited there by the index's next line (aas-69-1977.txt l. 346). The entry's line is aas-69-1977.txt l. 343 under l. 256 'VIII - ALLOCUTIONES'.",
+  },
+  // AAS 70 (1978): the index's `747` for John Paul I's greeting to the Mayor of Rome on the day he took possession of the Lateran, which the volume prints at 746 (p. 747 opens the Lateran homily). The entry and the homily are held all the same (ACTA_HOLDS '1978:746', '1978:747'): their date is disputed (issue #81).
+  "1978|1978-09-13|ALLOCUTIONES||Ad Romanae Civitatis supremum Moderatorem": {
+    printed: 747,
+    page: 746,
+    indexLine: "» » 13 Ad Romanae Civitatis supremum Moderatorem 747",
+    evidence: "AAS 70 (1978) p. 746 (PDF page 746 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext ll. 5-8) prints, in the narrative begun on p. 745 (l. 31 'Statuto die 13 m. septembris, e Vaticanis Aedibus profectus, Patriarchalem Basilicam Lateranensem Ioannes Paulus I adiit'), 'Consistens ad Capitolium, Civitatis Moderatorem his verbis salutavit : / Onorevole Signor Sindaco, / Le sono vivamente grato per queste espressioni deferenti e sincere'. P. 747 (ll. 5-12) prints 'In Lateranensem deinde Basilicam ingressus est … hanc Homiliam pronuntiavit … / Ringrazio di cuore il Cardinale Vicario', the homily the index cites there (aas-70-1978.txt l. 400 under l. 396 'III - HOMILIAE'). The address's line is aas-70-1978.txt l. 417 under l. 404 'IV - ALLOCUTIONES'.",
+  },
+  // AAS 70 (1978): the index's `983` for John Paul II's address to the extraordinary missions, which opens at 978 (p. 983 opens his greeting to the Mayor of Rome, which the index also cites at 983); the index's page column is broken by the OCR here.
+  "1978|1978-10-23|ALLOCUTIONES||Ad Legationes extra ordinem, eadem de causa praesentes": {
+    printed: 983,
+    page: 978,
+    indexLine: "» » 23 Ad Legationes extra ordinem, eadem de causa praesentes . . 983",
+    evidence: "AAS 70 (1978) p. 978 (PDF page 978 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext ll. 13-16) prints 'Postridie autem, 23 m. octobris, mane, clarissimos eosdem Viros ex supra recensitis extra Ordinem Legationibus, in Aula Benedictionum coram admissos, consalutavit ad eosque hanc allocutionem habuit: / Excellences, Mesdames, Messieurs,'. P. 983 (ll. 18-21) prints 'Statuto die 12 m. novembris … Consistens ad Capitolium, Civitatis supremum Moderatorem hisce verbis resalutavit : / Signor Sindaco!' (12 November 1978), which the index cites there (aas-70-1978.txt l. 463). The entry's line is aas-70-1978.txt l. 462 under l. 446 'II - ALLOCUTIONES'.",
+  },
+  // AAS 74 (1982): the index's `436` for the address to bishops of Nigeria, which opens at 434 (p. 436 opens the next address, to the bishops of Piedmont, which the index also cites at 436).
+  "1982|1982-01-21|ALLOCUTIONES||Ad quosdam Nigeriae sacros praesules occasione oblata «ad Li": {
+    printed: 436,
+    page: 434,
+    indexLine: "» » 21 Ad quosdam Nigeriae sacros praesules occasione oblata «ad Li­ / mina » visitationis coram admissos 436",
+    evidence: "AAS 74 (1982) p. 434 (PDF page 434 of AAS-74-1982-ocr.pdf, read 2026-12-26, pdftotext ll. 15-17) prints 'VIII / Ad quosdam Nigeriae sacros praesules occasione oblata « ad Limina » visitationis coram admissos. *', the footnote 'Die 21 m. Ianuarii a. 1982' (l. 69). P. 436 (ll. 45-46) opens 'IX / Ad Pedemontii et Vallis Augustanae episcopos occasione oblata « ad Limina » visitationis coram admissos. *' (23 January 1982), cited there by the index's next line (aas-74-1982.txt l. 481). The entry's line is aas-74-1982.txt l. 479 under l. 370 'X - ALLOCUTIONES'.",
+  },
+  // AAS 76 (1984): the index's `260` for the address to bishops of Mexico, which opens at 360 (p. 260 opens *Fuisse Mariam*).
+  "1984|1983-10-01|ALLOCUTIONES||Ad quosdam Mexici episcopos occasione oblata « ad Limina » v": {
+    printed: 260,
+    page: 360,
+    indexLine: "» Oct. 1 Ad quosdam Mexici episcopos occasione oblata « ad Limina » / visitationis coram admissos 260",
+    evidence: "AAS 76 (1984) p. 360 (PDF page 360 of AAS-76-1984-ocr.pdf, read 2026-12-26, pdftotext ll. 16-20) prints 'II / Ad quosdam Mexici episcopos occasione oblata « ad Limina » visitationis coram admissos.* / Queridos Hermanos en el episcopado:', the footnote '* Die 1 m. Octobris a. 1983.' (l. 40). P. 260 (ll. 4-10) opens 'LITTERAE APOSTOLICAE / I / Maria, « Dei Mater », dioecesis Phanthietensis, in Vietnamia, Patrona confirmatur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Fuisse Mariam' (24 November 1983), which the index cites there (aas-76-1984.txt l. 176) and the shelf record `mag:ioannes-paulus-ii/fuisse-mariam-1983` carries. The address's line is aas-76-1984.txt l. 316 under l. 277 'XI - ALLOCUTIONES'.",
+  },
+  // AAS 77 (1985): the index's `137` for the address to the Italian bishops, which opens at 139 (p. 137 opens the address to the Argentine ambassador, which the index also cites at 137).
+  "1985|1984-10-15|ALLOCUTIONES||Ad Italiae episcopos coram admissos": {
+    printed: 137,
+    page: 139,
+    indexLine: "» » 15 Ad Italiae episcopos coram admissos 137",
+    evidence: "AAS 77 (1985) p. 139 (PDF page 139 of AAS-77-1985-ocr.pdf, read 2026-12-26, pdftotext ll. 5-6) prints 'V / Ad Italiae episcopos coram admissos.*', the footnote 'Die 15 m. Octobris a. 1984' (l. 37). P. 137 (ll. 5-7) opens 'IV / Ad Exc.mum Virum Iacobum Emmanuel de Estrada, Argentinae apud Sedem Apostolicam constitutum Legatum.*' (9 October 1984), cited there by the index's line before (aas-77-1985.txt l. 267). The entry's line is aas-77-1985.txt l. 270 under l. 261 'XIII - ALLOCUTIONES'.",
+  },
+  // AAS 78 (1986): the index's `1225` for the address to the priests of Cesena, which opens at 1235 (p. 1225 opens the address to members of the Opera di Maria, which the index also cites at 1225).
+  "1986|1986-05-10|ALLOCUTIONES||Cesenae, ad presbyteros": {
+    printed: 1225,
+    page: 1235,
+    indexLine: "» » 10 Cesenae, ad presbyteros 1225",
+    evidence: "AAS 78 (1986) p. 1235 (PDF page 1235 of AAS-78-1986-ocr.pdf, read 2026-12-26, pdftotext ll. 28-29) prints 'VII / Cesenae, in Italia, ad presbyteros habita.*', the footnote 'Die 10 m. Maii a. 1986' (l. 50). P. 1225 (ll. 25-26) opens 'V / Ad quosdam sodales Operis Mariae coram admissos.*' (4 May 1986), cited there by the index's line before (aas-78-1986.txt l. 387). The entry's line is aas-78-1986.txt l. 390 under l. 206 'X - ALLOCUTIONES'.",
+  },
+  // AAS 79 (1987): the index's `1503` for the address to the bishops of Malta, which opens at 1513 (p. 1503 opens the address to the Liberian ambassador, which the index also cites at 1503).
+  "1987|1987-06-04|ALLOCUTIONES||Melitae episcopis": {
+    printed: 1503,
+    page: 1513,
+    indexLine: "» Melitae episcopis 1503",
+    evidence: "AAS 79 (1987) p. 1513 (PDF page 1513 of AAS-79-1987-ocr.pdf, read 2026-12-26, pdftotext ll. 43-44) prints 'XIV / Ad Melitae episcopos sacra limina visitantes.*', the footnote 'Die 4 m. Iunii a. 1987' (l. 72). P. 1503 (ll. 25-27) opens 'XI / Ad exc.mum virum Guillelmum A. Givens, Liberiae apud Sanctam Sedem constitutum Legatum.*' (1 June 1987), cited there by the index's line before (aas-79-1987.txt l. 401). The entry's line is aas-79-1987.txt l. 406 under l. 258 'X - ALLOCUTIONES'. The volume's Index generalis gives Malta 1513 (evidence of 2026-12-26, its p. 1571 l. 32).",
+  },
+  // AAS 80 (1988): the index's `1347` for the address to the ambassador of Gabon, which opens at 1346 (p. 1347 opens the address to the bishops of Mali, which the index also cites at 1347). The key carries the parser's date, February: the volume dates both addresses March (below), the month the index prints in the fused line at 1296 (report §2.2); a split of that line re-dates the chain, and this key follows it.
+  "1988|1988-02-25|ALLOCUTIONES||Ad Exc.mum virum Ioannem C. Labouba, Gabonis apud S. Sedem L": {
+    printed: 1347,
+    page: 1346,
+    indexLine: "» » 25 Ad Exc.mum virum Ioannem C. Labouba, Gabonis apud S. Se­ / dem Legatum 1347",
+    evidence: "AAS 80 (1988) p. 1346 (PDF page 1346 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext ll. 13-15) prints 'XV / Ad exc.mum virum Ioannem Claudium Labouba, Gabonis apud Sanctam Sedem Legatum.*', the footnote 'Die 25 m. Martii a. 1988' (l. 46). P. 1347 (ll. 27-28) opens 'XVI / Ad Maliae episcopos sacra limina visitantes.*' (footnote l. 43 'Die 26 m. Martii a. 1988'), cited there by the index's next line (aas-80-1988.txt l. 478). The entry's line is aas-80-1988.txt l. 476 under l. 327 'XII - ALLOCUTIONES'.",
+  },
+  // AAS 82 (1990): the index's `422` for the homily of the canonisation of Agnes of Bohemia and Albert Chmielowski, which opens at 427 (p. 422 opens the homily of 1 November 1989, which the index also cites at 422).
+  "1990|1989-11-12|HOMILIAE||Ob decretos Agneti de Bohemia et Alberto Chmielowski Sanctor": {
+    printed: 422,
+    page: 427,
+    indexLine: "» » 12 Ob decretos Agneti de Bohemia et Alberto Chmielowski Sanc­ / torum honores . . 422",
+    evidence: "AAS 82 (1990) p. 427 (PDF page 427 of AAS-82-1990-ocr.pdf, read 2026-12-26, pdftotext ll. 16-18) prints 'II / In Petriana basilica habita ob decretos Beatis Agneti a Bohemia et Alberto Chmielowski Sanctorum caelitum honores.*', the footnote 'Die 12 m. Novembris a. 1989' (l. 50). P. 422 (ll. 15-18) opens 'HOMILIAE / I / In foro S. Petri habita ob decretos Dei Servis Gaspari Bertoni et Richardo Pampuri Beatorum caelitum honores.*' (1 November 1989), cited there by the index's line before (aas-82-1990.txt l. 190). The entry's line is aas-82-1990.txt l. 192 under l. 182 'XI - HOMILIAE'.",
+  },
+  // AAS 94 (2002): the index's `21` for the address to the bishops of Nicaragua, which opens at 40 -- the parser read the day, 21, as the page, the page column standing apart (p. 21 opens *Utinam beatam*).
+  "2002|2001-09-21|ALLOCUTIONES||Ad episcopos Nicaraguae": {
+    printed: 21,
+    page: 40,
+    indexLine: "» » 21 Ad episcopos Nicaraguae 21",
+    evidence: "AAS 94 (2002) p. 40 (PDF page 40 of AAS-94-2002-ocr.pdf, read 2026-12-26, pdftotext ll. 21-23) prints 'III / Ad episcopos Nicaraguae.* / Amadísimos Hermanos en el episcopado:', the footnote '* Die 21 Septembris 2001.' (l. 31). P. 21 (ll. 5-9) opens 'V / Venerabili Dei Servae Mariae a Sancti Ioannis Patrocinio Beatorum honores decernuntur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — « Utinam beatam' (11 March 2001), which the index cites there (aas-94-2002.txt l. 125) and the shelf record `mag:ioannes-paulus-ii/utinam-beatam-2001` carries. The address's line is aas-94-2002.txt l. 239 under l. 233 'XI - ALLOCUTIONES'.",
+  },
+  // AAS 106 (2014): the index's `69` for the homily of the Baptism of the Lord, which opens at 68 (p. 69 opens the vespers homily of 25 January, which the index also cites at 69).
+  "2014|2014-01-12|HOMILIAE||In Die Festo Baptismatis Domini, dum S.P. Eucharistiam celeb": {
+    printed: 69,
+    page: 68,
+    indexLine: "» » 12 In Die Festo Baptismatis Domini, dum S.P. Eucharistiam ce- / lebrat atque nonnullos pueros Sacro Fonte lustrat . . . 69",
+    evidence: "AAS 106 (2014) p. 68, the fascicle acta-febbraio2014.pdf (PDF page 6, read 2026-12-26, pdftotext ll. 1-6), prints '68 / … / II / In Die Festo Baptismatis Domini, dum Summus Pontifex Eucharistiam celebrat atque nonnullos pueros Sacro Fonte lustrat.*', the footnote '* Die 12 Ianuarii 2014.' (l. 29). P. 69 (PDF page 7, ll. 3-6) opens 'III / Exeunte Hebdomada Precationis pro Unitate Christianorum.*' (footnote l. 33 '* Die 25 Ianuarii 2014.'), cited there by the index's next line (aas-indice-2014.txt l. 221). The entry's line is aas-indice-2014.txt ll. 219-220 under l. 209 'VII – HOMILIAE'.",
   },
 };
 
@@ -4359,6 +4513,52 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "vigesimoquarto del Nostro Pontificato. LEO PP. XIII.' (the shelf's URL slug dates it 19010228, its record 1901-03-28, the "
       + "dateline's). The scanner enters both at 641 (ass-33-1900.entries.json, anchor `dateline`), and both letters are on the "
       + "letters shelf.",
+  },
+  // The deferred addresses (owner, 2026-12-26, ruling 2): the pages where two acts really begin, an
+  // address or homily beside a short letter or another address, each page read in the volume.
+  "AAS:51:190": {
+    documentIds: ["mag:ioannes-xxiii/octogesimum-natalem-1959", "mag:ioannes-xxiii/discourse-address-1959-02-10"],
+    evidence: "AAS 51 (1959) p. 190 (PDF page 190 of AAS-51-1959-ocr.pdf, read 2026-12-26, pdftotext ll. 9-31) opens two acts: 'II / AD EXCMUM P. D. LUDOVICUM SHVOY, EPISCOPUM ALBAE REGALENSIS, OCTOGESIMUM NATALEM AGENTEM. / IOANNES PP. XXIII / Octogesimum natalem, quem tu, Venerabilis Frater, mox celebraturus es …', a short letter ended on the page ('Ex Aedibus Vaticanis, die xxv m. Februarii a. MCMLIX.', l. 25), and, below it, 'ALLOCUTIONES / I / Ad Concionatores sacri temporis Quadragesimalis in Urbe. * / Diletti figli,' (ll. 28-31; footnote l. 36 'Habita die 10 Februarii mensis a. 1959'). The index cites both at 190 (aas-51-1959.txt l. 549 `25 Octogesimum natalem. - Ad Excmum P. D, Ludovicum Shvoy … 190`, l. 662 `» Febr. 10 Ad Concionatores sacri temporis Quadragesimalis in Urbe . . 190`).",
+  },
+  "AAS:58:512": {
+    documentIds: ["mag:paulus-vi/discourse-address-1966-06-16", "mag:paulus-vi/discourse-address-1966-06-20"],
+    evidence: "AAS 58 (1966) p. 512 (PDF page 512 of AAS-58-1966-ocr.pdf, read 2026-12-26, pdftotext ll. 5-32) prints two short addresses: 'XI / Ad Excellentissimum Virum Mohamad Nazir Isa Datuk Basa Nan Balimo, Reipublicae Indonesiae cum auctoritate Legatum, qui Summo Pontifici Litteras concrediti muneris fidem facientes tradidit.* / Mister Ambassador,' and, lower on the same page, 'XII / Ad Excellentissimum Virum Ioannem Schwarzenberg, Reipublicae Foederatarum Austriae Civitatum cum auctoritate Legatum … / Hochgeehrter Herr Botschafter!' (footnotes ll. 37-38 'Die 16 mensis iunii a. 1966', 'Die 20 mensis iunii a. 1966'). The index cites both at 512 (aas-58-1966.txt l. 627 `» » 16 Ad Excellentissimum Virum Mohamad Nazir Isa Datuk Basa Nan …`, l. 632 `1966 Iun. 20 Ad Excellentissimum Virum Ioannem Schwarzenberg …`).",
+  },
+  "AAS:58:902": {
+    documentIds: ["mag:paulus-vi/discourse-address-1966-10-06", "mag:paulus-vi/discourse-address-1966-10-08"],
+    evidence: "AAS 58 (1966) p. 902 (PDF page 902 of AAS-58-1966-ocr.pdf, read 2026-12-26, pdftotext ll. 5-33) prints two short addresses: 'VII / Ad Excellentissimum Virum Nyemba Wales Mbekeani, Summo Pontifici demandati muneris testes tradentem Litteras, quibus primus apud Sedem Apostolicam Reipublicae Malaviensis liberis cum mandatis Legatus constituitur. * / Mister Ambassador,' and, lower on the same page, 'VIII / Iis qui interfuerunt Coetui sexto Romae habito a Sodalitate Internationali Biologiae Clinicae. ** / Chers Messieurs,' (footnotes ll. 37-38 'Die 6 mensis octobris a. 1966', 'Die 8 mensis octobris a. 1966'). The index cites both at 902 (aas-58-1966.txt l. 682 `» » 6 Ad Excellentissimum Virum Nyemba Wales Mbekeani …`, l. 686 `» » 8 Iis qui interfuerunt Coetui sexto … Biologiae Clinicae 902`).",
+  },
+  "AAS:59:151": {
+    documentIds: ["mag:paulus-vi/discourse-address-1967-01-30", "mag:paulus-vi/discourse-address-1967-02-06-1"],
+    evidence: "AAS 59 (1967) p. 151 (PDF page 151 of AAS-59-1967-ocr.pdf, read 2026-12-26, pdftotext ll. 5-31) prints two short addresses: 'IX / Ad Excellentissimum Virum Il Yung Chung, Coreanae Reipublicae liberis cum mandatis Legatum, Summo Pontifici Litteras commissi muneris testes tradentem. * / Mister Ambassador,' and, lower on the same page, 'X / Ad Excellentissimum Virum Ioannem Baptistam Fritz, Haitianae Reipublicae cum auctoritate Legatum, Summo Pontifici Litteras demandati muneris testes tradentem. **' (footnotes ll. 42-43 'Die 30 mensis ianuarii 1967', 'Die 6 mensis februarii 1967'). The index cites both at 151 (aas-59-1967.txt l. 583 `» » 30 Ad Excellentissimum Virum II Yung Chung …`, l. 586 `» Febr. 6 Ad Excellentissimum Virum Ioannem Baptistam Fritz …`).",
+  },
+  "AAS:60:344": {
+    documentIds: ["mag:paulus-vi/discourse-address-1968-05-30", "mag:paulus-vi/discourse-address-1968-06-03"],
+    evidence: "AAS 60 (1968) p. 344 (PDF page 344 of AAS-60-1968-ocr.pdf, read 2026-12-26, pdftotext ll. 5-48) prints two short addresses: 'VII / Ad Excellentissimum Virum Iosephum Dudley Lawrence, Liberianae Reipublicae primum apud Sedem Apostolicam cum auctoritate Legatum … / Mister Ambassador,' and, lower on the same page, 'VIII / Ad Excellentissimum Virum Iosephum Desideratum Mobutu, Congolensis Reipublicae Praesidem. ** / Monsieur le Président,' (footnotes ll. 52-53 'Die 30 mensis maii a. 1968', 'Die 3 mensis iunii a. 1968'). The index cites both at 344 (aas-60-1968.txt l. 457 `» » 30 Ad Excellentissimum Virum Iosephum Dudley Lawrence …`, l. 461 `» Iun. 3 Ad Excellentissimum Virum Iosephum Desideratum Mobutu …`).",
+  },
+  "AAS:61:309": {
+    documentIds: ["mag:paulus-vi/discourse-address-1969-04-16-1", "mag:paulus-vi/discourse-address-1969-04-16-2"],
+    evidence: "AAS 61 (1969) p. 309 (PDF page 309 of AAS-61-1969-ocr.pdf, read 2026-12-26, pdftotext ll. 10-29) prints, after the end of an address in Spanish, 'II / Christifidelibus coram admissis, post habitum sermonem, Beatissimus Pater nuntiat Se proximo mense iunio Genavam iturum … / Il tema di queste Nostre parole' and, lower on the same page, 'III / Iis qui interfuerunt Coetui Internationali Societatum Biblicarum Catholicarum, Romae habito. ** / On April 24 of last year' (footnotes ll. 34-35, both 'Die 16 mensis aprilis a. 1969'). The index cites both at 309 (aas-61-1969.txt l. 444 `1969 Apr. 16 Christifidelibus coram admissis …`, l. 449 `» » » Iis qui interfuerunt Coetui Internationali Societatum Biblicarum Catholicarum …`); of one date, their ordinals follow the page's order.",
+  },
+  "AAS:61:568": {
+    documentIds: ["mag:paulus-vi/discourse-address-1969-07-28", "mag:paulus-vi/discourse-address-1969-07-30"],
+    evidence: "AAS 61 (1969) p. 568 (PDF page 568 of AAS-61-1969-ocr.pdf, read 2026-12-26, pdftotext ll. 5-60) prints two short addresses: 'VI / Ad Excellentissimum Virum Georgium M. Kamba, primum apud Sedem Apostolicam Reipublicae Ugandensis cum auctoritate Legatum … / Mister Ambassador,' and, lower on the same page, 'VII / Christifidelibus coram admissis habita a Beatissimo Patre, pridie quam in Ugandam iter faceret. ** / Diletti' (footnotes ll. 71-72 'Die 28 mensis iulii a. 1969', 'Die 30 mensis iulii a. 1969'). The index cites both at 568 (aas-61-1969.txt l. 538 `» » 28 Ad Excellentissimum Virum Georgium M. Kamba …`, l. 542 `» » 30 Christifidelibus coram admissis habita a Beatissimo Patre …`).",
+  },
+  "AAS:62:293": {
+    documentIds: ["mag:paulus-vi/discourse-address-1970-04-23", "mag:paulus-vi/discourse-address-1970-04-24-1"],
+    evidence: "AAS 62 (1970) p. 293 (PDF page 293 of AAS-62-1970-ocr.pdf, read 2026-12-26, pdftotext ll. 5-56) prints two short addresses: 'VII / Ad Excellentissimum Virum Ioannem Everett Robbins, Canadensis Nationis primum cum auctoritate Legatum … / Mister Ambassador,' and, lower on the same page, 'VIII / In Calaritano aëronavium portu habita ad honorabilem Virum Lucium Abis, Regionis Sardae Praesidem … / Signor Presidente della Regione Sarda!' (footnotes ll. 58-59 'Die 23 mensis aprilis a. 1970', 'Die 24 mensis aprilis a. 1970'). The index cites both at 293 (aas-62-1970.txt l. 405 `» » 23 Ad Excellentissimum Virum Ioannem Everett Robbins …`, l. 409 `» » 24 In Calaritano aëronavium portu habita …`).",
+  },
+  "AAS:68:661": {
+    documentIds: ["mag:paulus-vi/discourse-address-1976-10-16", "mag:paulus-vi/discourse-address-1976-10-21-1"],
+    evidence: "AAS 68 (1976) p. 661 (PDF page 661 of AAS-68-1976-ocr.pdf, read 2026-12-26, pdftotext ll. 5-26) prints two short addresses: 'III / Ad Patriarchatus Russiae peregrinos, coram admissos. * / Soyez les bienvenus ici, pèlerins de l'Eglise Russe' and, lower on the same page, 'IV / Ad Exc.mum Virum Liberinum Ndabakwaje, Burundiae apud Sedem Apostolicam liberis cum mandatis Legatum … / Monsieur' (footnotes ll. 34-35 'Die 16 m. octobris a. 1976', 'Die 21 m. octobris a. 1976'). The index cites both at 661 (aas-68-1976.txt l. 505 `» » 16 Ad Patriarchatus Russiae peregrinos, coram admissos . . . 661`, l. 506 `» » 21 Ad Exc.mum Virum Liberium Ndabakwaje …`).",
+  },
+  "AAS:74:266": {
+    documentIds: ["mag:ioannes-paulus-ii/valde-optabile-1981", "mag:ioannes-paulus-ii/homily-1982-01-01"],
+    evidence: "AAS 74 (1982) p. 266 (PDF page 266 of AAS-74-1982-ocr.pdf, read 2026-12-26, pdftotext ll. 15-54) prints 'IV / In Guinea Aequinoctiali seu « Aequatoriali » Nuntiatura Apostolica constituitur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Valde optabile est Nobis …', a short letter ended on the page ('die XXVIII mensis Decembris, anno Domini MCMLXXXI', ll. 27-28), and, below it, 'HOMILIA / Calendis Ianuariis in Vaticana basilica habita.* / « La Pace, dono di Dio affidato agli uomini »' (ll. 51-53; footnote l. 60 'Die 1 m. Ianuarii a. 1982'). The index cites both at 266 (aas-74-1982.txt l. 195 `» » 28 Valde optabile. - In Guinea Aequinoctiali …`, l. 318 `1982 Ian. 1 Calendis Ianuariis in Vaticana Basilica habita 266`).",
+  },
+  "AAS:80:603": {
+    documentIds: ["mag:ioannes-paulus-ii/discourse-address-1987-10-01", "mag:ioannes-paulus-ii/discourse-address-1987-10-29-1"],
+    evidence: "AAS 80 (1988) p. 603 (PDF page 603 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext ll. 5-34) prints 'ALLOCUTIONES / I / VII ineunte ordinario generali coetu Synodi episcoporum habita.* / In hac prima Synodi Episcoporum congressione …', a short address ended on the page (ll. 31-32), and, below it, 'II / Ad exc.mum virum Paulum Verbeek Rei publicae Foederatae Germaniae constitutum Legatum.*' (footnotes ll. 41-42 'Die 1 mensis Octobris a. 1987', 'Die 29 m. Octobris a. 1987'). The index cites both at 603 (aas-80-1988.txt l. 351 `» Oct. 1 VII ineunte ordinario generali coetu Synodi episcoporum . . 603`, l. 352 `» » 29 Ad Exc.mum virum Paulum Verbeek …`).",
   },
 };
 
