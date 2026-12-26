@@ -261,8 +261,8 @@ p('   evidence: the 40 ambiguous entries (§4) and the 12 documents two entries 
 p(`2. **The Francis shelves are selections, and the index is the record.** The index names ${constitutionsInIndex()} apostolic constitutions and ${lettersInIndex()}`);
 p('   apostolic letters over 2015–2024; vatican.va\'s apost_constitutions and apost_letters shelves carry 49 and 59 (plain) for the');
 p('   same pontificate, and the *bulls* shelf none of the ' + decretals + ' canonisation decretals. Almost every unmatched entry of §6 is a');
-p('   **shelf gap** of this kind, and every one prints an incipit, a date and a page: phase 2a made ' + creation.created.length + ' of them documents (§8)');
-p('   and held ' + creation.held.length + ' with a reason (§9).');
+p('   **shelf gap** of this kind, or since #72 a letter or message of a shelf not harvested, and every one prints a date and a page:');
+p('   the creator made ' + creation.created.length + ' of them documents (§8) and held ' + creation.held.length + ' with a reason (§9).');
 p('3. **The index\'s chronology is not reliable at the ditto mark — and once it was the parser.** Two acts the shelf holds are');
 p('   entered under the wrong month (*Vultum Dei quaerere* reads 29 July for 29 June; *De concordia inter Codices* 31 March for');
 p('   31 May) and are matched by the curated corrections of `curation.ts`, each quoting the act\'s own dating formula. The third');
@@ -297,13 +297,19 @@ p('   (a page split `76 4`, ditto marks read `? ?`, a page glued to a footnote d
     byClass.set(k, (byClass.get(k) ?? 0) + 1);
   }
   const provisional = born.filter((c) => c.record.idStatus === 'provisional').length;
+  const provisionalByClass = new Map<string, number>();
+  for (const c of born.filter((x) => x.record.idStatus === 'provisional')) {
+    const k = `${c.record.genre}${c.record.characteristics?.length ? '+' + c.record.characteristics.join('+') : ''}`;
+    provisionalByClass.set(k, (provisionalByClass.get(k) ?? 0) + 1);
+  }
   const quoted = born.filter((c) => c.entry.quoted).length;
   const minted = born.length - provisional;
   const guard = creation.held.filter((h) => ['class-mismatch', 'possible-identity', 'near-miss', 'same-incipit-elsewhere'].includes(h.reason)).length;
   const collisions = creation.held.filter((h) => h.reason === 'id-collision').length;
   p(`8. **The shelves\' gaps are now documents, and the guard held ${guard}** (the four guard reasons of §9; ${collisions} more by the id-collision rule)**.** ${born.length} AAS-only documents (§8): `
-    + [...byClass].sort().map(([k, n]) => `${n} ${k}`).join(', ') + `; ${provisional} provisional (a constitution the index names`);
-  p('   by toponym only), and the rest minted from the index\'s incipit exactly as a shelf incipit mints. None carries `incipitLang`:');
+    + [...byClass].sort().map(([k, n]) => `${n} ${k}`).join(', ') + `; ${provisional} provisional (an act the index names without an incipit:`);
+  p(`   ${[...provisionalByClass].sort().map(([k, n]) => `${n} ${k}`).join(', ')}),`);
+  p('   and the rest minted from the index\'s incipit exactly as a shelf incipit mints. None carries `incipitLang`:');
   p(`   the index wraps the beatification letters\' Latin incipits in guillemets as it does vernacular ones (${quoted} of the ${minted} minted`);
   p('   records are quoted), so the guillemets mark a quotation, not a language, and the shelf harvest sets the field nowhere (spec §4,');
   p('   corrected in PR #32).');
@@ -505,7 +511,7 @@ p();
     byClass.set(k, (byClass.get(k) ?? 0) + 1);
   }
   p('By issuer: ' + [...byIssuer].sort().map(([k, n]) => `\`${k}\` ${n}`).join('; ') + '. By class: '
-    + [...byClass].sort().map(([k, n]) => `${k} ${n}`).join('; ') + '. Provisional (toponym only): '
+    + [...byClass].sort().map(([k, n]) => `${k} ${n}`).join('; ') + '. Provisional (no incipit read): '
     + creation.created.filter((c) => c.record.idStatus === 'provisional').length + '.');
   p();
   // The material for a circumscription-keyword PR (spec §4): the index's own verbs.
