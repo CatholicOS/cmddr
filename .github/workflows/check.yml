@@ -23,8 +23,13 @@ jobs:
 
       - run: npm run check
 
+      # The gazetteer is built offline from the committed Wikidata responses
+      # (tools/fixtures/gazetteer/wikidata/): a curated row or a reader change that
+      # moves a form must come with the regenerated data/gazetteer*.json.
       - name: Regeneration drift
         run: |
+          npm run gazetteer -- --offline
+          git diff --exit-code data/gazetteer.json data/gazetteer-review.json
           npm run harvest
           npm run render
           git diff --exit-code data/ registry/
