@@ -14,7 +14,8 @@ import { slugify } from '../src/slug.js';
 import { isActaShelf, isAasShelf, isAssShelf, createFromActa, ADDRESS_CATEGORIES, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import { incipitSlug, matchActa } from '../src/acta/match.js';
-import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_DISTINCT, ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey as actaCurationKey, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
+import { parseActaIndex } from '../src/acta/index.js';
+import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_DISTINCT, ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey as actaCurationKey, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
 import { applyActa, citeRef, loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
@@ -3202,6 +3203,25 @@ describe('the AAS reference (acta reference spec)', () => {
     for (const key of Object.keys(ACTA_ADDRESS_INCIPITS)) {
       const e = entries.find((x) => actaCurationKey(x) === key)!;
       expect(ADDRESS_CATEGORIES.has(categoryForHeading(e.category)!.id) || key in ACTA_CREATE_AS, key).toBe(true);
+    }
+  });
+
+  it('keeps every ACTA_CURATED_ENTRIES row live: its lines stand in the fixture, the parser reads no entry there, and the join adds exactly one', () => {
+    const joined = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries);
+    expect(Object.keys(ACTA_CURATED_ENTRIES).sort()).toEqual(['1949:182']);
+    for (const [key, row] of Object.entries(ACTA_CURATED_ENTRIES)) {
+      const source = ACTA_SOURCES.find((s) => s.file === row.file);
+      expect(source, key).toBeDefined();
+      const text = readFileSync(row.file, 'utf8');
+      const quoted = text.split('\n').slice(row.lines[0] - 1, row.lines[1]).map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => l !== '');
+      expect(quoted.join(' / '), key).toBe(row.indexLine);
+      // The parser alone reads no entry at the key: the row fails the day it starts to.
+      const bare = parseActaIndex(text, { year: source!.year, volume: source!.volume, ...(source!.part ? { part: source!.part } : {}), ...source!.parse });
+      expect(bare.entries.filter((e) => actaCurationKey(e) === key), key).toHaveLength(0);
+      const at = joined.filter((e) => actaCurationKey(e) === key);
+      expect(at, key).toHaveLength(1);
+      expect(at[0]!.pageSource, key).toBe('curated');
+      expect(categoryForHeading(at[0]!.category)?.id, key).toBe('Hortationes');
     }
   });
 

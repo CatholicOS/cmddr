@@ -741,7 +741,7 @@ for (const [key, row] of Object.entries(ACTA_CREATE_AS).sort((a, b) => cmp(a[0],
   p(`| ${code(key)} | ${code(row.indexLine)} | ${outcome(e)} | ${hs.length ? hs.map((h) => cands(now, h.candidates)).join('; ') : '—'} | ${hs.length ? hs.map((h) => md(h.note)).join('; ') : '—'} |`);
 }
 p();
-p('Two more addresses of the series the parser reads no entry for, so no ACTA_CREATE_AS row can name them: each needs a curated entry. The fixture lines, quoted:');
+p('Two more addresses of the series the parser reads no entry for. Each needs a curated entry (ACTA_CURATED_ENTRIES, the owner\'s second rulings, spec §5.7 G) before an ACTA_CREATE_AS row can name it. The fixture lines, quoted, and what the join reads at each:');
 p();
 {
   /** The heading line and the lines after it up to the next heading, from the fixture. */
@@ -755,8 +755,11 @@ p();
       if (lines[i]!.trim() !== '') rows.push(`l. ${i + 1}: '${lines[i]!.replace(/\s+/g, ' ').trim()}'`);
     }
     const volume = Number(file.split('-')[1]);
-    const parsed = now.acta.entries.filter((e) => e.series === 'AAS' && e.volume === volume && e.page === page);
-    return `${file} ${rows.join('; ')}. Entries the parser reads at ${citeRef({ series: 'AAS', volume, year, page })}, of any category: ${parsed.length}${parsed.length ? ` (${parsed.map((e) => `${catId(e)}: ${line(e)}`).join('; ')})` : ''}.`;
+    const onPage = now.acta.entries.filter((e) => e.series === 'AAS' && e.volume === volume && e.page === page);
+    const parsed = onPage.filter((e) => e.pageSource !== 'curated');
+    const curated = onPage.filter((e) => e.pageSource === 'curated');
+    const fate = curated.length ? ` Curated entry (ACTA_CURATED_ENTRIES): ${curated.map((e) => `${catId(e)}: ${line(e)}, ${outcome(e)}`).join('; ')}.` : ' Curated entry (ACTA_CURATED_ENTRIES): none.';
+    return `${file} ${rows.join('; ')}. Entries the parser reads at ${citeRef({ series: 'AAS', volume, year, page })}, of any category: ${parsed.length}${parsed.length ? ` (${parsed.map((e) => `${catId(e)}: ${line(e)}`).join('; ')})` : ''}.${fate}`;
   };
   p(`- **AAS 37 (1945) 33**, heading \`IUSTRUCTIO PASTORALIS\` (the OCR's *Instructio*), no date on the line: ${quote('aas-37-1945.txt', /IUSTRUCTIO PASTORALIS/, 1945, 33)}`);
   p(`- **AAS 41 (1949) 182**, 23 March, a date and a page but no head: ${quote('aas-41-1949.txt', /XII - HORTATIO\s*$/, 1949, 182)}`);

@@ -7,7 +7,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { parseActaIndex, type ActaEntry, type ActaParseResult } from './index.js';
 import { matchActa, type ActaMatchResult, type MatchOptions } from './match.js';
-import { ACTA_CURATED_REFERENCES, ACTA_INDEX_SPLITS, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS, overrideKey, type AssReading, type CuratedReference } from './curation.js';
+import { ACTA_CURATED_ENTRIES, ACTA_CURATED_REFERENCES, ACTA_INDEX_SPLITS, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS, curationKey, overrideKey, type AssReading, type CuratedEntry, type CuratedReference } from './curation.js';
 import { applyIndexSplits, applyPageCorrections, applyPageRows, sidecarPath, type PagesSidecar } from './recover.js';
 import { categoryForHeading } from './categories.js';
 import { subscriptionOfEvidence, type AssEntry, type AssScan } from './ass.js';
@@ -420,9 +420,32 @@ export function loadActaIndexes(sources: readonly ActaSource[] = ACTA_SOURCES): 
     // once the pages stand, so the merged entry's key is the one its sidecar row names.
     applyIndexSplits(r, Object.entries(ACTA_INDEX_SPLITS).filter(([k]) => k.startsWith(`${s.key}|`))
       .map(([k, v]) => ({ key: k.slice(s.key.length + 1), at: v.at, entry: v.entry })), 'ACTA_INDEX_SPLITS');
+    // Index lines the parser reads no entry from, added whole from a curated row (ACTA_CURATED_ENTRIES).
+    applyCuratedEntries(r, s, Object.entries(ACTA_CURATED_ENTRIES).filter(([, v]) => v.file === s.file));
     parsed.set(s.key, r);
   }
   return { parsed, missing };
+}
+
+/**
+ * The curated entries of one source (ACTA_CURATED_ENTRIES): each becomes an entry of the parsed index,
+ * marked `pageSource: 'curated'`, whose `raw` is the quoted fixture lines. A row whose key the parser
+ * itself now reads an entry at, or whose lines the fixture no longer carries, is a hard error.
+ */
+export function applyCuratedEntries(r: ActaParseResult, s: ActaSource, rows: readonly [string, CuratedEntry][]): void {
+  if (rows.length === 0) return;
+  const lines = readFileSync(s.file, 'utf8').split('\n');
+  for (const [key, row] of rows) {
+    const quoted = lines.slice(row.lines[0] - 1, row.lines[1]).map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => l !== '');
+    if (quoted.join(' / ') !== row.indexLine) throw new Error(`stale curated entry ${key}: ${s.file} ll. ${row.lines[0]}-${row.lines[1]} no longer read '${row.indexLine}'`);
+    const entry: ActaEntry = {
+      series: 'AAS', volume: s.volume, year: s.year, ...(s.part ? { part: s.part } : {}), page: row.page, pope: row.pope, category: row.category,
+      date: row.date, incipit: null, quoted: false, toponym: null, description: row.description, raw: quoted.join('\n'), pageSource: 'curated',
+    };
+    if (curationKey(entry) !== key) throw new Error(`curated entry ${key}: the row names ${curationKey(entry)}`);
+    if (r.entries.some((e) => curationKey(e) === key)) throw new Error(`stale curated entry ${key}: the parser now reads an entry there`);
+    r.entries.push(entry);
+  }
 }
 
 export interface ActaJoin {
