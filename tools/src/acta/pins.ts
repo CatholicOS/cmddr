@@ -13,6 +13,7 @@ import type { ActaEntry } from './index.js';
 import type { AssEntry } from './ass.js';
 import { assIncipit } from './ass-incipit.js';
 import { addressIncipit } from './address.js';
+import { ACTA_ADDRESS_INCIPITS, ACTA_CURATED_ENTRIES, curationKey, type AddressIncipitRow } from './curation.js';
 import { incipitSlug, type ActaMatch } from './match.js';
 import { actaShelf, assShelf, isActaShelf, isAasShelf, isAssShelf } from './shelves.js';
 
@@ -60,14 +61,25 @@ export interface PinJoin { key: string; shelfId: string; pinnedId: string; shelf
  * pins, the entry's own incipit slug (AAS; an address's addressIncipit) or the opening's computed one (ASS) picks the
  * pin whose id it would mint, by year or by full date; two or more pins none fits throws. With no
  * incipit, or a lone pin the entry would not mint, there is no pin (undefined).
+ *
+ * A parsed line read beside a curated entry at its key (AAS:12:585: the held line of the 1920
+ * consistory, and the allocution *Cum multa hoc tempore*) takes no pin: both read the one curated
+ * incipit row, and the pin there is the curated entry's. A later shelf match against the held line
+ * (phase 2, the vatican.va cross-match) must not take it.
+ *
+ * `addressIncipits` is the table addressIncipit reads, as in createFromActa's option of that name.
  */
-export function pinFor(entry: ActaEntry, issuerId: string, pins: Map<string, ActaPin[]>): ActaPin | undefined {
+export function pinFor(
+  entry: ActaEntry, issuerId: string, pins: Map<string, ActaPin[]>,
+  addressIncipits: Readonly<Record<string, AddressIncipitRow>> = ACTA_ADDRESS_INCIPITS,
+): ActaPin | undefined {
+  if (entry.pageSource !== 'curated' && ACTA_CURATED_ENTRIES[curationKey(entry)] !== undefined) return undefined;
   const key = pinKey(entry);
   const minted = (pins.get(key) ?? []).filter((p) => p.idStatus === 'minted');
   if (minted.length === 0) return undefined;
   // An address reads the incipit the creator mints from (addressIncipit: a curated row's, the
   // OCR corrected -- *È piaciuto*, not the index's `F piaciuto` -- or none), not the parser's head.
-  const inc = entry.series === 'ASS' ? assIncipit(entry as AssEntry)?.incipit : addressIncipit(entry) ?? undefined;
+  const inc = entry.series === 'ASS' ? assIncipit(entry as AssEntry)?.incipit : addressIncipit(entry, addressIncipits) ?? undefined;
   // With no incipit to test there is nothing to say the pin is this entry's: a shelf record
   // matching another incipit-less entry on the same page must not take it. Returning
   // undefined stays loud: the shelf keeps its own id, and either the pinned entry stays

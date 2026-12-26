@@ -3,9 +3,10 @@ import { applyPins, pinFor, indexPins, loadActaPins, pinKey, assertPinnedIdsKept
 import { assertIdsUnique, resolveIncipitCollisions } from '../src/harvest/collisions.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { AssEntry } from '../src/acta/ass.js';
-import type { ActaMatch } from '../src/acta/match.js';
+import type { ActaMatch, ActaMatchResult } from '../src/acta/match.js';
 import type { DocumentRecord } from '../src/types.js';
-import { parseId } from '../src/ids.js';
+import { mintId, parseId } from '../src/ids.js';
+import { createFromActa } from '../src/acta/create.js';
 import { slugify } from '../src/slug.js';
 
 const entry = (over: Partial<ActaEntry>): ActaEntry => ({
@@ -175,6 +176,30 @@ describe('Acta pins', () => {
     expect(pinFor(address, 'rp:pius-xi', pins)?.id).toBe('mag:pius-xi/e-piaciuto-1932');
     // An address with no curated row has no incipit to test, whatever head the parser reads.
     expect(pinFor({ ...address, page: 66 }, 'rp:pius-xi', indexPins([aasPin('mag:pius-xi/f-piaciuto-1932', 'F piaciuto', { acta: { ...acta, page: 66 } })]))).toBeUndefined();
+  });
+
+  it('a reference shared by a held parsed line and a curated entry gives its pin to the curated entry only (AAS 12 (1920) 585)', () => {
+    const acta = { series: 'AAS', volume: 12, year: 1920, page: 585 } as const;
+    const id = 'mag:benedictus-xv/cum-multa-hoc-tempore-1920';
+    const pins = indexPins([aasPin(id, 'Cum multa hoc tempore', { acta })]);
+    const line = entry({ volume: 12, year: 1920, page: 585, pope: 'Benedictus XV', category: 'ALLOCUTIO', date: '1920-12-16', incipit: null });
+    expect(pinFor({ ...line, pageSource: 'curated' }, 'rp:benedictus-xv', pins)?.id).toBe(id);
+    expect(pinFor(line, 'rp:benedictus-xv', pins)).toBeUndefined();
+  });
+
+  it('reads the address incipit table it is given, as createFromActa\'s addressIncipits option does', () => {
+    const acta = { series: 'AAS', volume: 108, year: 2016, page: 7 } as const;
+    const homily = entry({ volume: 108, year: 2016, page: 7, pope: 'Franciscus', category: 'HOMILIAE', date: '2015-12-08', incipit: 'Dum Summus Pontifex' });
+    const table = { '2016:7': { indexLine: homily.raw, incipit: 'Fra poco avrò la gioia', evidence: 'test' } };
+    const id = mintId('rp:franciscus-i', 'Fra poco avrò la gioia', '2015-12-08');
+    const pins = indexPins([aasPin(id, 'Fra poco avrò la gioia', { acta })]);
+    const created = createFromActa(
+      { matches: [], ambiguous: [], conflicts: [], unknownPope: [], reprints: [], unmatched: [{ entry: homily, candidates: [] }] } as unknown as ActaMatchResult,
+      [], undefined, {}, pins, { addressIncipits: table },
+    ).created[0]!.record;
+    expect(created.id).toBe(id);
+    expect(pinFor(homily, 'rp:franciscus-i', pins, table)?.id).toBe(created.id);
+    expect(pinFor(homily, 'rp:franciscus-i', pins)).toBeUndefined();
   });
 
   it('two ASS pins on one reference: the opening-derived incipit chooses', () => {

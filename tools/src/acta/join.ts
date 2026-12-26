@@ -437,7 +437,8 @@ export function loadActaIndexes(sources: readonly ActaSource[] = ACTA_SOURCES, l
  * or whose lines the fixture no longer carries, is a hard error. So is a
  * parsed entry read from the same lines that no ACTA_HOLDS row holds (`holds`; a test passes its own):
  * one line would otherwise become two records (the 1964 canonisation: the decree at 901 is held, the
- * homily curated at 903).
+ * homily curated at 903). So is an ACTA_HOLDS row at the curated key with no parsed entry there to
+ * hold: the creator never applies a hold to a curated entry, so the row would be silently ignored.
  */
 export function applyCuratedEntries(r: ActaParseResult, s: ActaSource, rows: readonly [string, CuratedEntry][],
   holds: Readonly<Record<string, ActaHold>> = ACTA_HOLDS): void {
@@ -457,6 +458,9 @@ export function applyCuratedEntries(r: ActaParseResult, s: ActaSource, rows: rea
     // the page the allocution does (ACTA_HOLDS '1920:585'). A held key never holds the curated entry.
     if (r.entries.some((e) => curationKey(e) === key && (holds[key] === undefined || flat(e.raw) === flat(entry.raw)))) {
       throw new Error(`stale curated entry ${key}: the parser now reads an entry there`);
+    }
+    if (holds[key] !== undefined && !r.entries.some((e) => curationKey(e) === key)) {
+      throw new Error(`curated entry ${key}: an ACTA_HOLDS row at the key holds no parsed entry, and a hold never applies to a curated one`);
     }
     for (const e of r.entries.filter((x) => x.pageSource !== 'curated' && flat(x.raw) === flat(entry.raw))) {
       if (holds[curationKey(e)] === undefined) {

@@ -1128,6 +1128,11 @@ export interface ActaHold {
  * Entries the owner has decided are not to be created regardless of the rules (spec §5).
  * Empty until needed: the discussion #30 acts and the Tarragona letters (#31) are held by
  * the duplicate guard and the ambiguity rule, not by a row here.
+ *
+ * A hold never applies to a curated entry (ACTA_CURATED_ENTRIES): the curated row is the ruling,
+ * and create.ts skips the holds for it. To withhold a curated entry, remove its row. A hold at a
+ * curated key therefore holds only the parsed line beside it (1920:585), and the join throws
+ * where there is none (join.ts, applyCuratedEntries).
  */
 export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
   // Phase 2b-ii-a: the vernacular text of an encyclical the volume prints beside the
@@ -1272,11 +1277,11 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
   },
   '1920:589': {
     indexLine: "Provisio ecclesiarum 589",
-    reason: "AAS 12 (1920) 589, aas-12-1920.txt l. 382: the provision of churches made in the consistory of 16 December 1920. One of the three acts of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 12 (1920) 589, aas-12-1920.txt l. 382: the provision of churches made in the consistory of 16 December 1920. An act of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
   },
   '1920:593': {
     indexLine: "Sacri Pallii expostulatio et concessio 593",
-    reason: "AAS 12 (1920) 593, aas-12-1920.txt l. 383: the petition for the sacred pallium and its grant in the consistory of 16 December 1920. One of the three acts of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 12 (1920) 593, aas-12-1920.txt l. 383: the petition for the sacred pallium and its grant in the consistory of 16 December 1920. An act of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
   },
   '2008:718': {
     indexLine: "» » 12 Dialogus cum diurnariis habitus in aereo itinere ex urbe / Roma in urbem Lutetiam Parisiorum ...... 718",
@@ -1599,6 +1604,8 @@ export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
   // The owner's ruling A of 2026-12-26 (final review): the allocution of the 1920 consistory, which the
   // index enters by the heading 'Allocutio' alone, no page beside it. Its key is the page the parser's
   // line for the consistory itself (ACTA_HOLDS '1920:585', held) reads: the allocution opens on that page.
+  // The two share AAS:12:585, and so the pin minted there, which is the allocution's: a later shelf match
+  // against the held line (phase 2, the vatican.va cross-match) must not take it (pins.ts, pinFor).
   '1920:585': {
     file: 'tools/fixtures/acta/aas-12-1920.txt',
     lines: [378, 380],
