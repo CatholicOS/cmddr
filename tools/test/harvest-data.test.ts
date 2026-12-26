@@ -14,10 +14,10 @@ import { slugify } from '../src/slug.js';
 import { isActaShelf, isAasShelf, isAssShelf, createFromActa, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
 import { matchActa } from '../src/acta/match.js';
 import { ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
-import { loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
+import { applyActa, citeRef, loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
-import { loadActaPins, pinKey } from '../src/acta/pins.js';
+import { indexPins, loadActaPins, pinKey, pinSuccessor } from '../src/acta/pins.js';
 import type { DocumentRecord } from '../src/types.js';
 
 /** Every record of one issuer's file, whichever shelf or source it came from. */
@@ -2803,6 +2803,25 @@ describe('the AAS reference (acta reference spec)', () => {
   const cited = everything.filter((d) => d.acta !== undefined && d.acta.series === 'AAS' && !isActaShelf(d.source?.shelf));
 
   const sourceOf = (d: DocumentRecord) => `${d.acta!.year}${d.acta!.part ? `-${d.acta!.part}` : ''}`;
+
+  it('replays the join: re-run over the saved shelf records, it writes exactly the references they carry (ruling 7a, owner 2026-12-26)', () => {
+    // The join as the harvest runs it (applyActa: the matches, then ACTA_CURATED_REFERENCES), over
+    // the shelf records with their references taken off, and the pins' successor as
+    // tools/aas-ungated-report.ts gives it. The Acta-born records are set aside: their reference
+    // is the creator's, not the join's. A disagreement is a finding for the owner, never a
+    // tolerance: the data would carry a reference the next harvest does not write, or lack one it does.
+    const shelf = everything.filter((d) => !isActaShelf(d.source?.shelf));
+    const replay = shelf.map((d) => { const { acta: _acta, ...rest } = structuredClone(d); return rest as DocumentRecord; });
+    applyActa(replay, { successor: pinSuccessor(indexPins(loadActaPins())) });
+    const ref = (a: DocumentRecord['acta']) => (a === undefined ? 'none' : citeRef(a));
+    // citeRef prints every field of the reference: series, volume, part, year and page.
+    const disagreements = shelf.flatMap((d, i) => (ref(d.acta) === ref(replay[i]!.acta)
+      ? [] : [`${d.id}: data ${ref(d.acta)}, replay ${ref(replay[i]!.acta)}`]));
+    expect(disagreements).toEqual([]);
+    // Not vacuous: the replay writes every one of the shelf records' references.
+    expect(replay.filter((d) => d.acta !== undefined)).toHaveLength(shelf.filter((d) => d.acta !== undefined).length);
+    expect(shelf.filter((d) => d.acta !== undefined).length).toBeGreaterThan(3000);
+  });
 
   it('pins the matched count per source, so a silent drop fails loudly', () => {
     // 2,399 entries parsed from the ten annual indexes, 867 in a harvested category; 222
