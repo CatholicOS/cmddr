@@ -307,6 +307,19 @@ describe('the place views (places and journeys spec §5.4)', () => {
     expect(placeCitation(unplaced, g)).toBeNull();
   });
 
+  it('cites an act at a country or a region with *in*, not *at* (*Address in Malta*)', () => {
+    const levels = new Map<string, GazetteerEntry>([
+      ['malta', entry('Q233', 'Malta', 'MT', { level: 'country' })],
+      ['aosta-valley', entry('Q1222', 'Aosta Valley', 'IT', { level: 'region' })],
+    ]);
+    const malta = { ...homily('discourse-address-1990-05-25', '1990-05-25', { id: 'malta', printed: 'in Melitensi insula', source: 'aas-index' }), genre: 'discourse-address' };
+    const aosta = homily('homily-1986-09-07', '1986-09-07', { id: 'aosta-valley', printed: 'In Valle Augustana', source: 'aas-index' });
+    expect(placeCitation(malta, levels)).toBe('Address in Malta, 25 May 1990');
+    expect(placeCitation(aosta, levels)).toBe('Homily in Aosta Valley, 7 September 1986');
+    // *near* still wins: the line read the place after *apud*.
+    expect(placeCitation({ ...malta, place: { ...malta.place!, near: true } }, levels)).toBe('Address near Malta, 25 May 1990');
+  });
+
   it('puts the citation, with the gazetteer label, in the Place column of a placed record, with its venue after it', () => {
     const md = renderIssuerMd('ioannes-paulus-ii', all, g);
     expect(md).toContain('| ID | Title | Incipit | Genre | Date | Promulgated by | Acta | Place |');

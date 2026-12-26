@@ -49,13 +49,16 @@ const CITED_AS: Readonly<Record<string, string>> = { homily: 'Homily', 'discours
 
 /**
  * The citation of a placed act (places and journeys spec §5.4), with the gazetteer label: *Homily at Puebla,
- * 28 January 1979*; *near* in place of *at* for a place the line reads after *apud* (*Address near Geneva*).
+ * 28 January 1979*; *near* in place of *at* for a place the line reads after *apud* (*Address near Geneva*);
+ * *in* for a place at a country's or a region's level (`level`: *Address in Malta*).
  * `label` renders the place (a link in a table cell); plain text by default. `null` for a record with no place.
  */
 export const placeCitation = (d: DocumentRecord, g: Places, label: (id: string, text: string) => string = (_id, t) => t): string | null => {
   const p = d.place;
   if (p === undefined) return null;
-  return `${CITED_AS[d.genre ?? ''] ?? 'Act'} ${p.near ? 'near' : 'at'} ${label(p.id, g.get(p.id)?.label ?? p.id)}, ${longDate(d.date)}`;
+  const e = g.get(p.id);
+  const prep = p.near ? 'near' : e?.level !== undefined ? 'in' : 'at';
+  return `${CITED_AS[d.genre ?? ''] ?? 'Act'} ${prep} ${label(p.id, e?.label ?? p.id)}, ${longDate(d.date)}`;
 };
 
 /**

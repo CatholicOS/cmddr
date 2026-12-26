@@ -94,7 +94,7 @@ const sharedNote = (g: Places, ids: Iterable<string>, prefix: string): string =>
 
 const HOW = 'The place is the `place` the harvest reads from the act\'s line in the AAS index, mapped to '
   + '`data/gazetteer.json`; the Place column cites the act with the gazetteer label (*Homily at Puebla, '
-  + '28 January 1979*), *near* where the line reads the place after *apud*, and the venue, where the line prints '
+  + '28 January 1979*), *near* where the line reads the place after *apud*, *in* for a country or a region (*Address in Malta*), and the venue, where the line prints '
   + 'one, follows it as printed.';
 
 /** A country's page: its places, then every homily and address given there, at a place or a site within one. */
