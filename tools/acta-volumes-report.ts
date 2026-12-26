@@ -69,7 +69,13 @@ interface Era {
    * `references` (controller ruling 19): the documents carrying a reference into the era's volumes -- the index
    * matches (`matched`) and the curated references (`curated`, ACTA_CURATED_REFERENCES rows citing an era volume).
    */
-  reading2: (ctx: { matched: number; byHow: string; curated: number; references: number; created: number; byIssuer: string; byGenre: Map<string, number>; held: number; heldBy: Map<string, number>; guard: number; otherRules: number; otherRulesText: string; toponymIncipit: number; pageShared: number; provisional: number; epistulae: number; withoutEntry: number }) => string[];
+  reading2: (ctx: { matched: number; byHow: string; curated: number; references: number; created: number; byIssuer: string; byGenre: Map<string, number>; held: number; heldBy: Map<string, number>; guard: number; otherRules: number; otherRulesText: string; toponymIncipit: number; pageShared: number; provisional: number; epistulae: number; withoutEntry: number;
+    /** Created in the era of the category (its ACTA_CATEGORIES id), of one issuer if given. */
+    createdIn: (category: string, issuerId?: string) => number;
+    /** Held in the era of the category, for one reason and of one issuer if given. */
+    heldIn: (category: string, reason?: HoldReason, issuerId?: string) => number;
+    /** The era's `not-created-category` holds by category, as `72 *Nuntii*`; 'none' where there are none. */
+    notCreatedText: string }) => string[];
   mappingsProse: string[];
   radioProse: (ctx: { radio: number; matched: string[]; first: string }) => string[];
   partsSkippedNote: string;
@@ -148,8 +154,8 @@ const ERAS: Record<string, Era> = {
       `   record names keeps the match and the others are released to the creator instead of all three being withheld.`,
       `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
       `   duplicate guard and ${c.otherRulesText}. ${c.toponymIncipit} constitutions print toponym and incipit both (§1.5), so almost no provisional id is minted from the`,
-      `   volumes; the *Epistulae* are created only where the pope's letters shelf is harvested (Pius XI, Pius XII, John Paul I in this`,
-      `   sample) and held elsewhere (§9, *shelf not harvested*).`,
+      `   volumes; the *Epistulae* are created for every pope, the letters shelf gating nothing since #72 (${c.createdIn('Epistulae')} created,`,
+      `   ${c.heldIn('Epistulae')} held by the guard and the rules, §9).`,
       `3. **A volume can reprint an act another volume already published, and a page can open two acts.** The 2020 index lists`,
       `   Benedict XVI's *Ibi vacabimus* (3 July 2011) at AAS 112 (2020) 479, and the 2012 index the same letter at AAS 104 (2012)`,
       `   482: two references to one act. On this PR's first run neither was created -- the id-collision rule held both -- and`,
@@ -170,7 +176,7 @@ const ERAS: Record<string, Era> = {
       'apost_exhortations shelf carries it, unlike 2019\'s bare *Adhortatio*; *Motu proprio* alone (1909–1958) to the motu proprio',
       'row; *Apostolicae sub plumbo litterae* (1917) to the *sub plumbo* row; *Epistolae* to *Epistulae*, whose harvestedness becomes',
       '`partly` (the letters shelf is harvested for five popes), so the matcher attempts every *Epistula* and the creator creates',
-      'only where the pope\'s letters shelf is harvested; *Nuntii scripto dati* (1958, 1978) to *Nuntii*, since Paul VI\'s are the',
+      'for every pope, no shelf gating creation (#72); *Nuntii scripto dati* (1958, 1978) to *Nuntii*, since Paul VI\'s are the',
       'harvested annual series; *Nuntii radiophonici* / *Nuncium radiophonicum* / *Nuntii radiotelevisifici* to a new row mapping to',
       '`message` and `urbi-et-orbi` as `partly` -- the Christmas and Easter *Urbi et Orbi* among them are on the harvested urbi',
       'shelves and match (§12) -- created from never, and counted for #27 (`medium`) rather than applied; *Sermo*/*Sermones* to a',
@@ -453,8 +459,9 @@ ERAS['1959-1977'] = {
     `   apost_letters shelf one or two a year against 22–30; John XXIII's from 1959–1963, where his year-partitioned shelves`,
     `   carry roughly half of what the index prints. ${c.toponymIncipit} entries print toponym and incipit both, so the provisional ids of the`,
     `   era are ${c.provisional} (the sees the index names without an incipit). The *Epistulae* (${c.epistulae} entries) and *Litterae*`,
-    `   *Decretales* are held for both popes, whose letters and bulls shelves are not harvested (§9, *shelf not harvested*), as`,
-    `   the spec provides. Pius XII's last thirty-four acts (AAS 51 and 52) are created for him. One curated hold (§9): the`,
+    `   *Decretales* of both popes, whose letters and bulls shelves are not harvested, are created all the same, no shelf gating`,
+    `   creation since #72: ${c.createdIn('Epistulae', 'rp:ioannes-xxiii') + c.createdIn('Epistulae', 'rp:paulus-vi')} letters and ${c.createdIn('Litterae Decretales', 'rp:ioannes-xxiii') + c.createdIn('Litterae Decretales', 'rp:paulus-vi')} decretals of theirs, the rest held by the guard and the`,
+    `   rules (§9). Pius XII's last thirty-four acts (AAS 51 and 52) are created for him. One curated hold (§9): the`,
     `   index's *Begnum Dei* for the Maturín constitution, which the act opens *Regnum Dei* (AAS 51 (1959) 101) -- an OCR`,
     `   misspelling that makes a well-formed word the damage rule cannot see, held rather than minted under it.`,
     `3. **Two acts to a page, and one page misdrawn.** Seven pages of the era open two acts each, every one read in the volume`,
@@ -600,8 +607,8 @@ ERAS['1979-2014'] = {
     `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
     `   duplicate guard and ${c.otherRulesText}. The creations fall where the shelves stop or`,
     `   never reached: John Paul II's constitutions of 1982–1983 and 1989 (AAS 75 and 81, eighteen and nine, where his`,
-    `   apost_constitutions shelf is thin), six of his canonisation decretals (the bulls shelf is harvested for him, so *Litterae*`,
-    `   *Decretales* are created -- but the guard holds fifty-two of them as class mismatches, since vatican.va files the decretals on`,
+    `   apost_constitutions shelf is thin), ${c.createdIn('Litterae Decretales', 'rp:ioannes-paulus-ii')} of his canonisation decretals (*Litterae Decretales* are created for every pope, no shelf`,
+    `   gating creation since #72 -- but the guard holds ${c.heldIn('Litterae Decretales', 'class-mismatch', 'rp:ioannes-paulus-ii')} of his as class mismatches, since vatican.va files the decretals on`,
     `   apost_letters as *Lettera Decretale*, the discussion #30 shape), Benedict XVI's beatification letters of 2007–2012 that the 2010–2014`,
     `   indexes print and his apost_letters shelf lacks, and, from the 2013 index, Francis's *Lumen fidei* (matched by a curated row`,
     `   correcting the index's \`Iun. 28\`). ${c.toponymIncipit} constitutions print toponym and incipit both; the provisional ids of the era are`,
@@ -653,7 +660,7 @@ ERAS['1979-2014'] = {
     'exchanged with Hassan II on the Church in Morocco), *Notificatio coniuncta* (2001, with Karekin II), *Consilium pro Publicis',
     'Ecclesiae Negotiis* (1983, a letter of Cardinal Casaroli filed in the pope\'s part), *Pontificatus exordia* and *Sollemne initium',
     'ministerii* (the 2013 index\'s inaugural ceremonies); and *Litterae pastorales* (2010, the pastoral letter to the Catholics of Ireland)',
-    'as a `partly` row of the letters class the creator never mints from (`NOT_CREATED`), its shelf being the year-partitioned letters',
+    'as a `partly` row of the letters class, created from the *Acta* since #72 (no shelf gates creation), its shelf being the year-partitioned letters',
     'shelf, not harvested for Benedict XVI. The 2013 index\'s `SEDIS VACANTIS ACTA` and `CONCLAVE` are parts, not categories, and are',
     'skipped. No heading is left `unknown`.',
   ],
@@ -744,9 +751,9 @@ ERAS['1926-1930'] = {
     `   five days of two or three apostolic letters where the shelf's incipits are the letters' addressees (*Dilectusfilius*, *Decessor Noster*)`,
     `   and neither the incipit nor a toponym separates them.`,
     `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
-    `   duplicate guard and ${c.otherRulesText}. The creations are the era: 138 apostolic letters (basilicas, patronages, the`,
-    `   circumscriptions of the missions), 87 letters (Pius XI's letters shelf is harvested, so *Epistulae* are creatable for him where they`,
-    `   are held for Francis and Benedict XVI), 41 constitutions, 5 canonisation decretals of 1930 and 6 motu proprio. ${c.toponymIncipit} constitutions`,
+    `   duplicate guard and ${c.otherRulesText}. The creations are the era: ${c.createdIn('Litterae Apostolicae')} apostolic letters (basilicas, patronages, the`,
+    `   circumscriptions of the missions), ${c.createdIn('Epistulae')} letters (created for every pope, no shelf gating creation since #72), ${c.createdIn('Constitutiones Apostolicae')} constitutions,`,
+    `   ${c.createdIn('Litterae Decretales')} canonisation decretals and ${c.createdIn('Litterae Apostolicae Motu proprio datae')} motu proprio. ${c.toponymIncipit} constitutions`,
     `   print toponym and incipit both; the provisional ids of the era are ${c.provisional}. The guard's *same incipit elsewhere* holds`,
     `   21 -- *Venerabilis frater* and *Quae catholico* five times each, formulae the letters of the 1920s open with as often as the`,
     `   1930s do, beside a shelf record of 1923 -- for the release mechanism of [#39](https://github.com/CatholicOS/cmddr/issues/39).`,
@@ -905,7 +912,7 @@ ERAS['1909-1925'] = {
     `1. **${c.references} documents carry a reference into the seventeen volumes: ${c.matched} matched, every one from a quoted index line (§12) --`,
     `   ${c.byHow} -- and ${c.curated} curated (\`ACTA_CURATED_REFERENCES\`, below).** The shelves of Pius X and`,
     `   Benedict XV are thin -- vatican.va holds 306 records of Pius X and 63 of Benedict XV (§10) -- and`,
-    `   Benedict XV's letters shelf is not harvested (${c.heldBy.get('shelf-not-harvested') ?? 0} *Epistulae* of 1912-1922 held for it, §9), so the era is a harvest more than`,
+    `   Benedict XV's letters shelf is not harvested, which gates nothing since #72 (${c.createdIn('Epistulae', 'rp:benedictus-xv')} of his *Epistulae* created, §8, and ${c.heldIn('Epistulae', undefined, 'rp:benedictus-xv')} held, §9), so the era is a harvest more than`,
     `   a join. What matches cites its page: Pius X's *Communium rerum* (AAS 1 (1909) 333, recovered), *Iamdudum* (AAS 3 (1911) 217),`,
     `   *Lacrimabili statu* (AAS 4 (1912) 521, recovered) and *Singulari quadam* (AAS 4 (1912) 8); Benedict XV's *Humani generis*`,
     `   *redemptionem* (AAS 9-I (1917) 305), *Paterno iam diu* (AAS 11 (1919) 437, by incipit within the month), *Pacem, Dei munus*`,
@@ -930,8 +937,8 @@ ERAS['1909-1925'] = {
     `   Decembris MDCCCCXXII\` (the store text, read 2026-09-21), and quotes the Italian page it displaces (\`LETTERA-ENCICLICA … Fin dal`,
     `   primo momento\`); the 1923 entry is neither a claim nor a record, as the vernaculars of 1929, 1933 and 1937 are held.`,
     `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
-    `   duplicate guard and ${c.otherRulesText}. The creations are the era: ${c.byGenre.get('Epistulae') ?? 0} letters of Pius X and Pius XI (whose letters shelves`,
-    `   are harvested; Benedict XV's are held), ${c.byGenre.get('Litterae Apostolicae') ?? 0} apostolic letters, ${c.byGenre.get('Constitutiones Apostolicae') ?? 0} constitutions, ${c.byGenre.get('Litterae Apostolicae Motu proprio datae') ?? 0} motu proprio, ${c.byGenre.get('Litterae Apostolicae sub plumbo datae') ?? 0} *sub plumbo* letters and`,
+    `   duplicate guard and ${c.otherRulesText}. The creations are the era: ${c.byGenre.get('Epistulae') ?? 0} letters (${c.createdIn('Epistulae', 'rp:pius-x')} of Pius X, ${c.createdIn('Epistulae', 'rp:benedictus-xv')} of Benedict XV,`,
+    `   ${c.createdIn('Epistulae', 'rp:pius-xi')} of Pius XI: no shelf gates them), ${c.byGenre.get('Litterae Apostolicae') ?? 0} apostolic letters, ${c.byGenre.get('Constitutiones Apostolicae') ?? 0} constitutions, ${c.byGenre.get('Litterae Apostolicae Motu proprio datae') ?? 0} motu proprio, ${c.byGenre.get('Litterae Apostolicae sub plumbo datae') ?? 0} *sub plumbo* letters and`,
     `   ${c.byGenre.get('Litterae Decretales') ?? 0} decretal letters -- eleven of them at a page read by hand (Task 9, §8 \`page read\`): *Tribus abhinc annis* (AAS 10 (1918)`,
     `   305, 1 July 1918 by its formula), the constitutions *Coenobium Sublacense* (AAS 7 (1915) 197) and *Archidioecesis*`,
     `   *Olindensis-Recifensis* (AAS 13 (1921) 463, 2 August 1918), *Praedecessorum nostrorum* (AAS 13 (1921) 252), *Eximia Benedictini*`,
@@ -944,10 +951,10 @@ ERAS['1909-1925'] = {
     `   index describes the act and prints no incipit in guillemets, one of 1920 whose toponym the OCR broke (\`J Guineae Gallicae\`),`,
     `   two of 1916 whose opening words the parser does not read as an incipit for the abbreviation in them (*Rector Ecclesiae*`,
     `   *B. M. V.*, *Basilica B. M. V.*), and the two constitutions read by hand whose opening words the parser reads as a toponym`,
-    `   (*Coenobium Sublacense*, *Archidioecesis Olindensis-Recifensis*). ${c.held - c.guard - c.otherRules} are held by the rules that precede the guard: ${c.heldBy.get('shelf-not-harvested') ?? 0} for Benedict XV's letters`,
-    `   shelf, ${c.heldBy.get('unresolvable-date') ?? 0} dated to the month, ${c.heldBy.get('ambiguous') ?? 0} ambiguous and ${c.heldBy.get('claimed-twice') ?? 0} claimed twice (§5: *Delectarunt* and *Studium quo tenemur* of 3 May 1910`,
+    `   (*Coenobium Sublacense*, *Archidioecesis Olindensis-Recifensis*). ${c.held - c.guard - c.otherRules} are held by the rules that precede the guard:`,
+    `   ${c.heldBy.get('unresolvable-date') ?? 0} dated to the month, ${c.heldBy.get('ambiguous') ?? 0} ambiguous and ${c.heldBy.get('claimed-twice') ?? 0} claimed twice (§5: *Delectarunt* and *Studium quo tenemur* of 3 May 1910`,
     `   against two shelf letters of the day under other incipits; three letters of 14 May 1923 against \`perlibenti-sane-1923\`,`,
-    `   whose incipit the index prints as *Perlibenti* alone) and ${c.heldBy.get('not-created-category') ?? 0} *Epistulae Apostolicae* not created from the *Acta*; the OCR rule`,
+    `   whose incipit the index prints as *Perlibenti* alone)${(c.heldBy.get('not-created-category') ?? 0) > 0 ? ` and ${c.heldBy.get('not-created-category')} in categories not created from the *Acta* (${c.notCreatedText})` : ''}; the OCR rule`,
     `   holds ${c.heldBy.get('ocr-damaged') ?? 0} whose incipit it damaged (\`[an. 5 Dilecti filii\`, \`ACTA, vol\`, \`N ee excedere\`, \`ACT* , vol\`), each for a curated reading,`,
     `   and ${c.heldBy.get('curated') ?? 0} curated rows (\`ACTA_HOLDS\`) hold the entries whose incipit the OCR misspells into a well-formed word the body`,
     `   contradicts -- the fuzzy rule found their pages, and the body line the sidecar quotes is the evidence: *Una cum ofíiciosis*`,
@@ -1007,6 +1014,18 @@ ERAS['1909-1925'] = {
   partsSkippedNote: 'dicasteries, tribunals, offices, the consistories of 1917, *Diarium*',
   generatedOn: '2026-09-21',
 };
+/**
+ * What the join and the creator make of an AAS entry, by volume and page: for the readings that
+ * name acts, so a sentence that says how an act fared is generated, not typed (read at call time,
+ * after the join and the creator below have run).
+ */
+function aasOutcome(volume: number, page: number): string {
+  const at = (e: ActaEntry) => e.series === 'AAS' && e.volume === volume && e.page === page;
+  if (resultAll.matches.some((m) => at(m.entry))) return 'matched';
+  if (creationAll.created.some((c) => at(c.entry))) return 'created';
+  const h = creationAll.held.find((x) => at(x.entry));
+  return h === undefined ? 'none' : `held ${h.reason}`;
+}
 ERAS['2003-2009'] = {
   title: '# The AAS index PDFs of 2003–2009 (AAS 95–101): the phase-2b′ report',
   intro: [
@@ -1021,6 +1040,23 @@ ERAS['2003-2009'] = {
   reading1: (parsedAll) => {
     const era = [...parsedAll].filter(([k]) => ERAS['2003-2009']!.covers(actaSource(k)!));
     if (era.length < 7) return [`*(The reading is not rendered: ${7 - era.length} fixture(s) of 2003–2009 are missing from tools/fixtures/acta/.)*`];
+    // The thirteen acts `fullLine: 40` brought back (finding 4), as the prose names them; the
+    // generator throws if one of the twelve the prose places by name has moved, and places the
+    // Coimbra letter (AAS 97 (2005) 313), which the shelf gate held until #72, by its outcome.
+    const named: [number, number, string][] = [
+      [97, 137, 'matched'], [97, 286, 'matched'], [97, 387, 'matched'], [98, 308, 'matched'], [100, 808, 'matched'],
+      [98, 786, 'created'], [99, 321, 'created'], [100, 619, 'created'],
+      [95, 381, 'held ambiguous'], [96, 524, 'held ambiguous'], [97, 23, 'held ambiguous'], [98, 660, 'held ocr-damaged'],
+    ];
+    for (const [v, pg, expected] of named) {
+      if (aasOutcome(v, pg) !== expected) throw new Error(`finding 4 names AAS ${v} ${pg} as ${expected}, and the join and the creator now make it ${aasOutcome(v, pg)}: rewrite the finding`);
+    }
+    const coimbra = aasOutcome(97, 313);
+    const outcomes = [...named.map(([, , o]) => o), coimbra];
+    const fullLine = {
+      matched: outcomes.filter((o) => o === 'matched').length, created: outcomes.filter((o) => o === 'created').length,
+      held: outcomes.filter((o) => o.startsWith('held') || o === 'none').length,
+    };
     const underAll = era.filter(([, x]) => (parseRate(x.stats) ?? 1) < 0.95).map(([k, x]) => `${k} (${pct(parseRate(x.stats))})`);
     const underHarvested = era.filter(([, x]) => (harvestedParseRate(x.stats) ?? 1) < 0.95).map(([k, x]) => `${k} (${pct(harvestedParseRate(x.stats))})`);
     const rates = era.map(([, x]) => parseRate(x.stats) ?? 1);
@@ -1083,12 +1119,17 @@ ERAS['2003-2009'] = {
       `   registry harvests, and not one entry of any year changes or is lost; the harvested denominator of §1 rose from 484 lines to`,
       `   ${harvestedLines}, which is the honest reading of the 100 % -- the floor did not rise, its denominator did. §1 now opens ${openedWithoutPage} entry without a`,
       `   page over the whole era (2006's fused journey line) and §3 no longer carries the shape at all. **Being read is not being`,
-      `   recorded**, and the thirteen divide 5 / 3 / 1 / 4. Five match a shelf record (§12): *Quocumque in opere* (AAS 97 (2005) 137),`,
+      `   recorded**, and the thirteen divide ${fullLine.matched} / ${fullLine.created} / ${fullLine.held}. Five match a shelf record (§12): *Quocumque in opere* (AAS 97 (2005) 137),`,
       `   *Sicut Pastor bonus* (286) and *Testimonium vita propria* (387), the constitution *In Kyrgyzstania* (AAS 98 (2006) 308, whose`,
-      `   shelf record had no reference at all before this phase), and the 2008 food-day message (AAS 100 (2008) 808). Three are created`,
-      `   (§8): *Deus laudandus* (AAS 98 (2006) 786), *Pascite, qui est in vobis* (99 (2007) 321) and *Humiliter in Christo*`,
-      `   (100 (2008) 619). One is held \`shelf-not-harvested\` (§9): the letter to the bishop of Coimbra of 14 February 2005 on Sister`,
-      `   Lúcia's funeral (97 (2005) 313), neither pope's letters shelf being harvested. **Four reach no record at all**, and they are the`,
+      `   shelf record had no reference at all before this phase), and the 2008 food-day message (AAS 100 (2008) 808). ${fullLine.created === 4 ? 'Four' : 'Three'} are created`,
+      `   (§8): *Deus laudandus* (AAS 98 (2006) 786), *Pascite, qui est in vobis* (99 (2007) 321)${coimbra === 'created' ? ', *Humiliter in Christo*' : ' and *Humiliter in Christo*'}`,
+      ...(coimbra === 'created' ? [
+        `   (100 (2008) 619) and the letter to the bishop of Coimbra of 14 February 2005 on Sister Lúcia's funeral (97 (2005) 313), which`,
+        `   the shelf gate held until #72, neither pope's letters shelf being harvested. **Four reach no record at all**, and they are the`,
+      ] : [
+        `   (100 (2008) 619). One is ${coimbra === 'none' ? 'reached by no rule' : `\`${coimbra.replace(/^held /, '')}\` (§9)`}: the letter to the bishop of Coimbra of 14 February 2005 on Sister`,
+        `   Lúcia's funeral (97 (2005) 313), neither pope's letters shelf being harvested. **Four reach no record at all**, and they are the`,
+      ]),
       `   reading for the owner. What the sources show: *Maturescens Catholica* (95 (2003) 381), *Qui autem pespexerit* (96 (2004) 524)`,
       `   and *Da, mihi, Iesu* (97 (2005) 23) are each held \`ambiguous\` (§5) against two, five and four shelf records of their class and`,
       `   date, and *Iesus “cum dilexisset”* (98 (2006) 660) \`ocr-damaged\` (§9), its extracted incipit carrying the curly quotes the`,
@@ -1118,10 +1159,11 @@ ERAS['2003-2009'] = {
     `   2b-ii-c found on the far side of the same pontificate. What is created is almost entirely one genre: ${c.byGenre.get('Litterae Apostolicae') ?? 0} apostolic letters of the`,
     `   \`Litterae Apostolicae\` beatification series, against ${c.byGenre.get('Constitutiones Apostolicae') ?? 0} constitutions, ${c.byGenre.get('Litterae Decretales') ?? 0} decretal letters and ${c.byGenre.get('Litterae Apostolicae Motu proprio datae') ?? 0} motu proprio (§8).`,
     `3. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
-    `   duplicate guard and ${c.otherRulesText}; the other ${c.held - c.guard - c.otherRules} fall to the rules that precede the guard, and each is a shelf the`,
-    `   registry does not attempt rather than a failure of the index: ${c.heldBy.get('not-created-category') ?? 0} in categories not created from the *Acta* (72 *Nuntii*,`,
-    `   5 *Nuntii televisifici*, 2 *Epistulae Apostolicae*), ${c.heldBy.get('shelf-not-harvested') ?? 0} on shelves not harvested for these popes (18 *Epistulae*, 15`,
-    `   *Litterae Decretales*, 3 *Litterae Apostolicae sub plumbo datae*), ${c.heldBy.get('ambiguous') ?? 0} ambiguous and ${c.heldBy.get('claimed-twice') ?? 0} claimed twice. ${c.provisional} created records carry a`,
+    `   duplicate guard and ${c.otherRulesText}; the other ${c.held - c.guard - c.otherRules} fall to the rules that precede the guard: ${c.heldBy.get('not-created-category') ?? 0} in categories`,
+    `   not created from the *Acta* (${c.notCreatedText}), a class the registry does not attempt rather than a failure of the index,`,
+    `   ${c.heldBy.get('ambiguous') ?? 0} ambiguous and ${c.heldBy.get('claimed-twice') ?? 0} claimed twice. No shelf gates creation (#72): the *Epistulae*, *Litterae Decretales* and *sub plumbo*`,
+    `   letters of the two popes, whose letters and bulls shelves are not harvested, are created (${c.createdIn('Epistulae')}, ${c.createdIn('Litterae Decretales')} and ${c.createdIn('Litterae Apostolicae sub plumbo datae')}) or held by`,
+    `   the guard. ${c.provisional} created records carry a`,
     `   provisional id, all three Benedict XVI's from the 2009 index and all three for want of an incipit the index does not print: the`,
     `   two *Opera del Pane dei Poveri* motu proprio of 1 November 2008, entered in Italian (AAS 101 (2009) 7 and 9), and the letter to`,
     `   the priests of the Church of 16 June 2009, entered by its addressee (569). No shelf id was re-minted (§8).`,
@@ -1133,9 +1175,9 @@ ERAS['2003-2009'] = {
     `   the 45 is the see, which several of the entries' own descriptions print (\`nominata « Idukkensis »\`) and none of them prints as a`,
     `   toponym: ${c.toponymIncipit === 0 ? 'no entry of the seven indexes prints toponym and incipit both' : `${c.toponymIncipit} entries print toponym and incipit both`} (§1's finding 4 reads the same shape from the other side).`,
     `5. **The canonisation decretals are a filing difference, not a gap.** The seven indexes print 42 entries under`,
-    `   \`LITTERAE DECRETALES\` and **not one matches** (§3): 23 are held \`class-mismatch\` because vatican.va files the same act on the`,
-    `   apostolic-letters shelf as an \`apostolic-letter\` where the index's category maps to \`papal-bull\` (§9), 15 because the bulls shelf`,
-    `   is not harvested for the pope, and 4 are created. The same difference is the largest single cause in §11: of the ${c.withoutEntry} shelf`,
+    `   \`LITTERAE DECRETALES\` and **not one matches** (§3): ${c.heldIn('Litterae Decretales', 'class-mismatch')} are held \`class-mismatch\` because vatican.va files the same act on the`,
+    `   apostolic-letters shelf as an \`apostolic-letter\` where the index's category maps to \`papal-bull\` (§9), ${c.heldIn('Litterae Decretales') - c.heldIn('Litterae Decretales', 'class-mismatch')} ${c.heldIn('Litterae Decretales') - c.heldIn('Litterae Decretales', 'class-mismatch') === 1 ? 'is' : 'are'} held by the`,
+    `   other rules, and ${c.createdIn('Litterae Decretales')} are created, the bulls shelf, not harvested for either pope, gating nothing since #72. The same difference is the largest single cause in §11: of the ${c.withoutEntry} shelf`,
     `   documents of the two popes dated in the volume years that carry no reference, 118 are of the formal genres, and 45 of those 118`,
     `   are dated to a canonisation or beatification day, whose entries of that date the reading names as the homily's; the acts`,
     `   themselves are the decretals, which the index files under \`LITTERAE DECRETALES\` and often in the following volume`,
@@ -1431,6 +1473,14 @@ p();
     provisional: created.filter((c) => c.record.idStatus === 'provisional').length,
     epistulae: entries.filter((e) => cat(e)?.id === 'Epistulae').length,
     withoutEntry: totals.without,
+    createdIn: (category, issuerId) => created.filter((c) => catId(c.entry) === category && (issuerId === undefined || c.record.issuerId === issuerId)).length,
+    heldIn: (category, reason, issuerId) => creation.held.filter((h) => catId(h.entry) === category && (reason === undefined || h.reason === reason)
+      && (issuerId === undefined || POPE_ISSUERS[h.entry.pope] === issuerId)).length,
+    notCreatedText: (() => {
+      const byCat = new Map<string, number>();
+      for (const h of creation.held.filter((x) => x.reason === 'not-created-category')) byCat.set(catId(h.entry), (byCat.get(catId(h.entry)) ?? 0) + 1);
+      return byCat.size === 0 ? 'none' : [...byCat].sort().map(([k, n]) => `${n} *${k}*`).join(', ');
+    })(),
   })) p(line);
   if (false) {
   }
@@ -1502,7 +1552,7 @@ p('|---|---|---|---|---|---|');
   for (const e of entries) seen.set(e.category, (seen.get(e.category) ?? new Set()).add(sourceKeyOf(e)));
   for (const [h, ks] of [...seen].sort()) {
     const c = categoryForHeading(h);
-    const createdFrom = c === null ? '—' : c.id in CREATED_CATEGORIES ? `yes (${CREATED_CATEGORIES[c.id]!.shelves.join('/')} shelf, per pope)` : c.id in NOT_CREATED ? `no: ${md(NOT_CREATED[c.id]!)}` : 'no (not harvested)';
+    const createdFrom = c === null ? '—' : c.id in CREATED_CATEGORIES ? `yes (every pope: the ${CREATED_CATEGORIES[c.id]!.shelves.join('/')} shelf gates nothing, #72)` : c.id in NOT_CREATED ? `no: ${md(NOT_CREATED[c.id]!)}` : 'no (not harvested)';
     p(`| ${md(h)} | ${[...ks].join(', ')} | ${c?.id ?? '**unknown**'} | ${c === null || c.classes.length === 0 ? '—' : c.classes.map((k) => `\`${k.genre}\`${k.requires ? `+${k.requires}` : ''}${k.excludes ? ` (not ${k.excludes})` : ''}`).join(', ')} | ${c?.harvested ?? 'unknown'} | ${createdFrom} |`);
   }
 }

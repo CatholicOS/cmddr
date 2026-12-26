@@ -21,7 +21,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_YEARS, applyCuratedReferences, loadActaIndexes } from './src/acta/join.js';
 import { matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
-import { createFromActa, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason } from './src/acta/create.js';
+import { createFromActa, CREATED_CATEGORIES, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
 import type { ActaEntry } from './src/acta/index.js';
@@ -450,8 +450,8 @@ for (const [k, us] of unmatchedBy('partly')) {
 p('## 8. Created from the Acta');
 p();
 p('The AAS-only documents (`tools/src/acta/create.ts`): an entry the join left unmatched, in a category the registry creates from');
-p('the *Acta* (encyclicals, exhortations, constitutions, motu proprio, apostolic letters, and the bull class — decretals, *sub plumbo*');
-p('letters — insofar as the pope\'s shelf for the class is harvested), dated within the pontificate, not ambiguous, not claiming a');
+p(`the *Acta* (${Object.keys(CREATED_CATEGORIES).map((k) => `*${k}*`).join(', ')}) for every pope, no shelf gating creation`);
+p('(#72), dated within the pontificate, not ambiguous, not claiming a');
 p('document another entry claims, named by no curated hold, and clear of the duplicate guard (§9). Each becomes a record with the');
 p('id the shelf\'s rule would mint from the index\'s incipit (provisional, `{genre}-{date}`, for a constitution the index names by');
 p('toponym only), the index entry as its title, `source.shelf` `aas/{year}` with `url: null`, and `acta` as its citation and its source.');
@@ -580,12 +580,13 @@ p('## 9. Held');
 p();
 p('Every entry of a harvested category that was neither matched nor created, per reason. The four guard reasons of spec §3 —');
 p('*class mismatch*, *possible identity*, *near-miss*, *same incipit elsewhere* — carry the candidate ids; the rest are the');
-p('creation conditions of §2 (a category not created from the *Acta*, a shelf not harvested for the pope, an act of an earlier');
-p('pontificate, an ambiguous entry, a document two entries claim) and the one case the identifier scheme cannot resolve (two');
-p('entries of one date with one incipit). A hold is released by a curated row, never by loosening a rule.');
+p('creation conditions of §2 (a category not created from the *Acta*, an act of an earlier pontificate, an ambiguous entry, a');
+p('document two entries claim; no shelf gates creation since #72, the guard deciding whether the pope\'s harvested records hold');
+p('the act) and the one case the identifier scheme cannot resolve (two entries of one date with one incipit). A hold is released');
+p('by a curated row, never by loosening a rule.');
 p();
 const HOLD_LABELS: Record<HoldReason, string> = {
-  'not-created-category': 'Category not created from the Acta (the shelf that carries the class is not harvested)',
+  'not-created-category': 'Category not created from the Acta (NOT_CREATED)',
   'pope-not-harvested': 'Pope not harvested',
   'date-before-pontificate': 'Date before the pontificate',
   'ambiguous': 'Ambiguous (§4)',
