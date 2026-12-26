@@ -143,7 +143,7 @@ describe('the Task 2 review rulings', () => {
     for (const [id, e] of g) {
       if (e.level !== 'country' || cityStates.has(id)) continue;
       for (const f of e.forms) for (const x of all) {
-        if (formsOf(x).includes(f)) expect(entryText(x), `${id}: ${f}`).not.toMatch(new RegExp(`\\b[Uu]rbe\\s+(?:«\\s*)?${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'u'));
+        if (formsOf(x).includes(f)) expect(placeText(x), `${id}: ${f}`).not.toMatch(new RegExp(`\\b[Uu]rbe\\s+(?:«\\s*)?${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'u'));
       }
     }
   });
