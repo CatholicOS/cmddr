@@ -63,7 +63,7 @@ const REPORTS: readonly Report[] = [
   { out: '2026-12-24-aas-ungated.md', generator: 'tools/aas-ungated-report.ts', args: [] },
   // Homilies and addresses spec §5.3: the Acta's homilies, sermons and allocutions, measured before they are applied; reads the fixtures, data/ and the pins.
   { out: '2026-12-26-acta-addresses.md', generator: 'tools/acta-addresses-report.ts', args: [] },
-  // Places phase 1 (places and journeys spec §4.1, §8): the place reader measured over the homilies and addresses before it is applied; reads the fixtures only.
+  // Places phase 1 (places and journeys spec §4.1, §8): the place reader measured over the homilies and addresses and, in §8, the places the harvest wrote on the records (Task 3).
   { out: '2026-12-26-places.md', generator: 'tools/places-report.ts', args: [] },
 ];
 

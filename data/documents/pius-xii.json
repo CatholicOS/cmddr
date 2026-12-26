@@ -160,6 +160,11 @@
       "volume": 31,
       "year": 1939,
       "page": 145
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -735,6 +740,11 @@
       "volume": 31,
       "year": 1939,
       "page": 245
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "Palatio Apostolico",
+      "source": "aas-index"
     }
   },
   {
@@ -1216,6 +1226,11 @@
       "volume": 31,
       "year": 1939,
       "page": 595
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -1973,6 +1988,11 @@
       "volume": 32,
       "year": 1940,
       "page": 146
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -2130,6 +2150,11 @@
       "volume": 32,
       "year": 1940,
       "page": 171
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -2956,6 +2981,11 @@
       "volume": 32,
       "year": 1940,
       "page": 531
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -4597,6 +4627,11 @@
       "volume": 34,
       "year": 1942,
       "page": 167
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -6324,6 +6359,11 @@
       "volume": 36,
       "year": 1944,
       "page": 97
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "Foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -7389,6 +7429,11 @@
       "volume": 37,
       "year": 1945,
       "page": 111
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -10090,6 +10135,11 @@
       "volume": 39,
       "year": 1947,
       "page": 5
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -10983,6 +11033,11 @@
       "volume": 39,
       "year": 1947,
       "page": 210
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -11347,6 +11402,11 @@
       "volume": 39,
       "year": 1947,
       "page": 250
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -11503,6 +11563,11 @@
       "volume": 39,
       "year": 1947,
       "page": 282
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -11661,6 +11726,11 @@
       "volume": 39,
       "year": 1947,
       "page": 330
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -11747,6 +11817,11 @@
       "volume": 39,
       "year": 1947,
       "page": 378
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -14899,6 +14974,11 @@
       "volume": 41,
       "year": 1949,
       "page": 74
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -20555,6 +20635,11 @@
       "volume": 43,
       "year": 1951,
       "page": 207
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -23968,6 +24053,11 @@
       "volume": 44,
       "year": 1952,
       "page": 369
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -25379,6 +25469,11 @@
       "volume": 44,
       "year": 1952,
       "page": 830
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -26690,6 +26785,11 @@
       "volume": 45,
       "year": 1953,
       "page": 245
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -29291,6 +29391,11 @@
       "volume": 46,
       "year": 1954,
       "page": 218
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -29403,6 +29508,11 @@
       "volume": 46,
       "year": 1954,
       "page": 307
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "Petriano foro",
+      "source": "aas-index"
     }
   },
   {
@@ -29516,6 +29626,11 @@
       "volume": 46,
       "year": 1954,
       "page": 358
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "Petriano foro",
+      "source": "aas-index"
     }
   },
   {
@@ -31011,6 +31126,11 @@
       "volume": 46,
       "year": 1954,
       "page": 662
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -31032,6 +31152,11 @@
       "volume": 46,
       "year": 1954,
       "page": 666
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -32730,6 +32855,11 @@
       "volume": 47,
       "year": 1955,
       "page": 285
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "Aedibus Vaticanis",
+      "source": "aas-index"
     }
   },
   {
@@ -37737,6 +37867,11 @@
       "volume": 49,
       "year": 1957,
       "page": 281
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -39884,6 +40019,11 @@
       "volume": 49,
       "year": 1957,
       "page": 837
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "Foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -41928,6 +42068,11 @@
       "volume": 50,
       "year": 1958,
       "page": 212
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -42425,6 +42570,11 @@
       "volume": 50,
       "year": 1958,
       "page": 365
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {

@@ -12,6 +12,8 @@ const keywords = JSON.parse(readFileSync('data/keywords.json', 'utf8')) as Array
 const series = JSON.parse(readFileSync('data/series.json', 'utf8')) as
   Array<{ id: string; firstYear?: number; renumberings?: { fromYear: number; offset: number }[] }>;
 
+const placeIds = new Set(Object.keys(JSON.parse(readFileSync('data/gazetteer.json', 'utf8')) as Record<string, unknown>));
+
 const ajv = new Ajv2020({ strict: false });
 addFormats(ajv);
 const validateDoc = ajv.compile<DocumentRecord>(documentSchema);
@@ -48,7 +50,7 @@ for (const f of readdirSync('examples').filter((f) => f.endsWith('.json'))) {
   if (Array.isArray(bundle.assessments)) assessments.push(...bundle.assessments);
 }
 
-for (const v of [...checkDocuments(docs, genres, keywords, series), ...checkAssessments(assessments, documentIds)]) {
+for (const v of [...checkDocuments(docs, genres, keywords, series, placeIds), ...checkAssessments(assessments, documentIds)]) {
   failures++;
   console.error(`rule ${v.rule}  ${v.id}: ${v.message}`);
 }

@@ -57,6 +57,12 @@ export interface DocumentRecord {
    * pagination restarts per part: `AAS 9-I (1917) 417`.
    */
   acta?: { series: 'AAS' | 'ASS'; volume: number; year: number; page: number; part?: 'I' | 'II' };
+  /**
+   * Where the act was given (places and journeys spec §5.2): a gazetteer place (`id` resolves in
+   * data/gazetteer.json, invariant 26), on homilies and addresses only. Purely additive and never
+   * authority-bearing, like `acta`.
+   */
+  place?: DocumentPlace;
   descriptiveTitle?: 'dogmatic' | 'pastoral';
   sigla?: string;
   aliases?: string[];
@@ -73,4 +79,19 @@ export interface DocumentRecord {
     shelfIncipit?: string;
     languages?: string[]; retrieved: string;
   };
+}
+
+/** The place of an act (places and journeys spec §5.2, §7a). */
+export interface DocumentPlace {
+  /** A data/gazetteer.json place id. */
+  id: string;
+  /** The place as the source prints it (`Puebla`, `Mexicopoli`). */
+  printed: string;
+  source: 'aas-index';
+  /** The building or site below the place the line names, as printed (`in aëroportu`). */
+  venue?: string;
+  /** The line reads the place after *apud*: the act was given near it (the owner's ruling). */
+  near?: true;
+  /** The place is carried from a group's lead line (spec §7a). */
+  carried?: true;
 }

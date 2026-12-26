@@ -64,6 +64,11 @@
       "volume": 97,
       "year": 2005,
       "page": 701
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "Aula Clementina",
+      "source": "aas-index"
     }
   },
   {
@@ -148,6 +153,11 @@
       "volume": 97,
       "year": 2005,
       "page": 744
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "Basilica Sancti Pauli",
+      "source": "aas-index"
     }
   },
   {
@@ -233,6 +243,11 @@
       "volume": 97,
       "year": 2005,
       "page": 778
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Patriarchali Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -349,6 +364,11 @@
       "volume": 97,
       "year": 2005,
       "page": 785
+    },
+    "place": {
+      "id": "bari",
+      "printed": "Barii",
+      "source": "aas-index"
     }
   },
   {
@@ -4230,6 +4250,11 @@
       "volume": 98,
       "year": 2006,
       "page": 594
+    },
+    "place": {
+      "id": "aosta-valley",
+      "printed": "Vallis Augustanae",
+      "source": "aas-index"
     }
   },
   {
@@ -4325,6 +4350,11 @@
       "volume": 98,
       "year": 2006,
       "page": 707
+    },
+    "place": {
+      "id": "munich",
+      "printed": "Monachii",
+      "source": "aas-index"
     }
   },
   {
@@ -4346,6 +4376,12 @@
       "volume": 98,
       "year": 2006,
       "page": 712
+    },
+    "place": {
+      "id": "munich",
+      "printed": "Monacensi",
+      "source": "aas-index",
+      "venue": "in cathedrali templo"
     }
   },
   {
@@ -4388,6 +4424,11 @@
       "volume": 98,
       "year": 2006,
       "page": 719
+    },
+    "place": {
+      "id": "altotting",
+      "printed": "Ottinga Vetere",
+      "source": "aas-index"
     }
   },
   {
@@ -4451,6 +4492,11 @@
       "volume": 98,
       "year": 2006,
       "page": 723
+    },
+    "place": {
+      "id": "regensburg",
+      "printed": "Ratisbonae",
+      "source": "aas-index"
     }
   },
   {
@@ -4472,6 +4518,12 @@
       "volume": 98,
       "year": 2006,
       "page": 743
+    },
+    "place": {
+      "id": "freising",
+      "printed": "Frisingensi",
+      "source": "aas-index",
+      "venue": "in cathedrali templo"
     }
   },
   {
@@ -4920,6 +4972,11 @@
       "volume": 98,
       "year": 2006,
       "page": 796
+    },
+    "place": {
+      "id": "verona",
+      "printed": "Veronae",
+      "source": "aas-index"
     }
   },
   {
@@ -5333,6 +5390,11 @@
       "volume": 98,
       "year": 2006,
       "page": 902
+    },
+    "place": {
+      "id": "ankara",
+      "printed": "Ancyrana",
+      "source": "aas-index"
     }
   },
   {
@@ -5875,6 +5937,11 @@
       "volume": 99,
       "year": 2007,
       "page": 68
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "Basilica Ostiensi",
+      "source": "aas-index"
     }
   },
   {
@@ -6071,6 +6138,11 @@
       "volume": 99,
       "year": 2007,
       "page": 240
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -6609,6 +6681,11 @@
       "volume": 99,
       "year": 2007,
       "page": 335
+    },
+    "place": {
+      "id": "vigevano",
+      "printed": "Vigevani",
+      "source": "aas-index"
     }
   },
   {
@@ -6651,6 +6728,11 @@
       "volume": 99,
       "year": 2007,
       "page": 345
+    },
+    "place": {
+      "id": "pavia",
+      "printed": "Papiae",
+      "source": "aas-index"
     }
   },
   {
@@ -7205,6 +7287,11 @@
       "volume": 99,
       "year": 2007,
       "page": 661
+    },
+    "place": {
+      "id": "assisi",
+      "printed": "Assisii",
+      "source": "aas-index"
     }
   },
   {
@@ -10375,6 +10462,11 @@
       "volume": 100,
       "year": 2008,
       "page": 284
+    },
+    "place": {
+      "id": "washington-dc",
+      "printed": "Vasintoniae",
+      "source": "aas-index"
     }
   },
   {
@@ -10767,6 +10859,11 @@
       "volume": 100,
       "year": 2008,
       "page": 370
+    },
+    "place": {
+      "id": "savona",
+      "printed": "Savonensi",
+      "source": "aas-index"
     }
   },
   {
@@ -10788,6 +10885,11 @@
       "volume": 100,
       "year": 2008,
       "page": 374
+    },
+    "place": {
+      "id": "genoa",
+      "printed": "Genuae",
+      "source": "aas-index"
     }
   },
   {
@@ -11404,6 +11506,11 @@
       "volume": 100,
       "year": 2008,
       "page": 551
+    },
+    "place": {
+      "id": "sydney",
+      "printed": "Sydneii",
+      "source": "aas-index"
     }
   },
   {
@@ -11446,6 +11553,11 @@
       "volume": 100,
       "year": 2008,
       "page": 539
+    },
+    "place": {
+      "id": "sydney",
+      "printed": "Sydneii",
+      "source": "aas-index"
     }
   },
   {
@@ -11615,6 +11727,11 @@
       "volume": 100,
       "year": 2008,
       "page": 715
+    },
+    "place": {
+      "id": "cagliari",
+      "printed": "Calari",
+      "source": "aas-index"
     }
   },
   {
@@ -11741,6 +11858,11 @@
       "volume": 100,
       "year": 2008,
       "page": 700
+    },
+    "place": {
+      "id": "lourdes",
+      "printed": "Lapurdi",
+      "source": "aas-index"
     }
   },
   {
@@ -11783,6 +11905,11 @@
       "volume": 100,
       "year": 2008,
       "page": 710
+    },
+    "place": {
+      "id": "lourdes",
+      "printed": "Lapurdi",
+      "source": "aas-index"
     }
   },
   {
@@ -13199,6 +13326,11 @@
       "volume": 101,
       "year": 2009,
       "page": 165
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -13522,6 +13654,11 @@
       "volume": 101,
       "year": 2009,
       "page": 309
+    },
+    "place": {
+      "id": "yaounde",
+      "printed": "Yaundensi",
+      "source": "aas-index"
     }
   },
   {
@@ -13564,6 +13701,12 @@
       "volume": 101,
       "year": 2009,
       "page": 316
+    },
+    "place": {
+      "id": "luanda",
+      "printed": "Luandensi",
+      "source": "aas-index",
+      "venue": "in aeroportu"
     }
   },
   {
@@ -13585,6 +13728,11 @@
       "volume": 101,
       "year": 2009,
       "page": 318
+    },
+    "place": {
+      "id": "luanda",
+      "printed": "Luanda",
+      "source": "aas-index"
     }
   },
   {
@@ -14151,6 +14299,11 @@
       "volume": 101,
       "year": 2009,
       "page": 504
+    },
+    "place": {
+      "id": "amman",
+      "printed": "Ammana",
+      "source": "aas-index"
     }
   },
   {
@@ -14193,6 +14346,11 @@
       "volume": 101,
       "year": 2009,
       "page": 509
+    },
+    "place": {
+      "id": "madaba",
+      "printed": "Madaba",
+      "source": "aas-index"
     }
   },
   {
@@ -14719,6 +14877,11 @@
       "volume": 101,
       "year": 2009,
       "page": 587
+    },
+    "place": {
+      "id": "san-giovanni-rotondo",
+      "printed": "Sancti Ioannis Rotundi",
+      "source": "aas-index"
     }
   },
   {
@@ -15150,6 +15313,11 @@
       "volume": 101,
       "year": 2009,
       "page": 866
+    },
+    "place": {
+      "id": "prague",
+      "printed": "Pragae",
+      "source": "aas-index"
     }
   },
   {
@@ -15773,6 +15941,11 @@
       "volume": 101,
       "year": 2009,
       "page": 1023
+    },
+    "place": {
+      "id": "brescia",
+      "printed": "Brixiae",
+      "source": "aas-index"
     }
   },
   {
@@ -15915,6 +16088,11 @@
       "volume": 101,
       "year": 2009,
       "page": 1051
+    },
+    "place": {
+      "id": "sistine-chapel",
+      "printed": "Sacellum Sixtinum",
+      "source": "aas-index"
     }
   },
   {
@@ -17285,6 +17463,11 @@
       "volume": 102,
       "year": 2010,
       "page": 287
+    },
+    "place": {
+      "id": "rabat-malta",
+      "printed": "Rabat",
+      "source": "aas-index"
     }
   },
   {
@@ -17327,6 +17510,11 @@
       "volume": 102,
       "year": 2010,
       "page": 281
+    },
+    "place": {
+      "id": "floriana",
+      "printed": "Florianae",
+      "source": "aas-index"
     }
   },
   {
@@ -17578,6 +17766,11 @@
       "volume": 102,
       "year": 2010,
       "page": 339
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisiponensi",
+      "source": "aas-index"
     }
   },
   {
@@ -17599,6 +17792,11 @@
       "volume": 102,
       "year": 2010,
       "page": 340
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisipone",
+      "source": "aas-index"
     }
   },
   {
@@ -17620,6 +17818,11 @@
       "volume": 102,
       "year": 2010,
       "page": 321
+    },
+    "place": {
+      "id": "fatima",
+      "printed": "Fatimae",
+      "source": "aas-index"
     }
   },
   {
@@ -17641,6 +17844,11 @@
       "volume": 102,
       "year": 2010,
       "page": 344
+    },
+    "place": {
+      "id": "fatima",
+      "printed": "Fatimae",
+      "source": "aas-index"
     }
   },
   {
@@ -17683,6 +17891,11 @@
       "volume": 102,
       "year": 2010,
       "page": 328
+    },
+    "place": {
+      "id": "porto",
+      "printed": "Portu Cale",
+      "source": "aas-index"
     }
   },
   {
@@ -17920,6 +18133,11 @@
       "volume": 102,
       "year": 2010,
       "page": 391
+    },
+    "place": {
+      "id": "nicosia",
+      "printed": "Nicosiae",
+      "source": "aas-index"
     }
   },
   {
@@ -18528,6 +18746,11 @@
       "volume": 102,
       "year": 2010,
       "page": 633
+    },
+    "place": {
+      "id": "london",
+      "printed": "Londinii",
+      "source": "aas-index"
     }
   },
   {
@@ -18570,6 +18793,11 @@
       "volume": 102,
       "year": 2010,
       "page": 639
+    },
+    "place": {
+      "id": "london",
+      "printed": "Londinii",
+      "source": "aas-index"
     }
   },
   {
@@ -18591,6 +18819,11 @@
       "volume": 102,
       "year": 2010,
       "page": 642
+    },
+    "place": {
+      "id": "london",
+      "printed": "Londinii",
+      "source": "aas-index"
     }
   },
   {
@@ -18634,6 +18867,12 @@
       "volume": 102,
       "year": 2010,
       "page": 616
+    },
+    "place": {
+      "id": "london",
+      "printed": "Vestmonasteriensi",
+      "source": "aas-index",
+      "venue": "in Cathedrali Templo"
     }
   },
   {
@@ -18848,6 +19087,11 @@
       "volume": 102,
       "year": 2010,
       "page": 799
+    },
+    "place": {
+      "id": "palermo",
+      "printed": "Panormi",
+      "source": "aas-index"
     }
   },
   {
@@ -19946,6 +20190,11 @@
       "volume": 103,
       "year": 2011,
       "page": 89
+    },
+    "place": {
+      "id": "sistine-chapel",
+      "printed": "Sacellum Sixtinum",
+      "source": "aas-index"
     }
   },
   {
@@ -20858,6 +21107,11 @@
       "volume": 103,
       "year": 2011,
       "page": 373
+    },
+    "place": {
+      "id": "aquileia",
+      "printed": "Aquileiae",
+      "source": "aas-index"
     }
   },
   {
@@ -20879,6 +21133,11 @@
       "volume": 103,
       "year": 2011,
       "page": 376
+    },
+    "place": {
+      "id": "aquileia",
+      "printed": "Aquileiae",
+      "source": "aas-index"
     }
   },
   {
@@ -21210,6 +21469,11 @@
       "volume": 103,
       "year": 2011,
       "page": 472
+    },
+    "place": {
+      "id": "zagreb",
+      "printed": "Zagabria",
+      "source": "aas-index"
     }
   },
   {
@@ -21429,6 +21693,11 @@
       "volume": 103,
       "year": 2011,
       "page": 575
+    },
+    "place": {
+      "id": "madrid",
+      "printed": "Matriti",
+      "source": "aas-index"
     }
   },
   {
@@ -21916,6 +22185,11 @@
       "volume": 103,
       "year": 2011,
       "page": 649
+    },
+    "place": {
+      "id": "ancona",
+      "printed": "Anconae",
+      "source": "aas-index"
     }
   },
   {
@@ -21937,6 +22211,11 @@
       "volume": 103,
       "year": 2011,
       "page": 652
+    },
+    "place": {
+      "id": "ancona",
+      "printed": "Anconae",
+      "source": "aas-index"
     }
   },
   {
@@ -22179,6 +22458,11 @@
       "volume": 103,
       "year": 2011,
       "page": 674
+    },
+    "place": {
+      "id": "freiburg-im-breisgau",
+      "printed": "Friburgo Brisgavorum",
+      "source": "aas-index"
     }
   },
   {
@@ -22265,6 +22549,11 @@
       "volume": 103,
       "year": 2011,
       "page": 738
+    },
+    "place": {
+      "id": "lamezia-terme",
+      "printed": "Neocastri",
+      "source": "aas-index"
     }
   },
   {
@@ -24026,6 +24315,11 @@
       "volume": 104,
       "year": 2012,
       "page": 346
+    },
+    "place": {
+      "id": "havana",
+      "printed": "S. Christophori de Habana",
+      "source": "aas-index"
     }
   },
   {
@@ -24499,6 +24793,11 @@
       "volume": 104,
       "year": 2012,
       "page": 555
+    },
+    "place": {
+      "id": "milan",
+      "printed": "Mediolani",
+      "source": "aas-index"
     }
   },
   {
@@ -25012,6 +25311,11 @@
       "volume": 104,
       "year": 2012,
       "page": 797
+    },
+    "place": {
+      "id": "beirut",
+      "printed": "Beryti",
+      "source": "aas-index"
     }
   },
   {
@@ -25120,6 +25424,11 @@
       "volume": 104,
       "year": 2012,
       "page": 800
+    },
+    "place": {
+      "id": "loreto",
+      "printed": "Laureti",
+      "source": "aas-index"
     }
   },
   {

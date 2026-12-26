@@ -20,6 +20,8 @@ import { candidateKey, createFromActa, isReviewFirstFlag } from '../acta/create.
 import type { ActaCandidate } from '../acta/match.js';
 import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, assertOverrideSubjectsKept, checkPins, pinKey, pinSuccessor } from '../acta/pins.js';
 import { applyAssBriefForm } from '../acta/ass-rulings.js';
+import { applyPlaces } from '../places/apply.js';
+import { loadGazetteer } from '../places/gazetteer.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
 
 
@@ -469,6 +471,20 @@ assertOverrideSubjectsKept(overrideSubjects, pinJoins);
   for (const c of check.changedProvisional) {
     console.warn(`Provisional pin ${c.pin.id} (${pinKey(c.pin.acta)}) now reads ${c.nowIds.join(', ')}`);
   }
+}
+
+// The place of each homily and address (places and journeys spec §5.2, §7a; places phase 1 plan,
+// Task 3): read from the index line of the entries the record cites and resolved through
+// data/gazetteer.json, offline. Written after every id is final, and purely additive: `place` is
+// the only field it sets. What it withholds -- a form unresolved or shared by two places, a line
+// naming two places, a record whose two entries disagree -- is counted here and listed in the
+// places report (docs/superpowers/reports/2026-12-26-places.md §8).
+{
+  const p = applyPlaces(allDocs, acta.entries, loadGazetteer());
+  console.log(
+    `Places: ${p.placed} homilies and addresses placed (${p.carried} carried, ${p.near} near); withheld: `
+    + `${p.unresolved.length} unresolved, ${p.ambiguous.length} ambiguous, ${p.twoPlaces.length} two places, ${p.conflicting.length} conflicting`,
+  );
 }
 
 // Regenerate from scratch so a stale file from a removed reassignment cannot linger
