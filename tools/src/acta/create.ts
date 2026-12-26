@@ -342,11 +342,21 @@ export interface ActaCreateOptions {
   withoutRuleA?: boolean;
 }
 
+/** The Acta reference of an Acta-born record (`AAS:56:903`), carried by its candidates; none for a shelf record. */
+export const actaRefOf = (d: Pick<DocumentRecord, 'acta' | 'source'>): string | undefined =>
+  d.acta !== undefined && isActaShelf(d.source?.shelf) ? `${d.acta.series}:${d.acta.volume}${d.acta.part ? `-${d.acta.part}` : ''}:${d.acta.page}` : undefined;
+
 /**
  * The key a candidate is known by among the records a run writes: its id, date and title (two
- * candidates of one year-form id differ by date, two provisional ones of one date by title).
+ * candidates of one year-form id differ by date, two provisional ones of one date by title), and
+ * for an Acta-born one its Acta reference -- so a held year-form twin sharing id, date and title
+ * with a kept record (two pages of one day) is not taken for that record (PR #79, CodeRabbit round
+ * 4). Takes a candidate (its `actaRef`) or a record (its `acta`, read by actaRefOf).
  */
-export const candidateKey = (c: { id: string; date: string; title: string }): string => `${c.id}|${c.date}|${c.title}`;
+export const candidateKey = (c: { id: string; date: string; title: string; actaRef?: string } & Partial<Pick<DocumentRecord, 'acta' | 'source'>>): string => {
+  const ref = c.actaRef ?? actaRefOf(c);
+  return `${c.id}|${c.date}|${c.title}${ref !== undefined ? `|${ref}` : ''}`;
+};
 /**
  * A hold's candidate that is neither a shelf record nor a created one, given the keys
  * (candidateKey) of the records the run writes: another entry of the run, held, whose id is
@@ -559,10 +569,13 @@ const isCalendarDate = (iso: string): boolean => {
   return d.toISOString().slice(0, 10) === iso;
 };
 
-const candidateOf = (d: DocumentRecord): ActaCandidate => ({
-  id: d.id, date: d.date, genre: d.genre, characteristics: d.characteristics ?? [], title: d.title,
-  ...(d.incipit !== undefined ? { incipit: d.incipit } : {}),
-});
+const candidateOf = (d: DocumentRecord): ActaCandidate => {
+  const actaRef = actaRefOf(d);
+  return {
+    id: d.id, date: d.date, genre: d.genre, characteristics: d.characteristics ?? [], title: d.title,
+    ...(d.incipit !== undefined ? { incipit: d.incipit } : {}), ...(actaRef !== undefined ? { actaRef } : {}),
+  };
+};
 
 /** Case- and accent-insensitive: the title's words contain the incipit's words in order. */
 export const titleContainsIncipit = (title: string, incipit: string): boolean => {

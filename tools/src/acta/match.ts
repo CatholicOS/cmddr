@@ -96,7 +96,8 @@ export function incipitAgrees(entry: Pick<ActaEntry, 'incipit'> & Partial<Pick<A
 }
 /** The rule an agreeing incipit is recorded under: `incipit` for a printed incipit, `opening` for an ASS opening. */
 const agreementRule = (entry: Pick<ActaEntry, 'incipit'>): ActaMatch['by'] => (entry.incipit !== null ? 'incipit' : 'opening');
-export interface ActaCandidate { id: string; date: string; genre: string | null; characteristics: string[]; title: string; incipit?: string }
+/** `actaRef`: an Acta-born candidate's own reference (create.ts actaRefOf), which tells two records of one id, date and title apart. */
+export interface ActaCandidate { id: string; date: string; genre: string | null; characteristics: string[]; title: string; incipit?: string; actaRef?: string }
 export interface ActaAmbiguity { entry: ActaEntry; candidates: ActaCandidate[] }
 export interface ActaUnmatched {
   entry: ActaEntry;

@@ -25,7 +25,7 @@ import {
   type ActaCreated, type ActaCreation, type ActaFlag, type ActaHoldRow,
 } from './src/acta/create.js';
 import { categoryForHeading } from './src/acta/categories.js';
-import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_MATCH_OVERRIDES, ACTA_UNREAD_LINES_HELD, curationKey, overrideKey } from './src/acta/curation.js';
+import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ACTA_UNREAD_LINES_HELD, curationKey, overrideKey } from './src/acta/curation.js';
 import { correctedEntry } from './src/acta/match.js';
 import { resolveIncipitCollisions } from './src/harvest/collisions.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
@@ -73,7 +73,7 @@ const run = (comparison: boolean, extra: { withoutRuleA?: boolean } = {}): Run =
   for (const g of byIssuer.values()) assignProvisionalOrdinals(g);
   const finalIds = new Map<string, string[]>();
   for (const [d, before] of idsBefore) {
-    const k = candidateKey({ id: before, date: d.date, title: d.title });
+    const k = candidateKey({ ...d, id: before });
     finalIds.set(k, [...(finalIds.get(k) ?? []), d.id]);
   }
   return { docs, committedId, acta, creation, merged, finalIds, byCandidateKey };
@@ -676,11 +676,21 @@ p();
     const split = count(canon, pagesPrinted);
     p(`### 8.2 The pages a canonisation line prints (${canon.length} entries)`);
     p();
-    p('Ruling D creates the canonisation homily at the homily\'s page. Only the first two kinds below print that page; for the others the page the record cites is the proclamation\'s or the rite\'s, read from the line, not from the volume.');
+    // Whether the line itself prints the homily's page; a curated entry takes it from the volume (ACTA_CURATED_ENTRIES).
+    const KINDS: readonly [string, 'line' | 'curated' | 'none'][] = [
+      ['homily page', 'line'], ['homily page (curated entry)', 'curated'], ['shared page', 'line'], ['Proclamatio only', 'none'], ['one page for the rite', 'none'],
+    ];
+    const list = (w: 'line' | 'curated' | 'none') => KINDS.filter(([, x]) => x === w).map(([k]) => `*${k}*`).join(' and ');
+    p(`Ruling D creates the canonisation homily at the homily's page. The line prints that page for ${list('line')}; for ${list('curated')} the page is read from the volume by a curated entry (ACTA_CURATED_ENTRIES), the line printing only the rite's; for ${list('none')} the page the line prints is the proclamation's or the rite's, and the entry is the decree of canonisation, held (the owner's second rulings, spec §5.7).`);
     p();
     p('| Pages printed | Entries |');
     p('|---|---:|');
-    for (const k of ['homily page', 'homily page (curated entry)', 'shared page', 'Proclamatio only', 'one page for the rite']) p(`| ${k} | ${split.get(k) ?? 0} |`);
+    for (const [k] of KINDS) p(`| ${k} | ${split.get(k) ?? 0} |`);
+    if ([...split.keys()].some((k) => !KINDS.some(([x]) => x === k))) throw new Error('a canonisation line of an unlisted kind');
+    // The prose says the kinds without the homily's page are the held decrees: every such entry has an ACTA_HOLDS row.
+    for (const e of canon) {
+      if (KINDS.find(([k]) => k === pagesPrinted(e))![1] === 'none' && ACTA_HOLDS[curationKey(e)] === undefined) throw new Error(`${citeRef(e)}: a canonisation line without the homily's page, and no hold`);
+    }
     p(`| **Total** | ${canon.length} |`);
     p();
     // Every canonisation entry beside a same-date entry of the core categories: one act indexed twice, or two acts.
@@ -743,8 +753,6 @@ for (const [key, row] of Object.entries(ACTA_CREATE_AS).sort((a, b) => cmp(a[0],
   p(`| ${code(key)} | ${code(row.indexLine)} | ${outcome(e)} | ${hs.length ? hs.map((h) => cands(now, h.candidates)).join('; ') : '—'} | ${hs.length ? hs.map((h) => md(h.note)).join('; ') : '—'} |`);
 }
 p();
-p('Two more addresses of the series the parser reads no entry for: a curated entry (ACTA_CURATED_ENTRIES, the owner\'s second rulings, spec §5.7 G) lets an ACTA_CREATE_AS row name one, and the owner holds the other (ACTA_UNREAD_LINES_HELD). The fixture lines, quoted, and what the join reads at each:');
-p();
 {
   /** The heading line and the lines after it up to the next heading, from the fixture. */
   const quote = (file: string, heading: RegExp, year: number, page: number) => {
@@ -768,8 +776,19 @@ p();
       : ' Curated entry (ACTA_CURATED_ENTRIES): none; no ruling holds it.';
     return `${file} ${rows.join('; ')}. Entries the parser reads at ${citeRef({ series: 'AAS', volume, year, page })}, of any category: ${parsed.length}${parsed.length ? ` (${parsed.map((e) => `${catId(e)}: ${line(e)}`).join('; ')})` : ''}.${fate}`;
   };
-  p(`- **AAS 37 (1945) 33**, heading \`IUSTRUCTIO PASTORALIS\` (the OCR's *Instructio*), no date on the line: ${quote('aas-37-1945.txt', /IUSTRUCTIO PASTORALIS/, 1945, 33)}`);
-  p(`- **AAS 41 (1949) 182**, 23 March, a date and a page but no head: ${quote('aas-41-1949.txt', /XII - HORTATIO\s*$/, 1949, 182)}`);
+  const unread = [
+    { label: `**AAS 37 (1945) 33**, heading \`IUSTRUCTIO PASTORALIS\` (the OCR's *Instructio*), no date on the line`, file: 'aas-37-1945.txt', heading: /IUSTRUCTIO PASTORALIS/, year: 1945, page: 33 },
+    { label: '**AAS 41 (1949) 182**, 23 March, a date and a page but no head', file: 'aas-41-1949.txt', heading: /XII - HORTATIO\s*$/, year: 1949, page: 182 },
+  ];
+  const lines = unread.map((u) => quote(u.file, u.heading, u.year, u.page));
+  const nCurated = unread.filter((u) => `${u.year}:${u.page}` in ACTA_CURATED_ENTRIES).length;
+  const nHeld = unread.filter((u) => `${u.year}:${u.page}` in ACTA_UNREAD_LINES_HELD).length;
+  const WORDS = ['no', 'one', 'two', 'three', 'four', 'five'];
+  const word = (n: number) => WORDS[n] ?? String(n);
+  const cap = (t: string) => t[0]!.toUpperCase() + t.slice(1);
+  p(`${cap(word(unread.length))} more addresses of the series the parser reads no entry for: ${word(nCurated)} by a curated entry (ACTA_CURATED_ENTRIES, the owner's second rulings, spec §5.7 G), which an ACTA_CREATE_AS row then names, ${word(nHeld)} held by the owner's ruling (ACTA_UNREAD_LINES_HELD)${unread.length - nCurated - nHeld ? `, and ${word(unread.length - nCurated - nHeld)} with neither` : ''}. The fixture lines, quoted, and what the join reads at each:`);
+  p();
+  unread.forEach((u, i) => p(`- ${u.label}: ${lines[i]}`));
 }
 p();
 

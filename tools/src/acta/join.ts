@@ -7,7 +7,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { parseActaIndex, type ActaEntry, type ActaParseResult } from './index.js';
 import { matchActa, type ActaMatchResult, type MatchOptions } from './match.js';
-import { ACTA_CURATED_ENTRIES, ACTA_CURATED_REFERENCES, ACTA_INDEX_SPLITS, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS, curationKey, overrideKey, type AssReading, type CuratedEntry, type CuratedReference } from './curation.js';
+import { ACTA_CURATED_ENTRIES, ACTA_CURATED_REFERENCES, ACTA_HOLDS, ACTA_INDEX_SPLITS, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS, curationKey, overrideKey, type ActaHold, type AssReading, type CuratedEntry, type CuratedReference } from './curation.js';
 import { applyIndexSplits, applyPageCorrections, applyPageRows, sidecarPath, type PagesSidecar } from './recover.js';
 import { categoryForHeading } from './categories.js';
 import { subscriptionOfEvidence, type AssEntry, type AssScan } from './ass.js';
@@ -390,7 +390,10 @@ function loadAssSource(s: ActaSource): ActaParseResult {
  * the scanner writes, read with its curated readings (loadAssSource) and never fed to the
  * index parser.
  */
-export function loadActaIndexes(sources: readonly ActaSource[] = ACTA_SOURCES): { parsed: Map<string, ActaParseResult>; missing: string[] } {
+/** `withoutCuratedEntries`: leave out the curated entries (ACTA_CURATED_ENTRIES), for a measurement that stands as it was taken before them (tools/aas-ungated-report.ts, #72). */
+export interface LoadOptions { withoutCuratedEntries?: boolean }
+
+export function loadActaIndexes(sources: readonly ActaSource[] = ACTA_SOURCES, load: LoadOptions = {}): { parsed: Map<string, ActaParseResult>; missing: string[] } {
   const parsed = new Map<string, ActaParseResult>();
   const missing: string[] = [];
   for (const s of sources) {
@@ -421,7 +424,7 @@ export function loadActaIndexes(sources: readonly ActaSource[] = ACTA_SOURCES): 
     applyIndexSplits(r, Object.entries(ACTA_INDEX_SPLITS).filter(([k]) => k.startsWith(`${s.key}|`))
       .map(([k, v]) => ({ key: k.slice(s.key.length + 1), at: v.at, entry: v.entry })), 'ACTA_INDEX_SPLITS');
     // Index lines the parser reads no entry from, added whole from a curated row (ACTA_CURATED_ENTRIES).
-    applyCuratedEntries(r, s, Object.entries(ACTA_CURATED_ENTRIES).filter(([, v]) => v.file === s.file));
+    if (!load.withoutCuratedEntries) applyCuratedEntries(r, s, Object.entries(ACTA_CURATED_ENTRIES).filter(([, v]) => v.file === s.file));
     parsed.set(s.key, r);
   }
   return { parsed, missing };
@@ -430,9 +433,13 @@ export function loadActaIndexes(sources: readonly ActaSource[] = ACTA_SOURCES): 
 /**
  * The curated entries of one source (ACTA_CURATED_ENTRIES): each becomes an entry of the parsed index,
  * marked `pageSource: 'curated'`, whose `raw` is the quoted fixture lines. A row whose key the parser
- * itself now reads an entry at, or whose lines the fixture no longer carries, is a hard error.
+ * itself now reads an entry at, or whose lines the fixture no longer carries, is a hard error. So is a
+ * parsed entry read from the same lines that no ACTA_HOLDS row holds (`holds`; a test passes its own):
+ * one line would otherwise become two records (the 1964 canonisation: the decree at 901 is held, the
+ * homily curated at 903).
  */
-export function applyCuratedEntries(r: ActaParseResult, s: ActaSource, rows: readonly [string, CuratedEntry][]): void {
+export function applyCuratedEntries(r: ActaParseResult, s: ActaSource, rows: readonly [string, CuratedEntry][],
+  holds: Readonly<Record<string, ActaHold>> = ACTA_HOLDS): void {
   if (rows.length === 0) return;
   const lines = readFileSync(s.file, 'utf8').split('\n');
   for (const [key, row] of rows) {
@@ -444,6 +451,12 @@ export function applyCuratedEntries(r: ActaParseResult, s: ActaSource, rows: rea
     };
     if (curationKey(entry) !== key) throw new Error(`curated entry ${key}: the row names ${curationKey(entry)}`);
     if (r.entries.some((e) => curationKey(e) === key)) throw new Error(`stale curated entry ${key}: the parser now reads an entry there`);
+    const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
+    for (const e of r.entries.filter((x) => x.pageSource !== 'curated' && flat(x.raw) === flat(entry.raw))) {
+      if (holds[curationKey(e)] === undefined) {
+        throw new Error(`curated entry ${key}: the parsed entry ${curationKey(e)} is read from the same lines and no ACTA_HOLDS row holds it`);
+      }
+    }
     r.entries.push(entry);
   }
 }
@@ -461,8 +474,8 @@ export interface ActaJoin {
  * sources at once so a document claimed by two sources' entries is a conflict (match.ts)
  * rather than a silent overwrite.
  */
-export function applyActa(docs: DocumentRecord[], opts: MatchOptions = {}): ActaJoin {
-  const { parsed, missing } = loadActaIndexes();
+export function applyActa(docs: DocumentRecord[], opts: MatchOptions = {}, load: LoadOptions = {}): ActaJoin {
+  const { parsed, missing } = loadActaIndexes(ACTA_SOURCES, load);
   const entries = [...parsed.values()].flatMap((p) => p.entries);
   const result = matchActa(entries, docs, opts);
   const byId = new Map(docs.map((d) => [d.id, d]));

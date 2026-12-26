@@ -1079,7 +1079,7 @@ Created by the owner's ruling D (spec §5.7), and counted among the five address
 
 ### 8.2 The pages a canonisation line prints (34 entries)
 
-Ruling D creates the canonisation homily at the homily's page. Only the first two kinds below print that page; for the others the page the record cites is the proclamation's or the rite's, read from the line, not from the volume.
+Ruling D creates the canonisation homily at the homily's page. The line prints that page for *homily page* and *shared page*; for *homily page (curated entry)* the page is read from the volume by a curated entry (ACTA_CURATED_ENTRIES), the line printing only the rite's; for *Proclamatio only* and *one page for the rite* the page the line prints is the proclamation's or the rite's, and the entry is the decree of canonisation, held (the owner's second rulings, spec §5.7).
 
 | Pages printed | Entries |
 |---|---:|
@@ -1546,7 +1546,7 @@ The ACTA_CREATE_AS rows (curation.ts), which create Pius XII's Lenten address to
 | `1948:315` | `1948 Martii 10 Ad parochos Urbis et concionatores sacri temporis quadragesimalis 315` | created `mag:pius-xii/discourse-address-1948-03-10` | — | — |
 | `1949:182` | `1949 Martii 23 182` | created `mag:pius-xii/discourse-address-1949-03-23` | — | — |
 
-Two more addresses of the series the parser reads no entry for: a curated entry (ACTA_CURATED_ENTRIES, the owner's second rulings, spec §5.7 G) lets an ACTA_CREATE_AS row name one, and the owner holds the other (ACTA_UNREAD_LINES_HELD). The fixture lines, quoted, and what the join reads at each:
+Two more addresses of the series the parser reads no entry for: one by a curated entry (ACTA_CURATED_ENTRIES, the owner's second rulings, spec §5.7 G), which an ACTA_CREATE_AS row then names, one held by the owner's ruling (ACTA_UNREAD_LINES_HELD). The fixture lines, quoted, and what the join reads at each:
 
 - **AAS 37 (1945) 33**, heading `IUSTRUCTIO PASTORALIS` (the OCR's *Instructio*), no date on the line: aas-37-1945.txt l. 278: 'IX - IUSTRUCTIO PASTORALIS'; l. 279: 'PAG.'; l. 280: 'Ad Parochos Urbis et concionatores sacri temporis qua­'; l. 281: 'dragesimalis : de Sacramentis . 33'. Entries the parser reads at AAS 37 (1945) 33, of any category: 0. **Held** by the owner's ruling (ACTA_UNREAD_LINES_HELD `1945:33`): Pius XII's Lenten address to the parish priests and Lenten preachers of Rome, on the Sacraments, which the index prints with no date. The act prints none either: the volume (~/development/sources/AAS/pdf/AAS-37-1945-ocr.pdf, pp. 33-43, read with pdftotext on 2026-12-26) opens p. 33 'INSTRUCTIO PASTORALIS / Ad Parochos Urbis et concionatores sacri temporis quadragesimalis: / de Sacramentis.' and closes p. 43 '… la Nostra paterna / Apostolica Benedizione.' with no dateline and no dating note; the only date is the fascicle's, '28 Februarii 1945' (Num. 2; the sheet signature 'ACTA, vol. XII, n. 2. — 28-2-945.'). Held until a date is found (owner, 2026-12-26).
 - **AAS 41 (1949) 182**, 23 March, a date and a page but no head: aas-41-1949.txt l. 475: 'XII - HORTATIO'; l. 477: '1949 Martii 23 182'. Entries the parser reads at AAS 41 (1949) 182, of any category: 0. Curated entry (ACTA_CURATED_ENTRIES): Hortationes: `XII - HORTATIO 1949 Martii 23 182`, created `mag:pius-xii/discourse-address-1949-03-23`.

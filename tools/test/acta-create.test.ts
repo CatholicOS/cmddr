@@ -453,6 +453,24 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       expect(heldCandidate(three.flagged[0]!.candidates[0]!, w3)).toBe(true);
     });
 
+    it('keys a held year-form twin apart from the kept record of its id, date and title by its Acta reference (PR #79, CodeRabbit round 4)', () => {
+      const yearId = 'mag:pius-xi/cum-proxime-1930';
+      // Two entries of one date and incipit on two pages; the pinned one keeps the year-form id, the other is held.
+      const twin = { ...first, page: 120, raw: '2 Martii 1930 Cum proxime. Ad Episcopos .... 120' };
+      const r = run([first, twin], [], pinned(first, yearId));
+      expect(r.created.map((c) => c.record.id)).toEqual([yearId]);
+      expect(r.held.map((h) => h.entry)).toEqual([twin]);
+      const kept = r.created[0]!.record;
+      const flagged = r.flagged.find((f) => f.record === kept)!;
+      const heldTwin = flagged.candidates.find((c) => c.id === yearId)!;
+      // One id, date and title: without the reference the held twin would read as the kept record.
+      expect([heldTwin.id, heldTwin.date, heldTwin.title]).toEqual([kept.id, kept.date, kept.title]);
+      expect(heldTwin.actaRef).toBe('AAS:22:120');
+      expect(candidateKey(heldTwin)).not.toBe(candidateKey(kept));
+      const written = new Set(r.created.map((c) => candidateKey(c.record)));
+      expect(heldCandidate(heldTwin, written)).toBe(true);
+    });
+
     it('leaves a pin of another reference by its own id when the kept record of its key is restored (PR #79)', () => {
       const fullFirst = 'mag:pius-xi/cum-proxime-1930-03-02';
       const yearPin = 'mag:pius-xi/cum-proxime-1930';

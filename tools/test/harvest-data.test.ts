@@ -16,7 +16,7 @@ import { categoryForHeading } from '../src/acta/categories.js';
 import { incipitSlug, matchActa } from '../src/acta/match.js';
 import { parseActaIndex } from '../src/acta/index.js';
 import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_UNREAD_LINES_HELD, ACTA_DISTINCT, ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey as actaCurationKey, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
-import { applyActa, citeRef, loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
+import { applyActa, applyCuratedEntries, citeRef, loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
 import { indexPins, loadActaPins, pinKey, pinSuccessor } from '../src/acta/pins.js';
@@ -3208,6 +3208,7 @@ describe('the AAS reference (acta reference spec)', () => {
 
   it('keeps every ACTA_CURATED_ENTRIES and ACTA_UNREAD_LINES_HELD row live: its lines stand in the fixture, the parser reads no entry there, and the join adds exactly one curated entry (none for a held line)', () => {
     const joined = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries);
+    const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
     expect(Object.keys(ACTA_CURATED_ENTRIES).sort()).toEqual(['1949:182', '1964:903']);
     for (const [key, row] of Object.entries(ACTA_CURATED_ENTRIES)) {
       const source = ACTA_SOURCES.find((s) => s.file === row.file);
@@ -3221,7 +3222,20 @@ describe('the AAS reference (acta reference spec)', () => {
       const at = joined.filter((e) => actaCurationKey(e) === key);
       expect(at, key).toHaveLength(1);
       expect(at[0]!.pageSource, key).toBe('curated');
-      expect(categoryForHeading(at[0]!.category)?.id, key).toBe(key === '1949:182' ? 'Hortationes' : 'Sollemnes canonizationes');
+      // The row's own heading: a category the table knows, carried by the entry the join adds.
+      expect(categoryForHeading(row.category), key).not.toBeNull();
+      expect(at[0]!.category, key).toBe(row.category);
+      // A parsed entry read from the same lines is held by an ACTA_HOLDS row (1964:901, the decree), and
+      // the join throws without that hold.
+      const twins = joined.filter((e) => e.pageSource !== 'curated' && flat(e.raw) === flat(at[0]!.raw));
+      for (const t of twins) {
+        expect(ACTA_HOLDS[actaCurationKey(t)], `${key}: ${actaCurationKey(t)}`).toBeDefined();
+        const { [actaCurationKey(t)]: _held, ...withoutIt } = ACTA_HOLDS;
+        const again = parseActaIndex(text, { year: source!.year, volume: source!.volume, ...(source!.part ? { part: source!.part } : {}), ...source!.parse });
+        expect(() => applyCuratedEntries(again, source!, [[key, row]], withoutIt), key).toThrow(/no ACTA_HOLDS row holds it/);
+        expect(() => applyCuratedEntries(parseActaIndex(text, { year: source!.year, volume: source!.volume, ...(source!.part ? { part: source!.part } : {}), ...source!.parse }), source!, [[key, row]]), key).not.toThrow();
+      }
+      if (key === '1964:903') expect(twins.map(actaCurationKey), key).toEqual(['1964:901']);
     }
     // A held unread line: its lines stand in the fixture, and neither the parser nor the join reads an entry there.
     expect(Object.keys(ACTA_UNREAD_LINES_HELD).sort()).toEqual(['1945:33']);
