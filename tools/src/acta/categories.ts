@@ -59,6 +59,15 @@ export interface ActaCategory {
    */
   classes: readonly GenreClass[];
   harvested: 'yes' | 'partly' | 'no';
+  /**
+   * Created from the *Acta*, never joined by the class rule (homilies, sermons and
+   * allocutions spec §5.1; controller ruling on Task 2, 2026-12-26): the join attempts the
+   * entry though `harvested` is `no` -- a curated ACTA_MATCH_OVERRIDES row still joins it --
+   * and otherwise passes it to the creator as unmatched, with its same-date records. The
+   * class's shelves stay unharvested, so a match by class alone would join an act to a
+   * record nothing evidences; the creator's guards hold what may already be registered.
+   */
+  createOnly?: true;
 }
 
 /**
@@ -289,7 +298,7 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // homilies on the *Messaggi* shelf are the registry's only Francis homilies. AAS 27
   // (1935) heads the canonisation homily for John Fisher and Thomas More (19 May 1935)
   // `HOMILIA IN SOLLEMNI CANONIZATIONE`.
-  { id: 'Homiliae', headings: ['HOMILIAE', 'HOMILIA', 'HOMILIA IN SOLLEMNI CANONIZATIONE'], classes: [{ genre: 'homily' }], harvested: 'no' },
+  { id: 'Homiliae', headings: ['HOMILIAE', 'HOMILIA', 'HOMILIA IN SOLLEMNI CANONIZATIONE'], classes: [{ genre: 'homily' }], harvested: 'no', createOnly: true },
   // The canonisation ceremonies of 1940-1954, each entry a proclamation formula and a
   // homily with a page number each (`B. Ioannae de Lestonnac, Viduae, Proclamatio 211
   // Homilia 212`, AAS 41 (1949)): `IN SOLLEMNI CANONIZATIONE` (1938, Andrew Bobola, John
@@ -306,7 +315,7 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // The speeches shelf is out of scope. The OCR of AAS 40 (1948) reads `ALIOCUTIONES`. The
   // *Index generalis rerum* of AAS 6 (1914) 729 and AAS 8 (1916) 497 head a single
   // allocution with the singular `ALLOCUTIO` (`ALLOCUTIO, 694.`; `ALLOCUTIO, 465.`).
-  { id: 'Allocutiones', headings: ['ALLOCUTIONES', 'ALIOCUTIONES', 'ALLOCUTIO'], classes: [{ genre: 'discourse-address' }], harvested: 'no' },
+  { id: 'Allocutiones', headings: ['ALLOCUTIONES', 'ALIOCUTIONES', 'ALLOCUTIO'], classes: [{ genre: 'discourse-address' }], harvested: 'no', createOnly: true },
   // Pius XII's *Hortationes*: the Lenten address to the parish priests and preachers of
   // Rome (1945 `IUSTRUCTIO PASTORALIS`, the OCR's *Instructio*; 1946 `HORTATIO
   // PASTORALIS`, *Ad Parochos Urbis et concionatores sacri temporis quadragesimalis*, 16
@@ -334,7 +343,7 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // Lenten preachers of Rome; 1931 `VIII. - SERMO`, in the consistory hall after a decree
   // on heroic virtues) are addresses in the vernacular, the class of the speeches shelf,
   // which is out of scope; kept apart from *Homiliae*, which 1909 heads separately.
-  { id: 'Sermones', headings: ['SERMONES', 'SERMO'], classes: [{ genre: 'discourse-address' }], harvested: 'no' },
+  { id: 'Sermones', headings: ['SERMONES', 'SERMO'], classes: [{ genre: 'discourse-address' }], harvested: 'no', createOnly: true },
   // Messages: the annual series are harvested (PR #26); the occasional messages on the
   // year-partitioned pont-messages shelf are not yet (#4). The Christmas and Easter *Urbi
   // et Orbi* are filed here as *Nuntius et Benedictio « Urbi et Orbi »* (twenty entries,

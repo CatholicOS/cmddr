@@ -1976,6 +1976,60 @@ export const ACTA_DISTINCT: Readonly<Record<string, ActaDistinctRow>> = {
   },
 };
 
+/** The class evidence of the Lenten addresses under *Hortationes* (ACTA_CREATE_AS). */
+const LENTEN_EVIDENCE = "Pius XII's yearly Lenten address to the parish priests and Lenten preachers of Rome, filed this year under the exhortation heading. The index files the same address under ALLOCUTIONES in other years: aas-35-1943.txt l. 161 'VII - ALLOCUTIONES', l. 168 '» Martii 13 Ad Parochos Urbis et Concionatores sacri temporis' (AAS 35 (1943) 105); aas-47-1955.txt l. 441 'VIII - ALLOCUTIONES', l. 443 '1955 Mart. 10 Ad parochos Urbis et concionatores sacri temporis' (AAS 47 (1955) 212). So its class is discourse-address (spec §5.1, owner 2026-12-26). The spec names AAS 46 (1954) 99 as that precedent, but the 1954 index prints the address under 'XII - NUNTII RADIOPHONICI' (aas-46-1954.txt ll. 558, 571), so the precedent is quoted from 1943 and 1955.";
+
+/** The curated incipit of an entry of the address categories (create.ts ADDRESS_CATEGORIES), or of an ACTA_CREATE_AS entry. */
+export interface AddressIncipitRow {
+  /** The index line, quoted as extracted. */
+  indexLine: string;
+  /** The opening words of the act's text, Latin or vernacular, which the id is minted from. */
+  incipit: string;
+  /** Where the incipit is read, quoted, and the owner's sorting it follows. */
+  evidence: string;
+}
+
+/**
+ * The true incipits among the heads the index prints under *Homiliae*, *Sermones* and
+ * *Allocutiones* (homilies and addresses spec §5.1, the owner's ruling 1 of 2026-12-26): an
+ * entry of these categories takes the provisional id unless a row here names its incipit,
+ * keyed by curationKey. Empty until the owner sorts the reported heads (plan Task 4). The data
+ * test holds every key to a parsed AAS entry whose raw text carries the quoted line.
+ */
+export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> = {};
+
+/** An entry created under another class than its heading's. */
+export interface CreateAsRow {
+  /** The index line, quoted as extracted (whitespace run together). */
+  indexLine: string;
+  genre: 'discourse-address';
+  /** Why the entry is of the class, quoted. */
+  evidence: string;
+}
+
+/**
+ * Entries created as another class than their heading maps to, keyed by curationKey (homilies
+ * and addresses spec §5.1, owner 2026-12-26): Pius XII's Lenten addresses to the parish priests
+ * of Rome under *Hortationes*, whose mapping (the exhortation class, for *Ad clerum indigenam*)
+ * does not change. A held entry of the heading stays held. The address rule (create.ts
+ * addressIncipit) applies to these entries as to the address categories. The spec's other two,
+ * AAS 37 (1945) 33 (`IUSTRUCTIO PASTORALIS`) and the entry of 23 March 1949, are not here: the
+ * parser reads no entry at either reference (the 1945 line prints no date, the 1949 line no
+ * head), so a row could name no entry.
+ */
+export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
+  '1946:182': {
+    indexLine: '1946 Martii 16 Ad Parochos Urbis et concionatores sacri temporis quadragesimalis . . . . 182',
+    genre: 'discourse-address',
+    evidence: "aas-38-1946.txt l. 333 'XI - HORTATIO PASTORALIS', ll. 334-335. " + LENTEN_EVIDENCE,
+  },
+  '1948:315': {
+    indexLine: '1948 Martii 10 Ad parochos Urbis et concionatores sacri temporis quadragesimalis 315',
+    genre: 'discourse-address',
+    evidence: "aas-40-1948.txt l. 461 'XI - HORTATIONES', l. 463. " + LENTEN_EVIDENCE,
+  },
+};
+
 /**
  * #66's rulings on a record a shelf already holds (ASS-born documents spec §4.4; ass-rulings.ts).
  * Keyed by `overrideKey` of the matched ASS entry (`ASS:{volume}:{page}`).

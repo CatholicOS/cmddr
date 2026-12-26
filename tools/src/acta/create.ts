@@ -32,8 +32,8 @@ import { mintId, mintProvisionalId, parseId } from '../ids.js';
 import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
 import {
-  ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS, curationKey, overrideKey,
-  type ActaDistinctRow, type AssDistinctRow,
+  ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
+  curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow,
 } from './curation.js';
 import { assIncipit } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
@@ -53,6 +53,8 @@ export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, i
 
 /** Where the three categories the shelf gate held (#72) are measured: every count is the report's, none is typed here. */
 const UNGATED_REPORT = 'docs/superpowers/reports/2026-12-24-aas-ungated.md';
+/** Where the homilies, sermons and allocutions are measured (homilies and addresses spec §5.3): every count is the report's. */
+const ADDRESSES_REPORT = 'docs/superpowers/reports/2026-12-26-acta-addresses.md';
 /** The Brevia row's measurement (ASS-born documents, Task 9, 2026-12-23, over the 41 ASS volumes). */
 const BRIEFS_NOTE = '127 ASS entries 1865-1908: 13 matched to a shelf record, 94 created, 20 held by the guards; no AAS index prints the heading';
 
@@ -128,7 +130,44 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
     shelves: ['briefs'],
     note: BRIEFS_NOTE,
   },
+  // The homilies, sermons and allocutions (homilies and addresses spec §5.1, owner 2026-12-26):
+  // created for every pope and both series, provisional unless ACTA_ADDRESS_INCIPITS names an
+  // incipit (addressIncipit), the guards deciding. The join never matches them by class
+  // (categories.ts `createOnly`); the shelves are informational only.
+  'Homiliae': {
+    shelves: ['homilies'],
+    note: `created from the Acta, provisional by default (owner 2026-12-26, ruling 1): the homilies shelf is not harvested, and the join matches only by curated row; measured in ${ADDRESSES_REPORT}`,
+  },
+  'Sermones': {
+    shelves: ['speeches'],
+    note: `created from the Acta, provisional by default (owner 2026-12-26, ruling 1): the speeches shelf is not harvested beyond Leo XIII, and the join matches only by curated row; measured in ${ADDRESSES_REPORT}`,
+  },
+  'Allocutiones': {
+    shelves: ['speeches'],
+    note: `created from the Acta, provisional by default (owner 2026-12-26, ruling 1): the speeches shelf is not harvested beyond Leo XIII, and the join matches only by curated row; measured in ${ADDRESSES_REPORT}`,
+  },
 };
+
+/** The categories of the address rule (homilies and addresses spec §5.1): their heads are mostly occasions and addressees, not incipits. */
+export const ADDRESS_CATEGORIES: ReadonlySet<string> = new Set(['Homiliae', 'Sermones', 'Allocutiones']);
+
+/** Whether the address rule governs the entry: an AAS entry of ADDRESS_CATEGORIES, or one ACTA_CREATE_AS names. */
+const addressRuled = (entry: ActaEntry): boolean =>
+  entry.series !== 'ASS'
+  && (ADDRESS_CATEGORIES.has(categoryForHeading(entry.category)?.id ?? '') || ACTA_CREATE_AS[curationKey(entry)] !== undefined);
+
+/**
+ * The incipit the creator reads for an entry (the owner's ruling 1 of 2026-12-26): for an AAS
+ * entry of the address categories, or an ACTA_CREATE_AS entry, only a curated
+ * ACTA_ADDRESS_INCIPITS row's, since the parser's head there is usually an occasion or an
+ * addressee (`Ad novum Legatum Reipublicae Dominicanae`, AAS 40 (1948) 73) -- so the entry takes
+ * the provisional id, and stays in the incipit-less class of the possible-identity rule (spec
+ * §5.2). Any other entry's own `incipit`. The title keeps the head (actaTitle); an ASS entry is
+ * never affected (its incipit is assIncipit's). The matcher reads `entry.incipit` unchanged.
+ */
+export function addressIncipit(entry: ActaEntry, table: Readonly<Record<string, AddressIncipitRow>> = ACTA_ADDRESS_INCIPITS): string | null {
+  return addressRuled(entry) ? table[curationKey(entry)]?.incipit ?? null : entry.incipit;
+}
 
 /**
  * Harvested categories deliberately *not* created from the *Acta*, with the reason: each
@@ -150,7 +189,8 @@ export const NOT_CREATED: Readonly<Record<string, string>> = {
   // Pius XII's Lenten addresses to the Roman clergy under a heading that once also
   // covers an apostolic exhortation (*In auspicando super*, matched): the addresses are
   // the speeches class, not harvested, and nothing is minted from the heading.
-  'Hortationes': 'the heading covers the Lenten addresses to the parish priests of Rome (speeches, not harvested) beside one apostolic exhortation, which matched the shelf',
+  // The addresses ACTA_CREATE_AS names are created as discourse-address (owner 2026-12-26); the rest stays held.
+  'Hortationes': 'the heading covers the Lenten addresses to the parish priests of Rome (created as discourse-address by ACTA_CREATE_AS rows) beside one apostolic exhortation, which matched the shelf, and a diplomatic message (#4)',
   // One heading for one act (AAS 60 (1968) 836): the Credo of the People of God, which
   // vatican.va files on the motu_proprio shelf and the matcher cites there.
   'Sollemnis professio fidei': 'one heading for one act, the Credo of the People of God (30 June 1968), which the motu_proprio shelf carries and the matcher cites; nothing is minted from the heading',
@@ -260,12 +300,21 @@ export const isReviewFirstFlag = (f: ActaFlag): boolean => !f.pinnedOnly;
  */
 export const LEGACY_GATE_NOTE = 'the shelf gate before #72';
 const LEGACY_NOT_CREATED: ReadonlySet<string> = new Set(['Epistulae Apostolicae', 'Litterae pastorales', 'Nuntii televisifici']);
+/**
+ * For comparison only (`withoutAddresses`, the addresses report its only caller): the note of
+ * every hold that run makes of the address categories and the ACTA_CREATE_AS entries.
+ */
+export const ADDRESSES_OFF_NOTE = 'before the homilies and addresses spec';
 /** The internal options of createFromActa: never passed by the harvest. */
 export interface ActaCreateOptions {
   /** Restore the shelf gate #72 removed, for tools/aas-ungated-report.ts's comparison. */
   legacyGate?: boolean;
   /** The distinct-acts rows the in-run guard reads (ACTA_DISTINCT by default; a test passes its own). */
   actaDistinct?: Readonly<Record<string, ActaDistinctRow>>;
+  /** Hold the address categories and the ACTA_CREATE_AS entries as before, for tools/acta-addresses-report.ts's comparison. */
+  withoutAddresses?: boolean;
+  /** The curated address incipits addressIncipit reads (ACTA_ADDRESS_INCIPITS by default; a test passes its own). */
+  addressIncipits?: Readonly<Record<string, AddressIncipitRow>>;
 }
 
 /**
@@ -517,11 +566,15 @@ const classOf = (category: ActaCategory): GenreClass | null =>
  * fascicle era), `source.retrieved` the fixture's date, both from the sources table
  * (join.ts); `acta.part` is carried for a double volume.
  */
-export function toActaDocument(entry: ActaEntry, issuerId: string, cls: GenreClass, category: ActaCategory, retrieved?: string): DocumentRecord {
+export function toActaDocument(
+  entry: ActaEntry, issuerId: string, cls: GenreClass, category: ActaCategory, retrieved?: string,
+  addressIncipits: Readonly<Record<string, AddressIncipitRow>> = ACTA_ADDRESS_INCIPITS,
+): DocumentRecord {
   // An ASS entry prints no incipit (ASS-born documents spec §4.1-§4.3): the incipit is the
   // first two words of its opening, run on past a word that cannot end a phrase (assIncipit), the title its description, the shelf `ass/`.
   const ass = entry.series === 'ASS';
-  const incipit = ass ? assIncipit(entry as AssEntry)?.incipit ?? null : entry.incipit;
+  // An AAS entry's incipit is addressIncipit's: a head of the address categories is no incipit.
+  const incipit = ass ? assIncipit(entry as AssEntry)?.incipit ?? null : addressIncipit(entry, addressIncipits);
   const provisional = incipit === null;
   const source = sourceOfEntry(entry);
   const record: DocumentRecord = {
@@ -713,15 +766,23 @@ export function createFromActa(
     // §2.1 -- the category. #66's rulings (ASS-born documents spec §4.4): an ASS act whose
     // evidence shows a brief is an apostolic letter in forma brevis whatever its heading.
     const row = CREATED_CATEGORIES[category.id];
+    // An entry created as another class than its heading's (ACTA_CREATE_AS: Pius XII's Lenten
+    // addresses under *Hortationes*, owner 2026-12-26); the heading's other entries stay held.
+    const createAs = ass ? undefined : ACTA_CREATE_AS[key];
     const headingClass = classOf(category);
-    const cls: GenreClass | null = headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
-      ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
-      : headingClass;
+    const cls: GenreClass | null = createAs !== undefined ? { genre: createAs.genre }
+      : headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
+        ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
+        : headingClass;
+    if (options.withoutAddresses && (ADDRESS_CATEGORIES.has(category.id) || createAs !== undefined)) {
+      hold(entry, 'not-created-category', `${ADDRESSES_OFF_NOTE}: ${category.id} was not created from the Acta`, u.sameDate);
+      continue;
+    }
     if (options.legacyGate && LEGACY_NOT_CREATED.has(category.id)) {
       hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: ${category.id} was not created from the Acta`, u.sameDate).legacyGate = true;
       continue;
     }
-    if (row === undefined || cls === null) {
+    if ((row === undefined && createAs === undefined) || cls === null) {
       hold(entry, 'not-created-category', NOT_CREATED[category.id] ?? `${category.id} is not created from the Acta`, u.sameDate);
       continue;
     }
@@ -736,7 +797,7 @@ export function createFromActa(
     // No shelf gate (#72), for the AAS as for the ASS (ASS-born documents spec §6.1.1): the
     // class is the taxonomy's, the shelves are accessory, and the widened guard below
     // answers whether the act is already registered.
-    if (options.legacyGate && !ass && !row.shelves.some((s) => pope.shelves.includes(s))) {
+    if (options.legacyGate && !ass && row !== undefined && !row.shelves.some((s) => pope.shelves.includes(s))) {
       hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: the ${row.shelves.join('/')} shelf is not harvested for ${issuerId}`).legacyGate = true;
       continue;
     }
@@ -775,18 +836,24 @@ export function createFromActa(
     // record's title would carry.
     // The head runs to the first full stop or colon that no abbreviation explains (`Planorum
     // S. Martini - Villavicentiensis (De Mitu). - A Vicariatu` is one head).
-    const head = entry.incipit === null && entry.toponym === null ? entry.description.split(/(?<![A-Z])[.:]\s/)[0]!.slice(0, 60) : null;
+    // An entry of the address rule (addressIncipit) reads its parser's incipit as the head it is:
+    // the title prints it, so the head's check applies, and the incipit's stricter one does not.
+    const ruled = !ass && addressRuled(entry);
+    const head = entry.incipit === null && entry.toponym === null ? entry.description.split(/(?<![A-Z])[.:]\s/)[0]!.slice(0, 60)
+      : ruled ? entry.incipit : null;
     const fromVolume = sourceOfEntry(entry)?.kind === 'volume';
     // In a volume, a head or toponym that opens with anything but a capital or a guillemet
     // (`-Hodiernos Namurcensis`, `8. Fidei in Argentina`, `privilegiis Basilicae Minoris` --
     // a continuation line read as an entry), or that mixes cases inside a word (`lAbenti`,
     // `BaMasensis`), is the OCR's too.
     const headDamaged = (t: string) => fromVolume && (!/^[\p{Lu}«]/u.test(t) || /\p{Ll}\p{Lu}/u.test(t));
-    const damaged = ass ? undefined : [entry.incipit, entry.toponym, head].find((t) => t !== null
-      && !(t === entry.incipit && entry.incipitCurated)   // a curated split's incipit is read from the act (ACTA_INDEX_SPLITS)
-      && (ocrDamaged(t) || (fromVolume && t === entry.incipit && incipitDamaged(t)) || (t !== entry.incipit && headDamaged(t))));
+    const checks: { text: string | null; kind: 'incipit' | 'toponym' | 'head of the entry' }[] = [
+      { text: ruled ? null : entry.incipit, kind: 'incipit' }, { text: entry.toponym, kind: 'toponym' }, { text: head, kind: 'head of the entry' }];
+    const damaged = ass ? undefined : checks.find(({ text: t, kind }) => t !== null
+      && !(kind === 'incipit' && entry.incipitCurated)   // a curated split's incipit is read from the act (ACTA_INDEX_SPLITS)
+      && (ocrDamaged(t) || (fromVolume && kind === 'incipit' && incipitDamaged(t)) || (kind !== 'incipit' && headDamaged(t))));
     if (damaged !== undefined) {
-      hold(entry, 'ocr-damaged', `the extracted ${damaged === entry.incipit ? 'incipit' : damaged === entry.toponym ? 'toponym' : 'head of the entry'} '${damaged}' carries a character the index does not print; needs a curated reading, never a guess`);
+      hold(entry, 'ocr-damaged', `the extracted ${damaged.kind} '${damaged.text}' carries a character the index does not print; needs a curated reading, never a guess`);
       continue;
     }
     // An act the index cites at two pages (`138, 261`): one page is the citation, and only
@@ -808,16 +875,18 @@ export function createFromActa(
     if (ass) {
       const reason = assHold(entry as AssEntry, issuerId, cls);
       if (reason !== null) { hold(entry, reason.reason, reason.note, reason.candidates); continue; }
-      const record = toActaDocument(entry, issuerId, cls, category, retrieved);
+      const record = toActaDocument(entry, issuerId, cls, category, retrieved, options.addressIncipits);
       created.push({ entry, record, notes: [] });
       continue;
     }
 
     // §3 -- the duplicate guard, against every document of the pope.
     const sameDate = on(issuerId, entry.date);
-    const slug = entry.incipit === null ? null : incipitSlug(entry.incipit);
+    // The incipit the guards read: addressIncipit's (a head of the address categories is none).
+    const incipit = addressIncipit(entry, options.addressIncipits);
+    const slug = incipit === null ? null : incipitSlug(incipit);
     const classMismatch = sameDate.filter((d) =>
-      (slug !== null && ((d.incipit !== undefined && incipitSlug(d.incipit) === slug) || titleContainsIncipit(d.title, entry.incipit!)))
+      (slug !== null && ((d.incipit !== undefined && incipitSlug(d.incipit) === slug) || titleContainsIncipit(d.title, incipit!)))
       || (entry.toponym !== null && titleHasToponym(d.title, entry.toponym)));
     if (classMismatch.length) {
       hold(entry, 'class-mismatch', `a same-date record carries the entry's ${entry.toponym !== null && slug === null ? 'toponym' : 'incipit'} as ${classMismatch.map((d) => `${d.genre}${d.characteristics?.length ? '+' + d.characteristics.join('+') : ''}`).join(', ')}; the shelf and the Acta disagree about the class (discussion #30)`, classMismatch);
@@ -829,9 +898,9 @@ export function createFromActa(
     // apost_letters without the motu-proprio characteristic): an entry that prints neither
     // incipit nor toponym, beside a same-date record of the genre, cannot be told from it.
     const possibleIdentity = sameDate.filter((d) => d.incipit === undefined
-      || (entry.incipit === null && entry.toponym === null && ofGenre(d, cls)));
+      || (incipit === null && entry.toponym === null && ofGenre(d, cls)));
     if (possibleIdentity.length) {
-      hold(entry, 'possible-identity', entry.incipit === null && entry.toponym === null && possibleIdentity.some((d) => d.incipit !== undefined)
+      hold(entry, 'possible-identity', incipit === null && entry.toponym === null && possibleIdentity.some((d) => d.incipit !== undefined)
         ? `the entry prints no incipit and a same-date record of the genre stands (${possibleIdentity.map((d) => d.id).join(', ')}); only the documents' own text can say whether it is this act (#31)`
         : `a same-date record prints no incipit (${possibleIdentity.map((d) => d.genre).join(', ')}); only the documents' own text can say whether it is this act (#31)`, possibleIdentity);
       continue;
@@ -851,7 +920,7 @@ export function createFromActa(
       }
     }
 
-    const record = toActaDocument(entry, issuerId, cls, category, retrieved);
+    const record = toActaDocument(entry, issuerId, cls, category, retrieved, options.addressIncipits);
     // The widened guard (#72, to the ASS guard's reach): with no shelf gate, an act the shelf
     // files under another genre in another year must not become a second record (an act the
     // index prints twice, under two headings or in two volumes, is the in-run guard's, after

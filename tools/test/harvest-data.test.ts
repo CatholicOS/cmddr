@@ -11,9 +11,10 @@ import { fixtureName } from '../src/harvest/fixtures.js';
 import { readOrdinal, readOccasionYear } from '../src/harvest/seriesTitle.js';
 import { easterSunday } from '../src/dates.js';
 import { slugify } from '../src/slug.js';
-import { isActaShelf, isAasShelf, isAssShelf, createFromActa, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
+import { isActaShelf, isAasShelf, isAssShelf, createFromActa, ADDRESS_CATEGORIES, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
+import { categoryForHeading } from '../src/acta/categories.js';
 import { incipitSlug, matchActa } from '../src/acta/match.js';
-import { ACTA_DISTINCT, ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
+import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_DISTINCT, ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey as actaCurationKey, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
 import { applyActa, citeRef, loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
@@ -3177,6 +3178,27 @@ describe('the AAS reference (acta reference spec)', () => {
     for (const key of Object.keys(ACTA_HOLDS)) {
       const [year, page] = key.split(':').map(Number);
       expect(entries.some((e) => e.year === year && e.page === page), key).toBe(true);
+    }
+  });
+
+  it('keeps every ACTA_CREATE_AS and ACTA_ADDRESS_INCIPITS row live: its key names a parsed AAS entry whose raw text carries the quoted line', () => {
+    const entries = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries).filter((e) => e.series === 'AAS');
+    const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
+    const rows: [string, { indexLine: string }][] = [...Object.entries(ACTA_CREATE_AS), ...Object.entries(ACTA_ADDRESS_INCIPITS)];
+    expect(Object.keys(ACTA_CREATE_AS).length).toBeGreaterThan(0);
+    for (const [key, row] of rows) {
+      const at = entries.filter((e) => actaCurationKey(e) === key);
+      expect(at, key).toHaveLength(1);
+      expect(flat(at[0]!.raw), key).toContain(flat(row.indexLine));
+    }
+    // An ACTA_CREATE_AS entry is one its heading's class would not create; an ACTA_ADDRESS_INCIPITS entry is of the address rule.
+    for (const key of Object.keys(ACTA_CREATE_AS)) {
+      const e = entries.find((x) => actaCurationKey(x) === key)!;
+      expect(categoryForHeading(e.category)!.id in CREATED_CATEGORIES, key).toBe(false);
+    }
+    for (const key of Object.keys(ACTA_ADDRESS_INCIPITS)) {
+      const e = entries.find((x) => actaCurationKey(x) === key)!;
+      expect(ADDRESS_CATEGORIES.has(categoryForHeading(e.category)!.id) || key in ACTA_CREATE_AS, key).toBe(true);
     }
   });
 

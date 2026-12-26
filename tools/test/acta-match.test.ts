@@ -81,14 +81,16 @@ describe('matchActa', () => {
     expect(r.unmatched[0]!.nearMisses.map((c) => [c.id, c.date])).toEqual([['mag:franciscus-i/ius-nativum-2023', '2023-02-21']]);
   });
 
-  it('does not attempt a category the registry does not harvest, nor an unknown pope', () => {
+  it('does not attempt a category the registry does not harvest, nor an unknown pope, and joins a create-only category by no class rule', () => {
     const r = matchActa([
       entry({ category: 'HOMILIAE', date: '2023-01-01' }),
       entry({ category: 'CONSISTORIA', date: '2023-01-01' }),
       entry({ pope: 'Leo XIV', date: '2025-05-09' }),
     ], [doc({ id: 'mag:franciscus-i/x-2023', genre: 'homily', characteristics: [], date: '2023-01-01' })]);
     expect(r.matches).toEqual([]);
-    expect(r.skipped).toHaveLength(2);
+    expect(r.skipped).toHaveLength(1);
+    // *Homiliae* is create-only (categories.ts): unmatched beside the homily of the date, never joined to it.
+    expect(r.unmatched.map((u) => [u.entry.category, u.sameDate.map((c) => c.id)])).toEqual([['HOMILIAE', ['mag:franciscus-i/x-2023']]]);
     expect(r.unknownPope.map((e) => e.pope)).toEqual(['Leo XIV']);
   });
 
@@ -361,5 +363,33 @@ describe('the opening-prefix rule for ASS entries (ass volumes spec §5)', () =>
   it('leaves an ASS entry with the unreadable date marker unmatched and without near-misses', () => {
     const r = matchActa([{ ...assEntry('Ingenti sane laetitia suavique animi iucunditate hodie perfundimur'), date: '????-??-??', category: 'EPISTOLA' }], [tametsi]);
     expect(r.unmatched).toMatchObject([{ sameDate: [], nearMisses: [] }]);
+  });
+});
+
+describe('matchActa: the create-only categories (homilies, sermons and allocutions spec §5.1)', () => {
+  const allocution = entry({
+    pope: 'Pius XII', series: 'AAS', volume: 40, year: 1948, page: 73, category: 'ALLOCUTIONES', date: '1948-01-08',
+    incipit: 'Ad novum Legatum Reipublicae Dominicanae', description: '', raw: '1948 Ian. 8 Ad novum Legatum Reipublicae Dominicanae 73',
+  });
+  const shelf = doc({ id: 'mag:pius-xii/discourse-address-1948-01-08', idStatus: 'provisional', genre: 'discourse-address', characteristics: undefined, issuerId: 'rp:pius-xii', date: '1948-01-08' });
+
+  it('leaves an Allocutiones entry unmatched beside a same-date discourse-address record: not joined by the class rule, not skipped', () => {
+    const r = matchActa([allocution], [shelf]);
+    expect(r.matches).toEqual([]);
+    expect(r.skipped).toEqual([]);
+    expect(r.unmatched.map((u) => [u.entry.page, u.sameDate.map((c) => c.id)])).toEqual([[73, ['mag:pius-xii/discourse-address-1948-01-08']]]);
+  });
+
+  it('joins it by a curated override row alone', () => {
+    const overrides = { 'AAS:40:73': { documentId: shelf.id, indexLine: allocution.raw, evidence: 'test' } };
+    const r = matchActa([allocution], [shelf], { overrides });
+    expect(r.matches.map((m) => [m.documentId, m.by])).toEqual([[shelf.id, 'curated']]);
+    expect(r.unmatched).toEqual([]);
+  });
+
+  it('still skips a category the registry neither harvests nor creates', () => {
+    const r = matchActa([entry({ category: 'ORATIO', pope: 'Pius XII', date: '1948-01-08' })], [shelf]);
+    expect(r.skipped).toHaveLength(1);
+    expect(r.unmatched).toEqual([]);
   });
 });
