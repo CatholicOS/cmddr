@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { checkDocuments, checkAssessments, expectedOrdinal, type GenreLike } from '../src/validate/invariants.js';
+import { acceptedPlaceIds, checkDocuments, checkAssessments, expectedOrdinal, type GenreLike } from '../src/validate/invariants.js';
 import type { DocumentRecord } from '../src/types.js';
 
 const GENRES: GenreLike[] = [
@@ -536,6 +536,17 @@ describe('checkDocuments: place (invariant 26)', () => {
     const v = rules26([{ ...homily, place: { ...homily.place!, id: 'atlantis' } }], places);
     expect(v).toHaveLength(1);
     expect(v[0]!.message).toMatch(/atlantis/);
+  });
+
+  it('fails a place.id whose gazetteer entry is unresolved: only auto and reviewed entries are accepted', () => {
+    const ids = acceptedPlaceIds({
+      puebla: { status: 'auto' }, rome: { status: 'reviewed' }, laci: { status: 'unresolved' },
+    });
+    expect([...ids].sort()).toEqual(['puebla', 'rome']);
+    expect(rules26([homily, { ...homily, id: 'mag:x/homily-1', place: { ...homily.place!, id: 'rome' } }], ids)).toEqual([]);
+    const v = rules26([{ ...homily, place: { ...homily.place!, id: 'laci' } }], ids);
+    expect(v).toHaveLength(1);
+    expect(v[0]!.message).toMatch(/'laci' is not a resolved place/);
   });
 
   it('fails a place on a genre other than homily and discourse-address', () => {

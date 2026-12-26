@@ -38,9 +38,18 @@ export function expectedOrdinal(row: SeriesLike, year: number): number {
 }
 
 /**
+ * The place ids invariant 26 accepts: the entries of data/gazetteer.json whose status is not
+ * `unresolved`. An unresolved entry is a form a person found no place for, and resolveForm gives
+ * it none (places/gazetteer.ts), so no record may name it.
+ */
+export function acceptedPlaceIds(gazetteer: Readonly<Record<string, { status: string }>>): Set<string> {
+  return new Set(Object.entries(gazetteer).filter(([, e]) => e.status !== 'unresolved').map(([id]) => id));
+}
+
+/**
  * Invariants 8-13, 15-26 of the design specs. (14 lives in the assessment checker.) `places`,
- * the ids of data/gazetteer.json, is what invariant 26 resolves `place.id` against; without it
- * only the genre half of 26 is checked.
+ * the accepted ids of data/gazetteer.json (acceptedPlaceIds), is what invariant 26 resolves
+ * `place.id` against; without it only the genre half of 26 is checked.
  */
 export function checkDocuments(
   docs: DocumentRecord[], genres: GenreLike[], keywords: KeywordLike[] = [],
@@ -251,7 +260,7 @@ export function checkDocuments(
         out.push({ rule: 26, id: d.id, message: `place on genre ${d.genre ?? 'null'}: only homily and discourse-address take one` });
       }
       if (places !== undefined && !places.has(d.place.id)) {
-        out.push({ rule: 26, id: d.id, message: `place.id '${d.place.id}' is not in data/gazetteer.json` });
+        out.push({ rule: 26, id: d.id, message: `place.id '${d.place.id}' is not a resolved place of data/gazetteer.json` });
       }
     }
 

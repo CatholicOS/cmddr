@@ -183,7 +183,7 @@ These are the rules a linter/CI should enforce so the data can never re-collapse
     nothing but the citation — the harvest withholds a reference two index entries claim for one document rather than let
     this rule catch it.
 26. **A place is a gazetteer place, on a homily or an address.** `place`, when present, stands on a document of genre `homily`
-    or `discourse-address`, and `place.id` resolves to an id in `data/gazetteer.json`. This is the only invariant that reads
+    or `discourse-address`, and `place.id` resolves to an id in `data/gazetteer.json` whose `status` is not `unresolved`. This is the only invariant that reads
     `place`, which bears on nothing but where the act was given.
 
 There is deliberately no invariant on `actKind`: the schema enum is its only check, and nothing couples it to a genre, a

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { checkDocuments, checkAssessments, type AssessmentLike } from './invariants.js';
+import { acceptedPlaceIds, checkDocuments, checkAssessments, type AssessmentLike } from './invariants.js';
 import type { DocumentRecord } from '../types.js';
 
 const documentSchema = JSON.parse(readFileSync('schema/document.schema.json', 'utf8'));
@@ -12,7 +12,7 @@ const keywords = JSON.parse(readFileSync('data/keywords.json', 'utf8')) as Array
 const series = JSON.parse(readFileSync('data/series.json', 'utf8')) as
   Array<{ id: string; firstYear?: number; renumberings?: { fromYear: number; offset: number }[] }>;
 
-const placeIds = new Set(Object.keys(JSON.parse(readFileSync('data/gazetteer.json', 'utf8')) as Record<string, unknown>));
+const placeIds = acceptedPlaceIds(JSON.parse(readFileSync('data/gazetteer.json', 'utf8')) as Record<string, { status: string }>);
 
 const ajv = new Ajv2020({ strict: false });
 addFormats(ajv);
