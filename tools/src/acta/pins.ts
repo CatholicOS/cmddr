@@ -128,6 +128,7 @@ export function applyPins(matches: ActaMatch[], docs: DocumentRecord[], pins: Ma
     if (pin.incipit !== undefined) d.incipit = pin.incipit;
     // The shelf's own incipit, where the pin's replaces one of another slug, stays on the record
     // as evidence (`source.shelfIncipit`, ruling 6 of 2026-12-26): what vatican.va calls the act.
+    // `...src` carries an existing shelfIncipit forward; harmless, as the harvest builds every record from fresh fixtures.
     d.source = {
       ...src, alsoShelvedAs: [...new Set([...(src.alsoShelvedAs ?? []), filed])].sort(),
       ...(shelfIncipit !== undefined ? { shelfIncipit } : {}),
