@@ -515,9 +515,20 @@ for (const a of result.ambiguous) { const e = a.entry as AssEntry; p(`| ${cite(e
 p();
 p('### 3.3 Unmatched, with what the pope has on the date and a day off');
 p();
+p('An entry the scanner dates `????-??-??` is *unresolved*: with no date to compare, the columns cannot say whether the shelf has a record of its day, and a date its description prints is quoted for the reading that settles it.');
+p();
 p('| Reference | Category | Date | Opening | Description | Same date (any class) | Near-misses (±1 day, the class) |');
 p('|---|---|---|---|---|---|---|');
-for (const u of result.unmatched as (ActaUnmatched & { entry: AssEntry })[]) p(`| ${cite(u.entry)} | ${md(u.entry.category)} | ${u.entry.date} | *${md(u.entry.opening)}* | ${md(u.entry.description)} | ${candidateList(u.sameDate)} | ${candidateList(u.nearMisses)} |`);
+// An undated entry (`????-??-??`, the scanner reading no date) has no date to compare: its columns say
+// so, not that the shelf has nothing (CodeRabbit, PR #80); a date its description prints is quoted.
+const unresolved = (e: AssEntry) => {
+  const printed = e.description.match(/\bdie\s+\d{1,2}\s+\p{Lu}\p{Ll}+\.?\s+\d{4}/u)?.[0];
+  return `unresolved: the date is unknown${printed ? ` (the description prints *${md(printed)}*)` : ''}`;
+};
+for (const u of result.unmatched as (ActaUnmatched & { entry: AssEntry })[]) {
+  const undated = u.entry.date.includes('?');
+  p(`| ${cite(u.entry)} | ${md(u.entry.category)} | ${u.entry.date} | *${md(u.entry.opening)}* | ${md(u.entry.description)} | ${undated ? unresolved(u.entry) : candidateList(u.sameDate)} | ${undated ? 'unresolved' : candidateList(u.nearMisses)} |`);
+}
 p();
 p('### 3.4 Skipped: categories the registry does not harvest (the allocutions), with the shelf\'s same-date address');
 p();
