@@ -1,0 +1,125 @@
+# Homilies, sermons and allocutions from the *Acta*: design
+
+**Status:** the owner's rulings of 2026-12-26 are in (§5.6); for the owner's approval. It builds on PR #79 (#72, the ungated AAS creator) and stacks on its branch until #79 merges.
+
+## 1. Intent
+
+The owner wants to **cite a papal homily, sermon or allocution by its *Acta* reference**: for example, "AAS 108 (2016) 7", the Mass that opened the Holy Door on 8 December 2015, should resolve to a registry record. Today it does not. The index entries of *Homiliae*, *Sermones* and *Allocutiones* are read, classed and then held `not-created-category`. The acts are lost to the registry, as the two 1919 allocutions of PR #79 showed.
+
+The work has two phases (the owner's decision, 2026-12-26):
+
+1. **This spec.** Create the records from the *Acta*, so that every such act the index prints has an id and its reference.
+2. **Later, a separate spec.** Cross-match the vatican.va `speeches` and `homilies` shelves with these records, so that each also carries a vatican.va URL and a vernacular title. A matched shelf act joins its *Acta*-born record and keeps that record's pinned id (#71, PR #78). It never mints a second one.
+
+## 2. Goals, non-goals, anti-goals
+
+**Goals**
+- Create a record for each index entry under *Homiliae* (`homily`), *Sermones* and *Allocutiones* (both `discourse-address`), in the AAS (1909–2024) and the ASS (1865–1908; ASS headings `ALLOCUTIO`). Every other creation rule stays as #72 left it: the duplicate guards, the pins, and the holds for unresolvable dates, OCR damage and shared pages.
+- Measure the sibling headings that also carry papal homilies and addresses (§5.3), so the owner can rule on including them.
+- **Measure before applying,** as #72 did. A generated report shows what would be created, held and flagged, per pope, category and hold reason. The owner rules on it. Only then are the records harvested and pinned.
+- Pin every new id in `tools/fixtures/acta/acta-born-ids.json`.
+
+**Non-goals**
+- Harvesting the vatican.va `speeches`/`homilies` shelves (phase 2). Their status in `categories.ts` stays "not harvested".
+- The other classes the creator does not create: *Nuntii* and *Nuntii radiophonici* (#4, #27), *Orationes*, *Decreta*, *Adhortatio*, and *Hortationes*. *Hortationes* is Pius XII's Lenten addresses under a heading that also covers one exhortation. Each keeps its NOT_CREATED row.
+- Releasing existing holds, or the scanner for the 2025–26 fascicles, which have no index.
+
+**Anti-goals** (this work fails if it does any of these, however well it runs)
+- It creates a second record of an act the registry already holds. Examples: Francis's eleven homilies for the World Day for Consecrated Life, members of a series on the *Messaggi* shelf; Pius IX's allocutions already in `data/` (`quibus-quantisque-1849`, `non-semel-1848`, …).
+- A pinned id changes silently, or an existing record changes, beyond what the owner rules.
+- Report prose carries hand-typed counts.
+
+## 3. What exists today
+
+- **Classing is done.** `tools/src/acta/categories.ts` maps:
+  - *Homiliae* (`HOMILIAE`, `HOMILIA`, `HOMILIA IN SOLLEMNI CANONIZATIONE`) → `homily`;
+  - *Sermones* (`SERMONES`, `SERMO`) → `discourse-address`;
+  - *Allocutiones* (`ALLOCUTIONES`, `ALIOCUTIONES`, `ALLOCUTIO`) → `discourse-address`.
+  
+  All three are `harvested: 'no'` and absent from `CREATED_CATEGORIES` (`tools/src/acta/create.ts`). One creator path serves the ASS and the AAS, so adding the categories covers both.
+- **Scale.** Summing the per-era category tables of the committed join reports gives roughly 1,100 homily entries, 30 sermons and 4,900 allocutions. The figure is an upper bound: the sample report overlaps the era reports. The measurement (§5.3) gives the real counts.
+- **Most entries carry no incipit.** From the 1940s on, the index names the occasion or addressee: "Ad novum Legatum Reipublicae Dominicanae" (AAS 40 (1948) 73); "Dum Summus Pontifex Eucharistiam celebrat in sollemnitate Inmaculatae Conceptionis…" (AAS 108 (2016) 7). Early AAS volumes and the ASS print incipits: *Antequam Ordinem* (1919); Pius IX's consistorial allocutions, *Multiplices inter* (ASS 1 (1865) 193).
+- **The `speeches` shelf is partly harvested.** The 18 Leo XIII `discourse-address` records carry `source.shelf: "speeches"`. Wherever this spec says the speeches shelf is "not harvested", it means for the other popes.
+- **Provisional ids already exist** for acts without an incipit. `mintProvisionalId(issuer, genre, date)` gives the genre slug plus the full date, e.g. `mag:benedictus-xvi/message-2008-06-21`. `tools/src/harvest/ordinals.ts` adds `-2`, `-3` when one issuer has several acts of one genre on one date.
+
+## 4. Approaches
+
+1. **From the *Acta* alone, now; vatican.va later (chosen by the owner).** The registry gets the AAS citation, which is what the owner wants, at once. The cost is that the records carry no URL or vernacular title until phase 2, and phase 2 must join them by date, occasion and addressee: a Latin index line against a vernacular title, often with several acts a day.
+2. **vatican.va shelves first, then the *Acta*.** This gives URLs from the start, but it meets the same matching problem on day one. It is also a much larger project, thousands of shelf acts per pope from Paul VI on, before any AAS citation exists. Not chosen.
+
+## 5. Design
+
+### 5.1 Creation
+- Add *Homiliae*, *Sermones* and *Allocutiones* to `CREATED_CATEGORIES`. Each note points to the measurement report, not to counts, as the three categories #72 added do. The report's comparison run (§5.3) needs a way to hold the three as before. `LEGACY_NOT_CREATED` and `legacyGate` stay as they are, since they belong to #72's report.
+- **Ids: provisional by default, incipits only by curated row** (ruling 1). In these categories, the parser's head is usually not an incipit. Of the 259 heads `asIncipit` (`tools/src/acta/index.ts`) reads under the three categories, most are journey names (`Iter Apostolicum Summi Pontificis in Regnum Unitum`, on about nine acts of 2010), addressees cut at an abbreviation (`Ad S.R.E`, `Ad sodales O.F.M`) or occasions (`Die festo Praesentationis Domini, in Aula Clementina`).
+  - An entry of these categories therefore takes the provisional form (`homily-YYYY-MM-DD`, `discourse-address-YYYY-MM-DD`, with an ordinal) unless a curated row names its head as a true incipit. True incipits are the opening words of the text, Latin or vernacular: *Antequam Ordinem*, *Nostis profecto*, `Vi ringrazio`, `Je vous remercie`, after Leo XIII's `la-devozione-1889`.
+  - The report (§5.3) lists all the heads for the owner to sort. The curated list is built from his sorting.
+  - The title is the index's own entry, as for every *Acta*-born record.
+- **Entries that are no address, homily or sermon** (ruling 2). Under *Allocutiones* the indexes also file:
+  - consistory business (`Consistorium secretum`, `Provisio Ecclesiarum`, `Sacri Pallii expostulatio et concessio`, AAS 12 (1920));
+  - in-flight press conferences (`Colloquium … cum diurnariis`, 2012);
+  - excerpts (`Ex allocutione habita`, 1932);
+  - an address prepared and never delivered (1958-10-19).
+  
+  The report lists every such head. The owner rules kind by kind: create, or hold with a curated reason. No such entry is created before the ruling.
+- **Ordinals by page** (ruling 3). Several allocutions a day are common, so among the *Acta*-born records of one provisional stem the ordinal follows the *Acta* reference: series, volume, part, page. Shelf records of the same stem come after them, ordered as today.
+  - Title order would let any later addition renumber pinned siblings: a released hold, an OCR title fix, or a phase-2 vatican.va record with no *Acta* match.
+  - The change must renumber **no existing pinned id**. The report lists any existing stem whose ordinals would move, and if any would, the owner rules before it lands.
+  - `checkPins` already makes a moved ordinal loud (`changedProvisional`).
+
+### 5.2 Duplicate guards
+- The widened guard of #72 compares each AAS entry with every shelf record of the pope, by incipit and by possible identity.
+  - The possible-identity rule already reaches entries with neither an incipit nor a toponym (`tools/src/acta/create.ts`, about line 823; builder check, 2026-12-26). Provisional-by-default keeps the occasion heads in that class.
+  - The ASS same-date rule catches the Pius IX allocutions already in `data/`. No new guard is needed.
+- **Join the acts the registry already holds** (ruling 5). The aim is citation by *Acta* reference, so the known matches are joined by curated `ACTA_MATCH_OVERRIDES` rows rather than left held. Each row quotes its evidence, and each such record gains its `acta` reference. The matches are:
+  - the eleven Francis Consecrated Life homilies;
+  - the Pius IX and Leo XIII `discourse-address` records whose ASS entries the guards hold.
+  
+  The report lists each candidate pair, and the rows are written from that list. This changes existing records, by the owner's ruling.
+- **Shared pages.** Short allocutions may begin on the same page. Rule 25 (one page opens one act) and the `page-shared` hold apply as today. The report lists every page-shared group, and the owner rules on them: curated `ACTA_SHARED_PAGES` rows where both acts are real, or holds. This spec does not change rule 25.
+
+### 5.3 Measurement (before any record is committed)
+- Add a generated report, `tools/acta-addresses-report.ts` → `docs/superpowers/reports/2026-12-26-acta-addresses.md`, registered in `REPORTS` and built like `tools/aas-ungated-report.ts`. It compares the creator with and without the three categories, from committed `data/`, and gives:
+  - **new** records per pope and per category, and how many are minted and how many provisional;
+  - **held** entries by reason;
+  - **flags**, with the §4.1/§4.2 split of the ungated report;
+  - the page-shared groups;
+  - the largest same-day ordinal runs;
+  - a sample of provisional ids with their index lines;
+  - **every head** `asIncipit` reads under the three categories, for the owner to sort into true incipits and the rest (ruling 1);
+  - **every head that is no address, homily or sermon**, grouped by kind (ruling 2);
+  - **any existing provisional stem whose ordinals page order would move** (ruling 3);
+  - **the candidate joins** of §5.2 (ruling 5);
+  - **the sibling headings** (ruling 4): `Concilium Vaticanum II (ritus)` (*Gaudet Mater Ecclesia*, Paul VI's allocutions of 7 and 8 December 1965), `Sollemnes canonizationes` (1938–1954, a homily per canonisation) and `Itinera Apostolica` (about 450 entries, 1979–2005). For each heading the report gives its entries and how many of them the three categories also list, by date and page. The question is whether John Paul II's journeys of 1979–1996 appear only under *Itinera*. They are measured, not created, and the owner rules on including them.
+- **STOP** at the measurement for the owner's rulings. No harvest is committed before them.
+
+### 5.4 Apply
+After the rulings: harvest and render; pin every new id, with existing pin rows byte-unchanged; regenerate every report; make any prose the harvest makes false generated; run `npm run check`; then a second harvest, which must change nothing.
+
+### 5.5 Phase 2 readiness (no code in this spec)
+The phase-2 cross-match needs the Latin index line, the date and the page. The records already keep all three: the title, the `date` and the `acta` reference. Nothing else is added now.
+
+### 5.6 The owner's rulings (2026-12-26)
+1. Provisional ids by default for these categories; an incipit only by curated row, built from the owner's sorting of the reported heads.
+2. Heads that are no address, homily or sermon are listed, and the owner rules kind by kind.
+3. Ordinals of *Acta*-born records follow page order; no existing pinned id is renumbered without a ruling.
+4. The sibling headings (*Concilium Vaticanum II (ritus)*, *Sollemnes canonizationes*, *Itinera Apostolica*) are measured; inclusion is ruled after.
+5. Acts the registry already holds are joined by curated match rows, adding their `acta` reference.
+
+## 6. Constraints (as for #72)
+- Harvest and reports are deterministic, and the harvest never reads the previous `data/`.
+- A pinned id never changes silently.
+- Report prose comes from data: no hand-typed counts.
+- Curated rows that quote their evidence are preferred to regexes, and a rule's corpus-wide effect is counted before it is accepted.
+- Owner rulings are quoted where they are applied.
+
+## 7. Calls made without the owner (check these)
+1. The ASS allocutions are in scope with the AAS ones. Reason: one creator path serves both, and the owner's purpose, citing by *Acta* reference, covers ASS references too.
+2. *Hortationes* stays out of scope (see §2).
+3. Rule 25 is not changed. Page-shared allocutions go to the owner as rulings.
+4. Three categories, one PR, with one measurement and one set of rulings.
+
+## 8. Left to the builder
+- How the report's comparison run is wired (a flag beside `legacyGate`, or a categories override).
+- The test fixtures.
+- Where the curated incipit list and the non-address holds live: an existing curated table or a sibling, with liveness tests like the others.
