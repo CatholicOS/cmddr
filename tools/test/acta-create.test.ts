@@ -5,10 +5,10 @@ import {
   assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED, LEGACY_GATE_NOTE,
   candidateKey, heldCandidate, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, addressIncipit, headClosingParentheses, fusedEntry,
 } from '../src/acta/create.js';
-import { matchActa, incipitSlug, POPE_ISSUERS } from '../src/acta/match.js';
+import { matchActa, incipitSlug, POPE_ISSUERS, correctedEntry } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
 import { itineraClass } from '../src/acta/address.js';
-import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ASS_BRIEF_FORM, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, ASS_READINGS, overrideKey } from '../src/acta/curation.js';
+import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ASS_BRIEF_FORM, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, ASS_READINGS, overrideKey } from '../src/acta/curation.js';
 import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
@@ -1824,6 +1824,23 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     expect(r.held[0]!.note).toContain('*Homiliae* (AAS 109 (2017) 512, 2017-04-29)');
     // On another page the two are distinct acts (rule A): both created.
     expect(create([{ ...twin, page: 513 }, homily]).created).toHaveLength(2);
+  });
+
+  it('creates every ACTA_CREATE_AS entry with the row\'s genre, at its own reference, dated as corrected (the deferred addresses, Task 4b)', () => {
+    // Each row's entry alone, over the real fixtures: what the row decides is the class, so the
+    // created record's genre must be the row's -- a homily under *Itinera Apostolica* (the
+    // rite-only journeys lines, owner 2026-12-26), a discourse-address under *Hortationes*.
+    const entries = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries).filter((e) => e.series === 'AAS');
+    const keyOf = (e: ActaEntry) => `${e.year}:${e.page}`;
+    for (const [key, row] of Object.entries(ACTA_CREATE_AS)) {
+      const at = entries.filter((e) => keyOf(e) === key && (!(key in ACTA_CURATED_ENTRIES) || e.pageSource === 'curated'));
+      expect(at, key).toHaveLength(1);
+      const r = create(at);
+      expect(r.held.map((h) => h.reason), key).toEqual([]);
+      expect(r.created.map((c) => [c.record.genre, c.record.acta?.page, c.record.date]), key)
+        .toEqual([[row.genre, at[0]!.page, correctedEntry(at[0]!).date]]);
+    }
+    expect(Object.values(ACTA_CREATE_AS).filter((r) => r.genre === 'homily')).toHaveLength(44);
   });
 
   it('holds the journeys as before the spec under withoutAddresses, the comparison run', () => {

@@ -1375,6 +1375,25 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
     indexLine: "» » 27 Ad christifideles qui e Lituania Romam petierunt, VI expleto / saeculo ab Evangelio illic nuntiato 34",
     evidence: "AAS 80 (1988) 34, PDF page 34 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 18 'Evangelio illic nuntiato.*', l. 43 '* Die 27 in. Iunii a. 1987.' -- 27 June 1987. The entry before it in the index is the Reagan address's second line (`sept. Foed. Civ 15`, aas-80-1988.txt l. 330; ACTA_INDEX_CORRECTIONS '1988:15'), whose `sept.` the parser reads as a month, so the dittos after it (pp. 17-34) inherit September until `» Iul. 6` (l. 337).",
   },
+  // The deferred addresses, Task 4b: rite-only *Itinera Apostolica* lines created as homilies (ACTA_CREATE_AS), dated by their acts' date notes.
+  "1984:976": {
+    printed: "1983-09-05",
+    date: "1984-05-05",
+    indexLine: "» » 5 Taeguae, in collatione sacri ordinis Presbyteralis habita . . . 976",
+    evidence: "AAS 76 (1984) 976, PDF page 976 of AAS-76-1984-ocr.pdf, read 2026-12-26, pdftotext l. 48 '* Die 5 m. Maii a. 1984.' -- 1984-05-05. The index prints the journey's first line `1984 Mai. 3` with no words beside it (aas-76-1984.txt, under 'EX HABITIS DUM SUMMUS PONTIFEX ASIAM ET OCEANIAM PERAGRAT'), a line the parser does not read, so the dittos after it inherit the Austrian journey's September 1983. vatican.va dates the homily the same day (hf_jp-ii_hom_19840505_messa-taegu, read 2026-12-26). Created as a homily (ACTA_CREATE_AS, the deferred addresses, Task 4b).",
+  },
+  "1984:990": {
+    printed: "1983-09-06",
+    date: "1984-05-06",
+    indexLine: "» » » Seuli, ob decretos Coreanis martyribus Sanctorum caelitum ho- 990",
+    evidence: "AAS 76 (1984) 990, PDF page 990 of AAS-76-1984-ocr.pdf, read 2026-12-26, pdftotext l. 47 '* Die 6 m. Maii a. 1984.' -- 1984-05-06. The index prints the journey's first line `1984 Mai. 3` with no words beside it (aas-76-1984.txt, under 'EX HABITIS DUM SUMMUS PONTIFEX ASIAM ET OCEANIAM PERAGRAT'), a line the parser does not read, so the dittos after it inherit the Austrian journey's September 1983. vatican.va dates the homily the same day (hf_jp-ii_hom_19840506_martiri-coreani, read 2026-12-26). Created as a homily (ACTA_CREATE_AS, the deferred addresses, Task 4b).",
+  },
+  "1988:1603": {
+    printed: "1987-06-16",
+    date: "1988-05-16",
+    indexLine: "» » 16 Assumptionopoli, ob decretos Rocho González et sociis Sancto- 1603",
+    evidence: "AAS 80 (1988) 1603, PDF page 1603 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 42 '... * Die 16 m. Maii a. 1988.' -- 1988-05-16. The index prints the journey's first line `1988 Mai. 8` with no words beside it (aas-80-1988.txt, under 'URUQUARIAM, BOLIVIAM, LIM AM IN PERUVIA ET PARAQUARIAM PERAGRAT'), a line the parser does not read, so the dittos after it inherit a year and month of the entries before the heading. vatican.va dates the homily the same day (hf_jp-ii_hom_19880516_asuncion, read 2026-12-26). Created as a homily (ACTA_CREATE_AS, the deferred addresses, Task 4b).",
+  },
 };
 
 export interface MatchOverride {
@@ -3689,6 +3708,9 @@ export interface CreateAsRow {
  * dated from vatican.va, the act printing no date (owner, 2026-12-26). And two *Itinera Apostolica* lines
  * whose words name the setting, not the act (the Sydney cathedral and the Colombo airport Mass, 1970),
  * each created as the homily the store prints (the deferred addresses, Task 4 review): the row outranks the journeys' class rule.
+ * And the journeys' lines the class rule holds as rite-only (a rite named, the act not) whose page
+ * the store prints as the Pope's homily, vatican.va filing it among the homilies (owner, 2026-12-26:
+ * 'If they are homilies yes; other discourses and addresses have a different genre'; Task 4b).
  */
 export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
   // The owner's ruling of 2026-12-26 (PR #80): the curated entry, dated from vatican.va (ACTA_CURATED_ENTRIES '1945:33').
@@ -3740,6 +3762,217 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
       + "we are — we / who share this one Bread at the altar'. vatican.va files it among the homilies: 'Santa Messa all'Aeroporto di Colombo, "
       + "capitale di Ceylon', 4 dicembre 1970 (hf_p-vi_hom_19701204_colombo, https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/"
       + "hf_p-vi_hom_19701204_colombo.html). A homily (controller's ruling, Task 4 review, 2026-12-26).",
+  },
+  // The rite-only *Itinera Apostolica* lines the store prints as the Pope's homily (owner, 2026-12-26: 'If they are homilies yes'; the deferred addresses, Task 4b).
+  '1967:844': {
+    indexLine: "» » 26 Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Chri­ stifidelibus in urbe Istanbul commorantibus, qui Sacro inter­ fuerunt a Beatissimo Patre peracto 844",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 844 of AAS-59-1967-ocr.pdf, pdftotext, read 2026-12-26) prints l. 11 'Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Christifidelibus' and the text, l. 24 'diletti Figli e Figlie, che vi stringete in preghiera attorno all'altare della Nostra Messa'; l. 39 '* Die 26 mensis iulii a. 1967.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa nella Chiesa di Sant'Antonio ad Istanbul, 26 luglio 1967', hf_p-vi_hom_19670726 (https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19670726.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1971:32': {
+    indexLine: "» » 29 Christifidelibus quam plurimis, praesertim iuvenibus, qui Sacri­ ficio Eucharistico adfuerunt a Summo Pontifice celebrato in foro v.d; «Quezon Circle» .......... 32",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 32 of AAS-63-1971-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 11-12 'Christifidelibus quam plurimis, praesertim iuvenibus, qui Sacrificio Eucharistico adfuerunt a Summo Pontifice celebrato in foro v. d. « Quezon / Circle ».' and the text, l. 13 'I, Paul, the successor of Saint Peter, charged with the pastoral mission for the whole Church'; the page prints no date note, the index's date agreeing with vatican.va's: the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa al «Quezon circle» di Manila, 29 novembre 1970', hf_p-vi_hom_19701129 (https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701129.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1971:63': {
+    indexLine: "» » 2 Ingenti iuvenum multitudini qui Sacro interfuerunt peracto a Beatissimo Patre . 63",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 63 of AAS-63-1971-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 20-21 'Ingenti iuvenum multitudini qui Sacro interfuerunt peracto a Beatissimo / Patre.' and the text, ll. 22-24 'Dear sons and daughters, / It was our wish to include in the programme of our meetings this / special contact with your world: that of the young people of Australia'; the page prints no date note, the index's date agreeing with vatican.va's: the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa ai giovani dell'Australia, Sydney, 2 dicembre 1970', hf_p-vi_hom_19701202 (https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701202.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1981:340': {
+    indexLine: "» » » In sollemnibus Manilae habitis ob decretos Ven. Dei Servis Laurentio Ruiz et Sociis eius beatorum caelitum honores 340",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 340 of AAS-73-1981-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'In sollemnibus Manilae habitis ob decretos Ven. Dei Servis Laurentio Ruiz / et Sociis eius beatorum caelitum honores.*' and the text, ll. 8-9 'Dear brothers and sisters in the Lord, / 1. The City of Manila and all the Philippines are filled with joy'; l. 48 '* Die 18 m. Februarii a. 1981.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19810218_beatificazione-ruiz (https://www.vatican.va/content/john-paul-ii/it/homilies/1981/documents/hf_jp-ii_hom_19810218_beatificazione-ruiz.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:300': {
+    indexLine: "1982 Nov. 5 In sollemnibus Hispali habitis ob decretos Ven. Dei Servae An- gelae a Cruce beatorum caelitum honores 300",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 300 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'In sollemnibus Hispali habitis ob decretos Ven. Dei Servae Angelae a / Cruce beatorum caelitum honores.*' and the text, ll. 8-11 'Señor Cardenal, / Hermanos en el episcopado, / queridos hermanos y hermanas: / 1. Hoy tengo la dicha de encontrarme por vez primera bajo el cielo'; l. 35 '* Die 5 m. Novembris a. 1982.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19821105_suorangela-siviglia (https://www.vatican.va/content/john-paul-ii/it/homilies/1982/documents/hf_jp-ii_hom_19821105_suorangela-siviglia.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:320': {
+    indexLine: "» » 8 Valentiae, in collatione sacri ordinis Presbyteralis habita . . 320",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 320 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints l. 12 'Valentiae, in collatione sacri ordinis Presbyteralis habita.*' and the text, ll. 16-18 '1. Somos hoy testigos de un gran acontecimiento : 141 diáconos, / procedentes de toda España, van a recibir la ordenación sacerdotal. / A esta celebración eucaristica se asocian'; l. 34 '* Die 8 m. Novembris a. 1982.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19821108_valencia (https://www.vatican.va/content/john-paul-ii/it/homilies/1982/documents/hf_jp-ii_hom_19821108_valencia.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:765': {
+    indexLine: "» » » In Portu Principis, occasione oblata Eucharistici conventus . 765",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 765 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints l. 8 'In Portu Principis, occasione oblata Eucharistici conventus.*' and the text, l. 17 'Nous célébrons en effet la clôture de votre grand Congrès eucharistique'; l. 37 '* Die 9 m. Martii a. 1983.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19830309_congresso-eucaristico (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830309_congresso-eucaristico.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:953': {
+    indexLine: "1983 Ian. 20 Posnaniae, ob decretos Servae Dei Ursulae Ledóchowska Bea­ torum caelitum honores 953",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 953 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 20-22 'Posnaniae, ob decretos Servae Dei Ursulae Ledóchowska Beatorum caeli- / tum honores.*' and the text, ll. 24-25 'Mech będzie pochwalony Jezus Chrystus! / 1. « T y jesteś Mesjasz (Chrystus), Syn Boga żywego))!'; l. 39 '* Die 20 m. Iunii a. 1983.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Solenne beatificazione di Madre Urszula Ledóchowska a Poznań, 20 giugno 1983', hf_jp-ii_hom_19830620_beatificazione-ledochowska (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830620_beatificazione-ledochowska.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1983:953' (the June 1983 chain) dates it 1983-06-20. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:959': {
+    indexLine: "» » » Catovieiae, occasione oblata vespertini marialis cultus ante Imaginem B.M.V. «Piekary» cognominatala 959",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 959 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 24-25 'Catoviciae, occasione oblata vespertini marialis cultus ante Imaginem / B. M. V. « Piekary » cognominatam.*' and the text, ll. 27-29 'Niech będzie pochwalony Jezus Chrystus! / 1. Drodzy Bracia i Siostry ! Z całego serca dziękuję Wam za zaprosze- / nie do Piekar.'; l. 50 '* Die 20 m. Iunii a. 1983.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Celebrazione mariana di ringraziamento e di implorazione a Katowice, 20 giugno 1983', hf_jp-ii_hom_19830620_katowice (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830620_katowice.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1983:959' (the June 1983 chain) dates it 1983-06-20. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:984': {
+    indexLine: "» » » Cracoviae, ob decretos Dei Servis Raphaeli Kalinowski et Al­ berto Chmielowski, Beatorum caelitum honores .... 984",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 984 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 20-21 'Cracoviae, ob decretos Dei Servis Raphaeli Kalinowski et Alberto Chmie- / lowski, Beatorum caelitum honores.*' and the text, ll. 23-26 'Niech będzie pochwalony Jezus Chrystus! / 1. « Pan jest moim pasterzem »... / Umiłowani moi Rodacy! / Pragnę dziś wspólnie z Wami oddać chwałę Panu'; l. 46 '* Die 22 m. Iunii a. 1983.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Solenne beatificazione di Padre Raffaele Kalinowski e di Fratel Alberto Chmielowski a Cracovia, 22 giugno 1983', hf_jp-ii_hom_19830622_beatificazione-kalinowski-chmielowski (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830622_beatificazione-kalinowski-chmielowski.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1983:984' (the June 1983 chain) dates it 1983-06-22. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:992': {
+    indexLine: "» » » Extra Cracoviam in suburbio « Nowa Huta », occasione oblata dedicationis novi templi Deo O.M. in honorem S. Maxi­ miliani Kolbe 992",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 992 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 19-20 'Extra Cracoviam in suburbio « Nowa Huta », occasione oblata dedica- / tionis novi templi Deo O. M. in honorem S. Maximiliani Kolbe.*' and the text, l. 25 'Powtarzam te słowa za pierwszym czytaniem liturgii poświęcenia'; l. 41 '* Die 22 m. Iunii a. 1983.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Consacrazione della nuova chiesa a Mistrzejowice a Nowa Huta, 22 giugno 1983', hf_jp-ii_hom_19830622_nowa-huta (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830622_nowa-huta.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1983:992' (the June 1983 chain) dates it 1983-06-22. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1985:397': {
+    indexLine: "» » » Marianopoli, ob decretos Ven. Servae Dei Leoniae Paradis Beatorum caelitum honores 397",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 397 of AAS-77-1985-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 12-13 'Marianopoli, ob decretos Ven. Servae Dei Leoniae Paradis Beatorum / caelitum honores.*' and the text, ll. 15-16 'Frères et Sœurs bien-aimés dans le Christ, / Je suis heureux d'être aujourd'hui chez vous, à Montréal'; l. 36 '* Die 11 m. Septembris a. 1984.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19840911_beatificazione-suor-paradis (https://www.vatican.va/content/john-paul-ii/it/homilies/1984/documents/hf_jp-ii_hom_19840911_beatificazione-suor-paradis.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1986:37': {
+    indexLine: "» » 10 Abidiani, occasione oblata dedicationis novae ecclesiae cathe­ dralis 37",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 37 of AAS-78-1986-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 16-17 'Abidiani, occasione oblata dedicationis novi cathedralis templi sub titulo / Dominae Nostrae ab Africa.*' and the text, ll. 19-20 '1. « Les vrais adorateurs adoreront le Père en esprit et en vérité ». / Une femme de Samarie interroge Jésus'; l. 37 '* Die 10 m. Augusti a. 1985.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19850810_cattedrale-abidjan (https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850810_cattedrale-abidjan.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1986:71': {
+    indexLine: "» » 15 Kinsasae, ob decretos Mariae Clementinae, in saeculo Nengapeta A. Anwarite, Beatorum caelitum honores ...... 71",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 71 of AAS-78-1986-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 11-13 'Kinsasae ob decretos S. D. Mariae Clementinae, religiosae professae / Instituti a Sacra Familia, in saeculo Nengapeta A. Anwarite, Beatorum / caelitum honores.*' and the text, ll. 15-17 '1. Aujourd'hui, l'Eglise regarde les cieux ouverts … Nous célébrons l'Assomption de Marie'; l. 45 '* Die 15 m. Augusti a. 1985.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19850815_beatificazione-kinshasa (https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850815_beatificazione-kinshasa.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1986:83': {
+    indexLine: "» » 18 Nairobiae, exeunte XLIII Eucharistico ab omnibus nationibus conventu . . . . . . . . . . . . . ..... 83",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 83 of AAS-78-1986-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 12-13 'Nairobiae, exeunte XLIII Eucharistico ab omnibus nationibus conventu, / habita.*' and the text, ll. 15-16 '\"Unless a grain of wheat falls on the ground and dies, / it remains only a single grain ; but if it dies, it yields a rieh harvest\"'; l. 43 '* Die 18 m. Augusti a. 1985.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19850818_congresso-eucaristico (https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850818_congresso-eucaristico.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1987:80': {
+    indexLine: "» » 5 Medellii, in collatione sacri Ordinis presbyteratus .... 80",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 80 of AAS-79-1987-ocr.pdf, pdftotext, read 2026-12-26) prints l. 23 'Medellii, in collatione sacri Ordinis presbyteratus habita.*' and the text, ll. 25-29 'Queridos hermanos en el sacerdocio de Cristo: / « No os llamo ya siervos... » / Durante la celebración de la última Cena Jesucristo pronunció'; l. 56 '* Die 5 m. Iulii a. 1986.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19860705_medellin (https://www.vatican.va/content/john-paul-ii/it/homilies/1986/documents/hf_jp-ii_hom_19860705_medellin.html) (vatican.va's title calls the ordinations episcopal; the store's head and text, l. 25 'Queridos hermanos en el sacerdocio de Cristo:', priestly). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1987:301': {
+    indexLine: "» » » Lugduni, ob decretos Antonio Chevrier Beatorum honores . 301",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 301 of AAS-79-1987-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 9-10 'Lugduni, ob decretos Dei servo Antonio Chevrier Beatorum caelitum / honores.*' and the text, ll. 12-14 '1. Père, Seigneur du ciel et de la terre, je proclame ta louange … / Ces paroles ont été prononcées pour la première fois par Jésus'; l. 46 '* Die 4 m. Octobris a. 1986.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19861004_beatificazione-lione-francia (https://www.vatican.va/content/john-paul-ii/it/homilies/1986/documents/hf_jp-ii_hom_19861004_beatificazione-lione-francia.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:163': {
+    indexLine: "» » » Iacobopoli, ob decretos Teresiae de los Andes Beatorum honores 163",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 163 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints l. 34 'Iacopoli, ob decretos Ven. Servae Dei Teresiae ex Andis Beatorum caelitum honores.*' and the text, ll. 39-40 'Estas palabras de San Pablo … resuenan con tonos nuevos en esta celebración eucaristica'; l. 49 '* Die 3 m. Aprilis a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Messa per la beatificazione di Suor Teresa de los Andes (Cile), 3 aprile 1987', hf_jp-ii_hom_19870403_beatificazione-suor-teresa (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870403_beatificazione-suor-teresa.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:206': {
+    indexLine: "» » 10 Bonaëropoli, in collatione Presbyteratus Ordinis 206",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 206 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints l. 32 'Bonaeropoli, in collatione sacri Ordinis presbyteratus habita.*' and the text, ll. 34-36 '« Familias de los pueblos, aclamad al Señor, … » / 1. La liturgia que estamos celebrando hoy, amadísimos en el Señor'; l. 58 '* Die 10 m. Aprilis a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Messa per i consacrati e gli operatori della pastorale a Buenos Aires (Argentina), 10 aprile 1987: the same text (its epigraph 'Familias de los pueblos, aclamad al Señor' and opening 'La liturgia que estamos celebrando hoy, amadísimos en el Señor'; 'Somos totalmente suyos por la ordenación sacerdotal'), read 2026-12-26 on the Spanish page', hf_jp-ii_hom_19870410_messa-buenos-aires (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870410_messa-buenos-aires.html): the same text, its epigraph 'Familias de los pueblos, aclamad al Señor' and its opening 'La liturgia que estamos celebrando hoy, amadísimos en el Señor' (the Spanish page, read 2026-12-26; vatican.va titles it a Mass for the consecrated and pastoral workers, the store an ordination of priests). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:297': {
+    indexLine: "» Mai. 1 Coloniae Agrippinae, ob decretos Editae Stein Beatorum ho­ nores 297",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 297 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 32-33 'Coloniae Agrippinae, ob decretos Servae Dei Edithae Stein Beatorum / caelitum honores.*' and the text, ll. 35-39 '»Selig sind, die aus der großen Bedrängnis kommen …« / 1. Unter diesen seligen Männern und Frauen grüßen wir heute'; l. 45 '* Die 1 m. Maii a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19870501_messa-stadio-koln (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870501_messa-stadio-koln.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:319': {
+    indexLine: "» » 3 Monachii, ob decretos Ruperto Mayer Beatorum honores . . 319",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 319 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'Monachii, ob decretos Servo Dei Ruperto Mayer Beatorum caelitum / honores.*' and the text, l. 14 'Verehrte Mitbrüder, liebe Brüder und Schwestern !'; l. 43 '• Die 3 m. Maii a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19870503_messa-monaco (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870503_messa-monaco.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:405': {
+    indexLine: "» » » Lublini, in collatione Presbyteralis Ordinis 405",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 405 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 32-33 'Lublini, in collatione Sacri Ordinis Presbyteralis sub diu in regione / « Czuby » habita.*' and the text, ll. 35-36 '1. « Nazwałem was przyjaciółmi)).' / Dzisiaj na szlaku mojego pielgrzymowania w Ojczyźnie znajduje'; l. 40 '* Die 9 m. Iunii a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19870609_ordinaz-sacerdotali (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870609_ordinaz-sacerdotali.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:412': {
+    indexLine: "» » 10 Tarnoviae, ob decretos Carolinae Kózka Beatorum, honores . . 412",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 412 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 7-8 'Tarnoviae, ob decretos Servae Dei Carolinae Kózka Beatorum caelitum / honores, praesertim agricolis adstantibus, habita.*' and the text, ll. 10-11 '1. « Błogosławieni jesteście ». / Wysłuchaliśmy Chrystusowych słów z Kazania na Górze.'; l. 58 '* Die 10 m. Iunii a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19870609_beatificaz-carolina-kozka (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870609_beatificaz-carolina-kozka.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:482': {
+    indexLine: "» » 14 Varsaviae, ob decretos Michaeli Kozal Beatorum honores, exeun­ te Eucharistico ex universa Polonia conventu 482",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 482 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 7-9 'Varsaviae, in foro « Defilad », ob decretos Servo Dei Michaeli Kozal Bea- / torum caelitum honores, exeunte Eucharistico ex Universa Polonia con- / ventu habita.*' and the text, l. 11 'Zanim rozpocznę homilię, pragnę serdecznie powitać i pozdrowić'; l. 55 '* Die 14 m. Iunii a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19870614_cong-eucar-polacco (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870614_cong-eucar-polacco.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1989:339': {
+    indexLine: "» » 15 Maseri, ob decretos Iosepho Gérard Beatorum caelitum honores 339",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 339 of AAS-81-1989-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'Maseri, ob decretos ven. Dei Servo Iosepho Gérard, Beatorum caelitum / honores.*' and the text, ll. 12-13 'Bear Brothers and Sisters in Christ, / 1. On the day after the feast of the Triumph of the Cross of Christ'; l. 50 '* Die 15 m. Septembris a. 1988.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19880915_maseru (https://www.vatican.va/content/john-paul-ii/it/homilies/1988/documents/hf_jp-ii_hom_19880915_maseru.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1989:1238': {
+    indexLine: "» Mai. 2 Dionysiopoli Henoseos, ob decretos Ioanni B. Rousseau (fratri Scubilioni) Beatorum honores 1238",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 1238 of AAS-81-1989-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-7 'Dionysiopoli Henoseos, ob decretos Dei Servo Ioanni Bernardo Rousseau, / qui ab autochtonis Frater Scubilion appellatur, Beatorum caelitum ho- / nores.*' and the text, ll. 9-10 '1. « Vous êtes le sel de la terre ! Vous êtes la lumière du monde ! » Dans l'Evangile de saint Matthieu'; l. 45 '• Die 2 m. Mali a. 1989.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19890502_saint-denis (https://www.vatican.va/content/john-paul-ii/it/homilies/1989/documents/hf_jp-ii_hom_19890502_saint-denis.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1990:157': {
+    indexLine: "1989 Oct. 8 Seuli, exeunte XLIV Eucharistico ab omnibus nationibus conventu 157",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 157 of AAS-82-1990-ocr.pdf, pdftotext, read 2026-12-26) prints l. 7 'Seuli, exeunte XLIV Eucharistico ab omnibus nationibus conventu, habita.*' and the text, l. 56 'of celebrating this solemn Eucharist at the closing of the Forty-fourth'; l. 82 '* Die 8 m. Octobris a. 1989.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19891008_chiusura-congresso (https://www.vatican.va/content/john-paul-ii/it/homilies/1989/documents/hf_jp-ii_hom_19891008_chiusura-congresso.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1990:1401': {
+    indexLine: "1990 Mai. 6 Mexicopoli, ob decretos nonnullis Servis Dei Beatorum ho­ nores 1401",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 1401 of AAS-82-1990-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 30-32 'Mexicopoli, ob decretos Dei Servis Ioanni Didaco, confessori, Christo- / phoro, Antonio et Ioanni Tlaxcalensibus pueris martyribus, necnon Io- / sepho Mariae de Yermo …' and the text, l. 65 'sita pastoral a México desde este lugar sagrado'; l. 71 '* Die 6 m. Maii a. 1990': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19900506_citta-del-messico (https://www.vatican.va/content/john-paul-ii/it/homilies/1990/documents/hf_jp-ii_hom_19900506_citta-del-messico.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:356': {
+    indexLine: "1991 Iun. 2 Intra fines dioecesis Premisliensis habita ob decretos Dei servo Iosepho Sebastiano Pelczar Beatorum caelitum honores . . 356",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 356 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 20-21 'Intra fines dioecesis Premisliensis habita ob decretos Dei servo Iosepho Seba- / stiano Pelczar Beatorum caelitum honores.*' and the text, ll. 22-27 '1. « Nie każdy, który Mi mówi: \"Panie, Panie!\", wejdzie do królestwa niebieskiego … » / W dzisiejszym uroczystym dniu Kościół rzymski'; l. 41 '* Die 2 m. Iunii a. 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19910601_messa-rzeszow (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19910601_messa-rzeszow.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:360': {
+    indexLine: "» » 5 Intra fines dioecesis Bialostocensis habita, ob decretos Dei ser­ vae Boleslavae Lament Beatorum caelitum honores . . . 360",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 360 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 34-35 'Intra fines dioecesis Białostocensis habita, ob decretos Dei servae Boleslavae La- / ment Beatorum caelitum honores.*' and the text, ll. 36-37 '1. « Witaj Królowo, Matko Miłosierdzia! » / Miasto Białystok oddalone jest prawie 200 km od Ostrej Bramy.'; l. 61 '* Die 5 m. Iunii a. 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19910605_beatificazione-bialystok (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19910605_beatificazione-bialystok.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:376': {
+    indexLine: "» » 9 Varsaviae, ob decretos Dei servo Raphaeli Chylinski Beatorum caelitum honores 376",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 376 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 22-23 'Varsaviae, ob decretos Dei servo Raphaeli Chyliński Beatorum caelitum / honores.*' and the text, ll. 24-28 '1. « Będziesz miłował (...) ». / Na poprzednich etapach mojego pielgrzymowania po ziemi ojczystej'; l. 43 '* Die 9 m. Iunii a. 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19910609_beatificazione-varsavia (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19910609_beatificazione-varsavia.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:609': {
+    indexLine: "1991 Oct. 13 Natali in Brasilia, exeunte XII conventu Eucharistico .... 609",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 609 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints l. 32 'Natali in Brasilia, exeunte XII conventu Eucharistico.*' and the text, ll. 33-38 '1. « Minha carne é verdadeiramente urna comida e meu sangue verda- / deramente urna bebida »- / Confesso junto a todos vós, caros irmäos e irmäs'; l. 39 '* Die 13 m. Octobris a. 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19911013_congresso-eucaristico (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19911013_congresso-eucaristico.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:629': {
+    indexLine: "» » 18 Florianopoli ob decretos Dei servae Paulinae a Sacro Corde Iesu Beatorum caelitum honores 629",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 629 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 28-29 'Florianopoli ob decretos Dei servae Paulinae a Sacro Corde Iesu Beatorum cae- / litum honores.*' and the text, ll. 30-33 '1. « Quando aparecer Cristo, que é a vossa vida … » / Minha alegría no dia de hoje, queridos irmäos e irmäs de Florianópolis e / de Santa Catarina, tem um motivo todo especial: a beatifìcacao da Madre'; l. 41 '* Die 18 m. Octobris a 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19911018_florianopolis (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19911018_florianopolis.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:873': {
+    indexLine: "1991 Aug. 13 Cracoviae, ob decretos Dei servae Angelae Salawa Beatorum caelitum honores 873",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 873 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints l. 34 'Cracoviae, ob decretos Dei servae Angelae Salawa Beatorum caelitum honores.*' and the text, ll. 35-36 '« Otrzymaliście ducha przybrania za synów ». / Panie prezydencie Rzeczypospolitej'; l. 39 '* Die 13 m. Augusti a. 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19910813_beatificazione-salawa (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19910813_beatificazione-salawa.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1993:171': {
+    indexLine: "» » 25 Konakriae, occasione oblata sacrorum Ordinum collationis habita 171",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 171 of AAS-85-1993-ocr.pdf, pdftotext, read 2026-12-26) prints l. 5 'Konakriae, occasione oblata sacrorum Ordinum collationis habita.*' and the text, ll. 6-10 '1. « Le Seigneur... m'a envoyé »- / Quand Jésus avait trente ans, il est entré un jour de sabbat dans la'; l. 52 '* Die 25 m. Februarii a. 1992.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19920225_stadio-conakry (https://www.vatican.va/content/john-paul-ii/it/homilies/1992/documents/hf_jp-ii_hom_19920225_stadio-conakry.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1993:795': {
+    indexLine: "1992 Oct. 11 Sancti Dominici, ob decretos beato Ezechieli Moreno Sanctorum caelitum honores 795",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 795 of AAS-85-1993-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 46-47 'Sancti Dominici, ob decretos beato Ezechieli Moreno Sanctorum caelitum / honores.*' and the text, ll. 48-49 '« Levántate y resplandece, pues ha llegado tu luz » / 1. La conmemoración del V Centenario del comienzo de la evangelización del Nuevo Mundo'; l. 50 '* Die 11 m. Octobris a. 1992.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19921011_v-centenario (https://www.vatican.va/content/john-paul-ii/it/homilies/1992/documents/hf_jp-ii_hom_19921011_v-centenario.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1994:265': {
+    indexLine: "1993 Iun. 13 Hispali, exeunte Eucharistico coetu ab omnibus nationibus . . 265",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 265 of AAS-86-1994-ocr.pdf, pdftotext, read 2026-12-26) prints l. 19 'Hispali, exeunte Eucharistico coetu ab omnibus nationibus.*' and the text, ll. 20-24 '1. ¡Alabado sea el Santísimo Sacramento del Altar! … congregados en torno a este altar, / que es hoy como el corazón de toda la Iglesia: Statio orbis'; l. 37 '* Die 13 m. Iunii a. 1993': the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa per la conclusione del XLV Congresso Eucaristico Internazionale nel «Campo de Feria» di Siviglia, 13 giugno 1993', hf_jp-ii_hom_19930613_statio-orbis (https://www.vatican.va/content/john-paul-ii/es/homilies/1993/documents/hf_jp-ii_hom_19930613_statio-orbis.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1994:281': {
+    indexLine: "» » 16 Matriti, ob decretos beato Henrico de Osso et Cervello Sancto­ rum caelitum honores 281",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 281 of AAS-86-1994-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 15-16 'Matriti, ob decretos beato Henrico de Osso et Cervello, Sanctorum caelitum / honores.*' and the text, ll. 17-20 '1. « Vosotros sois la sal de la tierra … » / Estas palabras del Señor resuenan … cada vez que la Iglesia se reúne para celebrar el don de la santidad'; l. 42 '* Die 16 m. Iunii a. 1993.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Canonizzazione del sacerdote spagnolo Enrique de Ossó y Cervelló nella «Plaza de Colón» a Madrid, 16 giugno 1993', hf_jp-ii_hom_19930616_canonizzazione-madrid (https://www.vatican.va/content/john-paul-ii/it/homilies/1993/documents/hf_jp-ii_hom_19930616_canonizzazione-madrid.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '2006:712': {
+    indexLine: "» » » Vesperarum celebratione in cathedrali templo Monacensi . 712",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (ottobre-2006.pdf (AAS 98 (2006), the October fascicle), p. 712, read 2026-12-26) prints ll. 928-930 (pdftotext -layout of the whole fascicle; l. 918 the running head '712 Acta Apostolicae Sedis – Commentarium Officiale') 'II / Vesperarum celebratione in cathedrali templo Monacensi.*' and the text, ll. 933-939 'Liebe Kommunionkinder! / Liebe Eltern und Erzieher! / Liebe Schwestern und Brüder! / Die Lesung, die wir jetzt gerade gehört haben, ist dem letzten Buch der / neutestamentlichen Schriften, der sogenannten Offenbarung des Johannes / entnommen'; l. 960 '* Die 10 Septembris 2006.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Celebrazione dei Vespri nella Cattedrale di München, 10 settembre 2006', hf_ben-xvi_hom_20060910_vespers-munich (https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060910_vespers-munich.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1984:976': {
+    indexLine: "» » 5 Taeguae, in collatione sacri ordinis Presbyteralis habita . . . 976",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 976 of AAS-76-1984-ocr.pdf, pdftotext, read 2026-12-26) prints l. 13 'Taeguae, in collatione sacri ordinis Presbyteralis habita.*' and the text, ll. 15-18 'Dear brothers and sisters in Christ, / Dear young men who are receiving the priesthood in this / impressile assembly of faith and fervent prayer, / 1. Here, this morning, in Taegu'; l. 48 '* Die 5 m. Maii a. 1984.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa con Ordinazioni Sacerdotali a Taegu', hf_jp-ii_hom_19840505_messa-taegu (https://www.vatican.va/content/john-paul-ii/it/homilies/1984/documents/hf_jp-ii_hom_19840505_messa-taegu.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1984:976' dates it 1984-05-05. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1984:990': {
+    indexLine: "» » » Seuli, ob decretos Coreanis martyribus Sanctorum caelitum ho- 990",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 990 of AAS-76-1984-ocr.pdf, pdftotext, read 2026-12-26) prints l. 5 'Seuli, ob decretos Coreanis martyribus Sanctorum caelitum honores.*' and the text, ll. 7-9 '\"Was it not necessary that the Ohrist should suffer these things / and enter into his glory\"? / 1. These words, taken from today's Gospel'; l. 47 '* Die 6 m. Maii a. 1984.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa per la Canonizzazione di 103 martiri coreani', hf_jp-ii_hom_19840506_martiri-coreani (https://www.vatican.va/content/john-paul-ii/it/homilies/1984/documents/hf_jp-ii_hom_19840506_martiri-coreani.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1984:990' dates it 1984-05-06. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:1603': {
+    indexLine: "» » 16 Assumptionopoli, ob decretos Rocho González et sociis Sancto- 1603",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 1603 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'Assumptionopoli, ob decretos Ven. Dei Servis Rocho González et Sociis / eius, Sanctorum caelitum honores.*' and the text, ll. 8-12 '« j Señor, dueño nuestro, / qué admirable es tu nombre / en toda la tierra ! » / 1. Hoy, amadísimos hermanos y hermanas de Asunción'; l. 42 '* Die 16 m. Maii a. 1988.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Canonizzazione di Padre Rocco González, Alfonso Rodríguez e Juan del Castillo nel Campo «Ñu Guazú» di Asunción (Paraguay)', hf_jp-ii_hom_19880516_asuncion (https://www.vatican.va/content/john-paul-ii/it/homilies/1988/documents/hf_jp-ii_hom_19880516_asuncion.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1988:1603' dates it 1988-05-16. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
   },
 };
 
