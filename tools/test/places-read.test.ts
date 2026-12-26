@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readPlace, readPlaceForms, placesForEntries, placeKey } from '../src/places/read.js';
 import { actaSource, loadActaIndexes } from '../src/acta/join.js';
 import { categoryForHeading } from '../src/acta/categories.js';
-import { ITINERA } from '../src/acta/address.js';
+import { addressRuled, ITINERA } from '../src/acta/address.js';
 import type { ActaEntry } from '../src/acta/index.js';
 
 describe('readPlace', () => {
@@ -228,5 +228,24 @@ describe('readPlace: the Task 1 review minors', () => {
 
   it('gives Rome and Castel Gandolfo two places, Castel Gandolfo being its own (spec §7.2)', () => {
     expect(readPlace('Romae, in Arce Gandulfi habita')).toBe('two-places');
+  });
+});
+
+describe('placeKey over every fixture', () => {
+  // placesForEntries keys its map by placeKey, which omits the series, volume and part: two entries the
+  // address rule covers sharing a key would read one place for both. None do over every AAS index fixture
+  // (loadActaIndexes); this guards the key against a new fixture rather than widening it.
+  it('is unique among the entries the address rule covers, over every AAS index fixture', () => {
+    const ruled = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries).filter(addressRuled);
+    expect(ruled.length).toBeGreaterThan(6000);
+    const seen = new Map<string, string>();
+    const dups: string[] = [];
+    for (const e of ruled) {
+      const k = placeKey(e);
+      const at = `${e.series} ${e.volume}${e.part ? ` ${e.part}` : ''} p. ${e.page}`;
+      if (seen.has(k)) dups.push(`${k}: ${seen.get(k)} and ${at}`);
+      else seen.set(k, at);
+    }
+    expect(dups).toEqual([]);
   });
 });
