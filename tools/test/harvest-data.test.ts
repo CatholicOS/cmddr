@@ -3239,7 +3239,8 @@ describe('the AAS reference (acta reference spec)', () => {
   it('keeps every ACTA_CURATED_ENTRIES row live: its lines stand in the fixture, the parser reads no entry there, and the join adds exactly one curated entry', () => {
     const joined = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries);
     const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
-    expect(Object.keys(ACTA_CURATED_ENTRIES).sort()).toEqual(['1920:585', '1945:33', '1949:182', '1964:903']);
+    expect(Object.keys(ACTA_CURATED_ENTRIES).sort()).toEqual(['1920:585', '1945:33', '1947:282', '1949:182', '1950:370', '1950:580', '1960:499', '1961:291',
+      '1964:903', '1967:1018', '1970:386', '1970:395', '1970:482', '1970:489', '1970:746', '1970:82']);
     for (const [key, row] of Object.entries(ACTA_CURATED_ENTRIES)) {
       const source = ACTA_SOURCES.find((s) => s.file === row.file);
       expect(source, key).toBeDefined();
@@ -3281,6 +3282,12 @@ describe('the AAS reference (acta reference spec)', () => {
         expect(() => applyCuratedEntries(parseActaIndex(text, { year: source!.year, volume: source!.volume, ...(source!.part ? { part: source!.part } : {}), ...source!.parse }), source!, [[key, row]]), key).not.toThrow();
       }
       if (key === '1964:903') expect(twins.map(actaCurationKey), key).toEqual(['1964:901']);
+      // The deferred addresses' ruling 5: a canonisation homily's row quotes the line of the rite whose decree is held.
+      if (categoryForHeading(row.category)?.id === 'Sollemnes canonizationes') {
+        const rite = joined.filter((e) => e.pageSource !== 'curated' && flat(row.indexLine).startsWith(flat(e.raw.split('\n').map((l) => l.trim()).filter((l) => l !== '').join(' / '))));
+        expect(rite.map((e) => e.date), key).toEqual([rite[0]?.date]);
+        expect(ACTA_HOLDS[actaCurationKey(rite[0]!)], key).toBeDefined();
+      }
     }
   });
 

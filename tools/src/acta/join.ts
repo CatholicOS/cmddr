@@ -422,7 +422,7 @@ export function loadActaIndexes(sources: readonly ActaSource[] = ACTA_SOURCES, l
     // Two entries the OCR ran together (the second's date column lost), divided by a curated row
     // once the pages stand, so the merged entry's key is the one its sidecar row names.
     applyIndexSplits(r, Object.entries(ACTA_INDEX_SPLITS).filter(([k]) => k.startsWith(`${s.key}|`))
-      .map(([k, v]) => ({ key: k.slice(s.key.length + 1), at: v.at, entry: v.entry })), 'ACTA_INDEX_SPLITS');
+      .map(([k, v]) => ({ key: k.slice(s.key.length + 1), at: v.at, ...(v.firstPage !== undefined ? { firstPage: v.firstPage } : {}), entry: v.entry })), 'ACTA_INDEX_SPLITS');
     // Index lines the parser reads no entry from, added whole from a curated row (ACTA_CURATED_ENTRIES).
     if (!load.withoutCuratedEntries) applyCuratedEntries(r, s, Object.entries(ACTA_CURATED_ENTRIES).filter(([, v]) => v.file === s.file));
     parsed.set(s.key, r);

@@ -894,7 +894,7 @@ p();
       ['homily page', 'line'], ['homily page (curated entry)', 'curated'], ['shared page', 'line'], ['Proclamatio only', 'none'], ['one page for the rite', 'none'],
     ];
     const list = (w: 'line' | 'curated' | 'none') => KINDS.filter(([, x]) => x === w).map(([k]) => `*${k}*`).join(' and ');
-    p(`Ruling D creates the canonisation homily at the homily's page. The line prints that page for ${list('line')}; for ${list('curated')} the page is read from the volume by a curated entry (ACTA_CURATED_ENTRIES), the line printing only the rite's; for ${list('none')} the page the line prints is the proclamation's or the rite's, and the entry is the decree of canonisation, held (the owner's second rulings, spec §5.7).`);
+    p(`Ruling D creates the canonisation homily at the homily's page. The line prints that page for ${list('line')}; for ${list('curated')} the homily's page is given by a curated entry (ACTA_CURATED_ENTRIES), read from the volume where the line prints only the rite's, or from the index's next line, which the parser drops; for ${list('none')} the page the line prints is the proclamation's or the rite's, and the entry is the decree of canonisation, held (the owner's second rulings, spec §5.7).`);
     p();
     p('| Pages printed | Entries |');
     p('|---|---:|');
