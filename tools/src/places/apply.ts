@@ -96,6 +96,7 @@ export function decide(g: Map<string, GazetteerEntry>, resolved: readonly Resolv
 export function applyPlaces(docs: DocumentRecord[], entries: readonly ActaEntry[], gazetteer: Map<string, GazetteerEntry>): PlacesApplied {
   const readings = placesForEntries(entries);
   const { own, further } = entriesByRef(entries);
+  const order = new Map(entries.map((e, i) => [e, i]));
   const out: PlacesApplied = { placed: 0, carried: 0, near: 0, unresolved: [], ambiguous: [], twoPlaces: [], conflicting: [], sharedPage: [] };
   for (const d of docs) {
     if (d.acta === undefined || d.genre === null || !PLACE_GENRES.has(d.genre)) continue;
@@ -117,7 +118,8 @@ export function applyPlaces(docs: DocumentRecord[], entries: readonly ActaEntry[
         continue;
       }
     }
-    const cited = [...new Set([...primary, ...(further.get(ref) ?? [])])];
+    // In index order, whichever cites the page itself: decide's tie rule takes the earlier of two uncarried readings.
+    const cited = [...new Set([...primary, ...(further.get(ref) ?? [])])].sort((a, b) => order.get(a)! - order.get(b)!);
     const resolved: Resolved[] = [];
     for (const e of cited) {
       const r = placeOf(e);

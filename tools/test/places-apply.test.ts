@@ -99,6 +99,15 @@ describe('applyPlaces', () => {
       expect(d.place).toEqual({ id: 'puebla', printed: 'Puebla', source: 'aas-index' });
       expect(r.conflicting).toEqual([]);
     });
+
+    it('takes, of two uncarried entries agreeing on the place, the earlier in index order, whichever cites the page itself', () => {
+      const d = doc(100);
+      applyPlaces([d], [
+        entry(300, 'In aëroportu urbis Puebla habita homilia', { alsoPages: [100] }),
+        entry(100, 'In urbe Puebla habita homilia'),
+      ], g);
+      expect(d.place).toEqual({ id: 'puebla', printed: 'Puebla', venue: 'in aëroportu', source: 'aas-index' });
+    });
   });
 });
 
