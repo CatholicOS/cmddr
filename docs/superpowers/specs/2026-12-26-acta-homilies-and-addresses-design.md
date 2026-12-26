@@ -21,7 +21,8 @@ The work has two phases (the owner's decision, 2026-12-26):
 
 **Non-goals**
 - Harvesting the vatican.va `speeches`/`homilies` shelves (phase 2). Their status in `categories.ts` stays "not harvested".
-- The other classes the creator does not create: *Nuntii* and *Nuntii radiophonici* (#4, #27), *Orationes*, *Decreta*, *Adhortatio*, and *Hortationes*. *Hortationes* is Pius XII's Lenten addresses under a heading that also covers one exhortation. Each keeps its NOT_CREATED row.
+- The other classes the creator does not create: *Nuntii* and *Nuntii radiophonici* (#4, #27), *Orationes*, *Decreta* and *Adhortatio*. Each keeps its NOT_CREATED row. *Hortationes* keeps its row and its mapping to the exhortation class; only its addresses come in, by curated row (§5.1). Its diplomatic message, *Le Souverain Pontife* (AAS 31 (1939) 335), stays held with the messages (#4).
+- The two 1914 exhortations the index prints without a page: Benedict XV's *Ubi primum*, in `data/` with no AAS reference, and Pius X's *Dum Europa*, with no record. They get curated page readings in a separate small PR.
 - Releasing existing holds, or the scanner for the 2025–26 fascicles, which have no index.
 
 **Anti-goals** (this work fails if it does any of these, however well it runs)
@@ -62,6 +63,13 @@ The work has two phases (the owner's decision, 2026-12-26):
   - an address prepared and never delivered (1958-10-19).
   
   The report lists every such head. The owner rules kind by kind: create, or hold with a curated reason. No such entry is created before the ruling.
+- **Pius XII's Lenten addresses under *Hortationes*** (owner, 2026-12-26). The heading `Hortationes` maps to the exhortation class: its one exhortation, *Ad clerum indigenam*, AAS 40 (1948) 374, matched vatican.va's *In auspicando super*. Its other entries are the yearly address *Ad Parochos Urbis et concionatores sacri temporis quadragesimalis*:
+  - AAS 37 (1945) 33, heading `IUSTRUCTIO PASTORALIS`;
+  - AAS 38 (1946) 182;
+  - AAS 40 (1948) 315;
+  - AAS 41 (1949), the 23 March entry, at its page.
+  
+  Curated rows name these entries by reference, quoting the index line, and create them as `discourse-address`. That is the class of the same address of 1954 (AAS 46 (1954) 99), which the index files under *Allocutiones*. The heading's mapping does not change. A liveness test keeps each row on a parsed entry.
 - **Ordinals by page** (ruling 3). Several allocutions a day are common, so among the *Acta*-born records of one provisional stem the ordinal follows the *Acta* reference: series, volume, part, page. Shelf records of the same stem come after them, ordered as today.
   - Title order would let any later addition renumber pinned siblings: a released hold, an OCR title fix, or a phase-2 vatican.va record with no *Acta* match.
   - The change must renumber **no existing pinned id**. The report lists any existing stem whose ordinals would move, and if any would, the owner rules before it lands.
@@ -115,7 +123,7 @@ The phase-2 cross-match needs the Latin index line, the date and the page. The r
 
 ## 7. Calls made without the owner (check these)
 1. The ASS allocutions are in scope with the AAS ones. Reason: one creator path serves both, and the owner's purpose, citing by *Acta* reference, covers ASS references too.
-2. *Hortationes* stays out of scope (see §2).
+2. *Hortationes*: only Pius XII's Lenten addresses come in, by curated row; *Le Souverain Pontife* stays held (owner, 2026-12-26).
 3. Rule 25 is not changed. Page-shared allocutions go to the owner as rulings.
 4. Three categories, one PR, with one measurement and one set of rulings.
 
