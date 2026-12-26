@@ -13,6 +13,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1992-02-10` † | Khartumiae, ad Reipublicae praesidem habita | discourse-address | `rp:ioannes-paulus-ii` | 1992-02-10 | *Address at [Khartoum](khartoum.md), 10 February 1992* | *Khartumiae* | AAS 85 (1993) 956 |
+| `mag:ioannes-paulus-ii/discourse-address-1993-02-10` † | Khartumiae, ad Reipublicae praesidem habita | discourse-address | `rp:ioannes-paulus-ii` | 1993-02-10 | *Address at [Khartoum](khartoum.md), 10 February 1993* | *Khartumiae* | AAS 85 (1993) 956 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

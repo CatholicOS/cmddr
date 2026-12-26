@@ -4018,6 +4018,11 @@
       "volume": 98,
       "year": 2006,
       "page": 475
+    },
+    "place": {
+      "id": "krakow",
+      "printed": "Cracoviae",
+      "source": "aas-index"
     }
   },
   {

@@ -5704,6 +5704,11 @@
       "volume": 12,
       "year": 1920,
       "page": 223
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {

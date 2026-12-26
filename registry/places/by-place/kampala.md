@@ -14,6 +14,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:paulus-vi/discourse-address-1969-08-02-1` † | Habita apud urbem Kampala, in loco v. « Namugongo » appellato, ubi XXII Ugan denses pro Christo glorioriosam occubuere mortem, ara exaedificandi templi a Beatissimo Patre fausta precatione lustrata | discourse-address | `rp:paulus-vi` | 1969-08-02 | *Address near [Kampala](kampala.md), 2 August 1969* | *Kampala* | AAS 61 (1969) 587 |
-| `mag:ioannes-paulus-ii/discourse-address-1992-02-03-2` † | Kampalae, ad nationum oratores habita | discourse-address | `rp:ioannes-paulus-ii` | 1992-02-03 | *Address at [Kampala](kampala.md), 3 February 1992* | *Kampalae* | AAS 85 (1993) 943 |
+| `mag:ioannes-paulus-ii/discourse-address-1993-02-08` † | Kampalae, ad nationum oratores habita | discourse-address | `rp:ioannes-paulus-ii` | 1993-02-08 | *Address at [Kampala](kampala.md), 8 February 1993* | *Kampalae* | AAS 85 (1993) 943 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

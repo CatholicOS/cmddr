@@ -15,6 +15,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1982-02-17-2` † | Cotonuae, ad Exc.mum Virum Matthaeum Kerekou, Benini Praesidem, quem Summus Pontifex in eiusdem palatio invisit | discourse-address | `rp:ioannes-paulus-ii` | 1982-02-17 | *Address at [Cotonou](cotonou.md), 17 February 1982* | *Cotonuae* | AAS 74 (1982) 624 |
 | `mag:ioannes-paulus-ii/discourse-address-1982-02-17-3` † | Cotonuae, ad Beninenses episcopos coram admissos | discourse-address | `rp:ioannes-paulus-ii` | 1982-02-17 | *Address at [Cotonou](cotonou.md), 17 February 1982* | *Cotonuae* | AAS 74 (1982) 626 |
-| `mag:ioannes-paulus-ii/discourse-address-1992-02-03-1` † | Cotonuae, ad episcopos habita | discourse-address | `rp:ioannes-paulus-ii` | 1992-02-03 | *Address at [Cotonou](cotonou.md), 3 February 1992* | *Cotonuae* | AAS 85 (1993) 937 |
+| `mag:ioannes-paulus-ii/discourse-address-1993-02-03` † | Cotonuae, ad episcopos habita | discourse-address | `rp:ioannes-paulus-ii` | 1993-02-03 | *Address at [Cotonou](cotonou.md), 3 February 1993* | *Cotonuae* | AAS 85 (1993) 937 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

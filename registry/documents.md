@@ -142,7 +142,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Paraguay](places/by-country/PY.md) (`PY`) | 2 | 2 |
 | [Peru](places/by-country/PE.md) (`PE`) | 1 | 1 |
 | [Philippines](places/by-country/PH.md) (`PH`) | 8 | 3 |
-| [Poland](places/by-country/PL.md) (`PL`) | 26 | 12 |
+| [Poland](places/by-country/PL.md) (`PL`) | 27 | 12 |
 | [Portugal](places/by-country/PT.md) (`PT`) | 17 | 3 |
 | [Réunion](places/by-country/RE.md) (`RE`) | 1 | 1 |
 | [Romania](places/by-country/RO.md) (`RO`) | 5 | 2 |
@@ -165,29 +165,32 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Uganda](places/by-country/UG.md) (`UG`) | 2 | 1 |
 | [United Kingdom](places/by-country/GB.md) (`GB`) | 8 | 5 |
 | [United States](places/by-country/US.md) (`US`) | 3 | 2 |
-| [Vatican City](places/by-country/VA.md) (`VA`) | 355 | 6 |
+| [Vatican City](places/by-country/VA.md) (`VA`) | 354 | 6 |
 | [Zambia](places/by-country/ZM.md) (`ZM`) | 1 | 1 |
 | [Zimbabwe](places/by-country/ZW.md) (`ZW`) | 1 | 1 |
 
 ## Coverage
 
-This registry covers the **formal document shelves** of vatican.va. Deliberately absent:
+This registry covers the **formal document shelves** of vatican.va and the acts the *Acta* print wherever the creator
+can evidence them. Deliberately absent:
 
-- **Occasional acts** — speeches (after Leo XIII, whose are genuine Latin allocutions), homilies,
-  general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly
-  99% of the archive by volume and need an identifier rule for documents whose heading is a bare
-  date, which this registry does not yet have.
+- **Occasional acts on vatican.va's own shelves** — speeches (after Leo XIII, whose are genuine Latin allocutions),
+  homilies, general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly 99% of the
+  archive by volume, and those shelves are not harvested. The homilies and addresses the *Acta* print
+  are in the registry nonetheless, wherever the creator can evidence them: 6313 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
+  that prints no incipit taking a provisional genre-and-date id; 829 homilies and addresses carry the `place` their
+  index line prints (By country above); an entry the creator holds is listed in the join reports. The acts of those shelves the *Acta* do not print remain absent.
 - **Occasional messages** — the year-partitioned `pont-messages` / `pont_messages` shelf under
   *Messaggi*, and John Paul I's three messages, which sit directly on his *Messaggi* landing page.
   The annual series sub-shelves (World Day of Peace, Lent, …) and the Urbi et Orbi sub-shelf are
   harvested; the occasional residue is not yet.
 - **Year-partitioned `letters` shelves** — John XXIII, Benedict XV, and Paul VI onward. The
   `letters` shelf is harvested only where the aggregate index carries its items.
-- **The shelves are selections, and the *Acta Apostolicae Sedis* fill them only where a shelf is harvested.** 10593 documents are created from the annual *Acta Apostolicae Sedis* index (2015–2024) for acts the
-  harvested shelves lack — constitutions, apostolic letters, canonisation decretals; `source.shelf` is
+- **The shelves are selections, and the *Acta Apostolicae Sedis* fill what they lack.** 10593 documents are created from the annual *Acta Apostolicae Sedis* index (1909–2024) for acts the
+  harvested shelves lack — 5158 `discourse-address`, 1614 `apostolic-letter`, 1317 `letter`, 1299 `papal-bull`, 1117 `homily`, 85 `message`, 3 `apostolic-exhortation`; `source.shelf` is
   `aas/{year}`, the AAS column is their source as well as their citation, and their titles are the index's
-  Latin entries. An AAS act in a category whose shelf is not harvested (letters, homilies, speeches, occasional
-  messages) waits for that harvest; the join report lists every entry held and why.
+  Latin entries. An entry the creator cannot evidence (an act a shelf may already hold, a line it cannot date or
+  name) is held, not created; the join reports list every entry held and why.
   The *Acta Sanctae Sedis* need no harvested shelf: 205 documents are created from the ASS volumes (`source.shelf` `ass/{year}`); the category table and the duplicate guards, not a shelf, decide which entries are created and which are held.
 - **Bishops' conferences and dicasterial documents**, which remain outside the repository's scope.
 - **Councils before 1870.** vatican.va's council archive publishes only Vatican I and Vatican II;

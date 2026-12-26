@@ -11,7 +11,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Sites within it: [Sistine Chapel](sistine-chapel.md)
 - Printed in the AAS index as: *Aedes Vaticanas*, *Aedibus Vaticanis*, *aedibus Vaticanis*, *Aula Clementina*, *Aula Regia*, *Palatio Apostolico*
 
-58 documents.
+57 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | `mag:ioannes-xxiii/discourse-address-1961-04-16` † | In Aede Sixtina habita, postquam Excmum P. D. Gabrielem Acacium Coussa, Sacrae Congregationis pro Ecclesia Orientali Adsessorem, Episcopum graeco ritu Summus Pontifex consecra vit ,. | discourse-address | `rp:ioannes-xxiii` | 1961-04-16 | *Address at [Sistine Chapel](sistine-chapel.md), 16 April 1961* | *Aede Sixtina* | AAS 53 (1961) 265 |
 | `mag:ioannes-xxiii/discourse-address-1963-04-11` † | Ad Excmorum Legatorum Coetum apud Sedem Apostolicam, feria quinta Maioris Hebdomadae in «Cena Domini», post Eucharisticum sacrificium in Aede Sixtina a Summo Pontifice peractum | discourse-address | `rp:ioannes-xxiii` | 1963-04-11 | *Address at [Sistine Chapel](sistine-chapel.md), 11 April 1963* | *Aede Sixtina* | AAS 55 (1963) 392 |
 | `mag:ioannes-xxiii/discourse-address-1963-05-10-1` † | In Aula Regia Palatii Apostolici Vaticani habita, cum praemium v. «Prix Balzan 1962 pour la Paix, l'Humanité, la Fraternité des Peuples» Summo Pontifici sollemni caerimonia traderetur. Eminentissimis Patribus Purpuratis Excellentissimisque Viris adstantibus | discourse-address | `rp:ioannes-xxiii` | 1963-05-10 | *Address at [Apostolic Palace](apostolic-palace.md), 10 May 1963* | *Aula Regia* | AAS 55 (1963) 448 |
-| `mag:paulus-vi/discourse-address-1963-07-01` † | Coronationis missos, quos in Sacello Sixtino Summus Pontifex comiter excepit | discourse-address | `rp:paulus-vi` | 1963-07-01 | *Address at [Sistine Chapel](sistine-chapel.md), 1 July 1963* | *Sacello Sixtino* | AAS 55 (1963) 641 |
 | `mag:paulus-vi/discourse-address-1964-01-14` † | In Aula Clementina habita ad Romanos Patricios Nobilesque, novo ineunte anno Beatissimo Patri felicia ac fausta ominatos | discourse-address | `rp:paulus-vi` | 1964-01-14 | *Address at [Apostolic Palace](apostolic-palace.md), 14 January 1964* | *Aula Clementina* | AAS 56 (1964) 193 |
 | `mag:paulus-vi/discourse-address-1964-05-07` † | Bonarum artium cultoribus ex Italica Sodalitate v. d. « Messa dell'Artista», qui in Sacello Sixtino interfuerunt Sacro a Beatissimo Patre celebrato . ' | discourse-address | `rp:paulus-vi` | 1964-05-07 | *Address at [Sistine Chapel](sistine-chapel.md), 7 May 1964* | *Sacello Sixtino* | AAS 56 (1964) 438 |
 | `mag:paulus-vi/discourse-address-1964-09-29` † | In Aede Sixtina habita Observatoribus, Delegatis et Hospitibus a Christianis Communitatibus non Catholicis ad tertiam Oecumenicae Synodi Sessionem missis | discourse-address | `rp:paulus-vi` | 1964-09-29 | *Address at [Sistine Chapel](sistine-chapel.md), 29 September 1964* | *Aede Sixtina* | AAS 56 (1964) 941 |

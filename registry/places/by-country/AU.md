@@ -18,7 +18,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 
 | ID | Title | Genre | Issuer | Date | Place | Acta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mag:paulus-vi/discourse-address-1970-11-30` † | In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, Reipublicae Moderatorem, Ioannem Gorton, Primum Administrum, ceterasque civiles et ecclesiasticas Auctoritates | discourse-address | `rp:paulus-vi` | 1970-11-30 | *Address at [Sydney](../by-place/sydney.md), 30 November 1970*, in aëroportu | AAS 63 (1971) 50 |
+| `mag:paulus-vi/discourse-address-1970-11-30-1` † | In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, Reipublicae Moderatorem, Ioannem Gorton, Primum Administrum, ceterasque civiles et ecclesiasticas Auctoritates | discourse-address | `rp:paulus-vi` | 1970-11-30 | *Address at [Sydney](../by-place/sydney.md), 30 November 1970*, in aëroportu | AAS 63 (1971) 50 |
 | `mag:ioannes-paulus-ii/discourse-address-1986-11-24` † | Camberrae, civilibus auctoritatibus et popularibus legibus ferendis Legatis | discourse-address | `rp:ioannes-paulus-ii` | 1986-11-24 | *Address at [Canberra](../by-place/canberra.md), 24 November 1986* | AAS 79 (1987) 942 |
 | `mag:ioannes-paulus-ii/discourse-address-1986-11-25` † | Camberrae, ad Oratores gentium et nationum | discourse-address | `rp:ioannes-paulus-ii` | 1986-11-25 | *Address at [Canberra](../by-place/canberra.md), 25 November 1986* | AAS 79 (1987) 946 |
 | `mag:ioannes-paulus-ii/discourse-address-1986-11-26-1` † | Sydneii, ad Australiae episcopos | discourse-address | `rp:ioannes-paulus-ii` | 1986-11-26 | *Address at [Sydney](../by-place/sydney.md), 26 November 1986* | AAS 79 (1987) 954 |

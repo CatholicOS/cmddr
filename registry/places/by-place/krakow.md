@@ -9,7 +9,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Poland](../by-country/PL.md) (`PL`)
 - Printed in the AAS index as: *Cracoviae*, *Cracoviensi*
 
-5 documents.
+6 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -18,5 +18,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | `mag:ioannes-paulus-ii/homily-1987-06-10-2` † | In templo cathedrali Cracoviensi, infra Missam | homily | `rp:ioannes-paulus-ii` | 1987-06-10 | *Homily at [Kraków](krakow.md), 10 June 1987*, in templo cathedrali | *Cracoviensi* | AAS 80 (1988) 420 |
 | `mag:ioannes-paulus-ii/homily-1991-08-13` † | Cracoviae, ob decretos Dei servae Angelae Salawa Beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1991-08-13 | *Homily at [Kraków](krakow.md), 13 August 1991* | *Cracoviae* | AAS 84 (1992) 873 |
 | `mag:ioannes-paulus-ii/homily-1997-06-08` † | Cracoviae habita occasione oblata canonizationis b. Hedvigis, Poloniae reginae | homily | `rp:ioannes-paulus-ii` | 1997-06-08 | *Homily at [Kraków](krakow.md), 8 June 1997* | *Cracoviae* | AAS 90 (1998) 393 |
+| `mag:benedictus-xvi/homily-2006-05-28` † | In eucaristica celebratione Cracoviae habita apud saepta loci Błonie | homily | `rp:benedictus-xvi` | 2006-05-28 | *Homily at [Kraków](krakow.md), 28 May 2006* | *Cracoviae* | AAS 98 (2006) 475 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

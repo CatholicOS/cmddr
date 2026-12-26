@@ -10,13 +10,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Within: [Apostolic Palace](apostolic-palace.md) → [Vatican City](vatican-city.md)
 - Printed in the AAS index as: *Aede Sixtina*, *Aula Sixtina*, *Sacello Sixtino*, *Sacellum Sixtinum*, *Sixtina Aede*, *Sixtina sacra Aede*
 
-39 documents.
+38 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-xxiii/discourse-address-1961-04-16` † | In Aede Sixtina habita, postquam Excmum P. D. Gabrielem Acacium Coussa, Sacrae Congregationis pro Ecclesia Orientali Adsessorem, Episcopum graeco ritu Summus Pontifex consecra vit ,. | discourse-address | `rp:ioannes-xxiii` | 1961-04-16 | *Address at [Sistine Chapel](sistine-chapel.md), 16 April 1961* | *Aede Sixtina* | AAS 53 (1961) 265 |
 | `mag:ioannes-xxiii/discourse-address-1963-04-11` † | Ad Excmorum Legatorum Coetum apud Sedem Apostolicam, feria quinta Maioris Hebdomadae in «Cena Domini», post Eucharisticum sacrificium in Aede Sixtina a Summo Pontifice peractum | discourse-address | `rp:ioannes-xxiii` | 1963-04-11 | *Address at [Sistine Chapel](sistine-chapel.md), 11 April 1963* | *Aede Sixtina* | AAS 55 (1963) 392 |
-| `mag:paulus-vi/discourse-address-1963-07-01` † | Coronationis missos, quos in Sacello Sixtino Summus Pontifex comiter excepit | discourse-address | `rp:paulus-vi` | 1963-07-01 | *Address at [Sistine Chapel](sistine-chapel.md), 1 July 1963* | *Sacello Sixtino* | AAS 55 (1963) 641 |
 | `mag:paulus-vi/discourse-address-1964-05-07` † | Bonarum artium cultoribus ex Italica Sodalitate v. d. « Messa dell'Artista», qui in Sacello Sixtino interfuerunt Sacro a Beatissimo Patre celebrato . ' | discourse-address | `rp:paulus-vi` | 1964-05-07 | *Address at [Sistine Chapel](sistine-chapel.md), 7 May 1964* | *Sacello Sixtino* | AAS 56 (1964) 438 |
 | `mag:paulus-vi/discourse-address-1964-09-29` † | In Aede Sixtina habita Observatoribus, Delegatis et Hospitibus a Christianis Communitatibus non Catholicis ad tertiam Oecumenicae Synodi Sessionem missis | discourse-address | `rp:paulus-vi` | 1964-09-29 | *Address at [Sistine Chapel](sistine-chapel.md), 29 September 1964* | *Aede Sixtina* | AAS 56 (1964) 941 |
 | `mag:paulus-vi/discourse-address-1964-12-25` † | In Sacello Sixtino habita ad Legatorum Civitatum Coetum, nocte Nativitatis Domini nostri Iesu Christi, Beatissimo Patre Sacrum peragente | discourse-address | `rp:paulus-vi` | 1964-12-25 | *Address at [Sistine Chapel](sistine-chapel.md), 25 December 1964* | *Sacello Sixtino* | AAS 57 (1965) 173 |

@@ -13,7 +13,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:paulus-vi/discourse-address-1970-11-30` † | In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, Reipublicae Moderatorem, Ioannem Gorton, Primum Administrum, ceterasque civiles et ecclesiasticas Auctoritates | discourse-address | `rp:paulus-vi` | 1970-11-30 | *Address at [Sydney](sydney.md), 30 November 1970*, in aëroportu | *Sydneyensi* | AAS 63 (1971) 50 |
+| `mag:paulus-vi/discourse-address-1970-11-30-1` † | In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, Reipublicae Moderatorem, Ioannem Gorton, Primum Administrum, ceterasque civiles et ecclesiasticas Auctoritates | discourse-address | `rp:paulus-vi` | 1970-11-30 | *Address at [Sydney](sydney.md), 30 November 1970*, in aëroportu | *Sydneyensi* | AAS 63 (1971) 50 |
 | `mag:ioannes-paulus-ii/discourse-address-1986-11-26-1` † | Sydneii, ad Australiae episcopos | discourse-address | `rp:ioannes-paulus-ii` | 1986-11-26 | *Address at [Sydney](sydney.md), 26 November 1986* | *Sydneii* | AAS 79 (1987) 954 |
 | `mag:ioannes-paulus-ii/discourse-address-1986-11-26-2` † | Sydneii, academicis auctoritatibus et alumnis Universitatis necnon quibusdam professoribus lyceorum maiorum | discourse-address | `rp:ioannes-paulus-ii` | 1986-11-26 | *Address at [Sydney](sydney.md), 26 November 1986* | *Sydneii* | AAS 79 (1987) 962 |
 | `mag:benedictus-xvi/discourse-address-2008-07-17` † | Sydneii ad iuvenes in Internationali eorum Die | discourse-address | `rp:benedictus-xvi` | 2008-07-17 | *Address at [Sydney](sydney.md), 17 July 2008* | *Sydneii* | AAS 100 (2008) 551 |
