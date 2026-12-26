@@ -116,6 +116,23 @@ The phase-2 cross-match needs the Latin index line, the date and the page. The r
 4. The sibling headings (*Concilium Vaticanum II (ritus)*, *Sollemnes canonizationes*, *Itinera Apostolica*) are measured; inclusion is ruled after.
 5. Acts the registry already holds are joined by curated match rows, adding their `acta` reference.
 
+### 5.7 The owner's rulings on the measurement (2026-12-26)
+The measurement report is `docs/superpowers/reports/2026-12-26-acta-addresses.md`, at commit 085d2b0.
+
+- **A. Same-day addresses.** Two entries of the address categories that begin on different pages are distinct acts. The in-run guard does not hold one against the other. An address entry is held as possible identity only against a record of its own genre: a homily against a homily, an address against an address. A letter, bull or message of the same date no longer holds it, and raises no flag on it. Before Task 5, the report re-measures under this rule.
+- **B. Heads.** The controller drafts the list of true incipits from report §3, and the owner confirms or strikes each one before the rows land.
+- **C. Entries that are no address.** The consistory entries (§4, 7) and the press conferences (15) are held by curated rows. The excerpt of 1932-10-27 and the undelivered address of 1958-10-19 are created.
+- **D. Sibling headings.** *Concilium Vaticanum II (ritus)* (`discourse-address`) and *Sollemnes canonizationes* (`homily`, at the homily's page) come in as create-only categories. *Itinera Apostolica* is a follow-up, because each of its entries must be ruled a homily or an address.
+- **E. Joins.** Curated `ACTA_MATCH_OVERRIDES` rows join:
+  - Francis's World Day for Consecrated Life homilies on 10 dates, not 2023 and not the other same-day addresses of 2018 and 2019;
+  - *Multiplices inter* (ASS 1 (1865) 193) to `mag:pius-ix/multiplices-inter-1865`;
+  - ASS 10:577 to `mag:leo-xiii/ubi-primum-1878`;
+  - ASS 32:321 to `mag:leo-xiii/auspicandae-celebritatis-sacrae-1899`.
+  
+  Each ASS join is checked against the store text first. The 1998 message and *Non semel* (1848) are declined.
+- **F. Shared pages.** They stay held. Reading those pages is a follow-up.
+- **G. The 1945 and 1949 Lenten addresses** (AAS 37 (1945) 33; AAS 41 (1949) 182) are added as curated entries quoting their index lines.
+
 ## 6. Constraints (as for #72)
 - Harvest and reports are deterministic, and the harvest never reads the previous `data/`.
 - A pinned id never changes silently.

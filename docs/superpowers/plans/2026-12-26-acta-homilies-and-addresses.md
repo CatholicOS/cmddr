@@ -148,7 +148,24 @@ The report's sections, every number generated:
 - [ ] **Step 3: Commit the generator and the report** "Measure the Acta's homilies, sermons and allocutions before applying (spec §5.3)".
 - [ ] **Step 4: STOP.** Report the totals and the open questions of §§2–8 to the controller, for the owner's rulings. Do not start Task 4.
 
-### Task 4: The owner's rulings as curated rows
+### Task 4a: Rulings A and D in code, then re-measure
+
+(This task is the plan amendment Task 4 Step 3 calls for, owner 2026-12-26; spec §5.7.)
+
+**Files:** `tools/src/acta/create.ts` (the in-run guard and the possible-identity rule for address entries); `tools/src/acta/categories.ts` (`createOnly: true` on *Concilium Vaticanum II (ritus)* and *Sollemnes canonizationes*, the latter classed `homily`); `ADDRESS_CATEGORIES` (+2); `tools/acta-addresses-report.ts` (re-measure); tests in `tools/test/acta-create.test.ts` and `acta-match.test.ts`.
+
+- [ ] **Step 1: Failing tests (rule A).**
+  - Two *Allocutiones* entries of one pope and one date, on pages 25 and 28, are both created (`-1`, `-2` by page).
+  - An *Allocutiones* entry beside a pinned Acta-born `letter` of the same date is created, and the letter gets no flag.
+  - A *Homiliae* entry beside a shelf `homily` of the same date with no incipit is held as `possible-identity`.
+  - An *Allocutiones* entry beside a shelf `message` of the same date is created.
+- [ ] **Step 2: Failing tests (rule D).**
+  - A *Concilium Vaticanum II (ritus)* entry is created as `discourse-address`.
+  - A *Sollemnes canonizationes* entry printing `Proclamatio 211 Homilia 212` is created as a `homily` at p. 212. Read the parser's handling of the two page numbers first; if it reads only one, report what it reads before choosing.
+- [ ] **Step 3:** Implement. Rule A applies only to entries for which `addressRuled` holds, now including the two new categories. Every other entry keeps today's guards.
+- [ ] **Step 4:** Regenerate the report, run it twice and `cmp`, and check that `aas-ungated` is still identical. Record the new headline numbers: new records, held by reason, same-day groups created, and flags. Run `tsc` and the focused tests, then commit.
+
+### Task 4b: The owner's rulings as curated rows
 
 *(Written from the owner's rulings on Task 3. Its exact rows are not known before them.)*
 
@@ -156,7 +173,11 @@ The report's sections, every number generated:
 
 - [ ] **Step 1:** Add one row per ruled entry in the table the ruling names. Each row quotes its index line and the ruling ("owner, 2026-12-26/…").
 - [ ] **Step 2:** Regenerate the Task 3 report. Every ruled question in it now reads resolved, and the rows' effects match the rulings one for one. Run the liveness tests.
-- [ ] **Step 3:** If the owner includes any sibling heading, STOP and amend this plan with a task for it before going on.
+- [ ] **Step 3:** Rulings C, E and G (spec §5.7):
+  - C: `ACTA_HOLDS` rows for the consistory and press entries, listed in report §4.
+  - E: `ACTA_MATCH_OVERRIDES` rows for the 13 joins, each ASS row checked against the store text and quoted.
+  - G: curated entries for the 1945 and 1949 Lenten addresses, via the existing curated-entry mechanism if one creates an entry; otherwise report NEEDS_CONTEXT.
+- [ ] **Step 3b (ruling B):** Write the draft list of true incipits from report §3, one line per head with its references and the proposed verdict, to `<workspace>/incipit-draft.md`. STOP for the owner's confirmation. Only after it, add the confirmed rows to `ACTA_ADDRESS_INCIPITS`.
 - [ ] **Step 4:** Commit "Apply the owner's rulings on the Acta's homilies and addresses".
 
 ### Task 5: Harvest, pin, regenerate
