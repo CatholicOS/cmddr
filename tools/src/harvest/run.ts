@@ -16,7 +16,8 @@ import { issuerLocalPart, mintId } from '../ids.js';
 import { slugify } from '../slug.js';
 import { applyActa, citeKey, citeRef } from '../acta/join.js';
 import { categoryForHeading } from '../acta/categories.js';
-import { createFromActa, isReviewFirstFlag } from '../acta/create.js';
+import { candidateKey, createFromActa, isReviewFirstFlag } from '../acta/create.js';
+import type { ActaCandidate } from '../acta/match.js';
 import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, assertOverrideSubjectsKept, checkPins, pinKey, pinSuccessor } from '../acta/pins.js';
 import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
@@ -303,7 +304,7 @@ const groupByIssuer = (docs: DocumentRecord[]): Map<string, DocumentRecord[]> =>
 };
 let byIssuer = groupByIssuer(allDocs);
 
-// See ordinals.ts for the ordinal-assignment rules (dense, 1-based, sorted by title).
+// See ordinals.ts for the ordinal-assignment rules (dense, 1-based; homily and discourse-address groups by Acta page, Acta-born first; every other genre by title).
 for (const docs of byIssuer.values()) {
   assignProvisionalOrdinals(docs);
 }
@@ -439,10 +440,14 @@ assertOverrideSubjectsKept(overrideSubjects, pinJoins);
 {
   // Keyed by the id, the date and the title: two year-form candidates differ by date, two
   // provisional ones of one date by title.
-  const finalKey = (id: string, d: { date: string; title: string }) => `${id}|${d.date}|${d.title}`;
+  // An Acta-born candidate's own reference is part of the key (candidateKey), so a held twin of a
+  // kept record's id, date and title is not printed as that record.
   const finalIds = new Map<string, string[]>();
-  for (const [doc, before] of idsBeforeCollisions) finalIds.set(finalKey(before, doc), [...(finalIds.get(finalKey(before, doc)) ?? []), doc.id]);
-  const finalId = (c: { id: string; date: string; title: string }) => (finalIds.get(finalKey(c.id, c)) ?? [c.id]).join(' or ');
+  for (const [doc, before] of idsBeforeCollisions) {
+    const k = candidateKey({ ...doc, id: before });
+    finalIds.set(k, [...(finalIds.get(k) ?? []), doc.id]);
+  }
+  const finalId = (c: ActaCandidate) => (finalIds.get(candidateKey(c)) ?? [c.id]).join(' or ');
   // One by one, the flags to review first (a pinned record against a shelf record or a held new
   // entry); the audit of pinned records against one another as one count, for the report to list.
   const audit = creation.flagged.filter((f) => !isReviewFirstFlag(f));

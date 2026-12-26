@@ -1,0 +1,811 @@
+/**
+ * The *Acta*'s homilies, sermons and allocutions, measured before they are applied (homilies
+ * and addresses spec §5.3): what the creator makes of the index's *Homiliae*, *Sermones* and
+ * *Allocutiones*, and of the Lenten addresses ACTA_CREATE_AS names under *Hortationes*, for
+ * the owner's rulings of §5.6. NEVER run by the harvest. Built as tools/aas-ungated-report.ts
+ * is: it reads data/documents/ (the shelf records only: the Acta-born records are set aside,
+ * as the harvest builds them afresh), the index fixtures and the pins -- not the store -- and
+ * runs the join, the pin transfer, the creator and the collision and ordinal passes twice:
+ *
+ * - the **plain run**, as the next harvest would;
+ * - the **comparison run**, as the harvest stood before the spec: the join skips the address
+ *   categories (`noCreateOnly`) and the creator holds the ACTA_CREATE_AS entries
+ *   (`withoutAddresses`). Before the harvest that applies the spec it must reproduce the committed
+ *   Acta-born records; after it, the plain run must. §0 checks which.
+ *
+ * A *new* record is one the plain run creates and the comparison run does not. Every number
+ * is computed; the output is sorted and carries no date of generation. It never writes data/.
+ *
+ * Usage: npx tsx tools/acta-addresses-report.ts > docs/superpowers/reports/2026-12-26-acta-addresses.md
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import { applyActa, citeRef, type ActaJoin } from './src/acta/join.js';
+import { ACTA_PINS_PATH, applyPins, indexPins, loadActaPins, pinKey, pinSuccessor, type ActaPin } from './src/acta/pins.js';
+import {
+  actaTitle, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, candidateKey, IN_RUN_DATE_NOTE, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isActaShelf, isReviewFirstFlag, PONTIFICATE_BEGAN,
+  type ActaCreated, type ActaCreation, type ActaFlag, type ActaHoldRow,
+} from './src/acta/create.js';
+import { categoryForHeading } from './src/acta/categories.js';
+import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey, overrideKey } from './src/acta/curation.js';
+import { correctedEntry } from './src/acta/match.js';
+import { resolveIncipitCollisions } from './src/harvest/collisions.js';
+import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
+import type { ActaEntry } from './src/acta/index.js';
+import type { AssEntry } from './src/acta/ass.js';
+import type { ActaCandidate } from './src/acta/match.js';
+import type { DocumentRecord } from './src/types.js';
+
+const pins = loadActaPins();
+
+/** The committed records, sorted by id (readdirSync's order is the platform's); a fresh copy per call, as every run mutates its own. */
+const loadAll = (): DocumentRecord[] => readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+  .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[])
+  .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+
+interface Run {
+  /** The shelf records the run read, mutated by the join, the pins and the passes. */
+  docs: DocumentRecord[];
+  /** Each shelf record's id as committed, before the pins and the passes. */
+  committedId: Map<DocumentRecord, string>;
+  acta: ActaJoin;
+  creation: ActaCreation;
+  /** The shelf and created records after the collision and ordinal passes. */
+  merged: DocumentRecord[];
+  /** A candidate's key (candidateKey, its id before the passes) -> the ids it carries after them. */
+  finalIds: Map<string, string[]>;
+  /** A candidate's key -> the record it names, shelf or created. */
+  byCandidateKey: Map<string, DocumentRecord>;
+}
+
+/** One run: the join, the pin transfer and the creator as run.ts runs them, then the final passes. */
+const run = (comparison: boolean, extra: { withoutRuleA?: boolean } = {}, runPins: readonly ActaPin[] = pins): Run => {
+  const docs = loadAll().filter((d) => !isActaShelf(d.source?.shelf));
+  const committedId = new Map(docs.map((d) => [d, d.id]));
+  const pinIndex = indexPins(runPins);
+  const acta = applyActa(docs, { successor: pinSuccessor(pinIndex), noCreateOnly: comparison });
+  applyPins(acta.result.matches, docs, pinIndex);
+  const creation = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { withoutAddresses: comparison, ...extra });
+  const merged = [...docs, ...creation.created.map((c) => c.record)];
+  const idsBefore = new Map(merged.map((d) => [d, d.id]));
+  const byCandidateKey = new Map(merged.map((d) => [candidateKey(d), d]));
+  resolveIncipitCollisions(merged);
+  const byIssuer = new Map<string, DocumentRecord[]>();
+  for (const d of merged) byIssuer.set(d.issuerId, [...(byIssuer.get(d.issuerId) ?? []), d]);
+  for (const g of byIssuer.values()) assignProvisionalOrdinals(g);
+  const finalIds = new Map<string, string[]>();
+  for (const [d, before] of idsBefore) {
+    const k = candidateKey({ ...d, id: before });
+    finalIds.set(k, [...(finalIds.get(k) ?? []), d.id]);
+  }
+  return { docs, committedId, acta, creation, merged, finalIds, byCandidateKey };
+};
+
+const before = run(true);
+const now = run(false);
+/**
+ * The plain run with the possible-identity rules as before the owner's rule A (spec §5.7): what the rule releases (§1.7).
+ * It reads the pins of the comparison run's records only: once the harvest has pinned the new records, their pins would
+ * keep them against the older rules, and the measure would change with the harvest. Before that harvest these are all the pins.
+ */
+const comparisonPinned = new Set(before.creation.created.map((c) => `${c.record.id}|${pinKey(c.record.acta!)}`));
+const noRuleA = run(false, { withoutRuleA: true }, pins.filter((p) => comparisonPinned.has(`${p.id}|${pinKey(p.acta)}`)));
+const committedBorn = loadAll().filter((d) => isActaShelf(d.source?.shelf));
+
+const md = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' / ');
+const code = (s: string) => `\`${s}\``;
+const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
+const out: string[] = [];
+const p = (s = '') => out.push(s);
+const genreOf = (d: { genre: string | null; characteristics?: string[] }) => `${d.genre ?? '—'}${d.characteristics?.length ? '+' + d.characteristics.join('+') : ''}`;
+const catId = (e: ActaEntry) => categoryForHeading(e.category)?.id ?? e.category;
+/** The entry's printed line, whitespace run together, cut at 240 characters (the ASS entries carry their page evidence). */
+const line = (e: ActaEntry) => {
+  const t = e.raw.replace(/\s+/g, ' ').trim().replace(/`/g, "'");
+  return code(t.length > 240 ? `${t.slice(0, 240)}…` : t);
+};
+const finalId = (r: Run, c: ActaCandidate) => (r.finalIds.get(candidateKey(c)) ?? [c.id]).join(' or ');
+const cands = (r: Run, cs: ActaCandidate[]) => cs.length ? cs.map((c) => `${code(finalId(r, c))}${heldCandidate(c, r.finalIds) ? ` ${HELD_NOT_MINTED_MARK}` : ''}`).join(', ') : '—';
+const HELD_NOT_MINTED = 'a candidate marked *held, not minted* is another entry of the run, held: its id is never written, and the one shown is the id it would carry before the collision pass';
+const refOrder = (a: ActaEntry, b: ActaEntry) =>
+  (a.series === b.series ? 0 : a.series === 'ASS' ? -1 : 1)
+  || a.volume - b.volume || (a.part ?? '').localeCompare(b.part ?? '') || a.page - b.page
+  || cmp(a.date, b.date) || cmp(a.raw, b.raw);
+const byPope = (a: string, b: string) => {
+  const x = PONTIFICATE_BEGAN[a] ?? '9999'; const y = PONTIFICATE_BEGAN[b] ?? '9999';
+  return x < y ? -1 : x > y ? 1 : cmp(a, b);
+};
+const count = <T>(xs: T[], key: (x: T) => string) => {
+  const m = new Map<string, number>();
+  for (const x of xs) m.set(key(x), (m.get(key(x)) ?? 0) + 1);
+  return m;
+};
+/** An entry as both runs know it: its reference, date and printed line, which both runs correct alike. */
+const runKey = (e: ActaEntry) => `${citeRef(e)}|${e.date}|${e.raw}`;
+/** An entry by its volume and its line as printed, which no correction touches; a curated entry (ACTA_CURATED_ENTRIES) may quote the line another entry is read from, and is told apart. */
+const lineKey = (e: ActaEntry) => `${e.series}|${e.volume}|${e.part ?? ''}|${e.raw}${e.pageSource === 'curated' ? '|curated' : ''}`;
+const pageKey = (e: ActaEntry) => `${e.series}:${e.volume}${e.part ? `-${e.part}` : ''}:${e.page}`;
+const createAsRow = (e: ActaEntry) => (e.series === 'ASS' ? undefined : ACTA_CREATE_AS[curationKey(e)]);
+/** The entries the spec brings in: the address categories, and the ACTA_CREATE_AS entries. */
+const isAddressEntry = (e: ActaEntry) => ADDRESS_CATEGORIES.has(catId(e)) || createAsRow(e) !== undefined;
+const ADDRESS_LIST = [...ADDRESS_CATEGORIES].sort();
+const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+/** The address categories as the prose names them, their number generated. */
+const CATS = `the ${NUMBER_WORDS[ADDRESS_LIST.length] ?? ADDRESS_LIST.length} address categories`;
+/** The sibling headings of §5.3 (ruling 4); those the owner ruled in (ruling D, spec §5.7) are among ADDRESS_CATEGORIES. */
+const SIBLINGS = ['Concilium Vaticanum II (ritus)', 'Sollemnes canonizationes', 'Itinera Apostolica'];
+/** The categories the spec began with, against which a sibling heading's entries are compared (§8). */
+const CORE = ADDRESS_LIST.filter((c) => !SIBLINGS.includes(c));
+
+// New: created by the plain run and not by the comparison run.
+const beforeCreatedKeys = new Set(before.creation.created.map((c) => runKey(c.entry)));
+const isNew = (c: ActaCreated) => !beforeCreatedKeys.has(runKey(c.entry));
+const fresh = now.creation.created.filter(isNew).sort((a, b) => refOrder(a.entry, b.entry));
+const recreated = now.creation.created.filter((c) => !isNew(c));
+{
+  // The runs must know an entry by one key: every key the comparison run creates is unique and
+  // is created or held by the plain run.
+  const nowKeys = new Set([...now.creation.created.map((c) => runKey(c.entry)), ...now.creation.held.map((h) => runKey(h.entry))]);
+  const keys = before.creation.created.map((c) => runKey(c.entry));
+  const missing = keys.filter((k) => !nowKeys.has(k));
+  if (new Set(keys).size !== keys.length || missing.length) {
+    throw new Error(`the runs disagree on an entry's key: ${keys.length - new Set(keys).size} duplicate key(s) among the ${keys.length} records of the comparison run, ${missing.length} neither created nor held by the plain run`);
+  }
+}
+const nowCreatedKeys = new Set(now.creation.created.map((c) => runKey(c.entry)));
+const lostCreated = before.creation.created.filter((c) => !nowCreatedKeys.has(runKey(c.entry))).sort((a, b) => refOrder(a.entry, b.entry));
+const freshNotAddress = fresh.filter((c) => !isAddressEntry(c.entry));
+
+// §0 -- the reproduction check: the committed Acta-born records against the runs' created ones.
+// Before the harvest that applies the spec, the comparison run reproduces them; after it, the plain
+// run does (as tools/aas-ungated-report.ts, the report reads the same in both states but for §0).
+const beforeIds = before.creation.created.map((c) => c.record.id).sort();
+const nowIds = now.creation.created.map((c) => c.record.id).sort();
+const bornIds = committedBorn.map((d) => d.id).sort();
+const sameIds = (xs: string[], ys: string[]) => xs.length === ys.length && xs.every((x, i) => x === ys[i]);
+const reproducedBy: 'comparison' | 'plain' | null = sameIds(bornIds, beforeIds) ? 'comparison' : sameIds(bornIds, nowIds) ? 'plain' : null;
+if (reproducedBy === null) {
+  const bornSet = new Set(bornIds);
+  const diff = (ids: string[]) => { const s = new Set(ids); return `${ids.filter((id) => !bornSet.has(id)).slice(0, 10).join(', ') || 'none'} only in the run, ${bornIds.filter((id) => !s.has(id)).slice(0, 10).join(', ') || 'none'} only in data/`; };
+  throw new Error(`neither run reproduces the committed Acta-born records (${bornIds.length} committed): the comparison run creates ${beforeIds.length} (${diff(beforeIds)}); the plain run creates ${nowIds.length} (${diff(nowIds)})`);
+}
+// After the harvest, the comparison run's records are still all committed, and the new records are
+// exactly the committed ones it does not create: the plain run adds, and moves or drops nothing.
+if (reproducedBy === 'plain') {
+  const bornSet = new Set(bornIds);
+  const beforeSet = new Set(beforeIds);
+  const missing = beforeIds.filter((id) => !bornSet.has(id));
+  if (missing.length) throw new Error(`the comparison run creates ${missing.length} records not committed: ${missing.slice(0, 10).join(', ')}`);
+  const added = bornIds.filter((id) => !beforeSet.has(id));
+  const freshIds = fresh.map((c) => c.record.id).sort();
+  if (!sameIds(added, freshIds)) throw new Error(`the committed records beyond the comparison run's (${added.length}) are not the plain run's new ones (${freshIds.length})`);
+}
+
+const nowFlagKeys = (fs: ActaFlag[]) => new Set(fs.map((f) => `${runKey(f.entry)}|${f.reason}`));
+const beforeFlags = nowFlagKeys(before.creation.flagged);
+const newFlags = now.creation.flagged.filter((f) => !beforeFlags.has(`${runKey(f.entry)}|${f.reason}`))
+  .sort((a, b) => refOrder(a.entry, b.entry) || cmp(a.reason, b.reason) || cmp(a.record.id, b.record.id));
+const addressHeld = now.creation.held.filter((h) => isAddressEntry(h.entry))
+  .sort((a, b) => refOrder(a.entry, b.entry) || cmp(a.reason, b.reason));
+const addressHeldEntries = new Set(addressHeld.map((h) => runKey(h.entry)));
+// Holds of other entries the plain run makes and the comparison run did not (the in-run guard reading the new records).
+const beforeHeldKeys = new Set(before.creation.held.map((h) => `${runKey(h.entry)}|${h.reason}`));
+const otherNewlyHeld = now.creation.held.filter((h) => !isAddressEntry(h.entry) && !beforeHeldKeys.has(`${runKey(h.entry)}|${h.reason}`))
+  .sort((a, b) => refOrder(a.entry, b.entry) || cmp(a.reason, b.reason));
+
+/** What the plain run does with an entry: the id it writes, the reasons it holds it, or the record it matches. */
+const nowCreatedBy = new Map(now.creation.created.map((c) => [runKey(c.entry), c]));
+const nowHeldBy = new Map<string, ActaHoldRow[]>();
+for (const h of now.creation.held) nowHeldBy.set(runKey(h.entry), [...(nowHeldBy.get(runKey(h.entry)) ?? []), h]);
+const nowMatchedBy = new Map(now.acta.result.matches.map((m) => [runKey(m.entry), m]));
+/** The plain run's entries are the join's, as corrected (correctedEntry) and re-pointed (citedAt). */
+const outcome = (e: ActaEntry): string => {
+  const k = runKey(e);
+  const c = nowCreatedBy.get(k);
+  if (c !== undefined) return `created ${code(c.record.id)}`;
+  const hs = nowHeldBy.get(k);
+  if (hs !== undefined) return `held: ${[...new Set(hs.map((h) => h.reason))].join(', ')}`;
+  const m = nowMatchedBy.get(k);
+  if (m !== undefined) return `matched ${code(m.documentId)}`;
+  return 'not reached';
+};
+const corrected = (e: ActaEntry) => correctedEntry(e);
+/** A hold of the in-run guard's possible-identity rule (create.ts IN_RUN_DATE_NOTE). */
+const isInRunDateHold = (h: ActaHoldRow) => h.reason === 'possible-identity' && h.note.startsWith(IN_RUN_DATE_NOTE);
+/** The title the creator gives an entry's record (toActaDocument), by which a held candidate is traced to its entry. */
+const recordTitle = (e: ActaEntry) => (e.series === 'ASS' ? e.description.trim() || (e as AssEntry).opening.trim() : actaTitle(e));
+const heldByDateTitle = new Map<string, ActaEntry[]>();
+for (const h of now.creation.held) {
+  const k = `${h.entry.date}|${recordTitle(h.entry)}`;
+  if (!(heldByDateTitle.get(k) ?? []).some((e) => runKey(e) === runKey(h.entry))) heldByDateTitle.set(k, [...(heldByDateTitle.get(k) ?? []), h.entry]);
+}
+/** Whether a held candidate (held, not minted) is an entry of the address categories or ACTA_CREATE_AS; throws where it traces to no held entry, or to entries that disagree. */
+const heldIsAddress = (c: ActaCandidate): boolean => {
+  const es = heldByDateTitle.get(`${c.date}|${c.title}`) ?? [];
+  if (!es.length) throw new Error(`the held candidate ${c.id} (${c.date}, ${c.title}) traces to no held entry of the run`);
+  const kinds = new Set(es.map(isAddressEntry));
+  if (kinds.size > 1) throw new Error(`the held candidate ${c.id} (${c.date}) traces to entries of and outside the address categories`);
+  return es.some(isAddressEntry);
+};
+/** An in-run hold by its candidates: other address entries only, held entries of another category among them, or a pinned record of the run among them. */
+const inRunKind = (h: ActaHoldRow): 'address' | 'other-held' | 'pinned' =>
+  h.candidates.some((c) => !heldCandidate(c, now.finalIds)) ? 'pinned' : h.candidates.every(heldIsAddress) ? 'address' : 'other-held';
+
+p('# The *Acta*\'s homilies, sermons and allocutions, measured before they are applied');
+p();
+p(`Generated by \`tools/acta-addresses-report.ts\` from the index fixtures, the pins (\`${ACTA_PINS_PATH}\`) and the shelf records of the committed \`data/documents/\` (the *Acta*-born records set aside: the harvest builds them afresh). It measures what creating the index's ${ADDRESS_LIST.map((c) => `*${c}*`).join(', ')}, and the ${Object.keys(ACTA_CREATE_AS).length} *Hortationes* entries ACTA_CREATE_AS names, would do (homilies and addresses spec §5.3), for the owner's rulings of §5.6. ${reproducedBy === 'comparison' ? 'Nothing here is committed to `data/`.' : 'The owner ruled (spec §5.7) and the harvest applied the rulings; the report reads the same before and after that harvest but for §0, a *new* record being defined against the comparison run, not against the pins.'}`);
+p();
+p(`The **plain run** is the next harvest: the join (which runs no class rule for ${CATS}, so their entries reach the creator unmatched unless an ACTA_MATCH_OVERRIDES row joins them), the pin transfer, the creator and the collision and ordinal passes. The **comparison run** is the harvest as it stood before the spec: the join skips ${CATS} as not harvested (\`noCreateOnly\`) and the creator holds the ACTA_CREATE_AS entries (\`withoutAddresses\`, note *${ADDRESSES_OFF_NOTE}*). A **new** record is one the plain run creates and the comparison run does not; the ids are the ones the harvest would write, after the collision and ordinal passes. ${HELD_NOT_MINTED[0]!.toUpperCase()}${HELD_NOT_MINTED.slice(1)}.`);
+p();
+
+p('## 0. The committed data is reproduced');
+p();
+p(`- *Acta*-born records in the committed \`data/documents/\`: ${bornIds.length}. Created by the comparison run: ${beforeIds.length}; by the plain run: ${nowIds.length}.`);
+p(reproducedBy === 'comparison'
+  ? '- **Reproduced by the comparison run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest stands as before the spec (the generator throws where neither run reproduces them).'
+  : '- **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned. Every id the comparison run creates is committed, and the committed ids it does not create are exactly the plain run\'s new records (the generator throws where neither run reproduces them, or where either of these fails).');
+p(`- Shelf records read: ${now.docs.length}. Pins: ${pins.length}.`);
+p();
+
+p('## 1. Totals');
+p();
+const freshMinted = fresh.filter((c) => c.record.idStatus === 'minted').length;
+const freshProvisional = fresh.length - freshMinted;
+p(`- Created by the plain run: ${now.creation.created.length} — ${recreated.length} re-created (created by both runs), **${fresh.length} new** (${freshMinted} minted, ${freshProvisional} provisional). Of the new, ${fresh.length - freshNotAddress.length} are entries of ${CATS} or ACTA_CREATE_AS, ${freshNotAddress.length} other entries.`);
+p(`- Records the comparison run creates and the plain run does not: ${lostCreated.length}.${lostCreated.length ? ` (${lostCreated.map((c) => `${citeRef(c.entry)} ${code(c.record.id)}: ${outcome(c.entry)}`).join('; ')})` : ''}`);
+p(`- Held by the plain run: ${now.creation.held.length} rows on ${new Set(now.creation.held.map((h) => runKey(h.entry))).size} entries; of these, ${addressHeld.length} rows on ${addressHeldEntries.size} entries of ${CATS} or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: ${otherNewlyHeld.length}. Held by the comparison run: ${before.creation.held.length} rows.`);
+p(`- Flags on pinned records: ${now.creation.flagged.length} by the plain run (${now.creation.flagged.filter(isReviewFirstFlag).length} §4.1, ${now.creation.flagged.filter((f) => !isReviewFirstFlag(f)).length} §4.2 of the ungated report's split), ${before.creation.flagged.length} by the comparison run; new flags: ${newFlags.length} (§1.4).`);
+const createAsCreated = now.creation.created.filter((c) => createAsRow(c.entry) !== undefined);
+p(`- ACTA_CREATE_AS rows: ${Object.keys(ACTA_CREATE_AS).length}; created by the plain run: ${createAsCreated.length} (§10).`);
+p();
+p('### 1.1 New records per pope and category');
+p();
+const popes = [...new Set(fresh.map((c) => c.record.issuerId))].sort(byPope);
+const freshCats = [...new Set(fresh.map((c) => catId(c.entry)))].sort();
+p(`| Pope | ${freshCats.map(md).join(' | ')} | Minted | Provisional | New records |`);
+p(`|---|${freshCats.map(() => '---:').join('|')}|---:|---:|---:|`);
+let tableTotal = 0;
+for (const pope of popes) {
+  const of = fresh.filter((c) => c.record.issuerId === pope);
+  tableTotal += of.length;
+  p(`| ${code(pope)} | ${freshCats.map((k) => of.filter((c) => catId(c.entry) === k).length).join(' | ')} | ${of.filter((c) => c.record.idStatus === 'minted').length} | ${of.filter((c) => c.record.idStatus !== 'minted').length} | ${of.length} |`);
+}
+p(`| **Total** | ${freshCats.map((k) => fresh.filter((c) => catId(c.entry) === k).length).join(' | ')} | ${freshMinted} | ${freshProvisional} | ${fresh.length} |`);
+if (tableTotal !== fresh.length) throw new Error(`the per-pope table totals ${tableTotal}, not the ${fresh.length} new records`);
+p();
+p(`The per-pope rows total ${tableTotal}, the new count (the generator throws where they differ).`);
+p();
+p(`### 1.2 Every entry of ${CATS}, by outcome`);
+p();
+p('Every row reconciles: matched + new + re-created + held = index entries (the generator throws on a row that does not).');
+p();
+p('| Category | Pope | Index entries | Matched | New | Re-created | Held |');
+p('|---|---|---:|---:|---:|---:|---:|');
+{
+  const matched = new Set(now.acta.result.matches.map((m) => lineKey(m.entry)));
+  const heldLines = new Set(now.creation.held.map((h) => lineKey(h.entry)));
+  const row = (es: ActaEntry[], label: string) => {
+    const set = new Set(es.map(lineKey));
+    if (set.size !== es.length) throw new Error(`two index entries of ${label} share a volume and a printed line`);
+    const created = now.creation.created.filter((c) => set.has(lineKey(c.entry)));
+    const r = {
+      entries: es.length, matched: es.filter((e) => matched.has(lineKey(e))).length, fresh: created.filter(isNew).length,
+      recreated: created.filter((c) => !isNew(c)).length, held: es.filter((e) => heldLines.has(lineKey(e))).length,
+    };
+    if (r.matched + r.fresh + r.recreated + r.held !== r.entries) {
+      throw new Error(`${label} does not reconcile: ${r.matched} + ${r.fresh} + ${r.recreated} + ${r.held} != ${r.entries}`);
+    }
+    return `${r.entries} | ${r.matched} | ${r.fresh} | ${r.recreated} | ${r.held}`;
+  };
+  for (const cat of ADDRESS_LIST) {
+    const es = now.acta.entries.filter((e) => catId(e) === cat);
+    for (const pope of [...new Set(es.map((e) => e.pope))].sort()) p(`| ${cat} | ${md(pope)} | ${row(es.filter((e) => e.pope === pope), `${cat}, ${pope}`)} |`);
+    p(`| **${cat}** | **all** | ${row(es, cat)} |`);
+  }
+}
+p();
+p('### 1.3 Held entries and flags by reason');
+p();
+p(`*Address entries* are the plain run's holds of ${CATS} and ACTA_CREATE_AS; an entry can be held under more than one reason.`);
+p();
+{
+  const nowBy = count(now.creation.held, (h) => h.reason);
+  const beforeBy = count(before.creation.held, (h) => h.reason);
+  const addrBy = count(addressHeld, (h) => h.reason);
+  p('| Reason | Plain run | Comparison run | Address entries (plain run) |');
+  p('|---|---:|---:|---:|');
+  for (const r of [...new Set([...nowBy.keys(), ...beforeBy.keys()])].sort()) p(`| ${r} | ${nowBy.get(r) ?? 0} | ${beforeBy.get(r) ?? 0} | ${addrBy.get(r) ?? 0} |`);
+  p(`| **Total** | ${now.creation.held.length} | ${before.creation.held.length} | ${addressHeld.length} |`);
+  p();
+  const fl = (fs: ActaFlag[], first: boolean) => count(fs.filter((f) => isReviewFirstFlag(f) === first), (f) => f.reason);
+  const n1 = fl(now.creation.flagged, true), n2 = fl(now.creation.flagged, false), b1 = fl(before.creation.flagged, true), b2 = fl(before.creation.flagged, false);
+  p('| Flag reason | Plain §4.1 | Plain §4.2 | Comparison §4.1 | Comparison §4.2 |');
+  p('|---|---:|---:|---:|---:|');
+  for (const r of [...new Set([...now.creation.flagged, ...before.creation.flagged].map((f) => f.reason))].sort()) {
+    p(`| ${r} | ${n1.get(r) ?? 0} | ${n2.get(r) ?? 0} | ${b1.get(r) ?? 0} | ${b2.get(r) ?? 0} |`);
+  }
+  p();
+}
+p(`### 1.4 New flags (${newFlags.length})`);
+p();
+if (newFlags.length) {
+  const byGenre = count(newFlags, (f) => `${genreOf(f.record)}\u0000${isReviewFirstFlag(f) ? '§4.1' : '§4.2'}`);
+  p('By the flagged record\'s genre:');
+  p();
+  p('| Genre | Split | New flags |');
+  p('|---|---|---:|');
+  for (const k of [...byGenre.keys()].sort((a, b) => (byGenre.get(b)! - byGenre.get(a)!) || cmp(a, b))) {
+    const [g, sp] = k.split('\u0000') as [string, string];
+    p(`| ${md(g)} | ${sp} | ${byGenre.get(k)} |`);
+  }
+  p();
+  p('| Reference | Id | Check | Split | Candidates | Note |');
+  p('|---|---|---|---|---|---|');
+  for (const f of newFlags) p(`| ${citeRef(f.entry)} | ${code(f.record.id)} | ${f.reason} | ${isReviewFirstFlag(f) ? '§4.1' : '§4.2'} | ${cands(now, f.candidates)} | ${md(f.note)} |`);
+} else p('None: every flag of the plain run is raised by the comparison run too.');
+p();
+{
+  const minted = fresh.filter((c) => c.record.idStatus === 'minted');
+  p(`### 1.5 New minted records (${minted.length})`);
+  p();
+  p(`Ruling 1 gives an AAS entry of ${CATS} a provisional id; a minted new record is an ASS entry, whose incipit is the scanner's (assIncipit), or an AAS one an ACTA_ADDRESS_INCIPITS row names.`);
+  p();
+  p('| Reference | Id | Category | Index line |');
+  p('|---|---|---|---|');
+  for (const c of minted) p(`| ${citeRef(c.entry)} | ${code(c.record.id)} | ${md(catId(c.entry))} | ${line(c.entry)} |`);
+  p();
+}
+if (otherNewlyHeld.length) {
+  p(`### 1.6 Holds of other entries the comparison run did not make (${otherNewlyHeld.length})`);
+  p();
+  p('| Reference | Category | Reason | Candidates | Note |');
+  p('|---|---|---|---|---|');
+  for (const h of otherNewlyHeld) p(`| ${citeRef(h.entry)} | ${md(catId(h.entry))} | ${h.reason} | ${cands(now, h.candidates)} | ${md(h.note)} |`);
+  p();
+}
+
+{
+  // §1.7 -- what rule A releases: the plain run against the same run with the possible-identity rules as before the rule.
+  const keysOf = (r: Run) => new Set(r.creation.created.map((c) => runKey(c.entry)));
+  const withA = keysOf(now), withoutA = keysOf(noRuleA);
+  const released = now.creation.created.filter((c) => !withoutA.has(runKey(c.entry))).sort((a, b) => refOrder(a.entry, b.entry));
+  const lost = noRuleA.creation.created.filter((c) => !withA.has(runKey(c.entry))).sort((a, b) => refOrder(a.entry, b.entry));
+  const releasedOther = released.filter((c) => !isAddressEntry(c.entry));
+  const heldBy = new Map<string, ActaHoldRow[]>();
+  for (const h of noRuleA.creation.held) heldBy.set(runKey(h.entry), [...(heldBy.get(runKey(h.entry)) ?? []), h]);
+  const flagKeys = (r: Run) => new Set(r.creation.flagged.map((f) => `${runKey(f.entry)}|${f.reason}`));
+  const flagsWithA = flagKeys(now);
+  const unflagged = noRuleA.creation.flagged.filter((f) => !flagsWithA.has(`${runKey(f.entry)}|${f.reason}`));
+  p(`### 1.7 What rule A releases (${released.length})`);
+  p();
+  p(`The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; \`withoutRuleA\`, for this measure only). Entries the rule releases: ${released.length}, of which ${released.length - releasedOther.length} of ${CATS} or ACTA_CREATE_AS and **${releasedOther.length} of other categories**. Entries the run without the rule creates and the plain run does not: ${lost.length}. Flags the rule removes from pinned records: ${unflagged.length}.`);
+  p();
+  if (releasedOther.length) {
+    p('The released entries of other categories, with the holds the run without the rule made:');
+    p();
+    p('| Reference | Category | Id | Index line | Held without rule A | Candidates |');
+    p('|---|---|---|---|---|---|');
+    for (const c of releasedOther) {
+      const hs = heldBy.get(runKey(c.entry)) ?? [];
+      p(`| ${citeRef(c.entry)} | ${md(catId(c.entry))} | ${code(c.record.id)} | ${line(c.entry)} | ${[...new Set(hs.map((h) => h.reason))].join(', ') || '—'} | ${hs.map((h) => cands(noRuleA, h.candidates)).join('; ') || '—'} |`);
+    }
+    p();
+  }
+}
+
+p('## 2. Held, by reason');
+p();
+p(`The plain run's ${addressHeld.length} holds of ${CATS} and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.`);
+p();
+/** A candidate's genre and shelf, looked up in the plain run's records. */
+const shelfOf = (c: ActaCandidate): string => {
+  const d = now.byCandidateKey.get(candidateKey(c));
+  if (d === undefined) return HELD_NOT_MINTED_MARK;
+  const s = d.source?.shelf ?? '(none)';
+  return isActaShelf(s) ? `${s.split('/')[0]} (Acta-born)` : s;
+};
+const candGenre = (c: ActaCandidate) => genreOf(c);
+const pi = addressHeld.filter((h) => h.reason === 'possible-identity');
+{
+  const byGS = count(pi.flatMap((h) => [...new Set(h.candidates.map((c) => `${candGenre(c)}\u0000${shelfOf(c)}`))]), (x) => x);
+  p(`### 2.1 *possible-identity* (${pi.length}), by candidate genre and shelf`);
+  p();
+  p('A hold with several candidates counts once under each distinct genre and shelf among them.');
+  p();
+  p('| Candidate genre | Candidate shelf | Holds |');
+  p('|---|---|---:|');
+  for (const k of [...byGS.keys()].sort((a, b) => (byGS.get(b)! - byGS.get(a)!) || cmp(a, b))) {
+    const [g, s] = k.split('\u0000') as [string, string];
+    p(`| ${md(g)} | ${md(s)} | ${byGS.get(k)} |`);
+  }
+  p();
+  const inRun = pi.filter(isInRunDateHold);
+  const byKind = count(inRun, inRunKind);
+  const otherHeld = inRun.filter((h) => inRunKind(h) === 'other-held');
+  p(`By guard: ${pi.length - inRun.length} by the shelf guard (a same-date shelf record of the pope, of the entry's genre by rule A); ${inRun.length} by the in-run guard (another entry of the run on the date, one of the two printing no incipit; by rule A, spec §5.7, never two entries of ${CATS}, nor one of them and a record of another genre). Of the in-run holds, by their candidates: ${byKind.get('address') ?? 0} against other held entries of ${CATS} or ACTA_CREATE_AS only; ${byKind.get('other-held') ?? 0} against held entries of other categories among them (every candidate *held, not minted*, one at least outside the address categories); ${byKind.get('pinned') ?? 0} against a pinned *Acta*-born record of the run among them (which is kept and flagged, §1.4).`);
+  p();
+  if (otherHeld.length) {
+    p('The in-run holds against held entries of other categories:');
+    p();
+    p('| Reference | Date | Category | Index line | Candidates |');
+    p('|---|---|---|---|---|');
+    for (const h of otherHeld) p(`| ${citeRef(h.entry)} | ${h.entry.date} | ${md(catId(h.entry))} | ${line(h.entry)} | ${cands(now, h.candidates)} |`);
+    p();
+  }
+  p('Up to 5 examples per candidate genre, by reference:');
+  p();
+  p('| Candidate genre | Reference | Date | Category | Index line | Candidates |');
+  p('|---|---|---|---|---|---|');
+  const genres = [...new Set(pi.flatMap((h) => h.candidates.map(candGenre)))].sort();
+  for (const g of genres) {
+    for (const h of pi.filter((x) => x.candidates.some((c) => candGenre(c) === g)).slice(0, 5)) {
+      p(`| ${md(g)} | ${citeRef(h.entry)} | ${h.entry.date} | ${md(catId(h.entry))} | ${line(h.entry)} | ${cands(now, h.candidates)} |`);
+    }
+  }
+  p();
+}
+p('### 2.2 The other reasons');
+p();
+{
+  const rest = addressHeld.filter((h) => h.reason !== 'possible-identity');
+  const byR = count(rest, (h) => h.reason);
+  for (const r of [...byR.keys()].sort()) {
+    const rows = rest.filter((h) => h.reason === r);
+    p(`#### ${r} (${rows.length})`);
+    p();
+    if (r === 'page-shared') { p('Listed by group in §7.'); p(); continue; }
+    p('| Reference | Date | Category | Index line | Candidates | Note |');
+    p('|---|---|---|---|---|---|');
+    for (const h of rows) p(`| ${citeRef(h.entry)} | ${h.entry.date} | ${md(catId(h.entry))} | ${line(h.entry)} | ${cands(now, h.candidates)} | ${md(h.note)} |`);
+    p();
+  }
+}
+
+p('## 3. Heads to sort (ruling 1)');
+p();
+const headed = now.acta.entries.filter((e) => ADDRESS_CATEGORIES.has(catId(e)) && e.incipit !== null);
+const heads = new Map<string, ActaEntry[]>();
+for (const e of headed) heads.set(e.incipit!, [...(heads.get(e.incipit!) ?? []), e]);
+const headOrder = [...heads.keys()].sort((a, b) => (heads.get(b)!.length - heads.get(a)!.length) || cmp(a, b));
+p(`Every distinct head the parser reads as an incipit (\`entry.incipit\`) under ${CATS}: **${heads.size} heads on ${headed.length} entries**, by count, then head. By ruling 1 none is an incipit until a curated ACTA_ADDRESS_INCIPITS row names it one: the owner sorts them into true incipits (the opening words of the text) and the rest (occasions, addressees, journeys). One index line each, the first by reference.`);
+p();
+p('| Head | Entries | References | Index line |');
+p('|---|---:|---|---|');
+for (const h of headOrder) {
+  const es = [...heads.get(h)!].sort(refOrder);
+  p(`| *${md(h)}* | ${es.length} | ${es.map(citeRef).join('; ')} | ${line(es[0]!)} |`);
+}
+p();
+
+p('## 4. Entries that may be no address, homily or sermon (ruling 2)');
+p();
+const KINDS: { kind: string; words: string[] }[] = [
+  { kind: 'consistory', words: ['Consistorium', 'Provisio Ecclesiarum', 'Pallii', 'Camerariatus'] },
+  { kind: 'press', words: ['Colloquium', 'diurnariis'] },
+  { kind: 'excerpt', words: ['Ex allocutione'] },
+  { kind: 'undelivered', words: ['paraverat', 'habendam'] },
+];
+const addressEntries = now.acta.entries.filter((e) => ADDRESS_CATEGORIES.has(catId(e))).sort(refOrder);
+p(`A report filter, not a rule: an entry of ${CATS} is listed under a kind where its head or its description contains one of the kind's words, case ignored. A listed entry may well be an address; an unlisted one may not be. The owner rules kind by kind (create, or hold with a curated reason); the *plain run* column says what the creator would do today.`);
+p();
+for (const k of KINDS) {
+  const re = new RegExp(k.words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
+  const es = addressEntries.filter((e) => re.test(`${e.incipit ?? ''} ${e.description}`));
+  p(`### ${k.kind} (${es.length}): ${k.words.map((w) => `\`${w}\``).join(', ')}`);
+  p();
+  if (!es.length) { p('None.'); p(); continue; }
+  p('| Reference | Date | Pope | Category | Index line | Plain run |');
+  p('|---|---|---|---|---|---|');
+  for (const e of es) p(`| ${citeRef(e)} | ${corrected(e).date} | ${md(e.pope)} | ${catId(e)} | ${line(e)} | ${outcome(corrected(e))} |`);
+  p();
+}
+
+p('## 5. Ordinals (ruling 3)');
+p();
+{
+  const freshRecords = new Set(fresh.map((c) => c.record));
+  const stems = new Map<string, DocumentRecord[]>();
+  for (const d of now.merged.filter((x) => x.idStatus === 'provisional')) {
+    const s = bareProvisionalId(d.id);
+    stems.set(s, [...(stems.get(s) ?? []), d]);
+  }
+  const withNew = [...stems.entries()].filter(([, g]) => g.some((d) => freshRecords.has(d)) && g.length > 1)
+    .sort((a, b) => (b[1].length - a[1].length) || cmp(a[0], b[0]));
+  const addrReached = [...now.creation.created.map((c) => c.entry), ...now.creation.held.map((h) => h.entry)]
+    .filter((e, i, a) => isAddressEntry(e) && a.findIndex((x) => runKey(x) === runKey(e)) === i);
+  const days = new Map<string, ActaEntry[]>();
+  for (const e of addrReached) days.set(`${e.pope}|${e.date}`, [...(days.get(`${e.pope}|${e.date}`) ?? []), e]);
+  const multi = [...days.values()].filter((g) => g.length > 1);
+  const inMulti = multi.flat();
+  const heldInRun = inMulti.filter((e) => (nowHeldBy.get(runKey(e)) ?? []).some(isInRunDateHold)).length;
+  const createdInMulti = inMulti.filter((e) => nowCreatedBy.has(runKey(e))).length;
+  const allCreated = multi.filter((g) => g.every((e) => nowCreatedBy.has(runKey(e)))).length;
+  const noneCreated = multi.filter((g) => g.every((e) => !nowCreatedBy.has(runKey(e)))).length;
+  p(`Same-day groups of ${CATS} and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): ${multi.length} groups, ${inMulti.length} entries, the largest of ${Math.max(0, ...multi.map((g) => g.length))}. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, ${createdInMulti} are created and ${inMulti.length - createdInMulti} held (${heldInRun} of them \`possible-identity\` by the in-run guard). Of the groups, ${allCreated} are created whole, ${noneCreated} held whole, and ${multi.length - allCreated - noneCreated} created in part. Page-ordered ordinals number the members of a stem that are created.`);
+  p();
+  p(`Provisional stems (genre and date) with more than one record and at least one new: ${withNew.length}. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts \`actaOrder\`):`);
+  p();
+  p('| Stem | Records | Id | Reference | Title |');
+  p('|---|---:|---|---|---|');
+  for (const [s, g] of withNew.slice(0, 20)) {
+    const ord = (d: DocumentRecord) => (d.id === s ? 0 : Number(d.id.slice(s.length + 1)));
+    const members = [...g].sort((a, b) => ord(a) - ord(b));
+    for (const [i, d] of members.entries()) {
+      p(`| ${i === 0 ? code(s) : ''} | ${i === 0 ? g.length : ''} | ${code(d.id)}${freshRecords.has(d) ? '' : ' (existing)'} | ${d.acta ? citeRef(d.acta) : '—'} | ${md(d.title)} |`);
+    }
+  }
+  p();
+  // Pushed stems: an existing record (a shelf record, or one both runs create) whose id differs between the runs.
+  const existingIds = (r: Run) => {
+    const m = new Map<string, string>();
+    for (const [d, id] of r.committedId) m.set(`shelf|${id}`, d.id);
+    for (const c of r.creation.created) m.set(`acta|${runKey(c.entry)}`, c.record.id);
+    return m;
+  };
+  const b = existingIds(before), n = existingIds(now);
+  const pushed = [...b.entries()].filter(([k, id]) => n.has(k) && n.get(k) !== id).sort((x, y) => cmp(x[1], y[1]));
+  p(`### 5.1 Existing records whose id the new records move (${pushed.length})`);
+  p();
+  p('An existing record is a shelf record or one both runs create; it is pushed where its id after the collision and ordinal passes differs between the runs. Expected none: *Acta*-born records sort first in a page-ordered stem, and an existing stem\'s members are older *Acta*-born or shelf records. A non-empty table is a finding.');
+  p();
+  if (pushed.length) {
+    p('| Comparison run | Plain run | Record |');
+    p('|---|---|---|');
+    for (const [k, id] of pushed) p(`| ${code(id)} | ${code(n.get(k)!)} | ${md(k.split('|').slice(1).join('|'))} |`);
+  } else p('None.');
+  p();
+}
+
+{
+  // §5.2 -- the cross-volume case rule A lets through: one pope, one date, one category, created in more than one volume or part.
+  const vol = (e: ActaEntry) => `${e.series} ${e.volume}${e.part ? `-${e.part}` : ''}`;
+  const groups = new Map<string, ActaCreated[]>();
+  for (const c of now.creation.created.filter((x) => isAddressEntry(x.entry))) {
+    const k = `${c.record.issuerId}|${c.record.date}|${catId(c.entry)}`;
+    groups.set(k, [...(groups.get(k) ?? []), c]);
+  }
+  const across = [...groups.values()].filter((g) => new Set(g.map((c) => vol(c.entry))).size > 1)
+    .map((g) => [...g].sort((a, b) => refOrder(a.entry, b.entry)))
+    .sort((a, b) => refOrder(a[0]!.entry, b[0]!.entry));
+  p(`### 5.2 One pope, date and category created in more than one volume or part (${across.length} groups, ${across.reduce((n, g) => n + g.length, 0)} records)`);
+  p();
+  p('Rule A holds no two address entries of one date against each other where they begin on different pages, and pages of different volumes are different pages: an act a later volume prints again under the same date and heading is created twice unless an ACTA_REPRINTS row names it. Every such group of the plain run, each member with its index line:');
+  p();
+  if (across.length) {
+    p('| Pope | Date | Category | Reference | Id | Index line |');
+    p('|---|---|---|---|---|---|');
+    for (const g of across) {
+      for (const [i, c] of g.entries()) {
+        p(`| ${i === 0 ? code(c.record.issuerId) : ''} | ${i === 0 ? c.record.date : ''} | ${i === 0 ? md(catId(c.entry)) : ''} | ${citeRef(c.entry)} | ${code(c.record.id)} | ${line(c.entry)} |`);
+      }
+    }
+  } else p('None.');
+  p();
+}
+
+p('## 6. Candidate joins (ruling 5)');
+p();
+{
+  const isSeries = (d: DocumentRecord | undefined) => d?.series?.id === 'world-day-for-consecrated-life';
+  const joinable = (c: ActaCandidate) => {
+    const d = now.byCandidateKey.get(candidateKey(c));
+    return d !== undefined && !isActaShelf(d.source?.shelf) && (d.genre === 'homily' || d.genre === 'discourse-address' || isSeries(d));
+  };
+  const rows = addressHeld.filter((h) => h.candidates.some(joinable));
+  p(`Each hold of ${CATS} or ACTA_CREATE_AS whose candidate is a shelf record of the genre \`homily\` or \`discourse-address\`, or a member of the \`world-day-for-consecrated-life\` series: ${rows.length} rows on ${new Set(rows.map((h) => runKey(h.entry))).size} entries. The evidence an ACTA_MATCH_OVERRIDES row would quote: the override key, the index line, and the candidate's date, genre, shelf and title. A row already in ACTA_MATCH_OVERRIDES is marked.`);
+  p();
+  p('| Override key | Reference | Date | Index line | Reason | Candidate | Candidate date | Genre | Shelf | Candidate title |');
+  p('|---|---|---|---|---|---|---|---|---|---|');
+  for (const h of rows) {
+    for (const c of h.candidates.filter(joinable)) {
+      const d = now.byCandidateKey.get(candidateKey(c))!;
+      const key = overrideKey(h.entry);
+      p(`| ${code(key)}${key in ACTA_MATCH_OVERRIDES ? ' (row exists)' : ''} | ${citeRef(h.entry)} | ${h.entry.date} | ${line(h.entry)} | ${h.reason} | ${code(finalId(now, c))} | ${d.date} | ${genreOf(d)}${isSeries(d) ? ` (series ${d.series!.year})` : ''} | ${md(d.source?.shelf ?? '—')} | ${md(d.title)} |`);
+    }
+  }
+  p();
+}
+
+p('## 7. Page-shared groups');
+p();
+{
+  const shared = now.creation.held.filter((h) => h.reason === 'page-shared');
+  const groups = [...new Set(shared.map((h) => pageKey(h.entry)))];
+  const entriesAt = new Map<string, ActaEntry[]>();
+  const seen = new Set<string>();
+  const add = (e: ActaEntry) => {
+    const k = runKey(e);
+    if (seen.has(k) || !groups.includes(pageKey(e))) return;
+    seen.add(k);
+    entriesAt.set(pageKey(e), [...(entriesAt.get(pageKey(e)) ?? []), e]);
+  };
+  for (const m of now.acta.result.matches) add(m.entry);
+  for (const c of now.creation.created) add(c.entry);
+  for (const h of now.creation.held) add(h.entry);
+  const sortedGroups = groups.sort((a, b) => refOrder(entriesAt.get(a)![0]!, entriesAt.get(b)![0]!));
+  const beforeShared = new Set(before.creation.held.filter((h) => h.reason === 'page-shared').map((h) => runKey(h.entry)));
+  p(`Every page the plain run holds \`page-shared\` (${sortedGroups.length} pages, ${shared.length} holds), with every entry of the run that cites it and what the run does with it. One page opens one act (rule 25) unless an ACTA_SHARED_PAGES row quotes the page: the owner rules each, a curated row where both acts are real, or a hold. *Held before* marks an entry the comparison run held \`page-shared\` too.`);
+  p();
+  p('| Page | Reference | Date | Category | Index line | Plain run |');
+  p('|---|---|---|---|---|---|');
+  for (const g of sortedGroups) {
+    for (const [i, e] of [...entriesAt.get(g)!].sort(refOrder).entries()) {
+      p(`| ${i === 0 ? code(g) : ''} | ${citeRef(e)} | ${e.date} | ${md(catId(e))} | ${line(e)} | ${outcome(e)}${beforeShared.has(runKey(e)) ? ' (held before)' : ''} |`);
+    }
+  }
+  p();
+}
+
+p('## 8. Sibling headings (ruling 4)');
+p();
+{
+  const addr = now.acta.entries.filter((e) => CORE.includes(catId(e))).map(corrected);
+  const onDatePage = new Set(addr.map((e) => `${e.pope}|${e.date}|${e.series}|${e.volume}|${e.part ?? ''}|${e.page}`));
+  const onDate = new Set(addr.map((e) => `${e.pope}|${e.date}`));
+  const counterpart = (e: ActaEntry): 'page' | 'date' | 'none' =>
+    onDatePage.has(`${e.pope}|${e.date}|${e.series}|${e.volume}|${e.part ?? ''}|${e.page}`) ? 'page' : onDate.has(`${e.pope}|${e.date}`) ? 'date' : 'none';
+  const ruledIn = SIBLINGS.filter((h) => ADDRESS_CATEGORIES.has(h));
+  const measured = SIBLINGS.filter((h) => !ADDRESS_CATEGORIES.has(h));
+  p(`${ruledIn.length ? `Created by the owner's ruling D (spec §5.7), and counted among ${CATS} in the sections above: ${ruledIn.map((h) => `*${h}*`).join(', ')}. ` : ''}${measured.length ? `Measured, not created: ${measured.map((h) => `*${h}*`).join(', ')}, a follow-up. ` : ''}For each heading, its entries per pope and year, and how many share pope, date and page with an entry of ${CORE.map((c) => `*${c}*`).join(', ')} (the same act listed twice), and how many share only pope and date.`);
+  p();
+  p('| Heading | Pope | Year | Entries | Same date and page | Same date only | No counterpart |');
+  p('|---|---|---|---:|---:|---:|---:|');
+  const itinera: ActaEntry[] = [];
+  for (const h of SIBLINGS) {
+    const es = now.acta.entries.filter((e) => catId(e) === h).map(corrected);
+    if (h === 'Itinera Apostolica') itinera.push(...es);
+    const keys = [...new Set(es.map((e) => `${e.pope}\u0000${e.year}`))].sort((a, b) => {
+      const [pa, ya] = a.split('\u0000'); const [pb, yb] = b.split('\u0000');
+      return Number(ya) - Number(yb) || cmp(pa!, pb!);
+    });
+    for (const k of keys) {
+      const [pope, year] = k.split('\u0000') as [string, string];
+      const g = es.filter((e) => e.pope === pope && String(e.year) === year);
+      p(`| ${md(h)} | ${md(pope)} | ${year} | ${g.length} | ${g.filter((e) => counterpart(e) === 'page').length} | ${g.filter((e) => counterpart(e) === 'date').length} | ${g.filter((e) => counterpart(e) === 'none').length} |`);
+    }
+    p(`| **${md(h)}** | **all** | | ${es.length} | ${es.filter((e) => counterpart(e) === 'page').length} | ${es.filter((e) => counterpart(e) === 'date').length} | ${es.filter((e) => counterpart(e) === 'none').length} |`);
+  }
+  p();
+  /**
+   * The pages a *Sollemnes canonizationes* line prints (ruling D: the homily at the homily's page): the parser
+   * reads the line's last number. `homily page` where a `Homilia` page follows another (`Proclamatio 211
+   * Homilia 212`), `shared page` where the two are one (`Proclamatio 290 II. Homilia 290`), `Proclamatio
+   * only` where no `Homilia` is printed, and `one page for the rite` where the line prints neither word.
+   */
+  const pagesPrinted = (e: ActaEntry): string => {
+    // A homily the index gives no page of its own, curated at its page (ACTA_CURATED_ENTRIES).
+    if (e.pageSource === 'curated') return 'homily page (curated entry)';
+    const raw = e.raw.replace(/\s+/g, ' ');
+    const at = raw.search(/Homilia/);
+    if (at < 0) return /Proclamatio/.test(raw) ? 'Proclamatio only' : 'one page for the rite';
+    const before = [...raw.slice(0, at).matchAll(/(?:Proclamatio|formula)[^\d]*(\d+)/g)].map((m) => Number(m[1]));
+    return before.length && before[before.length - 1] === e.page ? 'shared page' : 'homily page';
+  };
+  const canon = now.acta.entries.filter((x) => catId(x) === 'Sollemnes canonizationes').map(corrected).sort(refOrder);
+  p('### 8.1 Every entry of *Concilium Vaticanum II (ritus)* and *Sollemnes canonizationes*');
+  p();
+  p('*Pages printed*, for a canonisation line (§8.2): the page the parser reads is the line\'s last number.');
+  p();
+  p('| Heading | Reference | Date | Pope | Index line | Pages printed | Counterpart | Plain run |');
+  p('|---|---|---|---|---|---|---|---|');
+  for (const h of SIBLINGS.slice(0, 2)) {
+    for (const e of now.acta.entries.filter((x) => catId(x) === h).map(corrected).sort(refOrder)) {
+      p(`| ${md(h)} | ${citeRef(e)} | ${e.date} | ${md(e.pope)} | ${line(e)} | ${h === 'Sollemnes canonizationes' ? pagesPrinted(e) : '—'} | ${counterpart(e)} | ${outcome(e)} |`);
+    }
+  }
+  p();
+  {
+    const split = count(canon, pagesPrinted);
+    p(`### 8.2 The pages a canonisation line prints (${canon.length} entries)`);
+    p();
+    // Whether the line itself prints the homily's page; a curated entry takes it from the volume (ACTA_CURATED_ENTRIES).
+    const KINDS: readonly [string, 'line' | 'curated' | 'none'][] = [
+      ['homily page', 'line'], ['homily page (curated entry)', 'curated'], ['shared page', 'line'], ['Proclamatio only', 'none'], ['one page for the rite', 'none'],
+    ];
+    const list = (w: 'line' | 'curated' | 'none') => KINDS.filter(([, x]) => x === w).map(([k]) => `*${k}*`).join(' and ');
+    p(`Ruling D creates the canonisation homily at the homily's page. The line prints that page for ${list('line')}; for ${list('curated')} the page is read from the volume by a curated entry (ACTA_CURATED_ENTRIES), the line printing only the rite's; for ${list('none')} the page the line prints is the proclamation's or the rite's, and the entry is the decree of canonisation, held (the owner's second rulings, spec §5.7).`);
+    p();
+    p('| Pages printed | Entries |');
+    p('|---|---:|');
+    for (const [k] of KINDS) p(`| ${k} | ${split.get(k) ?? 0} |`);
+    if ([...split.keys()].some((k) => !KINDS.some(([x]) => x === k))) throw new Error('a canonisation line of an unlisted kind');
+    // The prose says the kinds without the homily's page are the held decrees: every such entry has an ACTA_HOLDS row.
+    for (const e of canon) {
+      if (KINDS.find(([k]) => k === pagesPrinted(e))![1] === 'none' && ACTA_HOLDS[curationKey(e)] === undefined) throw new Error(`${citeRef(e)}: a canonisation line without the homily's page, and no hold`);
+    }
+    p(`| **Total** | ${canon.length} |`);
+    p();
+    // Every canonisation entry beside a same-date entry of the core categories: one act indexed twice, or two acts.
+    const core = now.acta.entries.filter((x) => CORE.includes(catId(x))).map(corrected);
+    const pairs = canon.flatMap((e) => core.filter((o) => o.pope === e.pope && o.date === e.date).sort(refOrder).map((o) => [e, o] as const));
+    const state = (e: ActaEntry, o: ActaEntry) => {
+      const n = [e, o].filter((x) => nowCreatedBy.has(runKey(x))).length;
+      return n === 2 ? 'created both' : n === 1 ? 'one held' : 'both held';
+    };
+    const states = count(pairs, ([e, o]) => state(e, o));
+    p(`### 8.3 Canonisation entries beside a same-date entry of ${CORE.map((c) => `*${c}*`).join(', ')} (${pairs.length} pairs)`);
+    p();
+    p(`The same homily indexed under two headings, or two acts of the day: only the texts can say, and rule A creates both where they begin on different pages. By outcome: ${['created both', 'one held', 'both held'].map((k) => `${k} ${states.get(k) ?? 0}`).join(', ')}.`);
+    p();
+    if (pairs.length) {
+      p('| Date | Canonisation entry | Index line | Plain run | Other entry | Category | Index line | Plain run | Pair |');
+      p('|---|---|---|---|---|---|---|---|---|');
+      for (const [e, o] of pairs) {
+        p(`| ${e.date} | ${citeRef(e)} | ${line(e)} | ${outcome(e)} | ${citeRef(o)} | ${md(catId(o))} | ${line(o)} | ${outcome(o)} | ${state(e, o)} |`);
+      }
+      p();
+    }
+  }
+  const lone = itinera.filter((e) => e.year >= 1979 && e.year <= 1996 && counterpart(e) === 'none').sort(refOrder);
+  const byYear = count(lone, (e) => String(e.year));
+  p(`### 8.4 *Itinera Apostolica* entries of 1979–1996 with no counterpart (${lone.length})`);
+  p();
+  p(`No entry of ${CORE.map((c) => `*${c}*`).join(', ')} shares the pope and the date: the acts the index lists only under the journeys. By year: ${[...byYear.keys()].sort().map((y) => `${y} ${byYear.get(y)}`).join(', ') || 'none'}.`);
+  p();
+  p('| Year | Reference | Date | Pope | Index line |');
+  p('|---|---|---|---|---|');
+  for (const e of lone) p(`| ${e.year} | ${citeRef(e)} | ${e.date} | ${md(e.pope)} | ${line(e)} |`);
+  p();
+}
+
+p('## 9. A sample of 30 provisional ids');
+p();
+{
+  const prov = fresh.filter((c) => c.record.idStatus === 'provisional').sort((a, b) => cmp(a.record.id, b.record.id));
+  const n = Math.max(1, Math.floor(prov.length / 30));
+  const sample = prov.filter((_, i) => i % n === 0).slice(0, 30);
+  p(`Every ${n}th of the ${prov.length} new provisional records, by id, from the first.`);
+  p();
+  p('| Id | Reference | Index line |');
+  p('|---|---|---|');
+  for (const c of sample) p(`| ${code(c.record.id)} | ${citeRef(c.entry)} | ${line(c.entry)} |`);
+  p();
+}
+
+p('## 10. The Lenten addresses under *Hortationes*');
+p();
+p(`The ACTA_CREATE_AS rows (curation.ts), which create Pius XII's Lenten address to the parish priests of Rome as \`discourse-address\` (owner 2026-12-26), and what the plain run does with each:`);
+p();
+p('| Key | Index line (the row\'s) | Plain run | Candidates | Note |');
+p('|---|---|---|---|---|');
+for (const [key, row] of Object.entries(ACTA_CREATE_AS).sort((a, b) => cmp(a[0], b[0]))) {
+  const e = now.acta.entries.map(corrected).find((x) => x.series !== 'ASS' && curationKey(x) === key);
+  if (e === undefined) throw new Error(`ACTA_CREATE_AS ${key} names no parsed entry`);
+  const hs = nowHeldBy.get(runKey(e)) ?? [];
+  p(`| ${code(key)} | ${code(row.indexLine)} | ${outcome(e)} | ${hs.length ? hs.map((h) => cands(now, h.candidates)).join('; ') : '—'} | ${hs.length ? hs.map((h) => md(h.note)).join('; ') : '—'} |`);
+}
+p();
+{
+  /** The heading line and the lines after it up to the next heading, from the fixture. */
+  const quote = (file: string, heading: RegExp, year: number, page: number) => {
+    const lines = readFileSync(`tools/fixtures/acta/${file}`, 'utf8').split('\n');
+    const at = lines.findIndex((l) => heading.test(l));
+    if (at < 0) throw new Error(`${file}: no line matches ${heading}`);
+    const rows: string[] = [];
+    for (let i = at; i < lines.length && rows.length < 6; i++) {
+      if (i > at && /^\s*[IVXL]+\s+-\s/.test(lines[i]!)) break;
+      if (lines[i]!.trim() !== '') rows.push(`l. ${i + 1}: '${lines[i]!.replace(/\s+/g, ' ').trim()}'`);
+    }
+    const volume = Number(file.split('-')[1]);
+    const onPage = now.acta.entries.filter((e) => e.series === 'AAS' && e.volume === volume && e.page === page);
+    const parsed = onPage.filter((e) => e.pageSource !== 'curated');
+    const curated = onPage.filter((e) => e.pageSource === 'curated');
+    const fate = curated.length ? ` Curated entry (ACTA_CURATED_ENTRIES): ${curated.map((e) => `${catId(e)}: ${line(e)}, ${outcome(e)}`).join('; ')}.`
+      : ' Curated entry (ACTA_CURATED_ENTRIES): none.';
+    return `${file} ${rows.join('; ')}. Entries the parser reads at ${citeRef({ series: 'AAS', volume, year, page })}, of any category: ${parsed.length}${parsed.length ? ` (${parsed.map((e) => `${catId(e)}: ${line(e)}`).join('; ')})` : ''}.${fate}`;
+  };
+  const unread = [
+    { label: `**AAS 37 (1945) 33**, heading \`IUSTRUCTIO PASTORALIS\` (the OCR's *Instructio*), no date on the line`, file: 'aas-37-1945.txt', heading: /IUSTRUCTIO PASTORALIS/, year: 1945, page: 33 },
+    { label: '**AAS 41 (1949) 182**, 23 March, a date and a page but no head', file: 'aas-41-1949.txt', heading: /XII - HORTATIO\s*$/, year: 1949, page: 182 },
+  ];
+  const lines = unread.map((u) => quote(u.file, u.heading, u.year, u.page));
+  const nCurated = unread.filter((u) => `${u.year}:${u.page}` in ACTA_CURATED_ENTRIES).length;
+  const WORDS = ['no', 'one', 'two', 'three', 'four', 'five'];
+  const word = (n: number) => WORDS[n] ?? String(n);
+  const cap = (t: string) => t[0]!.toUpperCase() + t.slice(1);
+  p(`${cap(word(unread.length))} more addresses of the series the parser reads no entry for: ${word(nCurated)} by a curated entry (ACTA_CURATED_ENTRIES, the owner's second rulings, spec §5.7 G), which an ACTA_CREATE_AS row then names (the 1945 one dated from vatican.va, the act printing no date: the owner's ruling of 2026-12-26)${unread.length - nCurated ? `, and ${word(unread.length - nCurated)} with none` : ''}. The fixture lines, quoted, and what the join reads at each:`);
+  p();
+  unread.forEach((u, i) => p(`- ${u.label}: ${lines[i]}`));
+}
+p();
+
+process.stdout.write(out.join('\n'));

@@ -465,6 +465,11 @@ describe('applyIndexSplits', () => {
     expect(r.entries[0]!.incipitCurated).toBeUndefined();
     expect(r.entries[0]!.pageSource).toBeUndefined();
   });
+  it('files the second entry under the heading the row names, when the merged entry ran over into the next heading', () => {
+    const r = parse();
+    applyIndexSplits(r, [{ ...row(key(r)), entry: { ...row(key(r)).entry, category: 'SERMO' } }], 'test');
+    expect([r.entries[0]!.category, r.entries[1]!.category]).toEqual(['EPISTOLAE', 'SERMO']);
+  });
   it('refuses a row whose entry the parser no longer reads, or whose cut and second entry the description no longer carries', () => {
     expect(() => applyIndexSplits(parse(), [row('1917-04-30|EPISTOLAE|Habet hoc virtus|Something else')], 'ACTA_INDEX_SPLITS')).toThrow(/stale index split .* ACTA_INDEX_SPLITS/);
     const r = parse();

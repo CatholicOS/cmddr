@@ -31,7 +31,7 @@
 import { slugify } from '../slug.js';
 import { categoryForHeading, type GenreClass } from './categories.js';
 import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey, overrideKey } from './curation.js';
-import type { Reprint } from './curation.js';
+import type { MatchOverride, Reprint } from './curation.js';
 import { ACTA_POPES } from './popes.js';
 import { asFiled } from './ass-rulings.js';
 import type { ActaEntry } from './index.js';
@@ -96,7 +96,8 @@ export function incipitAgrees(entry: Pick<ActaEntry, 'incipit'> & Partial<Pick<A
 }
 /** The rule an agreeing incipit is recorded under: `incipit` for a printed incipit, `opening` for an ASS opening. */
 const agreementRule = (entry: Pick<ActaEntry, 'incipit'>): ActaMatch['by'] => (entry.incipit !== null ? 'incipit' : 'opening');
-export interface ActaCandidate { id: string; date: string; genre: string | null; characteristics: string[]; title: string; incipit?: string }
+/** `actaRef`: an Acta-born candidate's own reference (create.ts actaRefOf), which tells two records of one id, date and title apart. */
+export interface ActaCandidate { id: string; date: string; genre: string | null; characteristics: string[]; title: string; incipit?: string; actaRef?: string }
 export interface ActaAmbiguity { entry: ActaEntry; candidates: ActaCandidate[] }
 export interface ActaUnmatched {
   entry: ActaEntry;
@@ -266,6 +267,14 @@ export interface MatchOptions {
    * there are no pins.
    */
   successor?: (entry: ActaEntry, issuerId: string) => string | undefined;
+  /** The curated match overrides the join reads (ACTA_MATCH_OVERRIDES by default; a test passes its own). */
+  overrides?: Readonly<Record<string, MatchOverride>>;
+  /**
+   * For comparison only (the reports' runs before the homilies and addresses spec): read a
+   * create-only category (categories.ts `createOnly`) as the not-harvested category it was,
+   * so its entries are skipped as before Task 2 of that spec. Never passed by the harvest.
+   */
+  noCreateOnly?: boolean;
 }
 
 export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], opts: MatchOptions = {}): ActaMatchResult {
@@ -300,7 +309,11 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], 
 
   for (const raw of entries) {
     const category = categoryForHeading(raw.category);
-    if (category === null || category.harvested === 'no' || category.classes.length === 0) {
+    // A create-only category (categories.ts: the homilies, sermons and allocutions) is attempted
+    // though not harvested: a curated override joins its entry, and nothing else does -- the
+    // class rule is not run for it, so the entry reaches the creator as unmatched, with the
+    // same-date records its guards read (controller ruling on Task 2, 2026-12-26).
+    if (category === null || (category.harvested === 'no' && (!category.createOnly || opts.noCreateOnly === true)) || category.classes.length === 0) {
       result.skipped.push(raw);
       continue;
     }
@@ -315,7 +328,7 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], 
     // A curated override (curation.ts) names the document outright, before and without the
     // class rule: it exists precisely where the class rule picked the wrong act. A row
     // whose document is not in `docs` is ignored here and caught by the data tests.
-    const override = ACTA_MATCH_OVERRIDES[overrideKey(entry)];
+    const override = (opts.overrides ?? ACTA_MATCH_OVERRIDES)[overrideKey(entry)];
     // On a re-run over saved records the record that took the entry's pin is the row's subject,
     // ahead of the id the row names: a provisional id the record gave up can be renumbered
     // onto another record of its group.
@@ -326,12 +339,13 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], 
     }
 
     const inClasses = (d: DocumentRecord) => category.classes.some((c) => inClass(d, c));
+    const classRule = category.createOnly !== true;
     // No year printed and no curated correction: nothing to match against, no near-miss.
     if (isUnprintedYear(entry)) { result.unmatched.push({ entry, sameDate: [], nearMisses: [] }); continue; }
     if (isMonthOnly(entry)) {
       const slug = entry.incipit === null ? null : incipitSlug(entry.incipit);
       const monthly = inMonth(issuer, entry.date).filter(inClasses);
-      const byIncipit = slug === null || slug === '' ? []
+      const byIncipit = !classRule || slug === null || slug === '' ? []
         : monthly.filter((d) => d.incipit !== undefined && incipitSlug(d.incipit) === slug);
       if (byIncipit.length === 1) {
         result.matches.push({ entry, documentId: byIncipit[0]!.id, by: 'incipit-month' });
@@ -345,7 +359,7 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], 
       continue;
     }
     const sameDate = on(issuer, entry.date);
-    let candidates = sameDate.filter(inClasses);
+    let candidates = classRule ? sameDate.filter(inClasses) : [];
     let by: ActaMatch['by'] = 'unique';
 
     if (candidates.length > 1 && (entry.incipit !== null || entry.opening !== undefined)) {

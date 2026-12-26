@@ -778,6 +778,74 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + 'index OCR sets the month as `i apr.`, which the parser reads as the incipit, and the entry takes August from the line before '
       + 'it; the shelf record is `mag:pius-xi/post-datam-1923`, dated 1923-04-20.',
   },
+  // PR #80 (CodeRabbit, round 5): addresses whose dittos inherit a year or a month from the entry before a
+  // dated index line the parser drops -- an OCR year (`1.957`) or a line whose text the OCR lost -- each read
+  // against the volume's own dating note.
+  '1957:67': {
+    printed: '1956-12-19',
+    date: '1957-01-19',
+    indexLine: '» » 19 Ad Excmum Virum Selwyn Lloyd, C. B. E., T. D., Q. C, M. / P., Ministrum ab Exteris Negotiis Magnae Britanniae . . 67',
+    evidence: "The volume's dating note to the address reads '* Die 19 Ianuarii mensis a. 1957.' (AAS 49 (1957) 67, PDF page 67 of "
+      + "AAS-49-1957-ocr.pdf, read with pypdf on 2026-12-26) -- 19 January 1957. The index line before the entry, `1.957 Ian. 16 Docentibus atque alumnis Universitatis studiorum Ibero-Ame- / ricanae in Mexico 65` (aas-49-1957.txt l. 474), prints the year as `1.957`, which the parser does not read as a year: the line is dropped (reported, §3) and the dittos after it inherit the year 1956 (and, on the next line, December) from *Docentibus Sodalitatum pro Schola Catholica in Bavaria* (31 December 1956). CodeRabbit, PR #80.",
+  },
+  '1957:129': {
+    printed: '1956-02-24',
+    date: '1957-02-24',
+    indexLine: '» Febr. 24 Summus Pontifex, coram praeclaris medicis, chirurgis atque / studiosis, quaesitis respondit de catholica doctrina quoad / '
+      + 'änaesthesiam, a Societate Italica de anaesthesiologia pro\u00ad / positis 129',
+    evidence: "The volume's dating note to the address reads '* Habita die 24 Februarii mensis, a. 1957.' (AAS 49 (1957) 129, PDF page 129 of "
+      + "AAS-49-1957-ocr.pdf, read with pypdf on 2026-12-26) -- 24 February 1957. The index line before the entry, `1.957 Ian. 16 Docentibus atque alumnis Universitatis studiorum Ibero-Ame- / ricanae in Mexico 65` (aas-49-1957.txt l. 474), prints the year as `1.957`, which the parser does not read as a year: the line is dropped (reported, §3) and the dittos after it inherit the year 1956 (and, on the next line, December) from *Docentibus Sodalitatum pro Schola Catholica in Bavaria* (31 December 1956). "
+      + "CodeRabbit, PR #80.",
+  },
+  '1986:302': {
+    printed: '1985-10-17',
+    date: '1985-11-17',
+    indexLine: '» » 17 Ob decretos Pio a S. Aloisio, M. Teresiae a Iesu et Rebeccae / 302',
+    evidence: "The volume's dating note to the homily reads '* Die 17 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 302, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 17 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:335': {
+    printed: '1985-10-07',
+    date: '1985-11-07',
+    indexLine: '» » 7 Ad Exc.mum virum Eldon Pattyson Black, Canadae apud Se- / 335',
+    evidence: "The volume's dating note to the address reads '* Die 7 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 335, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 7 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:342': {
+    printed: '1985-10-09',
+    date: '1985-11-09',
+    indexLine: '» » 9 Ad eos qui plenario coetui Pont. Commissionis «Iustitia et / 342',
+    evidence: "The volume's dating note to the address reads '* Die 9 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 342, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 9 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:346': {
+    printed: '1985-10-09',
+    date: '1985-11-09',
+    indexLine: '» Ad sodales Societatis Iesu qui Universitates et alia academica / 346',
+    evidence: "The volume's dating note to the address reads '* Die 9 m. Novembris a. 1980. (the OCR's `1980` for 1985)' (AAS 78 (1986), the act opening at p. 346, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 9 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:362': {
+    printed: '1985-10-16',
+    date: '1985-11-16',
+    indexLine: '» » 16 Ad Exc.mum virum Gundisalvum Puente Ojea, apud Sedem / 362',
+    evidence: "The volume's dating note to the address reads '* Die 16 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 362, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 16 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:423': {
+    printed: '1985-10-22',
+    date: '1985-11-22',
+    indexLine: '» 22 Ad eos qui conventui de re oeconomica in mundo huius temporis / 423',
+    evidence: "The volume's dating note to the address reads '* Die 22 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 423, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 22 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  '1986:426': {
+    printed: '1985-10-24',
+    date: '1985-11-24',
+    indexLine: '» » 24 Ineunte secundo extraordinario coetu Synodi episcoporum, / viginti post annos quam Concilium Vaticanum II est con- / 426',
+    evidence: "The volume's dating note to the address reads '* Die 24 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 426, AAS-78-1986-ocr.pdf, "
+      + "read with pypdf on 2026-12-26) -- 24 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
 };
 
 export interface MatchOverride {
@@ -1033,6 +1101,84 @@ export const ACTA_MATCH_OVERRIDES: Readonly<Record<string, MatchOverride>> = {
       + "fede' (`mag:paulus-vi/credo-del-popolo-di-dio-1968`, 1968-06-30, …/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html). "
       + 'The other motu proprio of the day, *Romanae dioecesis* (…/hf_p-vi_motu-proprio_19680630_romanae-dioecesis.html), is a different act.',
   },
+  // The owner's ruling E of 2026-12-26 (homilies and addresses spec §5.7): thirteen entries of the address
+  // categories joined to the shelf record the addresses report (§6) names beside them. The join runs no
+  // class rule for those categories, so each reached the creator unmatched and was held against the
+  // record. Three allocutions of the ASS, each read in the store, and Francis's homily of the World Day
+  // for Consecrated Life on ten dates -- not 2023, whose entry is a message (NUNTII, AAS 115 (2023) 199),
+  // and not the other addresses of 2 February 2018 and 2019. Declined by the same ruling, no row: the
+  // message of 1998 (AAS 90 (1998) 786) and ASS 2 (1867) 261 against *Non semel* (1848).
+  'ASS:1:193': {
+    documentId: 'mag:pius-ix/multiplices-inter-1865',
+    indexLine: "SANCTISSIMI DOMINI NOSTRI / PII / DIVINA PROVIDENTIA / PAPAE IX. / ALLOCVTIO / HABITA IN CONSISTORIO SECRETO / DIE XXV SEPTEMBRIS MDCCCLXV. / VENERABILES FRATRES / « Multiplices inter machinationes artesque, quibus Christiani / nominis hostes adoriri Ecclesiam Dei",
+    evidence: "ASS 1 (1865) 193, ass-01-1865.txt (the store text, read 2026-12-26; the curated reading ASS:1:193): l. 2 the running head 'EX ACTIS COMTOBIALIBE' (the OCR's reading of CONSISTORIALIBUS), ll. 6-10 'SANCTISSIMI DOMINI NOSTRI / PII / DIVINA PROVIDENTIA / PAPAE IX.', l. 12 'ALLOCVTIO', l. 14 'HABITA IN CONSISTORIO SECRETO', l. 17 'DIE XXV SEPTEMBRIS MDCCCLXV.', l. 21 the addressees 'VENERABILES FRATRES', ll. 22-23 the act's first words '« Multiplices inter machinationes artesque, quibus Christiani / nominis hostes adoriri Ecclesiam Dei' -- the allocution of the secret consistory of 25 September 1865 on the Masonic sects. "
+      + "WHAT AGREES: the pope, the day, the class and the incipit -- `mag:pius-ix/multiplices-inter-1865` is Pius IX's allocution (discourse-address) of 1865-09-25, incipit 'Multiplices inter' (…/pius-ix/it/documents/allocutio-multiplices-inter-25-septembris-1865.html), and the page opens with those words, addressed to the cardinals ('Venerabiles Fratres') in consistory. "
+      + "Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held (class-mismatch) beside this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'ASS:10:577': {
+    documentId: 'mag:leo-xiii/ubi-primum-1878',
+    indexLine: 'SANCTISSIMI DOMINI NOSTRI / LEONIS / DIVINA PROVIDENTIA / PAPAE XIII. / ALLOCUTIO / HABITA IN CONSISTORIO SECRETO DIE XXVIII MARTII 1878«',
+    evidence: "ASS 10 (1877) 577, ass-10-1877.txt (the store text, read 2026-12-26): l. 1 the page number '877' (the OCR's 8 for 5), ll. 2-6 'SANCTISSIMI DOMINI NOSTRI / LEONIS / DIVINA PROVIDENTIA / PAPAE XIII.', l. 8 'ALLOCUTIO', l. 10 'HABITA IN CONSISTORIO SECRETO DIE XXVIII MARTII 1878«', l. 14 the addressees 'Venerabiles Fratres,', ll. 16-17 the act's first words 'Ubi primum superiori mense, Vobis suffragia ferentibus, / ad suscipienda Ecclesiae universae gubernacula' -- Leo XIII's first consistorial allocution, 28 March 1878 (the volume is titled 1877 and runs into 1878). "
+      + "WHAT AGREES: the pope, the day, the class and the incipit -- `mag:leo-xiii/ubi-primum-1878` is Leo XIII's discourse-address of 1878-03-28 on the speeches shelf, incipit 'Ubi primum' (…/leo-xiii/it/speeches/documents/hf_l-xiii_speeches_18780328_ubi-primum.html), and the page opens with those words to the cardinals in consistory. "
+      + "Why a row: as ASS:1:193, the entry reached the creator unmatched and was held (class-mismatch) beside this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'ASS:32:321': {
+    documentId: 'mag:leo-xiii/auspicandae-celebritatis-sacrae-1899',
+    indexLine: 'ALLOCUTIO Sanctissimi Domini Nostri Leonis Papae XIII habita in Consistorio / diei 14 Decembris 1899.',
+    evidence: "ASS 32 (1899) 321, ass-32-1899.txt (the store text, read 2026-12-26): l. 1 the running head 'EX ACTIS CONSISTORIALIBUS', ll. 6-7 'ALLOCUTIO Sanctissimi Domini Nostri Leonis Papae XIII habita in Consistorio / diei 14 Decembris 1899.', l. 9 the addressees 'Venerabiles Fratres', ll. 10-11 the act's first words 'Auspicandae celebritatis sacrae, quam mense Maio per apo- / stolicas Litteras indixeramus, iam prope sumus in limine.' -- the allocution of the consistory of 14 December 1899 before the opening of the Holy Year. "
+      + "WHAT AGREES: the pope, the day, the class and the incipit -- `mag:leo-xiii/auspicandae-celebritatis-sacrae-1899` is Leo XIII's discourse-address of 1899-12-14 on the speeches shelf, incipit 'Auspicandae celebritatis sacrae' (…/leo-xiii/la/speeches/documents/hf_l-xiii_speeches_18991214_auspicandae.html), and the page opens with those three words to the cardinals in consistory. "
+      + "Why a row: as ASS:1:193, the entry reached the creator unmatched and was held (class-mismatch) beside this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:106:72': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2014',
+    indexLine: "» Febr. 2 In Die Vitae Consecratae Dicato . . . . . . . . . . . . 72",
+    evidence: "AAS 106 (2014) 72, aas-indice-2014.txt l. 222 under l. 209 'VII – HOMILIAE': the homily of the 18th World Day for Consecrated Life, 2014-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2014` is vatican.va's homily of that day (messages/consecrated_life, 2014-02-02, 'XVIII Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20140202_omelia-vita-consacrata.html), member 2014 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:107:152': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2015',
+    indexLine: "» Febr. 2 Occasione Diei Vitae Consecratae . . . . . . . . . 152",
+    evidence: "AAS 107 (2015) 152, aas-indice-2015.txt l. 340 under l. 320 'VIII – HOMILIAE': the homily of the 19th World Day for Consecrated Life, 2015-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2015` is vatican.va's homily of that day (messages/consecrated_life, 2015-02-02, 'XIX Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20150202_omelia-vita-consacrata.html), member 2015 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:108:113': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2016',
+    indexLine: "» Febr. 2 Occasione Diei Vitae Consecratae Dicati . . . . . . . . . 113",
+    evidence: "AAS 108 (2016) 113, aas-indice-2016.txt l. 336 under l. 312 'X – HOMILIAE': the homily of the 20th World Day for Consecrated Life, 2016-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2016` is vatican.va's homily of that day (messages/consecrated_life, 2016-02-02, 'XX Giornata Mondiale della Vita Consacrata - Giubileo Straordinario della Misericordia: Giubileo della Vita Consacrata e Chiusura dell’Anno della Vita Consacrata', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20160202_omelia-vita-consacrata.html), member 2016 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:109:125': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2017',
+    indexLine: "2 Feb. » In Praesentatione Domini et XXI Die Vitae Consacratae di - / cato. . . . . . . . . . . . . . . . . . . . . . 125",
+    evidence: "AAS 109 (2017) 125, aas-indice-2017.txt ll. 313-314 under l. 297 'VIII – HOMILIAE': the homily of the 21st World Day for Consecrated Life, 2017-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2017` is vatican.va's homily of that day (messages/consecrated_life, 2017-02-02, 'XXI Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20170202_omelia-vita-consacrata.html), member 2017 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:110:205': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2018',
+    indexLine: "2 Feb. » In Sancta Missa celebrata in Festo Praesentationis Domini et / XXII Die Mundiali Vitae Consecratae dicato . . . . . 205",
+    evidence: "AAS 110 (2018) 205, aas-indice-2018.txt ll. 340-341 under l. 316 'X – HOMILIAE': the homily of the 22nd World Day for Consecrated Life, 2018-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2018` is vatican.va's homily of that day (messages/consecrated_life, 2018-02-02, 'XXII Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20180202_omelia-vita-consacrata.html), member 2018 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)). The index's other entry of 2 February 2018, under ALLOCUTIONES, is another act and is not joined: 'Ad participes Sessionis « De consideranda violentia in nomine religionis commissa »' (AAS 110 (2018) 241, aas-indice-2018.txt ll. 439-440).",
+  },
+  'AAS:111:279': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2019',
+    indexLine: "2 Feb. » In Missa occasione XXIII Diei Mundialis Vitae Consecratae 279",
+    evidence: "AAS 111 (2019) 279, aas-indice-2019.txt l. 488 under l. 470 'XII – HOMILIAE': the homily of the 23rd World Day for Consecrated Life, 2019-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2019` is vatican.va's homily of that day (messages/consecrated_life, 2019-02-02, 'XXIII Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20190202_omelia-vita-consacrata.html), member 2019 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)). The index's other entries of 2 February 2019, under ALLOCUTIONES, are other acts and are not joined: 'Ad Coetum Legatorum Consilii Nationalis Principatus Monoecensis' (AAS 111 (2019) 286, aas-indice-2019.txt ll. 586-587) and 'Ad Sodales Consilii Directionis Motus Italici pro Vita' (AAS 111 (2019) 289, l. 588).",
+  },
+  'AAS:112:144': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2020',
+    indexLine: "1 Feb. » Occasione celebrationis in festo Praesentationis Domini et / XXIV Diei Mundialis Vitae Consecratae . . . . . . . 144",
+    evidence: "AAS 112 (2020) 144, aas-indice-2020.txt ll. 314-315 under l. 299 'XII – HOMILIAE': the homily of the 24th World Day for Consecrated Life, 2020-02-01. The record `mag:franciscus-i/world-day-for-consecrated-life-2020` is vatican.va's homily of that day (messages/consecrated_life, 2020-02-01, 'XXIV Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20200201_omelia-vitaconsacrata.html), member 2020 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:113:193': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2021',
+    indexLine: "2 Feb. » Occasione celebrationis in festo Praesentationis Domini et / XXV Diei Mundialis Vitae Consecratae . . . . . . . 193",
+    evidence: "AAS 113 (2021) 193, aas-indice-2021.txt ll. 333-334 under l. 318 'VIII – HOMILIAE': the homily of the 25th World Day for Consecrated Life, 2021-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2021` is vatican.va's homily of that day (messages/consecrated_life, 2021-02-02, 'XXV Giornata Mondiale della Vita Consacrata - Festa della presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/papa-francesco_20210202_omelia-vitaconsacrata.html), member 2021 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:114:227': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2022',
+    indexLine: "2 Feb. » In festo Praesentationis Domini et XXVI Die Mundiali Vitae / Consecratae . . . . . . . . . . . . . . . . . . 227",
+    evidence: "AAS 114 (2022) 227, aas-indice-2022.txt ll. 365-366 under l. 352 'IX – HOMILIAE': the homily of the 26th World Day for Consecrated Life, 2022-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2022` is vatican.va's homily of that day (messages/consecrated_life, 2022-02-02, 'XXVI Giornata Mondiale della Vita Consacrata - Festa della presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/20220202_omelia-vitaconsacrata.html), member 2022 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
+  'AAS:116:207': {
+    documentId: 'mag:franciscus-i/world-day-for-consecrated-life-2024',
+    indexLine: "2 Feb. » In festo Praesentationis Domini et in XXVIII Die Mundiali / Vitae Consecratae . . . . . . . . . . . . . . . . 207",
+    evidence: "AAS 116 (2024) 207, aas-indice-2024.txt ll. 376-377 under l. 363 'XIII – HOMILIAE': the homily of the 28th World Day for Consecrated Life, 2024-02-02. The record `mag:franciscus-i/world-day-for-consecrated-life-2024` is vatican.va's homily of that day (messages/consecrated_life, 2024-02-02, 'XXVIII Giornata Mondiale della Vita Consacrata - Festa della Presentazione del Signore', https://www.vatican.va/content/francesco/it/messages/consecrated_life/documents/20240202_omelia-vita-consacrata.html), member 2024 of the `world-day-for-consecrated-life` series. WHAT AGREES: the pope, the day, the class (a homily, under HOMILIAE) and the occasion. Why a row: the join runs no class rule for the address categories, so the entry reached the creator unmatched and was held as possible identity against this record (addresses report §6). Joined (owner, 2026-12-26 (spec §5.7 E)).",
+  },
 };
 
 /** The override key of an entry: the index's own reference, series, volume and first page. */
@@ -1050,6 +1196,11 @@ export interface ActaHold {
  * Entries the owner has decided are not to be created regardless of the rules (spec §5).
  * Empty until needed: the discussion #30 acts and the Tarragona letters (#31) are held by
  * the duplicate guard and the ambiguity rule, not by a row here.
+ *
+ * A hold never applies to a curated entry (ACTA_CURATED_ENTRIES): the curated row is the ruling,
+ * and create.ts skips the holds for it. To withhold a curated entry, remove its row. A hold at a
+ * curated key therefore holds only the parsed line beside it (1920:585), and the join throws
+ * where there is none (join.ts, applyCuratedEntries).
  */
 export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
   // Phase 2b-ii-a: the vernacular text of an encyclical the volume prints beside the
@@ -1176,6 +1327,149 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
       + "~/development/sources/AAS/txt/aas-10-1918.txt reads the same line, 'Acta, vol. X, n. 12. - 5-12-918. 35 538 Index documentorum'). "
       + 'The parser read it as an Epistula dated 1918-05-12 at p. 35.',
   },
+  // The owner's ruling C of 2026-12-26 (homilies and addresses spec §5.7), as corrected by the second
+  // rulings: of the 22 entries the addresses report (§4) lists as consistory acts or press conferences,
+  // 12 are held, each by its own row -- the three acts of the 1920 consistory the filter lists, the seven
+  // in-flight press conferences of 2008-2012 and two question-and-answer dialogues -- and 10 are released
+  // as addresses. A fourth act of that consistory, the Optio at 588, is held by ruling A of the final review.
+  '1920:585': {
+    indexLine: "1920 Dec. 16 Consistorium secretum. 585",
+    reason: "AAS 12 (1920) 585, aas-12-1920.txt l. 378: the line names the secret consistory of 16 December 1920 itself, whose acts open at p. 585 -- the volume (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26) prints there 'Consistorium secretum, cuius Acta ex ordine referuntur: / I. - CAMERARIATUS SACRI S. R. E. CARDINALIUM COLLEGII', then on the same page 'II. - ALLOCUTIO SS. D. N. BENEDICTI PP. XV / Cum multa hoc tempore'. The line is the consistory, not an address: the allocution it opens with is created from its own curated entry (ACTA_CURATED_ENTRIES '1920:585', the index's l. 380 'Allocutio'). The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings; the line reworded by ruling A of the final review))."
+  },
+  // The owner's ruling A of 2026-12-26 (final review): the option for the suburbicarian see of
+  // Frascati, which the parser read under the Allocutio heading, is a consistory act like the
+  // provision and the pallium. The word filter of §4 did not list it.
+  '1920:588': {
+    indexLine: "Optio ad Ecclesiam suburbicariam Tusculanam . . 588",
+    reason: "AAS 12 (1920) 588, aas-12-1920.txt l. 381: the option of Cardinal Cagliero for the suburbicarian church of Frascati in the consistory of 16 December 1920. The parser reads the line under the index's l. 380 'Allocutio', but the volume (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26) prints it as the consistory's third act, after the allocution: 'III. - OPTIO AD TUSCULANAM ECCLESIAM / Postea Emus et Rmus D. Ioannes, tituli Sancti Bernardi ad Thermas, S. R. E. Presbyter Cardinalis Cagliero, optavit ecclesiam suburbicariam Tusculanam.' An act of the consistory, as the provision (589) and the pallium (593) are, not an address. Held, not created (owner, 2026-12-26 (ruling A of the final review))."
+  },
+  '1920:589': {
+    indexLine: "Provisio ecclesiarum 589",
+    reason: "AAS 12 (1920) 589, aas-12-1920.txt l. 382: the provision of churches made in the consistory of 16 December 1920. An act of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  // The controller's ruling of 2026-12-26 (CodeRabbit, PR #80, r5060335962): a fused entry the fused-entry
+  // guard cannot see, the pageless line before it dropped by the parser.
+  '1976:179': {
+    indexLine: "2 In festo Praesentationis Domini, cum cerei Summo Pontifici ad inter populos paci dicato 179",
+    reason: "AAS 68 (1976) 179, aas-68-1976.txt ll. 362-364 under 'XIII - HOMILIAE': the index's two columns are interleaved. "
+      + "l. 362 '1976 Ian. 1 In Basilica Vaticana, die per totum orbem terrarum fovendae' (the World Day of Peace, 1 January, "
+      + "printing no page, which the parser drops), l. 363 '2 In festo Praesentationis Domini, cum cerei Summo Pontifici ad inter "
+      + "populos paci dicato 179', l. 364 '» Febr. antiquum morem traditi sunt 201': the 1 January homily runs on as '[fovendae] "
+      + "paci dicato 179', and the Presentation homily (2 February) as 'In festo Praesentationis Domini, cum cerei Summo Pontifici "
+      + "ad antiquum morem traditi sunt 201' (the 201 entry is held month-only). Read as one entry, the record would carry the "
+      + "date 1976-01-02, which is neither act's, and the head of the one with the page of the other. Held, not created, until a "
+      + "curated split repairs both (CodeRabbit, PR #80, r5060335962; the controller's ruling, 2026-12-26; owner follow-up).",
+  },
+  '1920:593': {
+    indexLine: "Sacri Pallii expostulatio et concessio 593",
+    reason: "AAS 12 (1920) 593, aas-12-1920.txt l. 383: the petition for the sacred pallium and its grant in the consistory of 16 December 1920. An act of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '2008:718': {
+    indexLine: "» » 12 Dialogus cum diurnariis habitus in aereo itinere ex urbe / Roma in urbem Lutetiam Parisiorum ...... 718",
+    reason: "AAS 100 (2008) 718, aas-indice-2008.txt ll. 450-451 under l. 381 'VIII – ALLOCUTIONES': the dialogue with journalists on the flight from Rome to Paris. An in-flight press conference, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '2009:297': {
+    indexLine: "» » 17 Colloquium cum diurnariis dum iter aereum Roma in / urbem Yaundensem suscipitur ......... 297",
+    reason: "AAS 101 (2009) 297, aas-indice-2009.txt ll. 432-433 under l. 404 'XI – ALLOCUTIONES': the conversation with journalists on the flight from Rome to Yaoundé. An in-flight press conference, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '2010:397': {
+    indexLine: "» » 10 Colloquium Summi Pontificis cum quibusdam presbyteris / dum celebratur Vigilia intercessionis occasione conven- / tus internationalis Presbyterorum Sacerdotali exeunte / Iubilaeo.................. 397",
+    reason: "AAS 102 (2010) 397, aas-indice-2010.txt ll. 396-399 under l. 341 'X – ALLOCUTIONES': the Pope's question-and-answer dialogue (`colloquium`) with priests at the vigil closing the Year for Priests, the priests asking and the Pope answering. A question-and-answer dialogue, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '2010:625': {
+    indexLine: "» » 16 Itinere perdurante aerio in Regnum Unitum, Summi Pon- / tificis colloquium cum diurnariis ........ 625",
+    reason: "AAS 102 (2010) 625, aas-indice-2010.txt ll. 407-408 under l. 341 'X – ALLOCUTIONES': the conversation with journalists on the flight to the United Kingdom. An in-flight press conference, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '2011:470': {
+    indexLine: "» Iun. 4 Colloquium cum diurnariis in aerio itinere in Croatiam . . 470",
+    reason: "AAS 103 (2011) 470, aas-indice-2011.txt l. 359 under l. 316 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Croatia. An in-flight press conference, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '2011:659': {
+    indexLine: "» » 22 Iter apostolicum in Germaniam - Colloquium Summi Pon- / tificis cum diurnariis, itinere perdurante aerio in / Germaniam ................ 659",
+    reason: "AAS 103 (2011) 659, aas-indice-2011.txt ll. 386-388 under l. 316 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Germany. An in-flight press conference, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '2012:338': {
+    indexLine: "» Mart. 23 Iter apostolicum in Mexicum et Cubam. Colloquium Beatissi - / mi Patris cum diurnariis dum iter aërium suscipit . . . 338",
+    reason: "AAS 104 (2012) 338, aas-indice-2012.txt ll. 329-330 under l. 305 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Mexico and Cuba. An in-flight press conference, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '2012:808': {
+    indexLine: "» » 14 Iter apostolicum in Libanum: Colloquium Beatissimi Patris / cum diurnariis dum iter aërium suscipit . . . . . . . 808",
+    reason: "AAS 104 (2012) 808, aas-indice-2012.txt ll. 354-355 under l. 305 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Lebanon. An in-flight press conference, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '2014:362': {
+    indexLine: "» » 31 Colloquium Beatissimi Patris Francisci cum aliquibus Belgicis / iuvenibus . . . . . . . . . . . . . . . . . . . 362",
+    reason: "AAS 106 (2014) 362, aas-indice-2014.txt ll. 320-321 under l. 291 'VIII – ALLOCUTIONES': the question-and-answer dialogue (`colloquium`) of Pope Francis with young people from Belgium. A question-and-answer dialogue, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  // The owner's second rulings of 2026-12-26 (homilies and addresses spec §5.7, canonisations): a
+  // *Sollemnes canonizationes* line that prints only the rite's page, or only *Proclamatio*, is the decree
+  // (act) of canonisation, not the homily, and is held for a later phase that cross-matches the decrees
+  // with *Notitiae*. No decree is minted now: the genre of a papal decree of canonisation is not in
+  // genres.json. The lines that print a Homilia page stay created as homilies (16 rows: 13 + 3 of
+  // the addresses report §8.2).
+  '1940:169': {
+    indexLine: "1940 Maii 2 Sanctarum Mariae a S. Euphrasia Pelletier et Gem- mae Galgani, Vv 169",
+    reason: "AAS 32 (1940) 169, aas-32-1940.txt ll. 340-341 under l. 339 'VII - SOLLEMNIA CANONIZATIONUM': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1940-05-02, not the homily. The homily of the day is the *Homiliae* entry at AAS 32 (1940) 171 (owner). Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1947:281': {
+    indexLine: "» Iulii 6 Beati Michaelis Garicoïts, Confessoris, et beatae Elisabethae Bichier des Ages, Virginis, in Vaticana Basilica peracta. Proclamatio . 281",
+    reason: "AAS 39 (1947) 281, aas-39-1947.txt ll. 212-213 under l. 204 'IX - SOLLEMNES CANONIZATIONIS': the line prints only *Proclamatio* and its page, no Homilia page, so it is the decree (act) of canonisation of 1947-07-06, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1950:369': {
+    indexLine: "» Maii 7 Beati Antonii Mariae Claret, Archiepiscopi, Proclamatio . . 369",
+    reason: "AAS 42 (1950) 369, aas-42-1950.txt ll. 367-368 under l. 362 'IX - SOLLEMNES CANONIZATIONES': the line prints only *Proclamatio* and its page, no Homilia page, so it is the decree (act) of canonisation of 1950-05-07, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1950:579': {
+    indexLine: "» » 24 Beatae Mariae Goretti, V. M., Proclamatio .... 579",
+    reason: "AAS 42 (1950) 579, aas-42-1950.txt ll. 380-381 under l. 362 'IX - SOLLEMNES CANONIZATIONES': the line prints only *Proclamatio* and its page, no Homilia page, so it is the decree (act) of canonisation of 1950-06-24, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1954:306': {
+    indexLine: "1954 Maii 29 Beati Pii Papae X, in platea S. Petri ad valvas Basilicae Va­ ticanae peracta 306",
+    reason: "AAS 46 (1954) 306, aas-46-1954.txt ll. 267-268 under l. 265 'VI - IN SOLLEMNIBUS CANONIZATIONIBUS': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1954-05-29, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1954:357': {
+    indexLine: "» Iunii 12 Beatorum Petri Aloisii Chanel, Martyris, Gasparis Del Bufalo, Iosephi Pignatelli, Dominici Savio, Confessorum, et Beatae Mariae Crucifixae Di Rosa, Virginis, in platea S. Petri ad valvas Basilicae Vaticanae peracta 357",
+    reason: "AAS 46 (1954) 357, aas-46-1954.txt ll. 269-272 under l. 265 'VI - IN SOLLEMNIBUS CANONIZATIONIBUS': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1954-06-12, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1960:497': {
+    indexLine: "1960 Iun. 12 Beati Ioannis de Ribera, Confessoris, in Basilica Vaticana, in festo SSmae Trinitatis, peracta . . 497",
+    reason: "AAS 52 (1960) 497, aas-52-1960.txt ll. 26-27 under l. 25 'III - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1960-06-12, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1961:289': {
+    indexLine: "1961 Maii 11 Beatae Mariae Bertillae Boscardin, Virginis, ex Instituto Soro­ rum Magistrarum a S. Dorothea Filiarum Sacrorum Cor­ dium, in Basilica Vaticana, in festo Ascensionis D. N. I. Ch., peracta 289",
+    reason: "AAS 53 (1961) 289, aas-53-1961.txt ll. 75-78 under l. 72 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1961-05-11, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1964:901': {
+    indexLine: "1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium, die xvin mensis Octobris a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati­ cana peracta ...... .... 901",
+    reason: "AAS 56 (1964) 901, aas-56-1964.txt ll. 111-114 under l. 110 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1964-10-18, not the homily. The store text (~/development/sources/AAS/txt/aas-56-1964.txt, read 2026-12-26) prints at p. 901 'IN SOLLEMNI CANONIZATIONE' and the postulation 'Ad postulationem instanter, instantius, instantissime factam', at p. 902 the formula 'Ad honorem Sanctae et individuae Trinitatis' … 'Sanctos esse decernimus', and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,' -- the homily, which the index gives no page of its own; it is created at p. 903 from the curated entry ACTA_CURATED_ENTRIES '1964:903' (owner, 2026-12-26). Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1967:1017': {
+    indexLine: "1967 Oct. 29 Beati Benildi, ex Instituto Fratrum Scholarum Christianarum, in Patriarchali Basilica Vaticana, in festo Domini nostri Iesu Christi Regis, peracta 1017",
+    reason: "AAS 59 (1967) 1017, aas-59-1967.txt ll. 66-68 under l. 64 'SOLLEMNIS CANONIZATIO': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1967-10-29, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1970:81': {
+    indexLine: "1970 Ian. 25 Beatae Mariae a Solitudine Torres Acosta, virginis, funda­ tricis Instituti Servarum Infirmis Ministrantium, die XXV mensis ianuarii a. MCMLXX, dominica tertia per annum, in Basilica Vaticana peracta 81",
+    reason: "AAS 62 (1970) 81, aas-62-1970.txt ll. 37-40 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-01-25, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1970:385': {
+    indexLine: "» Maii 3 Beati Leonardi Murialdi, Confessoris, conditoris Piae So­ cietatis Taurinensis a S. Ioseph, die III mensis maii a. MCMLXX, dominica sexta Paschae, in Basilica Vaticana peracta 385",
+    reason: "AAS 62 (1970) 385, aas-62-1970.txt ll. 41-44 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-05-03, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1970:394': {
+    indexLine: "» » 10 Beatae Mariae Victoriae Teresiae Couderc, virginis, funda­ tricis Societatis Dominae Nostrae a Recessu Cenaculi, die x mensis maii a. MCMLXX, dominica septima Paschae, in Basilica Vaticana peracta 394",
+    reason: "AAS 62 (1970) 394, aas-62-1970.txt ll. 45-48 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-05-10, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1970:481': {
+    indexLine: "» » 31 Beati Ioannis de Avila, Presbyteris Confessoris, die xxxi mensis maii a. MCMLXX, dominica secunda post Pente­ costem in Basilica Vaticana peracta 481",
+    reason: "AAS 62 (1970) 481, aas-62-1970.txt ll. 49-51 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-05-31, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1970:488': {
+    indexLine: "» Iun. 21 Beati Nicolai Tavelié et sociorum martyrum ex ordine Fra­ trum Minorum, die xxi mensis iunii a. MCMLXX, domi­ nica quinta post Pentecosten, in Basilica Vaticana pe­ racta 488",
+    reason: "AAS 62 (1970) 488, aas-62-1970.txt ll. 52-55 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-06-21, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1970:745': {
+    indexLine: "» Oct. 25 Beatorum Quadraginta Martyrum Angliae et Cambriae, die XXV mensis octobris a. MCMLXX, in Basilica Vaticana peracta 745",
+    reason: "AAS 62 (1970) 745, aas-62-1970.txt ll. 56-58 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-10-25, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
 };
 
 export interface PageCorrection {
@@ -1273,7 +1567,8 @@ export interface IndexSplit {
   /** The text of the merged entry's description at which the second entry begins (cut off, with what follows). */
   at: string;
   /** The second entry, as its index lines print it and its own text dates and pages it. */
-  entry: { incipit: string; description: string; date: string; page: number };
+  /** `category`: the heading the second entry stands under, when the merged entry runs over into the next heading (the merged entry's otherwise). */
+  entry: { incipit: string; description: string; date: string; page: number; category?: string };
   /** The page the second entry opens, its dating formula, and the first entry's close, quoted with where they were read. */
   evidence: string;
 }
@@ -1285,7 +1580,7 @@ export interface IndexSplit {
  * second entry with its incipit, date and page. Applied after the pages (join.ts, applyIndexSplits),
  * so the merged entry's key is the one its sidecar row names; a row whose entry the parser no longer
  * reads, or whose description no longer carries `at` followed by the second entry's text, is a hard
- * error. One row (PR #79, CodeRabbit; the owner's ruling of 2026-12-26).
+ * error. Two rows (PR #79, CodeRabbit; the owner's rulings of 2026-12-26).
  */
 export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
   // AAS 9-I (1917): the day column of the *Il 27 aprile* letter (5 May 1917) is lost and its `Il`
@@ -1311,6 +1606,152 @@ export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
       + "IMPETRANDA. / Signor Cardinale, / Il 27 aprile i915, con la Lettera diretta al rev. P. Crawley-Boevey' (ll. 9074-9078, the "
       + "OCR's 'i915'), and closes 'Dal Vaticano, 5 maggio 1917. / BENEDICTUS PP. XV' (l. 9151). A letter of its own, incipit "
       + "*Il 27 aprile*, 5 May 1917, at p. 265; the index files it under the Epistulae, after *Habet hoc virtus*.",
+  },
+  // AAS 11 (1919): the day and page columns of the Lenten sermon of 3 March 1919 are lost, so the
+  // parser ran its heading (`VII. - SERMO.`) and line on as the continuation of *Nobis quidem* (3 July 1919).
+  '1919|1919-07-03|ALLOCUTIONES|Nobis quidem|Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. ': {
+    indexLines: 'Iulii 3 Nobis quidem. - Allocutio SS. D. N. Benedicti PP. XV, / 257 i / i VII. - SERMO. 1. / I » Mart. / '
+      + 'co Ai dilettissimi figli. - Ad parochos et ad quadragesi- (aas-11-1919.txt ll. 282-286)',
+    at: 'i i VII. - SERMO. 1. I » Mart. co Ai dilettissimi figli. - ',
+    entry: {
+      incipit: 'Ai dilettissimi figli',
+      description: 'Ad parochos et ad quadragesi-',
+      date: '1919-03-03',
+      page: 111,
+      category: 'SERMO',
+    },
+    evidence: "AAS 11 (1919), the store text ~/development/sources/AAS/txt/aas-11-1919.txt (read 2026-12-26): p. 111 ('Acta Benedicti PP. XV "
+      + "111', PDF page 111 of AAS-11-1919-ocr.pdf), in Num. 4 (12 Martii 1919), prints after a brief dated 23 January 1919 'SERMO / "
+      + "AD PAROCHOS ET AD QUADRAG-ESIMALES IN URBE CONCIONATORES / (ni martii MCMXIX) / Ai dilettissimi figli convenuti in quest'alma "
+      + "Città per annunziarvi la divina parola nell'imminente quaresima' (ll. 3744-3748); the analytical index cites it at 'III' (the "
+      + "OCR's 111). The dateline's day, OCR'd 'ni', is the small capitals 'iii': 3 March 1919, as vatican.va dates the sermon "
+      + "(hf_ben-xv_spe_19190303_dilettissimi-figli, https://www.vatican.va/content/benedict-xv/it/speeches/documents/"
+      + "hf_ben-xv_spe_19190303_dilettissimi-figli.html). A sermon of its own, incipit *Ai dilettissimi figli*, 3 March 1919, at p. 111, "
+      + "under the index's SERMO heading; *Nobis quidem* (p. 257) keeps its own entry (owner, 2026-12-26).",
+  },
+};
+
+/** An index line the parser reads no entry from, curated into an entry of its own. */
+export interface CuratedEntry {
+  /** The fixture the lines are quoted from, and their 1-based line numbers, first and last. */
+  file: string;
+  lines: readonly [number, number];
+  /** The lines as extracted, each trimmed, joined by ` / `; they become the entry's `raw`. */
+  indexLine: string;
+  /** The category heading the lines stand under, normalised as the parser reads it. */
+  category: string;
+  /** The pope as the part heading names him. */
+  pope: string;
+  /** The act's date, ISO, read from the act. */
+  date: string;
+  /** The page the line prints. */
+  page: number;
+  /** The description the entry carries, read from the act's own heading (the line prints none, or none the parser reads). */
+  description: string;
+  /** Why the parser reads no entry, the act at the page, and the ruling. */
+  evidence: string;
+}
+
+/**
+ * Index lines the parser reads no entry from, curated into entries (homilies and addresses spec
+ * §5.7, the owner's second rulings of 2026-12-26, G), keyed by curationKey. The join adds each to
+ * its source's parsed index after the splits (join.ts, applyCuratedEntries), marked `pageSource:
+ * 'curated'`, so the matcher, the creator and the reports see an ordinary entry; the join throws
+ * if the parser comes to read an entry at the key itself. The data test holds every row's lines to
+ * its fixture and the parser to reading no entry there. Four rows: the Lenten addresses of 1945,
+ * whose line prints no date (dated from vatican.va, the act printing none), and of 1949, whose line
+ * prints no head; the homily of the 1964 canonisation of the Uganda martyrs, which the index gives no
+ * page of its own; and the allocution of the 1920 consistory, which the index names by its heading
+ * alone.
+ */
+export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
+  // The owner's ruling of 2026-12-26 (PR #80): the Lenten address of 1945, dated from vatican.va.
+  '1945:33': {
+    file: 'tools/fixtures/acta/aas-37-1945.txt',
+    lines: [278, 281],
+    indexLine: 'IX - IUSTRUCTIO PASTORALIS / PAG. / Ad Parochos Urbis et concionatores sacri temporis qua\u00ad / dragesimalis : de Sacramentis . 33',
+    category: 'IUSTRUCTIO PASTORALIS',
+    pope: 'Pius XII',
+    date: '1945-02-17',
+    page: 33,
+    description: 'Ad Parochos Urbis et concionatores sacri temporis quadragesimalis: de Sacramentis',
+    evidence: "aas-37-1945.txt l. 278 'IX - IUSTRUCTIO PASTORALIS' (the OCR's *Instructio*), ll. 280-281 'Ad Parochos Urbis et "
+      + "concionatores sacri temporis qua- / dragesimalis : de Sacramentis . 33': a head and a page, but no date, so the parser opens "
+      + "no entry. The act prints none either: the volume (~/development/sources/AAS/pdf/AAS-37-1945-ocr.pdf, pp. 33-43, read with "
+      + "pdftotext on 2026-12-26) opens p. 33 'INSTRUCTIO PASTORALIS / Ad Parochos Urbis et concionatores sacri temporis quadragesimalis: / "
+      + "de Sacramentis.' and closes p. 43 '… la Nostra paterna / Apostolica Benedizione.' with no dateline and no dating note; the only "
+      + "date is the fascicle's, '28 Februarii 1945' (Num. 2). vatican.va dates it 'Sabato, 17 febbraio 1945', 'Ai Parroci e ai "
+      + "Quaresimalisti di Roma (17 febbraio 1945)', opening 'In meno di un anno, dall'ultima volta cioè che avemmo la consolazione di "
+      + "trovarCi in mezzo a voi, diletti figli' (hf_p-xii_spe_19450217_quaresimalisti, https://www.vatican.va/content/pius-xii/it/"
+      + "speeches/1945/documents/hf_p-xii_spe_19450217_quaresimalisti.html, and the PDF of the same name, read 2026-12-26), with the "
+      + "note that the audience, put off to Monday the 19th, 'a causa di una indisposizione influenzale di Sua Santità, viene sospesa', "
+      + "and that L'Osservatore Romano printed the text on 17 February 1945. Pius XII's Lenten address to the parish priests and "
+      + "Lenten preachers of Rome, on the Sacraments, dated 17 February 1945 as vatican.va dates it (owner, 2026-12-26); created as "
+      + "discourse-address by its ACTA_CREATE_AS row.",
+  },
+  '1949:182': {
+    file: 'tools/fixtures/acta/aas-41-1949.txt',
+    lines: [475, 477],
+    indexLine: 'XII - HORTATIO / 1949 Martii 23 182',
+    category: 'HORTATIO',
+    pope: 'Pius XII',
+    date: '1949-03-23',
+    page: 182,
+    description: 'Ad parochos Urbis et concionatores sacri temporis quadragesimalis',
+    evidence: "aas-41-1949.txt l. 475 'XII - HORTATIO', l. 477 '1949 Martii 23 182': a date and a page, but no head and no "
+      + "description, so the parser opens no entry (addresses report §10). The volume (~/development/sources/AAS/pdf/AAS-41-1949-ocr.pdf, "
+      + "p. 182, read with pdftotext on 2026-12-26) prints under the running head '182 Acta Apostolicae Sedis - Commentarium Officiale' "
+      + "'HORTATIO / AD PAROCHOS URBIS ET CONCIONATORES SACRI TEMPORIS QUADRAGESIMALIS *', opening 'Il santo tempo quadragesimale vi ha "
+      + "riuniti ancora una volta intorni / a Noi, diletti figli', with the note '* Data die 23 Martii mensis a. 1949.' -- Pius XII's "
+      + "Lenten address to the parish priests and Lenten preachers of Rome, 23 March 1949, as the line dates it. Added as a curated entry "
+      + "(owner, 2026-12-26 (spec §5.7, second rulings)); created as discourse-address by its ACTA_CREATE_AS row.",
+  },
+  // The owner's ruling A of 2026-12-26 (final review): the allocution of the 1920 consistory, which the
+  // index enters by the heading 'Allocutio' alone, no page beside it. Its key is the page the parser's
+  // line for the consistory itself (ACTA_HOLDS '1920:585', held) reads: the allocution opens on that page.
+  // The two share AAS:12:585, and so the pin minted there, which is the allocution's: a later shelf match
+  // against the held line (phase 2, the vatican.va cross-match) must not take it (pins.ts, pinFor).
+  '1920:585': {
+    file: 'tools/fixtures/acta/aas-12-1920.txt',
+    lines: [378, 380],
+    indexLine: '1920 Dec. 16 Consistorium secretum. 585 / Camerariatus sacri S. R. E. Cardinalium Collegii . . / Allocutio',
+    category: 'ALLOCUTIO',
+    pope: 'Benedictus XV',
+    date: '1920-12-16',
+    page: 585,
+    description: 'Allocutio in Consistorio secreto',
+    evidence: "aas-12-1920.txt l. 378 '1920 Dec. 16 Consistorium secretum. 585', l. 379 'Camerariatus sacri S. R. E. Cardinalium Collegii . .', "
+      + "l. 380 'Allocutio': the index names the allocution of the secret consistory of 16 December 1920 by its heading alone, with no page, "
+      + "so the parser opens no entry for it (it reads l. 378 as the consistory, held as ACTA_HOLDS '1920:585', and l. 381 as the Optio, "
+      + "held as ACTA_HOLDS '1920:588'). The volume (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26) prints at "
+      + "p. 585 'SACRUM CONSISTORIUM / Die 16 decembris 1920, in palatio Apostolico Vaticano, habitum est / Consistorium secretum, cuius Acta "
+      + "ex ordine referuntur: / I. - CAMERARIATUS …', then 'II. - ALLOCUTIO SS. D. N. BENEDICTI PP. XV / Cum multa hoc tempore, ut scitis, "
+      + "Nobis sollicitudinis sint', running to p. 588 'Restat ut Episcoporum ordinem suppleamus.' vatican.va gives the same act: "
+      + "'Allocuzione durante il Concistoro segreto (16 dicembre 1920)', headed 'CONCISTORO SEGRETO / ALLOCUZIONE DEL SANTO PADRE BENEDETTO XV "
+      + "/ CUM MULTA HOC', 'Giovedì, 16 dicembre 1920' (hf_ben-xv_spe_19201216_concistoro-segreto, https://www.vatican.va/content/benedict-xv/it/"
+      + "speeches/documents/hf_ben-xv_spe_19201216_concistoro-segreto.html; the PDF of the same name, read 2026-12-26). No record cites "
+      + "p. 585: the Camerariatus, which the page also opens, is not an entry. Added as a curated entry (owner, 2026-12-26 (ruling A of "
+      + "the final review)).",
+  },
+  // The owner's ruling of 2026-12-26 on the 1964 canonisation: the line at 901 is the decree, held
+  // (ACTA_HOLDS '1964:901'); the homily the same rite prints at 903 is created at its own page.
+  '1964:903': {
+    file: 'tools/fixtures/acta/aas-56-1964.txt',
+    lines: [111, 114],
+    indexLine: '1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti / sociorum Martyrum Ugandensium, die xvin mensis Octobris / a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati\u00ad / cana peracta ...... .... 901',
+    category: 'IN SOLLEMNI CANONIZATIONE',
+    pope: 'Paulus VI',
+    date: '1964-10-18',
+    page: 903,
+    description: 'Homilia in sollemni canonizatione Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium',
+    evidence: "aas-56-1964.txt l. 110 'IV - IN SOLLEMNI CANONIZATIONE', ll. 111-114: the canonisation of the Uganda martyrs, 18 October "
+      + "1964, printed with the one page 901, which the parser reads as the entry held as the decree (ACTA_HOLDS '1964:901'). The store "
+      + "text (~/development/sources/AAS/txt/aas-56-1964.txt, read 2026-12-26) prints at p. 901 'ACTA PAULI PP. VI / IN SOLLEMNI "
+      + "CANONIZATIONE / Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum / Martyrum Ugandensium' and the postulation "
+      + "'Ad postulationem instanter, instantius, instantissime factam'; at p. 902 the formula 'Ad honorem Sanctae et individuae Trinitatis' "
+      + "… 'Kalemba et viginti socios Martyres Sanctos esse decernimus'; and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,'. "
+      + "The homily of the rite, at its own page, created as a homily as the other canonisation homilies are (owner, 2026-12-26: "
+      + "'create the homily at p. 903').",
   },
 };
 
@@ -1973,6 +2414,242 @@ export const ACTA_DISTINCT: Readonly<Record<string, ActaDistinctRow>> = {
       + "Cicognani, 24 February 1963: '» » 24 Octogesimum mox. - Ad Emum P. D. Hamletum Ioannem tit. Ec- / clesiae suburbicariae "
       + "Tusculanae S. R. E. Cardinalem Cicognani, / publicis Ecclesiae negotiis praepositum, octogesimum diem na- / talem celebraturum 164' "
       + '(aas-55-1963.txt ll. 424-427). Two addressees, two dates three years apart, one stock opening.',
+  },
+};
+
+/** The class evidence of the Lenten addresses under *Hortationes* (ACTA_CREATE_AS). */
+const LENTEN_EVIDENCE = "Pius XII's yearly Lenten address to the parish priests and Lenten preachers of Rome, filed this year under the exhortation heading. The index files the same address under ALLOCUTIONES in other years: aas-35-1943.txt l. 161 'VII - ALLOCUTIONES', l. 168 '» Martii 13 Ad Parochos Urbis et Concionatores sacri temporis' (AAS 35 (1943) 105); aas-47-1955.txt l. 441 'VIII - ALLOCUTIONES', l. 443 '1955 Mart. 10 Ad parochos Urbis et concionatores sacri temporis' (AAS 47 (1955) 212). So its class is discourse-address (spec §5.1, owner 2026-12-26). The spec names AAS 46 (1954) 99 as that precedent, but the 1954 index prints the address under 'XII - NUNTII RADIOPHONICI' (aas-46-1954.txt ll. 558, 571), so the precedent is quoted from 1943 and 1955.";
+
+/** The curated incipit of an entry of the address categories (create.ts ADDRESS_CATEGORIES), or of an ACTA_CREATE_AS entry. */
+export interface AddressIncipitRow {
+  /** The index line, quoted as extracted. */
+  indexLine: string;
+  /** The opening words of the act's text, Latin or vernacular, which the id is minted from. */
+  incipit: string;
+  /** Where the incipit is read, quoted, and the owner's sorting it follows. */
+  evidence: string;
+  /**
+   * The parser's head, as the OCR reads it, that the incipit corrects (`F piaciuto` for *È
+   * piaciuto*): the title then reads the incipit in its place, before the index's description
+   * (the owner's ruling B of the final review, 2026-12-26). The creator throws if the parser's
+   * head is no longer this.
+   */
+  printed?: string;
+}
+
+/**
+ * The true incipits among the heads the index prints under *Homiliae*, *Sermones* and
+ * *Allocutiones* (homilies and addresses spec §5.1, the owner's ruling 1 of 2026-12-26): an
+ * entry of these categories takes the provisional id unless a row here names its incipit,
+ * keyed by curationKey. The 31 rows: 29 for the 28 heads the owner confirmed from the draft list of the
+ * addresses report §3 heads (the second rulings of 2026-12-26, spec §5.7 B; *La vostra presenza* opens
+ * two acts), three of them with the OCR corrected; the sermon of 1919 split from *Nobis quidem* (AAS 11 (1919) 111);
+ * and the allocution of the 1920 consistory (AAS 12 (1920) 585, a curated entry; ruling A of the final
+ * review). Every other head stays provisional. The data test holds every key
+ * to a parsed AAS entry whose raw text carries the quoted line.
+ */
+export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> = {
+  '1913:147': {
+    indexLine: "La vostra presenza. - Ad christifideles, qui occasione solemnium saecularium pacis per Constantinianum edictum Ecclesiae partae, almam Urbem peregrini petierunt",
+    incipit: "La vostra presenza",
+    evidence: "AAS 5 (1913) 147, aas-05-1913.txt ll. 294-297: the index sets the act's opening words before its description, as it cites a letter (`La vostra presenza. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1920:585': {
+    indexLine: "Allocutio",
+    incipit: "Cum multa hoc tempore",
+    evidence: "AAS 12 (1920) 585, the curated entry ACTA_CURATED_ENTRIES '1920:585' (aas-12-1920.txt l. 380 'Allocutio'): the volume prints 'II. - ALLOCUTIO SS. D. N. BENEDICTI PP. XV / Cum multa hoc tempore, ut scitis, Nobis sollicitudinis sint' (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26), and vatican.va heads the allocution 'CUM MULTA HOC' (hf_ben-xv_spe_19201216_concistoro-segreto). An incipit (owner, 2026-12-26 (ruling A of the final review))."
+  },
+  '1936:373': {
+    indexLine: "1936 Sept. 14 La vostra presenza. - In Arce Gandulphi, Ssmus D. N. Pius Pp. XI, adstantibus Episcopis, sacerdotibus, re­ ligiosis et fidelibus ex Hispania profugis, haec verba fecit 373",
+    incipit: "La vostra presenza",
+    evidence: "AAS 28 (1936) 373, aas-28-1936.txt ll. 336-339: the index sets the act's opening words before its description, as it cites a letter (`La vostra presenza. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1919:111': {
+    indexLine: "co Ai dilettissimi figli. - Ad parochos et ad quadragesi-",
+    incipit: "Ai dilettissimi figli",
+    evidence: "AAS 11 (1919) 111, aas-11-1919.txt l. 286, the entry ACTA_INDEX_SPLITS divides from *Nobis quidem*: the index sets the act's opening words before its description (`Ai dilettissimi figli. - …`), and p. 111 opens 'Ai dilettissimi figli convenuti in quest'alma Città' (the store text, l. 3747). An act distinct from *Ai dilettissimi nostri figli* (AAS 9-I (1917) 108). Confirmed an incipit (owner, 2026-12-26).",
+  },
+  '1917:108': {
+    indexLine: "1917 Febr. 11 Ai dilettissimi nostri figli. - Ad sacros quadragesi- 108",
+    incipit: "Ai dilettissimi nostri figli",
+    evidence: "AAS 9-I (1917) 108, aas-09-1917-I.txt ll. 409-410: the index sets the act's opening words before its description, as it cites a letter (`Ai dilettissimi nostri figli. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1916:95': {
+    indexLine: "1916 Mart. Al vescovo. - Ad divini verbi per Quadragesimam in Urbe praecones.",
+    incipit: "Al vescovo",
+    evidence: "AAS 8 (1916) 95, aas-08-1916.txt ll. 243-244: the index sets the act's opening words before its description, as it cites a letter (`Al vescovo. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1919:97': {
+    indexLine: "i » Martii 10 Antequam Ordinem. - Allocutio SS. D. N. Benedi­ 3 3 cti PP. XV, habita in Consistorio diei 10 martii 1919 98 j",
+    incipit: "Antequam Ordinem",
+    evidence: "AAS 11 (1919) 97, aas-11-1919.txt ll. 278-280: the index sets the act's opening words before its description, as it cites a letter (`Antequam Ordinem. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1930:529': {
+    indexLine: "1930 Dec. 24 Benedetto il Natale: ad Emos Patres Cardinales una simul cum Praelatis Romanae Curiae in aulam Con­ sistorialem conventos ad ominandum Beatissimo Patri in pervigilio Nativitatis D. N. Iesu Christi .... 529",
+    incipit: "Benedetto il Natale",
+    evidence: "AAS 22 (1930) 529, aas-22-1930.txt ll. 352-355: the index sets the act's opening words before its description, as it cites a letter (`Benedetto il Natale: …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1915:33': {
+    indexLine: "1915 Ian. Convocare vos. - Habita in Consistorio ..... 33",
+    incipit: "Convocare vos",
+    evidence: "AAS 7 (1915) 33, aas-07-1915.txt l. 248: the index sets the act's opening words before its description, as it cites a letter (`Convocare vos. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1943:5': {
+    indexLine: "1942 Dec. 24 Di anno in anno il Nostro cuore. - Quem Ssmus D. N. Pius Pp. XII habuit in penâgilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinali­ bus et Excmis DD. Episcopis ac Romanae Curiae Praelatis * 5",
+    incipit: "Di anno in anno il Nostro cuore",
+    evidence: "AAS 35 (1943) 5, aas-35-1943.txt ll. 154-158: the index sets the act's opening words before its description, as it cites a letter (`Di anno in anno il Nostro cuore. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1914:253': {
+    indexLine: ",1914 Maii 25 Ex quo postremum. - Habita in Consistorio. . . .",
+    incipit: "Ex quo postremum",
+    evidence: "AAS 6 (1914) 253, aas-06-1914.txt l. 183: the index sets the act's opening words before its description, as it cites a letter (`Ex quo postremum. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1932:65': {
+    indexLine: "1932 Febr. 12 F piaciuto. - Ad Christi fideles universos: habita in sacro­ sancta patriarchali Basilica Vaticana post peractam sollemniter Cappellani Papalem, die coronationis Sanctitatis Suae . .65",
+    incipit: "È piaciuto",
+    evidence: "AAS 24 (1932) 65, aas-24-1932.txt ll. 370-373: the index sets the act's opening words before its description, as it cites a letter (`F piaciuto. - …`); the index's `F piaciuto` is the OCR's `F` for `È`; corrected by the owner's ruling, in the title too (ruling B of the final review). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    printed: "F piaciuto",
+  },
+  '1929:103': {
+    indexLine: "1929 Febr. 11 II Nostro benvenuto. - Ad Parochos Urbis et concionato­ res sacri temporis quadragesimalis 103",
+    incipit: "Il Nostro benvenuto",
+    evidence: "AAS 21 (1929) 103, aas-21-1929.txt ll. 336-337: the index sets the act's opening words before its description, as it cites a letter (`II Nostro benvenuto. - …`); the index's `II` is the OCR's for `Il`; corrected by the owner's ruling, in the title too (ruling B of the final review). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    printed: "II Nostro benvenuto",
+  },
+  '1926:432': {
+    indexLine: "1926 oct. 28 Iam finis. - Ad novensiles Episcopos e clero indigena Si­ nensi, habita inter Missarum solemnia consecrationis eorumdem in festo SS. App. Simonis et Iudae die xxviii octobris MDCCCCXXVI in Basilica Vaticana . . . 432",
+    incipit: "Iam finis",
+    evidence: "AAS 18 (1926) 432, aas-18-1926.txt ll. 319-322: the index sets the act's opening words before its description, as it cites a letter (`Iam finis. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1914:260': {
+    indexLine: "» 27 Il grave dolore. - Habita occasione impositionis bireti novis cardinalibus",
+    incipit: "Il grave dolore",
+    evidence: "AAS 6 (1914) 260, aas-06-1914.txt ll. 184-185: the index sets the act's opening words before its description, as it cites a letter (`Il grave dolore. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1945:5': {
+    indexLine: "1944 Dec. 24 In questa vigilia del Santo Natale. - Quem Ssmus D. N. Pius Pp. XII habuit, in pervigilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinali­ bus et Excniis DD. Episcopis ac Romanae Curiae Praelatis . . . . . ... . . . . . . . 5",
+    incipit: "In questa vigilia del Santo Natale",
+    evidence: "AAS 37 (1945) 5, aas-37-1945.txt ll. 270-274: the index sets the act's opening words before its description, as it cites a letter (`In questa vigilia del Santo Natale. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1940:5': {
+    indexLine: "1939 Dec. 24 In questo giórno. - A Ssmo D. N. Pio Pp. XII habito, in pervigilio Nativitatis D. N. I. Ch., adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis 5",
+    incipit: "In questo giorno",
+    evidence: "AAS 32 (1940) 5, aas-32-1940.txt ll. 360-363: the index sets the act's opening words before its description, as it cites a letter (`In questo giórno. - …`); the index's `giórno` carries an OCR accent; corrected by the owner's ruling, in the title too (ruling B of the final review). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    printed: "In questo giórno",
+  },
+  '1912:261': {
+    indexLine: "1912 Apr. 14 Je vous remercie. - Ad pueros prima vice sacra Com­ munione refectos, qui, Sedem apostolicam venera­ turi, e Gallia peregrinantes advenerunt ....",
+    incipit: "Je vous remercie",
+    evidence: "AAS 4 (1912) 261, aas-04-1912.txt ll. 331-333: the index sets the act's opening words before its description, as it cites a letter (`Je vous remercie. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1942:167': {
+    indexLine: "1942 Maii 14 Lasciate, diletti figli dell'Urbe. - A Summo Pontifice Pio Papa XII infra Missam in Basilica Vaticana su­ per tropaeum Beati Petri Principis Apostolorum ha­ bitus, in festo Ascensionis D. N. Iesu Christi, coram Urbis populo annum XXV ab inito Episcopatu Bea­ tissimi Patris devote celebrante 167",
+    incipit: "Lasciate, diletti figli dell'Urbe",
+    evidence: "AAS 34 (1942) 167, aas-34-1942.txt ll. 215-220: the index sets the act's opening words before its description, as it cites a letter (`Lasciate, diletti figli dell'Urbe. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1918:92': {
+    indexLine: "Febr.. 11 Negli anni scorsi. - Habitus ad parochos et ad qua- dragesimales in Urbe concionatores .....",
+    incipit: "Negli anni scorsi",
+    evidence: "AAS 10 (1918) 92, aas-10-1918.txt ll. 399-400: the index sets the act's opening words before its description, as it cites a letter (`Negli anni scorsi. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1946:15': {
+    indexLine: "1945 Dec. 24 Negli ultimi sei anni. - A Ssmo D. N. Pio Pp. XII habitus, in pervigilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis . .. 15",
+    incipit: "Negli ultimi sei anni",
+    evidence: "AAS 38 (1946) 15, aas-38-1946.txt ll. 244-247: the index sets the act's opening words before its description, as it cites a letter (`Negli ultimi sei anni. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1919:257': {
+    indexLine: "Iulii 3 Nobis quidem. - Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. 1. I » Mart.",
+    incipit: "Nobis quidem",
+    evidence: "AAS 11 (1919) 257, aas-11-1919.txt ll. 282-285 (l. 286, the 1919 Lenten sermon's, is split off: ACTA_INDEX_SPLITS): the index sets the act's opening words before its description, as it cites a letter (`Nobis quidem. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1915:509': {
+    indexLine: "Dec. Nostis profecto. - Habita in Consistorio . . . . . 509",
+    incipit: "Nostis profecto",
+    evidence: "AAS 7 (1915) 509, aas-07-1915.txt l. 249: the index sets the act's opening words before its description, as it cites a letter (`Nostis profecto. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1916:465': {
+    indexLine: "1916 Dec. Quandoquidem. - Habita in Consistorio.",
+    incipit: "Quandoquidem",
+    evidence: "AAS 8 (1916) 465, aas-08-1916.txt l. 239: the index sets the act's opening words before its description, as it cites a letter (`Quandoquidem. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1939:245': {
+    indexLine: "1939 Iunii 24 Sollemnis conventus. - Quem Beatissimus Pater, die 24 mensis Iunii anno 1939, in Palatio Apostolico Vaticano habuit ad alumnos Seminariorum, Colle­ giorum et Institutorum utriusque cleri atque ex- omni gente, qui in Alma Urbe ad sacerdotium effor­ mantur 245",
+    incipit: "Sollemnis conventus",
+    evidence: "AAS 31 (1939) 245, aas-31-1939.txt ll. 391-396: the index sets the act's opening words before its description, as it cites a letter (`Sollemnis conventus. - …`); the received designation of Pius XII's allocution of 24 June 1939 to the students of the ecclesiastical institutes of Rome (owner). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1932:355': {
+    indexLine: ". » Oct. 27 Tante opere d'arte. - Ex allocutione habita ad Emos Pa­ tres Cardinales ceterosque conventos, die 27 Octobris 1932, occasione dedicationis novae Pinacothecae Va­ ticanae, in ipsa sede : de arte sacra 355",
+    incipit: "Tante opere d'arte",
+    evidence: "AAS 24 (1932) 355, aas-24-1932.txt ll. 374-377: the index sets the act's opening words before its description, as it cites a letter (`Tante opere d'arte. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1944:5': {
+    indexLine: "1943 Dec. 24 Una tradizionale e cara consuetudine. - A Ssmo D. N. Pio Pp. XII habitus in pervigilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinali­ bus et Excmis DD. Episcopis ac Romanae Curiae Praelatis . 5",
+    incipit: "Una tradizionale e cara consuetudine",
+    evidence: "AAS 36 (1944) 5, aas-36-1944.txt ll. 178-182: the index sets the act's opening words before its description, as it cites a letter (`Una tradizionale e cara consuetudine. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1911:655': {
+    indexLine: "Vi ringrazio. - Habita occasione impositionis bireti novis Cardinalibus",
+    incipit: "Vi ringrazio",
+    evidence: "AAS 3 (1911) 655, aas-03-1911.txt ll. 403-404: the index sets the act's opening words before its description, as it cites a letter (`Vi ringrazio. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1929:110': {
+    indexLine: "» » 13 Vogliamo anzitutto. - Ad antecessores et alumnos Mediola­ nensis catholicae Universitatis a Ssmo Corde Iesu . . 110",
+    incipit: "Vogliamo anzitutto",
+    evidence: "AAS 21 (1929) 110, aas-21-1929.txt ll. 338-339: the index sets the act's opening words before its description, as it cites a letter (`Vogliamo anzitutto. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1953:181': {
+    indexLine: "1953 Mart. 15 Vous savez. - Ad Docentes et Alumnos Collegii Brugensis, vulgo « Collège d'Europe » nuncupati 181",
+    incipit: "Vous savez",
+    evidence: "AAS 45 (1953) 181, aas-45-1953.txt ll. 513-514: the index sets the act's opening words before its description, as it cites a letter (`Vous savez. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1921:93': {
+    indexLine: "Febr. È bello il nome. - Ad parochos et ad quadragesimae in Urbe concionatores",
+    incipit: "È bello il nome",
+    evidence: "AAS 13 (1921) 93, aas-13-1921.txt ll. 347-348: the index sets the act's opening words before its description, as it cites a letter (`È bello il nome. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+};
+
+/** An entry created under another class than its heading's. */
+export interface CreateAsRow {
+  /** The index line, quoted as extracted (whitespace run together). */
+  indexLine: string;
+  genre: 'discourse-address';
+  /** Why the entry is of the class, quoted. */
+  evidence: string;
+}
+
+/**
+ * Entries created as another class than their heading maps to, keyed by curationKey (homilies
+ * and addresses spec §5.1, owner 2026-12-26): Pius XII's Lenten addresses to the parish priests
+ * of Rome under *Hortationes*, whose mapping (the exhortation class, for *Ad clerum indigenam*)
+ * does not change. A held entry of the heading stays held. The address rule (create.ts
+ * addressIncipit) applies to these entries as to the address categories. The parser reads no
+ * entry at the spec's other two (the 1945 line prints no date, the 1949 line no head): both are
+ * curated entries (ACTA_CURATED_ENTRIES), the 1945 one, AAS 37 (1945) 33 (`IUSTRUCTIO PASTORALIS`),
+ * dated from vatican.va, the act printing no date (owner, 2026-12-26).
+ */
+export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
+  // The owner's ruling of 2026-12-26 (PR #80): the curated entry, dated from vatican.va (ACTA_CURATED_ENTRIES '1945:33').
+  '1945:33': {
+    indexLine: 'Ad Parochos Urbis et concionatores sacri temporis qua\u00ad dragesimalis : de Sacramentis . 33',
+    genre: 'discourse-address',
+    evidence: "aas-37-1945.txt l. 278 'IX - IUSTRUCTIO PASTORALIS', ll. 280-281, the curated entry ACTA_CURATED_ENTRIES '1945:33' (owner, 2026-12-26). " + LENTEN_EVIDENCE,
+  },
+  '1946:182': {
+    indexLine: '1946 Martii 16 Ad Parochos Urbis et concionatores sacri temporis quadragesimalis . . . . 182',
+    genre: 'discourse-address',
+    evidence: "aas-38-1946.txt l. 333 'XI - HORTATIO PASTORALIS', ll. 334-335. " + LENTEN_EVIDENCE,
+  },
+  '1948:315': {
+    indexLine: '1948 Martii 10 Ad parochos Urbis et concionatores sacri temporis quadragesimalis 315',
+    genre: 'discourse-address',
+    evidence: "aas-40-1948.txt l. 461 'XI - HORTATIONES', l. 463. " + LENTEN_EVIDENCE,
+  },
+  // The owner's second rulings of 2026-12-26 (spec §5.7, G): the entry the parser cannot read, curated (ACTA_CURATED_ENTRIES).
+  '1949:182': {
+    indexLine: '1949 Martii 23 182',
+    genre: 'discourse-address',
+    evidence: "aas-41-1949.txt l. 475 'XII - HORTATIO', l. 477, the curated entry ACTA_CURATED_ENTRIES '1949:182' (owner, 2026-12-26 (spec §5.7, second rulings)). " + LENTEN_EVIDENCE,
   },
 };
 
@@ -3709,6 +4386,28 @@ export interface Reprint {
  * fascicles or volumes on 2026-09-13.
  */
 export const ACTA_REPRINTS: Readonly<Record<string, Reprint>> = {
+  // The owner's second rulings of 2026-12-26 (homilies and addresses spec §5.7): Francis's address of
+  // 3 December 2015 to the plenary session of the Congregation for the Evangelization of Peoples,
+  // printed in the December 2015 fascicle and again in January 2016. One act, one record.
+  'AAS:108:25': {
+    kind: 'reissue',
+    citationOf: 'AAS:107:1325',
+    indexLines: [
+      '» Dec. 3 Ad participes sessionis plenariae Congregationis pro Gentium / Evangelizatione . . . . . . . . . . . . . . . 1325',
+      '2015 Dec. 3 Ad participes Plenariae Sessionis Congregationis pro Gen - / tium Evangelizatione. . . . . . . . . . . . . . . 25',
+    ],
+    evidence: "AAS 107 (2015) 1325 (aas-indice-2015.txt ll. 557-558, under l. 398 'X – ALLOCUTIONES'; the fascicle "
+      + "~/development/sources/AAS/pdf/acta-dicembre2015.pdf, read with pdftotext on 2026-12-26) prints at the page headed 'Acta Francisci Pp. 1325' "
+      + "'XII / Ad participes sessionis plenariae Congregationis pro Gentium Evangelizatione.*', the note '* Die 3 Decembris 2015.', and opens "
+      + "'Signori Cardinali, / Cari fratelli Vescovi e Sacerdoti, / Cari fratelli e sorelle, / Vi accolgo in occasione della vostra Assemblea "
+      + "Plenaria, nella quale / avete fatto il punto sulla missio ad gentes'. AAS 108 (2016) 25 (aas-indice-2016.txt ll. 431-432, under l. 430 "
+      + "'XI – ALLOCUTIONES'; acta-gennaio2016.pdf) prints at 'Acta Francisci Pp. 25' 'ALLOCUTIONES / I / Ad participes Plenariae Sessionis "
+      + "Congregationis pro Gentium Evangelizatione.*', the same note '* Die 3 Decembris 2015.', and the same opening words. The two texts were "
+      + "compared word for word: they differ only in the heading's word order (`sessionis plenariae` / `Plenariae Sessionis`), the running "
+      + "heads, one full stop and a footnote's place, and neither printing carries a corrigendum heading or a note of why it is set again: "
+      + "a re-issue. The citation of record is the first printing, AAS 107 (2015) 1325 (owner, 2026-12-26 (spec §5.7, second rulings): "
+      + "'keep a single record citing both if they print the same address').",
+  },
   // Phase 2c-i (the ASS sample): the one page of the five sample volumes that two matched
   // shelf letters cite. Read in the store text on 2026-09-21; the ASS sets Leo XIII's short
   // letters one after the other under their own headings, as the AAS fascicles do.

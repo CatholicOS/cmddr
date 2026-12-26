@@ -17,9 +17,10 @@ reading in the prose is the author's.
 ## 1. Parse rate per source
 
 Entries parsed over the lines of the pope parts that end in a page number (spec §4), with the lines consumed without an
-entry; the same over the harvested categories alone (what the join acts on); *opened without a page* counts the entries a
+entry; the same over the harvested categories alone (the shelf-harvested ones, the create-only address categories outside it); *opened without a page* counts the entries a
 date line opened that never reached a page number, *month-only* the entries the index dates to the month (a printed
-month, a blank day: kept, matched by incipit within the month, never created). A source under 95 % is explained below,
+month, a blank day: kept, matched by incipit within the month in a harvested category -- a create-only one by a curated row
+alone -- and never created). A source under 95 % is explained below,
 not used silently.
 
 | Source | PDF pages | Lines | Page lines | Entries | **Parse rate** | Harvested categories | Opened without a page | Month-only | Sub-items | Consumed | Unseen headings | Unmapped popes |
@@ -55,7 +56,8 @@ not used silently.
    columns and leaves a column blank for a ditto; a printed month with a blank day (*1917 Iul. Universalis Ecclesiae*
    *procuratio*, AAS 9-I p. 595, blank in the rendering too) is an act the index dates to the month only. 20 such
    entries in the sample (§1) are kept with a month-precision date, matched by incipit within the month where the shelf
-   supplies the day (§5, *incipit-month*), and never created (§7, *unresolvable date*). An OCR-misread day (*» Mai. 80*,
+   supplies the day (§5, *incipit-month*; in a harvested category -- a create-only one is joined by a curated row alone),
+   and never created (§7, *unresolvable date*). An OCR-misread day (*» Mai. 80*,
    1978) reads the same way and is reported (§3).
 4. **pypdf's default mode breaks the columns; its layout mode keeps them, and interleaves one page.** In the default mode the
    text layer of the OCR'd volumes emits each date column as a run of its own -- every month of the page, then every day,
@@ -98,18 +100,23 @@ is listed under §9, *Page not recovered*.
 
 ## 2. Headline per source
 
-| Source | Popes | Entries | In harvested categories | Matched | Ambiguous | Claimed twice | Unmatched | Created | Held | Non-harvested (counted) | Dated > 1 year before the volume | Documents of the popes without an entry |
+| Source | Popes | Entries | In harvested or create-only categories | Matched | Ambiguous | Claimed twice | Unmatched | Created | Held | Non-harvested (counted) | Dated > 1 year before the volume | Documents of the popes without an entry |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1909 | Pius X | 5 | 5 | 1 | 0 | 0 | 2 | 2 | 2 | 0 | 0 | 13 |
-| 1917-I | Benedictus XV | 94 | 92 | 6 | 0 | 0 | 86 | 54 | 32 | 2 | 16 | 2 |
-| 1931 | Pius XI | 76 | 73 | 4 | 0 | 0 | 68 | 60 | 9 | 3 | 6 | 2 |
-| 1958 | Pius XII, Ioannes XXIII | 179 | 132 | 73 | 7 | 0 | 52 | 36 | 23 | 47 | 1 | 7 |
-| 1978 | Paulus VI, Ioannes Paulus I, Ioannes Paulus II | 162 | 72 | 29 | 0 | 0 | 43 | 31 | 12 | 90 | 0 | 7 |
-| 2012 | Benedictus XVI | 151 | 61 | 24 | 2 | 0 | 35 | 15 | 22 | 90 | 17 | 15 |
-| **Total** | | **667** | **435** | **137** | **9** | **0** | **286** | **198** | **100** | **232** | **40** | **46** |
+| 1917-I | Benedictus XV | 94 | 93 | 6 | 0 | 0 | 87 | 55 | 32 | 1 | 16 | 2 |
+| 1931 | Pius XI | 76 | 74 | 4 | 0 | 0 | 69 | 61 | 9 | 2 | 6 | 2 |
+| 1958 | Pius XII, Ioannes XXIII | 179 | 170 | 73 | 7 | 0 | 90 | 73 | 24 | 9 | 1 | 7 |
+| 1978 | Paulus VI, Ioannes Paulus I, Ioannes Paulus II | 162 | 153 | 29 | 0 | 0 | 124 | 105 | 19 | 9 | 0 | 7 |
+| 2012 | Benedictus XVI | 151 | 138 | 24 | 2 | 0 | 112 | 90 | 24 | 13 | 17 | 15 |
+| **Total** | | **667** | **633** | **137** | **9** | **0** | **484** | **386** | **110** | **34** | **40** | **46** |
 
 *Claimed twice* counts the documents two entries both match (§5), as the 2015–2024 report does; a document claimed from
-two sources counts in each. *Unmatched* counts the entries of a harvested or partly harvested category the join left without a document (each is
+two sources counts in each. *In harvested or create-only categories* counts the entries the join attempts: those of a harvested or
+partly harvested category, and those of a create-only one -- the address categories of the homilies and addresses spec (§4,
+*Harvested* `no (create-only)`), whose shelves are not harvested and which no class rule joins: a curated `ACTA_MATCH_OVERRIDES` row
+alone matches one, and the rest pass to the creator as unmatched. *Non-harvested (counted)* is every other entry (§13, whose
+table also lists the create-only categories, marked). *Unmatched*
+counts the attempted entries the join left without a document (each is
 listed in §6 with a belief); *Created* and *Held* partition them, with the ambiguous and doubly-claimed entries, by the
 creator's rules (§8, §9). *Dated > 1 year before the volume* counts the acts a volume publishes late (spec §2: an entry can be
 dated years earlier; 1917 prints letters of 1910 and 1915). *Documents of the popes without an entry* counts the harvested
@@ -122,10 +129,10 @@ shelf documents of the source's popes dated in the volume year that carry no `ac
    evidence rule resolved (`match.ts`): where several constitutions of one day are entered against one shelf record of the
    day (10 November 1977: *Avkaënsis*, *Mohaleshoekensis*, *Ambikapurensis* against the shelf's *Avkaensis*), the entry the
    record names keeps the match and the others are released to the creator instead of all three being withheld.
-2. **198 documents created** (§8) -- `rp:benedictus-xv` 54, `rp:benedictus-xvi` 15, `rp:paulus-vi` 31, `rp:pius-x` 2, `rp:pius-xi` 60, `rp:pius-xii` 36 -- and 100 entries held (§9), 20 of them by the
-   duplicate guard and 2 by the OCR rule, 4 by the page rule, 3 by the reprint rule. 61 constitutions print toponym and incipit both (§1.5), so almost no provisional id is minted from the
-   volumes; the *Epistulae* are created for every pope, the letters shelf gating nothing since #72 (44 created,
-   21 held by the guard and the rules, §9).
+2. **386 documents created** (§8) -- `rp:benedictus-xv` 55, `rp:benedictus-xvi` 90, `rp:ioannes-paulus-i` 8, `rp:ioannes-paulus-ii` 7, `rp:paulus-vi` 90, `rp:pius-x` 2, `rp:pius-xi` 61, `rp:pius-xii` 73 -- and 110 entries held (§9), 20 of them by the
+   duplicate guard and 3 by the OCR rule, 8 by the page rule, 3 by the reprint rule. 61 constitutions print toponym and incipit both (§1.5), so almost no provisional id is minted from the
+   volumes but for the addresses below; the *Epistulae* are created for every pope, the letters shelf gating nothing since #72 (44 created,
+   21 held by the guard and the rules, §9). Since the homilies and addresses spec (the owner's rulings of 2026-12-26) the creator also makes the era's 188 homilies, sermons and allocutions (*Allocutiones* 142, *Homiliae* 44, *Sermones* 2), 187 of them provisional: an address takes the provisional id unless `ACTA_ADDRESS_INCIPITS` names its incipit (the owner's ruling 1).
 3. **A volume can reprint an act another volume already published, and a page can open two acts.** The 2020 index lists
    Benedict XVI's *Ibi vacabimus* (3 July 2011) at AAS 112 (2020) 479, and the 2012 index the same letter at AAS 104 (2012)
    482: two references to one act. On this PR's first run neither was created -- the id-collision rule held both -- and
@@ -142,7 +149,8 @@ shelf documents of the source's popes dated in the volume year that carry no `ac
 ## 3. Per source and per category, and the parser defects
 
 Parsed / matched / ambiguous / unmatched for every category the era prints, with the mapping decided for each heading
-(§4); a category of the *no* row is counted only.
+(§4); a category of the *no* row is counted only, unless it is `no (create-only)`: an address category of the homilies and
+addresses spec, whose shelf is not harvested but whose entries the join attempts, by a curated row alone (§2).
 
 | Category | Harvested | 1909 | 1917-I | 1931 | 1958 | 1978 | 2012 |
 |---|---|---|---|---|---|---|---|
@@ -155,9 +163,9 @@ Parsed / matched / ambiguous / unmatched for every category the era prints, with
 | Litterae Decretales | partly |  |  |  |  | 2 / 0 / 0 / 2 | 9 / 0 / 0 / 9 |
 | Epistulae | partly |  | 41 / 0 / 0 / 41 | 15 / 0 / 0 / 15 | 19 / 13 / 5 / 1 | 6 / 3 / 0 / 3 |  |
 | Chirographa | no |  |  | 2 |  |  |  |
-| Homiliae | no |  |  |  |  | 11 | 34 |
-| Allocutiones | no |  |  |  | 38 | 70 | 43 |
-| Sermones | no |  | 1 | 1 |  |  |  |
+| Homiliae | no (create-only) |  |  |  |  | 11 / 0 / 0 / 11 | 34 / 0 / 0 / 34 |
+| Allocutiones | no (create-only) |  |  |  | 38 / 0 / 0 / 38 | 70 / 0 / 0 / 70 | 43 / 0 / 0 / 43 |
+| Sermones | no (create-only) |  | 1 / 0 / 0 / 1 | 1 / 0 / 0 / 1 |  |  |  |
 | Nuntii | partly |  |  |  | 3 / 0 / 0 / 3 | 7 / 3 / 0 / 4 | 23 / 11 / 0 / 12 |
 | Nuntii televisifici | partly |  |  |  |  |  | 1 / 0 / 0 / 1 |
 | Nuntii radiophonici | partly |  |  | 1 / 0 / 0 / 1 | 12 / 1 / 0 / 11 | 3 / 2 / 0 / 1 |  |
@@ -472,7 +480,7 @@ the fixture prints it. No heading was left `unknown` (§1).
 | ACTA SACRI CONSISTORII | 1917-I | Consistoria | — | no | no (not harvested) |
 | ADHORTATIO AD POPULORUM BELLIOERANTIUM MODERATORES | 1917-I | Adhortationes Apostolicae | `apostolic-exhortation` | yes | yes (every pope: the apost_exhortations shelf gates nothing, #72) |
 | ADHORTATIONES APOSTOLICAE POSTSYNODALES | 2012 | Adhortationes Apostolicae | `apostolic-exhortation` | yes | yes (every pope: the apost_exhortations shelf gates nothing, #72) |
-| ALLOCUTIONES | 1958, 1978, 2012 | Allocutiones | `discourse-address` | no | no (not harvested) |
+| ALLOCUTIONES | 1958, 1978, 2012 | Allocutiones | `discourse-address` | no (create-only) | yes (every pope, create-only: the homilies and addresses spec; a curated row alone matches one) |
 | CHIROGRAPHE | 1931 | Chirographa | — | no | no (not harvested) |
 | CONSTITUTIONES APOSTOLICAE | 1909, 1931, 1958, 1978, 2012 | Constitutiones Apostolicae | `papal-bull`+apostolic-constitution | yes | yes (every pope: the apost_constitutions/apost-constitutions shelf gates nothing, #72) |
 | CONVENTIO | 1958, 1978 | Conventiones | — | no | no (not harvested) |
@@ -481,7 +489,7 @@ the fixture prints it. No heading was left `unknown` (§1).
 | EPISTOLAE | 1917-I, 1931 | Epistulae | `letter` | partly | yes (every pope: the letters shelf gates nothing, #72) |
 | EPISTULA ENCYCLICA | 1958 | Litterae Encyclicae | `encyclical` | yes | yes (every pope: the encyclicals shelf gates nothing, #72) |
 | EPISTULAE | 1958, 1978 | Epistulae | `letter` | partly | yes (every pope: the letters shelf gates nothing, #72) |
-| HOMILIAE | 1978, 2012 | Homiliae | `homily` | no | no (not harvested) |
+| HOMILIAE | 1978, 2012 | Homiliae | `homily` | no (create-only) | yes (every pope, create-only: the homilies and addresses spec; a curated row alone matches one) |
 | LITTERAE APOSTOLICAE MOTU PROPRIO DATAE | 1978 | Litterae Apostolicae Motu proprio datae | `apostolic-letter`+motu-proprio | yes | yes (every pope: the motu_proprio shelf gates nothing, #72) |
 | LITTERAE APOSTOLICAE «MOTU PROPRIO» DATAE | 2012 | Litterae Apostolicae Motu proprio datae | `apostolic-letter`+motu-proprio | yes | yes (every pope: the motu_proprio shelf gates nothing, #72) |
 | LITTERAE APOSTOLICAE | 1909, 1917-I, 1931, 1958, 1978, 2012 | Litterae Apostolicae | `apostolic-letter` (not motu-proprio,in-forma-brevis) | yes | yes (every pope: the apost_letters shelf gates nothing, #72) |
@@ -499,7 +507,7 @@ the fixture prints it. No heading was left `unknown` (§1).
 | NUNTIUS TELEVISIFICUS | 2012 | Nuntii televisifici | `message` | partly | yes (every pope: the pont-messages shelf gates nothing, #72) |
 | SACRA CONSISTORIA | 1958 | Consistoria | — | no | no (not harvested) |
 | SECRETARIA STATUS | 2012 | Secretaria Status | — | no | no (not harvested) |
-| SERMO | 1917-I, 1931 | Sermones | `discourse-address` | no | no (not harvested) |
+| SERMO | 1917-I, 1931 | Sermones | `discourse-address` | no (create-only) | yes (every pope, create-only: the homilies and addresses spec; a curated row alone matches one) |
 
 Decisions the spec left open, taken here with the evidence beside each row of `categories.ts`: *Epistula encyclica* (1958,
 *Ad Apostolorum Principis*) maps to the encyclicals row, since vatican.va's encyclicals shelf carries the act; the two-line
@@ -511,7 +519,7 @@ for every pope, no shelf gating creation (#72); *Nuntii scripto dati* (1958, 197
 harvested annual series; *Nuntii radiophonici* / *Nuncium radiophonicum* / *Nuntii radiotelevisifici* to a new row mapping to
 `message` and `urbi-et-orbi` as `partly` -- the Christmas and Easter *Urbi et Orbi* among them are on the harvested urbi
 shelves and match (§12) -- created from never, and counted for #27 (`medium`) rather than applied; *Sermo*/*Sermones* to a
-new row of the speeches class, not harvested; *Nuntii gratulatorii* and *Nuntii telegraphici* to rows of their own, not
+new row of the speeches class, not harvested (created since the homilies and addresses spec, §4); *Nuntii gratulatorii* and *Nuntii telegraphici* to rows of their own, not
 harvested; *Acta Sacri Consistorii* and *Sacra Consistoria* to *Consistoria* (the parser no longer takes the former for a
 part heading); *Chirographe* (OCR) to *Chirographa*; *Homilia*, *Conventio*, *Nuntius televisificus*, the plural
 *Adhortationes apostolicae postsynodales* and the 2012 *Litterae Apostolicae «Motu proprio» datae* to their rows. (Since
@@ -584,7 +592,7 @@ A row of `ACTA_PAGE_CORRECTIONS` (curation.ts) replaces the page an index line p
 with the page the volume opens the act at, both read; the entry is matched, created and checked for a shared page at the act's page.
 None among the era's sources.
 
-## 6. Unmatched entries in harvested and partly harvested categories
+## 6. Unmatched entries in harvested, partly harvested and create-only categories
 
 <details><summary><b>1909 · Litterae Apostolicae</b> — 2 unmatched</summary>
 
@@ -690,6 +698,14 @@ None among the era's sources.
 | AAS 9-I (1917) 537 | Benedictus XV | 1917-10 | *Omnem vestram* — Ad Petrum S. R. E. card. Maffi, archiepiscopum Pisanum, et Alphonsum S. R. E. card. Mistra | **month-only date**: nothing of the class in 1917-10 is harvested |
 | AAS 9-I (1917) 563 | Benedictus XV | 1917-10-27 | *Communes litterae* — Ad RR. PP. DD. Carolum, archiepiscopum Firmanum, ceterosque Piceni episcopos gratias agens | **shelf gap**: nothing of this date is harvested |
 | AAS 9-I (1917) 563 | Benedictus XV | 1917-10-27 | *Officia pietatis* — Ad RR. PP. DD. Ludovicum, archiepiscopum Ianuensem, ceterosque Liguriae episcopos, de litt | **shelf gap**: nothing of this date is harvested |
+
+</details>
+
+<details><summary><b>1917-I · Sermones</b> — 1 unmatched</summary>
+
+| Reference | Pope | Date | Entry | Belief |
+|---|---|---|---|---|
+| AAS 9-I (1917) 108 | Benedictus XV | 1917-02-11 | *Ai dilettissimi nostri figli* — Ad sacros quadragesi- | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
 
 </details>
 
@@ -804,6 +820,14 @@ None among the era's sources.
 
 </details>
 
+<details><summary><b>1931 · Sermones</b> — 1 unmatched</summary>
+
+| Reference | Pope | Date | Entry | Belief |
+|---|---|---|---|---|
+| AAS 23 (1931) 229 | Pius XI | 1931-05-31 | Noi vogliamo dedicare, habitus in aula sacri Consistorii, post praelec | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+
+</details>
+
 <details><summary><b>1931 · Nuntii radiophonici</b> — 1 unmatched</summary>
 
 | Reference | Pope | Date | Entry | Belief |
@@ -861,6 +885,51 @@ None among the era's sources.
 | Reference | Pope | Date | Entry | Belief |
 |---|---|---|---|---|
 | AAS 50 (1958) 310 | Pius XII | 1958-04-01 | *Le Congrès* — Ad Excmum P. D. Henricum Alexandrum Chappoulie, Episcopum Andegavensem, ob indictum LXIX C | **shelf gap**: nothing of this date is harvested |
+
+</details>
+
+<details><summary><b>1958 · Allocutiones</b> — 38 unmatched</summary>
+
+| Reference | Pope | Date | Entry | Belief |
+|---|---|---|---|---|
+| AAS 50 (1958) 31 | Pius XII | 1957-12-03 | Iis qui interfuerunt Conventui tertio Sodalitatis Italicae pro Consili | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 34 | Pius XII | 1957-12-09 | Iis qui interfuerunt Conventui alteri universali Statuum religiosae pe | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 82 | Pius XII | 1958-01-03 | Iis quae interfuerunt Conventui, Romae habito, e Sacris Virginibus add | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 153 | Pius XII | 1958-01-11 | Moderatoribus Generalibus Religiosorum Ordinum ac Sodalitatum in Urbe  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 150 | Pius XII | 1958-01-14 | Moderatoribus, Docentibus atque alumnis Pontificii Athenaei, quod « An | **another act of the date**: the shelf has `mag:pius-xii/palmensis-lagensis-palmensis-et-xapecoensis-1958` (*Palmensis - Lagensis (Palmensis et Xapecoënsis)*), `mag:pius-xii/s-iosephi-de-grajau-carolinensis-in-brasilia-1958` (*S. Iosephi de Grajaú (Carolinensis in Brasilia)*) on 1958-01-14, under another incipit or class |
+| AAS 50 (1958) 161 | Pius XII | 1958-01-18 | Ad Parochos Urbis et Concionatores sacri temporis quadragesimalis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 85 | Pius XII | 1958-01-19 | Ancillis mulieribusque domesticae curae in Urbe addictis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 90 | Pius XII | 1958-01-20 | Dirigentibus Foederationis nationalis Italicae Sodalitatum e Familiis  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 170 | Pius XII | 1958-02-22 | Viae ferratae addictis e tota Italia peregrinationis causa Romae coadu | **another act of the date**: the shelf has `mag:pius-xii/letter-1958-02-22` on 1958-02-22, under another incipit or class |
+| AAS 50 (1958) 205 | Pius XII | 1958-03-09 | Operariis ex urbe Neapoli et Campania Provincia, peregrinationis causa | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 212 | Pius XII | 1958-03-19 | Iuvenibus Sodalitatis Italicae ab Actione Catholica, nonagésimo exeunt | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 216 | Pius XII | 1958-03-23 | Oriundis e Picena Provincia, Romae degentibus | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 265 | Pius XII | 1958-03-30 | Familiis militum bello caducorum et eorum qui nondum in patriam revert | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 268 | Pius XII | 1958-04-10 | Iis qui interfuerunt Conventui XIII Societatis internationalis « de Ps | **another act of the date**: the shelf has `mag:pius-xii/letter-1958-04-10` on 1958-04-10, under another incipit or class |
+| AAS 50 (1958) 282 | Pius XII | 1958-04 | Iis qui interfuerunt Conventui studiorum de Monachatu virorum Oriental | **month-only date**: nothing of the class in 1958-04 is harvested; a create-only category, joined by a curated row alone (no incipit match within the month) |
+| AAS 50 (1958) 286 | Pius XII | 1958-04-13 | Praeclaris Viris ex Africa Delegatis et quibusdam Instituto addictis,  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 287 | Pius XII | 1958-04-16 | Agrorum cultoribus ex Italia, qui interfuerunt Conventui XII nationali | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 318 | Pius XII | 1958-04-26 | Iis quae interfuerunt Conventui IV nationali ex Foederatione Italica « | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 322 | Pius XII | 1958-04-28 | Iis qui convenerant ad Beatificationem Ven. Servae Dei Teresiae a Iesu | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 361 | Pius XII | 1958-04-29 | Dirigentibus et alumnis Comitatus nationalis italici pro orbatis ex op | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 365 | Pius XII | 1958-05-01 | Sodalibus Societatis christianae operariorum italicorum (A.C.L.I.) ex  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 369 | Pius XII | 1958-05-16 | Dirigentibus virorum Consilii, quod « N.A.T.O. Defence College » vocat | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 370 | Pius XII | 1958-05-21 | Iis, quae spirituale auxilium praestant italicis militum copiis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 514 | Pius XII | 1958-06-22 | Iis qui interfuerunt Conventui alteri Foederationis Italicae e negotio | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 518 | Pius XII | 1958-06-29 | Iis qui interfuerunt Conventui XII a « Societate Oto-Rhino-Laryngologi | **another act of the date**: the shelf has `mag:pius-xii/ad-apostolorum-principis-1958` (*Ad Apostolorum Principis*) on 1958-06-29, under another incipit or class |
+| AAS 50 (1958) 523 | Pius XII | 1958-07-02 | Mulieribus Unionis Italicae ab Actione Catholica, ob quinquagesimum im | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 530 | Pius XII | 1958-07-13 | Puellis Sodalitatis Italicae ab Actione Catholica, quae Romam convener | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 674 | Pius XII | 1958-08-20 | Iis qui interfuerunt Conventui internationali Tertii Ordinis sancti Do | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 726 | Pius XII | 1958-09-29 | Iis qui interfuerunt Conventui VII, Romae habito, a « Societate intern | **another act of the date**: the shelf has `mag:pius-xii/letter-1958-09-29` on 1958-09-29, under another incipit or class |
+| AAS 50 (1958) 679 | Pius XII | 1958-09-07 | Iis qui interfuerunt Conventui VII internationali de Archaeologia, qua | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 683 | Pius XII | 1958-09-08 | Iis qui interfuerunt Congressui internationali ex Officialibus iudicia | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 687 | Pius XII | 1958-09-09 | Iis qui interfuerunt Conventui internationali, Romae habito, a « Colle | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 732 | Pius XII | 1958-09-12 | Iis qui interfuerunt Conventui VII internationali a « Societate intern | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 696 | Pius XII | 1958-09-14 | Iis qui interfuenruit tertio Coetui universo, Romae habito ab « Office | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 943 | Pius XII | 1958-09-21 | Iis qui interfuerunt Congressui XII internationali de Philosophia, Ven | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 947 | Pius XII | 1958-09-23 | Rectoribus Seminariorum maiorum Americae Latinae Romae coadunatis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 952 | Pius XII | 1958-10-04 | Iis qui interfuerunt Conventui decimo nationali a Societate Italica de | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 50 (1958) 961 | Pius XII | 1958-10-19 | *Quam Summus Pontifex Pius XII im* — me. paraverat alumnis e Seminario regionali Apuliae habendam | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
 
 </details>
 
@@ -958,6 +1027,101 @@ None among the era's sources.
 
 </details>
 
+<details><summary><b>1978 · Homiliae</b> — 11 unmatched</summary>
+
+| Reference | Pope | Date | Entry | Belief |
+|---|---|---|---|---|
+| AAS 70 (1978) 13 | Paulus VI | 1977-12-25 | In Basilica Vaticana habita, nocte Nativitatis D.N.I.Ch | **another act of the date**: the shelf has `mag:paulus-vi/urbi-et-orbi-christmas-1977` on 1977-12-25, under another incipit or class |
+| AAS 70 (1978) 89 | Paulus VI | 1978-01-01 | Die ad pacem inter nationes fovendam undecimum celebrato, | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 155 | Paulus VI | 1978-01-29 | In Basilica Vaticana, oblata occasione diei leprosis iuvandis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 242 | Paulus VI | 1978-03-05 | In Basilica Vaticana, I expleto saeculo ab obitu Pii IX Pont. Max. | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 288 | Paulus VI | 1978-04-16 | Die beatificationis venerabilis Dei Famulae Mariae Catharinae | **another act of the date**: the shelf has `mag:paulus-vi/homo-quisque-1978` (*Homo quisque*) on 1978-04-16, under another incipit or class |
+| AAS 70 (1978) 325 | Paulus VI | 1978-05-07 | Die beatificationis ven. Dei Famulae Mariae Henricae Dominici | **another act of the date**: the shelf has `mag:paulus-vi/quae-per-caritatem-1978` (*Quae per caritatem*) on 1978-05-07, under another incipit or class |
+| AAS 70 (1978) 390 | Paulus VI | 1978-05-28 | In Basilica Patriarchali S. Pauli in Urbe, die festo Corporis et Sangu | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 394 | Paulus VI | 1978-06-29 | In Basilica Vaticana, die festo SS. Apostolorum Petri et Pauli | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 747 | Ioannes Paulus I | 1978-09-13 | In Lateranensi Basilica, die quo eiusdem possessionem cepit, Romanae d | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 944 | Ioannes Paulus II | 1978-10-22 | In foro Sancti Petri, initio ministerii Supremi catholicae Ecclesiae P | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 984 | Ioannes Paulus II | 1978-11-12 | In Lateranensi Basilica, die eiusdem possessionis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+
+</details>
+
+<details><summary><b>1978 · Allocutiones</b> — 70 unmatched</summary>
+
+| Reference | Pope | Date | Entry | Belief |
+|---|---|---|---|---|
+| AAS 70 (1978) 18 | Paulus VI | 1977-11-07 | Ad sacros Graeciae Praesules, oblata occasione visitationis «Ad limina | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 21 | Paulus VI | 1977-11-10 | Ad Angliae sacros Praesules, visitationis «Ad limina» occasione oblata | **another act of the date**: the shelf has `mag:paulus-vi/avkaensis-1977` (*Avkaënsis*) on 1977-11-10, under another incipit or class |
+| AAS 70 (1978) 23 | Paulus VI | 1977-11-12 | Ad Archiepiscopos et Episcopos Poloniae, oblata occasione visitationis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 25 | Paulus VI | 1977-11-14 | Ad Archiepiscopos et Episcopos Camaruniae, occasione data eorum visita | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 28 | Paulus VI | 1977-11-17 | Ad Nederlandiae sacros Praesules, eorum visitationis «Ad limina » obla | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 95 | Paulus VI | 1977-11-18 | Ad eos qui interfuerunt XIX conventui Consociationis Unitarum Nationum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 97 | Paulus VI | 1977-11-19 | Ad obstetriciae et gynaecologiae-psychosomaticae artis peritos | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 35 | Paulus VI | 1977-11-21 | Ad Iugoslaviae sacros Praesules, occasione data eorum visitationis « A | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 100 | Paulus VI | 1977-11-24 | Ad quosdam Reipublicae Democraticae Germanicae sacros Praesules, occas | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 102 | Paulus VI | 1977-12-01 | Ad Helvetiae sacros Praesules, occasione oblata eorum visitationis « A | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 107 | Paulus VI | 1977-12-01 | Ad Eduardum Gierek ad eumque constantes | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 111 | Paulus VI | 1977-12 | Ad Nicolaum Parsberg Sigurdsson, Islandiae apud Sedem Apostolicam Lega | **month-only date**: nothing of the class in 1977-12 is harvested; a create-only category, joined by a curated row alone (no incipit match within the month) |
+| AAS 70 (1978) 112 | Paulus VI | 1977-12 | Ad Salah Omar Al-Ali, Reipublicae Iraquianae apud Sedem Apostolicam Le | **month-only date**: nothing of the class in 1977-12 is harvested; a create-only category, joined by a curated row alone (no incipit match within the month) |
+| AAS 70 (1978) 113 | Paulus VI | 1977-12-05 | Ad sacros Praesules Galliae Orientalis, occasione oblata eorum visitat | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 164 | Paulus VI | 1977-12-09 | Ad Ecclesiarum Hanoiensis et Hochiminopolitanae, in Vietnamia, sacros  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 119 | Paulus VI | 1977-12-09 | *Ad eos qui interfuerunt generali coetui Pontif* — Commissionis^, a Iustitia et Pace | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 122 | Paulus VI | 1977-12-12 | Ad Victorem Timotheum Likaku, Malaviae apud Sedem Apostolicam Legatum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 123 | Paulus VI | 1977-12-12 | Ad Urna Shankar Bajpai, Indiae apud Sedem Apostolicam Legatum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 124 | Paulus VI | 1977-12-12 | Ad Victorium Cordero di Montezemolo, Italiae apud Sedem Apostolicam Le | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 127 | Paulus VI | 1977-12-15 | Ad Dia Allah El-Fattal, Syriae apud Sedem Apostolicam Legatum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 128 | Paulus VI | 1977-12-15 | Ad Klos Vissesurakarn, Thailandiae apud Sedem Apostolicam Legatum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 129 | Paulus VI | 1977-12-15 | Ad Prudentium Llach Schonnenberg, Reipublicae Salvatorianae apud Sedem | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 39 | Paulus VI | 1977-12-22 | Ad Sacri Collegii Cardinales Romanaeque Curiae Praelatos, instante sol | **another act of the date**: the shelf has `mag:paulus-vi/quanto-christifideles-1977` (*Quanto Christifideles*) on 1977-12-22, under another incipit or class |
+| AAS 70 (1978) 166 | Paulus VI | 1978-01-12 | Ad Moysen Dayan, Israelis a Publicis Negotiis virum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 167 | Paulus VI | 1978-01-13 | Ad Godefridum Allan Crossley, Magnae Britanniae apud Sedem Apostolicam | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 168 | Paulus VI | 1978-01-14 | Ad Nationum apud Sedem Apostolicam Legatos, ineunte anno 1978 | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 174 | Paulus VI | 1978-01-19 | Ad urbis Romae Magistrum et Administratorum coetum, ineunte anno 1978 | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 176 | Paulus VI | 1978-01-26 | Ad eos Societatis S. Francisci Salesii sodales, qui XXI Capitulo Gener | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 179 | Paulus VI | 1978-01-27 | Ad Lazarum Nzorubara, Burundiae apud Sedem Apostolicam Legatum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 181 | Paulus VI | 1978-01-28 | Ad Tribunalis Sacrae Romanae Rotae Decanum, Praelatos Auditores, Offic | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 186 | Paulus VI | 1978-02-02 | *Die festo Praesentationis Domini, in Aula Clementina* — • | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 252 | Paulus VI | 1978-02-09 | Ad Chow Shu-Kai, Sinarum Legatum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 190 | Paulus VI | 1978-02-10 | Ad curiones paroeciarum Romanae dioecesis ceterosque cleri presbyteros | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 253 | Paulus VI | 1978-02-13 | Ad Anvarum El-Sadat, Praesidem Reipublicae Arabicae Aegyptiacae | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 254 | Paulus VI | 1978-03-04 | Ad sacros Scotiae Praesules, occasione oblata eorum visitationis « Ad  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 257 | Paulus VI | 1978-03-08 | *Ad eos qui Conventui interfuerunt Pont. Cons* — Instrumentis Communicationis Socialis praepositi | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 290 | Paulus VI | 1978-04-06 | Ad sacros Burundiae Praesules, occasione oblata eorum visitationis «Ad | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 382 | Paulus VI | 1978-04-20 | Ad sacros Praesules districtus Neo-Eboracensis, oblata occasione eorum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 333 | Paulus VI | 1978-04-25 | Ad dioecesis Pennensis-Piscariensis Christifideles, Summo Pontifici gr | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 335 | Paulus VI | 1978-04-29 | Ad Hussein Ibn Tallal, Iordaniae Regem | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 336 | Paulus VI | 1978-05-05 | Ad Lombe Phyllidem Chibesakunda, Zambiae Legatum apud Sedem Apostolica | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 338 | Paulus VI | 1978-05-08 | Ad sacros Nicaraguae Praesules, occasione oblata eorum visitationis «  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 340 | Paulus VI | 1978-05-19 | Ad novum Consilium Secretariae Generalis Synodi Episcoporum | **another act of the date**: the shelf has `mag:paulus-vi/priscis-iam-inde-1978` (*Priscis iam inde*) on 1978-05-19, under another incipit or class |
+| AAS 70 (1978) 410 | Paulus VI | 1978-05-24 | Ad sacros Praesules Conferentiae Episcopalis Italicae, occasione habit | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 412 | Paulus VI | 1978-05-26 | Ad Archiepiscopos et Episcopos VI et VIII Regionis pastoralis Foederat | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 416 | Paulus VI | 1978-05-29 | *Ad sodales O.F.M* — Conventualium, post actum in Italica urbe Asisio CXC Capitulum Generale | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 419 | Paulus VI | 1978-06-15 | Ad sacros Praesules Iv et IX Regionis pastoralis Foederatarum Civitatu | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 423 | Paulus VI | 1978-06-15 | Ad Exc.um Virum A_lha.ji Sir Dawda Kairaba Jawara, Gam-* biae Praeside | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 425 | Paulus VI | 1978-06-22 | Ad quosdam sacros Praesules nationis Cubanae, occasione visitationis « | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 426 | Paulus VI | 1978-06-23 | Ad sacrum Cardinalium Collegium, omina et vota Summo Pontifici proment | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 461 | Paulus VI | 1978-06-26 | Ad Iosephum L. H. Ceulen, Nederlandiae apud Sedem Apostolicam Legatum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 463 | Paulus VI | 1978-07-01 | Ad Melitonem, Chalcedoniae Metropolitam eundemque Decanum sanctae Syno | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 464 | Paulus VI | 1978-07-06 | Ad Angelum de Moj ana di Cologna, Magnum Magistrum Militaris Ordinis M | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 465 | Paulus VI | 1978-07-10 | Ad Callistum Hatungimana, apud Sedem Apostolicam Ruandae Legatum , | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 691 | Ioannes Paulus I | 1978-08-27 | *Ad S.R.E* — Cardinales et ad totius orbis catholici Christifideles, postridie ipsius electionem | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 703 | Ioannes Paulus I | 1978-08-30 | *Ad S.R.E* — Cardinales, post Conclavis exitum Romae adhuc exstantes | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 705 | Ioannes Paulus I | 1978-08-31 | Ad Legatos Nationum apud Sedem Apostolicam | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 708 | Ioannes Paulus I | 1978-09-01 | Ad diurnarios scriptores, in Civitatem Vaticanam publica cum auctorita | **another act of the date**: the shelf has `mag:ioannes-paulus-i/letter-1978-09-01`, `mag:ioannes-paulus-i/progredientibus-iam-1978` (*Progredientibus iam*), `mag:ioannes-paulus-i/propterea-maxime-1978` (*Propterea maxime*) on 1978-09-01, under another incipit or class |
+| AAS 70 (1978) 738 | Ioannes Paulus I | 1978-09-04 | Ad clarissimos Viros e Legationibus Extraordinariis, qui Missae celebr | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 741 | Ioannes Paulus I | 1978-09-07 | Ad presbyteros Romanae dioecesis, coram admissos | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 747 | Ioannes Paulus I | 1978-09-13 | Ad Romanae Civitatis supremum Moderatorem | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 765 | Ioannes Paulus I | 1978-09-21 | Ad sacros Praesules XII Regionis Pastoralis Foederatarum Americae Sept | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 768 | Ioannes Paulus I | 1978-09-28 | Ad quosdam sacros Praesules Insularum Philippinarum, occasione oblata  | **another act of the date**: the shelf has `mag:ioannes-paulus-i/letter-1978-09-28` on 1978-09-28, under another incipit or class |
+| AAS 70 (1978) 919 | Ioannes Paulus II | 1978-10-17 | *Ad S.R.E* — Cardinales ad totiusque orbis bonae voluntatis homines, postridie ipsius electionem | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 934 | Ioannes Paulus II | 1978-10-18 | *Ad eosdem S.R.E* — Cardinales, quos salutationis causa coram admisit .......... ¿ | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 936 | Ioannes Paulus II | 1978-10-20 | Ad Legatos nationum apud Sedem Apostolicam | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 939 | Ioannes Paulus II | 1978-10-21 | Ad diurnarios scriptores, in Civitate Vaticana publice probatos | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 977 | Ioannes Paulus II | 1978-10-22 | Ad aliarum Religionum christianarum Legatos, qui Missae celebrationi o | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 983 | Ioannes Paulus II | 1978-10-23 | Ad Legationes extra ordinem, eadem de causa praesentes | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 70 (1978) 983 | Ioannes Paulus II | 1978-11-12 | Ad Romanae Civitatis supremum Moderatorem | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+
+</details>
+
 <details><summary><b>1978 · Nuntii</b> — 4 unmatched</summary>
 
 | Reference | Pope | Date | Entry | Belief |
@@ -1017,6 +1181,97 @@ None among the era's sources.
 | AAS 104 (2012) 479 | Benedictus XVI | 2010-11-06 | *Sponsus noster* — Venerabili Dei Servae Barbarae Maix, caelitum Beatorum tribuitur dignitas | **shelf gap**: nothing of this date is harvested |
 | AAS 104 (2012) 482 | Benedictus XVI | 2011-07-03 | *Ibi vacabimus* — Venerabili Dei Servo Ioanni Scheffler, Beatorum honores decernuntur | **shelf gap**: nothing of this date is harvested |
 | AAS 104 (2012) 413 | Benedictus XVI | 2012-02-14 | *In Monte Sancto* — Sanctuario Gostyni Beatae Mariae Virgini dicato Rosa aurea tribuitur | **shelf gap**: nothing of this date is harvested |
+
+</details>
+
+<details><summary><b>2012 · Homiliae</b> — 34 unmatched</summary>
+
+| Reference | Pope | Date | Entry | Belief |
+|---|---|---|---|---|
+| AAS 104 (2012) 1 | Benedictus XVI | 2011-12-12 | Bicentenario Independentiae civitatum Australis et Regionis Caribicae  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 6 | Benedictus XVI | 2011-12-24 | In Sollemnitate Natalis Domini | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 10 | Benedictus XVI | 2011-12-31 | Te Deum ad gratias Ipsi reddendas exeunte anno 2011 | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 14 | Benedictus XVI | 2012-01-01 | In Sanctae Dei Genetricis Mariae Sollemnitate | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 18 | Benedictus XVI | 2012-01-06 | In Epiphaniae Domini Sollemnitate, dum Episcopi consecrantur | **another act of the date**: the shelf has `mag:benedictus-xvi/world-mission-day-2012` on 2012-01-06, under another incipit or class |
+| AAS 104 (2012) 87 | Benedictus XVI | 2012-01-08 | In Festo Baptismatis Domini | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 90 | Benedictus XVI | 2012-02-02 | In Domini Praesentationis Festivitate, occurrente XVI Die Consecratae  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 163 | Benedictus XVI | 2012-02-19 | In Eucharistica Concelebratione cum novis Cardinalibus | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 167 | Benedictus XVI | 2012-02-22 | Occasione Quadragesimalis Stationis et Cinerum impositionis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 315 | Benedictus XVI | 2012-03-25 | *Iter apostolicum in Mexicum et Cubam* — In area Leonensi «Expo Bicentenario» | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 319 | Benedictus XVI | 2012-03-25 | *Iter apostolicum in Mexicum et Cubam* — In Leonensi Basilica Cathedrali Beatae Mariae Virginis «de la Luz» | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 322 | Benedictus XVI | 2012-03-28 | *Iter apostolicum in Mexicum et Cubam* — In area Habanensi «Plaza de la Revolución José Martí» | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 326 | Benedictus XVI | 2012-04-01 | In Dominica in Palmis de Passione Domini | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 330 | Benedictus XVI | 2012-04-05 | In Missa Chrismali | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 334 | Benedictus XVI | 2012-04-05 | Dum Eucharistia «in Cena Domini» celebratur | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 415 | Benedictus XVI | 2012-04-07 | In Vigilia Paschali | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 418 | Benedictus XVI | 2012-04-16 | Dum Beatissimus Pater octogesimum quintum diem natalem celebrat | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 422 | Benedictus XVI | 2012-04-29 | In celebratione Eucharistica IV Dominicae Paschae in qua sacerdotales  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 486 | Benedictus XVI | 2012-05-27 | In Sollemnitate Pentecostes | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 543 | Benedictus XVI | 2012-06-03 | Apud Brexii Hortos occasione VII Universalis Familiarum Conventus | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 547 | Benedictus XVI | 2012-06-07 | In Sollemnitate Sanctissimi Corporis et Sanguinis Christi | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 550 | Benedictus XVI | 2012-06-29 | In Sollemnitate Sanctorum Petri et Pauli Apostolorum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 636 | Benedictus XVI | 2012-07-15 | Habita in area Petriana Tusculi | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 704 | Benedictus XVI | 2012-08-15 | In Assumptione Beatae Mariae Virginis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 797 | Benedictus XVI | 2012-09-16 | *Iter in Libanum* — Beryti, dum Summus Pontifex Eucharistiam celebrat et Ap. Adhortationem «Ecclesia in Medio  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 800 | Benedictus XVI | 2012-10-04 | Laureti, dum Eucharistia apud forum Sanctuarii celebratur | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 874 | Benedictus XVI | 2012-10-07 | Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A | **another act of the date**: the shelf has `mag:benedictus-xvi/apostolic-letter-2012-10-07-1`, `mag:benedictus-xvi/apostolic-letter-2012-10-07-2` on 2012-10-07, under another incipit or class |
+| AAS 104 (2012) 878 | Benedictus XVI | 2012-10-11 | Anno Fidei ineunte | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 883 | Benedictus XVI | 2012-10-21 | In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba | **another act of the date**: the shelf has `mag:benedictus-xvi/apostolic-letter-2012-10-21-1`, `mag:benedictus-xvi/apostolic-letter-2012-10-21-2`, `mag:benedictus-xvi/apostolic-letter-2012-10-21-3`, `mag:benedictus-xvi/apostolic-letter-2012-10-21-4`, `mag:benedictus-xvi/apostolic-letter-2012-10-21-5`, `mag:benedictus-xvi/apostolic-letter-2012-10-21-6`, `mag:benedictus-xvi/apostolic-letter-2012-10-21-7` on 2012-10-21, under another incipit or class |
+| AAS 104 (2012) 888 | Benedictus XVI | 2012-10-28 | In Conclusione XIII Coetus Generalis Ordinarii Synodi Episcoporum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 892 | Benedictus XVI | 2012-10-31 | Occasione quingentesimae anniversariae memoriae inaugurationis camerae | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1005 | Benedictus XVI | 2012-11-03 | Occasione Cappellae Papalis in Suffragio pro Cardinalibus et Episcopis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1008 | Benedictus XVI | 2012-11-24 | Consistorio ad sex novos Cardinales creandos eveniente | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1012 | Benedictus XVI | 2012-11-25 | Dum Beatissimus Pater Sacram Eucharistiam cum Cardinalibus nuper creat | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+
+</details>
+
+<details><summary><b>2012 · Allocutiones</b> — 43 unmatched</summary>
+
+| Reference | Pope | Date | Entry | Belief |
+|---|---|---|---|---|
+| AAS 104 (2012) 22 | Benedictus XVI | 2011-12-10 | Ad Italicas societates cooperativas ac argentarias creditorias foedera | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 24 | Benedictus XVI | 2011-12-18 | *Dum Beatissimus Pater carcerem v.d* — «Rebibbia» visit | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 28 | Benedictus XVI | 2011-12-18 | *Summus Pontifex in carcere v.d* — «Rebibbia» ad rogata circumstantium viva voce respondet | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 34 | Benedictus XVI | 2011-12-22 | Ad Romanam Curiam occasione gratulandi inter se de propinquo Die Natal | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 40 | Benedictus XVI | 2012-01-06 | In publica precationis «Angelus» recitatione, nuntius de Consistorii c | **another act of the date**: the shelf has `mag:benedictus-xvi/world-mission-day-2012` on 2012-01-06, under another incipit or class |
+| AAS 104 (2012) 93 | Benedictus XVI | 2012-01-09 | Dum Beatissimus Pater Legatis civitatum apud Sanctam Sedem omina ob No | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 100 | Benedictus XVI | 2012-01-20 | Ad itineris Neocatecumenalis Communitates | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 103 | Benedictus XVI | 2012-01-21 | Ad Sacrae Rotae Romanae Tribunal, occasione inaugurationis Anni Iudici | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 108 | Benedictus XVI | 2012-01-27 | Ad Congregationis pro Doctrina Fidei Sessionem Plenariam | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 171 | Benedictus XVI | 2012-02-10 | Ad Opus Fundatum «Giovanni Paolo II per il Sahel» | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 173 | Benedictus XVI | 2012-02-16 | Ad participantes Symposui Africae ac Europae Episcoporum | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 176 | Benedictus XVI | 2012-02-18 | Occasione publici ordinarii Consistorii ad novos Cardinales creandos s | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 181 | Benedictus XVI | 2012-02-23 | Dum Beatissimus Pater parochos et presbyteros Romae convenit | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 191 | Benedictus XVI | 2012-02-25 | Ad participes Conventus Pontificiae Academiae pro Vita | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 338 | Benedictus XVI | 2012-03-23 | *Iter apostolicum in Mexicum et Cubam* — Colloquium Beatissimi Patris cum diurnariis dum iter aërium suscipit | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 343 | Benedictus XVI | 2012-03-26 | *Iter apostolicum in Mexicum et Cubam* — In salutatione adventus apud internationalem aëroportum «Antonio Maceo» Sancti Iacobi in C | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 346 | Benedictus XVI | 2012-03-28 | *Iter apostolicum in Mexicum et Cubam* — Postquam Summus Pontifex salutatus est apud internationalem aëroportum «José Martí» in urb | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 348 | Benedictus XVI | 2012-04-02 | Ad Hispanos iuvenes Mundialis Diei Iuventutis anno 2011 Matriti partic | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 426 | Benedictus XVI | 2012-05-03 | Ad Universitatem «Sacro Cuore» quinquagesimam anniversariam memoriam F | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 490 | Benedictus XVI | 2012-05-11 | Ad nationales moderatores Pontificalium Operum Missionalium | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 493 | Benedictus XVI | 2012-05-13 | Ad Christifideles apud Sanctuarium in monte Alverniae | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 555 | Benedictus XVI | 2012-06-01 | Mediolani, dum Beatissimus Pater cives in Cathedrali area convenit | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 558 | Benedictus XVI | 2012-06-01 | Occasione Concentus Musici apud theatrum «La Scala» in honorem Summi P | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 560 | Benedictus XVI | 2012-06-11 | Ad pa rticipes XV universalis Seminarii Catholicorum Cappellanorum Civ | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 707 | Benedictus XVI | 2012-09-07 | Ad episcopos nuper consecratos | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 805 | Benedictus XVI | 2012-09-08 | Ad participes XXIII Congressus Mariologici Internationalis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 808 | Benedictus XVI | 2012-09-14 | *Iter apostolicum in Libanum* — Colloquium Beatissimi Patris cum diurnariis dum iter aërium suscipit | **another act of the date**: the shelf has `mag:benedictus-xvi/ecclesia-in-medio-oriente-2012` (*Ecclesia in Medio Oriente*) on 2012-09-14, under another incipit or class |
+| AAS 104 (2012) 812 | Benedictus XVI | 2012-09-14 | *Iter in Libanum* — Occasione salutationis ob adventum Beatissimi Patris in internationalem aëroportum Beryten | **another act of the date**: the shelf has `mag:benedictus-xvi/ecclesia-in-medio-oriente-2012` (*Ecclesia in Medio Oriente*) on 2012-09-14, under another incipit or class |
+| AAS 104 (2012) 815 | Benedictus XVI | 2012-09-14 | *Iter in Libanum* — In Sancti Pauli Basilicae visitatione, ubi Apostolicam Adhortationem Postsynodalem «Eccles | **another act of the date**: the shelf has `mag:benedictus-xvi/ecclesia-in-medio-oriente-2012` (*Ecclesia in Medio Oriente*) on 2012-09-14, under another incipit or class |
+| AAS 104 (2012) 819 | Benedictus XVI | 2012-09-15 | *Iter in Libanum* — Dum Beatissimus Pater Rei Publicae Institutionum sodales, gubernatores, legatos, religionu | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 824 | Benedictus XVI | 2012-09-16 | *Iter in Libanum* — Ritus quo apud Berytensem aëroportum Summus Pontifex dimittitur | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 826 | Benedictus XVI | 2012-09-20 | Ad Episcopos participes Congressus a Congregatione pro Episcopis appar | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 895 | Benedictus XVI | 2012-10-08 | Ad primam Sessionem Generalem XIII Coetus Generalis Ordinarii Synodi E | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 900 | Benedictus XVI | 2012-10-27 | Ad ultimam Sessionem Generalem XIII Coetus Generalis Ordinarii Synodi  | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1016 | Benedictus XVI | 2012-11-09 | Ad LXXXI generalem Coetum Publicae Securitatis Custodum Internationali | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1019 | Benedictus XVI | 2012-11-15 | Occasione Plenariae Sessionis Pontificii Consilii ad Unitatem Christia | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1022 | Benedictus XVI | 2012-11-17 | Ad Congressionem a Pontificio Consilio pro Valetudinis Administris app | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1025 | Benedictus XVI | 2012-11-22 | Ad XVII conventum Moderatorum Administrationum Carcerum Consilii Europ | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1027 | Benedictus XVI | 2012-11-23 | Ad XXIII Universalem Conventum Apostolatus Maris | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1030 | Benedictus XVI | 2012-12-01 | Ad Peregrinantes in Urbem Spectaculis Itinerantibus addictos | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1033 | Benedictus XVI | 2012-12-03 | Ad XXVII Plenariam Sessionem Pontificii Consilli de Iustitia et Pace | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1036 | Benedictus XVI | 2012-12-03 | Ad Sodales venerabilis Anglici Collegii Romae | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
+| AAS 104 (2012) 1039 | Benedictus XVI | 2012-12-07 | Ad sodales Commissionis Theologicae Internationalis | **no record of the date**: the pope's harvested records hold nothing of this date (the class's shelf is not harvested; the creator reads the entry, §8, §9) |
 
 </details>
 
@@ -1085,7 +1340,7 @@ None among the era's sources.
 
 ## 8. Created from the Acta
 
-The data carries **198** AAS-only records from the era and the creator, re-run here over the shelf records, produces **198** — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign).
+The data carries **386** AAS-only records from the era and the creator, re-run here over the shelf records, produces **386** — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign).
 
 Each record carries `source.url` = the whole-volume PDF for a volume source and `null` for an index PDF (spec 2a §4), the
 fixture's `retrieved` date, `source.shelf` `aas/{year}`, and `acta.part` for a double volume (`"I"` for 1917).
@@ -1098,10 +1353,13 @@ fixture's `retrieved` date, `source.shelf` `aas/{year}`, and `acta.part` for a d
 | Epistulae Apostolicae | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
 | Litterae Decretales | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | Epistulae | 0 | 26 | 14 | 1 | 3 | 0 | 44 |
+| Homiliae | 0 | 0 | 0 | 0 | 10 | 34 | 44 |
+| Allocutiones | 0 | 0 | 0 | 37 | 64 | 41 | 142 |
+| Sermones | 0 | 1 | 1 | 0 | 0 | 0 | 2 |
 | Nuntii televisifici | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
-| **Total** | **2** | **54** | **60** | **36** | **31** | **15** | **198** |
+| **Total** | **2** | **55** | **61** | **73** | **105** | **90** | **386** |
 
-By class: apostolic-letter+motu-proprio 3; apostolic-letter 118; letter 44; message 1; papal-bull+apostolic-constitution 31; papal-bull 1. Provisional (no incipit read): 9.
+By class: apostolic-letter+motu-proprio 3; apostolic-letter 118; discourse-address 144; homily 44; letter 44; message 1; papal-bull+apostolic-constitution 31; papal-bull 1. Provisional (no incipit read): 196.
 
 **Circumscription material.** Of the 31 AAS-born constitutions of the era, the index describes 20 with an erection or elevation
 verb (*conditur*, *erigitur*, *constituitur*, *dismembrato*, *evehitur*, *attollitur*, *extollitur*); none carries `keywords` or `actKind` (spec 2a §4).
@@ -1122,7 +1380,7 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 
 </details>
 
-<details><summary><b>1917-I</b> — 54 created</summary>
+<details><summary><b>1917-I</b> — 55 created</summary>
 
 | Reference | Category | Id | Title | Index line | Note |
 |---|---|---|---|---|---|
@@ -1179,11 +1437,12 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 9-I (1917) 380 (page recovered: unique) | Epistulae | `mag:benedictus-xv/si-quid-est-1917` | Si- quid est. Ad R. P. D. Alfredum Louwick, sacerdotum a Missione vicarium generalem, de sodalitio «Mulierum a caritate » abhinc tribus saeculis instituto • • • | ` 13 Si- quid est. - Ad R. P. D. Alfredum Louwick, sacerdo­ / tum a Missione vicarium generalem, de sodalitio / «Mulierum a caritate » abhinc tribus saeculis in­ / stituto • • •` |  |
 | AAS 9-I (1917) 381 (page recovered: unique) | Epistulae | `mag:benedictus-xv/qui-cancellarii-munere-1917` | Qui, Cancellarii munere. Ad Petrum S. R. E. card. La Fontaine, patriarcham Venetiarum, gratias persolvens de officiosissimis litteris quibus ille, una cum doctoribus disciplinae iuris tradendae, de novi Codicis promulgatione B. P. gratulatus est | ` 16 Qui, Cancellarii munere. - Ad Petrum S. R. E. card. / La Fontaine, patriarcham Venetiarum, gratias per­ / solvens de officiosissimis litteris quibus ille, una / cum doctoribus disciplinae iuris tradendae, de novi / Codicis promulgatione B. P. gratulatus est . . .` |  |
 | AAS 9-I (1917) 486 (page recovered: unique) | Epistulae | `mag:benedictus-xv/redditae-sunt-nobis-1917` | Redditae sunt Nobis. Ad R. P. D. Iulium Mauritium, episcopum Sedunensem, ceterosque Helvetiae episcopos, de communi epistola, obsequii amorisque plena, gratias persolvens | ` 10 Redditae sunt Nobis. - Ad R. P. D. Iulium Mauritium, / episcopum Sedunensem, ceterosque Helvetiae epi­ / scopos, de communi epistola, obsequii amorisque / plena, gratias persolvens` |  |
+| AAS 9-I (1917) 108 | Sermones | `mag:benedictus-xv/ai-dilettissimi-nostri-figli-1917` | Ai dilettissimi nostri figli. Ad sacros quadragesi- | `1917 Febr. 11 Ai dilettissimi nostri figli. - Ad sacros quadragesi- / 108` |  |
 | AAS 9-I (1917) 561 (page recovered: unique) | Litterae Apostolicae Motu proprio datae | `mag:benedictus-xv/decessor-noster-1917` | Decessor Noster. De ecclesia S. Mariae Angelorum in Portiuncula Apostolicae Sedi immediate subiecta | ` Nov. 21 Decessor Noster. - De ecclesia S. Mariae Angelorum / in Portiuncula Apostolicae Sedi immediate subiecta` |  |
 
 </details>
 
-<details><summary><b>1931</b> — 60 created</summary>
+<details><summary><b>1931</b> — 61 created</summary>
 
 | Reference | Category | Id | Title | Index line | Note |
 |---|---|---|---|---|---|
@@ -1247,10 +1506,11 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 23 (1931) 440 | Epistulae | `mag:pius-xi/monumentum-insigne-1931` | Monumentum insigne. ad Emum P. D. Sebastianum Cardinalem Lerne da Silveira Cintra, Archiepiscopum , S. Sebastiani Fluminis Ianuarii, quem Legatum deputat ad monumentum, nationis brasilianae obsequium, Sanctissimo Redemptori dedicandum | ` » Sept. 14 Monumentum insigne. - ad Emum P. D. Sebastianum / Cardinalem Lerne da Silveira Cintra, Archiepiscopum / , S. Sebastiani Fluminis Ianuarii, quem Legatum depu­ / tat ad monumentum, nationis brasilianae obsequium, / Sanctissimo Redemptori dedicandum 440` |  |
 | AAS 23 (1931) 441 | Epistulae | `mag:pius-xi/memoriam-suavissimam-1931` | Memoriam suavissimam. Ad Emum P. D. Raphaelem tit. S. Hieronymi Illyiicorum S. R. E. Presbyterum Cardinalem Scapinelli di Leguigno, Sanctitatis Suae Datarium, appetente natali quinquagesimo sacerdotii eius | ` » Sept. 19 Memoriam suavissimam. - Ad Emum P. D. Raphaelem / tit. S. Hieronymi Illyiicorum S. R. E. Presbyterum / Cardinalem Scapinelli di Leguigno, Sanctitatis Suae / Datarium, appetente natali quinquagesimo sacerdotii / eius 441` |  |
 | AAS 23 (1931) 442 | Epistulae | `mag:pius-xi/libenti-sane-1931` | Libenti sane. Ad RR. PP. DD. Leopoldum Preçan, Archiepiscopum Olomucensem ceterosque Cechoslovachiae locorum Ordinarios, offieiosis litteris respondet ex communi conventu datis | ` » Oct. 21 Libenti sane. - Ad RR. PP. DD. Leopoldum Preçan, Ar­ / chiepiscopum Olomucensem ceterosque Cechoslova- / chiae locorum Ordinarios, offieiosis litteris respondet ex / communi conventu datis 442` |  |
+| AAS 23 (1931) 229 | Sermones | `mag:pius-xi/discourse-address-1931-05-31` † | Noi vogliamo dedicare, habitus in aula sacri Consistorii, post praelectum decretum super virtutibus Ven. S. D. Glyeerii Landriani, Sch. Piarum | ` 1931 Maii 31 Noi vogliamo dedicare, habitus in aula sacri Consistorii, / post praelectum decretum super virtutibus Ven. S. D. / Glyeerii Landriani, Sch. Piarum 229` |  |
 
 </details>
 
-<details><summary><b>1958</b> — 36 created</summary>
+<details><summary><b>1958</b> — 73 created</summary>
 
 | Reference | Category | Id | Title | Index line | Note |
 |---|---|---|---|---|---|
@@ -1290,10 +1550,47 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 50 (1958) 848 | Litterae Apostolicae | `mag:pius-xii/vita-pastoricia-1958` | Vita Pastoricia. Beata Maria Virgo a Lapurdo in Caelestem Patronam Piae Unionis Pastorum Italicorum eligitur | ` » Iulii 11 Vita Pastoricia. - Beata Maria Virgo a Lapurdo in Caelestem Pa­ / tronam Piae Unionis Pastorum Italicorum eligitur .... 848` |  |
 | AAS 50 (1958) 1024 | Litterae Apostolicae | `mag:pius-xii/sicut-quercus-1958` | Sicut quercus. Ecclesia paroecialis Beatae Mariae Virginis « de la Encina » in oppido vulgo « Ponferrada », Asturicensis dioecesis, privilegiis Basilicae Minoris honestatur | ` » » 12 Sicut quercus. - Ecclesia paroecialis Beatae Mariae Virginis « de / la Encina » in oppido vulgo « Ponferrada », Asturicensis dioe­ / cesis, privilegiis Basilicae Minoris honestatur . . . . . . 1024` |  |
 | AAS 50 (1958) 310 | Epistulae | `mag:pius-xii/le-congres-1958` | Le Congrès. Ad Excmum P. D. Henricum Alexandrum Chappoulie, Episcopum Andegavensem, ob indictum LXIX Conventum Pastoralem Galliae, sub titulo «L'Union des Œuvres Catholiques de France » | ` » Apr. 1 Le Congrès. - Ad Excmum P. D. Henricum Alexandrum Chappoulie, / Episcopum Andegavensem, ob indictum LXIX Conventum Pasto- / ralem Galliae, sub titulo «L'Union des Œuvres Catholiques de / France » . ........ . 310` |  |
+| AAS 50 (1958) 31 | Allocutiones | `mag:pius-xii/discourse-address-1957-12-03` † | Iis qui interfuerunt Conventui tertio Sodalitatis Italicae pro Consilio Municipiorum Europae | `1957 Dec. 3 Iis qui interfuerunt Conventui tertio Sodalitatis Italicae pro Con­ / silio Municipiorum Europae 31` |  |
+| AAS 50 (1958) 34 | Allocutiones | `mag:pius-xii/discourse-address-1957-12-09` † | Iis qui interfuerunt Conventui alteri universali Statuum religiosae perfectionis, Romae habito | ` » » 9 Iis qui interfuerunt Conventui alteri universali Statuum religiosae / perfectionis, Romae habito ........... 34` |  |
+| AAS 50 (1958) 82 | Allocutiones | `mag:pius-xii/discourse-address-1958-01-03` † | Iis quae interfuerunt Conventui, Romae habito, e Sacris Virginibus addictis puellarum Sodalitatibus ab Actione Catholica Italiana | `1958 Ian. 3 Iis quae interfuerunt Conventui, Romae habito, e Sacris Virginibus / addictis puellarum Sodalitatibus ab Actione Catholica Italiana . 82` |  |
+| AAS 50 (1958) 153 | Allocutiones | `mag:pius-xii/discourse-address-1958-01-11` † | Moderatoribus Generalibus Religiosorum Ordinum ac Sodalitatum in Urbe exstantibus | ` » » 11 Moderatoribus Generalibus Religiosorum Ordinum ac Sodalitatum / in Urbe exstantibus 153` |  |
+| AAS 50 (1958) 150 | Allocutiones | `mag:pius-xii/discourse-address-1958-01-14` † | Moderatoribus, Docentibus atque alumnis Pontificii Athenaei, quod « Angelicum » nuncupatur | ` » » 14 Moderatoribus, Docentibus atque alumnis Pontificii Athenaei, quod / « Angelicum » nuncupatur ............ 150` |  |
+| AAS 50 (1958) 161 | Allocutiones | `mag:pius-xii/discourse-address-1958-01-18` † | Ad Parochos Urbis et Concionatores sacri temporis quadragesimalis | ` » » 18 Ad Parochos Urbis et Concionatores sacri temporis quadragesimalis 161` |  |
+| AAS 50 (1958) 85 | Allocutiones | `mag:pius-xii/discourse-address-1958-01-19` † | Ancillis mulieribusque domesticae curae in Urbe addictis | ` » » 19 Ancillis mulieribusque domesticae curae in Urbe addictis ... 85` |  |
+| AAS 50 (1958) 90 | Allocutiones | `mag:pius-xii/discourse-address-1958-01-20` † | Dirigentibus Foederationis nationalis Italicae Sodalitatum e Familiis cum multa prole | ` » » 20 Dirigentibus Foederationis nationalis Italicae Sodalitatum e Fa­ / miliis cum multa prole 90` |  |
+| AAS 50 (1958) 170 | Allocutiones | `mag:pius-xii/discourse-address-1958-02-22` † | Viae ferratae addictis e tota Italia peregrinationis causa Romae coadunatis | `1958 Febr. 22 Viae ferratae addictis e tota Italia peregrinationis causa Romae / coadunatis 170` |  |
+| AAS 50 (1958) 205 | Allocutiones | `mag:pius-xii/discourse-address-1958-03-09` † | Operariis ex urbe Neapoli et Campania Provincia, peregrinationis causa Romae coadunatis | ` » Mart. 9 Operariis ex urbe Neapoli et Campania Provincia, peregrinationis / causa Romae coadunatis 205` |  |
+| AAS 50 (1958) 212 | Allocutiones | `mag:pius-xii/discourse-address-1958-03-19` † | Iuvenibus Sodalitatis Italicae ab Actione Catholica, nonagésimo exeunte anno ab eadem Sodalitate condita, Romae in foro S. Petri coadunatis | ` » » 19 Iuvenibus Sodalitatis Italicae ab Actione Catholica, nonagésimo / exeunte anno ab eadem Sodalitate condita, Romae in foro / S. Petri coadunatis 212` |  |
+| AAS 50 (1958) 216 | Allocutiones | `mag:pius-xii/discourse-address-1958-03-23` † | Oriundis e Picena Provincia, Romae degentibus | ` » » 23 Oriundis e Picena Provincia, Romae degentibus 216` |  |
+| AAS 50 (1958) 265 | Allocutiones | `mag:pius-xii/discourse-address-1958-03-30` † | Familiis militum bello caducorum et eorum qui nondum in patriam reverterunt, Romae coadunatis | ` » » 30 Familiis militum bello caducorum et eorum qui nondum in patriam / reverterunt, Romae coadunatis 265` |  |
+| AAS 50 (1958) 268 | Allocutiones | `mag:pius-xii/discourse-address-1958-04-10` † | Iis qui interfuerunt Conventui XIII Societatis internationalis « de Psychologie appliquée », Romae habito | ` » Apr. 10 Iis qui interfuerunt Conventui XIII Societatis internationalis « de / Psychologie appliquée », Romae habito 268` |  |
+| AAS 50 (1958) 286 | Allocutiones | `mag:pius-xii/discourse-address-1958-04-13` † | Praeclaris Viris ex Africa Delegatis et quibusdam Instituto addictis, quod vocant « Centre de Documentation et de Diffusion des Industries Minérales et Energétiques d'Outre Mer » | ` » » 13 Praeclaris Viris ex Africa Delegatis et quibusdam Instituto ad­ / dictis, quod vocant « Centre de Documentation et de Diffusion / des Industries Minérales et Energétiques d'Outre Mer »... 286` |  |
+| AAS 50 (1958) 287 | Allocutiones | `mag:pius-xii/discourse-address-1958-04-16` † | Agrorum cultoribus ex Italia, qui interfuerunt Conventui XII nationali, Romae habito | ` » » 16 Agrorum cultoribus ex Italia, qui interfuerunt Conventui XII natio­ / nali, Romae habito 287` |  |
+| AAS 50 (1958) 318 | Allocutiones | `mag:pius-xii/discourse-address-1958-04-26` † | Iis quae interfuerunt Conventui IV nationali ex Foederatione Italica « Congregationum Marialium » puellarum, Romae habito | ` » » 26 Iis quae interfuerunt Conventui IV nationali ex Foederatione Ita­ / lica « Congregationum Marialium » puellarum, Romae habito . 318` |  |
+| AAS 50 (1958) 322 | Allocutiones | `mag:pius-xii/discourse-address-1958-04-28` † | Iis qui convenerant ad Beatificationem Ven. Servae Dei Teresiae a Iesu Jornet Ibars, fundatricis Congregationis Parvarum Sororum Senum Derelictorum | ` » » 28 Iis qui convenerant ad Beatificationem Ven. Servae Dei Teresiae a / Iesu Jornet Ibars, fundatricis Congregationis Parvarum Soro­ / rum Senum Derelictorum 322` |  |
+| AAS 50 (1958) 361 | Allocutiones | `mag:pius-xii/discourse-address-1958-04-29` † | Dirigentibus et alumnis Comitatus nationalis italici pro orbatis ex operariis natis | ` » » 29 Dirigentibus et alumnis Comitatus nationalis italici pro orbatis ex / operariis natis 361` |  |
+| AAS 50 (1958) 365 | Allocutiones | `mag:pius-xii/discourse-address-1958-05-01` † | Sodalibus Societatis christianae operariorum italicorum (A.C.L.I.) ex Urbe et Romana Provincia in festo S._ Ioseph Opificis, in Basilica Vaticana coadunatis | ` » Maii 1 Sodalibus Societatis christianae operariorum italicorum (A.C.L.I.) / ex Urbe et Romana Provincia in festo S._ Ioseph Opificis, in / Basilica Vaticana coadunatis 365` |  |
+| AAS 50 (1958) 369 | Allocutiones | `mag:pius-xii/discourse-address-1958-05-16` † | Dirigentibus virorum Consilii, quod « N.A.T.O. Defence College » vocatur | ` » » 16 Dirigentibus virorum Consilii, quod « N.A.T.O. Defence College » / vocatur . . 369` |  |
+| AAS 50 (1958) 370 | Allocutiones | `mag:pius-xii/discourse-address-1958-05-21` † | Iis, quae spirituale auxilium praestant italicis militum copiis | ` » » 21 Iis, quae spirituale auxilium praestant italicis militum copiis . . 370` |  |
+| AAS 50 (1958) 514 | Allocutiones | `mag:pius-xii/discourse-address-1958-06-22` † | Iis qui interfuerunt Conventui alteri Foederationis Italicae e negotiorum conciliatoribus et procuratoribus, Romae coadunatis | ` » Iunii 22 Iis qui interfuerunt Conventui alteri Foederationis Italicae e nego­ / tiorum conciliatoribus et procuratoribus, Romae coadunatis . 514` |  |
+| AAS 50 (1958) 518 | Allocutiones | `mag:pius-xii/discourse-address-1958-06-29` † | Iis qui interfuerunt Conventui XII a « Societate Oto-Rhino-Laryngologica Latina » Romae habito | ` » » 29 Iis qui interfuerunt Conventui XII a « Societate Oto-Rhino-Laryn- / gologica Latina » Romae habito 518` |  |
+| AAS 50 (1958) 523 | Allocutiones | `mag:pius-xii/discourse-address-1958-07-02` † | Mulieribus Unionis Italicae ab Actione Catholica, ob quinquagesimum impletum annum ab eadem Unione condita Romae coadunatis | ` » Iulii 2 Mulieribus Unionis Italicae ab Actione Catholica, ob quinquagesi­ / mum impletum annum ab eadem Unione condita Romae coadu­ / natis .... 523` |  |
+| AAS 50 (1958) 530 | Allocutiones | `mag:pius-xii/discourse-address-1958-07-13` † | Puellis Sodalitatis Italicae ab Actione Catholica, quae Romam convenerant, quadragesimo vertente anno ab eadem condita Sodalitate | ` » » 13 Puellis Sodalitatis Italicae ab Actione Catholica, quae Romam con­ / venerant, quadragesimo vertente anno ab eadem condita Soda­ / litate 530` |  |
+| AAS 50 (1958) 674 | Allocutiones | `mag:pius-xii/discourse-address-1958-08-20` † | Iis qui interfuerunt Conventui internationali Tertii Ordinis sancti Dominici, Romae habito | ` » Aug. 20 Iis qui interfuerunt Conventui internationali Tertii Ordinis sancti / Dominici, Romae habito 674` |  |
+| AAS 50 (1958) 726 | Allocutiones | `mag:pius-xii/discourse-address-1958-09-29` † | Iis qui interfuerunt Conventui VII, Romae habito, a « Societate internationali pro sanguinis transfusione » indicto | ` » Sept. 29 Iis qui interfuerunt Conventui VII, Romae habito, a « Societate in­ / ternationali pro sanguinis transfusione » indicto 726` |  |
+| AAS 50 (1958) 679 | Allocutiones | `mag:pius-xii/discourse-address-1958-09-07` † | Iis qui interfuerunt Conventui VII internationali de Archaeologia, quae « classique » appellatur, Romae habito | ` » » 7 Iis qui interfuerunt Conventui VII internationali de Archaeologia, / quae « classique » appellatur, Romae habito . . . . . . 679` |  |
+| AAS 50 (1958) 683 | Allocutiones | `mag:pius-xii/discourse-address-1958-09-08` † | Iis qui interfuerunt Congressui internationali ex Officialibus iudicialibus, Romae habito | ` » » 8 Iis qui interfuerunt Congressui internationali ex Officialibus iudicia­ / libus, Romae habito 683` |  |
+| AAS 50 (1958) 687 | Allocutiones | `mag:pius-xii/discourse-address-1958-09-09` † | Iis qui interfuerunt Conventui internationali, Romae habito, a « Collegio Internationali Neuro-Psycho-Pharmacologico » indicto | ` » » 9 Iis qui interfuerunt Conventui internationali, Romae habito, a / « Collegio Internationali Neuro-Psycho-Pharmacologico » indicto 687` |  |
+| AAS 50 (1958) 732 | Allocutiones | `mag:pius-xii/discourse-address-1958-09-12` † | Iis qui interfuerunt Conventui VII internationali a « Societate internationali Hematologiae » Romae habito, cuius propositis quaesitis Summus Pontifex respondit | ` » » 12 Iis qui interfuerunt Conventui VII internationali a « Societate in­ / ternationali Hematologiae » Romae habito, cuius propositis / quaesitis Summus Pontifex respondit 732` |  |
+| AAS 50 (1958) 696 | Allocutiones | `mag:pius-xii/discourse-address-1958-09-14` † | Iis qui interfuenruit tertio Coetui universo, Romae habito ab « Office International de l'Enseignement Catholique» (O.I.E.C.) | ` » » 14 Iis qui interfuenruit tertio Coetui universo, Romae habito ab « Office / International de l'Enseignement Catholique» (O.I.E.C.) . . 696` |  |
+| AAS 50 (1958) 943 | Allocutiones | `mag:pius-xii/discourse-address-1958-09-21` † | Iis qui interfuerunt Congressui XII internationali de Philosophia, Venetiis habito : | ` » » 21 Iis qui interfuerunt Congressui XII internationali de Philosophia, / Venetiis habito : . . 943` |  |
+| AAS 50 (1958) 947 | Allocutiones | `mag:pius-xii/discourse-address-1958-09-23` † | Rectoribus Seminariorum maiorum Americae Latinae Romae coadunatis | ` » » 23 Rectoribus Seminariorum maiorum Americae Latinae Romae coa­ / dunatis . . 947` |  |
+| AAS 50 (1958) 952 | Allocutiones | `mag:pius-xii/discourse-address-1958-10-04` † | Iis qui interfuerunt Conventui decimo nationali a Societate Italica de Chirurgia Plastica Romam indicto | ` » Oct. 4 Iis qui interfuerunt Conventui decimo nationali a Societate Italica / de Chirurgia Plastica Romam indicto 952` |  |
+| AAS 50 (1958) 961 | Allocutiones | `mag:pius-xii/discourse-address-1958-10-19` † | Quam Summus Pontifex Pius XII im. me. paraverat alumnis e Seminario regionali Apuliae habendam | ` » » 19 Quam Summus Pontifex Pius XII im. me. paraverat alumnis e Se­ / minario regionali Apuliae habendam 961` |  |
 
 </details>
 
-<details><summary><b>1978</b> — 31 created</summary>
+<details><summary><b>1978</b> — 105 created</summary>
 
 | Reference | Category | Id | Title | Index line | Note |
 |---|---|---|---|---|---|
@@ -1325,13 +1622,87 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 70 (1978) 12 | Epistulae | `mag:paulus-vi/letter-1977-08-03` † | Ad Moraviae Christifideles, altero exacto saeculo a constituta archidioecesi Olomucensi et condita dioecesi Brunensi, in Ce- | `1977 Aug. 3 Ad Moraviae Christifideles, altero exacto saeculo a constituta / archidioecesi Olomucensi et condita dioecesi Brunensi, in Ce- / 12` |  |
 | AAS 70 (1978) 286 | Epistulae | `mag:paulus-vi/letter-1978-04-11` † | Georgio Ablewicz, Episcopo Tarnoviensi, nono expleto saeculo | `1978 Apr. 11 Georgio Ablewicz, Episcopo Tarnoviensi, nono expleto saeculo / 286` |  |
 | AAS 70 (1978) 456 | Epistulae | `mag:paulus-vi/letter-1978-05-30` † | Ad Constantinum Koser, Ordinis Fratrum Minorum Ministrum Generalem, quattuor exactis saeculis ex quo primi Fratres Minores ad Philippinas oras missi sunt, Evangelii nuntiandi | ` » Mai. 30 Ad Constantinum Koser, Ordinis Fratrum Minorum Ministrum / Generalem, quattuor exactis saeculis ex quo primi Fratres / Minores ad Philippinas oras missi sunt, Evangelii nuntiandi / 456` |  |
+| AAS 70 (1978) 13 | Homiliae | `mag:paulus-vi/homily-1977-12-25` † | In Basilica Vaticana habita, nocte Nativitatis D.N.I.Ch | `1977 Dee. 25 In Basilica Vaticana habita, nocte Nativitatis D.N.I.Ch. . . 13` |  |
+| AAS 70 (1978) 89 | Homiliae | `mag:paulus-vi/homily-1978-01-01` † | Die ad pacem inter nationes fovendam undecimum celebrato, | `1978 Ian. 1 Die ad pacem inter nationes fovendam undecimum celebrato, / 89` |  |
+| AAS 70 (1978) 155 | Homiliae | `mag:paulus-vi/homily-1978-01-29` † | In Basilica Vaticana, oblata occasione diei leprosis iuvandis | ` » » 29 In Basilica Vaticana, oblata occasione diei leprosis iuvandis / 155` |  |
+| AAS 70 (1978) 242 | Homiliae | `mag:paulus-vi/homily-1978-03-05` † | In Basilica Vaticana, I expleto saeculo ab obitu Pii IX Pont. Max. | ` » Mart. 5 In Basilica Vaticana, I expleto saeculo ab obitu Pii IX Pont. Max. 242` |  |
+| AAS 70 (1978) 288 | Homiliae | `mag:paulus-vi/homily-1978-04-16` † | Die beatificationis venerabilis Dei Famulae Mariae Catharinae | ` Apr. 16 Die beatificationis venerabilis Dei Famulae Mariae Catharinae / 288` |  |
+| AAS 70 (1978) 325 | Homiliae | `mag:paulus-vi/homily-1978-05-07` † | Die beatificationis ven. Dei Famulae Mariae Henricae Dominici | ` » Mai. 7 Die beatificationis ven. Dei Famulae Mariae Henricae Dominici 325` |  |
+| AAS 70 (1978) 390 | Homiliae | `mag:paulus-vi/homily-1978-05-28` † | In Basilica Patriarchali S. Pauli in Urbe, die festo Corporis et Sanguinis Domini | `1978 Mai. 28 In Basilica Patriarchali S. Pauli in Urbe, die festo Corporis et / Sanguinis Domini 390` |  |
+| AAS 70 (1978) 394 | Homiliae | `mag:paulus-vi/homily-1978-06-29` † | In Basilica Vaticana, die festo SS. Apostolorum Petri et Pauli | ` » Iun. 29 In Basilica Vaticana, die festo SS. Apostolorum Petri et Pauli 394` |  |
+| AAS 70 (1978) 18 | Allocutiones | `mag:paulus-vi/discourse-address-1977-11-07` † | Ad sacros Graeciae Praesules, oblata occasione visitationis «Ad limina » | `1977 Nov. 7 Ad sacros Graeciae Praesules, oblata occasione visitationis «Ad / limina » 18` |  |
+| AAS 70 (1978) 21 | Allocutiones | `mag:paulus-vi/discourse-address-1977-11-10` † | Ad Angliae sacros Praesules, visitationis «Ad limina» occasione oblata | ` » » 10 Ad Angliae sacros Praesules, visitationis «Ad limina» occasione / oblata 21` |  |
+| AAS 70 (1978) 23 | Allocutiones | `mag:paulus-vi/discourse-address-1977-11-12` † | Ad Archiepiscopos et Episcopos Poloniae, oblata occasione visitationis « Ad limina » | ` » » 12 Ad Archiepiscopos et Episcopos Poloniae, oblata occasione vi­ / sitationis « Ad limina » . 23` |  |
+| AAS 70 (1978) 25 | Allocutiones | `mag:paulus-vi/discourse-address-1977-11-14` † | Ad Archiepiscopos et Episcopos Camaruniae, occasione data eorum visitationis «Ad limina» | ` » » 14 Ad Archiepiscopos et Episcopos Camaruniae, occasione data eorum / visitationis «Ad limina» 25` |  |
+| AAS 70 (1978) 28 | Allocutiones | `mag:paulus-vi/discourse-address-1977-11-17-2` † | Ad Nederlandiae sacros Praesules, eorum visitationis «Ad limina » oblata occasione | ` » » 17 Ad Nederlandiae sacros Praesules, eorum visitationis «Ad limi­ / na » oblata occasione 28` |  |
+| AAS 70 (1978) 95 | Allocutiones | `mag:paulus-vi/discourse-address-1977-11-18` † | Ad eos qui interfuerunt XIX conventui Consociationis Unitarum Nationum. nuncupatae | ` » » 18 Ad eos qui interfuerunt XIX conventui Consociationis Uni­ / tarum Nationum. nuncupatae 95` |  |
+| AAS 70 (1978) 97 | Allocutiones | `mag:paulus-vi/discourse-address-1977-11-19` † | Ad obstetriciae et gynaecologiae-psychosomaticae artis peritos | ` » » 19 Ad obstetriciae et gynaecologiae-psychosomaticae artis peritos 97` |  |
+| AAS 70 (1978) 35 | Allocutiones | `mag:paulus-vi/discourse-address-1977-11-21` † | Ad Iugoslaviae sacros Praesules, occasione data eorum visitationis « Ad limina » | ` » » 21 Ad Iugoslaviae sacros Praesules, occasione data eorum visi­ / tationis « Ad limina » 35` |  |
+| AAS 70 (1978) 100 | Allocutiones | `mag:paulus-vi/discourse-address-1977-11-24` † | Ad quosdam Reipublicae Democraticae Germanicae sacros Praesules, occasione visitationis « Ad limina » oblata | ` » » 24 Ad quosdam Reipublicae Democraticae Germanicae sacros Prae­ / sules, occasione visitationis « Ad limina » oblata ...... 100` |  |
+| AAS 70 (1978) 102 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-01-1` † | Ad Helvetiae sacros Praesules, occasione oblata eorum visitationis « Ad limina » | ` » Dec. 1 Ad Helvetiae sacros Praesules, occasione oblata eorum visita­ / tionis « Ad limina » 102` |  |
+| AAS 70 (1978) 107 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-01-2` † | Ad Eduardum Gierek ad eumque constantes | ` » » » Ad Eduardum Gierek ad eumque constantes 107` |  |
+| AAS 70 (1978) 113 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-05` † | Ad sacros Praesules Galliae Orientalis, occasione oblata eorum visitationis «Ad limina» | ` » » 5 Ad sacros Praesules Galliae Orientalis, occasione oblata eorum / visitationis «Ad limina» 113` |  |
+| AAS 70 (1978) 164 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-09-2` † | Ad Ecclesiarum Hanoiensis et Hochiminopolitanae, in Vietnamia, sacros Praesules | ` » » 9 Ad Ecclesiarum Hanoiensis et Hochiminopolitanae, in Vietnamia, / sacros Praesules . 164` |  |
+| AAS 70 (1978) 119 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-09-1` † | Ad eos qui interfuerunt generali coetui Pontif. Commissionis^, a Iustitia et Pace | ` » » » Ad eos qui interfuerunt generali coetui Pontif. Commissionis^, / a Iustitia et Pace 119` |  |
+| AAS 70 (1978) 122 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-12-1` † | Ad Victorem Timotheum Likaku, Malaviae apud Sedem Apostolicam Legatum | ` » » 12 Ad Victorem Timotheum Likaku, Malaviae apud Sedem Aposto­ / licam Legatum 122` |  |
+| AAS 70 (1978) 123 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-12-2` † | Ad Urna Shankar Bajpai, Indiae apud Sedem Apostolicam Legatum | ` » » » Ad Urna Shankar Bajpai, Indiae apud Sedem Apostolicam Legatum 123` |  |
+| AAS 70 (1978) 124 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-12-3` † | Ad Victorium Cordero di Montezemolo, Italiae apud Sedem Apostolicam Legatum | ` » » » Ad Victorium Cordero di Montezemolo, Italiae apud Sedem / Apostolicam Legatum 124` |  |
+| AAS 70 (1978) 127 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-15-1` † | Ad Dia Allah El-Fattal, Syriae apud Sedem Apostolicam Legatum | ` » » 15 Ad Dia Allah El-Fattal, Syriae apud Sedem Apostolicam Legatum 127` |  |
+| AAS 70 (1978) 128 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-15-2` † | Ad Klos Vissesurakarn, Thailandiae apud Sedem Apostolicam Legatum | ` » » » Ad Klos Vissesurakarn, Thailandiae apud Sedem Apostolicam / Legatum . . . . . . . 128` |  |
+| AAS 70 (1978) 129 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-15-3` † | Ad Prudentium Llach Schonnenberg, Reipublicae Salvatorianae apud Sedem Apostolicam Legatum | ` » » » Ad Prudentium Llach Schonnenberg, Reipublicae Salvatorianae / apud Sedem Apostolicam Legatum . 129` |  |
+| AAS 70 (1978) 39 | Allocutiones | `mag:paulus-vi/discourse-address-1977-12-22` † | Ad Sacri Collegii Cardinales Romanaeque Curiae Praelatos, instante sollemnitate Nativitatis D.N.I.Ch | ` » » 22 Ad Sacri Collegii Cardinales Romanaeque Curiae Praelatos, / instante sollemnitate Nativitatis D.N.I.Ch. . 39` |  |
+| AAS 70 (1978) 166 | Allocutiones | `mag:paulus-vi/discourse-address-1978-01-12` † | Ad Moysen Dayan, Israelis a Publicis Negotiis virum | `1978 Ian. 12 Ad Moysen Dayan, Israelis a Publicis Negotiis virum .... 166` |  |
+| AAS 70 (1978) 167 | Allocutiones | `mag:paulus-vi/discourse-address-1978-01-13` † | Ad Godefridum Allan Crossley, Magnae Britanniae apud Sedem Apostolicam Legatum | ` » » 13 Ad Godefridum Allan Crossley, Magnae Britanniae apud Sedem / Apostolicam Legatum 167` |  |
+| AAS 70 (1978) 168 | Allocutiones | `mag:paulus-vi/discourse-address-1978-01-14` † | Ad Nationum apud Sedem Apostolicam Legatos, ineunte anno 1978 | ` » » 14 Ad Nationum apud Sedem Apostolicam Legatos, ineunte anno 1978 168` |  |
+| AAS 70 (1978) 174 | Allocutiones | `mag:paulus-vi/discourse-address-1978-01-19` † | Ad urbis Romae Magistrum et Administratorum coetum, ineunte anno 1978 | ` » 19 Ad urbis Romae Magistrum et Administratorum coetum, ineunte / anno 1978 . . . . .... ... 174` |  |
+| AAS 70 (1978) 176 | Allocutiones | `mag:paulus-vi/discourse-address-1978-01-26` † | Ad eos Societatis S. Francisci Salesii sodales, qui XXI Capitulo Generali interfuerunt | ` » » 26 Ad eos Societatis S. Francisci Salesii sodales, qui XXI Capitulo / Generali interfuerunt 176` |  |
+| AAS 70 (1978) 179 | Allocutiones | `mag:paulus-vi/discourse-address-1978-01-27` † | Ad Lazarum Nzorubara, Burundiae apud Sedem Apostolicam Legatum | ` » » 27 Ad Lazarum Nzorubara, Burundiae apud Sedem Apostolicam / Legatum . . . 179` |  |
+| AAS 70 (1978) 181 | Allocutiones | `mag:paulus-vi/discourse-address-1978-01-28` † | Ad Tribunalis Sacrae Romanae Rotae Decanum, Praelatos Auditores, Officiales et Advocatos, ineunte anno iudiciali | `1978 Ian. 28 Ad Tribunalis Sacrae Romanae Rotae Decanum, Praelatos Au­ / ditores, Officiales et Advocatos, ineunte anno iudiciali ... 181` |  |
+| AAS 70 (1978) 186 | Allocutiones | `mag:paulus-vi/discourse-address-1978-02-02` † | Die festo Praesentationis Domini, in Aula Clementina. • | ` » Febr. 2 Die festo Praesentationis Domini, in Aula Clementina . •. . 186` |  |
+| AAS 70 (1978) 252 | Allocutiones | `mag:paulus-vi/discourse-address-1978-02-09` † | Ad Chow Shu-Kai, Sinarum Legatum | ` » » 9 Ad Chow Shu-Kai, Sinarum Legatum 252` |  |
+| AAS 70 (1978) 190 | Allocutiones | `mag:paulus-vi/discourse-address-1978-02-10` † | Ad curiones paroeciarum Romanae dioecesis ceterosque cleri presbyteros, sacro ineunte tempore quadragesimali | ` » » 10 Ad curiones paroeciarum Romanae dioecesis ceterosque cleri / presbyteros, sacro ineunte tempore quadragesimali .... 190` |  |
+| AAS 70 (1978) 253 | Allocutiones | `mag:paulus-vi/discourse-address-1978-02-13` † | Ad Anvarum El-Sadat, Praesidem Reipublicae Arabicae Aegyptiacae | ` » » 13 Ad Anvarum El-Sadat, Praesidem Reipublicae Arabicae Ae­ / gyptiacae 253` |  |
+| AAS 70 (1978) 254 | Allocutiones | `mag:paulus-vi/discourse-address-1978-03-04` † | Ad sacros Scotiae Praesules, occasione oblata eorum visitationis « Ad limina » | ` » Mart. 4 Ad sacros Scotiae Praesules, occasione oblata eorum visitationis / « Ad limina » 254` |  |
+| AAS 70 (1978) 257 | Allocutiones | `mag:paulus-vi/discourse-address-1978-03-08` † | Ad eos qui Conventui interfuerunt Pont. Cons. Instrumentis Communicationis Socialis praepositi | ` » » 8 Ad eos qui Conventui interfuerunt Pont. Cons. Instrumentis Com­ / municationis Socialis praepositi 257` |  |
+| AAS 70 (1978) 290 | Allocutiones | `mag:paulus-vi/discourse-address-1978-04-06` † | Ad sacros Burundiae Praesules, occasione oblata eorum visitationis «Ad limina» | ` » Apr. 6 Ad sacros Burundiae Praesules, occasione oblata eorum visita­ / tionis «Ad limina» 290` |  |
+| AAS 70 (1978) 382 | Allocutiones | `mag:paulus-vi/discourse-address-1978-04-20` † | Ad sacros Praesules districtus Neo-Eboracensis, oblata occasione eorum visitationis « Ad limina » | ` » » 20 Ad sacros Praesules districtus Neo-Eboracensis, oblata occasione / eorum visitationis « Ad limina » . 382` |  |
+| AAS 70 (1978) 333 | Allocutiones | `mag:paulus-vi/discourse-address-1978-04-25` † | Ad dioecesis Pennensis-Piscariensis Christifideles, Summo Pontifici gratias habentes quod Italam urbem Pascariam petiit, occasione data XIX Congressus Eucharistici Nationalis | ` » » 25 Ad dioecesis Pennensis-Piscariensis Christifideles, Summo Ponti­ / fici gratias habentes quod Italam urbem Pascariam petiit, / occasione data XIX Congressus Eucharistici Nationalis ... 333` |  |
+| AAS 70 (1978) 335 | Allocutiones | `mag:paulus-vi/discourse-address-1978-04-29` † | Ad Hussein Ibn Tallal, Iordaniae Regem | ` » » 29 Ad Hussein Ibn Tallal, Iordaniae Regem 335` |  |
+| AAS 70 (1978) 336 | Allocutiones | `mag:paulus-vi/discourse-address-1978-05-05` † | Ad Lombe Phyllidem Chibesakunda, Zambiae Legatum apud Sedem Apostolicam | ` » Mai. 5 Ad Lombe Phyllidem Chibesakunda, Zambiae Legatum apud Se­ / dem Apostolicam 336` |  |
+| AAS 70 (1978) 338 | Allocutiones | `mag:paulus-vi/discourse-address-1978-05-08` † | Ad sacros Nicaraguae Praesules, occasione oblata eorum visitationis « Ad limina » | ` » » 8 Ad sacros Nicaraguae Praesules, occasione oblata eorum visi­ / tationis « Ad limina » 338` |  |
+| AAS 70 (1978) 340 | Allocutiones | `mag:paulus-vi/discourse-address-1978-05-19` † | Ad novum Consilium Secretariae Generalis Synodi Episcoporum | ` » » 19 Ad novum Consilium Secretariae Generalis Synodi Episcoporum 340` |  |
+| AAS 70 (1978) 410 | Allocutiones | `mag:paulus-vi/discourse-address-1978-05-24` † | Ad sacros Praesules Conferentiae Episcopalis Italicae, occasione habita ipsorum XV Coetus Generalis | ` » » 24 Ad sacros Praesules Conferentiae Episcopalis Italicae, occa­ / sione habita ipsorum XV Coetus Generalis 410` |  |
+| AAS 70 (1978) 412 | Allocutiones | `mag:paulus-vi/discourse-address-1978-05-26` † | Ad Archiepiscopos et Episcopos VI et VIII Regionis pastoralis Foederatarum Civitatum Americae Septentrionalis, occasione visitationis «Ad limina» | ` » » 26 Ad Archiepiscopos et Episcopos VI et VIII Regionis pastoralis / Foederatarum Civitatum Americae Septentrionalis, occasione / visitationis «Ad limina» 412` |  |
+| AAS 70 (1978) 416 | Allocutiones | `mag:paulus-vi/discourse-address-1978-05-29` † | Ad sodales O.F.M. Conventualium, post actum in Italica urbe Asisio CXC Capitulum Generale | ` » » 29 Ad sodales O.F.M. Conventualium, post actum in Italica urbe / Asisio CXC Capitulum Generale 416` |  |
+| AAS 70 (1978) 419 | Allocutiones | `mag:paulus-vi/discourse-address-1978-06-15` † | Ad sacros Praesules Iv et IX Regionis pastoralis Foederatarum Civitatum Americae Septentrionalis, occasione visitationis « Ad limina » | ` » Iun. 15 Ad sacros Praesules Iv et IX Regionis pastoralis Foederatarum / Civitatum Americae Septentrionalis, occasione visitationis « Ad / limina » 419` |  |
+| AAS 70 (1978) 425 | Allocutiones | `mag:paulus-vi/discourse-address-1978-06-22` † | Ad quosdam sacros Praesules nationis Cubanae, occasione visitationis « Ad limina » | ` » » 22 Ad quosdam sacros Praesules nationis Cubanae, occasione vi­ / sitationis « Ad limina » 425` |  |
+| AAS 70 (1978) 426 | Allocutiones | `mag:paulus-vi/discourse-address-1978-06-23` † | Ad sacrum Cardinalium Collegium, omina et vota Summo Pontifici promentium ob eius diem nominalem atque expletum XV Pontificatus annum | ` » » 23 Ad sacrum Cardinalium Collegium, omina et vota Summo Pon­ / tifici promentium ob eius diem nominalem atque expletum XV / Pontificatus annum 426` |  |
+| AAS 70 (1978) 461 | Allocutiones | `mag:paulus-vi/discourse-address-1978-06-26` † | Ad Iosephum L. H. Ceulen, Nederlandiae apud Sedem Apostolicam Legatum | ` » » 26 Ad Iosephum L. H. Ceulen, Nederlandiae apud Sedem Apo­ / stolicam Legatum 461` |  |
+| AAS 70 (1978) 463 | Allocutiones | `mag:paulus-vi/discourse-address-1978-07-01` † | Ad Melitonem, Chalcedoniae Metropolitam eundemque Decanum sanctae Synodus Patriarchatus Oecumenici | ` » Iul. 1 Ad Melitonem, Chalcedoniae Metropolitam eundemque Decanum / sanctae Synodus Patriarchatus Oecumenici 463` |  |
+| AAS 70 (1978) 464 | Allocutiones | `mag:paulus-vi/discourse-address-1978-07-06` † | Ad Angelum de Moj ana di Cologna, Magnum Magistrum Militaris Ordinis Militensis | ` » » 6 Ad Angelum de Moj ana di Cologna, Magnum Magistrum Mili­ / taris Ordinis Militensis 464` |  |
+| AAS 70 (1978) 465 | Allocutiones | `mag:paulus-vi/discourse-address-1978-07-10` † | Ad Callistum Hatungimana, apud Sedem Apostolicam Ruandae Legatum , | ` » » 10 Ad Callistum Hatungimana, apud Sedem Apostolicam Ruandae / Legatum , 465` |  |
+| AAS 70 (1978) 691 | Allocutiones | `mag:ioannes-paulus-i/discourse-address-1978-08-27` † | Ad S.R.E. Cardinales et ad totius orbis catholici Christifideles, postridie ipsius electionem | `1978 Aug. 27 Ad S.R.E. Cardinales et ad totius orbis catholici Christifideles, / postridie ipsius electionem 691` |  |
+| AAS 70 (1978) 703 | Allocutiones | `mag:ioannes-paulus-i/discourse-address-1978-08-30` † | Ad S.R.E. Cardinales, post Conclavis exitum Romae adhuc exstantes | ` » » 30 Ad S.R.E. Cardinales, post Conclavis exitum Romae adhuc / exstantes 703` |  |
+| AAS 70 (1978) 705 | Allocutiones | `mag:ioannes-paulus-i/discourse-address-1978-08-31` † | Ad Legatos Nationum apud Sedem Apostolicam | ` » » 31 Ad Legatos Nationum apud Sedem Apostolicam 705` |  |
+| AAS 70 (1978) 708 | Allocutiones | `mag:ioannes-paulus-i/discourse-address-1978-09-01` † | Ad diurnarios scriptores, in Civitatem Vaticanam publica cum auctoritate admissos, occasione data Pauli VI obitus atque electionis ad Summum Pontificatum Ioannis Pauli I | ` » Sept. 1 Ad diurnarios scriptores, in Civitatem Vaticanam publica cum / auctoritate admissos, occasione data Pauli VI obitus atque / electionis ad Summum Pontificatum Ioannis Pauli I . . . . 708` |  |
+| AAS 70 (1978) 738 | Allocutiones | `mag:ioannes-paulus-i/discourse-address-1978-09-04` † | Ad clarissimos Viros e Legationibus Extraordinariis, qui Missae celebrationi ob initium ministerii Summi Pastoris adfuerunt | ` » » 4 Ad clarissimos Viros e Legationibus Extraordinariis, qui Mis­ / sae celebrationi ob initium ministerii Summi Pastoris adfuerunt 738` |  |
+| AAS 70 (1978) 741 | Allocutiones | `mag:ioannes-paulus-i/discourse-address-1978-09-07` † | Ad presbyteros Romanae dioecesis, coram admissos | ` » » 7 Ad presbyteros Romanae dioecesis, coram admissos . .. . . 741` |  |
+| AAS 70 (1978) 765 | Allocutiones | `mag:ioannes-paulus-i/discourse-address-1978-09-21` † | Ad sacros Praesules XII Regionis Pastoralis Foederatarum Americae Septentrionalis Civitatum, occasione oblata ipsorum visitationis « Ad limina » | ` » » 21 Ad sacros Praesules XII Regionis Pastoralis Foederatarum / Americae Septentrionalis Civitatum, occasione oblata ipsorum / visitationis « Ad limina » 765` |  |
+| AAS 70 (1978) 768 | Allocutiones | `mag:ioannes-paulus-i/discourse-address-1978-09-28` † | Ad quosdam sacros Praesules Insularum Philippinarum, occasione oblata eorum visitationis «Ad limina» | ` » » 28 Ad quosdam sacros Praesules Insularum Philippinarum, occa­ / sione oblata eorum visitationis «Ad limina» 768` |  |
+| AAS 70 (1978) 944 | Homiliae | `mag:ioannes-paulus-ii/homily-1978-10-22` † | In foro Sancti Petri, initio ministerii Supremi catholicae Ecclesiae Pastoris | `1978 Oct. 22 In foro Sancti Petri, initio ministerii Supremi catholicae Ec­ / clesiae Pastoris 944` |  |
+| AAS 70 (1978) 984 | Homiliae | `mag:ioannes-paulus-ii/homily-1978-11-12` † | In Lateranensi Basilica, die eiusdem possessionis | ` » Nov. 12 In Lateranensi Basilica, die eiusdem possessionis .... 984` |  |
+| AAS 70 (1978) 919 | Allocutiones | `mag:ioannes-paulus-ii/discourse-address-1978-10-17` † | Ad S.R.E. Cardinales ad totiusque orbis bonae voluntatis homines, postridie ipsius electionem | `1978 Oct. 17 Ad S.R.E. Cardinales ad totiusque orbis bonae voluntatis ho­ / mines, postridie ipsius electionem . . . . 919` |  |
+| AAS 70 (1978) 934 | Allocutiones | `mag:ioannes-paulus-ii/discourse-address-1978-10-18` † | Ad eosdem S.R.E. Cardinales, quos salutationis causa coram admisit .......... ¿ | ` » » 18 Ad eosdem S.R.E. Cardinales, quos salutationis causa coram / admisit .......... ¿ ... 934` |  |
+| AAS 70 (1978) 936 | Allocutiones | `mag:ioannes-paulus-ii/discourse-address-1978-10-20` † | Ad Legatos nationum apud Sedem Apostolicam | `1978 Oct. 20 Ad Legatos nationum apud Sedem Apostolicam ...... 936` |  |
+| AAS 70 (1978) 939 | Allocutiones | `mag:ioannes-paulus-ii/discourse-address-1978-10-21` † | Ad diurnarios scriptores, in Civitate Vaticana publice probatos | ` » » 21 Ad diurnarios scriptores, in Civitate Vaticana publice probatos 939` |  |
+| AAS 70 (1978) 977 | Allocutiones | `mag:ioannes-paulus-ii/discourse-address-1978-10-22` † | Ad aliarum Religionum christianarum Legatos, qui Missae celebrationi ob initium ministerii supremi Ecclesiae Pastoris prae- | ` » » 22 Ad aliarum Religionum christianarum Legatos, qui Missae cele­ / brationi ob initium ministerii supremi Ecclesiae Pastoris prae­ / 977` |  |
 | AAS 70 (1978) 81 | Constitutiones Apostolicae | `mag:paulus-vi/ut-fert-creditum-1977` | Mohaleshoekensis. Ut fert creditum. Ab archidioecesi Maseruena dioecesis Mohaleshoekensis in Lesotho deducitur | ` » » 10 MOHALESHOEKENSIS. - Ut fert creditum. Ab archidioecesi Ma- / seruena dioecesis Mohaleshoekensis in Lesotho deducitur ... 81` |  |
 | AAS 70 (1978) 82 | Constitutiones Apostolicae | `mag:paulus-vi/votis-concedere-1977` | Ambikaptjkensis. Votis concedere. E dioecesi Raigarhensi-Ambikapurensi deducitur dioecesis Ambikapurensis, in India | ` » » » AMBIKAPTJKENSIS. - Votis concedere. E dioecesi Raigarhensi- / Ambikapurensi deducitur dioecesis Ambikapurensis, in India 82` |  |
 | AAS 70 (1978) 321 | Litterae Apostolicae | `mag:paulus-vi/valentinae-archidioecesis-1978` | Valentinae archidioecesis. B.M.V, in urbe Alcira celebrata confirmatur eiusdem civitatis caelestis apud Deum Patrona | ` » » » Valentinae archidioecesis. - B.M.V, in urbe Alcira celebrata / confirmatur eiusdem civitatis caelestis apud Deum Patrona . . 321` |  |
 
 </details>
 
-<details><summary><b>2012</b> — 15 created</summary>
+<details><summary><b>2012</b> — 90 created</summary>
 
 | Reference | Category | Id | Title | Index line | Note |
 |---|---|---|---|---|---|
@@ -1349,6 +1720,81 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 104 (2012) 479 | Litterae Apostolicae | `mag:benedictus-xvi/sponsus-noster-2010` | « Sponsus noster ». Venerabili Dei Servae Barbarae Maix, caelitum Beatorum tribuitur dignitas | ` » Nov. 6 «Sponsus noster». – Venerabili Dei Servae Barbarae Maix, caeli- / tum Beatorum tribuitur dignitas . . . . . . . . . . 479` |  |
 | AAS 104 (2012) 482 | Litterae Apostolicae | `mag:benedictus-xvi/ibi-vacabimus-2011` | « Ibi vacabimus ». Venerabili Dei Servo Ioanni Scheffler, Beatorum honores decernuntur | `2011 Iul. 3 « Ibi vacabimus». – Venerabili Dei Servo Ioanni Scheffler, Bea- / torum honores decernuntur . . . . . . . . . . . . 482` |  |
 | AAS 104 (2012) 413 | Litterae Apostolicae | `mag:benedictus-xvi/in-monte-sancto-2012` | In Monte Sancto. Sanctuario Gostyni Beatae Mariae Virgini dicato Rosa aurea tribuitur | `2012 Febr. 14 In Monte Sancto. – Sanctuario Gostyni Beatae Mariae Virgini / dicato Rosa aurea tribuitur . . . . . . . . . . . . 413` |  |
+| AAS 104 (2012) 1 | Homiliae | `mag:benedictus-xvi/homily-2011-12-12` † | Bicentenario Independentiae civitatum Australis et Regionis Caribicae Americae exeunte | `2011 Dec. 12 Bicentenario Independentiae civitatum Australis et Regionis / Caribicae Americae exeunte . . . . . . . . . . . . 1` |  |
+| AAS 104 (2012) 6 | Homiliae | `mag:benedictus-xvi/homily-2011-12-24` † | In Sollemnitate Natalis Domini | ` » » 24 In Sollemnitate Natalis Domini . . . . . . . . . . . . 6` |  |
+| AAS 104 (2012) 10 | Homiliae | `mag:benedictus-xvi/homily-2011-12-31` † | Te Deum ad gratias Ipsi reddendas exeunte anno 2011 | ` » » 31 Te Deum ad gratias Ipsi reddendas exeunte anno 2011 . . . 10` |  |
+| AAS 104 (2012) 14 | Homiliae | `mag:benedictus-xvi/homily-2012-01-01` † | In Sanctae Dei Genetricis Mariae Sollemnitate | `2012 Ian. 1 In Sanctae Dei Genetricis Mariae Sollemnitate . . . . . . 14` |  |
+| AAS 104 (2012) 18 | Homiliae | `mag:benedictus-xvi/homily-2012-01-06` † | In Epiphaniae Domini Sollemnitate, dum Episcopi consecrantur | ` » » 6 In Epiphaniae Domini Sollemnitate, dum Episcopi conse - / crantur . . . . . . . . . . . . . . . . . . . . 18` |  |
+| AAS 104 (2012) 87 | Homiliae | `mag:benedictus-xvi/homily-2012-01-08` † | In Festo Baptismatis Domini | ` » » 8 In Festo Baptismatis Domini. . . . . . . . . . . . . . 87` |  |
+| AAS 104 (2012) 90 | Homiliae | `mag:benedictus-xvi/homily-2012-02-02` † | In Domini Praesentationis Festivitate, occurrente XVI Die Consecratae Vitae dicato | ` » Febr. 2 In Domini Praesentationis Festivitate, occurrente XVI Die / Consecratae Vitae dicato . . . . . . . . . . . . . 90` |  |
+| AAS 104 (2012) 163 | Homiliae | `mag:benedictus-xvi/homily-2012-02-19` † | In Eucharistica Concelebratione cum novis Cardinalibus | ` » » 19 In Eucharistica Concelebratione cum novis Cardinalibus . . 163` |  |
+| AAS 104 (2012) 167 | Homiliae | `mag:benedictus-xvi/homily-2012-02-22` † | Occasione Quadragesimalis Stationis et Cinerum impositionis | ` » » 22 Occasione Quadragesimalis Stationis et Cinerum impositionis 167` |  |
+| AAS 104 (2012) 315 | Homiliae | `mag:benedictus-xvi/homily-2012-03-25-1` † | Iter apostolicum in Mexicum et Cubam. In area Leonensi «Expo Bicentenario» | ` » Mart. 25 Iter apostolicum in Mexicum et Cubam. In area Leonensi / «Expo Bicentenario» . . . . . . . . . . . . . . . 315` |  |
+| AAS 104 (2012) 319 | Homiliae | `mag:benedictus-xvi/homily-2012-03-25-2` † | Iter apostolicum in Mexicum et Cubam. In Leonensi Basilica Cathedrali Beatae Mariae Virginis «de la Luz» | ` » » » Iter apostolicum in Mexicum et Cubam. In Leonensi Basilica / Cathedrali Beatae Mariae Virginis «de la Luz». . . . . 319` |  |
+| AAS 104 (2012) 322 | Homiliae | `mag:benedictus-xvi/homily-2012-03-28` † | Iter apostolicum in Mexicum et Cubam. In area Habanensi «Plaza de la Revolución José Martí» | ` » » 28 Iter apostolicum in Mexicum et Cubam. In area Habanensi / «Plaza de la Revolución José Martí» . . . . . . . . . 322` |  |
+| AAS 104 (2012) 326 | Homiliae | `mag:benedictus-xvi/homily-2012-04-01` † | In Dominica in Palmis de Passione Domini | ` » Apr. 1 In Dominica in Palmis de Passione Domini. . . . . . . . 326` |  |
+| AAS 104 (2012) 330 | Homiliae | `mag:benedictus-xvi/homily-2012-04-05-1` † | In Missa Chrismali | ` » » 5 In Missa Chrismali. . . . . . . . . . . . . . . . . . 330` |  |
+| AAS 104 (2012) 334 | Homiliae | `mag:benedictus-xvi/homily-2012-04-05-2` † | Dum Eucharistia «in Cena Domini» celebratur | ` » » » Dum Eucharistia «in Cena Domini» celebratur. . . . . . . 334` |  |
+| AAS 104 (2012) 415 | Homiliae | `mag:benedictus-xvi/homily-2012-04-07` † | In Vigilia Paschali | ` » » 7 In Vigilia Paschali . . . . . . . . . . . . . . . . . . 415` |  |
+| AAS 104 (2012) 418 | Homiliae | `mag:benedictus-xvi/homily-2012-04-16` † | Dum Beatissimus Pater octogesimum quintum diem natalem celebrat | ` » » 16 Dum Beatissimus Pater octogesimum quintum diem natalem / celebrat . . . . . . . . . . . . . . . . . . . . 418` |  |
+| AAS 104 (2012) 422 | Homiliae | `mag:benedictus-xvi/homily-2012-04-29` † | In celebratione Eucharistica IV Dominicae Paschae in qua sacerdotales ordinationes habentur | ` » » 29 In celebratione Eucharistica IV Dominicae Paschae in qua sa- / cerdotales ordinationes habentur. . . . . . . . . . 422` |  |
+| AAS 104 (2012) 486 | Homiliae | `mag:benedictus-xvi/homily-2012-05-27` † | In Sollemnitate Pentecostes | ` » Maii 27 In Sollemnitate Pentecostes . . . . . . . . . . . . . . 486` |  |
+| AAS 104 (2012) 543 | Homiliae | `mag:benedictus-xvi/homily-2012-06-03` † | Apud Brexii Hortos occasione VII Universalis Familiarum Conventus | ` » Iun. 3 Apud Brexii Hortos occasione VII Universalis Familiarum / Conventus . . . . . . . . . . . . . . . . . . . 543` |  |
+| AAS 104 (2012) 547 | Homiliae | `mag:benedictus-xvi/homily-2012-06-07` † | In Sollemnitate Sanctissimi Corporis et Sanguinis Christi | ` » » 7 In Sollemnitate Sanctissimi Corporis et Sanguinis Christi . . 547` |  |
+| AAS 104 (2012) 550 | Homiliae | `mag:benedictus-xvi/homily-2012-06-29` † | In Sollemnitate Sanctorum Petri et Pauli Apostolorum | ` » » 29 In Sollemnitate Sanctorum Petri et Pauli Apostolorum . . . 550` |  |
+| AAS 104 (2012) 636 | Homiliae | `mag:benedictus-xvi/homily-2012-07-15` † | Habita in area Petriana Tusculi | `2012 Iul. 15 Habita in area Petriana Tusculi . . . . . . . . . . . . 636` |  |
+| AAS 104 (2012) 704 | Homiliae | `mag:benedictus-xvi/homily-2012-08-15` † | In Assumptione Beatae Mariae Virginis | ` » Aug. 15 In Assumptione Beatae Mariae Virginis . . . . . . . . . 704` |  |
+| AAS 104 (2012) 797 | Homiliae | `mag:benedictus-xvi/homily-2012-09-16` † | Iter in Libanum. Beryti, dum Summus Pontifex Eucharistiam celebrat et Ap. Adhortationem «Ecclesia in Medio Oriente» tradit apud consaeptum «Beirut City Center Waterfront» nuncupatum | ` » Sept. 16 Iter in Libanum: Beryti, dum Summus Pontifex Eucharistiam / celebrat et Ap. Adhortationem «Ecclesia in Medio Orien- / te» tradit apud consaeptum «Beirut City Center Water - / front» nuncupatum . . . . . . . . . . . . . . . 797` |  |
+| AAS 104 (2012) 800 | Homiliae | `mag:benedictus-xvi/homily-2012-10-04` † | Laureti, dum Eucharistia apud forum Sanctuarii celebratur | ` » Oct. 4 Laureti, dum Eucharistia apud forum Sanctuarii celebratur 800` |  |
+| AAS 104 (2012) 874 | Homiliae | `mag:benedictus-xvi/homily-2012-10-07` † | Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a Avila necnon Hildegardam Bingensem renuntiandos | ` » » 7 Ad Episcoporum Synodum aperiendam Ecclesiaeque docto - / res S. Ioannem a Avila necnon Hildegardam Bingensem / renuntiandos . . . . . . . . . . . . . . . . . . 874` |  |
+| AAS 104 (2012) 878 | Homiliae | `mag:benedictus-xvi/homily-2012-10-11` † | Anno Fidei ineunte | ` » » 11 Anno Fidei ineunte . . . . . . . . . . . . . . . . . 878` |  |
+| AAS 104 (2012) 883 | Homiliae | `mag:benedictus-xvi/homily-2012-10-21` † | In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Baptistae Piamarta, Mariae a Monte Carmelo Sallés y Barangueras, Mariae Annae Cope, Catharinae Tekakwitha, Annae Schäffer | ` » » 21 In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, / Ioannis Baptistae Piamarta, Mariae a Monte Carmelo / Sallés y Barangueras, Mariae Annae Cope, Catharinae / Tekakwitha, Annae Schäffer. . . . . . . . . . . . 883` |  |
+| AAS 104 (2012) 888 | Homiliae | `mag:benedictus-xvi/homily-2012-10-28` † | In Conclusione XIII Coetus Generalis Ordinarii Synodi Episcoporum | ` » » 28 In Conclusione XIII Coetus Generalis Ordinarii Synodi Epis - / coporum. . . . . . . . . . . . . . . . . . . . 888` |  |
+| AAS 104 (2012) 892 | Homiliae | `mag:benedictus-xvi/homily-2012-10-31` † | Occasione quingentesimae anniversariae memoriae inaugurationis camerae Sacelli Sixtini | ` » » 31 Occasione quingentesimae anniversariae memoriae inaugura- / tionis camerae Sacelli Sixtini . . . . . . . . . . . 892` |  |
+| AAS 104 (2012) 1005 | Homiliae | `mag:benedictus-xvi/homily-2012-11-03` † | Occasione Cappellae Papalis in Suffragio pro Cardinalibus et Episcopis anno vertente defunctis | ` » Nov. 3 Occasione Cappellae Papalis in Suffragio pro Cardinalibus et / Episcopis anno vertente defunctis . . . . . . . . . 1005` |  |
+| AAS 104 (2012) 1008 | Homiliae | `mag:benedictus-xvi/homily-2012-11-24` † | Consistorio ad sex novos Cardinales creandos eveniente | ` » » 24 Consistorio ad sex novos Cardinales creandos eveniente . . 1008` |  |
+| AAS 104 (2012) 1012 | Homiliae | `mag:benedictus-xvi/homily-2012-11-25` † | Dum Beatissimus Pater Sacram Eucharistiam cum Cardinalibus nuper creatis concelebrat in Sollemnitate Christi Universorum Regis | ` » » 25 Dum Beatissimus Pater Sacram Eucharistiam cum Cardina - / libus nuper creatis concelebrat in Sollemnitate Christi / Universorum Regis . . . . . . . . . . . . . . . 1012` |  |
+| AAS 104 (2012) 22 | Allocutiones | `mag:benedictus-xvi/discourse-address-2011-12-10` † | Ad Italicas societates cooperativas ac argentarias creditorias foederatas | `2011 Dec. 10 Ad Italicas societates cooperativas ac argentarias creditorias / foederatas . . . . . . . . . . . . . . . . . . . 22` |  |
+| AAS 104 (2012) 24 | Allocutiones | `mag:benedictus-xvi/discourse-address-2011-12-18-1` † | Dum Beatissimus Pater carcerem v.d. «Rebibbia» visit | ` » » 18 Dum Beatissimus Pater carcerem v.d. «Rebibbia» visit . . . 24` |  |
+| AAS 104 (2012) 28 | Allocutiones | `mag:benedictus-xvi/discourse-address-2011-12-18-2` † | Summus Pontifex in carcere v.d. «Rebibbia» ad rogata circumstantium viva voce respondet | ` » » » Summus Pontifex in carcere v.d. «Rebibbia» ad rogata circum- / stantium viva voce respondet . . . . . . . . . . . 28` |  |
+| AAS 104 (2012) 34 | Allocutiones | `mag:benedictus-xvi/discourse-address-2011-12-22` † | Ad Romanam Curiam occasione gratulandi inter se de propinquo Die Natali Christi | ` » » 22 Ad Romanam Curiam occasione gratulandi inter se de pro - / pinquo Die Natali Christi . . . . . . . . . . . . . 34` |  |
+| AAS 104 (2012) 40 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-01-06` † | In publica precationis «Angelus» recitatione, nuntius de Consistorii celebratione ad novos Cardinales creandos | `2012 Ian. 6 In publica precationis «Angelus» recitatione, nuntius de Con - / sistorii celebratione ad novos Cardinales creandos . . . 40` |  |
+| AAS 104 (2012) 93 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-01-09` † | Dum Beatissimus Pater Legatis civitatum apud Sanctam Sedem omina ob Novum Annum profert | ` » » 9 Dum Beatissimus Pater Legatis civitatum apud Sanctam Se - / dem omina ob Novum Annum profert . . . . . . . . 93` |  |
+| AAS 104 (2012) 100 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-01-20` † | Ad itineris Neocatecumenalis Communitates | ` » » 20 Ad itineris Neocatecumenalis Communitates . . . . . . . 100` |  |
+| AAS 104 (2012) 103 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-01-21` † | Ad Sacrae Rotae Romanae Tribunal, occasione inaugurationis Anni Iudicialis | ` » » 21 Ad Sacrae Rotae Romanae Tribunal, occasione inauguratio - / nis Anni Iudicialis . . . . . . . . . . . . . . . . 103` |  |
+| AAS 104 (2012) 108 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-01-27` † | Ad Congregationis pro Doctrina Fidei Sessionem Plenariam | ` » » 27 Ad Congregationis pro Doctrina Fidei Sessionem Plenariam 108` |  |
+| AAS 104 (2012) 171 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-02-10` † | Ad Opus Fundatum «Giovanni Paolo II per il Sahel» | ` » Febr. 10 Ad Opus Fundatum «Giovanni Paolo II per il Sahel» . . . . 171` |  |
+| AAS 104 (2012) 173 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-02-16` † | Ad participantes Symposui Africae ac Europae Episcoporum | ` » » 16 Ad participantes Symposui Africae ac Europae Episcoporum 173` |  |
+| AAS 104 (2012) 176 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-02-18` † | Occasione publici ordinarii Consistorii ad novos Cardinales creandos suffragiumque ferendum de nonnullis canonizationis causis | `2012 Febr. 18 Occasione publici ordinarii Consistorii ad novos Cardinales / creandos suffragiumque ferendum de nonnullis canoni - / zationis causis . . . . . . . . . . . . . . . . . 176` |  |
+| AAS 104 (2012) 181 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-02-23` † | Dum Beatissimus Pater parochos et presbyteros Romae convenit | ` » » 23 Dum Beatissimus Pater parochos et presbyteros Romae con- / venit . . . . . . . . . . . . . . . . . . . . . 181` |  |
+| AAS 104 (2012) 191 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-02-25` † | Ad participes Conventus Pontificiae Academiae pro Vita | ` » » 25 Ad participes Conventus Pontificiae Academiae pro Vita . . 191` |  |
+| AAS 104 (2012) 343 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-03-26` † | Iter apostolicum in Mexicum et Cubam. In salutatione adventus apud internationalem aëroportum «Antonio Maceo» Sancti Iacobi in Cuba | ` » » 26 Iter apostolicum in Mexicum et Cubam. In salutatione adven- / tus apud internationalem aëroportum «Antonio Maceo» / Sancti Iacobi in Cuba. . . . . . . . . . . . . . . 343` |  |
+| AAS 104 (2012) 346 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-03-28` † | Iter apostolicum in Mexicum et Cubam. Postquam Summus Pontifex salutatus est apud internationalem aëroportum «José Martí» in urbe S. Christophori de Habana | ` » » 28 Iter apostolicum in Mexicum et Cubam. Postquam Summus / Pontifex salutatus est apud internationalem aëroportum / «José Martí» in urbe S. Christophori de Habana . . . . 346` |  |
+| AAS 104 (2012) 348 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-04-02` † | Ad Hispanos iuvenes Mundialis Diei Iuventutis anno 2011 Matriti participes | ` » Apr. 2 Ad Hispanos iuvenes Mundialis Diei Iuventutis anno 2011 / Matriti participes . . . . . . . . . . . . . . . . 348` |  |
+| AAS 104 (2012) 426 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-05-03` † | Ad Universitatem «Sacro Cuore» quinquagesimam anniversariam memoriam Facultatis Medicinae «Agostino Gemelli» excolentem | ` » Maii 3 Ad Universitatem «Sacro Cuore» quinquagesimam anniversa- / riam memoriam Facultatis Medicinae «Agostino Gemel - / li» excolentem. . . . . . . . . . . . . . . . . . 426` |  |
+| AAS 104 (2012) 490 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-05-11` † | Ad nationales moderatores Pontificalium Operum Missionalium | ` » » 11 Ad nationales moderatores Pontificalium Operum Missiona - / lium . . . . . . . . . . . . . . . . . . . . . 490` |  |
+| AAS 104 (2012) 493 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-05-13` † | Ad Christifideles apud Sanctuarium in monte Alverniae | ` » » 13 Ad Christifideles apud Sanctuarium in monte Alverniae . . 493` |  |
+| AAS 104 (2012) 555 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-06-01-1` † | Mediolani, dum Beatissimus Pater cives in Cathedrali area convenit | ` » Iun. 1 Mediolani, dum Beatissimus Pater cives in Cathedrali area / convenit . . . . . . . . . . . . . . . . . . . . 555` |  |
+| AAS 104 (2012) 558 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-06-01-2` † | Occasione Concentus Musici apud theatrum «La Scala» in honorem Summi Pontificis ac Officialium Delegationum | ` » » » Occasione Concentus Musici apud theatrum «La Scala» in ho- / norem Summi Pontificis ac Officialium Delegationum . 558` |  |
+| AAS 104 (2012) 560 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-06-11` † | Ad pa rticipes XV universalis Seminarii Catholicorum Cappellanorum Civilis Classis Aëriae sodaliumque Aëriportuensium Cappellaniarum | ` » » 11 Ad pa rticipes XV universalis Seminarii Catholicorum Cap - / pellanorum Civilis Classis Aëriae sodaliumque Aëripor- / tuensium Cappellaniarum. . . . . . . . . . . . . 560` |  |
+| AAS 104 (2012) 707 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-09-07` † | Ad episcopos nuper consecratos | ` » Sept. 7 Ad episcopos nuper consecratos . . . . . . . . . . . . 707` |  |
+| AAS 104 (2012) 805 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-09-08` † | Ad participes XXIII Congressus Mariologici Internationalis | ` » » 8 Ad participes XXIII Congressus Mariologici Internationalis 805` |  |
+| AAS 104 (2012) 812 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-09-14-1` † | Iter in Libanum. Occasione salutationis ob adventum Beatissimi Patris in internationalem aëroportum Berytensem «Rafiq Hariri» | ` » » » Iter in Libanum: Occasione salutationis ob adventum Beatis - / simi Patris in internationalem aëroportum Berytensem / «Rafiq Hariri». . . . . . . . . . . . . . . . . . 812` |  |
+| AAS 104 (2012) 815 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-09-14-2` † | Iter in Libanum. In Sancti Pauli Basilicae visitatione, ubi Apostolicam Adhortationem Postsynodalem «Ecclesia in Medio Oriente» Summus Pontifex subscripsit | ` » » » Iter in Libanum: In Sancti Pauli Basilicae visitatione, ubi / Apostolicam Adhortationem Postsynodalem «Ecclesia in / Medio Oriente» Summus Pontifex subscripsit . . . . . 815` |  |
+| AAS 104 (2012) 819 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-09-15` † | Iter in Libanum. Dum Beatissimus Pater Rei Publicae Institutionum sodales, gubernatores, legatos, religionum praesides deque re culturali repraesentantes convenit | ` » » 15 Iter in Libanum: Dum Beatissimus Pater Rei Publicae Institu- / tionum sodales, gubernatores, legatos, religionum prae - / sides deque re culturali repraesentantes convenit . . . 819` |  |
+| AAS 104 (2012) 824 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-09-16` † | Iter in Libanum. Ritus quo apud Berytensem aëroportum Summus Pontifex dimittitur | ` » » 16 Iter in Libanum: Ritus quo apud Berytensem aëroportum / Summus Pontifex dimittitur . . . . . . . . . . . . 824` |  |
+| AAS 104 (2012) 826 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-09-20` † | Ad Episcopos participes Congressus a Congregatione pro Episcopis apparati | ` » » 20 Ad Episcopos participes Congressus a Congregatione pro / Episcopis apparati. . . . . . . . . . . . . . . . 826` |  |
+| AAS 104 (2012) 895 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-10-08` † | Ad primam Sessionem Generalem XIII Coetus Generalis Ordinarii Synodi Episcoporum | `2012 Oct. 8 Ad primam Sessionem Generalem XIII Coetus Generalis Or - / dinarii Synodi Episcoporum . . . . . . . . . . . . 895` |  |
+| AAS 104 (2012) 900 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-10-27` † | Ad ultimam Sessionem Generalem XIII Coetus Generalis Ordinarii Synodi Episcoporum | ` » » 27 Ad ultimam Sessionem Generalem XIII Coetus Generalis Or- / dinarii Synodi Episcoporum . . . . . . . . . . . . 900` |  |
+| AAS 104 (2012) 1016 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-11-09` † | Ad LXXXI generalem Coetum Publicae Securitatis Custodum Internationalium «Interpol» | ` » Nov. 9 Ad LXXXI generalem Coetum Publicae Securitatis Custodum / Internationalium «Interpol» . . . . . . . . . . . . 1016` |  |
+| AAS 104 (2012) 1019 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-11-15` † | Occasione Plenariae Sessionis Pontificii Consilii ad Unitatem Christianorum Fovendam | ` » » 15 Occasione Plenariae Sessionis Pontificii Consilii ad Unitatem / Christianorum Fovendam . . . . . . . . . . . . . 1019` |  |
+| AAS 104 (2012) 1022 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-11-17` † | Ad Congressionem a Pontificio Consilio pro Valetudinis Administris apparatam | ` » » 17 Ad Congressionem a Pontificio Consilio pro Valetudinis Ad - / ministris apparatam . . . . . . . . . . . . . . . 1022` |  |
+| AAS 104 (2012) 1025 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-11-22` † | Ad XVII conventum Moderatorum Administrationum Carcerum Consilii Europae | ` » » 22 Ad XVII conventum Moderatorum Administrationum Carce- / rum Consilii Europae . . . . . . . . . . . . . . 1025` |  |
+| AAS 104 (2012) 1027 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-11-23` † | Ad XXIII Universalem Conventum Apostolatus Maris | ` » » 23 Ad XXIII Universalem Conventum Apostolatus Maris . . . 1027` |  |
+| AAS 104 (2012) 1030 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-12-01` † | Ad Peregrinantes in Urbem Spectaculis Itinerantibus addictos | ` » Dec. 1 Ad Peregrinantes in Urbem Spectaculis Itinerantibus addic - / tos . . . . . . . . . . . . . . . . . . . . . . 1030` |  |
+| AAS 104 (2012) 1033 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-12-03-1` † | Ad XXVII Plenariam Sessionem Pontificii Consilli de Iustitia et Pace | ` » » 3 Ad XXVII Plenariam Sessionem Pontificii Consilli de Iustitia / et Pace . . . . . . . . . . . . . . . . . . . . 1033` |  |
+| AAS 104 (2012) 1036 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-12-03-2` † | Ad Sodales venerabilis Anglici Collegii Romae | ` » » » Ad Sodales venerabilis Anglici Collegii Romae . . . . . . 1036` |  |
+| AAS 104 (2012) 1039 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-12-07` † | Ad sodales Commissionis Theologicae Internationalis | ` » » 7 Ad sodales Commissionis Theologicae Internationalis . . . 1039` |  |
 | AAS 104 (2012) 833 | Nuntii televisifici | `mag:benedictus-xvi/ad-participes-incepti-2012` | Ad participes incepti. «decem plateae decem Mandatis» dedicatae | `2012 Sept. 8 Ad participes incepti: «decem plateae decem Mandatis» dedi - / catae . . . . . . . . . . . . . . . . . . . . . 833` |  |
 
 </details>
@@ -1361,14 +1807,15 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 |---|---|---|
 | Category not created from the Acta | 32 | 1931 1; 1958 14; 1978 5; 2012 12 |
 | Ambiguous (§5) | 9 | 1958 7; 2012 2 |
-| Unresolvable date (month-only) | 30 | 1917-I 25; 1931 2; 1978 3 |
+| Unresolvable date (month-only) | 33 | 1917-I 25; 1931 2; 1958 1; 1978 5 |
+| Curated hold (ACTA_HOLDS) | 2 | 2012 2 |
 | Guard: class mismatch | 8 | 1917-I 2; 1978 2; 2012 4 |
 | Guard: possible identity | 5 | 1958 1; 2012 4 |
 | Guard: same incipit elsewhere | 7 | 1931 5; 1958 1; 1917-I 1 |
-| OCR-damaged incipit or toponym | 2 | 1978 2 |
-| Page cited by another act (invariant 25) | 4 | 1917-I 4 |
+| OCR-damaged incipit or toponym | 3 | 1978 3 |
+| Page cited by another act (invariant 25) | 8 | 1917-I 4; 1978 4 |
 | Printed more than once, or cited at more than one page: the citation of record is the other printing or awaits an ACTA_REPRINTS row | 3 | 1909 2; 1931 1 |
-| **Total** | **100** | |
+| **Total** | **110** | |
 | Page not recovered (§1b; outside the total: never reached the join) | 113 | 1909 108; 1917-I 5 |
 
 <details><summary><b>Category not created from the Acta</b> — 32</summary>
@@ -1426,7 +1873,7 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 
 </details>
 
-<details><summary><b>Unresolvable date (month-only)</b> — 30</summary>
+<details><summary><b>Unresolvable date (month-only)</b> — 33</summary>
 
 | Reference | Pope | Date | Category | Entry | Candidates | Note |
 |---|---|---|---|---|---|---|
@@ -1457,9 +1904,21 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 9-I (1917) 209 | Benedictus XV | 1917-04 | Litterae Apostolicae Motu proprio datae | *Nobilissimam sacrarum aedium* | `mag:benedictus-xv/nobilissimam-sacrarum-1917` (*Nobilissimam Sacrarum*) | the index dates the entry to 1917-04 with no day printed; matched by incipit within the month only, never created |
 | AAS 23 (1931) 317 | Pius XI | 1929-03 | Constitutiones Apostolicae | *Pro munere* | — | the index dates the entry to 1929-03 with no day printed; matched by incipit within the month only, never created |
 | AAS 23 (1931) 241 | Pius XI | 1931-05 | Constitutiones Apostolicae | *Deus scientiarum* | `mag:pius-xi/deus-scientiarum-dominus-1931` (*Deus scientiarum Dominus*) | the index dates the entry to 1931-05 with no day printed; matched by incipit within the month only, never created |
+| AAS 50 (1958) 282 | Pius XII | 1958-04 | Allocutiones | Iis qui interfuerunt Conventui studiorum de Monachatu virorum Oriental | — | the index dates the entry to 1958-04 with no day printed; a create-only category, joined by a curated row alone (no incipit match within the month), never created |
 | AAS 70 (1978) 233 | Paulus VI | 1977-05 | Constitutiones Apostolicae | *Ad supernam* | — | the index dates the entry to 1977-05 with no day printed; matched by incipit within the month only, never created |
 | AAS 70 (1978) 387 | Paulus VI | 1978-05 | Constitutiones Apostolicae | *De christiani* | — | the index dates the entry to 1978-05 with no day printed; matched by incipit within the month only, never created |
 | AAS 70 (1978) 388 | Paulus VI | 1978-05 | Constitutiones Apostolicae | *Cum Toletanus* | — | the index dates the entry to 1978-05 with no day printed; matched by incipit within the month only, never created |
+| AAS 70 (1978) 111 | Paulus VI | 1977-12 | Allocutiones | Ad Nicolaum Parsberg Sigurdsson, Islandiae apud Sedem Apostolicam Lega | — | the index dates the entry to 1977-12 with no day printed; a create-only category, joined by a curated row alone (no incipit match within the month), never created |
+| AAS 70 (1978) 112 | Paulus VI | 1977-12 | Allocutiones | Ad Salah Omar Al-Ali, Reipublicae Iraquianae apud Sedem Apostolicam Le | — | the index dates the entry to 1977-12 with no day printed; a create-only category, joined by a curated row alone (no incipit match within the month), never created |
+
+</details>
+
+<details><summary><b>Curated hold (ACTA_HOLDS)</b> — 2</summary>
+
+| Reference | Pope | Date | Category | Entry | Candidates | Note |
+|---|---|---|---|---|---|---|
+| AAS 104 (2012) 338 | Benedictus XVI | 2012-03-23 | Allocutiones | *Iter apostolicum in Mexicum et Cubam* | — | AAS 104 (2012) 338, aas-indice-2012.txt ll. 329-330 under l. 305 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Mexico and Cuba. An in-flight press conference, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)). |
+| AAS 104 (2012) 808 | Benedictus XVI | 2012-09-14 | Allocutiones | *Iter apostolicum in Libanum* | — | AAS 104 (2012) 808, aas-indice-2012.txt ll. 354-355 under l. 305 'VII – ALLOCUTIONES': the conversation with journalists on the flight to Lebanon. An in-flight press conference, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)). |
 
 </details>
 
@@ -1504,16 +1963,17 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 
 </details>
 
-<details><summary><b>OCR-damaged incipit or toponym</b> — 2</summary>
+<details><summary><b>OCR-damaged incipit or toponym</b> — 3</summary>
 
 | Reference | Pope | Date | Category | Entry | Candidates | Note |
 |---|---|---|---|---|---|---|
 | AAS 70 (1978) 280 | Paulus VI | 1978-02-27 | Constitutiones Apostolicae | B (IARENSIS. - Peramplum Berberatensis. In Africae Mediae natione dioe | — | the extracted head of the entry 'B (IARENSIS. - Peramplum Berberatensis' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 70 (1978) 446 | Paulus VI | 1978-06-08 | Constitutiones Apostolicae | *ut Pater* | — | the extracted incipit 'ut Pater' carries a character the index does not print; needs a curated reading, never a guess |
+| AAS 70 (1978) 423 | Paulus VI | 1978-06-15 | Allocutiones | Ad Exc.um Virum A_lha.ji Sir Dawda Kairaba Jawara, Gam-* biae Praeside | — | the extracted head of the entry 'Ad Exc.um Virum A_lha.ji Sir Dawda Kairaba Jawara, Gam-* bia' carries a character the index does not print; needs a curated reading, never a guess |
 
 </details>
 
-<details><summary><b>Page cited by another act (invariant 25)</b> — 4</summary>
+<details><summary><b>Page cited by another act (invariant 25)</b> — 8</summary>
 
 | Reference | Pope | Date | Category | Entry | Candidates | Note |
 |---|---|---|---|---|---|---|
@@ -1521,6 +1981,10 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 9-I (1917) 101 | Benedictus XV | 1917-01-10 | Epistulae | *Probe Nos quidem* | — | 1 other entry of the index cites the same page (AAS:9-I:101); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
 | AAS 9-I (1917) 563 | Benedictus XV | 1917-10-27 | Epistulae | *Communes litterae* | — | 1 other entry of the index cites the same page (AAS:9-I:563); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
 | AAS 9-I (1917) 563 | Benedictus XV | 1917-10-27 | Epistulae | *Officia pietatis* | — | 1 other entry of the index cites the same page (AAS:9-I:563); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
+| AAS 70 (1978) 747 | Ioannes Paulus I | 1978-09-13 | Homiliae | In Lateranensi Basilica, die quo eiusdem possessionem cepit, Romanae d | — | 1 other entry of the index cites the same page (AAS:70:747); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
+| AAS 70 (1978) 747 | Ioannes Paulus I | 1978-09-13 | Allocutiones | Ad Romanae Civitatis supremum Moderatorem | — | 1 other entry of the index cites the same page (AAS:70:747); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
+| AAS 70 (1978) 983 | Ioannes Paulus II | 1978-10-23 | Allocutiones | Ad Legationes extra ordinem, eadem de causa praesentes | — | 1 other entry of the index cites the same page (AAS:70:983); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
+| AAS 70 (1978) 983 | Ioannes Paulus II | 1978-11-12 | Allocutiones | Ad Romanae Civitatis supremum Moderatorem | — | 1 other entry of the index cites the same page (AAS:70:983); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
 
 </details>
 
@@ -1661,27 +2125,27 @@ era and in total; the AAS-only records of every other era are in the *after* col
 
 | Issuer | Shelf records | AAS-only records | Of which from this era | After |
 |---|---|---|---|---|
-| `rp:pius-x` | 306 | 161 | 2 | 467 |
-| `rp:benedictus-xv` | 63 | 265 | 54 | 328 |
-| `rp:pius-xi` | 158 | 1003 | 60 | 1161 |
-| `rp:pius-xii` | 260 | 1230 | 36 | 1490 |
-| `rp:ioannes-xxiii` | 193 | 394 | 0 | 587 |
-| `rp:paulus-vi` | 777 | 555 | 31 | 1332 |
-| `rp:ioannes-paulus-i` | 7 | 0 | 0 | 7 |
-| `rp:ioannes-paulus-ii` | 2105 | 148 | 0 | 2253 |
-| `rp:benedictus-xvi` | 301 | 168 | 15 | 469 |
-| `rp:franciscus-i` | 366 | 394 | 0 | 760 |
-| **Popes of the AAS** | **4536** | **4318** | **198** | **8854** |
-| **Registry** | **4975** | **4318** | **198** | **9460** |
+| `rp:pius-x` | 306 | 164 | 2 | 470 |
+| `rp:benedictus-xv` | 63 | 271 | 55 | 334 |
+| `rp:pius-xi` | 158 | 1016 | 61 | 1174 |
+| `rp:pius-xii` | 260 | 1652 | 73 | 1912 |
+| `rp:ioannes-xxiii` | 193 | 594 | 0 | 787 |
+| `rp:paulus-vi` | 777 | 1573 | 90 | 2350 |
+| `rp:ioannes-paulus-i` | 7 | 8 | 8 | 15 |
+| `rp:ioannes-paulus-ii` | 2105 | 2224 | 7 | 4329 |
+| `rp:benedictus-xvi` | 301 | 841 | 90 | 1142 |
+| `rp:franciscus-i` | 366 | 1812 | 0 | 2178 |
+| **Popes of the AAS** | **4536** | **10155** | **386** | **14691** |
+| **Registry** | **4975** | **10155** | **386** | **15307** |
 
-The registry total also counts the 167 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
+The registry total also counts the 177 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
 
 ## 11. Documents of the era's popes with no AAS entry
 
 Harvested shelf documents of each source's popes dated in the volume year that carry no `acta`, per genre class; the
 formal genres are listed. A December act belongs to the next volume; an act whose index line the OCR damaged is in §3;
-a class the index files under a category the registry does not attempt (*Epistulae* for a pope whose letters shelf is
-not harvested, homilies, allocutions) is counted in §3.
+a class the index files under a category the join does not attempt is counted in §3 and §13; one the index files under a
+create-only category (homilies, sermons, allocutions) the join matches by a curated row alone, and the creator's guards decide (§8, §9).
 
 <details><summary><b>1909</b> — 13 without an entry (letter 9; apostolic-letter 4); 4 of the formal genres listed</summary>
 
@@ -1735,15 +2199,15 @@ not harvested, homilies, allocutions) is counted in §3.
 | `mag:benedictus-xvi/robensis-2012` | 2012-02-11 | papal-bull+apostolic-constitution | Constitutiones Apostolicae (AAS 104 (2012) 400: *Ad expeditius*); Constitutiones Apostolicae (AAS 104 (2012) 401: *Ad aptius provehendam*) | ambiguous (§5) |
 | `mag:benedictus-xvi/tenkodogoensis-2012` | 2012-02-11 | papal-bull+apostolic-constitution | Constitutiones Apostolicae (AAS 104 (2012) 400: *Ad expeditius*); Constitutiones Apostolicae (AAS 104 (2012) 401: *Ad aptius provehendam*) | ambiguous (§5) |
 | `mag:benedictus-xvi/segheneitensis-2012` | 2012-02-13 | papal-bull+apostolic-constitution | — | no index entry on this date |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-07-1` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-07-2` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-1` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-2` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-3` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-4` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-5` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-6` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-7` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-07-1` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-07-2` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-1` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-2` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-3` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-4` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-5` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-6` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-7` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
 | `mag:benedictus-xvi/gbokensis-2012` | 2012-12-29 | papal-bull+apostolic-constitution | — | December: the next volume |
 | `mag:benedictus-xvi/katsinensis-alensis-2012` | 2012-12-29 | papal-bull+apostolic-constitution | — | December: the next volume |
 
@@ -1935,9 +2399,9 @@ not harvested, homilies, allocutions) is counted in §3.
 | Category | Registry | 1909 | 1917-I | 1931 | 1958 | 1978 | 2012 | Total |
 |---|---|---|---|---|---|---|---|---|
 | Chirographa | — | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
-| Homiliae | `homily` | 0 | 0 | 0 | 0 | 11 | 34 | 45 |
-| Allocutiones | `discourse-address` | 0 | 0 | 0 | 38 | 70 | 43 | 151 |
-| Sermones | `discourse-address` | 0 | 1 | 1 | 0 | 0 | 0 | 2 |
+| Homiliae (create-only: attempted, §2; created, §8) | `homily` | 0 | 0 | 0 | 0 | 11 | 34 | 45 |
+| Allocutiones (create-only: attempted, §2; created, §8) | `discourse-address` | 0 | 0 | 0 | 38 | 70 | 43 | 151 |
+| Sermones (create-only: attempted, §2; created, §8) | `discourse-address` | 0 | 1 | 1 | 0 | 0 | 0 | 2 |
 | Nuntii radiophonici | `message`, `urbi-et-orbi` | 0 | 0 | 1 | 12 | 3 | 0 | 16 |
 | Nuntii gratulatorii | `message` | 0 | 0 | 0 | 0 | 8 | 0 | 8 |
 | Nuntii telegraphici | — | 0 | 0 | 0 | 2 | 0 | 0 | 2 |

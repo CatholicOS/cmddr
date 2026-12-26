@@ -1,14 +1,47 @@
 import { mintProvisionalId, parseId } from '../ids.js';
 import type { DocumentRecord } from '../types.js';
+import { isActaShelf } from '../acta/shelves.js';
 
 /** A provisional id without its ordinal: `…-2013-10-13-3` -> `…-2013-10-13`. Only a suffix
  *  after the full date is an ordinal, so the day segment is never misread as one. */
 export const bareProvisionalId = (id: string): string => id.replace(/(-\d{4}-\d{2}-\d{2})-\d+$/, '$1');
 
+const byTitle = (a: DocumentRecord, b: DocumentRecord): number =>
+  a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
+
+/** An *Acta*-born record: it took its place from the Acta index, so it carries `acta`. */
+const isActaBorn = (d: DocumentRecord): boolean => isActaShelf(d.source?.shelf) && d.acta !== undefined;
+
+/** Genres whose ordinal groups follow the Acta page. Every other genre keeps title order,
+ *  so no existing id moves (owner ruling 2026-12-26; rule for other genres pending). */
+export const PAGE_ORDERED_GENRES: ReadonlySet<string> = new Set(['homily', 'discourse-address']);
+
+const PART_RANK = { I: 1, II: 2 } as const;
+
+/**
+ * Order within a page-ordered ordinal group (PAGE_ORDERED_GENRES only): *Acta*-born records first, by `acta` (ASS before AAS,
+ * then volume, part -- absent < I < II --, page), so a later addition never renumbers
+ * an earlier record; ties and every other record by title, in codepoint order.
+ */
+export function actaOrder(a: DocumentRecord, b: DocumentRecord): number {
+  const aa = isActaBorn(a), ba = isActaBorn(b);
+  if (aa !== ba) return aa ? -1 : 1;
+  if (aa && ba) {
+    const x = a.acta!, y = b.acta!;
+    if (x.series !== y.series) return x.series === 'ASS' ? -1 : 1;
+    if (x.volume !== y.volume) return x.volume - y.volume;
+    const px = x.part ? PART_RANK[x.part] : 0, py = y.part ? PART_RANK[y.part] : 0;
+    if (px !== py) return px - py;
+    if (x.page !== y.page) return x.page - y.page;
+  }
+  return byTitle(a, b);
+}
+
 /**
  * A provisional id carries an ordinal only when more than one document of that genre
  * shares a date. Assigned here rather than in toDocument because only the orchestrator
- * can see the whole group. Ordinals are dense, 1-based, and assigned in title order so
+ * can see the whole group. Ordinals are dense, 1-based, and assigned in title order -- or, for the PAGE_ORDERED_GENRES
+ * (homily, discourse-address), in `actaOrder` (Acta page for Acta-born records first) -- so
  * the numbering is reproducible: without a deterministic sort, every harvest would
  * produce a different diff and the CI drift check would be meaningless. A lone
  * document in a group is left with no ordinal at all.
@@ -47,7 +80,7 @@ export function assignProvisionalOrdinals(docs: DocumentRecord[]): void {
     // runner regardless of locale, or the harvest becomes non-reproducible. Review
     // finding, 2026-09-07: 3 of 14 multi-member ordinal groups order differently under
     // codepoint vs. locale collation (e.g. 'la Beata María' vs. 'Laura di Santa Caterina').
-    group.sort((a, b) => (a.title < b.title ? -1 : a.title > b.title ? 1 : 0));
+    group.sort(PAGE_ORDERED_GENRES.has(parts.slug) ? actaOrder : byTitle);
     group.forEach((d, i) => {
       d.id = mintProvisionalId(d.issuerId, parts.slug, d.date, i + 1);
     });

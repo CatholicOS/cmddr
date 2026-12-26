@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { matchActa, citedAt, incipitAgrees, incipitSlug, shiftDate, toponymStems, titleHasToponym, titleHasToponymInner, titleIsToponym } from '../src/acta/match.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { DocumentRecord } from '../src/types.js';
+import { ACTA_CATEGORIES, categoryForHeading } from '../src/acta/categories.js';
 
 const entry = (over: Partial<ActaEntry>): ActaEntry => ({
   series: 'AAS', volume: 115, year: 2023, page: 1, pope: 'Franciscus',
@@ -81,14 +82,16 @@ describe('matchActa', () => {
     expect(r.unmatched[0]!.nearMisses.map((c) => [c.id, c.date])).toEqual([['mag:franciscus-i/ius-nativum-2023', '2023-02-21']]);
   });
 
-  it('does not attempt a category the registry does not harvest, nor an unknown pope', () => {
+  it('does not attempt a category the registry does not harvest, nor an unknown pope, and joins a create-only category by no class rule', () => {
     const r = matchActa([
       entry({ category: 'HOMILIAE', date: '2023-01-01' }),
       entry({ category: 'CONSISTORIA', date: '2023-01-01' }),
       entry({ pope: 'Leo XIV', date: '2025-05-09' }),
     ], [doc({ id: 'mag:franciscus-i/x-2023', genre: 'homily', characteristics: [], date: '2023-01-01' })]);
     expect(r.matches).toEqual([]);
-    expect(r.skipped).toHaveLength(2);
+    expect(r.skipped).toHaveLength(1);
+    // *Homiliae* is create-only (categories.ts): unmatched beside the homily of the date, never joined to it.
+    expect(r.unmatched.map((u) => [u.entry.category, u.sameDate.map((c) => c.id)])).toEqual([['HOMILIAE', ['mag:franciscus-i/x-2023']]]);
     expect(r.unknownPope.map((e) => e.pope)).toEqual(['Leo XIV']);
   });
 
@@ -361,5 +364,55 @@ describe('the opening-prefix rule for ASS entries (ass volumes spec §5)', () =>
   it('leaves an ASS entry with the unreadable date marker unmatched and without near-misses', () => {
     const r = matchActa([{ ...assEntry('Ingenti sane laetitia suavique animi iucunditate hodie perfundimur'), date: '????-??-??', category: 'EPISTOLA' }], [tametsi]);
     expect(r.unmatched).toMatchObject([{ sameDate: [], nearMisses: [] }]);
+  });
+});
+
+describe('matchActa: the create-only categories (homilies, sermons and allocutions spec §5.1)', () => {
+  const allocution = entry({
+    pope: 'Pius XII', series: 'AAS', volume: 40, year: 1948, page: 73, category: 'ALLOCUTIONES', date: '1948-01-08',
+    incipit: 'Ad novum Legatum Reipublicae Dominicanae', description: '', raw: '1948 Ian. 8 Ad novum Legatum Reipublicae Dominicanae 73',
+  });
+  const shelf = doc({ id: 'mag:pius-xii/discourse-address-1948-01-08', idStatus: 'provisional', genre: 'discourse-address', characteristics: undefined, issuerId: 'rp:pius-xii', date: '1948-01-08' });
+
+  it('leaves an Allocutiones entry unmatched beside a same-date discourse-address record: not joined by the class rule, not skipped', () => {
+    const r = matchActa([allocution], [shelf]);
+    expect(r.matches).toEqual([]);
+    expect(r.skipped).toEqual([]);
+    expect(r.unmatched.map((u) => [u.entry.page, u.sameDate.map((c) => c.id)])).toEqual([[73, ['mag:pius-xii/discourse-address-1948-01-08']]]);
+  });
+
+  it('joins it by a curated override row alone', () => {
+    const overrides = { 'AAS:40:73': { documentId: shelf.id, indexLine: allocution.raw, evidence: 'test' } };
+    const r = matchActa([allocution], [shelf], { overrides });
+    expect(r.matches.map((m) => [m.documentId, m.by])).toEqual([[shelf.id, 'curated']]);
+    expect(r.unmatched).toEqual([]);
+  });
+
+  it('skips it as before the spec under noCreateOnly, the reports\' comparison run, even where an override row names it', () => {
+    const overrides = { 'AAS:40:73': { documentId: shelf.id, indexLine: allocution.raw, evidence: 'test' } };
+    const r = matchActa([allocution], [shelf], { overrides, noCreateOnly: true });
+    expect(r.skipped).toHaveLength(1);
+    expect(r.matches).toEqual([]);
+    expect(r.unmatched).toEqual([]);
+  });
+
+  it('attempts the two sibling headings as create-only (owner 2026-12-26, ruling D), and skips them under noCreateOnly', () => {
+    const rite = entry({ pope: 'Paulus VI', volume: 58, year: 1966, page: 5, category: 'IN SOLLEMNI RITU CONCLUDENDI CONCILII OECUMENICI VATICANI II', date: '1965-12-08', incipit: null, description: 'Summi Pontificis Allocutio', raw: 'x 5' });
+    const canonization = entry({ pope: 'Pius XII', volume: 41, year: 1949, page: 212, category: 'SOLLEMNES CANONIZATIONES', date: '1949-05-15', incipit: null, description: 'B. Ioannae de Lestonnac, Viduae, Proclamatio 211 Homilia', raw: 'x 212' });
+    const shelfOf = (id: string, issuerId: string, genre: string, date: string) => doc({ id, idStatus: 'provisional', genre, characteristics: undefined, issuerId, date });
+    const docs = [shelfOf('mag:paulus-vi/discourse-address-1965-12-08', 'rp:paulus-vi', 'discourse-address', '1965-12-08'), shelfOf('mag:pius-xii/homily-1949-05-15', 'rp:pius-xii', 'homily', '1949-05-15')];
+    for (const h of ['Concilium Vaticanum II (ritus)', 'Sollemnes canonizationes']) expect(ACTA_CATEGORIES.find((c) => c.id === h)!.createOnly, h).toBe(true);
+    expect(categoryForHeading('SOLLEMNES CANONIZATIONES')!.classes).toEqual([{ genre: 'homily' }]);
+    const r = matchActa([rite, canonization], docs);
+    expect(r.matches).toEqual([]);
+    expect(r.skipped).toEqual([]);
+    expect(r.unmatched.map((u) => [u.entry.page, u.sameDate.map((c) => c.id)])).toEqual([[5, [docs[0]!.id]], [212, [docs[1]!.id]]]);
+    expect(matchActa([rite, canonization], docs, { noCreateOnly: true }).skipped).toHaveLength(2);
+  });
+
+  it('still skips a category the registry neither harvests nor creates', () => {
+    const r = matchActa([entry({ category: 'ORATIO', pope: 'Pius XII', date: '1948-01-08' })], [shelf]);
+    expect(r.skipped).toHaveLength(1);
+    expect(r.unmatched).toEqual([]);
   });
 });

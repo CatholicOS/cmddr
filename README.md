@@ -371,18 +371,23 @@ was joined. The remaining 36 volumes are 2c-ii.
 The *Acta* are therefore also a **second source**. An index entry the join leaves unmatched becomes a document of its own
 (phase 2a, `tools/src/acta/create.ts`) when its category is one the registry creates from the *Acta* — encyclicals,
 exhortations, constitutions, motu proprio, apostolic letters, and the bull class of canonisation decretals and *sub plumbo*
-letters, the letters (*Epistulae*, *Epistulae Apostolicae*, *Litterae pastorales*) and the occasional video messages (*Nuntii
-televisifici*) — whether or not a vatican.va shelf of that class is harvested for the pope: since
+letters, the letters (*Epistulae*, *Epistulae Apostolicae*, *Litterae pastorales*), the occasional video messages (*Nuntii
+televisifici*), and the homilies, sermons and allocutions (*Homiliae*, *Sermones*, *Allocutiones*, the addresses of the
+Second Vatican Council's opening and closing rites and the canonisation homilies, with Pius XII's Lenten
+addresses filed under *Hortationes* by curated row) — whether or not a vatican.va shelf of that class is harvested for the pope: since
 [#72](https://github.com/CatholicOS/cmddr/issues/72) no shelf gates creation, and a shelf act harvested later joins its *Acta*-born
 record: under a minted pin it takes that record's pinned id ([#71](https://github.com/CatholicOS/cmddr/issues/71)); under a provisional pin it keeps its own id and takes the reference only (a provisional pin is never imposed, `pinFor` in `tools/src/acta/pins.ts`). The record is minted from the index's incipit exactly as a shelf incipit mints (provisional
-where the index names a constitution by toponym alone), titled with the index's own entry, and carries `source.shelf` of the form
+where the index names a constitution by toponym alone, and for a homily, sermon or allocution unless a curated
+`ACTA_ADDRESS_INCIPITS` row names its incipit, since the index heads those with the occasion or the addressee; the join matches
+them to a shelf record only by a curated row), titled with the index's own entry, and carries `source.shelf` of the form
 `aas/{year}` with `url: null` and its `acta` reference as source and citation both; it carries no `keywords` or `actKind`, since an
 index line evidences neither. A **duplicate guard** holds, rather than creates, anything the shelf may already have: a same-date
 record carrying the entry's incipit or toponym under another class (the shelf and the *Acta* disagree about class, discussion
 [#30](https://github.com/CatholicOS/cmddr/discussions/30)), a same-date record with no incipit (vatican.va files canonisation
 decretals on `apost_letters` without one; the Tarragona letters of [#31](https://github.com/CatholicOS/cmddr/issues/31)), a
 same-incipit record a day off or anywhere in the pontificate, and two entries of one date with one incipit, which no form of the
-id tells apart. Measured on 2026-09-13, with the 2012 index joined: **265** AAS-only documents created from the ten annual
+id tells apart. An AAS homily or address is held as a possible identity only against a same-date record of its own genre, and two
+entries of those categories on different pages are distinct acts (the owner's ruling of 2026-12-26). Measured on 2026-09-13, with the 2012 index joined: **265** AAS-only documents created from the ten annual
 indexes (260 of Francis, 5 of Benedict XVI; 150 apostolic letters, 76 constitutions, 39 bulls) — one fewer than on
 2026-09-12, since Benedict XVI's *Ibi vacabimus* is printed in both the 2012 and the 2020 volumes and the id-collision rule
 now holds both — and **460** entries held with a reason: 267 in categories that wait for their shelf, 81 *Epistulae* whose

@@ -180,10 +180,11 @@ export interface ActaEntry {
   /**
    * Where the page came from when the index did not print it (phase 2b-iii-b, spec §10.3):
    * `recovered` from the volume body by the sidecar, `reading` from a curated row
-   * (ACTA_PAGE_READINGS), `split` from a curated split's store reading (ACTA_INDEX_SPLITS).
-   * Absent for a page read from the index line.
+   * (ACTA_PAGE_READINGS), `split` from a curated split's store reading (ACTA_INDEX_SPLITS),
+   * `curated` for an entry the parser reads none of, added whole from a curated row
+   * (ACTA_CURATED_ENTRIES). Absent for a page read from the index line.
    */
-  pageSource?: 'recovered' | 'reading' | 'corrected' | 'split';
+  pageSource?: 'recovered' | 'reading' | 'corrected' | 'split' | 'curated';
   /**
    * The page the index line prints where a curated correction (ACTA_PAGE_CORRECTIONS)
    * replaced it with the page the volume opens the act at -- the OCR's `530` for *Casti
@@ -403,6 +404,12 @@ const HEADER_PREFIX_RE = /^\s*(?:\d{1,4}\s+Acta Apostolic(?:ae|æ) Sedis\s*[–-
  * APOSTOLICAE`, AAS 103 (2011)): the line is split before the numeral.
  */
 const GLUED_HEADING_RE = /(\d)(?=[IVX]{1,5}\s*[–-]\s*[A-Z]{3})/;
+/** A heading after stray quotes the OCR set at the head of its line: `' ' VIII - ALLOCUTIONES` (AAS 33 (1941)). */
+const QUOTED_HEADING_RE = /^\s*(?:['’‘"`]+\s*)+([IVX]{1,5}\s*[–—-]\s*[A-Z][A-Z .]{2,})$/;
+/** A heading glued into the last word of a line: `Ad quosdaXI - ALLOCUTIONES` (AAS 85 (1993)). */
+const INLINE_HEADING_RE = /(?<=\p{Ll})([IVX]{1,5}\s*[–—-]\s*[A-Z][A-Z .]{2,})\s*$/u;
+/** Whether a numbered heading names a category the table knows: only a known heading is recovered so. */
+const knownHeading = (h: string): boolean => categoryForHeading(normaliseHeading(h.replace(/^[IVX]{1,5}\s*[–—-]\s*/, ''))) !== null;
 /**
  * The 2010 and 2011 index PDFs space the digits of a page number (`.... 6 8 1`, `. . . 5
  * 2 4`, `.... 1 3 7`; 132 and 159 lines of the two fixtures, none in any other index)
@@ -1202,6 +1209,17 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       // it after the first page's entries, AAS 52 (1960) 1032): never a category heading.
       if (columnar && TITLE_LINE_RE.test(line)) continue;
       if (columnar) line = line.replace(HEADING_GLUED_PAG_RE, '$1');
+      // A known heading the OCR set inside a line (CodeRabbit, PR #80): after stray quotes at its
+      // head (`' ' VIII - ALLOCUTIONES`, AAS 33 (1941)), read as the heading; or glued into a word
+      // at its end (`Ad quosdaXI - ALLOCUTIONES`, AAS 85 (1993)), where it opens the section
+      // before the line, whose entries are the section's first.
+      line = line.replace(QUOTED_HEADING_RE, (m, heading: string) => (knownHeading(heading) ? heading : m));
+      const inline = line.match(INLINE_HEADING_RE);
+      if (inline && knownHeading(inline[1]!)) {
+        lines.push(inline[1]!);
+        pageOf.push(p);
+        line = line.slice(0, inline.index!);
+      }
       // The run-together split never fires at the head of a line: there a four-digit
       // number before a date is the OCR's doubled year (` 1986 1986   Mart. 10 IAMMUENSIS`,
       // AAS 78 (1986) 1333), not the page of an entry before it.

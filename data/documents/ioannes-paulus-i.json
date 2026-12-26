@@ -1,5 +1,89 @@
 [
   {
+    "id": "mag:ioannes-paulus-i/discourse-address-1978-08-27",
+    "title": "Ad S.R.E. Cardinales et ad totius orbis catholici Christifideles, postridie ipsius electionem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-i",
+    "issuerType": "pope",
+    "date": "1978-08-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 691
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-i/discourse-address-1978-08-30",
+    "title": "Ad S.R.E. Cardinales, post Conclavis exitum Romae adhuc exstantes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-i",
+    "issuerType": "pope",
+    "date": "1978-08-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 703
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-i/discourse-address-1978-08-31",
+    "title": "Ad Legatos Nationum apud Sedem Apostolicam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-i",
+    "issuerType": "pope",
+    "date": "1978-08-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 705
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-i/discourse-address-1978-09-01",
+    "title": "Ad diurnarios scriptores, in Civitatem Vaticanam publica cum auctoritate admissos, occasione data Pauli VI obitus atque electionis ad Summum Pontificatum Ioannis Pauli I",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-i",
+    "issuerType": "pope",
+    "date": "1978-09-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 708
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-i/letter-1978-09-01",
     "title": "Lettera al Card. Joseph Ratzinger, Legato Pontificio al Congresso Mariano dell'Ecuador",
     "idStatus": "provisional",
@@ -78,6 +162,48 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-i/discourse-address-1978-09-04",
+    "title": "Ad clarissimos Viros e Legationibus Extraordinariis, qui Missae celebrationi ob initium ministerii Summi Pastoris adfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-i",
+    "issuerType": "pope",
+    "date": "1978-09-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 738
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-i/discourse-address-1978-09-07",
+    "title": "Ad presbyteros Romanae dioecesis, coram admissos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-i",
+    "issuerType": "pope",
+    "date": "1978-09-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 741
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-i/cum-probe-1978",
     "title": "Lettera Apostolica per la costituzione della Nunziatura Apostolica nelle Isole Fiji",
     "idStatus": "minted",
@@ -145,6 +271,48 @@
       "volume": 70,
       "year": 1978,
       "page": 762
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-i/discourse-address-1978-09-21",
+    "title": "Ad sacros Praesules XII Regionis Pastoralis Foederatarum Americae Septentrionalis Civitatum, occasione oblata ipsorum visitationis « Ad limina »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-i",
+    "issuerType": "pope",
+    "date": "1978-09-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 765
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-i/discourse-address-1978-09-28",
+    "title": "Ad quosdam sacros Praesules Insularum Philippinarum, occasione oblata eorum visitationis «Ad limina»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-i",
+    "issuerType": "pope",
+    "date": "1978-09-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 768
     }
   },
   {

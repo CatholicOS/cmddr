@@ -478,6 +478,28 @@
     }
   },
   {
+    "id": "mag:pius-x/con-lieto-1903",
+    "title": "NATALITIA habita a Pio PP. X ad S. Collegium Apostolicum die 23 Decembris 1903 (I).",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-12-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Con lieto",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 321
+    }
+  },
+  {
     "id": "mag:pius-x/cum-nobis-1903",
     "title": "Pius PP. X approbat et commendat Unionem Apostolicam Sacerdotum saecularium, eiusdem patrocinium sibi ipsi reservat, ac ei plura privilegia et indulgentias concedit. (I)",
     "idStatus": "minted",
@@ -500,6 +522,28 @@
       "volume": 36,
       "year": 1903,
       "page": 594
+    }
+  },
+  {
+    "id": "mag:pius-x/sempre-cari-1904",
+    "title": "Quam Pius PP. X, die 18 Ianuarii 1904, habuit ad Sodali­ tatem iuventutis catholicae romanae.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-01-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-39-1906-ocr.pdf",
+      "shelf": "ass/1906",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Sempre cari",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 39,
+      "year": 1906,
+      "page": 330
     }
   },
   {
@@ -4383,6 +4427,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:pius-x/nobis-cum-animo-1906",
+    "title": "Quam Pius PP. X habuit in Consistorio diei 6 Decembris 1906, de mira Episcoporum concordia cum S. Sede deque ea­ dem exoptanda fidelium cum Episcopis concordia.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1906-12-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-39-1906-ocr.pdf",
+      "shelf": "ass/1906",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Nobis cum animo",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 39,
+      "year": 1906,
+      "page": 582
+    }
+  },
+  {
     "id": "mag:pius-x/litteras-quas-1907",
     "title": "Litteras, quas",
     "idStatus": "minted",
@@ -4551,6 +4617,28 @@
       "volume": 40,
       "year": 1907,
       "page": 321
+    }
+  },
+  {
+    "id": "mag:pius-x/festivitas-dominicae-1907",
+    "title": "Pii PP. X habita in Consistorio secreto diei 15 Aprilis 1907, de tristi conditione Ecclesiae in Gallia.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1907-04-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
+      "shelf": "ass/1907",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Festivitas dominicae",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 40,
+      "year": 1907,
+      "page": 259
     }
   },
   {
@@ -4940,6 +5028,28 @@
     }
   },
   {
+    "id": "mag:pius-x/lamento-ne-1907",
+    "title": "Quam Pius PP. X die 28 Octobris 1907 habuit ad Comita­ tum centralem directivum Societatis nationalis patrum- familias nuper Romae constitutae pro moralitatis tuitione.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1907-10-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
+      "shelf": "ass/1907",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Lamento nè",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 40,
+      "year": 1907,
+      "page": 669
+    }
+  },
+  {
     "id": "mag:pius-x/praestantia-scripturae-1907",
     "title": "Praestantia Scripturae",
     "idStatus": "minted",
@@ -5135,6 +5245,28 @@
       "volume": 41,
       "year": 1908,
       "page": 301
+    }
+  },
+  {
+    "id": "mag:pius-x/ringraziamo-vivamente-1908",
+    "title": "Quam die 13 Februarii 1908 Pius X habuit ad Orientales.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1908-02-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Ringraziamo vivamente",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 130
     }
   },
   {
@@ -10074,6 +10206,28 @@
     }
   },
   {
+    "id": "mag:pius-x/je-vous-remercie-1912",
+    "title": "Je vous remercie. Ad pueros prima vice sacra Communione refectos, qui, Sedem apostolicam veneraturi, e Gallia peregrinantes advenerunt ....",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1912-04-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-04-1912-ocr.pdf",
+      "shelf": "aas/1912",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Je vous remercie",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 4,
+      "year": 1912,
+      "page": 261
+    }
+  },
+  {
     "id": "mag:pius-x/habuimus-cur-laetaremur-1912",
     "title": "Habuimus cur laetaremur. Ad R. P. D. Antonium Adulphum Perez, Episcopum S. Salvatoris in America, post primum conventum eiusdem dioecesis Catholicorum feliciter celebratum",
     "idStatus": "minted",
@@ -11828,6 +11982,50 @@
       "volume": 6,
       "year": 1914,
       "page": 181
+    }
+  },
+  {
+    "id": "mag:pius-x/ex-quo-postremum-1914",
+    "title": "Ex quo postremum. Habita in Consistorio.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1914-05-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-06-1914-ocr.pdf",
+      "shelf": "aas/1914",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Ex quo postremum",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 6,
+      "year": 1914,
+      "page": 253
+    }
+  },
+  {
+    "id": "mag:pius-x/il-grave-dolore-1914",
+    "title": "Il grave dolore. Habita occasione impositionis bireti novis cardinalibus",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1914-05-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-06-1914-ocr.pdf",
+      "shelf": "aas/1914",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Il grave dolore",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 6,
+      "year": 1914,
+      "page": 260
     }
   }
 ]

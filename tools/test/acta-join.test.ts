@@ -60,16 +60,19 @@ describe('loadActaIndexes with the sidecars (spec §10.3)', () => {
   });
   it('applies every curated index split: the merged entry ends at the cut, and the second entry stands with the row\'s incipit, date and page', () => {
     const { parsed } = loadActaIndexes();
-    expect(Object.keys(ACTA_INDEX_SPLITS).length).toBe(1);
+    expect(Object.keys(ACTA_INDEX_SPLITS).length).toBe(2);
     for (const [key, row] of Object.entries(ACTA_INDEX_SPLITS)) {
       const [source] = key.split('|');
       expect(actaSource(source!), key).toBeDefined();
       const entries = parsed.get(source!)!.entries;
-      const first = entries.find((e) => `${source}|${pagelessKey(e)}` === key);
-      expect(first, key).toBeDefined();
-      expect(first!.description.includes(row.at.trim()), key).toBe(false);
-      const second = entries[entries.indexOf(first!) + 1]!;
-      expect([second.incipit, second.date, second.page, second.description], key).toEqual([row.entry.incipit, row.entry.date, row.entry.page, row.entry.description]);
+      // The merged entry's key names its uncut description: the cut entry is the one before the split-off entry.
+      const second = entries.find((e) => e.pageSource === 'split' && e.incipit === row.entry.incipit && e.date === row.entry.date);
+      expect(second, key).toBeDefined();
+      const first = entries[entries.indexOf(second!) - 1]!;
+      expect(`${source}|${pagelessKey({ ...first, description: `${first.description} ${row.at}${row.entry.description}` })}`, key).toBe(key);
+      expect(first.description.includes(row.at.trim()), key).toBe(false);
+      expect([second!.incipit, second!.date, second!.page, second!.description], key).toEqual([row.entry.incipit, row.entry.date, row.entry.page, row.entry.description]);
+      expect(second!.category, key).toBe(row.entry.category ?? first.category);
     }
   });
   it('applies every curated page correction: the entry carries the volume\'s page, the printed one beside it, and no other entry of the source cites the corrected page', () => {
@@ -465,5 +468,22 @@ describe('the ASS entries PR 2 would mint from (2c-iii final review: an unmatche
     expect(address.test('Venerabiles Fratres, et dilecti Filii Militans Iesu Christi')).toBe(true);
     expect(address.test('Dilectus filius Bonaventura Marrani, Ordinis Fratrum Minorum Procurator')).toBe(false);
     expect(ASS_READINGS['ASS:13:385']!.opening).toMatch(/^Militans Iesu Christi/);
+  });
+});
+
+describe('a known heading the OCR set inside a line (CodeRabbit, PR #80)', () => {
+  const load = (year: number) => [...loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind !== 'ass' && s.year === year)).parsed.values()].flatMap((r) => r.entries);
+  it('reads `\' \' VIII - ALLOCUTIONES` (AAS 33 (1941)) as the heading: the allocutions are not filed under the SERMO before it', () => {
+    const es = load(1941);
+    // The SERMO heading's own entry (Christmas 1940) prints no page, so the parser reads none under it.
+    expect(es.filter((e) => e.category === 'SERMO')).toEqual([]);
+    expect(es.filter((e) => e.category === 'ALLOCUTIONES').map((e) => e.page)).toEqual([117, 155, 184, 191, 356, 359, 421, 450, 496, 502, 504]);
+  });
+  it('opens ALLOCUTIONES before the line `… Ad quosdaXI - ALLOCUTIONES` (AAS 85 (1993)), and cuts the heading out of its entry', () => {
+    const es = load(1993);
+    const at = (page: number) => es.find((e) => e.page === page)!;
+    for (const page of [23, 26, 33, 130, 135]) expect(at(page).category, String(page)).toBe('ALLOCUTIONES');
+    expect(at(26).description).toBe('Ad quosda m Hispaniae episcopos limina Apostolorum visitantes');
+    expect(es.filter((e) => e.category === 'HOMILIAE')).toHaveLength(6);
   });
 });

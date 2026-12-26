@@ -83,4 +83,46 @@ describe('assignProvisionalOrdinals', () => {
     assignProvisionalOrdinals([beta]);
     expect(beta.id).toBe('mag:pius-x/letter-1905-06-14');
   });
+
+  const prov = (id: string, title: string, o: { shelf: string; page?: number }): DocumentRecord => ({
+    ...provisional({ id, title, date: id.slice(-10) }),
+    source: { shelf: o.shelf },
+    ...(o.page === undefined ? {} : { acta: { series: 'AAS' as const, volume: 40, year: 1948, page: o.page } }),
+  } as DocumentRecord);
+  const stem = 'mag:pius-xii/discourse-address-1948-01-08';
+
+  it('numbers the Acta-born records of one stem by page, before shelf records', () => {
+    const docs = [
+      prov(stem, 'Zeta', { shelf: 'aas/1948', page: 80 }),
+      prov(stem, 'Alpha', { shelf: 'aas/1948', page: 73 }),
+      prov(stem, 'Beta', { shelf: 'speeches' }),
+    ];
+    assignProvisionalOrdinals(docs);
+    expect(docs.map((d) => [d.title, d.id.split('-').pop()])).toEqual([['Zeta', '2'], ['Alpha', '1'], ['Beta', '3']]);
+  });
+
+  it('breaks a page tie by title, in codepoint order', () => {
+    const docs = [
+      prov(stem, '\u00c1d', { shelf: 'aas/1948', page: 5 }),
+      prov(stem, 'Ad', { shelf: 'aas/1948', page: 5 }),
+    ];
+    assignProvisionalOrdinals(docs);
+    expect(docs.map((d) => [d.title, d.id.split('-').pop()])).toEqual([['\u00c1d', '2'], ['Ad', '1']]);
+  });
+
+  it('leaves a group with no Acta-born record in title order, as before', () => {
+    const docs = ['C', 'A', 'B'].map((t) => prov(stem, t, { shelf: 'speeches' }));
+    assignProvisionalOrdinals(docs);
+    expect(docs.map((d) => [d.title, d.id.split('-').pop()])).toEqual([['C', '3'], ['A', '1'], ['B', '2']]);
+  });
+
+  it('keeps a papal-bull group of Acta-born records in title order, whatever the pages', () => {
+    const bull = 'mag:pius-xi/papal-bull-1934-02-26';
+    const docs = [
+      prov(bull, 'Zeta', { shelf: 'aas/1948', page: 10 }),
+      prov(bull, 'Alpha', { shelf: 'aas/1948', page: 90 }),
+    ];
+    assignProvisionalOrdinals(docs);
+    expect(docs.map((d) => [d.title, d.id.split('-').pop()])).toEqual([['Zeta', '2'], ['Alpha', '1']]);
+  });
 });

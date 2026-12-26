@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import {
   createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
   assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED, LEGACY_GATE_NOTE,
-  candidateKey, heldCandidate,
+  candidateKey, heldCandidate, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, addressIncipit, headClosingParentheses, fusedEntry,
 } from '../src/acta/create.js';
 import { matchActa, incipitSlug, POPE_ISSUERS } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
@@ -12,6 +12,7 @@ import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
 import { resolveIncipitCollisions } from '../src/harvest/collisions.js';
+import { assignProvisionalOrdinals } from '../src/harvest/ordinals.js';
 import { assertPinnedIdsKept, indexPins, isActaBornIn, loadActaPins, pinKey, type ActaPin } from '../src/acta/pins.js';
 import { mintId } from '../src/ids.js';
 import { slugify } from '../src/slug.js';
@@ -452,6 +453,24 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       expect(heldCandidate(three.flagged[0]!.candidates[0]!, w3)).toBe(true);
     });
 
+    it('keys a held year-form twin apart from the kept record of its id, date and title by its Acta reference (PR #79, CodeRabbit round 4)', () => {
+      const yearId = 'mag:pius-xi/cum-proxime-1930';
+      // Two entries of one date and incipit on two pages; the pinned one keeps the year-form id, the other is held.
+      const twin = { ...first, page: 120, raw: '2 Martii 1930 Cum proxime. Ad Episcopos .... 120' };
+      const r = run([first, twin], [], pinned(first, yearId));
+      expect(r.created.map((c) => c.record.id)).toEqual([yearId]);
+      expect(r.held.map((h) => h.entry)).toEqual([twin]);
+      const kept = r.created[0]!.record;
+      const flagged = r.flagged.find((f) => f.record === kept)!;
+      const heldTwin = flagged.candidates.find((c) => c.id === yearId)!;
+      // One id, date and title: without the reference the held twin would read as the kept record.
+      expect([heldTwin.id, heldTwin.date, heldTwin.title]).toEqual([kept.id, kept.date, kept.title]);
+      expect(heldTwin.actaRef).toBe('AAS:22:120');
+      expect(candidateKey(heldTwin)).not.toBe(candidateKey(kept));
+      const written = new Set(r.created.map((c) => candidateKey(c.record)));
+      expect(heldCandidate(heldTwin, written)).toBe(true);
+    });
+
     it('leaves a pin of another reference by its own id when the kept record of its key is restored (PR #79)', () => {
       const fullFirst = 'mag:pius-xi/cum-proxime-1930-03-02';
       const yearPin = 'mag:pius-xi/cum-proxime-1930';
@@ -613,7 +632,7 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
   });
 
   it('does not report a non-harvested category as a hold: it is not attempted', () => {
-    const r = run([entry({ category: 'HOMILIAE', incipit: null, description: 'In sollemnitate Epiphaniae Domini' })], []);
+    const r = run([entry({ category: 'CONSISTORIA', incipit: null, description: 'Consistorium secretum' })], []);
     expect(r.created).toEqual([]);
     expect(r.held).toEqual([]);
   });
@@ -1063,19 +1082,26 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     expect(run([ass({ category: 'LITTERAE' })], []).created[0]!.record.genre).toBe('letter');
   });
 
-  it('still holds a conciliar constitution as series-not-created, and never creates an allocution', () => {
+  it('still holds a conciliar constitution as series-not-created', () => {
     const r = run([
       ass({ category: 'CONSTITUTIO DOGMATICA', date: '1870-04-24', volume: 5, year: 1869, opening: 'Dei Filius et generis humani' }),
-      ass({ category: 'ALLOCUTIO', date: '1874-05-13', page: 101, opening: 'Multiplices inter machinationes artesque' }),
     ], []);
     expect(r.created).toEqual([]);
     expect(r.held.map((h) => h.reason)).toEqual(['series-not-created']);
-    // An allocution's category is not harvested (categories.ts): the join passes it over, so
-    // the creator never sees it; were it to, the category gate holds it.
-    const allocution = ass({ category: 'ALLOCUTIO', date: '1874-05-13', page: 101, opening: 'Multiplices inter machinationes artesque' });
-    const forced = createFromActa({ ...matchActa([], []), unmatched: [{ entry: allocution, sameDate: [], nearMisses: [] }] }, [], '2026-09-12');
-    expect(forced.created).toEqual([]);
-    expect(forced.held.map((h) => h.reason)).toEqual(['not-created-category']);
+  });
+
+  it('mints an ASS ALLOCUTIO entry from its opening (assIncipit), untouched by the address rule', () => {
+    // ASS 1 (1865) 193: Pius IX's consistorial allocution *Multiplices inter* of 25 September 1865.
+    const allocution = ass({
+      category: 'ALLOCUTIO', volume: 1, year: 1865, page: 193, date: '1865-09-25', description: 'Allocutio habita in Consistorio secreto',
+      opening: 'Multiplices inter machinationes artesque, quibus Christiani nominis hostes', evidence: { heading: 'ALLOCUTIO' },
+    });
+    const r = run([allocution], [], new Map());
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => [c.record.id, c.record.idStatus, c.record.genre, c.record.incipit])).toEqual([
+      ['mag:pius-ix/multiplices-inter-1865', 'minted', 'discourse-address', 'Multiplices inter'],
+    ]);
+    expect(addressIncipit(allocution)).toBe(allocution.incipit);
   });
 
   it('holds an entry whose incipit fails the sanity guard as incipit-suspect, and creates nothing from it', () => {
@@ -1138,6 +1164,243 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
       expect(ASS_INCIPIT_HOLDS).toEqual({});
       for (const key of ['ASS:2:181', 'ASS:11:99']) expect(key in ASS_READINGS, key).toBe(true);
     });
+  });
+});
+
+describe('createFromActa: homilies, sermons and allocutions (homilies and addresses spec §5.1)', () => {
+  const pius = (over: Partial<ActaEntry>) => entry({
+    pope: 'Pius XII', volume: 40, year: 1948, category: 'ALLOCUTIONES', date: '1948-01-08', page: 73,
+    incipit: 'Ad novum Legatum Reipublicae Dominicanae', description: '',
+    raw: '1948 Ian. 8 Ad novum Legatum Reipublicae Dominicanae 73', ...over,
+  });
+  const create = (entries: ActaEntry[], docs: DocumentRecord[] = [], options = {}) =>
+    createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, new Map(), options);
+
+  it('creates the three categories and the two sibling headings (owner 2026-12-26, ruling D), and no other new one', () => {
+    expect([...ADDRESS_CATEGORIES].sort()).toEqual(['Allocutiones', 'Concilium Vaticanum II (ritus)', 'Homiliae', 'Sermones', 'Sollemnes canonizationes']);
+    expect(CREATED_CATEGORIES['Homiliae']!.shelves).toEqual(['homilies']);
+    expect(CREATED_CATEGORIES['Sermones']!.shelves).toEqual(['speeches']);
+    expect(CREATED_CATEGORIES['Allocutiones']!.shelves).toEqual(['speeches']);
+    for (const c of ADDRESS_CATEGORIES) expect(CREATED_CATEGORIES[c]!.note).toContain('docs/superpowers/reports/2026-12-26-acta-addresses.md');
+  });
+
+  it('creates an Allocutiones entry with no curated incipit under a provisional id, its head kept in the title', () => {
+    const r = create([pius({})]);
+    expect(r.held).toEqual([]);
+    const rec = r.created[0]!.record;
+    expect(rec.id).toBe('mag:pius-xii/discourse-address-1948-01-08');
+    expect(rec.idStatus).toBe('provisional');
+    expect(rec.genre).toBe('discourse-address');
+    expect(rec.incipit).toBeUndefined();
+    expect(rec.title).toContain('Ad novum Legatum');
+    expect(rec.sourceGenreLabel).toBe('Allocutiones');
+    expect(addressIncipit(pius({}))).toBeNull();
+  });
+
+  it('mints a Homiliae entry from its curated incipit only', () => {
+    const homily = entry({
+      pope: 'Franciscus', volume: 108, year: 2016, page: 7, category: 'HOMILIAE', date: '2015-12-08',
+      incipit: 'Dum Summus Pontifex Eucharistiam celebrat', description: 'in sollemnitate Inmaculatae Conceptionis',
+      raw: '8 Dec. 2015 Dum Summus Pontifex Eucharistiam celebrat in sollemnitate Inmaculatae Conceptionis 7',
+    });
+    const bare = create([homily]).created[0]!.record;
+    expect([bare.id, bare.idStatus, bare.genre, bare.incipit]).toEqual(['mag:franciscus-i/homily-2015-12-08', 'provisional', 'homily', undefined]);
+    const addressIncipits = { '2016:7': { indexLine: homily.raw, incipit: 'Fra poco avrò la gioia', evidence: 'test' } };
+    expect(addressIncipit(homily, addressIncipits)).toBe('Fra poco avrò la gioia');
+    const curated = create([homily], [], { addressIncipits }).created[0]!.record;
+    expect([curated.id, curated.idStatus, curated.incipit]).toEqual([mintId('rp:franciscus-i', 'Fra poco avrò la gioia', '2015-12-08'), 'minted', 'Fra poco avrò la gioia']);
+    expect(curated.title).toContain('Dum Summus Pontifex');
+  });
+
+  it('titles an entry whose head the curated incipit corrects with the corrected words (ruling B of the final review)', () => {
+    const lent = pius({ pope: 'Pius XI', volume: 24, year: 1932, page: 65, date: '1932-02-12', incipit: 'F piaciuto', description: 'Ad Christi fideles universos' });
+    const row = { indexLine: 'F piaciuto', incipit: 'È piaciuto', evidence: 'test' };
+    const rec = create([lent], [], { addressIncipits: { '1932:65': { ...row, printed: 'F piaciuto' } } }).created[0]!.record;
+    expect([rec.incipit, rec.title]).toEqual(['È piaciuto', 'È piaciuto. Ad Christi fideles universos']);
+    // Without `printed`, the title keeps the index's head, as a homily's occasion is kept.
+    expect(create([lent], [], { addressIncipits: { '1932:65': row } }).created[0]!.record.title).toBe('F piaciuto. Ad Christi fideles universos');
+    expect(() => create([{ ...lent, incipit: 'E piaciuto' }], [], { addressIncipits: { '1932:65': { ...row, printed: 'F piaciuto' } } })).toThrow(/stale ACTA_ADDRESS_INCIPITS row 1932:65/);
+  });
+
+  it('holds an address the parser read across two index entries as fused-entry (CodeRabbit, PR #80), and not a canonisation line\'s pages', () => {
+    const at = (description: string, page = 1296) => pius({ volume: 80, year: 1988, page, pope: 'Ioannes Paulus II', date: '1988-02-29', incipit: null, description, raw: `» » 29 ${description} ${page}` });
+    // A second date column, a page with more text after it, a day number opening a second head.
+    expect(fusedEntry(at('Ad quosdam Angliae episcopos 1226 4 Mart. 3 Ad eos qui plenario coetui interfuerunt'))).toMatch(/second date column, '4 Mart\.'/);
+    expect(fusedEntry(at('Ad quosdam Italiae episcopos 1042 » 2 19 Camerini, ad academicas auctoritates'))).toMatch(/page number, '1042'/);
+    expect(fusedEntry(at('In Patriarchali Archibasilica Lateranensi, feria V in Cena 7 In Basilica Vaticana'))).toMatch(/day number opening a second head, '7 In'/);
+    // No second entry: the rite's pages, a year, a month spelled out.
+    expect(fusedEntry(at('Beati Nicolai de Flüe, Confessoris, in Basilica Vaticana peracta. Proclamatio 209 Homilia'))).toBeNull();
+    expect(fusedEntry(at('Beati Martini de Porres, Confessoris 305 Canonizationis formula 306 Homilia'))).toBeNull();
+    expect(fusedEntry(at('ad eos qui interfuerunt Beatificationi Liborii Wagner, in odium fidei anno 1631 interempti'))).toBeNull();
+    expect(fusedEntry(at('in Basilica Vaticana die 25 mensis Ianuarii, 1 Aprilis peracta'))).toBeNull();
+    const r = create([at('Ad quosdam Angliae episcopos 1226 4 Mart. 3 Ad eos qui plenario coetui interfuerunt')]);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => h.reason)).toEqual(['fused-entry']);
+    expect(r.held[0]!.note).toContain('the raw line: \'» » 29 Ad quosdam Angliae episcopos 1226');
+  });
+
+  it('holds an Allocutiones entry with a month-only date as unresolvable-date', () => {
+    const r = create([pius({ date: '1948-01' })]);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => h.reason)).toEqual(['unresolvable-date']);
+  });
+
+  it('reads a head-only entry\'s head as a head in the OCR guard and the possible-identity rule', () => {
+    // A head the stricter incipit rule would hold (a capital run, `S.R.E`) passes as the head it is.
+    expect(create([pius({ incipit: 'Ad S.R.E Cardinales', page: 74 })]).created.map((c) => c.entry.page)).toEqual([74]);
+    // A head the OCR has damaged is still held.
+    expect(create([pius({ incipit: 'Ad novum Legatum $ Reipublicae', page: 75 })]).held.map((h) => [h.reason, h.note.slice(0, 31)]))
+      .toEqual([['ocr-damaged', 'the extracted head of the entry']]);
+    // Beside a same-date shelf record of the genre with an incipit, the head-only entry is a possible identity.
+    const shelf = doc({ id: 'mag:pius-xii/vi-ringrazio-1948', genre: 'discourse-address', issuerId: 'rp:pius-xii', date: '1948-01-08', incipit: 'Vi ringrazio' });
+    const r = create([pius({})], [shelf]);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => [h.reason, h.candidates.map((c) => c.id)])).toEqual([['possible-identity', ['mag:pius-xii/vi-ringrazio-1948']]]);
+  });
+
+  it('reads an address head whose parenthesis the 60-character cut opens on to its close, and holds one the index leaves open', () => {
+    expect(headClosingParentheses('Sodalibus Societatum Christianarum Operariorum Italicorum (A.C.L.I.) ex Urbe'))
+      .toBe('Sodalibus Societatum Christianarum Operariorum Italicorum (A.C.L.I.)');
+    expect(headClosingParentheses('Religiosis sodalibus e familia Cisterciensium Reformatorum (v. « Trappisti »), qui Romae'))
+      .toBe('Religiosis sodalibus e familia Cisterciensium Reformatorum (v. « Trappisti »)');
+    expect(headClosingParentheses('Ad Sodales coram admissos. Alia')).toBe('Ad Sodales coram admissos');
+    const head = (description: string, page: number) => pius({ incipit: null, description, page, raw: `1956 Mai. 1 ${description} ${page}` });
+    const r = create([head('Sodalibus Societatum Christianarum Operariorum Italicorum (A.C.L.I.)', 287),
+      head('Occursus cum communitate Hebraica (apud forum Rybné námestie, Bratislaviae', 288)]);
+    expect(r.created.map((c) => c.entry.page)).toEqual([287]);
+    expect(r.held.map((h) => [h.entry.page, h.reason])).toEqual([[288, 'ocr-damaged']]);
+    // The note quotes the cut head, as before.
+    expect(r.held[0]!.note).toContain("'Occursus cum communitate Hebraica (apud forum Rybné námestie'");
+  });
+
+  it('creates the 1948 Lenten address as discourse-address and leaves Ad clerum indigenam matched', () => {
+    const lent = pius({
+      category: 'HORTATIONES', page: 315, date: '1948-03-10', incipit: null,
+      description: 'Ad parochos Urbis et concionatores sacri temporis quadragesimalis',
+      raw: '1948 Martii 10 Ad parochos Urbis et concionatores sacri temporis quadragesimalis 315',
+    });
+    const clerum = pius({ category: 'HORTATIONES', page: 374, date: '1948-06-28', incipit: null, description: 'Ad clerum indigenam', raw: '  » Iunii 28 Ad clerum indigenam . 374' });
+    const appeal = pius({ category: 'HORTATIO', volume: 31, year: 1939, page: 335, date: '1939-08-31', incipit: 'Le Souverain Pontife', description: 'ad gubernia missa', raw: 'x 335' });
+    const exhortation = doc({ id: 'mag:pius-xii/in-auspicando-super-1948', genre: 'apostolic-exhortation', issuerId: 'rp:pius-xii', date: '1948-06-28', incipit: 'In auspicando super' });
+    const m = matchActa([lent, clerum, appeal], [exhortation]);
+    expect(m.matches.map((x) => [x.entry.page, x.documentId])).toEqual([[374, 'mag:pius-xii/in-auspicando-super-1948']]);
+    const r = createFromActa(m, [exhortation], '2026-09-12', ASS_DISTINCT, new Map());
+    expect(r.created.map((c) => [c.record.id, c.record.genre, c.record.idStatus, c.record.sourceGenreLabel])).toEqual([
+      ['mag:pius-xii/discourse-address-1948-03-10', 'discourse-address', 'provisional', 'Hortationes'],
+    ]);
+    // The heading's other entries stay held, its mapping unchanged.
+    expect(r.held.map((h) => [h.entry.page, h.reason])).toEqual([[335, 'not-created-category']]);
+    expect(categoryForHeading('HORTATIONES')!.classes).toEqual([{ genre: 'apostolic-exhortation' }]);
+  });
+
+  it('holds the address categories as not-created-category with withoutAddresses', () => {
+    const entries = [
+      pius({}),
+      pius({ category: 'HOMILIA', page: 80, date: '1948-02-01' }),
+      pius({ category: 'SERMO', page: 81, date: '1948-02-02' }),
+      pius({ category: 'HORTATIONES', page: 315, date: '1948-03-10', incipit: null, description: 'Ad parochos Urbis et concionatores sacri temporis quadragesimalis', raw: 'x 315' }),
+      pius({ category: 'EPISTULAE', page: 82, date: '1948-02-03', incipit: 'Cum proxime', description: 'Ad Episcopum' }),
+      pius({ category: 'SOLLEMNES CANONIZATIONES', page: 212, date: '1949-05-15', volume: 41, year: 1949, incipit: null, description: 'B. Ioannae de Lestonnac', raw: 'x 212' }),
+    ];
+    const r = create(entries, [], { withoutAddresses: true });
+    expect(r.created.map((c) => c.entry.page)).toEqual([82]);
+    expect(r.held.map((h) => [h.reason, h.note])).toEqual([
+      ['not-created-category', `${ADDRESSES_OFF_NOTE}: Allocutiones was not created from the Acta`],
+      ['not-created-category', `${ADDRESSES_OFF_NOTE}: Homiliae was not created from the Acta`],
+      ['not-created-category', `${ADDRESSES_OFF_NOTE}: Sermones was not created from the Acta`],
+      ['not-created-category', `${ADDRESSES_OFF_NOTE}: Hortationes was not created from the Acta`],
+      ['not-created-category', `${ADDRESSES_OFF_NOTE}: Sollemnes canonizationes was not created from the Acta`],
+    ]);
+  });
+});
+
+describe('createFromActa: the owner\'s rulings A and D on the address measurement (homilies and addresses spec §5.7)', () => {
+  const pius = (over: Partial<ActaEntry>) => entry({
+    pope: 'Pius XII', volume: 40, year: 1948, category: 'ALLOCUTIONES', date: '1948-01-08', page: 25,
+    incipit: null, description: 'Ad sodales Consociationis', raw: '1948 Ian. 8 Ad sodales Consociationis 25', ...over,
+  });
+  const piusDoc = (over: Partial<DocumentRecord> & { id: string }) => doc({ issuerId: 'rp:pius-xii', date: '1948-01-08', characteristics: undefined, ...over });
+  const create = (entries: ActaEntry[], docs: DocumentRecord[] = [], pins: Map<string, ActaPin[]> = new Map()) =>
+    createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, pins);
+
+  // Rule A: two entries of the address categories that begin on different pages are distinct acts.
+  it('creates two Allocutiones entries of one pope and one date on two pages, ordinals by page', () => {
+    const r = create([pius({ page: 28, description: 'Ad Legatum', raw: '1948 Ian. 8 Ad Legatum 28' }), pius({})]);
+    expect(r.held).toEqual([]);
+    const records = r.created.map((c) => c.record);
+    assignProvisionalOrdinals(records);
+    expect(records.map((d) => [d.acta!.page, d.id]).sort()).toEqual([
+      [25, 'mag:pius-xii/discourse-address-1948-01-08-1'],
+      [28, 'mag:pius-xii/discourse-address-1948-01-08-2'],
+    ]);
+  });
+
+  it('creates an Allocutiones entry beside a pinned Acta-born letter of the date, and flags neither', () => {
+    const letter = pius({ category: 'EPISTULAE', page: 300, incipit: 'Cum proxime', description: 'Ad Episcopum', raw: '1948 Ian. 8 Cum proxime. Ad Episcopum 300' });
+    const pins = indexPins([{ id: 'mag:pius-xii/cum-proxime-1948', idStatus: 'minted', incipit: 'Cum proxime', acta: { series: 'AAS', volume: 40, year: 1948, page: 300 } }]);
+    const r = create([pius({}), letter], [], pins);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.id).sort()).toEqual(['mag:pius-xii/cum-proxime-1948', 'mag:pius-xii/discourse-address-1948-01-08']);
+    expect(r.flagged).toEqual([]);
+  });
+
+  it('holds a Homiliae entry beside a same-date shelf homily with no incipit as possible-identity', () => {
+    const homily = piusDoc({ id: 'mag:pius-xii/homily-1948-01-08', idStatus: 'provisional', genre: 'homily' });
+    const r = create([pius({ category: 'HOMILIAE' })], [homily]);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => [h.reason, h.candidates.map((c) => c.id)])).toEqual([['possible-identity', ['mag:pius-xii/homily-1948-01-08']]]);
+  });
+
+  it('creates an Allocutiones entry beside a same-date shelf message, or a homily, with no incipit', () => {
+    const message = piusDoc({ id: 'mag:pius-xii/message-1948-01-08', idStatus: 'provisional', genre: 'message' });
+    const homily = piusDoc({ id: 'mag:pius-xii/homily-1948-01-08', idStatus: 'provisional', genre: 'homily' });
+    const r = create([pius({})], [message, homily]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xii/discourse-address-1948-01-08']);
+  });
+
+  it('leaves every other entry under today\'s guards: a letter beside a same-date shelf message with no incipit is held', () => {
+    const message = piusDoc({ id: 'mag:pius-xii/message-1948-01-08', idStatus: 'provisional', genre: 'message' });
+    const letter = pius({ category: 'EPISTULAE', page: 300, incipit: 'Cum proxime', description: 'Ad Episcopum', raw: 'x 300' });
+    expect(create([letter], [message]).held.map((h) => h.reason)).toEqual(['possible-identity']);
+    // Rule A reads the pair, either way round: a new incipit-less letter of the date is not held against an address entry,
+    // which held nothing before the spec, as the address is not held against it.
+    const bare = pius({ category: 'EPISTULAE', page: 301, incipit: null, description: 'Ad Episcopum', raw: 'x 301' });
+    const r = create([pius({}), bare]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.genre).sort()).toEqual(['discourse-address', 'letter']);
+  });
+
+  it('still holds two address entries on one page, with no ACTA_SHARED_PAGES row, as page-shared (ruling F)', () => {
+    const r = create([pius({}), pius({ category: 'HOMILIAE', date: '1948-01-09', description: 'In festo', raw: '1948 Ian. 9 In festo 25' })]);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => [h.entry.page, h.reason])).toEqual([[25, 'page-shared'], [25, 'page-shared']]);
+  });
+
+  // Rule D: the sibling headings come in as create-only categories.
+  it('creates a Concilium Vaticanum II (ritus) entry as discourse-address', () => {
+    const rite = entry({
+      pope: 'Paulus VI', volume: 58, year: 1966, page: 5, category: 'IN SOLLEMNI RITU CONCLUDENDI CONCILII OECUMENICI VATICANI II', date: '1965-12-08',
+      incipit: null, description: 'Summi Pontificis Allocutio post lectum Evangelium in Missa', raw: '1965 Dec. 8 Summi Pontificis Allocutio post lectum Evangelium in Missa . 5',
+    });
+    const r = create([rite]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => [c.record.id, c.record.genre, c.record.idStatus, c.record.sourceGenreLabel, c.record.acta?.page])).toEqual([
+      ['mag:paulus-vi/discourse-address-1965-12-08', 'discourse-address', 'provisional', 'Concilium Vaticanum II (ritus)', 5],
+    ]);
+  });
+
+  it('creates a Sollemnes canonizationes entry as a homily at the homily\'s page, the page the parser reads', () => {
+    const { parsed } = loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind !== 'ass' && s.volume === 41));
+    const e = [...parsed.values()].flatMap((p) => p.entries).find((x) => x.date === '1949-05-15' && categoryForHeading(x.category)?.id === 'Sollemnes canonizationes')!;
+    // `Maii 15 B. Ioannae de Lestonnac, Viduae, Proclamatio 211 Homilia 212`: the parser reads the last page, the homily's.
+    expect(e.raw.replace(/\s+/g, ' ')).toContain('Proclamatio 211 Homilia 212');
+    expect([e.page, e.alsoPages]).toEqual([212, undefined]);
+    const r = create([e]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => [c.record.id, c.record.genre, c.record.sourceGenreLabel, c.record.acta?.page])).toEqual([
+      ['mag:pius-xii/homily-1949-05-15', 'homily', 'Sollemnes canonizationes', 212],
+    ]);
   });
 });
 
@@ -1389,7 +1652,8 @@ describe('the created-category table', () => {
       const c = ACTA_CATEGORIES.find((x) => x.id === id);
       expect(c, id).toBeDefined();
       expect(c!.classes, id).toHaveLength(1);
-      expect(c!.harvested, id).not.toBe('no');
+      // Harvested, or a create-only category (categories.ts: the homilies, sermons and allocutions).
+      expect(c!.harvested !== 'no' || c!.createOnly === true, id).toBe(true);
     }
     for (const c of ACTA_CATEGORIES.filter((c) => c.harvested !== 'no')) {
       expect(c.id in CREATED_CATEGORIES || c.id in NOT_CREATED, c.id).toBe(true);
