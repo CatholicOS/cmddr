@@ -3,6 +3,9 @@ import { renderIssuerMd } from '../src/render/issuerMd.js';
 import { renderGenreMd } from '../src/render/genreMd.js';
 import { renderIndexMd } from '../src/render/indexMd.js';
 import { renderKeywordMd } from '../src/render/keywordMd.js';
+import { renderCountryMd, renderPlaceMd, groupByCountry, groupByPlace, countriesOf } from '../src/render/placeMd.js';
+import { COUNTRY_NAMES } from '../src/render/countries.js';
+import { Gazetteer, loadGazetteer, type GazetteerEntry } from '../src/places/gazetteer.js';
 import type { DocumentRecord } from '../src/types.js';
 
 const docs: DocumentRecord[] = [
@@ -251,5 +254,117 @@ describe('renderIndexMd', () => {
       .filter((l) => l.includes('documents/by-issuer/shared-local.md'));
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatch(/\| 2 \|/);
+  });
+});
+
+describe('the place views (places and journeys spec §5.4)', () => {
+  const entry = (wikidata: string, label: string, country: string | null, extra: Partial<GazetteerEntry> = {}): GazetteerEntry =>
+    ({ wikidata, label, country, forms: [], status: 'reviewed', ...extra });
+  const g = new Gazetteer([
+    ['puebla', entry('Q125293', 'Puebla', 'MX')],
+    ['mexico-city', entry('Q1489', 'Mexico City', 'MX')],
+    // A site whose country is given only by the place it lies within: the country page reaches it through `within`.
+    ['basilica-of-guadalupe', entry('Q1069012', 'Basilica of Our Lady of Guadalupe', null, { within: 'mexico-city' })],
+    ['czestochowa', entry('Q102317', 'Częstochowa', 'PL')],
+    ['jerusalem', entry('Q1218', 'Jerusalem', null, { countries: ['IL', 'PS'] })],
+  ]);
+  const homily = (id: string, date: string, place: DocumentRecord['place']): DocumentRecord => ({
+    id: `mag:ioannes-paulus-ii/${id}`, title: 'Homilia', idStatus: 'provisional', genre: 'homily',
+    issuerId: 'rp:ioannes-paulus-ii', issuerType: 'pope', date, place,
+  });
+  const puebla = homily('homily-1979-01-28', '1979-01-28', { id: 'puebla', printed: 'Pueblae', source: 'aas-index', venue: 'in seminario Palafoxiano' });
+  const guadalupe = homily('homily-1979-01-27', '1979-01-27', { id: 'basilica-of-guadalupe', printed: 'in Basilica Guadalupensi', source: 'aas-index' });
+  const near = homily('discourse-address-1979-01-29', '1979-01-29', { id: 'mexico-city', printed: 'Mexicopolim', source: 'aas-index', near: true });
+  const carried = homily('discourse-address-1979-06-04', '1979-06-04', { id: 'czestochowa', printed: 'Clari Montis', source: 'aas-index', carried: true });
+  const jerusalem = homily('homily-2000-03-26', '2000-03-26', { id: 'jerusalem', printed: 'Hierosolymis', source: 'aas-index' });
+  const unplaced = homily('homily-1979-10-01', '1979-10-01', undefined);
+  const all = [puebla, guadalupe, near, carried, jerusalem, unplaced];
+
+  it('puts the gazetteer label in the Place column of a placed record, with its venue after it', () => {
+    const md = renderIssuerMd('ioannes-paulus-ii', all, g);
+    expect(md).toContain('| ID | Title | Incipit | Genre | Date | Promulgated by | Acta | Place |');
+    const row = md.split('\n').find((l) => l.includes('homily-1979-01-28'))!;
+    expect(row).toMatch(/\| \[Puebla\]\(\.\.\/\.\.\/places\/by-place\/puebla\.md\), \*in seminario Palafoxiano\* \|$/);
+    expect(renderGenreMd('homily', all, g)).toContain('[Puebla](../../places/by-place/puebla.md)');
+    // A record without a place leaves the cell empty.
+    expect(md.split('\n').find((l) => l.includes('homily-1979-10-01'))!.endsWith('|  |')).toBe(true);
+  });
+
+  it('shows no Place column where no record of the view carries a place, or without the gazetteer', () => {
+    expect(renderIssuerMd('leo-xiii', docs, g)).not.toContain('Place |');
+    expect(renderIssuerMd('ioannes-paulus-ii', all)).not.toContain('Place |');
+  });
+
+  it('shows a place read after apud as near it, and marks a carried place unobtrusively, with its footnote', () => {
+    const md = renderIssuerMd('ioannes-paulus-ii', all, g);
+    expect(md).toContain('| near [Mexico City](../../places/by-place/mexico-city.md) |');
+    expect(md).toContain('| [Częstochowa](../../places/by-place/czestochowa.md) ‡ |');
+    expect(md).toMatch(/‡ A carried place/);
+    expect(renderIssuerMd('ioannes-paulus-ii', [puebla], g)).not.toContain('‡');
+  });
+
+  it('lists a record on its country\'s page, and the acts at a site within a place there (through `within`)', () => {
+    const byCountry = groupByCountry(all, g);
+    expect([...byCountry.keys()].sort()).toEqual(['IL', 'MX', 'PL', 'PS']);
+    const mx = renderCountryMd('MX', byCountry.get('MX')!, g);
+    expect(mx).toContain('# Homilies and addresses given in Mexico (`MX`)');
+    expect(mx).toContain('homily-1979-01-28');
+    expect(mx).toContain('homily-1979-01-27');
+    expect(mx).toContain('discourse-address-1979-01-29');
+    expect(mx).not.toContain('czestochowa');
+    expect(mx).toContain('| [Basilica of Our Lady of Guadalupe](../by-place/basilica-of-guadalupe.md) | [Mexico City](../by-place/mexico-city.md) | 1 |');
+    expect(mx).toContain('3 documents at 3 places.');
+    expect(mx.indexOf('homily-1979-01-27')).toBeLessThan(mx.indexOf('homily-1979-01-28'));
+  });
+
+  it('lists a place in no single country (Jerusalem) on the page of each, and says so', () => {
+    expect(countriesOf(g, 'jerusalem')).toEqual(['IL', 'PS']);
+    const byCountry = groupByCountry(all, g);
+    for (const cc of ['IL', 'PS']) {
+      const md = renderCountryMd(cc, byCountry.get(cc)!, g);
+      expect(md).toContain('homily-2000-03-26');
+      expect(md).toContain('Jerusalem lies in no single country: its acts are listed on the page of each of [Israel](IL.md) and [Palestine](PS.md)');
+    }
+  });
+
+  it('gives a site its own page, and lists its acts on the page of the place it lies within', () => {
+    const byPlace = groupByPlace(all, g);
+    const site = renderPlaceMd('basilica-of-guadalupe', byPlace.get('basilica-of-guadalupe')!, g);
+    expect(site).toContain('# Homilies and addresses given at Basilica of Our Lady of Guadalupe');
+    expect(site).toContain('homily-1979-01-27');
+    expect(site).toContain('- Within: [Mexico City](mexico-city.md)');
+    expect(site).toContain('- Country: [Mexico](../by-country/MX.md) (`MX`)');
+    expect(site).toContain('*in Basilica Guadalupensi*');
+    const city = renderPlaceMd('mexico-city', byPlace.get('mexico-city')!, g);
+    expect(city).toContain('homily-1979-01-27');
+    expect(city).toContain('discourse-address-1979-01-29');
+    expect(city).toContain('- Sites within it: [Basilica of Our Lady of Guadalupe](basilica-of-guadalupe.md)');
+    expect(city).toContain('- Wikidata: [Q1489](https://www.wikidata.org/wiki/Q1489)');
+    expect(byPlace.has('puebla')).toBe(true);
+    expect([...byPlace.values()].flat()).not.toContain(unplaced);
+  });
+
+  it('links each country from the index, counting its documents, only where a document carries a place', () => {
+    const md = renderIndexMd(all, g);
+    expect(md).toMatch(/## By country/);
+    expect(md).toContain('| [Mexico](places/by-country/MX.md) (`MX`) | 3 | 3 |');
+    expect(md).toContain('| [Poland](places/by-country/PL.md) (`PL`) | 1 | 1 |');
+    expect(md).toMatch(/Jerusalem lies in no single country and is counted under each of `IL` and `PS`/);
+    expect(md.indexOf('(`IL`)')).toBeLessThan(md.indexOf('(`MX`)'));
+    expect(renderIndexMd(docs, g)).not.toMatch(/## By country/);
+    expect(renderIndexMd(all)).not.toMatch(/## By country/);
+  });
+
+  it('names every country the gazetteer gives', () => {
+    for (const [id, e] of loadGazetteer()) {
+      for (const c of e.country !== null ? [e.country] : e.countries ?? []) expect(COUNTRY_NAMES[c], `${id}: ${c}`).toBeDefined();
+    }
+  });
+
+  it('gives every site of the gazetteer its within\'s country (St Peter\'s in VA, the Lateran in IT: ruling 2)', () => {
+    const real = loadGazetteer();
+    expect(countriesOf(real, 'st-peters-basilica')).toEqual(['VA']);
+    expect(countriesOf(real, 'lateran-basilica')).toEqual(['IT']);
+    for (const [id, e] of real) if (e.within !== undefined && e.country !== null) expect(countriesOf(real, id), id).toEqual([e.country]);
   });
 });

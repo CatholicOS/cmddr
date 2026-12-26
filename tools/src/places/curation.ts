@@ -8,7 +8,10 @@
  *   Vatican sites of ruling 2, Jerusalem, and every form the review queue resolved by hand. A row whose item
  *   is also found by the evidence bar for another form takes that form in, and the entry is `reviewed`.
  * - PLACE_OVERRIDES: the place of one entry, keyed `year:page`, where the line prints a form that names
- *   another place than the act's (*(Romae)* after a prison outside Rome).
+ *   another place than the act's (*(Romae)* after a prison outside Rome), or reads after *apud* the place
+ *   that is the site itself (no `near`), or prints no place at all where the line before gives the act's
+ *   (`printed: null`: the place is given as that line prints it, `from`, and `carried`; the liveness test
+ *   checks that the line before still prints `from` and that the note quotes it as the index does).
  * - PLACE_QUALIFIERS: the country a printed qualifier names (*Senae in Italia*, *Iacobopoli Chiliae*): the
  *   evidence bar then takes only a candidate of that country.
  */

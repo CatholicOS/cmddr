@@ -1,6 +1,9 @@
 import { POPES, isUnconfirmedCandidate } from '../mappings/index.js';
 import { isAasShelf, isActaShelf, isAssShelf } from '../acta/create.js';
 import { issuerLocalPart } from '../ids.js';
+import { byName, chainOf, countriesOf, groupByCountry } from './placeMd.js';
+import { countryName } from './countries.js';
+import type { Places } from './table.js';
 import type { DocumentRecord } from '../types.js';
 
 const group = <K>(docs: DocumentRecord[], key: (d: DocumentRecord) => K): Map<K, DocumentRecord[]> => {
@@ -22,7 +25,7 @@ export const genreFile = (genre: string | null): string => genre ?? 'unmapped';
 // identical on every machine and CI runner regardless of ICU data or LANG.
 const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
-export function renderIndexMd(docs: DocumentRecord[]): string {
+export function renderIndexMd(docs: DocumentRecord[], g?: Places): string {
   // Grouped by the same key run.ts uses to name the file (issuerLocalPart), not the full
   // issuerId, so a row's count and date range can never diverge from the file it links to.
   // Tie-broken on the issuer key itself (review finding, 2026-09-08): two issuers with
@@ -91,6 +94,27 @@ ${[...byKeyword].sort(([a], [b]) => cmp(a, b)).map(([k, ds]) =>
     `| [\`${k}\`](documents/by-keyword/${k}.md) | ${ds.length} |`).join('\n')}
 `;
 
+  // The place views (places and journeys spec §5.4): a section only where a document carries a place.
+  const placed = docs.filter((d) => d.place !== undefined);
+  const byCountry = g === undefined ? new Map<string, DocumentRecord[]>() : groupByCountry(placed, g);
+  const shared = g === undefined ? [] : [...new Set(placed.map((d) => d.place!.id))]
+    .filter((id) => countriesOf(g, id).length > 1).sort((a, b) => byName(g.get(a)!.label, g.get(b)!.label));
+  const placeSection = byCountry.size === 0 ? '' : `
+## By country
+
+The homilies and addresses whose line in the AAS index prints where they were given: ${placed.length} documents,
+each with a \`place\` mapped to \`data/gazetteer.json\`. A country's page lists its places, each linking to the
+page of the place, and the acts at a site appear under the country of the place it lies within (St Peter's
+Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2).${shared.length === 0 ? '' : ` ${shared.map((id) =>
+    `${g!.get(id)!.label} lies in no single country and is counted under each of ${countriesOf(g!, id).map((c) => `\`${c}\``).join(' and ')}`).join('; ')}.`}
+
+| Country | Documents | Places |
+| --- | --- | --- |
+${[...byCountry].sort((a, b) => byName(countryName(a[0]), countryName(b[0])) || cmp(a[0], b[0])).map(([cc, ds]) =>
+    `| [${countryName(cc)}](places/by-country/${cc}.md) (\`${cc}\`) | ${ds.length} `
+    + `| ${new Set(ds.flatMap((d) => [d.place!.id, ...chainOf(g!, d.place!.id)])).size} |`).join('\n')}
+`;
+
   const provisionalLine = provisional === 0
     ? `**${docs.length} documents**, none of which carry a provisional identifier.`
     : `**${docs.length} documents**, of which ${provisional} carry a provisional identifier — `
@@ -121,7 +145,7 @@ ${issuerRows.join('\n')}
 | Genre | Documents | Dates |
 | --- | --- | --- |
 ${genreRows.join('\n')}
-${keywordSection}
+${keywordSection}${placeSection}
 ## Coverage
 
 This registry covers the **formal document shelves** of vatican.va. Deliberately absent:

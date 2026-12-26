@@ -3,9 +3,12 @@ import { renderIssuerMd } from './issuerMd.js';
 import { renderGenreMd } from './genreMd.js';
 import { renderKeywordMd } from './keywordMd.js';
 import { renderIndexMd, genreFile } from './indexMd.js';
+import { renderCountryMd, renderPlaceMd, groupByCountry, groupByPlace } from './placeMd.js';
+import { loadGazetteer } from '../places/gazetteer.js';
 import { issuerLocalPart } from '../ids.js';
 import type { DocumentRecord } from '../types.js';
 
+const g = loadGazetteer();
 const docs: DocumentRecord[] = readdirSync('data/documents')
   .filter((f) => f.endsWith('.json'))
   .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
@@ -15,6 +18,9 @@ if (existsSync('registry/documents')) rmSync('registry/documents', { recursive: 
 mkdirSync('registry/documents/by-issuer', { recursive: true });
 mkdirSync('registry/documents/by-genre', { recursive: true });
 mkdirSync('registry/documents/by-keyword', { recursive: true });
+if (existsSync('registry/places')) rmSync('registry/places', { recursive: true });
+mkdirSync('registry/places/by-country', { recursive: true });
+mkdirSync('registry/places/by-place', { recursive: true });
 
 const byIssuer = new Map<string, DocumentRecord[]>();
 const byGenre = new Map<string | null, DocumentRecord[]>();
@@ -27,17 +33,21 @@ for (const d of docs) {
 }
 
 for (const [issuer, ds] of byIssuer) {
-  writeFileSync(`registry/documents/by-issuer/${issuer}.md`, renderIssuerMd(issuer, ds));
+  writeFileSync(`registry/documents/by-issuer/${issuer}.md`, renderIssuerMd(issuer, ds, g));
 }
 for (const [genre, ds] of byGenre) {
-  writeFileSync(`registry/documents/by-genre/${genreFile(genre)}.md`, renderGenreMd(genre, ds));
+  writeFileSync(`registry/documents/by-genre/${genreFile(genre)}.md`, renderGenreMd(genre, ds, g));
 }
 for (const [keyword, ds] of byKeyword) {
   writeFileSync(`registry/documents/by-keyword/${keyword}.md`, renderKeywordMd(keyword, ds));
 }
-writeFileSync('registry/documents.md', renderIndexMd(docs));
+const byCountry = groupByCountry(docs, g);
+const byPlace = groupByPlace(docs, g);
+for (const [cc, ds] of byCountry) writeFileSync(`registry/places/by-country/${cc}.md`, renderCountryMd(cc, ds, g));
+for (const [id, ds] of byPlace) writeFileSync(`registry/places/by-place/${id}.md`, renderPlaceMd(id, ds, g));
+writeFileSync('registry/documents.md', renderIndexMd(docs, g));
 
 console.log(
   `registry/documents.md + ${byIssuer.size} issuer, ${byGenre.size} genre and ${byKeyword.size} `
-  + `keyword views: ${docs.length} documents`,
+  + `keyword views: ${docs.length} documents; registry/places: ${byCountry.size} country and ${byPlace.size} place views`,
 );

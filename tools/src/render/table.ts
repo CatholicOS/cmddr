@@ -1,4 +1,5 @@
 import type { DocumentRecord } from '../types.js';
+import type { GazetteerEntry } from '../places/gazetteer.js';
 
 /** Escape a Markdown table cell's own column separator; the source is scraped text. */
 export const cell = (s: string): string => s.replace(/\|/g, '\\|');
@@ -29,3 +30,33 @@ export const FOOTNOTE =
   '† A provisional identifier: the source prints no incipit for this document, '
   + 'so the id is genre-and-date based and may be re-minted if a conventional name '
   + 'is established. See the design spec §3.5.';
+
+/** The gazetteer as the render reads it: entries by place id (data/gazetteer.json, loadGazetteer). */
+export type Places = ReadonlyMap<string, GazetteerEntry>;
+
+/** Whether any of `docs` carries a place: a view shows its Place column only then. */
+export const hasPlaces = (docs: readonly DocumentRecord[]): boolean => docs.some((d) => d.place !== undefined);
+
+/**
+ * The Place cell (places and journeys spec §5.4): the gazetteer label, linked to the place's page by `href`;
+ * *near* before it where the line reads the place after *apud*; the venue after it, as printed; and ‡ where the
+ * place is carried from a group's lead line (PLACE_FOOTNOTE). Empty for a record with no place.
+ */
+export const placeCell = (d: DocumentRecord, g: Places, href: (id: string) => string): string => {
+  const p = d.place;
+  if (p === undefined) return '';
+  const label = g.get(p.id)?.label ?? p.id;
+  return `${p.near ? 'near ' : ''}[${cell(label)}](${href(p.id)})${p.venue ? `, *${cell(p.venue)}*` : ''}${p.carried ? ' ‡' : ''}`;
+};
+
+/** The link to a place's page from a page of registry/documents/ (by-issuer, by-genre, by-keyword). */
+export const placeHrefFromDocuments = (id: string): string => `../../places/by-place/${id}.md`;
+
+export const PLACE_FOOTNOTE =
+  '‡ A carried place: the record\'s own line in the AAS index prints no place, and the place is carried from '
+  + 'a line before it (the lead of its group of acts, *Mexicopoli habitae allocutiones*, or the line a curated '
+  + 'row names). See the places and journeys spec §7a.';
+
+/** The footnotes of a view: the provisional dagger always, the carried mark where a row carries one. */
+export const footnotes = (docs: readonly DocumentRecord[]): string =>
+  docs.some((d) => d.place?.carried) ? `${FOOTNOTE}\n\n${PLACE_FOOTNOTE}` : FOOTNOTE;

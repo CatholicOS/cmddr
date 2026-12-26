@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { checkDocuments, expectedOrdinal } from '../src/validate/invariants.js';
 import { parseShelfIndex } from '../src/harvest/shelf.js';
 import {
@@ -4962,5 +4963,34 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
 
   it('satisfies invariant 25 across both series', () => {
     expect(checkDocuments(everything, genres, keywords, series).filter((v) => v.rule === 25)).toEqual([]);
+  });
+});
+
+describe('the place field (places phase 1 plan, Task 4)', () => {
+  const everything = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+    .flatMap((f) => loadAll(f.replace(/\.json$/, '')));
+  const placed = everything.filter((d) => d.place !== undefined);
+
+  it('changes no id: the id set equals that of the plan\'s base commit (feat/acta-deferred 257dbee)', () => {
+    // The Global Constraint: `place` is purely additive. The count and the SHA-256 of the sorted ids joined by
+    // newlines, computed from `git show 257dbee:data/documents/*.json` (CI checks out one commit, so the base is
+    // pinned here rather than read from git). A later reviewed change of ids updates both, saying why.
+    const ids = everything.map((d) => d.id).sort();
+    expect(ids).toHaveLength(15766);
+    expect(new Set(ids).size).toBe(15766);
+    expect(createHash('sha256').update(ids.join('\n')).digest('hex'))
+      .toBe('df801c0944c69e57e3dbb322a5e2a91a4fe3904dc7dd6ffb913461dcf75b00be');
+  });
+
+  it('places as many records as the places report counts (§8)', () => {
+    const report = readFileSync('docs/superpowers/reports/2026-12-26-places.md', 'utf8');
+    const n = /^- \*\*Placed:\*\* (\d+) /mu.exec(report);
+    expect(n).not.toBeNull();
+    expect(placed).toHaveLength(Number(n![1]));
+    expect(placed.length).toBeGreaterThan(800);
+  });
+
+  it('gives no record outside homily and discourse-address a place', () => {
+    expect(placed.filter((d) => d.genre !== 'homily' && d.genre !== 'discourse-address').map((d) => d.id)).toEqual([]);
   });
 });

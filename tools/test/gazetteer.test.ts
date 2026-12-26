@@ -206,8 +206,17 @@ describe('the curated rows (liveness)', () => {
       })();
       expect(overrideKeyOf(e), o.key).toBe(o.key);
       expect(formsOf(e), o.key).toEqual(o.printed === null ? [] : [o.printed]);
-      // A line reading no place: the row says what it gives, from the line before.
-      if (o.printed === null) expect(o.from, o.key).toBeDefined();
+      // A line reading no place: the row says what it gives, from the line before, which still prints that
+      // form, and which the note quotes as it stands in the index (AAS v (year) page: 'line').
+      if (o.printed === null) {
+        expect(o.from, o.key).toBeDefined();
+        const before = all[all.indexOf(e) - 1]!;
+        expect(formsOf(before), `${o.key}: the line before`).toEqual([o.from]);
+        const q = /(\S+ [\dI-]+ \(\d{4}\) \d+): '([^']+)'/u.exec(o.note);
+        expect(q, `${o.key}: the note quotes the line before`).not.toBeNull();
+        expect(q![1], o.key).toBe(citeRef(before));
+        expect(entryText(before), o.key).toBe(q![2]);
+      }
       expect(g.has(o.place), o.place).toBe(true);
     }
   });
