@@ -133,8 +133,9 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
   });
 
   it('holds a harvested category the registry does not create from the Acta, with the curated reason', () => {
-    // *Epistulae Apostolicae* is created now (#72): only the occasional *Nuntii* is held.
-    const e = run([entry({ category: 'EPISTULAE APOSTOLICAE', incipit: 'While we walk', description: 'Ad Episcopos Nigeriae', date: '2015-03-02' })], []);
+    // *Epistulae Apostolicae* is created now (#72): only the occasional *Nuntii* is held. The entry
+    // is the act's own (AAS 107 (2015) 344), whose id the harvest of #72 pinned there.
+    const e = run([entry({ category: 'EPISTULAE APOSTOLICAE', incipit: 'While we walk', description: 'Ad Episcopos Nigeriae', date: '2015-03-02', volume: 107, year: 2015, page: 344 })], []);
     expect(e.held).toEqual([]);
     expect(e.created.map((c) => c.record.id)).toEqual(['mag:franciscus-i/while-we-walk-2015']);
     const n = run([entry({ category: 'NUNTII', incipit: null, description: 'Pro LVI Die Mundiali Pacis' })], []);

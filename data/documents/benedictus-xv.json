@@ -19,6 +19,72 @@
     "sourceGenreLabel": "apost_exhortations"
   },
   {
+    "id": "mag:benedictus-xv/litteras-abs-te-1914",
+    "title": "Litteras abs te. Ad Antonium card. Mendes Bello, Olyssiponensem patriarcham, ob litteras obsequentissimas beatissimo Patri exhibitas",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1914-09-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-06-1914-ocr.pdf",
+      "shelf": "aas/1914",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Litteras abs te",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 6,
+      "year": 1914,
+      "page": 513
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/litteras-obsequii-plenas-1914",
+    "title": "Litteras obsequii plenas. Ad R. P. D. Paschalem Morganti, archiepiscopum Ravennatensem et Cerviensem episcopum, occasione piarum exercitationum sacerdotum dioeceseos utriusque",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1914-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-06-1914-ocr.pdf",
+      "shelf": "aas/1914",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Litteras obsequii plenas",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 6,
+      "year": 1914,
+      "page": 540
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/c-est-avec-un-interet-tout-particulier-1914",
+    "title": "C'est avec un intérêt tout particulier. Ad Aloisium L card. Luçon, archiepiscopum Rhemensem, ob litteras beatissimo Patri exhibitas de statu eiusdem archidioeceseos",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1914-10-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-06-1914-ocr.pdf",
+      "shelf": "aas/1914",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "C'est avec un intérêt tout particulier",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 6,
+      "year": 1914,
+      "page": 541
+    }
+  },
+  {
     "id": "mag:benedictus-xv/templa-huius-almae-urbis-1914",
     "title": "Templa huius almae Urbis. Canonici pro tempore ecclesiae Ss. Celsi et Iuliani de Urbe « Capellani secreti honoris » in perpetuum renuntiantur.",
     "idStatus": "minted",
@@ -39,6 +105,72 @@
       "year": 1917,
       "part": "I",
       "page": 49
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/gratum-equidem-1914",
+    "title": "Gratum equidem. Ad Felicem card. de Hartmann, Coloniensium archiepiscopum, qui beatissimo Patri significavit M. S. Germanorum imperatorem decrevisse ut sacerdotes gallici bello capti aeque ac prae- ' fecti militum tractentur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1914-10-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-06-1914-ocr.pdf",
+      "shelf": "aas/1914",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Gratum equidem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 6,
+      "year": 1914,
+      "page": 542
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/il-nous-a-ete-1914",
+    "title": "Il Nous a été. Ad egregium virum Ludovicum vicecomitem d'Hendecourt, praesidem generalem Consociationis a S. Vincentio de Paulo, ipsam consociationem laudans ,",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1914-10-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-06-1914-ocr.pdf",
+      "shelf": "aas/1914",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Il Nous a été",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 6,
+      "year": 1914,
+      "page": 544
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/pontificatum-1914",
+    "title": "Pontificatum. Ad R. P. D. Iosephum Mora y del Rio, archiepiscopum Mexicanum, de gravi Mexicanae ecclesiae statu. - Rescriptum adiungitur sacrae Congregationis Negotiis Ecclesiasticis Extraordinariis praepositae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1914-10-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-06-1914-ocr.pdf",
+      "shelf": "aas/1914",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Pontificatum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 6,
+      "year": 1914,
+      "page": 543
     }
   },
   {
@@ -67,6 +199,50 @@
       "volume": 6,
       "year": 1914,
       "page": 565
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/in-summa-animi-aegritudine-1914",
+    "title": "In summa animi aegritudine. Ad R. P. D. Ioannem G. Shaw, episcopum S. Antonii, ob eximiam caritatem qua et ipse, et sacerdotes, et religiosae familiae nonnullos Mexicanos Ordinarios presbyterosque, patria expulsos, complexi sunt 1914 Nov Dec.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1914-11-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-06-1914-ocr.pdf",
+      "shelf": "aas/1914",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "In summa animi aegritudine",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 6,
+      "year": 1914,
+      "page": 25
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/petis-tu-1914",
+    "title": "Petis tu. Ad R. D. Fl. Mortier, moderatorem generalem Congregationis ab immaculato Mariae Corde, anno ab eadem instituta congregatione quinquagesimo exeunte",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1914-11-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-06-1914-ocr.pdf",
+      "shelf": "aas/1914",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Petis tu",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 6,
+      "year": 1914,
+      "page": 692
     }
   },
   {
@@ -147,6 +323,50 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/laetamur-plane-1914",
+    "title": "Laetamur plane. Ad R. D. sac. Eugenium Couet, moderatorem generalem Congregationis Ssmi Sacramenti et Consociationis sacerdotum adoratorum, de cogendo Canadensi sacerdotum adoratorum coetu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1914-12-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Laetamur plane",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 25
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/tuam-in-nos-1914",
+    "title": "Tuam in Nos. Ad R. D. Ubaldum Mannucci, de duplici venerationis obsequio gratias agit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1914-12-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Tuam in Nos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 165
+    }
+  },
+  {
     "id": "mag:benedictus-xv/non-multo-post-1914",
     "title": "Non multo post con il quale vengono impartite nuove regole relative agli studi ed agli esami di dottrina che gli alunni dovranno sostenere per conseguire la laurea di dottore e l’iscrizione fra i membri dell’Accademia romana di San Tommaso d’Aquino",
     "idStatus": "minted",
@@ -198,6 +418,50 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/cardinalis-francisci-dubillard-1915",
+    "title": "Cardinalis Francisci Dubillard. Ad Hectorem Irenaeum card. Sévin, archiep. Lugdunensem, quem Foederis sacerdotalis « pro Pontifice et Ecclesia » moderatorem creat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-01-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Cardinalis Francisci Dubillard",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 89
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/sui-nostro-cuore-1915",
+    "title": "Sui Nostro cuore. Ad Petrum card. Gasparri, a Secretis Status, pueros quos recens aprutinus terraemotus orphanos reddidit, commendans",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-01-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Sui Nostro cuore",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 90
+    }
+  },
+  {
     "id": "mag:benedictus-xv/ex-actis-tempore-1915",
     "title": "Ex actis tempore. De Dioecesibus Suburbicariis",
     "idStatus": "minted",
@@ -220,6 +484,116 @@
       "volume": 7,
       "year": 1915,
       "page": 229
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/opinionem-1915",
+    "title": "Opinionem. Ad R. P. D. Eduardum Likowski, archiep. Gnesnensem et Posnaniensem, de miseris Poloniae conditionibus bello partis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-02-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Opinionem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 91
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/allatum-nuper-1915",
+    "title": "Allatum nuper. Ad Iacobum card. Gibbons, archiep. Baltimorensem ; Ioannem M. card. Farley, archiep. Neo-Eboracensem ; Guilelmum card. O'Connel, archiep. Bostoniensem, ceterosque archiepiscopos et episcopos foederatarum Americae civitatum, gratulatur quod sollemnia ob xxv expletum annum a condita catholica studiorum Universitate Washingtoniae apparentur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-03-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Allatum nuper",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 166
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/cum-tu-novae-1915",
+    "title": "Cum tu novae. Ad R. P. D. Ioannem Ireland, archiep. S. Pauli de Minnesota, de nova aede cathedrali Paulopoli propediem dedicanda",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-03-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Cum tu novae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 167
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/certiores-quotidie-1915",
+    "title": "Certiores quotidie. Ad Iacobum card. Gibbons, archiep. Baltimorensem, eximiam caritatem laudat catholicorum foederatarum Americae civitatum erga miseros nationis Mexicanae incolas, civilibus perturbationibus vexatos",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-03-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Certiores quotidie",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 168
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/suadet-has-ad-te-1915",
+    "title": "Suadet has ad te. Ad R. D. Carolum Grannan, quod de Collegio Pio Latino Americano bene sit meritus gratulatur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-03-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Suadet has ad te",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 169
     }
   },
   {
@@ -269,6 +643,28 @@
       "volume": 7,
       "year": 1915,
       "page": 317
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/optimam-nos-1915",
+    "title": "Optimam Nos. Ad R. P. D. Hyacinthum Petroni sac, missionalium a Pretioso Sanguine moderatorem generalem, exeunte anno centesimo a sodalitate condita",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-07-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Optimam Nos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 407
     }
   },
   {
@@ -331,6 +727,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/venuti-per-avventura-1915",
+    "title": "Venuti per avventura. Ad R. P. D. Andream Frühwirth, archiep. tit. Heracliensem, Nuntium Apostolicum in Bavaria, ut eidem septuagesimum aetatis suae annum explenti gratuletur ac fausta quaeque",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-08-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Venuti per avventura",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 433
+    }
+  },
+  {
     "id": "mag:benedictus-xv/benigne-annuentes-1915",
     "title": "Benigne annuentes. Plenaria indulgentia conceditur pro festo Bb. Agathangeli et Cassiani",
     "idStatus": "minted",
@@ -373,6 +791,116 @@
       "volume": 7,
       "year": 1915,
       "page": 557
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/officiosissimis-litteris-1915",
+    "title": "Officiosissimis litteris. Ad Helvetiae episcopos occa-",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-08-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Officiosissimis litteris",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 434
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/testem-vestrae-in-nos-1915",
+    "title": "Testem vestrae in Nos. Ad Andream card. Ferrari, archiepiscopum Mediolanensem, occasione annui 17 episcoporum Mediolanensis provinciae conventus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-08-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Testem vestrae in Nos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 458
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/tuae-sane-1915",
+    "title": "Tuae sane. Ad Raphaelem Mariam Carrasquilla, antistitem urbanum, moderatorem Collegii Maioris",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-08-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Tuae sane",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 473
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/fuldae-sicut-vobis-1915",
+    "title": "Fuldae, sicut vobis. Ad Felicem card. De Hartmann, archiep. Coloniensem, et ad episcopos qui Fuldam 12 convenerunt occasione annui conventus ....",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-08-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Fuldae, sicut vobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 460
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/non-solum-1915",
+    "title": "Non solum. Ad dilectos filios praesidem ac sodales coetus sollemnibus in Canada apparandis tertio",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-08-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Non solum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 461
     }
   },
   {
@@ -428,6 +956,72 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/quinquagesimo-sacerdotii-tui-1915",
+    "title": "Quinquagesimo sacerdotii tui. Ad R. P. D. Edmundum Prendergast, archiepiscopum Pbiladelphiensem, in quinquagesimo sacerdotii eius natali, scribens, eidem gratulatur ob merita.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-08-1916-ocr.pdf",
+      "shelf": "aas/1916",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quinquagesimo sacerdotii tui",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 8,
+      "year": 1916,
+      "page": 140
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/feretrana-synodo-1915",
+    "title": "Feretrana Synodo. Ad R. P. D. Raphaelem Santi, episcopum Feretranum, cui gratulatur de dioecesana Synodo feliciter absoluta",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-10-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Feretrana Synodo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 568
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/laeta-tristia-1915",
+    "title": "Laeta, tristia. Ad Augustinum card. Richelmy, archiepiscopum Taurinensem, et ad episcopos Pedemontis, ut eisdem gratuletur annuum conventum 20 feliciter celebratum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-10-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Laeta, tristia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 567
+    }
+  },
+  {
     "id": "mag:benedictus-xv/seminaria-clericorum-1915",
     "title": "Seminaria Clericorum con il quale si dispone la nascita della Sacra Congregazione dei Seminari e delle Università degli studi",
     "idStatus": "minted",
@@ -449,6 +1043,138 @@
       "motu-proprio"
     ],
     "sourceGenreLabel": "motu_proprio"
+  },
+  {
+    "id": "mag:benedictus-xv/affari-vos-1915",
+    "title": "Affari vos. Ad R. P. D. Rinaldum C. Rousset, Rheginensem archiepiscopum, ceterosque Calabriae archiepiscopos atque episcopos, annui coetus gratia 12 simul congregatos",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-11-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Affari vos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 592
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/communem-vestram-1915",
+    "title": "Communem vestram. Ad RR. PP. DD. Archiepiscopos et Episcopos Galliciae, de communi obsequentissima 11 epistola grates persolvit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-11-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Communem vestram",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 591
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/epistola-tua-1915",
+    "title": "Epistola tua. Ad R. D. E. Villette, moderatorem archisodalitatis ab Agonia D. N. I. C. ad Gethsemani nuncupatae, de litteris venerationis et obsequii plenis gratias persolvens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-11-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Epistola tua",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 590
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/et-horrida-1915",
+    "title": "Et hórrida. Ad Ioannem card. Csernoch, archiepiscopum Strigoniensem, ceterosque Hungariae archiepiscopos atque episcopos, de communibus litteris obsequii plenis gratias agit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-11-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Et hórrida",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 593
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/libenter-abs-te-1915",
+    "title": "Libenter abs te. Ad Ioannem «Baptistam Menghini, caeremoniarum pontificalium magistrum: gratula-",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-11-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Libenter abs te",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 569
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/perspecta-iam-diu-1915",
+    "title": "Perspecta iam diu. Ad R. P'. D. Iosephum Torras y",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1915-11-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-07-1915-ocr.pdf",
+      "shelf": "aas/1915",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Perspecta iam diu",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 7,
+      "year": 1915,
+      "page": 589
+    }
   },
   {
     "id": "mag:benedictus-xv/apostolatus-officium-1915",
@@ -541,6 +1267,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/caritatemnumquam-excidere-1916",
+    "title": "Caritatemnumquam excidere. Ad perillustrem virum ¡ Aloisium vicecomitem d'Hendecourt, Vincentianae j Congregationis praesidem, de litteris quibus pro spera Societatis condicio describitur, gratias agens, i",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-01-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-08-1916-ocr.pdf",
+      "shelf": "aas/1916",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Caritatemnumquam excidere",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 8,
+      "year": 1916,
+      "page": 33
+    }
+  },
+  {
     "id": "mag:benedictus-xv/nihil-est-profecto-1916",
     "title": "Nihil est profecto. Confraternitas sub titulo « Ligue de l'Evangile », in oppido « Montmagny », dioeceseos Versaliensis constituta, in archisodalitatem perpetuo erigitur, cum facultate aggregandi ubique terrarum.",
     "idStatus": "minted",
@@ -586,6 +1334,50 @@
     "sourceGenreLabel": "briefs"
   },
   {
+    "id": "mag:benedictus-xv/nonnullos-1916",
+    "title": "Nonnullos. Ad R. P. D. Camillum Moreschini, archiepiscopum Camerinensem, de christianae doctrinae institutione per Picenum promovenda",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-03-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-08-1916-ocr.pdf",
+      "shelf": "aas/1916",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Nonnullos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 8,
+      "year": 1916,
+      "page": 143
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/litteris-tuis-1916",
+    "title": "Litteris tuis. Ad R. P. D. Barnabam Piedrabuena, episcopum Catamarciensium, de sollemnibus gratulatur, quae B. M. V. « dei Valle » apparantur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-03-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-08-1916-ocr.pdf",
+      "shelf": "aas/1916",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Litteris tuis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 8,
+      "year": 1916,
+      "page": 144
+    }
+  },
+  {
     "id": "mag:benedictus-xv/catholicae-ecclesiae-cura-1916",
     "title": "Catholicae Ecclesiae cura. De erectione novae dioecesis Penedensis",
     "idStatus": "minted",
@@ -628,6 +1420,28 @@
       "in-forma-brevis"
     ],
     "sourceGenreLabel": "briefs"
+  },
+  {
+    "id": "mag:benedictus-xv/altero-iam-exeunte-saeculo-1916",
+    "title": "Altero iam exeunte saeculo. Ad R. D. Antonium Lhoumeau, societatis Mariae et Filiarum a Sapientia praepositum generalem, anno vertente ducentésimo ab obitu beati Patris legiferi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-04-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-08-1916-ocr.pdf",
+      "shelf": "aas/1916",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Altero iam exeunte saeculo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 8,
+      "year": 1916,
+      "page": 172
+    }
   },
   {
     "id": "mag:benedictus-xv/conspicua-dei-templa-1916",
@@ -698,6 +1512,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/institutiones-theologiae-moralis-1916",
+    "title": "Institutiones Theologiae Moralis. Ad R. P. Ianuarium Bucceroni, e Soc. Iesu, doctorem decurialem theologiae morum tradendae in Athenaeo Gregoriano; cuius nuper editos libros commendat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-04-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-08-1916-ocr.pdf",
+      "shelf": "aas/1916",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Institutiones Theologiae Moralis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 8,
+      "year": 1916,
+      "page": 173
+    }
+  },
+  {
     "id": "mag:benedictus-xv/dilectus-filius-noster-1916",
     "title": "Dilectus filius Noster. Sodalitio a catholica veritate, vulgo « Catholic truth society »,'in Anglia instituto, partiales ac plenariae indulgentiae conceduntur, additis peculiaribus privilegiis pro sociis sacerdotibus",
     "idStatus": "minted",
@@ -762,6 +1598,28 @@
       "year": 1917,
       "part": "I",
       "page": 69
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/sollemnia-1916",
+    "title": "Sollemnia. Ad R. P. D. Carolum Garcia Irigoyen, episcopum de Truxillo, occasione quarti iam expleti saeculi a condita Truxiliensi dioecesi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-06-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-08-1916-ocr.pdf",
+      "shelf": "aas/1916",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Sollemnia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 8,
+      "year": 1916,
+      "page": 221
     }
   },
   {
@@ -834,6 +1692,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/in-coetu-sodalium-1916",
+    "title": "In coetu sodalium. Ad R. P. Ludovicum Theissling, Ordinis Dominiciani Magistrum Generalem, appe-",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-10-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-08-1916-ocr.pdf",
+      "shelf": "aas/1916",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "In coetu sodalium",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 8,
+      "year": 1916,
+      "page": 395
+    }
+  },
+  {
     "id": "mag:benedictus-xv/centesimo-hodie-1916",
     "title": "Centesimo Hodie in occasione del primo centenario della fondazione della Milizia Pontificia con il quale il Pontefice onora il vessillo del Corpo decorandolo di due medaglie d’oro",
     "idStatus": "minted",
@@ -876,6 +1756,50 @@
       "in-forma-brevis"
     ],
     "sourceGenreLabel": "briefs"
+  },
+  {
+    "id": "mag:benedictus-xv/communis-epistola-1916",
+    "title": "Communis epistola. A.& RR. PP. DD. Natalem Bruni, archiepiscopum Mutinensium, abbatem Nonantulanum, ceterosque Aemiliae praesules, ad annuum coetum congregatos, gratias de communibus obsequentissimis litteris persolvens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-10-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-08-1916-ocr.pdf",
+      "shelf": "aas/1916",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Communis epistola",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 8,
+      "year": 1916,
+      "page": 434
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/in-libro-1916",
+    "title": "In libro. Ad Georgium S. R. E. presb. card. Gusmini, archiepiscopum Bononiensum, de libro in venerationis testimonium reverenter oblato gratias agit.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-11-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-08-1916-ocr.pdf",
+      "shelf": "aas/1916",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "In libro",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 8,
+      "year": 1916,
+      "page": 436
+    }
   },
   {
     "id": "mag:benedictus-xv/compertum-nobis-est-1916",
@@ -924,6 +1848,52 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/mentes-animosque-1916",
+    "title": "Mentes animosque. Ad R. fratrem Stratonicum, centesimo exeunte anno ex quo Institutum, cui praeest, Parvorum Fratrum Mariae conditum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-12-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Mentes animosque",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 79
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/scribendi-ad-vos-1916",
+    "title": "Scribendi ad vos. Ad Antonium card. Mendes Bello, patriarcham Lisbonensem, ceterosque Lusitaniae archiepiscopos atque episcopos, de communibus litteris obsequii plenis gratias agens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1916-12-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Scribendi ad vos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 12
+    }
+  },
+  {
     "id": "mag:benedictus-xv/exstat-granatae-1916",
     "title": "Exstat Granatae. Templum S. Ioannis de Deo, quod Granatae exstat, titulo Basilicae minoris cohonestatur. ,",
     "idStatus": "minted",
@@ -944,6 +1914,52 @@
       "year": 1917,
       "part": "I",
       "page": 7
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/communi-vestra-epistola-1917",
+    "title": "Communi vestra epistola. Ad Ioannem S. R. E. Presb. Card. Csernoch, archiepiscopum Strigoniensium, ceterosque Hungariae archiepiscopos, de filialis venerationis testimonio .per communes litteras ab iisdem praesulibus, annuum conventum celebraturis, obsequenter exhibito, gratias persolvens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-01-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Communi vestra epistola",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 81
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/considerantibus-nobis-1917",
+    "title": "Considerantibus Nobis. Ad RR. PP. DD. Archiepiscopos et Episcopos Foederatarum Americae Civitatum: societatem « Holy Name » valde commendat.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-01-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Considerantibus Nobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 102
     }
   },
   {
@@ -969,6 +1985,167 @@
       "volume": 13,
       "year": 1921,
       "page": 457
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/compluribus-quidem-armis-1917",
+    "title": "Compluribus quidem armis. Ad R. P. Thomam a S. Aloisio Viñas, Ordinis Scholarum Piarum praepositum generalem : in sacris sollemnibus anni trecentesimi exacti ab Ordine condito",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-02-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Compluribus quidem armis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 104
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/legislatricem-charitatis-ecclesiam-1917",
+    "title": "Legislatricem charitatis Ecclesiam. Ad Petrum card. La Fontaine, patriarcham Venetiarum, ac venerabiles fratres episcopos Venetae regionis, communibus litteris occasione annui conventus reverenter datis, respondens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-02-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Legislatricem charitatis Ecclesiam",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 169
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/diuturnae-munus-disciplinae-1917",
+    "title": "Diuturnae munus disciplinae. Ad R. P. D. Iacobum Sinibaldi, episcopum tit. Tiberiensem, Congregationis Seminariis et Universitatibus Studiorum praepositae secretarium : eius opus « Elementos de philosophia » laudibus prosequitur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-02-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Diuturnae munus disciplinae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 107
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/petrianam-accepimus-stipem-1917",
+    "title": "Petrianam accepimus stipem. Ad R. P. D. Emmanuelem Lago y Gonzalez, episcopum Oxomensem, de petriana stipe, nomine dioeceseos reverenter exhibita, gratias agens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-03-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Petrianam accepimus stipem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 223
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/catholicam-ephemeridem-1917",
+    "title": "Catholicam ephemeridem. Ad-R. D. Ioannem Franciscum Noli, sacerdotem, curionem ecclesiae Sanctae Mariae Huntingtonii, commendans catholicam ephemeridem « Sunday visitor »",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-03-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Catholicam ephemeridem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 176
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/opus-a-propagatione-fidei-1917",
+    "title": "Opus a Propagatione Fidei. Ad R. D. Albertum Dien, antistitem urbanum, moderatorem Operis apostolici sacrae supellectili exteris missionibus comparandae, consociationis sollertiam pietatemque laudans",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-03-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Opus a Propagatione Fidei",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 175
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/cum-nostra-caritas-1917",
+    "title": "Cum nostra caritas. Ad R. P. D. Augustinum, episcopum tit. Constantiensem, abbatem generalem Cisterciensium reformatorum, exeunte iam saeculo a condito Westmallensi monasterio",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-03-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Cum nostra caritas",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 177
     }
   },
   {
@@ -1022,6 +2199,29 @@
       "year": 1917,
       "part": "I",
       "page": 167
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/fidei-et-obsequii-erga-nos-1917",
+    "title": "Fidei et obsequii erga Nos. Ad R. P. Michaelem Cerdà, praepositum generalem, cum procuratore et consultoribus Clericorum Regularium Theatinorum, post designatam a Se novam sodalitati regendae curiam.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-03-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Fidei et obsequii erga Nos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 224
     }
   },
   {
@@ -1090,6 +2290,167 @@
       "year": 1917,
       "part": "I",
       "page": 317
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/epistola-vestra-1917",
+    "title": "Epistola vestra. Ad Andream card. Ferrari, archiepiscopum Mediolanensem, ac ceteros episcopos provinciae ecclesiasticae Mediolanensis gratias persolvens de communi epistola, observantiae ac pietatis plena, occasione annui conventus episcopalis reverenter exhibita",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-04-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Epistola vestra",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 327
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/in-maximis-sollicitudinibus-1917",
+    "title": "In maximis sollicitudinibus. Ad Rmum D. Iacobum Ogier, sacerdotalis foederis « Pro Pontifice et Ecclesia » moderatorem generalem : pro oblata petriana stipe gratias agens, de pia sodalitate adaucta latiusque propaganda gratulatur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-04-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "In maximis sollicitudinibus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 428
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/non-mediocri-cum-fructu-1917",
+    "title": "Non mediocri cum fructu. Ad R. P. D. Gasparem Mariam Michaelem Latty, archiepiscopum Avenionensem : de nonnullis commentariolis, in obsequium oblatis, gratias agit simulque gratulatur ...",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-04-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Non mediocri cum fructu",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 225
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/a-venerabili-fratre-nostro-1917",
+    "title": "A venerabili fratre Nostro. Ad R. P. D. Titum Trocchi, archiepiscopum titularem Lacedemoniensem, Delegatum Apostolicum Cubanum et Portoricensem: quae in primo conventu antistitum cubanorum decreta sunt, praesertim circa seminarium clericorum, laudat et commemiat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-04-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "A venerabili fratre Nostro",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 263
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/communem-vestram-epistolam-1917",
+    "title": "Communem vestram epistolam. Ad R. P. D. Franciscum Rossi, archiepiscopum Calaritanum, ceterosque archiepiscopos et episcopos Sardiniae ad annuum conventum congregatos, de communibus obsequentissimis litteris gratias agens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-04-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Communem vestram epistolam",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 326
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/confirmantur-consilia-1917",
+    "title": "Confirmantur consilia. Ad R. P. D. Iulianum Guilelmum Conan, archiepiscopum Portus Principis, administratorem apostolicum Gonaïvesensem, caeterosque Haitianae Reipublicae archiepiscopos atque episcopos, de communibus litteris occasione annui conventus episcopalis reverenter datis, gratias agens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-04-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Confirmantur consilia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 267
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/habet-hoc-virtus-1917",
+    "title": "Habet hoc virtus. Ad R. P. D. Ioannem Cavanaugh, e Congregatione Sanctae Crucis, moderatorem studiorum Universitatis a Nostra Domina nuncupatae, exeunte anno LXXV a condita eadem Universitate aprile. - Ad Petrum S. R. E. card. Gasparri, a Secretis Status Sanctitatis Suae, de pace a Iesu Christo, per intercessionem Sanctissimae Eius Genitricis Mariae, crebris supplicationibus impetranda",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-04-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Habet hoc virtus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 264
     }
   },
   {
@@ -1287,6 +2648,29 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/exploratum-vobis-est-1917",
+    "title": "Exploratum vobis est. Expostulatione]» ab Episcopis Mexicanis editam in lege illic latam de re publica novanda adprobat B. P. et nuntiat se die festo B. M. V. Guadalupensis pro Mexicano populo litaturum . . . .......",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-06-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Exploratum vobis est",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 376
+    }
+  },
+  {
     "id": "mag:benedictus-xv/humani-generis-redemptionem-1917",
     "title": "Humani Generis Redemptionem",
     "idStatus": "minted",
@@ -1316,6 +2700,29 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/admodum-probatur-1917",
+    "title": "Admodum probatur. Ad R. P. Stephanum Babin, antistitem Benedictinorum ad Mariae D. N. de « Cogullada », de illa aede « Reginae pacis » dedicanda",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-06-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Admodum probatur",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 378
+    }
+  },
+  {
     "id": "mag:benedictus-xv/dilectus-filius-himerius-a-iesu-1917",
     "title": "Dilectus filius Himerius a Iesu. Sodalibus instituti Scholarum Christianarum quandam precem recitantibus indulgentia partialis ac plenaria in perpetuum conceditur",
     "idStatus": "minted",
@@ -1336,6 +2743,29 @@
       "year": 1917,
       "part": "I",
       "page": 373
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/quod-nuntias-1917",
+    "title": "Quod nuntias. Ad R. D. fratrem Ioannem Iosephum, Fratrum ab instructione christiana moderatorem generalem, absoluto primo saeculo post religiosam eam familiam conditam",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-06-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quod nuntias",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 377
     }
   },
   {
@@ -1408,6 +2838,52 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/si-quid-est-1917",
+    "title": "Si- quid est. Ad R. P. D. Alfredum Louwick, sacerdotum a Missione vicarium generalem, de sodalitio «Mulierum a caritate » abhinc tribus saeculis instituto • • •",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-07-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Si- quid est",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 380
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/qui-cancellarii-munere-1917",
+    "title": "Qui, Cancellarii munere. Ad Petrum S. R. E. card. La Fontaine, patriarcham Venetiarum, gratias persolvens de officiosissimis litteris quibus ille, una cum doctoribus disciplinae iuris tradendae, de novi Codicis promulgatione B. P. gratulatus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-07-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Qui, Cancellarii munere",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 381
+    }
+  },
+  {
     "id": "mag:benedictus-xv/des-le-debut-1917",
     "title": "Dès le début ai Capi dei popoli belligeranti invitandoli a trovare la via per una pace «giusta e duratura»",
     "idStatus": "minted",
@@ -1432,6 +2908,29 @@
       "year": 1917,
       "part": "I",
       "page": 417
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/redditae-sunt-nobis-1917",
+    "title": "Redditae sunt Nobis. Ad R. P. D. Iulium Mauritium, episcopum Sedunensem, ceterosque Helvetiae episcopos, de communi epistola, obsequii amorisque plena, gratias persolvens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-09-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Redditae sunt Nobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 486
     }
   },
   {
@@ -1543,6 +3042,50 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/gratias-vobis-1917",
+    "title": "Gratias vobis. Ad RR. PP. DD. Archiepiscopos et Episcopos regni Bavariae ; communibus eorum litteris e conventu Frisingensi datis respondet.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-12-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Gratias vobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 15
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/tanta-nos-1917",
+    "title": "Tanta Nos. Ad Ioannem S. R. E. Card. Gsernoch, archiepiscopum Strigoniensem, ceterosque Episcopos Hungariae, qui e coetu Budapestinensi com muñes litteras sibi miserant",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-12-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Tanta Nos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 14
+    }
+  },
+  {
     "id": "mag:benedictus-xv/postquam-sexaginta-1917",
     "title": "Postquam, sexaginta. De privilegii sacri pallii cathedrali Tarbiensi et Lourdensi concessione.",
     "idStatus": "minted",
@@ -1634,6 +3177,72 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/in-consilium-1917",
+    "title": "In consilium. Ad Andream card. Ferrari, archiepiscopum Mediolanensem, Pontificii Lycaei iuri canonico tradendo Magnum Cancellarium, et ad eiusdem Lycaei praesidem ac doctores, de officiosissimis communibus litteris gratias persolvens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-12-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "In consilium",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 16
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/annua-pietatis-1917",
+    "title": "Annua pietatis. Ad Georgium S. R. E. presb, card Gusmini, archicancellariutn, et doctores decuriales Collegii theologici Bononiensis: quorum ad officiosas litteras rescribit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-12-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Annua pietatis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 58
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/natalis-trecentesimi-1917",
+    "title": "Natalis trecentesimi. Ad R. M. Angelam a Nostra Domina, virginum Ursulinarum unionis romanae antistitam generalem, anno trecentesimo exeunte ex quo religiosa ea familia constituta est.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-12-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Natalis trecentesimi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 57
+    }
+  },
+  {
     "id": "mag:benedictus-xv/a-multis-1918",
     "title": "A multis. Dismembrationis et erectionis dioecesis Lafayettensis",
     "idStatus": "minted",
@@ -1681,6 +3290,72 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/quod-de-natali-1918",
+    "title": "Quod de natali. Ad Alphonsum S. R. E. card. Mistrangelo, archiepiscopum Florentinorum, xxv annos in episcopatu complentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-01-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quod de natali",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 59
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/litteris-quibus-1918",
+    "title": "Litteris, quibus. Ad Gotifredum de Grandmaison, praesidem societatis bibliographicae, quinquagesimo exeunte anno a condita eadem societate",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-01-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Litteris, quibus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 86
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/facere-non-possumus-1918",
+    "title": "Facere non possumus. Ad R. P. D. Iosephum Mora y del Rio, archiepiscopum Mexicanum, quem xxv episcopatus complentem annos, gratulationeet laude prosequitur. ..............",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-01-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Facere non possumus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 88
+    }
+  },
+  {
     "id": "mag:benedictus-xv/dilectus-filius-1918",
     "title": "Dilectus filius. Consociatio a S. Gerardo Maiella, canonice erecta in ecclesia Matris Domini in oppido vulgo « Caposele », in archisodalitatem erigitur",
     "idStatus": "minted",
@@ -1700,6 +3375,28 @@
       "volume": 10,
       "year": 1918,
       "page": 129
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/benignitas-dei-1918",
+    "title": "Benignitas Dei. Ad R. D. Ioannem Dunn, cuius diligentiam in moderando per dioecesim Neo-Eboracensem «Opere propagationis Fidei» dilaudat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-02-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Benignitas Dei",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 91
     }
   },
   {
@@ -1769,6 +3466,94 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/admodum-iucunda-1918",
+    "title": "Admodum iucunda. Ad R. P. Patritium Murray, Congregationis Ssmi Redemptoris generalem praepositum, de Sodalitate a S. Familia in aede Limericiensi S. Alfonsi abhinc annis L instituta",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-04-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Admodum iucunda",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 188
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/in-maximis-1918",
+    "title": "In maximis. Ad R. P. P. Alexandrum Kakowski, archiepiscopum Varsaviensem, ceterosque eiusdem Provinciae ecclesiasticae Episcopos",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-04-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "In maximis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 227
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/studii-erga-nos-1918",
+    "title": "Studii erga nos. Ad R. P. D. Willibrordum Benzler, episcopum Metensem, de officiosissimis litteris gratias agens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-04-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Studii erga nos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 228
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/in-his-temporum-1918",
+    "title": "In his temporum. Ad Antonium S. R. E. card. Mendes Bello, patriarcham^Ulyssiponensem, ceterosque Episcopos Lusitaniae rescribens, eorum pastoralem diligentiam laudat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-04-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "In his temporum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 229
+    }
+  },
+  {
     "id": "mag:benedictus-xv/quartus-iam-annus-1918",
     "title": "Quartus Iam Annus con il quale viene disposto che in tutto il mondo il 29 giugno 1918, festa dei Santi Pietro e Paolo, i sacerdoti celebrino la Messa chiedendo espressamente la pace",
     "idStatus": "minted",
@@ -1820,6 +3605,94 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/acta-vol-1918",
+    "title": "Acta, vol. X, n. 12. - 5-12-918.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Acta, vol",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 35
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/diem-vertentis-1918",
+    "title": "Diem vertentis. Ad R. P. D. Franciscum Iosephum Bonnefoy, archiepiscopum Aquensem, quem LX annos sacerdotii et xxv episcopatus complentem, gratulatione laudibusque persequitur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Diem vertentis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 275
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/maximas-inter-1918",
+    "title": "Maximas inter. Ad Andream S. R. E. card. Ferrari, arc h episcopum Mediolanensem, et ceteros Episcopos Insubris Regionis, de communi officiosissima epistola gratias persolvens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Maximas inter",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 273
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/salesiani-instituti-1918",
+    "title": "Salesiani instituti. Ad R. P. Paulum Albera, congregationis Salesianae rectorem generalem, ob soemnia anni quinquagesimi ex quo taurinensis aedes Mariae Auxiliatricis dedicata est, et ipse sacerdotium iniit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Salesiani instituti",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 233
+    }
+  },
+  {
     "id": "mag:benedictus-xv/cum-grata-1918",
     "title": "Cum grata. Foederi Missae quotidianae erecto in archidioecesi Birmingamiensi conceduntur indulgentiae et privilegia iam eidem operi alibi concessa",
     "idStatus": "minted",
@@ -1842,6 +3715,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/praeclarum-studium-1918",
+    "title": "Praeclarum studium. Ad Alexium S. R. E. card. Ascalesi, archiepiscopum Beneventanum, ceterosque Episcopos eiusdem Provinciae ecclesiasticae, qui communiter epistolam miserant",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-05-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Praeclarum studium",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 276
+    }
+  },
+  {
     "id": "mag:benedictus-xv/cum-sicuti-1918-06-08",
     "title": "Cum, sicuti. Foedus internationale « Pro Pontifice et Ecclesia » Camberii institutum indulgentiis augetur",
     "idStatus": "minted",
@@ -1861,6 +3756,204 @@
       "volume": 10,
       "year": 1918,
       "page": 309
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/grata-nobis-1918",
+    "title": "Grata nobis. Ad RR. PP. DD. Natalem Bruni, archiepiscopum Mutinensem, ceterosque Aemiliae Episcopos, Uteris rescribens quas ex Mutinensi conventu officii causa dederant.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Grata nobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 281
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/iucundus-nobis-1918",
+    "title": "Iucundus Nobis. Ad regem Rajah Rama Vurmah, cui de sexagesimo eius natali gratulatur ....",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Iucundus Nobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 358
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/singularis-vestra-1918",
+    "title": "Singularis vestra. Ad RR. PP. DD. Ioannem Bedam Cardinale, archiepiscopum Perusinum, Petrum Pacifici, archiepiscopum Spoletanum, ceterosque Umbrae regionis Episcopos, quorum officiosissimae epistolae Assisio datae respondet",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Singularis vestra",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 280
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/mentre-amare-lagrime-1918",
+    "title": "Mentre amare lagrime. Ad R. P. Caesarem Pedrini, e congregatione Servorum charitatis, sodalitii « a Transitu S. ioseph » moderatorem : sodalitium commendans, cui ipse B. P. piissime adhaeret, sacerdotes sodales Missam pro morientibus celebraturus spiritualibus ditat privilegiis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-06-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Mentre amare lagrime",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 317
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/proximo-mense-1918",
+    "title": "Proximo mense. Ad R. D. Norbertum Schachinger, Ordinis Praemonstratensis abbatem generalem eumdemque abbatem Schlaglensem, septimo exeunte saeculo cum Schlaglensis abbatia condita est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-06-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Proximo mense",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 320
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/anniversarium-diem-1918",
+    "title": "Anniversarium diem. Ad R. P. D. Natalem Gabrielem Moriondo, episcopum Cuneensem, natalem quintum et vicesimum ab inito sacerdotio celebrantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-06-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Anniversarium diem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 359
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/vicesimum-quintam-1918",
+    "title": "Vicesimum quintam. Ad R. P. D. Henricum Joulain, episcopum Iaffnensem, quem, appetente xxv episcopalis consecrationis natali, gratulatione prosequitur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-06-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Vicesimum quintam",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 322
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/pastoralis-sollertiae-1918",
+    "title": "Pastoralis sollertiae. Ad R. P. D. Michaelem 0'Doherty, archiepiscopum Maniianum, ceterosque Episcopos Insulam tu Philippinarum, qui de actis conventus Manilani communem epistolam dederant",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-06-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Pastoralis sollertiae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 357
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/qua-flores-1918",
+    "title": "Qua flores. Ad R. P. D. Adolf um Fritzen, episcopum Argentoratensem, ob annum aetatis octogesimum feliciter plenum, fausta omina mittit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-06-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Qua flores",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 323
     }
   },
   {
@@ -1932,6 +4025,50 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:benedictus-xv/variis-sane-1918",
+    "title": "Variis sane. Ad R. P. D. Ioannem Iosephum Koppes, episcopum Luxemburgensem, quem annos L a sacerdotio suscepto complentem gratulationibus et votis prosequitur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-08-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Variis sane",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 442
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/quae-in-proximis-1918",
+    "title": "Quae in proximis. Ad Petrum S. R. E. card. La Fontaine, patriarcham Venetiarum, cuius officiosis litteris ex sacra spiritualium exercitiorum secessione datis rescribit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-09-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quae in proximis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 445
+    }
+  },
+  {
     "id": "mag:benedictus-xv/affert-ad-nos-1918",
     "title": "Affert ad Nos",
     "idStatus": "minted",
@@ -1949,6 +4086,94 @@
     },
     "incipit": "Affert ad Nos",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xv/pro-vestro-1918",
+    "title": "Pro vestro. Ad R. P. D. Iacobum Stamler, episcopum Basileensem et Luganensem, ceterosque Helvetiae Episcopos, qui pietatis in Apostolicam Öedem testandae causa communes de more litteras miserant",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-10-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Pro vestro",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 448
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/animus-tuus-1918",
+    "title": "Animus tuus. Ad Ludovicum Nazarium S. R. E. card. Bégin, archiepiscopum Quebecensem, de iis quae Summus Pontifex ex Apostolici officii conscientia hoc bello gessit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-10-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Animus tuus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 449
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/dopo-gli-ultimi-1918",
+    "title": "Dopo gli ultimi. Ad Petrum S. R. E. card. Gasparri, a Secretis Status, post pactas Italiam inter et Austriam indutias",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-11-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Dopo gli ultimi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 478
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/quod-nuper-1918",
+    "title": "Quod nuper. Ad Ludovicum Theissling, O. P. magistro generali, de « Summa contra Gentiles » edita a collegio sodalium Dominicianorum, qui operum S. Thomae Aquinatis Leonianam editionem curant",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-11-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quod nuper",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 479
+    }
   },
   {
     "id": "mag:benedictus-xv/quod-iam-diu-1918",
@@ -2023,6 +4248,94 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/imaginem-vestrae-1918",
+    "title": "Imaginem vestrae. Ad Iosephum S. R. E. card. Prisco, archiepiscopum Neapolitanum, ceterosque Campaniae Ordinarios, gratias agens de communibus obsequentissimis litteris, occasione proximi conventus annui reverenter datis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-12-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Imaginem vestrae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 35
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/inter-egregias-1919",
+    "title": "Inter egregias. Ad RR. PP. DD. Archiepiscopum Lini anum ceterosque in Peruviana regione Episcopos, de tuenda ac roboranda in eorum dioecesibus fide",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-01-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Inter egregias",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 230
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/pietatem-et-fidem-1919",
+    "title": "Pietatem et fidem. Ad R. P. D. Arthurum Hinsley, antistitem dom. pont., Anglorum Collegii moderatorem, saeculo exeunte a collegio restituto",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-01-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Pietatem et fidem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 36
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/quum-annus-1919",
+    "title": "Quum annus. Ad R. P. D. Franciscum Xaverium episcopum Tarbiensem et Lourdensem de sacris solemnibus peragendis in memoriam apparitionis B. M. V. Immaculatae. ..........",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-01-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quum annus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 37
+    }
+  },
+  {
     "id": "mag:benedictus-xv/dilectus-filius-1919",
     "title": "Dilectus filius. Consociationi Dominae Nostrae a salute Parisiis canonice erectae indulgentiae et spiritualia privilegia conceduntur",
     "idStatus": "minted",
@@ -2042,6 +4355,50 @@
       "volume": 11,
       "year": 1919,
       "page": 109
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/exeunte-altero-1919",
+    "title": "Exeunte altero. Ad R. F. Himerium a Iesu, Fratrum a Scholis christianis praepositum generalem, altero saeculo exeunte ab obitu S. Ioannis Baptistae de la Salle, eorum Patris legiferi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-01-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Exeunte altero",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 70
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/praeclara-1919",
+    "title": "Praeclara. Ad R. P. Thomam Pègues, ex Ordine Praedicatorum, qui Summam Theologicam S. Thomae, gallice in modum Catechismi explicatam, ediderat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-02-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Praeclara",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 71
     }
   },
   {
@@ -2070,6 +4427,182 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/mirifice-1919",
+    "title": "Mirifice. Ad R. P. Reginaldum Garrigou-Lagrange, ex Ordine Praedicatorum, ob editum ab eo tractatum apologeticum « De revelatione »",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-02-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Mirifice",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 121
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/antequam-ordinem-1919",
+    "title": "Antequam Ordinem. Allocutio SS. D. N. Benedi-3 3 cti PP. XV, habita in Consistorio diei 10 martii 1919 98 j",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-03-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Antequam Ordinem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 97
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/nuper-1919",
+    "title": "Nuper. Ad omnes catholici orbis Episcopos ceterosque locorum Ordinarios de Missionibus catholicis Terrae Sanctae iuvandis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-03-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Nuper",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 108
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/multiplices-quidem-1919",
+    "title": "Multiplices quidem. Ad Ioannem S. R. E. card. Csernoch, archiepiscopum Strigoniensem, de praesenti rei religiosae condicione in Hungaria",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-03-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Multiplices quidem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 122
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/quae-pompeios-1919",
+    "title": "Quae Pompeios. Ad RR. PP. DD. Carolum Gregorium Mariam Grasso, archiepiscopum Salernitanum, Herculanum Marini, archiepiscopum Amalphitanum, ceterosque Episcopos, qui Pompeios ad Marianam aedem convenerunt: de officiis reverenter exhibitis gratias agens eorumque sollertiam providentiamque commendans",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-03-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quae Pompeios",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 264
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/cohaeret-plane-1919",
+    "title": "Cohaeret plane. Ad RR. PP. DD. Bernardum, archiepiscopum Bogotensem, ceterosque Archiepiscopos Columbiae: de eorum consilio conventus marialis habendi gratulatur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-03-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Cohaeret plane",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 265
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/communes-litteras-1919",
+    "title": "Communes litteras. Ad Iacobum S. R. E. card. Gibbons, archiepiscopum Baltimorensem, Guilelmum S. R. E. card. O' Connel, archiepiscopum Bostoniensem, ceterosque Archiepiscopos et Episcopos Foederatarum Americae Civitatum : de episcoporum conventibus et de sacra aede Immaculatae Virgini Washingtoniae dicanda",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-04-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Communes litteras",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 171
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/est-sane-1919",
+    "title": "Est sane. Ad R. P. D. Angelum Marquina y Corrales, episcopum Canariensem : de habenda proxime diocesana synodo gratulatur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-04-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Est sane",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 266
+    }
+  },
+  {
     "id": "mag:benedictus-xv/quae-catholici-orbis-1919",
     "title": "Quae catholici orbis. Ecclesia metropolitana S. Iacobi Maioris in Urbe Marianopoli titulo ac privilegiis basilicae minoris honestatur",
     "idStatus": "minted",
@@ -2089,6 +4622,28 @@
       "volume": 11,
       "year": 1919,
       "page": 229
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/quum-te-1919",
+    "title": "Quum te. Ad R. P. D. Ioannem Benlloch y Vivó, archiepiscopum Burgensem: de collegio fovendo in usum missionum exterarum Burgi instituto",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-04-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quum te",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 267
     }
   },
   {
@@ -2166,6 +4721,94 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/laetamur-tecum-1919",
+    "title": "Laetamur tecum. Ad R. P. D. Paulum Reynaud, episc. tit. Fussalanum, vicarium apostolicum Ce-Kian Orientalis: quod triginta quinque episcopatus et quadraginta apostolici ministerii annos expleverit, laetatur .......",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Laetamur tecum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 273
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/tristia-laeta-1919",
+    "title": "Tristia laeta. Ad R. P. D. Leopoldum Duarte Silva, archiepiscopum sancti Pauli, eius caritatis et episcopalis officii opera meritis laudibus exornans",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Tristia laeta",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 272
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/gratum-nobis-1919",
+    "title": "Gratum nobis. Ad R. P. MaurumJParodi, Congregationis Olivetanae abbatem generalem, DC anno exacto ab ea religiosa familia condita. . ...",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-06-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Gratum nobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 307
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/nobis-quidem-1919",
+    "title": "Nobis quidem. Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. 1. I » Mart. co Ai dilettissimi figli. - Ad parochos et ad quadragesi-",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-07-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Nobis quidem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 257
+    }
+  },
+  {
     "id": "mag:benedictus-xv/diuturni-1919",
     "title": "Diuturni. Ad Germaniae Episcopos: pace tandem sancita, opportuna monita profert quibus, Catholicae Ecclesiae opera, quamprimum belli damna resarciantur. • . . . . . . . . • . . . ...",
     "idStatus": "minted",
@@ -2185,6 +4828,248 @@
       "volume": 11,
       "year": 1919,
       "page": 305
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/nel-decorso-anno-1919",
+    "title": "Nel decorso anno. Ad R. P. Augustinum Garagnani S. L, de erigendo « Istituto di cultura filosofica e religiosa » apud Gregorianam universitatem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-07-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Nel decorso anno",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 342
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/inde-ab-inito-1919",
+    "title": "Inde ab inito. Ad R. P. D. Patritium Iosephum O' Connor, episcopum Armidalensem, gratulationis causa ob templum cathedrale a fundamentis excitatum et proxime consecrandum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-08-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Inde ab inito",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 376
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/inter-mariales-1919",
+    "title": "Inter mariales. Ad R. P. D. Martinum Hieronymum Izard, archiepiscopum Bituricensem, quinquagesimo redeunte anno cum imagini Dominae Nostrae a S. Corde Iesu in basilica Exoldunensi aurea corona imposita est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-08-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Inter mariales",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 344
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/quoad-hungaria-vestra-1919",
+    "title": "Quoad Hungaria vestra. Ad Ioannem S. R. E. presb, card. Csernoch, archiepiscopum Strigoniensem, de Hungariae rebus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-09-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quoad Hungaria vestra",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 378
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/magno-animum-nostrum-1919",
+    "title": "Magno animum nostrum. Ad R. P. Bernardinum Iándi, O. S. B., priorem archiabbatiae S. Martini in S. Monte Pannoniae, gratulandi causa",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-09-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Magno animum nostrum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 379
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/suspensum-occupatumque-1919",
+    "title": "Suspensum occupatumque. Ad R. P. Remigium Békefi, ex Ordine Cisterciensium, abbatem de Zircz, litterae gratulatoriae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-09-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Suspensum occupatumque",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 380
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/acceptissimae-sane-1919",
+    "title": "Acceptissimae sane. Ad Felicem S. R. E. card. de Hartmann ceterosque Episcopos qui Fuldam convenerunt",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-09-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Acceptissimae sane",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 381
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/equidem-libenti-animo-1919",
+    "title": "Equidem libenti animo. Ad R. P. D. Michaelem, archiepiscopum Monacensem et Frisingensem, ceterosque Bavariae Episcopos, quorum communi epistolae, ex Frisingensi coetu datae, rescribit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-09-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Equidem libenti animo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 411
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/summas-in-quibus-1919",
+    "title": "Summas, in quibus. Ad R. P. D. Felicem Rodulphum Fels, antistitem urbanum, supremi Consilii Societates germanicae « Christiano nomini propagando » praesidem generalem, qui in subsidium Erythraei collegii nuper conditi stipem miserat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Summas, in quibus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 460
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/te-nuper-1919",
+    "title": "Te nuper. Ad R. D. Aloisium Lamerand, quem Consociationis apostolicae praepositum generalem electum esse gaudet",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-10-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
+      "shelf": "aas/1920",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Te nuper",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 12,
+      "year": 1920,
+      "page": 12
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/con-viva-soddisfazione-1919",
+    "title": "Con viva soddisfazione. Ad R. P. Octavium Marchetti, S. I. : de schola theologiae ascetico-mysticae in Gregoriana Universitate",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-11-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
+      "shelf": "aas/1920",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Con viva soddisfazione",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 12,
+      "year": 1920,
+      "page": 29
     }
   },
   {
@@ -2300,6 +5185,50 @@
       "volume": 11,
       "year": 1919,
       "page": 440
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/celeberrima-evenisse-sollemnia-1919",
+    "title": "Celeberrima evenisse sollemnia. Ad Antonium S. R. E. card. Mendes Bello, patriarcham Ulyssiponensem, ceterosque Archiepiscopos et Episcopos Lusitaniae : de suadenda subiectione et obedientia civili potestati constitutae ...\"",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-12-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
+      "shelf": "aas/1920",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Celeberrima evenisse sollemnia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 12,
+      "year": 1920,
+      "page": 32
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/edito-in-lucem-1920",
+    "title": "Edito in lucem. Ad R. D. Dominicum Mariani, praelatum domesticum, cuius opus cathechisticum laudibus prosequitur .....",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-01-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
+      "shelf": "aas/1920",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Edito in lucem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 12,
+      "year": 1920,
+      "page": 108
     }
   },
   {
@@ -2444,6 +5373,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/pastoralem-epistolam-1920",
+    "title": "Pastoralem epistolam. Ad R. P. D. Alfredum, episcopum Winnipegensium, de litteris oflîciosissimis gratias persolvens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-03-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
+      "shelf": "aas/1920",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Pastoralem epistolam",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 12,
+      "year": 1920,
+      "page": 246
+    }
+  },
+  {
     "id": "mag:benedictus-xv/exstat-in-civitate-1920",
     "title": "Exstat in civitate",
     "idStatus": "minted",
@@ -2491,6 +5442,28 @@
       "volume": 12,
       "year": 1920,
       "page": 265
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/la-notizia-1920",
+    "title": "La notizia. Ad R. P. Paulum Albera, Moderatorem Piae Societatis S. Francisci Salesii: de octavo Congressu internationali Cooperatorum Salesianorum proxime habendo",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-04-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
+      "shelf": "aas/1920",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "La notizia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 12,
+      "year": 1920,
+      "page": 288
     }
   },
   {
@@ -2825,6 +5798,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/intelleximus-1920",
+    "title": "Intelleximus. Ad Petrum S. R. E. presb. card. La Fontaine, patriarcham Venetiarum, et Bartholomaeum S. R. E. presb. card. Bacilieri, episcopum Veronensem, Antonium, archiepiscopum Utinensem, ceterosque Episcopos Venetae regionis: de principiis christianis in re sociali adhibendis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-06-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
+      "shelf": "aas/1920",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Intelleximus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 12,
+      "year": 1920,
+      "page": 290
+    }
+  },
+  {
     "id": "mag:benedictus-xv/inter-americae-1920",
     "title": "Inter Americae",
     "idStatus": "minted",
@@ -3130,6 +6125,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/gratum-sane-1920",
+    "title": "Gratum sane. Ad R. P. Aloisium M. De Stefania, Ordinis S. Hieronymi Moderatorem Generalem: gratias agit de oblato sibi exemplari epistolarum eiusdem sancti Doctoris, quae denuo editae sunt xv exeunte saeculo ab ipsius obitu beatissimo",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-09-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
+      "shelf": "aas/1920",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Gratum sane",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 12,
+      "year": 1920,
+      "page": 442
+    }
+  },
+  {
     "id": "mag:benedictus-xv/quod-nobis-1920",
     "title": "Quod nobis",
     "idStatus": "minted",
@@ -3210,6 +6227,72 @@
       "volume": 12,
       "year": 1920,
       "page": 457
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/opportune-admodum-1920",
+    "title": "Opportune admodum. Ad R. P. Arthurum Vermeersch S. I. propositum laudans celebrandi tertium centenarium ab obitu S. Ioannis ßerchmans",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-11-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Opportune admodum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 10
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/plane-intelligimus-1920",
+    "title": "Plane intelligimus. Ad Gustavum Fridericum S. R. E. card. Piffl, archiepiscopum Viennensem, ac venerabiles fratres Episcopos Austriae communibus respondens litteris ....",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-11-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Plane intelligimus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 12
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/quae-praeclaro-1920",
+    "title": "Quae praeclaro. Ad Alexandrum S. R. E. card. Kakowski, archiep. Varsaviensem, et Edmundum S. R. E. card. Dalbor, archiep. Gnesnensem et Posnaniensem, ceterosque Poloniae Episcopos, officiosissimis ipsorum litteris respondens ex annuo conventu datis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-11-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quae praeclaro",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 11
     }
   },
   {
@@ -3331,6 +6414,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/inter-praeclaras-laudes-1920",
+    "title": "Inter praeclaras laudes. Ad R. P. D. Thomam Iosephum, episcopum Trentonensem, cuius paternas curas erga Italos commigrantes dilaudat ....",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-12-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Inter praeclaras laudes",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 89
+    }
+  },
+  {
     "id": "mag:benedictus-xv/venerabilis-frater-1920",
     "title": "Venerabilis, frater. Ecclesia Ssmi Cordis Iesu in civitate Adamantina titulo et privilegiis basilicae minoris honestatur",
     "idStatus": "minted",
@@ -3372,6 +6477,28 @@
       "volume": 13,
       "year": 1921,
       "page": 189
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/bina-a-te-accepimus-1920",
+    "title": "Bina a te accepimus. Ad R. D. Dantem Munerati, piae Societatis S. Francisci Salesii procuratorem generalem : de filialis obsequii munere, binis oblatis voluminibus, gratias persolvit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-12-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Bina a te accepimus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 90
     }
   },
   {
@@ -3420,6 +6547,28 @@
       "volume": 13,
       "year": 1921,
       "page": 190
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/dignum-plane-1921",
+    "title": "Dignum plane. Ad Emos PP. DD. Iosephum Card. Francica Nava, archiepiscopum Catanensem, et Alexandrum card. Lualdi, Archiepiscopum Panormitanum, ceterosque Archiepiscopos et Episcopos Siciliae : de felici exitu Concilii plenarii gratulatur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-01-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Dignum plane",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 307
     }
   },
   {
@@ -3514,6 +6663,50 @@
       "volume": 13,
       "year": 1921,
       "page": 252
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/tertii-ordinis-a-poenitentia-1921",
+    "title": "Tertii Ordinis a Poenitentia. Ad R. P. Arnaldum Rigo, Tertii Ordinis Regularis S. Francisci ministrum generalem, ei tribuens eadem quae ministris generalibus Franciscanum Primi Ordinis concesserat occasione DCC natalis Tertii Ordinis saecularis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-02-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Tertii Ordinis a Poenitentia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 130
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/il-dolore-che-noi-provammo-1921",
+    "title": "Il dolore che Noi provammo. Ad R. P. D. Andream De Szeptycki, archiepiscopum Leopoliensium : de Ruthenorum Collegio iterum in Urbe aperiendo ac de conditione rerum illius populi rescribens",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-02-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Il dolore che Noi provammo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 218
     }
   },
   {
@@ -3680,6 +6873,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/quod-christianae-1921",
+    "title": "Quod christianae. Ad R. P.' Alexium Mariam Lépicier, ex Ordine Servorum B. M. V. quem ob duos libros nuper editos de Novissimis ac de Spiritismo dilaudat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-04-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quod christianae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 346
+    }
+  },
+  {
     "id": "mag:benedictus-xv/eximia-benedictini-ordinis-1921",
     "title": "Eximia Benedictini Ordinis. Dismembrationis et erectionis in abbatiam nullius S. Petri de Muenster.",
     "idStatus": "minted",
@@ -3818,6 +7033,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/aedificandi-1921",
+    "title": "Aedificandi. Ad R. P. Bedam Jarrett, O. P., praepositum Angliae provinciae, de novo sodalium Ordinis et studiorum domicilio Oxoniae propediem excitando gratulatur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Aedificandi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 377
+    }
+  },
+  {
     "id": "mag:benedictus-xv/quo-maiori-1921",
     "title": "Quo maiori. Erectionis Capituli metropolitani Montis videi",
     "idStatus": "minted",
@@ -3917,6 +7154,50 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/ex-iis-litteris-1921",
+    "title": "Ex iis litteris. Ad Emos PP. DD.Alexandrum S. R. E. presb. card. Kakowski, archiepiscopum Varsaviensem, Edmundum S. R. E. presb. card. Dalbor, archiepiscopum Gnesnensem et Posnaniensem, ceterosque Poloniae Episcopos : de ratione a clero servanda in praesenti Poloniae conditione",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-07-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Ex iis litteris",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 424
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/quinquagesimo-exeunte-anno-1921",
+    "title": "Quinquagesimo exeunte anno. Ad R. P. Patritium Murray, Congregationis a Sanctissimo Redemptore Moderatorem Generalem, anno exeunte quinquagesimo cum sanctus Alfonsus M. de Ligorio inter Ecclesiae Doctores adscriptus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-07-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quinquagesimo exeunte anno",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 426
+    }
+  },
+  {
     "id": "mag:benedictus-xv/ecclesiae-universae-1921",
     "title": "Ecclesiae universae. Dismembrato territorio ex archidioecesi Coloniensi, creatur dioecesis Eupensis et Malmediensis, ac aeque principaliter unitur dioecesi Leodiensi",
     "idStatus": "minted",
@@ -4008,6 +7289,72 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/quandoquidem-1921",
+    "title": "Quandoquidem. Ad R. P. Vincentium Bernadot, O. P., moderatorem commentarii periodici « La vie spirituelle » : eius studium dilaudat quo, duce Aquinate, solidam pietatem excitare contendit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-09-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quandoquidem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 528
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/cum-adlatum-sit-1921",
+    "title": "Cum adlatum sit. Ad R. P. Franciscum Ehiie, S. I., sexaginta in religione annos explentem: permulta de Ecclesia et bonis litteris promerita gratulatur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-09-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Cum adlatum sit",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 494
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/non-senza-1921",
+    "title": "Non senza. Ad Emum P. D. Vincentium S. R. E. card. Vannutelli, Sacri Collegii Decanum: de honoribus decretis memoriae summi musici Ioannis Petri Aloisii Praenestini",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-09-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Non senza",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 473
+    }
+  },
+  {
     "id": "mag:benedictus-xv/ad-christifidelium-bonum-1921",
     "title": "Ad christifidelium bonum",
     "idStatus": "minted",
@@ -4036,6 +7383,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/priusquam-1921",
+    "title": "Priusquam. Ad Emos PP. DD. Michaelem S. R. E. card. Faulhaber, Archiepiscopum Monacensem et Frisingensem, et Adolphum S. R. E. card. Bertram, Episcopum Wratislaviensem, ceterosque Bavariae Episcopos, communi epistolae respondens ex conventu annuo datae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-10-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Priusquam",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 529
+    }
+  },
+  {
     "id": "mag:benedictus-xv/constat-apprime-1921-10-20",
     "title": "Constat apprime. Ecclesia Nostrae Dominae a miraculis in civitate Mauriac, dioecesis Sancti Fiori, exstans, ad titulum et dignitatem basilicae minoris evehitur",
     "idStatus": "minted",
@@ -4055,6 +7424,72 @@
       "volume": 13,
       "year": 1921,
       "page": 493
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/novum-idemque-1921",
+    "title": "Novum idemque. Ad R. D. Iacobum Ogier, cubiculari m intimum S. S. supra numerum eumdemque Moderatorem Sodalitatis « Pro Pontifice et Ecclesia » : de petriana stipe grates persolvens, de piae Unionis incremento laetatur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-10-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-13-1921-ocr.pdf",
+      "shelf": "aas/1921",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Novum idemque",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 13,
+      "year": 1921,
+      "page": 495
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/con-particolare-soddisfazione-1921",
+    "title": "Con particolare soddisfazione. Ad virum principem Camillum Franciscum Massimo: de solemniis decretis sancto Philippo Nerio, tertio pleno saeculo ex quo in album sanctorum relatus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-11-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-14-1922-ocr.pdf",
+      "shelf": "aas/1922",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Con particolare soddisfazione",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 14,
+      "year": 1922,
+      "page": 152
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/maximus-ille-1921",
+    "title": "Maximus ille. Ad R. P. D. Ioannem Gamberoni, archiepiscopum Vercellensium : de sacro solemni ritu quo diademate ornabatür thaumaturga B. M. V. Imago in metropolitana aede ........",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-11-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-14-1922-ocr.pdf",
+      "shelf": "aas/1922",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Maximus ille",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 14,
+      "year": 1922,
+      "page": 38
     }
   },
   {

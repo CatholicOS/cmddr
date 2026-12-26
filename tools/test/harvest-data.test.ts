@@ -2422,10 +2422,13 @@ describe('the recovered-incipit shelf', () => {
     // with the AAS-only block: the two *Opera del Pane dei Poveri* motu proprio of 1 November
     // 2008 (AAS 101 (2009) 7 and 9) and the letter to the priests of the Church of
     // 16 June 2009 (569), which the index enters by its addressee, `Ad Presbyteros Ecclesiae
-    // Catholicae`. The formal shelves are untouched: 299 as before.
+    // Catholicae`. The ungated creator (#72, owner ruling 2026-12-26) adds 225: the provisional
+    // records among its 724, mostly the letters and messages the index enters by their addressee
+    // or occasion (tools/fixtures/acta/acta-born-ids.json pins each). The formal shelves are
+    // untouched: 299 as before.
     const formal = everything.filter((d) => !isMessagesShelf(d.source?.shelf ?? null) && !isActaShelf(d.source?.shelf));
     expect(formal.filter((d) => d.idStatus === 'provisional')).toHaveLength(299);
-    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3);
+    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225);
   });
 
   it('keeps the two Leo XIV 2025 letters provisional, which AAS confirms have no incipit', () => {
@@ -2603,9 +2606,12 @@ describe('the Messaggi shelves (messages spec)', () => {
     // Paul VI's 'Giornata Mondiale del Malato - 1975' is a Holy Year day, not the annual
     // World Day of the Sick of 1993 on; John XXIII's seven radio messages to the world are
     // filed on his urbi_et_orbi shelf but are messages, not blessings (SERIES_EXCLUSIONS).
-    // Each takes the provisional form, as every pont-messages item will.
-    const plain = everything.filter((d) => d.genre === 'message');
+    // Each takes the provisional form, as every pont-messages item will. The *Nuntii
+    // televisifici* the ungated creator makes from the AAS index (#72, owner ruling
+    // 2026-12-26) are messages of no series and of no shelf, counted apart: 85.
+    const plain = everything.filter((d) => d.genre === 'message' && !isActaShelf(d.source?.shelf));
     expect(plain).toHaveLength(538 - 11 + 7);
+    expect(everything.filter((d) => d.genre === 'message' && isActaShelf(d.source?.shelf))).toHaveLength(85);
     const excluded = plain.filter((d) => !d.series);
     expect(excluded.map((d) => d.id).sort()).toEqual([
       'mag:ioannes-xxiii/message-1960-12-22', 'mag:ioannes-xxiii/message-1961-09-10',
@@ -2987,9 +2993,11 @@ describe('the AAS reference (acta reference spec)', () => {
       else if (d.acta!.year === 1917 || d.acta!.year === 1983) expect(d.acta!.part, d.id).toBe('I');
       else expect(d.acta!.part, d.id).toBeUndefined();
     }
-    // AAS 9-I (1917): 6 matched and 28 created since the page recovery of phase 2b-iii-b (the era report §2); AAS 9-II: the one curated reference.
-    expect(everything.filter((d) => d.acta?.year === 1917)).toHaveLength(6 + 28 + 1);
-    expect(everything.filter((d) => d.acta?.year === 1983)).toHaveLength(35 + 19);
+    // AAS 9-I (1917): 6 matched and 28 created since the page recovery of phase 2b-iii-b (the era report §2), 53
+    // since the ungated creator of #72 (Benedict XV's letters); AAS 9-II: the one curated reference. AAS 75-I
+    // (1983): 35 matched and 19 created, 25 since #72 (the 1979-2014 report §2).
+    expect(everything.filter((d) => d.acta?.year === 1917)).toHaveLength(6 + 53 + 1);
+    expect(everything.filter((d) => d.acta?.year === 1983)).toHaveLength(35 + 25);
     // The examples the sample report names.
     const by = Object.fromEntries(cited.map((d) => [d.id, d.acta!]));
     expect(by['mag:pius-xi/quadragesimo-anno-1931']).toEqual({ series: 'AAS', volume: 23, year: 1931, page: 177 });
@@ -3292,23 +3300,30 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // at 191 and 493, *Romanorum Pontificum* at 302, each settled by its formula among two
     // or three hits of the incipit); the two *Communis vestra* of AAS 7 (1915), both given
     // p. 569 before, are `claimants` now and were never created (Benedict XV's letters).
+    // The ungated creator (#72, owner ruling 2026-12-26: the 724 new records as measured,
+    // tools/aas-ungated-report.ts) adds the *Epistulae*, *Litterae Decretales*, *sub plumbo*
+    // letters, *Epistulae Apostolicae*, *Litterae pastorales* and *Nuntii televisifici* the
+    // shelf gate held: 1966-1972 and 1979-2002 gain years of their own, Benedict XV's volumes
+    // most of all (1914-1921), and every year from 2003 rises.
     const bySource = new Map<string, number>();
     for (const d of born) bySource.set(sourceOf(d), (bySource.get(sourceOf(d)) ?? 0) + 1);
     expect(Object.fromEntries([...bySource].sort())).toEqual({
-      '1909': 2, '1910': 26, '1911': 59, '1912': 40, '1913': 30, '1914': 3, '1915': 5, '1916': 5, '1917-I': 28,
-      '1918': 14, '1919': 7, '1920': 13, '1921': 35, '1922': 37, '1923': 57, '1924': 54, '1925': 45,
-      '1926': 60, '1927': 94, '1928': 49, '1929': 20, '1930': 61, '1931': 59,
-      '1932': 83, '1933': 61, '1934': 39, '1935': 80, '1936': 67, '1937': 56, '1938': 69, '1939': 49, '1940': 57, '1941': 28, '1942': 35,
+      '1909': 2, '1910': 26, '1911': 59, '1912': 42, '1913': 30, '1914': 11, '1915': 29, '1916': 15, '1917-I': 53,
+      '1918': 47, '1919': 35, '1920': 21, '1921': 52, '1922': 39, '1923': 58, '1924': 54, '1925': 45,
+      '1926': 60, '1927': 94, '1928': 49, '1929': 20, '1930': 61, '1931': 60,
+      '1932': 83, '1933': 61, '1934': 39, '1935': 80, '1936': 67, '1937': 57, '1938': 69, '1939': 49, '1940': 57, '1941': 28, '1942': 35,
       '1943': 17, '1944': 23, '1945': 38, '1946': 26, '1947': 49, '1948': 55, '1949': 75, '1950': 79, '1951': 94, '1952': 119, '1953': 86,
-      '1954': 77, '1955': 95, '1956': 90, '1957': 80,
+      '1954': 77, '1955': 95, '1956': 91, '1957': 80,
       '1958': 36,
-      '1959': 37, '1960': 29, '1961': 56, '1962': 79, '1963': 108, '1964': 42, '1965': 24, '1966': 12, '1971': 13,
-      '1973': 58, '1974': 45, '1975': 41, '1976': 53, '1977': 52,
-      '1978': 28,
-      '1982': 1, '1983-I': 19, '1984': 3, '1986': 1, '1987': 2, '1989': 9, '1994': 1, '1997': 4, '2000': 2, '2002': 1,
-      '2003': 1, '2004': 2, '2005': 4, '2006': 18, '2007': 10, '2008': 20, '2009': 24,
-      '2010': 16, '2011': 2, '2012': 13, '2013': 25, '2014': 8,
-      '2015': 7, '2016': 15, '2017': 30, '2018': 31, '2019': 73, '2020': 23, '2021': 19, '2022': 18, '2023': 32, '2024': 17,
+      '1959': 61, '1960': 53, '1961': 74, '1962': 97, '1963': 129, '1964': 56, '1965': 44, '1966': 24, '1967': 14, '1968': 20,
+      '1969': 8, '1970': 4, '1971': 24, '1972': 8,
+      '1973': 79, '1974': 58, '1975': 61, '1976': 72, '1977': 64,
+      '1978': 31,
+      '1979': 14, '1980': 5, '1981': 4, '1982': 14, '1983-I': 25, '1984': 10, '1985': 5, '1986': 4, '1987': 4, '1988': 7, '1989': 12,
+      '1990': 5, '1991': 3, '1992': 3, '1993': 2, '1994': 3, '1995': 2, '1997': 4, '1998': 1, '2000': 2, '2001': 1, '2002': 1,
+      '2003': 1, '2004': 3, '2005': 10, '2006': 21, '2007': 17, '2008': 26, '2009': 28,
+      '2010': 21, '2011': 4, '2012': 15, '2013': 29, '2014': 16,
+      '2015': 12, '2016': 27, '2017': 40, '2018': 37, '2019': 87, '2020': 37, '2021': 47, '2022': 29, '2023': 42, '2024': 30,
     });
     // Phase 2b' (spec §11) adds 79 from the seven index PDFs of 2003-2009, few while John
     // Paul II's shelves hold what the index prints and many once Benedict XVI's thin out
@@ -3322,7 +3337,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // wrote none of the five -- and three the option closes for the first time (*Deus
     // laudandus* 2006, *Pascite, qui est in vobis* 2007, *Humiliter in Christo* 2008).
     // The sample's 136 are 1931, 1958, 1978 and 2012's; 1909 and 1917-I count with their era (phase 2b-iii-b) since the recovery.
-    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79);
+    // The ungated creator (#72) adds 724 across the eras.
+    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724);
     const byClass = new Map<string, number>();
     for (const d of born) byClass.set(cls(d), (byClass.get(cls(d)) ?? 0) + 1);
     expect(Object.fromEntries([...byClass].sort())).toEqual({
@@ -3348,7 +3364,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       // 6 constitutions, 4 decretals and 2 motu proprio; no exhortation, no encyclical and no
       // letter, the two popes' *Epistulae* being on no harvested shelf. All seven the
       // `fullLine: 40` of the sources adds are apostolic letters.
-      'apostolic-exhortation': 3, 'apostolic-letter': 1548, 'apostolic-letter+motu-proprio': 47, letter: 732, 'papal-bull': 98, 'papal-bull+apostolic-constitution': 1166,
+      // The ungated creator (#72) adds 585 letters (584 *Epistulae*, 1 *Litterae pastorales*), 85 messages
+      // (*Nuntii televisifici*), 19 apostolic letters (*Epistulae Apostolicae*) and 35 papal bulls (32
+      // decretals, 3 *sub plumbo* letters): the ungated report's 724.
+      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3369,14 +3388,22 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     const byIssuer = new Map<string, number>();
     for (const d of born) byIssuer.set(d.issuerId, (byIssuer.get(d.issuerId) ?? 0) + 1);
     // Phase 2b' (spec §11) adds Benedict XVI's 65 and John Paul II's 14 from the index PDFs
-    // of 2003-2009; no other pope moves.
+    // of 2003-2009; no other pope moves. The ungated creator (#72) adds the ungated report's
+    // per-pope new records: Pius X 2, Benedict XV 155, Pius XI 3, Pius XII 1, John XXIII 98,
+    // Paul VI 206, John Paul II 91, Benedict XVI 34, Francis 134.
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 112, 'rp:benedictus-xvi': 134, 'rp:franciscus-i': 260, 'rp:ioannes-paulus-ii': 57, 'rp:ioannes-xxiii': 294, 'rp:paulus-vi': 349, 'rp:pius-x': 159, 'rp:pius-xi': 1000, 'rp:pius-xii': 1229,
+      'rp:benedictus-xv': 267, 'rp:benedictus-xvi': 168, 'rp:franciscus-i': 394, 'rp:ioannes-paulus-ii': 148, 'rp:ioannes-xxiii': 392, 'rp:paulus-vi': 555, 'rp:pius-x': 161, 'rp:pius-xi': 1003, 'rp:pius-xii': 1230,
     });
     expect(born.every((d) => d.issuerId in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.issuerId]!)).toBe(true);
-    // The *Epistulae* are created only where the letters shelf is harvested (Pius X, Pius XI,
-    // Pius XII from phase 2b-iii-b); none for John Paul II or Benedict XVI.
-    expect(born.filter((d) => d.genre === 'letter').map((d) => d.issuerId).every((i) => ['rp:pius-x', 'rp:pius-xi', 'rp:pius-xii'].includes(i))).toBe(true);
+    // The *Epistulae* were created only where the letters shelf is harvested (Pius X, Pius XI,
+    // Pius XII from phase 2b-iii-b) until the shelf gate fell (#72): now for every pope of the
+    // AAS, as the ungated report measured (Benedict XVI's eleven count his *Litterae pastorales*).
+    const letters = new Map<string, number>();
+    for (const d of born.filter((x) => x.genre === 'letter')) letters.set(d.issuerId, (letters.get(d.issuerId) ?? 0) + 1);
+    expect(Object.fromEntries([...letters].sort())).toEqual({
+      'rp:benedictus-xv': 155, 'rp:benedictus-xvi': 11, 'rp:franciscus-i': 60, 'rp:ioannes-paulus-ii': 70, 'rp:ioannes-xxiii': 90,
+      'rp:paulus-vi': 199, 'rp:pius-x': 95, 'rp:pius-xi': 305, 'rp:pius-xii': 332,
+    });
   });
 
   it('carries the record shape of spec §4 and nothing the index does not evidence', () => {
@@ -3424,7 +3451,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // del Pane dei Poveri* motu proprio of 1 November 2008 (AAS 101 (2009) 7 and 9), entered
     // in Italian with no incipit, and the letter to the priests of 16 June 2009 (569),
     // entered by its addressee (`Ad Presbyteros Ecclesiae Catholicae`).
-    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3);
+    // The ungated creator (#72) adds 225, the letters and messages the index enters by their
+    // addressee or occasion among them (136 letters, 81 messages, 7 apostolic letters, 1 bull).
+    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225);
   });
 
   it('creates the examples the sample report names (acta volumes spec §5)', () => {
@@ -3502,8 +3531,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     const era = born.filter((d) => d.acta!.year >= 1932 && d.acta!.year <= 1957);
     // 1,633 on PR #34; +3 since phase 2b-ii-b's ditto and page rules read four lost entries and hold one; -9 since phase
     // 2b-ii-c's OCR-damage rule holds ten incipits the OCR split or set in capitals (`Y ir entern Sanctorum`, `H orti
-    // conclusi`, `EX antiqua`, `DE AYSÉN. In amplitudinem` …) and its guillemet rule creates *Altissimus creavit* (1956).
-    expect(era).toHaveLength(1627);
+    // conclusi`, `EX antiqua`, `DE AYSÉN. In amplitudinem` …) and its guillemet rule creates *Altissimus creavit* (1956);
+    // +2 since the ungated creator (#72) creates the *Epistulae Apostolicae* (*Missionalium rerum*, AAS 29 (1937) 413;
+    // *Novimus vos*, AAS 48 (1956) 260).
+    expect(era).toHaveLength(1629);
     expect(by1957(born, 'mag:pius-xi/h-orti-conclusi-1933')).toBeUndefined();
     expect(by1957(born, 'mag:pius-xii/ex-antiqua-1951')).toBeUndefined();
     expect(by1957(born, 'mag:pius-xii/altissimus-creavit-1954')).toMatchObject({ date: '1954-11-11', acta: { volume: 48, year: 1956, page: 205 } });
@@ -3563,8 +3594,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
   it('joins and creates from the volumes of 1959-1977 as the era report says (acta volumes spec §9, phase 2b-ii-b)', () => {
     const era = born.filter((d) => d.acta!.year >= 1959 && d.acta!.year <= 1977);
     // 655 on PR #35; -6 since phase 2b-ii-c's OCR-damage rule holds the incipits the OCR set in capitals or fused with
-    // the see (`QUO gravius`, `EX quo Dei`, `URBIS Augescentibus in dies`, `PEREIRENSIS DE EÇA. Quoniam apprime` …).
-    expect(era).toHaveLength(649);
+    // the see (`QUO gravius`, `EX quo Dei`, `URBIS Augescentibus in dies`, `PEREIRENSIS DE EÇA. Quoniam apprime` …);
+    // +301 since the ungated creator (#72) creates the two popes' *Epistulae* and *Litterae Decretales* (the era report §8).
+    expect(era).toHaveLength(950);
     expect(era.find((d) => d.id === 'mag:paulus-vi/quo-gravius-1975')).toBeUndefined();
     // Every AAS-born record of the era cites the whole-volume PDF of its volume, whose
     // number the year implies, and belongs to Pius XII (his last acts, AAS 51-52), John XXIII or Paul VI.
@@ -3577,9 +3609,11 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(['rp:pius-xii', 'rp:ioannes-xxiii', 'rp:paulus-vi'].includes(d.issuerId), d.id).toBe(true);
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
     }
-    // The *Epistulae* and *Litterae Decretales* are held for John XXIII and Paul VI, whose letters and bulls
-    // shelves are not harvested (pontiffs.ts): no letter and no plain bull of theirs is minted.
-    expect(era.filter((d) => d.genre === 'letter' || (d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution')))).toEqual([]);
+    // The *Epistulae* and *Litterae Decretales* were held for John XXIII and Paul VI, whose letters and bulls
+    // shelves are not harvested (pontiffs.ts), until the shelf gate fell (#72): the era report §8's 286 letters
+    // and 15 decretals of theirs are created now, the rest held by the guard and the rules.
+    expect(era.filter((d) => d.genre === 'letter')).toHaveLength(286);
+    expect(era.filter((d) => d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toHaveLength(15);
     const by = Object.fromEntries(everything.map((d) => [d.id, d]));
     // Pius XII's last constitutions, at the head of AAS 51 under `19Ö8 Apr. 19`: the year supplied by curated
     // rows quoting each act (curation.ts); *Begnum Dei* (the OCR's) held by a curated row, `G-UYANAE` as damaged.
@@ -3597,9 +3631,12 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     expect(by['mag:paulus-vi/omnia-et-in-omnibus-1976']).toMatchObject({ acta: { volume: 69, year: 1977, page: 252 } });
     // … and the page the OCR misdrew onto another act's (Sagar's onto Jagdalpur's, AAS 69 (1977) 245): both held.
     expect(born.filter((d) => d.acta!.year === 1977 && d.acta!.page === 245)).toEqual([]);
-    // The shelves of Paul VI stop at 1972: the constitutions and letters of 1973-1977 are created from the Acta.
-    expect(era.filter((d) => d.issuerId === 'rp:paulus-vi' && d.acta!.year >= 1973)).toHaveLength(249);
-    expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970)).toEqual([]);
+    // The shelves of Paul VI stop at 1972: the constitutions and letters of 1973-1977 are created from the Acta
+    // (249; 334 since the ungated creator of #72 adds his *Epistulae* and decretals). Of 1967-1970 nothing is created
+    // but his *Epistulae* (46), which no shelf of his carries.
+    expect(era.filter((d) => d.issuerId === 'rp:paulus-vi' && d.acta!.year >= 1973)).toHaveLength(334);
+    expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970 && d.genre !== 'letter')).toEqual([]);
+    expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970)).toHaveLength(46);
     // Three constitutions *Qui divino* of 1977 (Ujjain, Chiquinquirá, Trnava): every id takes the full-date form
     // (invariant 11), and the sample's `mag:paulus-vi/qui-divino-1977` (AAS 70 (1978) 275) is re-minted with it.
     expect(by['mag:paulus-vi/qui-divino-1977']).toBeUndefined();
@@ -3614,7 +3651,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
   it('joins and creates from the volumes of 1979-2002 and the index PDFs of 2010-2014 as the era report says (acta volumes spec §9, phase 2b-ii-c)', () => {
     const inEra = (d: DocumentRecord) => (d.acta!.year >= 1979 && d.acta!.year <= 2002) || [2010, 2011, 2013, 2014].includes(d.acta!.year);
     const era = born.filter(inEra);
-    expect(era).toHaveLength(94);
+    // 94; +107 since the ungated creator (#72) creates the *Epistulae*, the decretals and the *Nuntii televisifici*
+    // (the era report §8).
+    expect(era).toHaveLength(201);
     // Every AAS-born record of a volume cites the whole-volume PDF (1983's part I by the name the index page gives
     // it), every one of an index PDF cites null; every 1983 reference carries part I; the popes are John Paul II and
     // Benedict XVI (Francis's 2013-2014 entries are matched or held).
@@ -3631,14 +3670,17 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
         expect(d.source!.url, d.id).toBeNull();
         expect(d.acta!.part, d.id).toBeUndefined();
       }
-      expect(['rp:ioannes-paulus-ii', 'rp:benedictus-xvi'].includes(d.issuerId), d.id).toBe(true);
+      // Francis since #72: two letters and nine *Nuntii televisifici* of the 2013 and 2014 indexes.
+      expect(['rp:ioannes-paulus-ii', 'rp:benedictus-xvi', 'rp:franciscus-i'].includes(d.issuerId), d.id).toBe(true);
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
     }
+    expect(era.filter((d) => d.issuerId === 'rp:franciscus-i').map((d) => d.genre).sort()).toEqual([...Array(2).fill('letter'), ...Array(9).fill('message')]);
     for (const d of everything.filter((d) => d.acta?.year === 1983)) expect(d.acta!.part, d.id).toBe('I');
-    // The *Epistulae* are held for both popes (no letters shelf), Benedict XVI's decretals too (no bulls shelf); John Paul
+    // The *Epistulae* were held for both popes (no letters shelf), Benedict XVI's decretals too (no bulls shelf), until
+    // the shelf gate fell (#72): 70 letters (the era report §8) and 7 of his decretals are created now. John Paul
     // II's decretals are created where the guard does not hold them (vatican.va files most on apost_letters, #30).
-    expect(era.filter((d) => d.genre === 'letter')).toEqual([]);
-    expect(era.filter((d) => d.issuerId === 'rp:benedictus-xvi' && d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toEqual([]);
+    expect(era.filter((d) => d.genre === 'letter')).toHaveLength(70);
+    expect(era.filter((d) => d.issuerId === 'rp:benedictus-xvi' && d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toHaveLength(7);
     expect(era.filter((d) => d.issuerId === 'rp:ioannes-paulus-ii' && d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toHaveLength(6);
     const by = Object.fromEntries(everything.map((d) => [d.id, d]));
     // John Paul II's constitutions of 1982-1983 (AAS 75, part I) and 1989, minted from the incipit beside the toponym.
@@ -3745,7 +3787,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     const era = born.filter((d) => d.acta!.year >= 2003 && d.acta!.year <= 2009);
     // 79 created: 1, 2, 4, 18, 10, 20, 24 -- few while John Paul II's shelves hold what the
     // index prints, many once Benedict XVI's thin out, with 2007 falling back on a short index.
-    expect(era).toHaveLength(79);
+    // 106 since the ungated creator (#72): 1, 3, 10, 21, 17, 26, 28 (the era report §2).
+    expect(era).toHaveLength(106);
     for (const d of era) {
       expect(d.acta!.volume, d.id).toBe(d.acta!.year - 1908);
       expect(d.acta!.part, d.id).toBeUndefined();
@@ -3755,14 +3798,17 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(d.source!.url, d.id).toBeNull();
       expect(['rp:ioannes-paulus-ii', 'rp:benedictus-xvi'], d.id).toContain(d.issuerId);
     }
-    // Neither pope's *Epistulae* shelf is harvested, so no letter is created from these seven.
-    expect(era.filter((d) => d.genre === 'letter')).toEqual([]);
+    // Neither pope's *Epistulae* shelf is harvested, which gates nothing since #72: 13 letters are created from
+    // these seven (the era report §8), the Coimbra letter of 14 February 2005 among them.
+    expect(era.filter((d) => d.genre === 'letter')).toHaveLength(13);
+    expect(era.find((d) => d.acta!.volume === 97 && d.acta!.page === 313)?.genre).toBe('letter');
     expect(era.filter((d) => d.genre === 'encyclical')).toEqual([]);
     const refs = everything.filter((d) => d.acta && d.acta.year >= 2003 && d.acta.year <= 2009);
-    // 266 = 187 matched + 79 created (186 until #44's curated correction matched *Pastores gregis*). The `fullLine: 40` the seven sources carry adds 12 of
+    // 266 = 187 matched + 79 created (186 until #44's curated correction matched *Pastores gregis*); 293 = 187 + 106 since the
+    // ungated creator (#72). The `fullLine: 40` the seven sources carry adds 12 of
     // them (5 matched, 7 created), the narrow column setting their page after one space on a
     // continuation line the whole-line reading would not close (join.ts).
-    expect(refs).toHaveLength(266);
+    expect(refs).toHaveLength(293);
     // Spot checks read in the fixtures: the encyclicals cite their pages, each verified against
     // the line the index prints -- `2003 Apr. 17 « Ecclesia de Eucharistia » … 433` (2003 fixture
     // l. 128-131), `2005 Dec. 25Deus Caritas est … 217` (2006, l. 132-134), `2007 Nov. 30 « Spe
@@ -3784,8 +3830,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
   it('joins and creates from the volumes of 1909-1925 with their recovered pages as the era report says (acta volumes spec §10, phase 2b-iii-b)', () => {
     const era = born.filter((d) => d.acta!.year >= 1909 && d.acta!.year <= 1925);
     // 458 on PR #41; +2 with ACTA_PAGE_CORRECTIONS (2026-09-21): *Ex Apostolico officio* at its page 516 and *Inter
-    // praecipuas* at 289, no longer held for the OCR's `289` on both.
-    expect(era).toHaveLength(460);
+    // praecipuas* at 289, no longer held for the OCR's `289` on both. 618 since the ungated creator (#72): Benedict XV's
+    // 155 *Epistulae*, two *sub plumbo* letters of Pius X and one *Epistula Apostolica* (the era report §8).
+    expect(era).toHaveLength(618);
     // Every AAS-born record of the era cites the whole-volume PDF of its volume (part I for 1917, whose part II is the Code)
     // and is Pius X's, Benedict XV's or Pius XI's; Pius X's and Pius XI's letters shelves are harvested, Benedict XV's is not.
     for (const d of era) {
@@ -3796,7 +3843,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(['rp:pius-x', 'rp:benedictus-xv', 'rp:pius-xi'].includes(d.issuerId), d.id).toBe(true);
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
     }
-    expect(era.filter((d) => d.genre === 'letter').map((d) => d.issuerId)).not.toContain('rp:benedictus-xv');
+    // Benedict XV's letters shelf is not harvested, which gates nothing since #72: his 155 *Epistulae* (the era report §8).
+    expect(era.filter((d) => d.genre === 'letter' && d.issuerId === 'rp:benedictus-xv')).toHaveLength(155);
     const by = Object.fromEntries(everything.map((d) => [d.id, d]));
     // Three pages recovered from the body of AAS 13 (1921), one by each rule (the era report §1b; the sidecar
     // aas-13-1921.pages.json quotes the body line each rests on): *Christi Domini* (10 December 1920) by the only hit in

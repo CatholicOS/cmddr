@@ -735,4 +735,4 @@ By genre: apostolic-letter 19, letter 3.
 
 ## 7. Corpus
 
-Documents: 8736; with an ASS reference: 467 (300 shelf records, the rest ASS-born; 64 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 297.
+Documents: 9460; with an ASS reference: 467 (300 shelf records, the rest ASS-born; 64 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 297.

@@ -167,6 +167,27 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1978-11-27",
+    "title": "Ad Carolum Parteli, Archiepiscopum Montisvidei, saeculo exacto a constituta iis in regionibus eccl. Hierarchia",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1978-11-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 20
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-day-of-migrants-and-refugees-1978",
     "title": "Giornata Mondiale delle Migrazioni, 1978",
     "idStatus": "minted",
@@ -187,6 +208,27 @@
       "year": 1978
     },
     "sourceGenreLabel": "messages/migration"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1978-12-04",
+    "title": "Villelmo G. Wheeler, Episcopo dioecesis Loidensis, saeculo exacto ab eadem condita",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1978-12-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 22
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/tandagensis-1978",
@@ -324,6 +366,28 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/cardinali-roberto-lac-1979",
+    "title": "Cardinali Roberto lac. Knox, de Conventu Eucharistico Internationali in Galliae urbe Lapurdo habendo, anno 1981",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-01-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Cardinali Roberto lac",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 335
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-day-of-prayer-for-vocations-1979",
     "title": "XVI Giornata Mondiale per le Vocazioni, 1979",
     "idStatus": "minted",
@@ -421,6 +485,28 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/eidem-s-r-e-1979",
+    "title": "Eidem S.R.E. Cardinali, nominato Misso Extraordinario in Uganda",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-01-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Eidem S.R.E",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 337
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/cuautitlanensis-1979",
     "title": "Cuautitlanensis",
     "idStatus": "minted",
@@ -504,6 +590,27 @@
       "year": 1979
     },
     "sourceGenreLabel": "messages/lent"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1979-03-02",
+    "title": "Francisco Card. Tomásek, Archiepiscopo Pragensi, CCL elapsis annis a canonizatione S. Ioannis Nepomuceni",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-03-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 651
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/sophiae-et-philippopolis-1979",
@@ -596,6 +703,69 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1979-03-19",
+    "title": "Cardinali Iosepho Slipyj, exacto millennio ab invecta fide christiana in regionem « Rus ».",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-03-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 522
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1979-03-23",
+    "title": "Ad sacros Praesules Americae Latinae, peculiari edito documento post expletum in urbe Puebla III coetum generalem",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-03-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 527
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1979-03-25",
+    "title": "Ad Terentium Card. Cooke, Archiepiscopum Neoeboracensem, primo exacto saeculo a constituto templo cathedrali",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-03-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 655
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/tromsoeana-1979",
     "title": "Tromsoeana",
     "idStatus": "minted",
@@ -675,6 +845,27 @@
       "volume": 71,
       "year": 1979,
       "page": 560
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1979-04-07",
+    "title": "Ad Georgium P. Dwyer, Archiepiscopum Birminghamiensem, saeculo expleto a collata Ioanni H. Newman cardinalicia dignitate",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-04-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 656
     }
   },
   {
@@ -786,6 +977,27 @@
       "volume": 71,
       "year": 1979,
       "page": 917
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1979-04-25",
+    "title": "Francisco G. Broocks, Episcopo Dromorensi, post CL exactos annos a constituto in urbe « Newry » templo cathedrali",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-04-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 658
     }
   },
   {
@@ -1517,6 +1729,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1979-08-22",
+    "title": "Francisco Card. Seper, xi expleto saeculo ab epistularum commercio inter Ioannem Pp. VIII et Branimirum, Croatorum ducem",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-08-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 1400
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/pergratum-nobis-1979",
     "title": "Pergratum Nobis",
     "idStatus": "minted",
@@ -1623,6 +1856,48 @@
       "year": 1979
     },
     "sourceGenreLabel": "messages/literacy"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1979-09-08",
+    "title": "Hermanno Card. Volk, Episcopo Moguntino, VIII exacto saeculo ab obitu S. Hildegardis",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-09-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 1402
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1979-09-12",
+    "title": "Iosepho M. Card. Bueno y Monreal, nominato Legato pontificio ad praesidendum XV Conventui Mariano Internationali",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-09-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 1404
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/affatim-constat-1979",
@@ -2078,6 +2353,27 @@
       "volume": 71,
       "year": 1979,
       "page": 1374
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1979-11-14",
+    "title": "Agnello Card. Rossi, nominato Misso Extraordinario ad praesidendum Conventui Internationali Missionario, in urbe Manila",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-11-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 1517
     }
   },
   {
@@ -2540,6 +2836,28 @@
       "year": 1980
     },
     "sourceGenreLabel": "messages/lent"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/ad-universos-ecclesiae-episcopos-1980",
+    "title": "Ad universos Ecclesiae Episcopos. de SS. Eucharistiae Mysterio et Cultu",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-02-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ad universos Ecclesiae Episcopos",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 113
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/world-day-of-prayer-for-vocations-1980",
@@ -3182,6 +3500,71 @@
     "sourceGenreLabel": "messages/communications"
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1980-05-13",
+    "title": "Praeposito generali Instituti Fratrum Scholarum Christianarum, tertio ineunte saeculo a Societatis constitutione",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 612
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/reverendissimis-germaniae-occidentalis-episcopis-1980",
+    "title": "Reverendissimis Germaniae Occidentalis Episcopis. de divino deposito fideliter custodiendo et infallibiliter declarando a Dei Filio Ecclesiae concredito",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Reverendissimis Germaniae Occidentalis Episcopis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 385
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/r-p-d-1980",
+    "title": "R.P.D. Ioanni Pasztor, Episcopo Nitriensi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "R.P.D",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 223
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-mission-day-1980",
     "title": "Giornata Missionaria Mondiale 1980",
     "idStatus": "minted",
@@ -3702,6 +4085,48 @@
       "volume": 72,
       "year": 1980,
       "page": 806
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1980-08-07",
+    "title": "Dilecto filio Michaeli Tucci, Praeposito Generali Ordinis Clericorum Regularium vulgo Theatinorum",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-08-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 813
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/apostolic-letter-1980-08-15",
+    "title": "Ad Episcopos, Sacerdotes et Christifideles totius Ecclesiae Catholicae : supplicationes pro VI Synodo Episcoporum indicuntur",
+    "idStatus": "provisional",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-08-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 791
     }
   },
   {
@@ -4915,6 +5340,27 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1981-03-25",
+    "title": "Ad universos Ecclesiae Episcopos volvente anno MDC a Concilio Constantinopolitano primo necnon MDL a Concilio Ephesino",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-03-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 513
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/ss-vincentii-et-anastasii-ad-aquas-salvias-1981",
     "title": "SS. Vincentii et Anastasii ad Aquas Salvias",
     "idStatus": "minted",
@@ -5157,6 +5603,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1981-05-12",
+    "title": "R.D. Praeposito Generali Congregationis Missionis IV expleto saeculo ab ortu S. Vincentii de Paul, presbyteri",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 654
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/gratum-fuit-1981",
     "title": "Gratum fuit",
     "idStatus": "minted",
@@ -5285,6 +5752,27 @@
       "volume": 73,
       "year": 1981,
       "page": 544
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1981-07-02",
+    "title": "R. P. Moderatori generali, primo expleto saeculo a condita Societate Divini Salvatoris",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-07-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 199
     }
   },
   {
@@ -5458,6 +5946,27 @@
       "volume": 73,
       "year": 1981,
       "page": 650
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1981-08-20",
+    "title": "Reverendissimo Episcopo Fuldensi volvente anno DCCL ab obitu S. Elisabeth Hungariae",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-08-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 658
     }
   },
   {
@@ -6247,6 +6756,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1982-01-06",
+    "title": "Ad Episcopos totius orbis catholici: de precibus ad Deum pro Ecclesia in Sinis fundendis",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-01-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 390
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/foederatae-civitates-americae-septemptrionalis-1982",
     "title": "Foederatae Civitates Americae Septemptrionalis",
     "idStatus": "minted",
@@ -6435,6 +6965,27 @@
       "volume": 74,
       "year": 1982,
       "page": 760
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1982-02-10",
+    "title": "Reverendissimo Episcopo Nur sino, sexto expleto saeculo ab ortu S. Ritae a Cassia",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-02-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 548
     }
   },
   {
@@ -7079,6 +7630,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1982-04-19",
+    "title": "Reverendissimo Ordinario Ratisbonensi, CL anno expleto ab obitu Michaelis Sailer, episcopi",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-04-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 827
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/quod-urbes-1982",
     "title": "Quod urbes",
     "idStatus": "minted",
@@ -7101,6 +7673,27 @@
       "volume": 74,
       "year": 1982,
       "page": 766
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1982-04-27",
+    "title": "Quibusdam praesulibus in finibus antiqui Norici, decimo quinto expleto saeculo ab obitu Sancti Severini, eiusdem regionis apostoli",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-04-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 829
     }
   },
   {
@@ -7332,6 +7925,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1982-05-25",
+    "title": "Christifidelibus Argentinae missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-05-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 833
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-mission-day-1982",
     "title": "Giornata Missionaria Mondiale 1982",
     "idStatus": "minted",
@@ -7359,6 +7973,48 @@
       "volume": 74,
       "year": 1982,
       "page": 866
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1982-05-31",
+    "title": "Sanctimonialibus Carmelitis Discalceatis, IV expleto saeculo ab obitu Sanctae Theresiae a Iesu",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-05-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 836
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1982-06-06",
+    "title": "Christifideles totius Austriae ad conventum «Katholikentag» praeparandum excitantur",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-06-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 865
     }
   },
   {
@@ -7473,6 +8129,27 @@
       "volume": 74,
       "year": 1982,
       "page": 973
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1982-06-12",
+    "title": "Christifidelibus Chiliae missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 991
     }
   },
   {
@@ -7597,6 +8274,48 @@
       "volume": 74,
       "year": 1982,
       "page": 985
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1982-06-29",
+    "title": "Reverendissimis Nicaraguae episcopis missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-06-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 1108
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1982-07-01",
+    "title": "Reverendissimo Moderatori Generali C anno expleto ab Ordinis Basiliani S. Iosaphat restitutione missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-07-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 1114
     }
   },
   {
@@ -7771,6 +8490,27 @@
     },
     "incipit": "Constat Christifideles (Sanctus Franciscus Assisiensis)",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1982-08-06",
+    "title": "Reverendissimis Salvatoriae episcopis missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-08-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 1116
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/tredecim-anni-1982",
@@ -8020,6 +8760,29 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/reverendissimo-episcopo-maceraten-1982",
+    "title": "Reverendissimo Episcopo Maceraten. et Tolentin., quarto expleto saeculo a petita terra Sinensium a Matthaeo Ricci, S.I., missa",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-09-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Reverendissimo Episcopo Maceraten",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 26
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/inter-sacras-duesseldorf-gerresheim-1982",
     "title": "Inter sacras («Duesseldorf-Gerresheim»)",
     "idStatus": "minted",
@@ -8142,6 +8905,27 @@
       "year": 1982
     },
     "sourceGenreLabel": "messages/tourism"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1982-09-29",
+    "title": "Reverendissimis Melitensibus episcopis missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-09-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 1224
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/omnis-qui-confitebitur-1982",
@@ -8364,6 +9148,29 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/christifidelibus-hispaniae-missus-1982",
+    "title": "Christifidelibus Hispaniae missus. quarto exeunte saeculo ab obitu Sanctae Teresiae a Iesu",
+    "idStatus": "minted",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-10-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Christifidelibus Hispaniae missus",
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 77
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-food-day-1982",
     "title": "II Giornata Mondiale dell'Alimentazione, 1982",
     "idStatus": "minted",
@@ -8535,6 +9342,28 @@
       "year": 1983,
       "part": "I",
       "page": 357
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/apostolica-sedes-1982",
+    "title": "Apostolica sedes. Em.mo P. D. Status Secretario, de laboris significatione qui Ap. Sedi praebetur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-11-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Apostolica sedes",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 823
     }
   },
   {
@@ -9488,6 +10317,50 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1983-03-27",
+    "title": "Ad universos ecclesiae sacerdotes adveniente feria V in Cena Domini anno MCMLXXXIII",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 413
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1983-04-02",
+    "title": "Reverendissimo Episcopo Veronensi, x expleto saeculo a consecratione episcopali Sancti Adalbert!, missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-04-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 547
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/urbi-et-orbi-easter-1983",
     "title": "\"Urbi et Orbi\", Pasqua 1983",
     "idStatus": "minted",
@@ -9597,6 +10470,28 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1983-04-16",
+    "title": "Reverendissimo Episcopo Leiriensi missa, occasione oblata annuae peregrinationis ad templum sanctuarium Fatimense",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-04-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 613
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/quanta-religione-1983",
     "title": "Quanta religione",
     "idStatus": "minted",
@@ -9697,6 +10592,28 @@
       "year": 1983,
       "part": "I",
       "page": 807
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1983-05-09",
+    "title": "Reverendissimo Episcopo S. Iacobi Capitis Viridis, rv exeunte cum dimidio saeculo a dioecesi condita, missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 681
     }
   },
   {
@@ -10087,6 +11004,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1983-08-26",
+    "title": "Reverendissimis archiepiscopo Melitensi et episcopo Gaudisiensi missa, occasione oblata IV conventus mariologici et XVI mariani conventus",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-08-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 86
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-literacy-day-1983",
     "title": "Giornata Mondiale dell'Alfabetizzazione 1983",
     "idStatus": "minted",
@@ -10193,6 +11131,27 @@
       "year": 1983,
       "part": "I",
       "page": 1021
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1983-09-30",
+    "title": "Reverendissimo archiepiscopo Ravennatensi missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-09-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 267
     }
   },
   {
@@ -10394,6 +11353,27 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1983-10-31",
+    "title": "E.mo P. D. Ioanni Willebrands, V expleto saeculo ab ortu Martini Luther, missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-10-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 716
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/coloratensium-fontium-1983",
     "title": "Coloratensium Fontium",
     "idStatus": "minted",
@@ -10504,6 +11484,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1983-11-24",
+    "title": "Em.mo P. D. Opilio Cardinali Rossi S. R. E. Protodiacono, Pontificii Consilii pro Laicis Praesidi",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-11-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 270
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/crotona-urbem-1983",
     "title": "Crotona urbem",
     "idStatus": "minted",
@@ -10526,6 +11527,27 @@
       "volume": 76,
       "year": 1984,
       "page": 261
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1983-12-02",
+    "title": "Rev.mis episcopis ritus byzantini in Civitatibus Foederatis Americae Septemtrionalis degentibus",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-12-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 274
     }
   },
   {
@@ -10832,6 +11854,28 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/reverendissimo-vincentio-truijen-o-s-b-abbati-claravallensi-1984",
+    "title": "Reverendissimo Vincentio Truijen O. S. B. Abbati Claravallensi. de Pontificia Commissione Vulgatae editioni recognoscendae atque' emendandae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-01-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Reverendissimo Vincentio Truijen O. S. B. Abbati Claravallensi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 275
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/quamquam-deus-1984",
     "title": "Quamquam Deus",
     "idStatus": "minted",
@@ -10908,6 +11952,27 @@
       "volume": 76,
       "year": 1984,
       "page": 435
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1984-02-04",
+    "title": "Rev.mo Administratori dioecesano S. Thomae in Insula, IV cum dimidio saeculo elapso a dioecesi condita",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-02-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 639
     }
   },
   {
@@ -11724,6 +12789,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:ioannes-paulus-ii/omnibus-patriarchis-archiepiscopis-et-episcopis-catholicae-ecclesiae-1984",
+    "title": "Omnibus Patriarchis, Archiepiscopis et Episcopis catholicae Ecclesiae. de Christifidelibus in Libano degentibus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-05-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Omnibus Patriarchis, Archiepiscopis et Episcopis catholicae Ecclesiae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 704
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/universae-ecclesiae-1984",
     "title": "Universae Ecclesiae",
     "idStatus": "minted",
@@ -12411,6 +13498,28 @@
       "series": "AAS",
       "volume": 78,
       "year": 1986,
+      "page": 13
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/e-mus-p-d-augustinus-s-r-e-1984",
+    "title": "E.mus P. D. Augustinus S.R.E. Cardinalis Casaroli ad Eucharisticum Congressum Argentinum Legatus renuntiatur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-09-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "E.mus P. D. Augustinus S.R.E",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
       "page": 13
     }
   },
@@ -13461,6 +14570,28 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/convenistis-1985",
+    "title": "Convenistis. Ad universum clerum Cecoslovachiae MC anniversaria memoria incidente ab obitu S. Methodii",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-03-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Convenistis",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 718
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/iure-celebratur-1985",
     "title": "Iure celebratur",
     "idStatus": "minted",
@@ -13583,6 +14714,27 @@
       "ordinal": 22
     },
     "sourceGenreLabel": "messages/vocations"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1985-04-05",
+    "title": "Feria VI in Passione et Morte Domini",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-04-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 747
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/urbi-et-orbi-easter-1985",
@@ -14004,6 +15156,27 @@
       "volume": 77,
       "year": 1985,
       "page": 1019
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1985-08-06",
+    "title": "Rev.mo Domino Dominico Bartolucci, Magistro perpetuo Xystini Chori, Praesidi Comitatus Sanctae Sedis pro anno europaeo musicae",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-08-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 1030
     }
   },
   {
@@ -14521,6 +15694,27 @@
     "sourceGenreLabel": "messages/urbi"
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1985-12-31",
+    "title": "Em.mo P. D. Hugoni S. R.E. Card. Poletti, conferentiae episcoporum Italiae praesidi",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-12-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 502
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-day-of-prayer-for-vocations-1986",
     "title": "XXIII Giornata Mondiale per le Vocazioni, 1986",
     "idStatus": "minted",
@@ -14888,6 +16082,28 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/ecce-nunc-1986",
+    "title": "Ecce nunc. Ad universos Ecclesiae sacerdotes, adveniente Feria V in Cena Domini",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-03-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ecce nunc",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 689
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/yeiensis-1986",
     "title": "Yeiensis",
     "idStatus": "minted",
@@ -14949,6 +16165,27 @@
       "volume": 78,
       "year": 1986,
       "page": 906
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1986-03-28",
+    "title": "Feria VI hebdomadae sanctae post expletum pium exercitium «Viae Crucis»",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-03-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 730
     }
   },
   {
@@ -16919,6 +18156,48 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1987-04-13",
+    "title": "Sacerdotibus, adveniente Feria V in Cena Domini",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 1285
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1987-04-17",
+    "title": "Post expletum pium exercitum « Viae Crucis »",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 1322
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/urbi-et-orbi-easter-1987",
     "title": "\"Urbi et Orbi\", Pasqua 1987",
     "idStatus": "minted",
@@ -18758,6 +20037,28 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/magnum-baptismi-donum-1988",
+    "title": "Magnum Baptismi donum. Ad Catholicos Ucrainos, millennio transacto a Baptismo Regionis Rus' Kiovensis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-01-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Magnum Baptismi donum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 988
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/khammamensis-1988",
     "title": "Khammamensis",
     "idStatus": "minted",
@@ -18875,6 +20176,28 @@
       "volume": 80,
       "year": 1988,
       "page": 935
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/l-imminente-ricorrenza-1988",
+    "title": "L'imminente ricorrenza. Em.mo P. D. Status Secretario, saeculo expleto ab ortu Dominici Card. Tardini",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-01-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "L'imminente ricorrenza",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 1119
     }
   },
   {
@@ -19144,6 +20467,28 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/in-cenaculum-1988",
+    "title": "In Cenaculum. Ad cunctos Ecclesiae Presbyteros, adveniente Feria V in Cena Domini",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-03-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "In Cenaculum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 1280
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/knoxvillensis-1988",
     "title": "Knoxvillensis",
     "idStatus": "minted",
@@ -19201,6 +20546,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/message-1988-04-01",
+    "title": "Feria VI in Passione Domini, post expletum pium exercitium",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-04-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 1352
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/urbi-et-orbi-easter-1988",
     "title": "\"Urbi et Orbi\", Pasqua 1988",
     "idStatus": "minted",
@@ -19250,6 +20616,28 @@
       "volume": 80,
       "year": 1988,
       "page": 1263
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/in-questo-periodo-1988",
+    "title": "In questo periodo. Em.mo P. D. Praefecto Congr. pro Doctrina Fidei, de Fraternitate a Sancto Pio X",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-04-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "In questo periodo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 1121
     }
   },
   {
@@ -19699,6 +21087,27 @@
       "volume": 80,
       "year": 1988,
       "page": 1729
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1988-06-01",
+    "title": "Moderatori speculae astronomicae Vaticanae",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-06-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 274
     }
   },
   {
@@ -20284,6 +21693,28 @@
       "volume": 80,
       "year": 1988,
       "page": 1653
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/mariali-anno-1988",
+    "title": "Mariali anno. Em.mo P. D. Ladislao Card. Paskai, ad episcopos adque catholicos fideles Hungariae, post nongentos quinquaginta annos ab obitu S. Stephani, Hungarorum regis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-08-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Mariali anno",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 1746
     }
   },
   {
@@ -21861,6 +23292,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1989-03-12",
+    "title": "Universis presbyteris, Feria V in Cena Domini",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1989-03-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 1030
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/constat-metropolitanam-1989",
     "title": "S. Michaelis Paulinensis. Constat Metropolitanam. In Brasilia nova conditur dioecesis S. Michaelis Paulinensis",
     "idStatus": "minted",
@@ -21933,6 +23385,27 @@
       "volume": 81,
       "year": 1989,
       "page": 1012
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1989-03-24",
+    "title": "Feria VI in Passione Domini",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1989-03-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 1158
     }
   },
   {
@@ -22638,6 +24111,27 @@
       "volume": 82,
       "year": 1990,
       "page": 5
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1989-08-26",
+    "title": "Poloniae episcopis, de altero mundiali bello saeculi XX",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1989-08-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 44
     }
   },
   {
@@ -23758,6 +25252,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1990-02-06",
+    "title": "Strigoniensi archiepiscopo, XV anno recurrente ab obitu I. Card. Mindszenty",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-02-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 556
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/caracensis-graecorum-melkitarum-catholicorum-1990",
     "title": "Caracensis Graecorum Melkitarum Catholicorum",
     "idStatus": "minted",
@@ -23934,6 +25449,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1990-04-12",
+    "title": "Presbyteris universis, feria V in Cena Domini",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-04-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 417
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/grodnensis-latinorum-1990",
     "title": "Grodnensis Latinorum",
     "idStatus": "minted",
@@ -23984,6 +25520,27 @@
     ],
     "actKind": "governance",
     "sourceGenreLabel": "apost_constitutions"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1990-04-13",
+    "title": "Feria VI In Passione Domini",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-04-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 992
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/minscensis-mohiloviensis-latinorum-1990",
@@ -24716,6 +26273,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/message-1990-05-25",
+    "title": "Ad Libani episcopos",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-05-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-83-1991-ocr.pdf",
+      "shelf": "aas/1991",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 83,
+      "year": 1991,
+      "page": 95
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-mission-day-1990",
     "title": "Giornata Missionaria Mondiale 1990",
     "idStatus": "minted",
@@ -25018,6 +26596,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1990-07-31",
+    "title": "V elapso saeculo a nativitate S. Ignatii de Loyola",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-07-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-83-1991-ocr.pdf",
+      "shelf": "aas/1991",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 83,
+      "year": 1991,
+      "page": 174
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/intra-neosoliensis-1990",
     "title": "Intra Neosoliensis",
     "idStatus": "minted",
@@ -25205,6 +26804,27 @@
       "volume": 83,
       "year": 1991,
       "page": 17
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1990-08-30",
+    "title": "R. P. D. Paulo I. Cordes, delegato «in persona» ad communitates Novi Catechumenatus",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-08-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 1513
     }
   },
   {
@@ -25736,6 +27356,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1990-12-14",
+    "title": "IV exeunte saeculo ab obitu S. Ioannis a Cruce",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-12-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-83-1991-ocr.pdf",
+      "shelf": "aas/1991",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 83,
+      "year": 1991,
+      "page": 561
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/maestro-della-fede-1990",
     "title": "Lettera Apostolica Maestro della Fede nel IV centenario della morte di San Giovanni della Croce",
     "idStatus": "minted",
@@ -26074,6 +27715,27 @@
       "volume": 83,
       "year": 1991,
       "page": 555
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1991-03-29",
+    "title": "Feria VI in Passione et Morte D.ni nostri Iesu Christi",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1991-03-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-84-1992-ocr.pdf",
+      "shelf": "aas/1992",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 84,
+      "year": 1992,
+      "page": 69
     }
   },
   {
@@ -26446,6 +28108,27 @@
       "volume": 83,
       "year": 1991,
       "page": 924
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-1991-07-03",
+    "title": "Generali antistitae Filiarum a Caritate, IV expleto saeculo ab ortu sanctae Ludovicae de Marillac",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1991-07-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-84-1992-ocr.pdf",
+      "shelf": "aas/1992",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 84,
+      "year": 1992,
+      "page": 283
     }
   },
   {
@@ -27961,6 +29644,27 @@
       "volume": 84,
       "year": 1992,
       "page": 1117
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1992-04-17",
+    "title": "Feria VI in Passione et Morte Domini nostri Iesu Christi",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-04-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-84-1992-ocr.pdf",
+      "shelf": "aas/1992",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 84,
+      "year": 1992,
+      "page": 984
     }
   },
   {
@@ -30035,6 +31739,48 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1993-04-08",
+    "title": "Feria V in Cena Domini presbyteris missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1993-04-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 880
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1993-04-09",
+    "title": "Feria VI in Passione et Morte Domini",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1993-04-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-86-1994-ocr.pdf",
+      "shelf": "aas/1994",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 86,
+      "year": 1994,
+      "page": 82
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/urbi-et-orbi-easter-1993",
     "title": "\"Urbi et Orbi\", Pasqua 1993",
     "idStatus": "minted",
@@ -30470,6 +32216,27 @@
     },
     "incipit": "Hungaricae nationis",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/apostolic-letter-1993-05-31",
+    "title": "Hungariae episcopis missa una cum litteris a Summo Pontifice manu propria subsignatis quibus nova ordinatio circumscriptionibus ecclesiasticis datur",
+    "idStatus": "provisional",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1993-05-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 869
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/inter-paroeciales-1993",
@@ -32132,6 +33899,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-1994-03-13",
+    "title": "Feria V in Cena Domini anno 1994 presbyteris missa",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1994-03-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-86-1994-ocr.pdf",
+      "shelf": "aas/1994",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 86,
+      "year": 1994,
+      "page": 641
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/keetmanshoopensis-1994",
     "title": "Keetmanshoopensis",
     "idStatus": "minted",
@@ -32526,6 +34314,27 @@
       "apostolic-constitution"
     ],
     "sourceGenreLabel": "apost_constitutions"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1994-04-01",
+    "title": "Feria VI in Passione et Morte Domini",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1994-04-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-87-1995-ocr.pdf",
+      "shelf": "aas/1995",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 87,
+      "year": 1995,
+      "page": 87
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/urbi-et-orbi-easter-1994",
@@ -35175,6 +36984,27 @@
       "volume": 87,
       "year": 1995,
       "page": 683
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1995-04-14",
+    "title": "Feria VI in Passione et Morte Domini",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1995-04-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-87-1995-ocr.pdf",
+      "shelf": "aas/1995",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 87,
+      "year": 1995,
+      "page": 1110
     }
   },
   {
@@ -42388,6 +44218,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/message-1998-04-10",
+    "title": "Feria VI in Passione et Morte Domini",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1998-04-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-90-1998-ocr.pdf",
+      "shelf": "aas/1998",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 90,
+      "year": 1998,
+      "page": 614
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/urbi-et-orbi-easter-1998",
     "title": "\"Urbi et Orbi\", Pasqua 1998",
     "idStatus": "minted",
@@ -48205,6 +50056,27 @@
     },
     "incipit": "Novo Millennio Ineunte",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/apostolic-letter-2001-01-07",
+    "title": "Episcopis clero fidelibus Magni Iubilaei anni MM sub exitum",
+    "idStatus": "provisional",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "2001-01-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-93-2001-ocr.pdf",
+      "shelf": "aas/2001",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 93,
+      "year": 2001,
+      "page": 266
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/macedoniae-2001",
@@ -55723,6 +57595,27 @@
     "sourceGenreLabel": "motu_proprio"
   },
   {
+    "id": "mag:ioannes-paulus-ii/letter-2004-11-27",
+    "title": "Dilecto Fratri Bartholomaeo I Patriarchae Constantinopolitano",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "2004-11-27",
+    "source": {
+      "url": null,
+      "shelf": "aas/2004",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 96,
+      "year": 2004,
+      "page": 928
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-day-of-peace-2005",
     "title": "XXXVIII Giornata Mondiale della Pace 2005,«Non lasciarti vincere dal male, ma vinci con il bene il male»",
     "idStatus": "minted",
@@ -56055,6 +57948,48 @@
       "ordinal": 9
     },
     "sourceGenreLabel": "messages/consecrated_life"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-2005-02-11",
+    "title": "Ad Galliae Episcopos expleto saeculo a legali separatione Ecclesiarum et Reipublicae in Gallia",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "2005-02-11",
+    "source": {
+      "url": null,
+      "shelf": "aas/2005",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 97,
+      "year": 2005,
+      "page": 306
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/letter-2005-02-14",
+    "title": "Ad Episcopum Conimbricensem occasione funeris sororis Mariae Luciae a Iesu et ab Immaculato Mariae Corde",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "2005-02-14",
+    "source": {
+      "url": null,
+      "shelf": "aas/2005",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 97,
+      "year": 2005,
+      "page": 313
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/world-mission-day-2005",

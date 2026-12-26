@@ -101,12 +101,12 @@ is listed under §9, *Page not recovered*.
 | Source | Popes | Entries | In harvested categories | Matched | Ambiguous | Claimed twice | Unmatched | Created | Held | Non-harvested (counted) | Dated > 1 year before the volume | Documents of the popes without an entry |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1909 | Pius X | 5 | 5 | 1 | 0 | 0 | 2 | 2 | 2 | 0 | 0 | 13 |
-| 1917-I | Benedictus XV | 93 | 91 | 6 | 0 | 0 | 85 | 28 | 57 | 2 | 16 | 2 |
-| 1931 | Pius XI | 76 | 73 | 4 | 0 | 0 | 68 | 59 | 10 | 3 | 6 | 2 |
+| 1917-I | Benedictus XV | 93 | 91 | 6 | 0 | 0 | 85 | 53 | 32 | 2 | 16 | 2 |
+| 1931 | Pius XI | 76 | 73 | 4 | 0 | 0 | 68 | 60 | 9 | 3 | 6 | 2 |
 | 1958 | Pius XII, Ioannes XXIII | 179 | 132 | 73 | 7 | 0 | 52 | 36 | 23 | 47 | 1 | 7 |
-| 1978 | Paulus VI, Ioannes Paulus I, Ioannes Paulus II | 162 | 72 | 29 | 0 | 0 | 43 | 28 | 15 | 90 | 0 | 7 |
-| 2012 | Benedictus XVI | 151 | 61 | 24 | 2 | 0 | 35 | 13 | 24 | 90 | 17 | 15 |
-| **Total** | | **666** | **434** | **137** | **9** | **0** | **285** | **166** | **131** | **232** | **40** | **46** |
+| 1978 | Paulus VI, Ioannes Paulus I, Ioannes Paulus II | 162 | 72 | 29 | 0 | 0 | 43 | 31 | 12 | 90 | 0 | 7 |
+| 2012 | Benedictus XVI | 151 | 61 | 24 | 2 | 0 | 35 | 15 | 22 | 90 | 17 | 15 |
+| **Total** | | **666** | **434** | **137** | **9** | **0** | **285** | **197** | **100** | **232** | **40** | **46** |
 
 *Claimed twice* counts the documents two entries both match (§5), as the 2015–2024 report does; a document claimed from
 two sources counts in each. *Unmatched* counts the entries of a harvested or partly harvested category the join left without a document (each is
@@ -122,10 +122,10 @@ shelf documents of the source's popes dated in the volume year that carry no `ac
    evidence rule resolved (`match.ts`): where several constitutions of one day are entered against one shelf record of the
    day (10 November 1977: *Avkaënsis*, *Mohaleshoekensis*, *Ambikapurensis* against the shelf's *Avkaensis*), the entry the
    record names keeps the match and the others are released to the creator instead of all three being withheld.
-2. **166 documents created** (§8) -- `rp:benedictus-xv` 28, `rp:benedictus-xvi` 13, `rp:paulus-vi` 28, `rp:pius-x` 2, `rp:pius-xi` 59, `rp:pius-xii` 36 -- and 131 entries held (§9), 9 of them by the
-   duplicate guard and 2 by the OCR rule, 3 by the reprint rule. 61 constitutions print toponym and incipit both (§1.5), so almost no provisional id is minted from the
-   volumes; the *Epistulae* are created only where the pope's letters shelf is harvested (Pius XI, Pius XII, John Paul I in this
-   sample) and held elsewhere (§9, *shelf not harvested*).
+2. **197 documents created** (§8) -- `rp:benedictus-xv` 53, `rp:benedictus-xvi` 15, `rp:paulus-vi` 31, `rp:pius-x` 2, `rp:pius-xi` 60, `rp:pius-xii` 36 -- and 100 entries held (§9), 20 of them by the
+   duplicate guard and 2 by the OCR rule, 4 by the page rule, 3 by the reprint rule. 61 constitutions print toponym and incipit both (§1.5), so almost no provisional id is minted from the
+   volumes; the *Epistulae* are created for every pope, the letters shelf gating nothing since #72 (43 created,
+   21 held by the guard and the rules, §9).
 3. **A volume can reprint an act another volume already published, and a page can open two acts.** The 2020 index lists
    Benedict XVI's *Ibi vacabimus* (3 July 2011) at AAS 112 (2020) 479, and the 2012 index the same letter at AAS 104 (2012)
    482: two references to one act. On this PR's first run neither was created -- the id-collision rule held both -- and
@@ -470,24 +470,24 @@ the fixture prints it. No heading was left `unknown` (§1).
 | Heading (as printed) | Sources | Category row | Registry class | Harvested | Created from the Acta |
 |---|---|---|---|---|---|
 | ACTA SACRI CONSISTORII | 1917-I | Consistoria | — | no | no (not harvested) |
-| ADHORTATIO AD POPULORUM BELLIOERANTIUM MODERATORES | 1917-I | Adhortationes Apostolicae | `apostolic-exhortation` | yes | yes (apost_exhortations shelf, per pope) |
-| ADHORTATIONES APOSTOLICAE POSTSYNODALES | 2012 | Adhortationes Apostolicae | `apostolic-exhortation` | yes | yes (apost_exhortations shelf, per pope) |
+| ADHORTATIO AD POPULORUM BELLIOERANTIUM MODERATORES | 1917-I | Adhortationes Apostolicae | `apostolic-exhortation` | yes | yes (every pope: the apost_exhortations shelf gates nothing, #72) |
+| ADHORTATIONES APOSTOLICAE POSTSYNODALES | 2012 | Adhortationes Apostolicae | `apostolic-exhortation` | yes | yes (every pope: the apost_exhortations shelf gates nothing, #72) |
 | ALLOCUTIONES | 1958, 1978, 2012 | Allocutiones | `discourse-address` | no | no (not harvested) |
 | CHIROGRAPHE | 1931 | Chirographa | — | no | no (not harvested) |
-| CONSTITUTIONES APOSTOLICAE | 1909, 1931, 1958, 1978, 2012 | Constitutiones Apostolicae | `papal-bull`+apostolic-constitution | yes | yes (apost_constitutions/apost-constitutions shelf, per pope) |
+| CONSTITUTIONES APOSTOLICAE | 1909, 1931, 1958, 1978, 2012 | Constitutiones Apostolicae | `papal-bull`+apostolic-constitution | yes | yes (every pope: the apost_constitutions/apost-constitutions shelf gates nothing, #72) |
 | CONVENTIO | 1958, 1978 | Conventiones | — | no | no (not harvested) |
 | CONVENTIONES | 2012 | Conventiones | — | no | no (not harvested) |
-| EPISTOLA APOSTOLICA | 1931 | Epistulae Apostolicae | `apostolic-letter` (not motu-proprio,in-forma-brevis) | yes | no: the twelve unmatched of 2015-2024 are on the year-partitioned letters shelf, not harvested for Francis (#4); the two of Pius XII wait with them |
-| EPISTOLAE | 1917-I, 1931 | Epistulae | `letter` | partly | yes (letters shelf, per pope) |
-| EPISTULA ENCYCLICA | 1958 | Litterae Encyclicae | `encyclical` | yes | yes (encyclicals shelf, per pope) |
-| EPISTULAE | 1958, 1978 | Epistulae | `letter` | partly | yes (letters shelf, per pope) |
+| EPISTOLA APOSTOLICA | 1931 | Epistulae Apostolicae | `apostolic-letter` (not motu-proprio,in-forma-brevis) | yes | yes (every pope: the letters/apost_letters shelf gates nothing, #72) |
+| EPISTOLAE | 1917-I, 1931 | Epistulae | `letter` | partly | yes (every pope: the letters shelf gates nothing, #72) |
+| EPISTULA ENCYCLICA | 1958 | Litterae Encyclicae | `encyclical` | yes | yes (every pope: the encyclicals shelf gates nothing, #72) |
+| EPISTULAE | 1958, 1978 | Epistulae | `letter` | partly | yes (every pope: the letters shelf gates nothing, #72) |
 | HOMILIAE | 1978, 2012 | Homiliae | `homily` | no | no (not harvested) |
-| LITTERAE APOSTOLICAE MOTU PROPRIO DATAE | 1978 | Litterae Apostolicae Motu proprio datae | `apostolic-letter`+motu-proprio | yes | yes (motu_proprio shelf, per pope) |
-| LITTERAE APOSTOLICAE «MOTU PROPRIO» DATAE | 2012 | Litterae Apostolicae Motu proprio datae | `apostolic-letter`+motu-proprio | yes | yes (motu_proprio shelf, per pope) |
-| LITTERAE APOSTOLICAE | 1909, 1917-I, 1931, 1958, 1978, 2012 | Litterae Apostolicae | `apostolic-letter` (not motu-proprio,in-forma-brevis) | yes | yes (apost_letters shelf, per pope) |
-| LITTERAE DECRETALES | 1978, 2012 | Litterae Decretales | `papal-bull` (not apostolic-constitution) | partly | yes (bulls shelf, per pope) |
-| LITTERAE ENCYCLICAE | 1909, 1917-I, 1931, 1958 | Litterae Encyclicae | `encyclical` | yes | yes (encyclicals shelf, per pope) |
-| MOTU PROPRIO | 1917-I, 1931, 1958 | Litterae Apostolicae Motu proprio datae | `apostolic-letter`+motu-proprio | yes | yes (motu_proprio shelf, per pope) |
+| LITTERAE APOSTOLICAE MOTU PROPRIO DATAE | 1978 | Litterae Apostolicae Motu proprio datae | `apostolic-letter`+motu-proprio | yes | yes (every pope: the motu_proprio shelf gates nothing, #72) |
+| LITTERAE APOSTOLICAE «MOTU PROPRIO» DATAE | 2012 | Litterae Apostolicae Motu proprio datae | `apostolic-letter`+motu-proprio | yes | yes (every pope: the motu_proprio shelf gates nothing, #72) |
+| LITTERAE APOSTOLICAE | 1909, 1917-I, 1931, 1958, 1978, 2012 | Litterae Apostolicae | `apostolic-letter` (not motu-proprio,in-forma-brevis) | yes | yes (every pope: the apost_letters shelf gates nothing, #72) |
+| LITTERAE DECRETALES | 1978, 2012 | Litterae Decretales | `papal-bull` (not apostolic-constitution) | partly | yes (every pope: the bulls shelf gates nothing, #72) |
+| LITTERAE ENCYCLICAE | 1909, 1917-I, 1931, 1958 | Litterae Encyclicae | `encyclical` | yes | yes (every pope: the encyclicals shelf gates nothing, #72) |
+| MOTU PROPRIO | 1917-I, 1931, 1958 | Litterae Apostolicae Motu proprio datae | `apostolic-letter`+motu-proprio | yes | yes (every pope: the motu_proprio shelf gates nothing, #72) |
 | NUNCIUM RADIOPHONICUM | 1931 | Nuntii radiophonici | `message`, `urbi-et-orbi` | partly | no: occasional radio messages are on no harvested shelf; the category maps to two classes; counted for #27 (medium), not applied |
 | NUNTII GRATULATORII | 1978 | Nuntii gratulatorii | `message` | no | no (not harvested) |
 | NUNTII RADIOPHONICI | 1958 | Nuntii radiophonici | `message`, `urbi-et-orbi` | partly | no: occasional radio messages are on no harvested shelf; the category maps to two classes; counted for #27 (medium), not applied |
@@ -496,7 +496,7 @@ the fixture prints it. No heading was left `unknown` (§1).
 | NUNTII TELEGRAPHICI | 1958 | Nuntii telegraphici | — | no | no (not harvested) |
 | NUNTII | 2012 | Nuntii | `message`, `urbi-et-orbi` | partly | no: occasional messages are on the pont-messages shelf, not harvested (#4); the category maps to two classes |
 | NUNTIUS GRATULATORIUS | 1978 | Nuntii gratulatorii | `message` | no | no (not harvested) |
-| NUNTIUS TELEVISIFICUS | 2012 | Nuntii televisifici | `message` | partly | no: video messages are on the pont-messages shelf, not harvested (#4) |
+| NUNTIUS TELEVISIFICUS | 2012 | Nuntii televisifici | `message` | partly | yes (every pope: the pont-messages shelf gates nothing, #72) |
 | SACRA CONSISTORIA | 1958 | Consistoria | — | no | no (not harvested) |
 | SECRETARIA STATUS | 2012 | Secretaria Status | — | no | no (not harvested) |
 | SERMO | 1917-I, 1931 | Sermones | `discourse-address` | no | no (not harvested) |
@@ -507,7 +507,7 @@ Decisions the spec left open, taken here with the evidence beside each row of `c
 apost_exhortations shelf carries it, unlike 2019's bare *Adhortatio*; *Motu proprio* alone (1909–1958) to the motu proprio
 row; *Apostolicae sub plumbo litterae* (1917) to the *sub plumbo* row; *Epistolae* to *Epistulae*, whose harvestedness becomes
 `partly` (the letters shelf is harvested for five popes), so the matcher attempts every *Epistula* and the creator creates
-only where the pope's letters shelf is harvested; *Nuntii scripto dati* (1958, 1978) to *Nuntii*, since Paul VI's are the
+for every pope, no shelf gating creation (#72); *Nuntii scripto dati* (1958, 1978) to *Nuntii*, since Paul VI's are the
 harvested annual series; *Nuntii radiophonici* / *Nuncium radiophonicum* / *Nuntii radiotelevisifici* to a new row mapping to
 `message` and `urbi-et-orbi` as `partly` -- the Christmas and Easter *Urbi et Orbi* among them are on the harvested urbi
 shelves and match (§12) -- created from never, and counted for #27 (`medium`) rather than applied; *Sermo*/*Sermones* to a
@@ -1064,12 +1064,12 @@ None among the era's sources.
 | AAS 23 (1931) 361 | Pius XI | 1929-12-20 | Constitutiones Apostolicae | *Ad gregem Dominicum* | created `mag:pius-xi/ad-gregem-dominicum-1929` |
 | AAS 23 (1931) 369 | Pius XI | 1929-12-14 | Litterae Apostolicae | *Beati Petri Apostoli* | created `mag:pius-xi/beati-petri-apostoli-1929` |
 | AAS 50 (1958) 63 | Pius XII | 1955-05-30 | Litterae Apostolicae | *Venusta quidem* | matched `mag:pius-xii/venusta-quidem-1955` (unique) |
-| AAS 104 (2012) 470 | Benedictus XVI | 2009-10-11 | Litterae Decretales | *In convertendo* | held (shelf-not-harvested) |
-| AAS 104 (2012) 623 | Benedictus XVI | 2009-10-11 | Litterae Decretales | *Qui enim voluerit* | held (shelf-not-harvested) |
-| AAS 104 (2012) 687 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quam pulchri* | held (shelf-not-harvested) |
-| AAS 104 (2012) 79 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Voluntas Dei* | held (shelf-not-harvested) |
-| AAS 104 (2012) 463 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quicumque quaesierit* | held (shelf-not-harvested) |
-| AAS 104 (2012) 467 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quae stulta* | held (shelf-not-harvested) |
+| AAS 104 (2012) 470 | Benedictus XVI | 2009-10-11 | Litterae Decretales | *In convertendo* | held (class-mismatch) |
+| AAS 104 (2012) 623 | Benedictus XVI | 2009-10-11 | Litterae Decretales | *Qui enim voluerit* | held (possible-identity) |
+| AAS 104 (2012) 687 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quam pulchri* | held (possible-identity) |
+| AAS 104 (2012) 79 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Voluntas Dei* | held (class-mismatch) |
+| AAS 104 (2012) 463 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quicumque quaesierit* | held (class-mismatch) |
+| AAS 104 (2012) 467 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quae stulta* | held (class-mismatch) |
 | AAS 104 (2012) 404 | Benedictus XVI | 2010-01-23 | Litterae Apostolicae | *Quis non separabit* | created `mag:benedictus-xvi/quis-non-separabit-2010` |
 | AAS 104 (2012) 695 | Benedictus XVI | 2010-04-18 | Litterae Apostolicae | *Videbunt in quem* | created `mag:benedictus-xvi/videbunt-in-quem-2010` |
 | AAS 104 (2012) 406 | Benedictus XVI | 2010-06-22 | Litterae Apostolicae | *Induite Dominum* | created `mag:benedictus-xvi/induite-dominum-2010` |
@@ -1084,7 +1084,7 @@ None among the era's sources.
 
 ## 8. Created from the Acta
 
-The data carries **166** AAS-only records from the era and the creator, re-run here over the shelf records, produces **166** — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign).
+The data carries **197** AAS-only records from the era and the creator, re-run here over the shelf records, produces **197** — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign).
 
 Each record carries `source.url` = the whole-volume PDF for a volume source and `null` for an index PDF (spec 2a §4), the
 fixture's `retrieved` date, `source.shelf` `aas/{year}`, and `acta.part` for a double volume (`"I"` for 1917).
@@ -1094,10 +1094,13 @@ fixture's `retrieved` date, `source.shelf` `aas/{year}`, and `acta.part` for a d
 | Constitutiones Apostolicae | 0 | 0 | 10 | 0 | 20 | 1 | 31 |
 | Litterae Apostolicae Motu proprio datae | 0 | 1 | 2 | 0 | 0 | 0 | 3 |
 | Litterae Apostolicae | 2 | 27 | 33 | 35 | 8 | 12 | 117 |
-| Epistulae | 0 | 0 | 14 | 1 | 0 | 0 | 15 |
-| **Total** | **2** | **28** | **59** | **36** | **28** | **13** | **166** |
+| Epistulae Apostolicae | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| Litterae Decretales | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| Epistulae | 0 | 25 | 14 | 1 | 3 | 0 | 43 |
+| Nuntii televisifici | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| **Total** | **2** | **53** | **60** | **36** | **31** | **15** | **197** |
 
-By class: apostolic-letter+motu-proprio 3; apostolic-letter 117; letter 15; papal-bull+apostolic-constitution 31. Provisional (no incipit read): 6.
+By class: apostolic-letter+motu-proprio 3; apostolic-letter 118; letter 43; message 1; papal-bull+apostolic-constitution 31; papal-bull 1. Provisional (no incipit read): 9.
 
 **Circumscription material.** Of the 31 AAS-born constitutions of the era, the index describes 20 with an erection or elevation
 verb (*conditur*, *erigitur*, *constituitur*, *dismembrato*, *evehitur*, *attollitur*, *extollitur*); none carries `keywords` or `actKind` (spec 2a §4).
@@ -1118,7 +1121,7 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 
 </details>
 
-<details><summary><b>1917-I</b> — 28 created</summary>
+<details><summary><b>1917-I</b> — 53 created</summary>
 
 | Reference | Category | Id | Title | Index line | Note |
 |---|---|---|---|---|---|
@@ -1149,14 +1152,40 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 9-I (1917) 424 | Litterae Apostolicae | `mag:benedictus-xv/ad-augendam-fidelium-religionem-1917` | Ad augendam fidelium religionem. Visitantibus, certis diebus, ecclesiam parochialem S. Vincentii a Paulo in civitate Nanceyensi indulgentia plenaria in perpetuum conceditur, .v | ` Iul. 10 Ad augendam fidelium religionem. - Visitantibus, cer­ / tis diebus, ecclesiam parochialem S. Vincentii a / Paulo in civitate Nanceyensi indulgentia plenaria / in perpetuum conceditur, .v 424` |  |
 | AAS 9-I (1917) 425 | Litterae Apostolicae | `mag:benedictus-xv/quae-catholico-nomini-1917` | Quae catholico nomini. Duodecim districtus paroeciales ab archidioecesi Sydneyensi disiunguntur et dioecesi Goulbournensi adiiciuntur | ` Quae catholico nomini. - Duodecim districtus paroe­ / ciales ab archidioecesi Sydneyensi disiunguntur et / dioecesi Goulbournensi adiiciuntur 425` |  |
 | AAS 9-I (1917) 424 (page recovered: unique) | Litterae Apostolicae | `mag:benedictus-xv/ut-aucto-pastorum-numero-1917` | Ut, aucto Pastorum numero. Erigitur nova dioecesis de Wagga-Wagga in Australia. ....... | ` Ut, aucto Pastorum numero. - Erigitur nova dioecesis / de Wagga-Wagga in Australia. .......` |  |
+| AAS 9-I (1917) 79 (page recovered: unique) | Epistulae | `mag:benedictus-xv/mentes-animosque-1916` | Mentes animosque. Ad R. fratrem Stratonicum, centesimo exeunte anno ex quo Institutum, cui praeest, Parvorum Fratrum Mariae conditum est | ` Mentes animosque. - Ad R. fratrem Stratonicum, cen­ / tesimo exeunte anno ex quo Institutum, cui praeest, / Parvorum Fratrum Mariae conditum est . . . .` |  |
+| AAS 9-I (1917) 12 (page recovered: unique) | Epistulae | `mag:benedictus-xv/scribendi-ad-vos-1916` | Scribendi ad vos. Ad Antonium card. Mendes Bello, patriarcham Lisbonensem, ceterosque Lusitaniae archiepiscopos atque episcopos, de communibus litteris obsequii plenis gratias agens | ` Dec. 17 Scribendi ad vos. - Ad Antonium card. Mendes Bello, / patriarcham Lisbonensem, ceterosque Lusitaniae / archiepiscopos atque episcopos, de communibus / litteris obsequii plenis gratias agens` |  |
+| AAS 9-I (1917) 81 (page recovered: unique) | Epistulae | `mag:benedictus-xv/communi-vestra-epistola-1917` | Communi vestra epistola. Ad Ioannem S. R. E. Presb. Card. Csernoch, archiepiscopum Strigoniensium, ceterosque Hungariae archiepiscopos, de filialis venerationis testimonio .per communes litteras ab iisdem praesulibus, annuum conventum celebraturis, obsequenter exhibito, gratias persolvens | `1917 Ian. 10 Communi vestra epistola. - Ad Ioannem S. R. E. Presb. / Card. Csernoch, archiepiscopum Strigoniensium, ce­ / terosque Hungariae archiepiscopos, de filialis vene­ / rationis testimonio .per communes litteras ab iisdem / praesulibus, annuum conventum celebraturis, ob­ / sequenter exhibito, gratias persolvens` |  |
+| AAS 9-I (1917) 102 | Epistulae | `mag:benedictus-xv/considerantibus-nobis-1917` | Considerantibus Nobis. Ad RR. PP. DD. Archiepiscopos et Episcopos Foederatarum Americae Civitatum: societatem « Holy Name » valde commendat. | ` 1917 Ian. 15 Considerantibus Nobis. - Ad RR. PP. DD. Archiepi­ / scopos et Episcopos Foederatarum Americae Civi­ / tatum: societatem « Holy Name » valde commendat. 102` |  |
+| AAS 9-I (1917) 104 | Epistulae | `mag:benedictus-xv/compluribus-quidem-armis-1917` | Compluribus quidem armis. Ad R. P. Thomam a S. Aloisio Viñas, Ordinis Scholarum Piarum praepositum generalem : in sacris sollemnibus anni trecentesimi exacti ab Ordine condito | ` 10 Compluribus quidem armis. - Ad R. P. Thomam a / S. Aloisio Viñas, Ordinis Scholarum Piarum prae­ / positum generalem : in sacris sollemnibus anni tre­ / centesimi exacti ab Ordine condito ...... 104` |  |
+| AAS 9-I (1917) 169 | Epistulae | `mag:benedictus-xv/legislatricem-charitatis-ecclesiam-1917` | Legislatricem charitatis Ecclesiam. Ad Petrum card. La Fontaine, patriarcham Venetiarum, ac venerabiles fratres episcopos Venetae regionis, communibus litteris occasione annui conventus reverenter datis, respondens | ` 14 Legislatricem charitatis Ecclesiam. - Ad Petrum card. / La Fontaine, patriarcham Venetiarum, ac venera­ / biles fratres episcopos Venetae regionis, commu­ / nibus litteris occasione annui conventus reverenter / datis, respondens ... . . . . . . . . . . 169` |  |
+| AAS 9-I (1917) 107 | Epistulae | `mag:benedictus-xv/diuturnae-munus-disciplinae-1917` | Diuturnae munus disciplinae. Ad R. P. D. Iacobum Sinibaldi, episcopum tit. Tiberiensem, Congregationis Seminariis et Universitatibus Studiorum praepositae secretarium : eius opus « Elementos de philosophia » laudibus prosequitur | ` 15 Diuturnae munus disciplinae. - Ad R. P. D. Iacobum / Sinibaldi, episcopum tit. Tiberiensem, Congregatio­ / nis Seminariis et Universitatibus Studiorum prae­ / positae secretarium : eius opus « Elementos de phi­ / losophia » laudibus prosequitur. . . . . .... 107` |  |
+| AAS 9-I (1917) 223 (page recovered: unique) | Epistulae | `mag:benedictus-xv/petrianam-accepimus-stipem-1917` | Petrianam accepimus stipem. Ad R. P. D. Emmanuelem Lago y Gonzalez, episcopum Oxomensem, de petriana stipe, nomine dioeceseos reverenter exhibita, gratias agens | ` 10 Petrianam accepimus stipem. - Ad R. P. D. Emma­ / nuelem Lago y Gonzalez, episcopum Oxomensem, / de petriana stipe, nomine dioeceseos reverenter / exhibita, gratias agens .` |  |
+| AAS 9-I (1917) 175 | Epistulae | `mag:benedictus-xv/opus-a-propagatione-fidei-1917` | Opus a Propagatione Fidei. Ad R. D. Albertum Dien, antistitem urbanum, moderatorem Operis apostolici sacrae supellectili exteris missionibus comparandae, consociationis sollertiam pietatemque laudans | ` 11 Opus a Propagatione Fidei. - Ad R. D. Albertum Dien, / antistitem urbanum, moderatorem Operis apostolici / sacrae supellectili exteris missionibus comparandae, / consociationis sollertiam pietatemque laudans . . 175` |  |
+| AAS 9-I (1917) 176 | Epistulae | `mag:benedictus-xv/catholicam-ephemeridem-1917` | Catholicam ephemeridem. Ad-R. D. Ioannem Franciscum Noli, sacerdotem, curionem ecclesiae Sanctae Mariae Huntingtonii, commendans catholicam ephemeridem « Sunday visitor » | ` Catholicam ephemeridem. •- Ad-R. D. Ioannem Fran­ / ciscum Noli, sacerdotem, curionem ecclesiae San­ / ctae Mariae Huntingtonii, commendans catholicam / ephemeridem « Sunday visitor » . ... . . . 176` |  |
+| AAS 9-I (1917) 177 | Epistulae | `mag:benedictus-xv/cum-nostra-caritas-1917` | Cum nostra caritas. Ad R. P. D. Augustinum, episcopum tit. Constantiensem, abbatem generalem Cisterciensium reformatorum, exeunte iam saeculo a condito Westmallensi monasterio | ` 12 Cum nostra caritas. - Ad R. P. D. Augustinum, epi­ / scopum tit. Constantiensem, abbatem generalem / Cisterciensium reformatorum, exeunte iam saeculo / a condito Westmallensi monasterio . . . . . . 177` |  |
+| AAS 9-I (1917) 224 | Epistulae | `mag:benedictus-xv/fidei-et-obsequii-erga-nos-1917` | Fidei et obsequii erga Nos. Ad R. P. Michaelem Cerdà, praepositum generalem, cum procuratore et consultoribus Clericorum Regularium Theatinorum, post designatam a Se novam sodalitati regendae curiam. | ` 27 Fidei et obsequii erga Nos. - Ad R. P. Michaelem Cerdà, / praepositum generalem, cum procuratore et consul­ / toribus Clericorum Regularium Theatinorum, post / designatam a Se novam sodalitati regendae curiam. 224` |  |
+| AAS 9-I (1917) 327 (page recovered: unique) | Epistulae | `mag:benedictus-xv/epistola-vestra-1917` | Epistola vestra. Ad Andream card. Ferrari, archiepiscopum Mediolanensem, ac ceteros episcopos provinciae ecclesiasticae Mediolanensis gratias persolvens de communi epistola, observantiae ac pietatis plena, occasione annui conventus episcopalis reverenter exhibita | ` Epistola vestra. - Ad Andream card. Ferrari, archie­ / piscopum Mediolanensem, ac ceteros episcopos pro­ / vinciae ecclesiasticae Mediolanensis gratias persol­ / vens de communi epistola, observantiae ac pietatis / plena, occasione annui conventus episcopalis reve­ / renter exhibita` |  |
+| AAS 9-I (1917) 428 (page recovered: unique) | Epistulae | `mag:benedictus-xv/in-maximis-sollicitudinibus-1917` | In maximis sollicitudinibus. Ad Rmum D. Iacobum Ogier, sacerdotalis foederis « Pro Pontifice et Ecclesia » moderatorem generalem : pro oblata petriana stipe gratias agens, de pia sodalitate adaucta latiusque propaganda gratulatur | ` 12 In maximis sollicitudinibus. - Ad Rmum D. Iacobum / Ogier, sacerdotalis foederis « Pro Pontifice et Eccle­ / sia » moderatorem generalem : pro oblata petriana / stipe gratias agens, de pia sodalitate adaucta la­ / tiusque propaganda gratulatur` |  |
+| AAS 9-I (1917) 225 (page recovered: unique) | Epistulae | `mag:benedictus-xv/non-mediocri-cum-fructu-1917` | Non mediocri cum fructu. Ad R. P. D. Gasparem Mariam Michaelem Latty, archiepiscopum Avenionensem : de nonnullis commentariolis, in obsequium oblatis, gratias agit simulque gratulatur ... | ` 1917 Apr. 13 Non mediocri cum fructu. - Ad R. P. D. Gasparem / Mariam Michaelem Latty, archiepiscopum Avenio- / nensem : de nonnullis commentariolis, in obsequium / oblatis, gratias agit simulque gratulatur ... .` |  |
+| AAS 9-I (1917) 263 (page recovered: unique) | Epistulae | `mag:benedictus-xv/a-venerabili-fratre-nostro-1917` | A venerabili fratre Nostro. Ad R. P. D. Titum Trocchi, archiepiscopum titularem Lacedemoniensem, Delegatum Apostolicum Cubanum et Portoricensem: quae in primo conventu antistitum cubanorum decreta sunt, praesertim circa seminarium clericorum, laudat et commemiat | ` A venerabili fratre Nostro. - Ad R. P. D. Titum Troc- / chi, archiepiscopum titularem Lacedemoniensem, / Delegatum Apostolicum Cubanum et Portoricen- / sem: quae in primo conventu antistitum cubano- / rum decreta sunt, praesertim circa seminarium cle­ / ricorum, laudat et commemiat` |  |
+| AAS 9-I (1917) 326 (page recovered: unique) | Epistulae | `mag:benedictus-xv/communem-vestram-epistolam-1917` | Communem vestram epistolam. Ad R. P. D. Franciscum Rossi, archiepiscopum Calaritanum, ceterosque archiepiscopos et episcopos Sardiniae ad annuum conventum congregatos, de communibus obsequentissimis litteris gratias agens | ` Communem vestram epistolam. - Ad R. P. D. Fran­ / ciscum Rossi, archiepiscopum Calaritanum, ceteros­ / que archiepiscopos et episcopos Sardiniae ad an­ / nuum conventum congregatos, de communibus / obsequentissimis litteris gratias agens` |  |
+| AAS 9-I (1917) 267 (page recovered: unique) | Epistulae | `mag:benedictus-xv/confirmantur-consilia-1917` | Confirmantur consilia. Ad R. P. D. Iulianum Guilelmum Conan, archiepiscopum Portus Principis, administratorem apostolicum Gonaïvesensem, caeterosque Haitianae Reipublicae archiepiscopos atque episcopos, de communibus litteris occasione annui conventus episcopalis reverenter datis, gratias agens | ` Confirmantur consilia. - Ad R. P. D. Iulianum Gui- / lelmum Conan, archiepiscopum Portus Principis, / administratorem apostolicum Gonaïvesensem, cae- / terosque Haitianae Reipublicae archiepiscopos atque / episcopos, de communibus litteris occasione annui / conventus episcopalis reverenter datis, gratias agens` |  |
+| AAS 9-I (1917) 264 (page recovered: unique) | Epistulae | `mag:benedictus-xv/habet-hoc-virtus-1917` | Habet hoc virtus. Ad R. P. D. Ioannem Cavanaugh, e Congregatione Sanctae Crucis, moderatorem studiorum Universitatis a Nostra Domina nuncupatae, exeunte anno LXXV a condita eadem Universitate aprile. - Ad Petrum S. R. E. card. Gasparri, a Secretis Status Sanctitatis Suae, de pace a Iesu Christo, per intercessionem Sanctissimae Eius Genitricis Mariae, crebris supplicationibus impetranda | ` 30 Habet hoc virtus. - Ad R. P. D. Ioannem Cavanaugh, / e Congregatione Sanctae Crucis, moderatorem stu­ / diorum Universitatis a Nostra Domina nuncupatae, / exeunte anno LXXV a condita eadem Universitate / aprile. - Ad Petrum S. R. E. card. Gasparri, / a Secretis Status Sanctitatis Suae, de pace a Iesu / Christo, per intercessionem Sanctissimae Eius Geni­ / tricis Mariae, crebris supplicationibus impetranda` |  |
+| AAS 9-I (1917) 376 (page recovered: unique) | Epistulae | `mag:benedictus-xv/exploratum-vobis-est-1917` | Exploratum vobis est. Expostulatione]» ab Episcopis Mexicanis editam in lege illic latam de re publica novanda adprobat B. P. et nuntiat se die festo B. M. V. Guadalupensis pro Mexicano populo litaturum . . . ....... | ` Iun. 15 Exploratum vobis est, - Expostulatione]» ab Episcopis / Mexicanis editam in lege illic latam de re publica / novanda adprobat B. P. et nuntiat se die festo / B. M. V. Guadalupensis pro Mexicano populo lita- / turum . . . ....... . . . . . .` |  |
+| AAS 9-I (1917) 378 (page recovered: unique) | Epistulae | `mag:benedictus-xv/admodum-probatur-1917` | Admodum probatur. Ad R. P. Stephanum Babin, antistitem Benedictinorum ad Mariae D. N. de « Cogullada », de illa aede « Reginae pacis » dedicanda | ` Admodum probatur. - Ad R. P. Stephanum Babin, / antistitem Benedictinorum ad Mariae D. N. de « Co­ / gullada », de illa aede « Reginae pacis » dedicanda` |  |
+| AAS 9-I (1917) 377 (page recovered: unique) | Epistulae | `mag:benedictus-xv/quod-nuntias-1917` | Quod nuntias. Ad R. D. fratrem Ioannem Iosephum, Fratrum ab instructione christiana moderatorem generalem, absoluto primo saeculo post religiosam eam familiam conditam | ` 1917 iun. 16 Quod nuntias. - Ad R. D. fratrem Ioannem Iosephum, / Fratrum ab instructione christiana moderatorem / generalem, absoluto primo saeculo post religiosam / eam familiam conditam` |  |
+| AAS 9-I (1917) 380 (page recovered: unique) | Epistulae | `mag:benedictus-xv/si-quid-est-1917` | Si- quid est. Ad R. P. D. Alfredum Louwick, sacerdotum a Missione vicarium generalem, de sodalitio «Mulierum a caritate » abhinc tribus saeculis instituto • • • | ` 13 Si- quid est. - Ad R. P. D. Alfredum Louwick, sacerdo­ / tum a Missione vicarium generalem, de sodalitio / «Mulierum a caritate » abhinc tribus saeculis in­ / stituto • • •` |  |
+| AAS 9-I (1917) 381 (page recovered: unique) | Epistulae | `mag:benedictus-xv/qui-cancellarii-munere-1917` | Qui, Cancellarii munere. Ad Petrum S. R. E. card. La Fontaine, patriarcham Venetiarum, gratias persolvens de officiosissimis litteris quibus ille, una cum doctoribus disciplinae iuris tradendae, de novi Codicis promulgatione B. P. gratulatus est | ` 16 Qui, Cancellarii munere. - Ad Petrum S. R. E. card. / La Fontaine, patriarcham Venetiarum, gratias per­ / solvens de officiosissimis litteris quibus ille, una / cum doctoribus disciplinae iuris tradendae, de novi / Codicis promulgatione B. P. gratulatus est . . .` |  |
+| AAS 9-I (1917) 486 (page recovered: unique) | Epistulae | `mag:benedictus-xv/redditae-sunt-nobis-1917` | Redditae sunt Nobis. Ad R. P. D. Iulium Mauritium, episcopum Sedunensem, ceterosque Helvetiae episcopos, de communi epistola, obsequii amorisque plena, gratias persolvens | ` 10 Redditae sunt Nobis. - Ad R. P. D. Iulium Mauritium, / episcopum Sedunensem, ceterosque Helvetiae epi­ / scopos, de communi epistola, obsequii amorisque / plena, gratias persolvens` |  |
 | AAS 9-I (1917) 561 (page recovered: unique) | Litterae Apostolicae Motu proprio datae | `mag:benedictus-xv/decessor-noster-1917` | Decessor Noster. De ecclesia S. Mariae Angelorum in Portiuncula Apostolicae Sedi immediate subiecta | ` Nov. 21 Decessor Noster. - De ecclesia S. Mariae Angelorum / in Portiuncula Apostolicae Sedi immediate subiecta` |  |
 
 </details>
 
-<details><summary><b>1931</b> — 59 created</summary>
+<details><summary><b>1931</b> — 60 created</summary>
 
 | Reference | Category | Id | Title | Index line | Note |
 |---|---|---|---|---|---|
+| AAS 23 (1931) 71 | Epistulae Apostolicae | `mag:pius-xi/antoniana-solemnia-1931` | Antoniana solemnia. Ad E. P. D. Eliam Dalla Costa Patavii episcopum, septimo exeunte saeculo ab S. Antonii Patavini obitu decretisque eidem sanctorum caelitum honoribus | `1931 Martii 1 Antoniana solemnia. - Ad E. P. D. Eliam Dalla Costa Patavii episcopum, septimo exeunte saeculo ab S. An­tonii Patavini obitu decretisque eidem sanctorum caelitum honoribus 71` |  |
 | AAS 23 (1931) 33 | Litterae Apostolicae Motu proprio datae | `mag:pius-xi/apostolicae-litterae-1931` | Apostolicae Litterae. De plumbeo sigillo Cancellariae Apostolicae innovando | `1931 Ian. 18 Apostolicae Litterae. - De plumbeo sigillo Cancellariae Apo­ / stolicae innovando 33` |  |
 | AAS 23 (1931) 151 | Litterae Apostolicae Motu proprio datae | `mag:pius-xi/praecipua-sane-1931` | Praecipua sane. De canonicis Seminariorum visitationibus | ` » Apr. 24 Praecipua sane. - De canonicis Seminariorum visitatio­ / nibus 151` |  |
 | AAS 23 (1931) 313 | Constitutiones Apostolicae | `mag:pius-xi/romanus-pontifex-1928` | Romanus Pontifex. Belemensis de Para: dismembrationis et erectionis praelaturae nullius « Marajensis » et praelaturae nullius « Gurupensis » | `1928 Apr. 14 Romanus Pontifex. - Belemensis de Para: dismembratio­ / nis et erectionis praelaturae nullius « Marajensis » et / praelaturae nullius « Gurupensis » 313` |  |
@@ -1262,7 +1291,7 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 
 </details>
 
-<details><summary><b>1978</b> — 28 created</summary>
+<details><summary><b>1978</b> — 31 created</summary>
 
 | Reference | Category | Id | Title | Index line | Note |
 |---|---|---|---|---|---|
@@ -1291,16 +1320,20 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 70 (1978) 240 | Litterae Apostolicae | `mag:paulus-vi/pluries-oblata-1978` | Pluries oblata. S. Franciscus Xavier confirmatur patronus eorum qui in Argentina operam dant ludo pilae vel eius sunt | ` » Febr. 14 Pluries oblata. - S. Franciscus Xavier confirmatur patronus / eorum qui in Argentina operam dant ludo pilae vel eius sunt / 240` |  |
 | AAS 70 (1978) 322 | Litterae Apostolicae | `mag:paulus-vi/apostolic-letter-1978-04-07` † | B.M.V, confirmatur caelestis apud Deum Patrona dioecesis | ` » Apr. 7 B.M.V, confirmatur caelestis apud Deum Patrona dioecesis / 322` |  |
 | AAS 70 (1978) 323 | Litterae Apostolicae | `mag:paulus-vi/quales-quantosque-1978` | Quales quantosque. B.M.V, confirmatur caelestis apud Deum | ` » » 8 Quales quantosque. - B.M.V, confirmatur caelestis apud Deum / 323` |  |
+| AAS 70 (1978) 12 | Epistulae | `mag:paulus-vi/letter-1977-08-03` † | Ad Moraviae Christifideles, altero exacto saeculo a constituta archidioecesi Olomucensi et condita dioecesi Brunensi, in Ce- | `1977 Aug. 3 Ad Moraviae Christifideles, altero exacto saeculo a constituta / archidioecesi Olomucensi et condita dioecesi Brunensi, in Ce- / 12` |  |
+| AAS 70 (1978) 286 | Epistulae | `mag:paulus-vi/letter-1978-04-11` † | Georgio Ablewicz, Episcopo Tarnoviensi, nono expleto saeculo | `1978 Apr. 11 Georgio Ablewicz, Episcopo Tarnoviensi, nono expleto saeculo / 286` |  |
+| AAS 70 (1978) 456 | Epistulae | `mag:paulus-vi/letter-1978-05-30` † | Ad Constantinum Koser, Ordinis Fratrum Minorum Ministrum Generalem, quattuor exactis saeculis ex quo primi Fratres Minores ad Philippinas oras missi sunt, Evangelii nuntiandi | ` » Mai. 30 Ad Constantinum Koser, Ordinis Fratrum Minorum Ministrum / Generalem, quattuor exactis saeculis ex quo primi Fratres / Minores ad Philippinas oras missi sunt, Evangelii nuntiandi / 456` |  |
 | AAS 70 (1978) 81 | Constitutiones Apostolicae | `mag:paulus-vi/ut-fert-creditum-1977` | Mohaleshoekensis. Ut fert creditum. Ab archidioecesi Maseruena dioecesis Mohaleshoekensis in Lesotho deducitur | ` » » 10 MOHALESHOEKENSIS. - Ut fert creditum. Ab archidioecesi Ma- / seruena dioecesis Mohaleshoekensis in Lesotho deducitur ... 81` |  |
 | AAS 70 (1978) 82 | Constitutiones Apostolicae | `mag:paulus-vi/votis-concedere-1977` | Ambikaptjkensis. Votis concedere. E dioecesi Raigarhensi-Ambikapurensi deducitur dioecesis Ambikapurensis, in India | ` » » » AMBIKAPTJKENSIS. - Votis concedere. E dioecesi Raigarhensi- / Ambikapurensi deducitur dioecesis Ambikapurensis, in India 82` |  |
 | AAS 70 (1978) 321 | Litterae Apostolicae | `mag:paulus-vi/valentinae-archidioecesis-1978` | Valentinae archidioecesis. B.M.V, in urbe Alcira celebrata confirmatur eiusdem civitatis caelestis apud Deum Patrona | ` » » » Valentinae archidioecesis. - B.M.V, in urbe Alcira celebrata / confirmatur eiusdem civitatis caelestis apud Deum Patrona . . 321` |  |
 
 </details>
 
-<details><summary><b>2012</b> — 13 created</summary>
+<details><summary><b>2012</b> — 15 created</summary>
 
 | Reference | Category | Id | Title | Index line | Note |
 |---|---|---|---|---|---|
+| AAS 104 (2012) 863 | Litterae Decretales | `mag:benedictus-xvi/spiritum-sanctum-2012` | « Spiritum Sanctum ». De peracta Canonizatione aequipollente Hildegardis Bingensis | `2012 Maii 10 «Spiritum Sanctum». – De peracta Canonizatione aequipollen- / te Hildegardis Bingensis . . . . . . . . . . . . . 863` |  |
 | AAS 104 (2012) 474 | Constitutiones Apostolicae | `mag:benedictus-xvi/cum-visum-sit-2012` | Cum visum sit. In Erythraea nova Eparchia Segheneitensis conditur | ` » » 29 Cum visum sit. – In Erythraea nova Eparchia Segheneitensis / conditur . . . . . . . . . . . . . . . . . . . . 474` |  |
 | AAS 104 (2012) 404 | Litterae Apostolicae | `mag:benedictus-xvi/quis-non-separabit-2010` | « Quis non separabit ». Venerabili Dei Servo Iosepho Samsó Elías, presbytero, caelitum Beatorum tribuitur dignitas | `2010 Ian. 23 «Quis non separabit ». – Venerabili Dei Servo Iosepho Samsó / Elías, presbytero, caelitum Beatorum tribuitur dignitas 404` |  |
 | AAS 104 (2012) 695 | Litterae Apostolicae | `mag:benedictus-xvi/videbunt-in-quem-2010` | « Videbunt in quem ». Venerabili Dei Servo Bernardo Francisco de Hoyos caelitum Beatorum tribuitur dignitas | ` » Apr. 18 «Videbunt in quem» . – Venerabili Dei Servo Bernardo Fran - / cisco de Hoyos caelitum Beatorum tribuitur dignitas . . 695` |  |
@@ -1314,6 +1347,7 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 104 (2012) 479 | Litterae Apostolicae | `mag:benedictus-xvi/sponsus-noster-2010` | « Sponsus noster ». Venerabili Dei Servae Barbarae Maix, caelitum Beatorum tribuitur dignitas | ` » Nov. 6 «Sponsus noster». – Venerabili Dei Servae Barbarae Maix, caeli- / tum Beatorum tribuitur dignitas . . . . . . . . . . 479` |  |
 | AAS 104 (2012) 482 | Litterae Apostolicae | `mag:benedictus-xvi/ibi-vacabimus-2011` | « Ibi vacabimus ». Venerabili Dei Servo Ioanni Scheffler, Beatorum honores decernuntur | `2011 Iul. 3 « Ibi vacabimus». – Venerabili Dei Servo Ioanni Scheffler, Bea- / torum honores decernuntur . . . . . . . . . . . . 482` |  |
 | AAS 104 (2012) 413 | Litterae Apostolicae | `mag:benedictus-xvi/in-monte-sancto-2012` | In Monte Sancto. Sanctuario Gostyni Beatae Mariae Virgini dicato Rosa aurea tribuitur | `2012 Febr. 14 In Monte Sancto. – Sanctuario Gostyni Beatae Mariae Virgini / dicato Rosa aurea tribuitur . . . . . . . . . . . . 413` |  |
+| AAS 104 (2012) 833 | Nuntii televisifici | `mag:benedictus-xvi/ad-participes-incepti-2012` | Ad participes incepti. «decem plateae decem Mandatis» dedicatae | `2012 Sept. 8 Ad participes incepti: «decem plateae decem Mandatis» dedi - / catae . . . . . . . . . . . . . . . . . . . . . 833` |  |
 
 </details>
 
@@ -1323,23 +1357,22 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 
 | Reason | Held | Of which per source |
 |---|---|---|
-| Category not created from the Acta | 34 | 1931 2; 1958 14; 1978 5; 2012 13 |
-| Shelf not harvested for the pope | 54 | 1917-I 40; 1978 5; 2012 9 |
+| Category not created from the Acta | 32 | 1931 1; 1958 14; 1978 5; 2012 12 |
 | Ambiguous (§5) | 9 | 1958 7; 2012 2 |
-| Unresolvable date (month-only) | 20 | 1917-I 15; 1931 2; 1978 3 |
-| Guard: class mismatch | 2 | 1917-I 2 |
-| Guard: possible identity | 1 | 1958 1 |
-| Guard: same incipit elsewhere | 6 | 1931 5; 1958 1 |
+| Unresolvable date (month-only) | 30 | 1917-I 25; 1931 2; 1978 3 |
+| Guard: class mismatch | 8 | 1917-I 2; 1978 2; 2012 4 |
+| Guard: possible identity | 5 | 1958 1; 2012 4 |
+| Guard: same incipit elsewhere | 7 | 1931 5; 1958 1; 1917-I 1 |
 | OCR-damaged incipit or toponym | 2 | 1978 2 |
+| Page cited by another act (invariant 25) | 4 | 1917-I 4 |
 | Printed more than once, or cited at more than one page: the citation of record is the other printing or awaits an ACTA_REPRINTS row | 3 | 1909 2; 1931 1 |
-| **Total** | **131** | |
+| **Total** | **100** | |
 | Page not recovered (§1b; outside the total: never reached the join) | 113 | 1909 108; 1917-I 5 |
 
-<details><summary><b>Category not created from the Acta</b> — 34</summary>
+<details><summary><b>Category not created from the Acta</b> — 32</summary>
 
 | Reference | Pope | Date | Category | Entry | Candidates | Note |
 |---|---|---|---|---|---|---|
-| AAS 23 (1931) 71 | Pius XI | 1931-03-01 | Epistulae Apostolicae | *Antoniana solemnia* | — | the twelve unmatched of 2015-2024 are on the year-partitioned letters shelf, not harvested for Francis (#4); the two of Pius XII wait with them |
 | AAS 23 (1931) 65 | Pius XI | 1931-02-12 | Nuntii radiophonici | Qui arcano Dei | — | occasional radio messages are on no harvested shelf; the category maps to two classes; counted for #27 (medium), not applied |
 | AAS 50 (1958) 5 | Pius XII | 1957-12-22 | Nuntii radiophonici | A Beatissimo Patre Urbi et Orbi datus, Dominica IV Adventus, adstantib | — | occasional radio messages are on no harvested shelf; the category maps to two classes; counted for #27 (medium), not applied |
 | AAS 50 (1958) 174 | Pius XII | 1958-02-19 | Nuntii radiophonici | Alumnis Scholarum Catholicarum Statuum Foederatorum Americae Septemtri | — | occasional radio messages are on no harvested shelf; the category maps to two classes; counted for #27 (medium), not applied |
@@ -1372,68 +1405,6 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 104 (2012) 1053 | Benedictus XVI | 2012-11-13 | Nuntii | Ad participes Sessionis «Atrii Gentilium» in Lusitania | — | occasional messages are on the pont-messages shelf, not harvested (#4); the category maps to two classes |
 | AAS 104 (2012) 1055 | Benedictus XVI | 2012-11-21 | Nuntii | Occasione XVII Sessionis Pontificiarum Academiarum | — | occasional messages are on the pont-messages shelf, not harvested (#4); the category maps to two classes |
 | AAS 104 (2012) 1059 | Benedictus XVI | 2012-11-23 | Nuntii | Ad Bartholomaeum I Patriarcham Constantinopolitanum ob Festivitatem Sa | — | occasional messages are on the pont-messages shelf, not harvested (#4); the category maps to two classes |
-| AAS 104 (2012) 833 | Benedictus XVI | 2012-09-08 | Nuntii televisifici | *Ad participes incepti* | — | video messages are on the pont-messages shelf, not harvested (#4) |
-
-</details>
-
-<details><summary><b>Shelf not harvested for the pope</b> — 54</summary>
-
-| Reference | Pope | Date | Category | Entry | Candidates | Note |
-|---|---|---|---|---|---|---|
-| AAS 9-I (1917) 9 | Benedictus XV | 1916-05 | Epistulae | *Votre touchante supplique* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 78 | Benedictus XV | 1916-08 | Epistulae | *Nous avons pris connaissance* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 10 | Benedictus XV | 1916-10 | Epistulae | *Pietà profonda di padre* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 101 | Benedictus XV | 1916-12-17 | Epistulae | *Administrationem Apostolicam Luganensem* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 79 | Benedictus XV | 1916-12-17 | Epistulae | *Mentes animosque* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 12 | Benedictus XV | 1916-12-17 | Epistulae | *Scribendi ad vos* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 81 | Benedictus XV | 1917-01-10 | Epistulae | *Communi vestra epistola* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 101 | Benedictus XV | 1917-01-10 | Epistulae | *Probe Nos quidem* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 102 | Benedictus XV | 1917-01-15 | Epistulae | *Considerantibus Nobis* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 168 | Benedictus XV | 1917-02 | Epistulae | *Ex litteris* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 104 | Benedictus XV | 1917-02-10 | Epistulae | *Compluribus quidem armis* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 169 | Benedictus XV | 1917-02-14 | Epistulae | *Legislatricem charitatis Ecclesiam* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 107 | Benedictus XV | 1917-02-15 | Epistulae | *Diuturnae munus disciplinae* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 170 | Benedictus XV | 1917-03 | Epistulae | *Perlibenter Nos* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 171 | Benedictus XV | 1917-03 | Epistulae | *Anno iam exeunte centesimo* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 223 | Benedictus XV | 1917-03-10 | Epistulae | *Petrianam accepimus stipem* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 175 | Benedictus XV | 1917-03-11 | Epistulae | *Opus a Propagatione Fidei* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 176 | Benedictus XV | 1917-03-11 | Epistulae | *Catholicam ephemeridem* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 177 | Benedictus XV | 1917-03-12 | Epistulae | *Cum nostra caritas* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 224 | Benedictus XV | 1917-03-27 | Epistulae | *Fidei et obsequii erga Nos* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 327 | Benedictus XV | 1917-04-12 | Epistulae | *Epistola vestra* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 428 | Benedictus XV | 1917-04-12 | Epistulae | *In maximis sollicitudinibus* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 225 | Benedictus XV | 1917-04-13 | Epistulae | *Non mediocri cum fructu* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 263 | Benedictus XV | 1917-04-14 | Epistulae | *A venerabili fratre Nostro* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 226 | Benedictus XV | 1917-04-14 | Epistulae | *In epistola* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 326 | Benedictus XV | 1917-04-30 | Epistulae | *Communem vestram epistolam* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 267 | Benedictus XV | 1917-04-30 | Epistulae | *Confirmantur consilia* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 264 | Benedictus XV | 1917-04-30 | Epistulae | *Habet hoc virtus* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 376 | Benedictus XV | 1917-06-15 | Epistulae | *Exploratum vobis est* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 378 | Benedictus XV | 1917-06-16 | Epistulae | *Admodum probatur* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 377 | Benedictus XV | 1917-06-16 | Epistulae | *Quod nuntias* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 380 | Benedictus XV | 1917-07 | Epistulae | *Testandae benevolentiae* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 380 | Benedictus XV | 1917-07-13 | Epistulae | *Si- quid est* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 381 | Benedictus XV | 1917-07-16 | Epistulae | *Qui, Cancellarii munere* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 485 | Benedictus XV | 1917-09 | Epistulae | *Graves inter amaritudines* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 486 | Benedictus XV | 1917-09-10 | Epistulae | *Redditae sunt Nobis* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 562 | Benedictus XV | 1917-10 | Epistulae | *Exorientem* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 537 | Benedictus XV | 1917-10 | Epistulae | *Omnem vestram* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 563 | Benedictus XV | 1917-10-27 | Epistulae | *Communes litterae* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 9-I (1917) 563 | Benedictus XV | 1917-10-27 | Epistulae | *Officia pietatis* | — | the letters shelf is not harvested for rp:benedictus-xv |
-| AAS 70 (1978) 217 | Paulus VI | 1977-06-19 | Litterae Decretales | *Regni caelorum* | — | the bulls shelf is not harvested for rp:paulus-vi |
-| AAS 70 (1978) 224 | Paulus VI | 1977-10-09 | Litterae Decretales | *Quamvis Libanus* | — | the bulls shelf is not harvested for rp:paulus-vi |
-| AAS 70 (1978) 12 | Paulus VI | 1977-08-03 | Epistulae | Ad Moraviae Christifideles, altero exacto saeculo a constituta archidi | — | the letters shelf is not harvested for rp:paulus-vi |
-| AAS 70 (1978) 286 | Paulus VI | 1978-04-11 | Epistulae | Georgio Ablewicz, Episcopo Tarnoviensi, nono expleto saeculo | — | the letters shelf is not harvested for rp:paulus-vi |
-| AAS 70 (1978) 456 | Paulus VI | 1978-05-30 | Epistulae | Ad Constantinum Koser, Ordinis Fratrum Minorum Ministrum Generalem, qu | — | the letters shelf is not harvested for rp:paulus-vi |
-| AAS 104 (2012) 470 | Benedictus XVI | 2009-10-11 | Litterae Decretales | *In convertendo* | — | the bulls shelf is not harvested for rp:benedictus-xvi |
-| AAS 104 (2012) 623 | Benedictus XVI | 2009-10-11 | Litterae Decretales | *Qui enim voluerit* | — | the bulls shelf is not harvested for rp:benedictus-xvi |
-| AAS 104 (2012) 687 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quam pulchri* | — | the bulls shelf is not harvested for rp:benedictus-xvi |
-| AAS 104 (2012) 79 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Voluntas Dei* | — | the bulls shelf is not harvested for rp:benedictus-xvi |
-| AAS 104 (2012) 463 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quicumque quaesierit* | — | the bulls shelf is not harvested for rp:benedictus-xvi |
-| AAS 104 (2012) 467 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quae stulta* | — | the bulls shelf is not harvested for rp:benedictus-xvi |
-| AAS 104 (2012) 626 | Benedictus XVI | 2011-10-23 | Litterae Decretales | *Omnia omnibus* | — | the bulls shelf is not harvested for rp:benedictus-xvi |
-| AAS 104 (2012) 159 | Benedictus XVI | 2011-10-23 | Litterae Decretales | *Quaerebam excellentissimum* | — | the bulls shelf is not harvested for rp:benedictus-xvi |
-| AAS 104 (2012) 863 | Benedictus XVI | 2012-05-10 | Litterae Decretales | *Spiritum Sanctum* | — | the bulls shelf is not harvested for rp:benedictus-xvi |
 
 </details>
 
@@ -1453,7 +1424,7 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 
 </details>
 
-<details><summary><b>Unresolvable date (month-only)</b> — 20</summary>
+<details><summary><b>Unresolvable date (month-only)</b> — 30</summary>
 
 | Reference | Pope | Date | Category | Entry | Candidates | Note |
 |---|---|---|---|---|---|---|
@@ -1471,6 +1442,16 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 9-I (1917) 321 | Benedictus XV | 1917-04 | Litterae Apostolicae | *Supplices, sunt Nobis* | — | the index dates the entry to 1917-04 with no day printed; matched by incipit within the month only, never created |
 | AAS 9-I (1917) 214 | Benedictus XV | 1917-04 | Litterae Apostolicae | *Si unquam alias* | — | the index dates the entry to 1917-04 with no day printed; matched by incipit within the month only, never created |
 | AAS 9-I (1917) 533 | Benedictus XV | 1917-10 | Litterae Apostolicae | *Saluberrimo sane proposito* | — | the index dates the entry to 1917-10 with no day printed; matched by incipit within the month only, never created |
+| AAS 9-I (1917) 9 | Benedictus XV | 1916-05 | Epistulae | *Votre touchante supplique* | — | the index dates the entry to 1916-05 with no day printed; matched by incipit within the month only, never created |
+| AAS 9-I (1917) 78 | Benedictus XV | 1916-08 | Epistulae | *Nous avons pris connaissance* | — | the index dates the entry to 1916-08 with no day printed; matched by incipit within the month only, never created |
+| AAS 9-I (1917) 10 | Benedictus XV | 1916-10 | Epistulae | *Pietà profonda di padre* | — | the index dates the entry to 1916-10 with no day printed; matched by incipit within the month only, never created |
+| AAS 9-I (1917) 168 | Benedictus XV | 1917-02 | Epistulae | *Ex litteris* | — | the index dates the entry to 1917-02 with no day printed; matched by incipit within the month only, never created |
+| AAS 9-I (1917) 170 | Benedictus XV | 1917-03 | Epistulae | *Perlibenter Nos* | — | the index dates the entry to 1917-03 with no day printed; matched by incipit within the month only, never created |
+| AAS 9-I (1917) 171 | Benedictus XV | 1917-03 | Epistulae | *Anno iam exeunte centesimo* | — | the index dates the entry to 1917-03 with no day printed; matched by incipit within the month only, never created |
+| AAS 9-I (1917) 380 | Benedictus XV | 1917-07 | Epistulae | *Testandae benevolentiae* | — | the index dates the entry to 1917-07 with no day printed; matched by incipit within the month only, never created |
+| AAS 9-I (1917) 485 | Benedictus XV | 1917-09 | Epistulae | *Graves inter amaritudines* | — | the index dates the entry to 1917-09 with no day printed; matched by incipit within the month only, never created |
+| AAS 9-I (1917) 562 | Benedictus XV | 1917-10 | Epistulae | *Exorientem* | — | the index dates the entry to 1917-10 with no day printed; matched by incipit within the month only, never created |
+| AAS 9-I (1917) 537 | Benedictus XV | 1917-10 | Epistulae | *Omnem vestram* | — | the index dates the entry to 1917-10 with no day printed; matched by incipit within the month only, never created |
 | AAS 9-I (1917) 209 | Benedictus XV | 1917-04 | Litterae Apostolicae Motu proprio datae | *Nobilissimam sacrarum aedium* | `mag:benedictus-xv/nobilissimam-sacrarum-1917` (*Nobilissimam Sacrarum*) | the index dates the entry to 1917-04 with no day printed; matched by incipit within the month only, never created |
 | AAS 23 (1931) 317 | Pius XI | 1929-03 | Constitutiones Apostolicae | *Pro munere* | — | the index dates the entry to 1929-03 with no day printed; matched by incipit within the month only, never created |
 | AAS 23 (1931) 241 | Pius XI | 1931-05 | Constitutiones Apostolicae | *Deus scientiarum* | `mag:pius-xi/deus-scientiarum-dominus-1931` (*Deus scientiarum Dominus*) | the index dates the entry to 1931-05 with no day printed; matched by incipit within the month only, never created |
@@ -1480,24 +1461,34 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 
 </details>
 
-<details><summary><b>Guard: class mismatch</b> — 2</summary>
+<details><summary><b>Guard: class mismatch</b> — 8</summary>
 
 | Reference | Pope | Date | Category | Entry | Candidates | Note |
 |---|---|---|---|---|---|---|
 | AAS 9-I (1917) 61 | Benedictus XV | 1916-02-25 | Litterae Apostolicae | *Romanorum Pontificum* | `mag:benedictus-xv/romanorum-pontificum-1916` (*Romanorum Pontificum*) | a same-date record carries the entry's incipit as apostolic-letter+in-forma-brevis; the shelf and the Acta disagree about the class (discussion #30) |
 | AAS 9-I (1917) 257 | Benedictus XV | 1917-04-10 | Litterae Apostolicae | *Quod Ioannes* | `mag:benedictus-xv/quod-ioannes-1917` (*Quod Ioannes*) | a same-date record carries the entry's incipit as apostolic-letter+in-forma-brevis; the shelf and the Acta disagree about the class (discussion #30) |
+| AAS 70 (1978) 217 | Paulus VI | 1977-06-19 | Litterae Decretales | *Regni caelorum* | `mag:paulus-vi/regni-caelorum-1977` (*Regni caelorum*) | a same-date record carries the entry's incipit as apostolic-letter; the shelf and the Acta disagree about the class (discussion #30) |
+| AAS 70 (1978) 224 | Paulus VI | 1977-10-09 | Litterae Decretales | *Quamvis Libanus* | `mag:paulus-vi/quamvis-libanus-1977` (*Quamvis Libanus*) | a same-date record carries the entry's incipit as apostolic-letter; the shelf and the Acta disagree about the class (discussion #30) |
+| AAS 104 (2012) 470 | Benedictus XVI | 2009-10-11 | Litterae Decretales | *In convertendo* | `mag:benedictus-xvi/in-convertendo-dominus-2009` (*In convertendo Dominus*) | a same-date record carries the entry's incipit as apostolic-letter; the shelf and the Acta disagree about the class (discussion #30) |
+| AAS 104 (2012) 79 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Voluntas Dei* | `mag:benedictus-xvi/voluntas-dei-2010` (*Voluntas Dei*) | a same-date record carries the entry's incipit as apostolic-letter; the shelf and the Acta disagree about the class (discussion #30) |
+| AAS 104 (2012) 463 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quicumque quaesierit* | `mag:benedictus-xvi/quicumque-quaesierit-2010` (*Quicumque quaesierit*) | a same-date record carries the entry's incipit as apostolic-letter; the shelf and the Acta disagree about the class (discussion #30) |
+| AAS 104 (2012) 467 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quae stulta* | `mag:benedictus-xvi/quae-stulta-2010` (*Quae stulta*) | a same-date record carries the entry's incipit as apostolic-letter; the shelf and the Acta disagree about the class (discussion #30) |
 
 </details>
 
-<details><summary><b>Guard: possible identity</b> — 1</summary>
+<details><summary><b>Guard: possible identity</b> — 5</summary>
 
 | Reference | Pope | Date | Category | Entry | Candidates | Note |
 |---|---|---|---|---|---|---|
 | AAS 50 (1958) 672 | Pius XII | 1958-02-28 | Litterae Apostolicae | *Augusta Virgo* | `mag:pius-xii/letter-1958-02-28` | a same-date record prints no incipit (letter); only the documents' own text can say whether it is this act (#31) |
+| AAS 104 (2012) 623 | Benedictus XVI | 2009-10-11 | Litterae Decretales | *Qui enim voluerit* | `mag:benedictus-xvi/apostolic-letter-2009-10-11` | a same-date record prints no incipit (apostolic-letter); only the documents' own text can say whether it is this act (#31) |
+| AAS 104 (2012) 687 | Benedictus XVI | 2010-10-17 | Litterae Decretales | *Quam pulchri* | `mag:benedictus-xvi/apostolic-letter-2010-10-17` | a same-date record prints no incipit (apostolic-letter); only the documents' own text can say whether it is this act (#31) |
+| AAS 104 (2012) 626 | Benedictus XVI | 2011-10-23 | Litterae Decretales | *Omnia omnibus* | `mag:benedictus-xvi/apostolic-letter-2011-10-23` | a same-date record prints no incipit (apostolic-letter); only the documents' own text can say whether it is this act (#31) |
+| AAS 104 (2012) 159 | Benedictus XVI | 2011-10-23 | Litterae Decretales | *Quaerebam excellentissimum* | `mag:benedictus-xvi/apostolic-letter-2011-10-23` | a same-date record prints no incipit (apostolic-letter); only the documents' own text can say whether it is this act (#31) |
 
 </details>
 
-<details><summary><b>Guard: same incipit elsewhere</b> — 6</summary>
+<details><summary><b>Guard: same incipit elsewhere</b> — 7</summary>
 
 | Reference | Pope | Date | Category | Entry | Candidates | Note |
 |---|---|---|---|---|---|---|
@@ -1507,6 +1498,7 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 23 (1931) 401 | Pius XI | 1931-06-18 | Litterae Apostolicae | *Litteris Apostolicis* | `mag:pius-xi/litteris-apostolicis-1929-01-25` (*Litteris Apostolicis*), `mag:pius-xi/litteris-apostolicis-1929-04-30` (*Litteris Apostolicis*) | a record of the genre, or of the year, carries the same incipit on 1929-01-25, 1929-04-30; two acts can share an incipit, but the index and the shelf are known to disagree on a date, and a human decides |
 | AAS 23 (1931) 408 | Pius XI | 1931-06-10 | Epistulae | *Quinquagesimo propediem* | `mag:pius-xi/quinquagesimo-propediem-1923` (*Quinquagesimo propediem*) | a record of the genre, or of the year, carries the same incipit on 1923-05-27; two acts can share an incipit, but the index and the shelf are known to disagree on a date, and a human decides |
 | AAS 50 (1958) 512 | Pius XII | 1958-02-14 | Litterae Apostolicae | *Clarius explendescit* | `mag:pius-xii/clarius-explendescit-1958` (*Clarius explendescit*) | a record of the genre, or of the year, carries the same incipit on 1958-08-21; two acts can share an incipit, but the index and the shelf are known to disagree on a date, and a human decides |
+| AAS 9-I (1917) 226 | Benedictus XV | 1917-04-14 | Epistulae | *In epistola* | `mag:benedictus-xv/in-epistola-1921` (*In epistola*) | another entry of the run carries the same incipit (AAS 14 (1922) 39, letter, 1921-12-20); two acts can share an incipit, but the index can print one act twice, in two volumes or under two headings, and a human decides |
 
 </details>
 
@@ -1516,6 +1508,17 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 |---|---|---|---|---|---|---|
 | AAS 70 (1978) 280 | Paulus VI | 1978-02-27 | Constitutiones Apostolicae | B (IARENSIS. - Peramplum Berberatensis. In Africae Mediae natione dioe | — | the extracted head of the entry 'B (IARENSIS. - Peramplum Berberatensis' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 70 (1978) 446 | Paulus VI | 1978-06-08 | Constitutiones Apostolicae | *ut Pater* | — | the extracted incipit 'ut Pater' carries a character the index does not print; needs a curated reading, never a guess |
+
+</details>
+
+<details><summary><b>Page cited by another act (invariant 25)</b> — 4</summary>
+
+| Reference | Pope | Date | Category | Entry | Candidates | Note |
+|---|---|---|---|---|---|---|
+| AAS 9-I (1917) 101 | Benedictus XV | 1916-12-17 | Epistulae | *Administrationem Apostolicam Luganensem* | — | 1 other entry of the index cites the same page (AAS:9-I:101); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
+| AAS 9-I (1917) 101 | Benedictus XV | 1917-01-10 | Epistulae | *Probe Nos quidem* | — | 1 other entry of the index cites the same page (AAS:9-I:101); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
+| AAS 9-I (1917) 563 | Benedictus XV | 1917-10-27 | Epistulae | *Communes litterae* | — | 1 other entry of the index cites the same page (AAS:9-I:563); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
+| AAS 9-I (1917) 563 | Benedictus XV | 1917-10-27 | Epistulae | *Officia pietatis* | — | 1 other entry of the index cites the same page (AAS:9-I:563); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page |
 
 </details>
 
@@ -1656,18 +1659,18 @@ era and in total; the AAS-only records of every other era are in the *after* col
 
 | Issuer | Shelf records | AAS-only records | Of which from this era | After |
 |---|---|---|---|---|
-| `rp:pius-x` | 306 | 159 | 2 | 465 |
-| `rp:benedictus-xv` | 63 | 112 | 28 | 175 |
-| `rp:pius-xi` | 158 | 1000 | 59 | 1158 |
-| `rp:pius-xii` | 260 | 1229 | 36 | 1489 |
-| `rp:ioannes-xxiii` | 193 | 294 | 0 | 487 |
-| `rp:paulus-vi` | 777 | 349 | 28 | 1126 |
+| `rp:pius-x` | 306 | 161 | 2 | 467 |
+| `rp:benedictus-xv` | 63 | 267 | 53 | 330 |
+| `rp:pius-xi` | 158 | 1003 | 60 | 1161 |
+| `rp:pius-xii` | 260 | 1230 | 36 | 1490 |
+| `rp:ioannes-xxiii` | 193 | 392 | 0 | 585 |
+| `rp:paulus-vi` | 777 | 555 | 31 | 1332 |
 | `rp:ioannes-paulus-i` | 7 | 0 | 0 | 7 |
-| `rp:ioannes-paulus-ii` | 2105 | 57 | 0 | 2162 |
-| `rp:benedictus-xvi` | 301 | 134 | 13 | 435 |
-| `rp:franciscus-i` | 366 | 260 | 0 | 626 |
-| **Popes of the AAS** | **4536** | **3594** | **166** | **8130** |
-| **Registry** | **4975** | **3594** | **166** | **8736** |
+| `rp:ioannes-paulus-ii` | 2105 | 148 | 0 | 2253 |
+| `rp:benedictus-xvi` | 301 | 168 | 15 | 469 |
+| `rp:franciscus-i` | 366 | 394 | 0 | 760 |
+| **Popes of the AAS** | **4536** | **4318** | **197** | **8854** |
+| **Registry** | **4975** | **4318** | **197** | **9460** |
 
 The registry total also counts the 167 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
 

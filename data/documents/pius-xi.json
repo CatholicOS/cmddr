@@ -2821,6 +2821,28 @@
     "sourceGenreLabel": "letters"
   },
   {
+    "id": "mag:pius-xi/quod-sancti-bernardi-1923",
+    "title": "Quod sancti Bernardi. Ad R. P. D. Florentium du Bois de la Villerabel, episcopum Anneciensem; de sacris sollemnibus honori Sancti Bernardi a Menthone decretis",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1923-08-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-15-1923-ocr.pdf",
+      "shelf": "aas/1923",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quod sancti Bernardi",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 15,
+      "year": 1923,
+      "page": 437
+    }
+  },
+  {
     "id": "mag:pius-xi/in-varsaviensis-1923",
     "title": "In Varsaviensis. Titulus basilicae minoris confertur in ipsa consecratione ecclesiae curiali Ssmo Cordi Iesu dicatae in suburbio Varsaviae",
     "idStatus": "minted",
@@ -14783,6 +14805,28 @@
     }
   },
   {
+    "id": "mag:pius-xi/antoniana-solemnia-1931",
+    "title": "Antoniana solemnia. Ad E. P. D. Eliam Dalla Costa Patavii episcopum, septimo exeunte saeculo ab S. Antonii Patavini obitu decretisque eidem sanctorum caelitum honoribus",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1931-03-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-23-1931-ocr.pdf",
+      "shelf": "aas/1931",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Antoniana solemnia",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 23,
+      "year": 1931,
+      "page": 71
+    }
+  },
+  {
     "id": "mag:pius-xi/cum-nihil-1931",
     "title": "Cum nihil. Fines immutantur inter praefecturas apostolicas de Coquilhatville et de Basankusu in Congo Belgico",
     "idStatus": "minted",
@@ -24816,6 +24860,28 @@
       "volume": 30,
       "year": 1938,
       "page": 59
+    }
+  },
+  {
+    "id": "mag:pius-xi/missionalium-rerum-1937",
+    "title": "Missionalium rerum. Ad Emum P. D. Petrum S. E. E. Presb. Card. Fumasoni Biondi Sacrae Congregationis de Propaganda Fide Praefectum: de christianae artis quae in Missionum regionibus et in Orientalis ritus Ecclesia colitur expositione, in Vaticano a. D. MDCCCCXL habenda",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1937-09-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-29-1937-ocr.pdf",
+      "shelf": "aas/1937",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Missionalium rerum",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 29,
+      "year": 1937,
+      "page": 413
     }
   },
   {
