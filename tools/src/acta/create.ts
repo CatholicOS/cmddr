@@ -856,6 +856,20 @@ export function createFromActa(
     byId.set(k, [...(byId.get(k) ?? []), c]);
   }
   const collided = new Set<ActaCreated>();
+  // Spec §4.3: a record that already exists is not re-held. Where a group of the three passes
+  // below has exactly one pinned member, only its other (new) members are held, the note
+  // naming the pinned record, and the pinned member is created and flagged (pinnedOnly false:
+  // its candidates are a shelf record or held new entries, §4.1 of the ungated report). A group
+  // of two or more pinned members is held whole, as before: loud, for a human to settle.
+  const pinnedOf = (c: ActaCreated) => isPinnedCandidate(c.entry, c.record, pins);
+  const soleP = (group: ActaCreated[]): ActaCreated | null => {
+    const ps = group.filter(pinnedOf);
+    return ps.length === 1 ? ps[0]! : null;
+  };
+  const keptNote = (p: ActaCreated) => `; the pinned record ${p.record.id} is kept (${citeRef(p.entry)}), an existing id being permanent, and flagged`;
+  const flagPinned = (p: ActaCreated, reason: ActaFlag['reason'], note: string, against: DocumentRecord[]) => {
+    flagged.push({ entry: p.entry, record: p.record, reason, note, candidates: against.map(candidateOf), pinnedOnly: false });
+  };
   // One page opens one act (invariant 25): a created record citing a page another entry
   // cites -- a matched shelf record's, or another created record's -- would fail the
   // invariant, and the volumes of 1932-1957 print both shapes behind it: two short
@@ -874,10 +888,17 @@ export function createFromActa(
     const others = (citedByCreated.get(key) ?? []).filter((o) => o !== c);
     const byMatch = citedByMatch.has(key);
     if (!byMatch && others.length === 0) continue;
-    collided.add(c);
     const who = [byMatch ? 'a matched shelf document' : '', others.length ? `${others.length} other entr${others.length === 1 ? 'y' : 'ies'} of the index` : ''].filter(Boolean).join(' and ');
-    hold(c.entry, 'page-shared', `${who} cite${(byMatch ? 1 : 0) + others.length === 1 ? 's' : ''} the same page (${key}); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page`,
-      result.matches.filter((m) => pageKey(m.entry) === key).map((m) => docs.find((d) => d.id === m.documentId)).filter((d): d is DocumentRecord => d !== undefined));
+    const note = `${who} cite${(byMatch ? 1 : 0) + others.length === 1 ? 's' : ''} the same page (${key}); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page`;
+    const shelf = result.matches.filter((m) => pageKey(m.entry) === key).map((m) => docs.find((d) => d.id === m.documentId)).filter((d): d is DocumentRecord => d !== undefined);
+    const p = soleP([c, ...others]);
+    // The pinned record of the page: the page may print two acts, or the new entry be the pinned act's twin.
+    if (p === c) {
+      flagPinned(c, 'possible-identity', `${note}; kept, its id being permanent, and the new entries of the page held`, [...shelf, ...others.map((o) => o.record)]);
+      continue;
+    }
+    collided.add(c);
+    hold(c.entry, 'page-shared', p === null ? note : `${note}${keptNote(p)}`, shelf);
   }
   // An ASS-born and an AAS-born record of one issuer, slug and year created in one run would
   // both be re-minted to the full date by the collision pass: held, as an existing id is.
@@ -888,6 +909,19 @@ export function createFromActa(
   }
   for (const group of byKeyAcross.values()) {
     if (!group.some((c) => c.entry.series === 'ASS') || !group.some((c) => c.entry.series !== 'ASS')) continue;
+    const p = soleP(group);
+    if (p !== null) {
+      // The pinned member stands, of either series; every new member of the slug and year is held.
+      const rest = group.filter((g) => g !== p);
+      for (const c of rest) {
+        collided.add(c);
+        hold(c.entry, 'id-collision', `a pinned record of the run carries the slug of *${c.record.incipit}* in ${c.record.date.slice(0, 4)}; minting beside it would put the pinned id through the collision pass${keptNote(p)}`);
+      }
+      flagPinned(p, rest.every((c) => c.record.date === p.record.date) ? 'possible-identity' : 'same-incipit-elsewhere',
+        `a new entry of the run carries the slug of *${p.record.incipit}* in ${p.record.date.slice(0, 4)} (${rest.map((c) => `${citeRef(c.entry)}, ${c.record.date}`).join('; ')}); held, as minting it would put the pinned id through the collision pass, and a human decides whether it is the same act`,
+        rest.map((c) => c.record));
+      continue;
+    }
     for (const c of group.filter((g) => g.entry.series === 'ASS')) {
       collided.add(c);
       hold(c.entry, 'id-collision', `an AAS-born record of the run carries the slug of *${c.record.incipit}* in ${c.record.date.slice(0, 4)} (${group.filter((g) => g.entry.series !== 'ASS').map((g) => g.record.id).join(', ')}); minting both would re-mint each to the full date`);
@@ -898,10 +932,16 @@ export function createFromActa(
     // record) is out of the same-date group, so the surviving record is not dragged down with it.
     const group = all.filter((c) => !collided.has(c));
     if (group.length < 2) continue;
+    const note = `${group.length} entries of ${group[0]!.entry.date} print the incipit *${group[0]!.record.incipit}*; the identifier scheme cannot tell them apart beyond the full date (${group[0]!.entry.series} ${group.map((g) => `${g.entry.volume} (${g.entry.year}) ${g.entry.page}`).join(', ')})`;
+    const p = soleP(group);
     for (const c of group) {
+      if (c === p) continue;
       collided.add(c);
-      hold(c.entry, 'id-collision',
-        `${group.length} entries of ${c.entry.date} print the incipit *${c.record.incipit}*; the identifier scheme cannot tell them apart beyond the full date (${c.entry.series} ${group.map((g) => `${g.entry.volume} (${g.entry.year}) ${g.entry.page}`).join(', ')})`);
+      hold(c.entry, 'id-collision', p === null ? note : `${note}${keptNote(p)}`);
+    }
+    if (p !== null) {
+      const rest = group.filter((g) => g !== p);
+      flagPinned(p, 'possible-identity', `${note}; the new entr${rest.length === 1 ? 'y' : 'ies'} (${rest.map((c) => citeRef(c.entry)).join('; ')}) held, the pinned record kept, and a human decides whether they are one act`, rest.map((c) => c.record));
     }
   }
   // The in-run guard (#72): the guards above read the shelf, not the run, so an act the index

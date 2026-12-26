@@ -410,6 +410,70 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[first, 'possible-identity'], [bare, 'possible-identity']]);
       expect(r.held[1]!.note).toContain('AAS 22 (1930) 101');
     });
+
+    it('creates a pinned incipit-less act and holds a new entry of the date on another reference (in-run possible-identity)', () => {
+      const bare = { ...first, page: 404, incipit: null, raw: '2 Martii 1930 Ad Episcopos .... 404' };
+      const pins = indexPins([{ id: 'mag:pius-xi/epistle-1930-03-02', idStatus: 'provisional', acta: { series: 'AAS', volume: 22, year: 1930, page: 404 } }]);
+      const r = run([first, bare], [], pins);
+      expect(r.created.map((c) => c.entry)).toEqual([bare]);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[first, 'possible-identity']]);
+      expect(r.flagged.map((f) => [f.entry, f.reason, f.candidates.map((c) => c.id), f.pinnedOnly]))
+        .toEqual([[bare, 'possible-identity', ['mag:pius-xi/cum-proxime-1930'], false]]);
+      expect(r.flagged[0]!.note).toContain('AAS 22 (1930) 101');
+    });
+
+    it('merges the run\'s candidates into the flag the widened guard raised on a pinned record', () => {
+      const shelf = doc({
+        id: 'mag:pius-xi/cum-proxime-1925', incipit: 'Cum proxime', genre: 'encyclical', issuerId: 'rp:pius-xi', date: '1925-12-11',
+        source: { url: 'https://x/y', shelf: 'encyclicals', retrieved: '2026-01-01' },
+      });
+      // Both pinned: a new one would be held by the widened guard and never reach the in-run guard.
+      const both = indexPins([...pinned(first, 'mag:pius-xi/cum-proxime-1930').values(), ...pinned(second, 'mag:pius-xi/cum-proxime-1931').values()].flat());
+      const r = run([first, second], [shelf], both);
+      expect(r.held).toEqual([]);
+      expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930', 'mag:pius-xi/cum-proxime-1931']);
+      // One flag per record and reason: the shelf record and the other pinned record, the two notes joined;
+      // a shelf candidate keeps the flag out of the pinned-only audit.
+      expect(r.flagged.map((f) => [f.record.id, f.reason, f.candidates.map((c) => c.id), f.pinnedOnly])).toEqual([
+        ['mag:pius-xi/cum-proxime-1930', 'same-incipit-elsewhere', ['mag:pius-xi/cum-proxime-1925', 'mag:pius-xi/cum-proxime-1931'], false],
+        ['mag:pius-xi/cum-proxime-1931', 'same-incipit-elsewhere', ['mag:pius-xi/cum-proxime-1925', 'mag:pius-xi/cum-proxime-1930'], false],
+      ]);
+      expect(r.flagged[0]!.note).toContain('1925-12-11');
+      expect(r.flagged[0]!.note).toContain('; another entry of the run carries the same incipit (AAS 23 (1931) 202');
+    });
+
+    // Spec §4.3: a record that already exists is not re-held. The older post-passes (page-shared,
+    // the ASS/AAS slug-and-year pass, the same-date same-incipit pass) hold the new members of a
+    // group with one pinned member and flag the pinned one.
+    it('keeps and flags a pinned record whose page a new entry cites (page-shared), holding the new one', () => {
+      const onPage = { ...first, incipit: 'Alia res', date: '1930-03-05', raw: '5 Martii 1930 Alia res. Ad Episcopos .... 101' };
+      const r = run([first, onPage], [], pinned(first, 'mag:pius-xi/cum-proxime-1930'));
+      expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930']);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[onPage, 'page-shared']]);
+      expect(r.held[0]!.note).toContain('the pinned record mag:pius-xi/cum-proxime-1930 is kept');
+      expect(r.flagged.map((f) => [f.record.id, f.reason, f.candidates.map((c) => c.id), f.pinnedOnly]))
+        .toEqual([['mag:pius-xi/cum-proxime-1930', 'possible-identity', ['mag:pius-xi/alia-res-1930'], false]]);
+      expect(r.flagged[0]!.note).toContain('AAS:22:101');
+      // Two pinned records on one page keep today's behaviour: both held, loudly.
+      const both = indexPins([...pinned(first, 'mag:pius-xi/cum-proxime-1930').values(), ...pinned(onPage, 'mag:pius-xi/alia-res-1930').values()].flat());
+      const loud = run([first, onPage], [], both);
+      expect(loud.created).toEqual([]);
+      expect(loud.held.map((h) => h.reason)).toEqual(['page-shared', 'page-shared']);
+    });
+
+    it('keeps and flags a pinned record beside a new entry of its date and incipit (id-collision), holding the new one', () => {
+      const twice = { ...first, page: 202, raw: '2 Martii 1930 Cum proxime. Ad Episcopos .... 202' };
+      const r = run([first, twice], [], pinned(first, 'mag:pius-xi/cum-proxime-1930'));
+      expect(r.created.map((c) => c.entry)).toEqual([first]);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[twice, 'id-collision']]);
+      expect(r.held[0]!.note).toContain('the pinned record mag:pius-xi/cum-proxime-1930 is kept');
+      expect(r.flagged.map((f) => [f.record.id, f.reason, f.pinnedOnly])).toEqual([['mag:pius-xi/cum-proxime-1930', 'possible-identity', false]]);
+      expect(r.flagged[0]!.note).toContain('AAS 22 (1930) 202');
+      // Two pinned keep today's behaviour.
+      const both = indexPins([{ id: 'mag:pius-xi/cum-proxime-1930', idStatus: 'minted', incipit: 'Cum proxime', acta: { series: 'AAS', volume: 22, year: 1930, page: 101 } },
+        { id: 'mag:pius-xi/cum-proxime-1930', idStatus: 'minted', incipit: 'Cum proxime', acta: { series: 'AAS', volume: 22, year: 1930, page: 202 } }]);
+      expect(run([first, twice], [], both).held.map((h) => h.reason)).toEqual(['id-collision', 'id-collision']);
+    });
   });
 
   it('counts a brief as another genre for the guards, as it was before in-forma-brevis replaced the brief genre', () => {
@@ -813,6 +877,19 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-x/christiani-nominis-1908']);
     expect(r.created[0]!.entry.series).toBe('AAS');
     expect(r.held).toMatchObject([{ reason: 'id-collision', entry: { series: 'ASS', page: 5 } }]);
+  });
+
+  it('keeps and flags a pinned ASS-born record beside a new AAS-born one of its slug and year, holding the AAS one (spec §4.3)', () => {
+    const aas = entry({ pope: 'Pius X', category: 'LITTERAE APOSTOLICAE', incipit: 'Christiani nominis', date: '1908-11-30', year: 1909, volume: 1, page: 9 });
+    const e = ass({ volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-01-22', opening: 'Christiani nominis dum nullo quidem tempore' });
+    const pins = indexPins([{ id: 'mag:pius-x/christiani-nominis-1908', idStatus: 'minted', incipit: 'Christiani nominis', acta: { series: 'ASS', volume: 41, year: 1908, page: 5 } }]);
+    const r = run([aas, e], [], pins);
+    expect(r.created.map((c) => c.entry)).toEqual([e]);
+    expect(r.held).toMatchObject([{ reason: 'id-collision', entry: { series: 'AAS', page: 9 } }]);
+    expect(r.held[0]!.note).toContain('the pinned record mag:pius-x/christiani-nominis-1908 is kept');
+    expect(r.flagged.map((f) => [f.record.id, f.reason, f.candidates.map((c) => c.id), f.pinnedOnly]))
+      .toEqual([['mag:pius-x/christiani-nominis-1908', 'same-incipit-elsewhere', ['mag:pius-x/christiani-nominis-1908'], false]]);
+    expect(r.flagged[0]!.note).toContain('AAS 1 (1909) 9');
   });
 
   it('keeps the AAS-born record when the rejected ASS candidate shares its exact date', () => {
