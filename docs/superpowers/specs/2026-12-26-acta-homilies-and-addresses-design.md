@@ -9,7 +9,7 @@ The owner wants to **cite a papal homily, sermon or allocution by its *Acta* ref
 The work has two phases (the owner's decision, 2026-12-26):
 
 1. **This spec.** Create the records from the *Acta*, so that every such act the index prints has an id and its reference.
-2. **Later, a separate spec.** Cross-match the vatican.va `speeches` and `homilies` shelves with these records, so that each also carries a vatican.va URL and a vernacular title. A matched shelf act joins its *Acta*-born record and keeps that record's pinned id (#71, PR #78). It never mints a second one.
+2. **Later, a separate spec.** Cross-match the vatican.va `speeches` and `homilies` shelves with these records, so that each also carries a vatican.va URL and a vernacular title. A matched shelf act joins its *Acta*-born record. Where that record's pin is minted, the shelf act takes the pinned id (#71, PR #78) and never mints a second one. A provisional pin is never imposed (`pinFor`): a shelf act matched to a provisional record's reference keeps its own id, and `checkPins` reports the pin as changed (`changedProvisional`) for a ruling.
 
 ## 2. Goals, non-goals, anti-goals
 
@@ -73,7 +73,7 @@ The work has two phases (the owner's decision, 2026-12-26):
   
   Curated rows name these entries by reference, quoting the index line, and create them as `discourse-address`. That is the class of the same address in 1943 (AAS 35 (1943) 105) and 1955 (AAS 47 (1955) 212), which the index files under *Allocutiones*. The 1954 one, AAS 46 (1954) 99, it files under *Nuntii radiophonici* (Task 2 report, 2026-12-26). The heading's mapping does not change. A liveness test keeps each row on a parsed entry.
 - **Ordinals by page** (ruling 3). Several allocutions a day are common, so among the *Acta*-born records of one provisional stem the ordinal follows the *Acta* reference: series, volume, part, page. Shelf records of the same stem come after them, ordered as today.
-  - Title order would let any later addition renumber pinned siblings: a released hold, an OCR title fix, or a phase-2 vatican.va record with no *Acta* match.
+  - Title order would let any later addition renumber pinned siblings: a released hold, an OCR title fix, or a phase-2 vatican.va record with no *Acta* match. Page order protects the pinned siblings only from an addition at a later page. An addition at an earlier page of the stem still renumbers the siblings after it, and so does a second member of a stem that had one (its bare id gains the ordinal `-1`).
   - The change must renumber **no existing pinned id**. The report lists any existing stem whose ordinals would move, and if any would, the owner rules before it lands.
   - `checkPins` already makes a moved ordinal loud (`changedProvisional`).
 
