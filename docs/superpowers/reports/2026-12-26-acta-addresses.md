@@ -6,15 +6,15 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 
 ## 0. The committed data is reproduced
 
-- *Acta*-born records in the committed `data/documents/`: 10799. Created by the comparison run: 4485; by the plain run: 10799.
+- *Acta*-born records in the committed `data/documents/`: 10798. Created by the comparison run: 4485; by the plain run: 10798.
 - **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned. Every id the comparison run creates is committed, and the committed ids it does not create are exactly the plain run's new records (the generator throws where neither run reproduces them, or where either of these fails).
-- Shelf records read: 4975. Pins: 10799.
+- Shelf records read: 4975. Pins: 10798.
 
 ## 1. Totals
 
-- Created by the plain run: 10799 — 4485 re-created (created by both runs), **6314 new** (67 minted, 6247 provisional). Of the new, 6314 are entries of the six address categories or ACTA_CREATE_AS, 0 other entries.
+- Created by the plain run: 10798 — 4485 re-created (created by both runs), **6313 new** (67 minted, 6246 provisional). Of the new, 6313 are entries of the six address categories or ACTA_CREATE_AS, 0 other entries.
 - Records the comparison run creates and the plain run does not: 0.
-- Held by the plain run: 3053 rows on 3053 entries; of these, 412 rows on 412 entries of the six address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2645 rows.
+- Held by the plain run: 3054 rows on 3054 entries; of these, 413 rows on 413 entries of the six address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2645 rows.
 - Flags on pinned records: 776 by the plain run (49 §4.1, 727 §4.2 of the ungated report's split), 775 by the comparison run; new flags: 1 (§1.4).
 - ACTA_CREATE_AS rows: 49; created by the plain run: 49 (§10).
 
@@ -29,14 +29,14 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 | `rp:pius-xi` | 2 | 0 | 5 | 0 | 0 | 6 | 0 | 7 | 6 | 13 |
 | `rp:pius-xii` | 399 | 0 | 6 | 4 | 0 | 8 | 16 | 8 | 425 | 433 |
 | `rp:ioannes-xxiii` | 210 | 0 | 7 | 0 | 0 | 0 | 6 | 0 | 223 | 223 |
-| `rp:paulus-vi` | 1075 | 2 | 51 | 0 | 16 | 0 | 8 | 0 | 1152 | 1152 |
+| `rp:paulus-vi` | 1074 | 2 | 51 | 0 | 16 | 0 | 8 | 0 | 1151 | 1151 |
 | `rp:ioannes-paulus-i` | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | 8 |
 | `rp:ioannes-paulus-ii` | 1898 | 0 | 226 | 0 | 193 | 0 | 0 | 0 | 2317 | 2317 |
 | `rp:benedictus-xvi` | 399 | 0 | 274 | 0 | 14 | 0 | 0 | 0 | 687 | 687 |
 | `rp:franciscus-i` | 977 | 0 | 446 | 0 | 5 | 0 | 0 | 0 | 1428 | 1428 |
-| **Total** | 5016 | 2 | 1015 | 4 | 228 | 19 | 30 | 67 | 6247 | 6314 |
+| **Total** | 5015 | 2 | 1015 | 4 | 228 | 19 | 30 | 67 | 6246 | 6313 |
 
-The per-pope rows total 6314, the new count (the generator throws where they differ).
+The per-pope rows total 6313, the new count (the generator throws where they differ).
 
 ### 1.2 Every entry of the six address categories, by outcome
 
@@ -51,12 +51,12 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | Allocutiones | Ioannes Paulus II | 1920 | 0 | 1898 | 0 | 22 |
 | Allocutiones | Ioannes XXIII | 214 | 0 | 210 | 0 | 4 |
 | Allocutiones | Leo XIII | 18 | 2 | 10 | 0 | 6 |
-| Allocutiones | Paulus VI | 1095 | 0 | 1075 | 0 | 20 |
+| Allocutiones | Paulus VI | 1095 | 0 | 1074 | 0 | 21 |
 | Allocutiones | Pius IX | 15 | 1 | 11 | 0 | 3 |
 | Allocutiones | Pius X | 29 | 0 | 21 | 0 | 8 |
 | Allocutiones | Pius XI | 2 | 0 | 2 | 0 | 0 |
 | Allocutiones | Pius XII | 402 | 0 | 399 | 0 | 3 |
-| **Allocutiones** | **all** | 5123 | 3 | 5016 | 0 | 104 |
+| **Allocutiones** | **all** | 5123 | 3 | 5015 | 0 | 105 |
 | Concilium Vaticanum II (ritus) | Ioannes XXIII | 1 | 0 | 0 | 0 | 1 |
 | Concilium Vaticanum II (ritus) | Paulus VI | 2 | 0 | 2 | 0 | 0 |
 | **Concilium Vaticanum II (ritus)** | **all** | 3 | 0 | 2 | 0 | 1 |
@@ -92,7 +92,7 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | ambiguous | 447 | 447 | 0 |
 | claimed-twice | 84 | 84 | 0 |
 | class-mismatch | 159 | 156 | 3 |
-| curated | 68 | 14 | 54 |
+| curated | 69 | 14 | 55 |
 | date-before-pontificate | 1 | 1 | 0 |
 | date-suspect | 1 | 1 | 0 |
 | fused-entry | 6 | 0 | 6 |
@@ -108,7 +108,7 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | reprint | 8 | 7 | 1 |
 | same-incipit-elsewhere | 170 | 164 | 6 |
 | unresolvable-date | 484 | 481 | 3 |
-| **Total** | 3053 | 2645 | 412 |
+| **Total** | 3054 | 2645 | 413 |
 
 | Flag reason | Plain §4.1 | Plain §4.2 | Comparison §4.1 | Comparison §4.2 |
 |---|---:|---:|---:|---:|
@@ -201,13 +201,13 @@ Ruling 1 gives an AAS entry of the six address categories a provisional id; a mi
 | AAS 38 (1946) 15 | `mag:pius-xii/negli-ultimi-sei-anni-1945` | Sermones | `1945 Dec. 24 Negli ultimi sei anni. - A Ssmo D. N. Pio Pp. XII habitus, in pervigilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis . .. 15` |
 | AAS 45 (1953) 181 | `mag:pius-xii/vous-savez-1953` | Allocutiones | `1953 Mart. 15 Vous savez. - Ad Docentes et Alumnos Collegii Brugensis, vulgo « Collège d'Europe » nuncupati 181` |
 
-### 1.7 What rule A releases (2240)
+### 1.7 What rule A releases (2238)
 
-The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2240, of which 2240 of the six address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 494.
+The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2238, of which 2238 of the six address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 494.
 
 ## 2. Held, by reason
 
-The plain run's 412 holds of the six address categories and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.
+The plain run's 413 holds of the six address categories and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.
 
 ### 2.1 *possible-identity* (3), by candidate genre and shelf
 
@@ -239,7 +239,7 @@ Up to 5 examples per candidate genre, by reference:
 | ASS 21 (1888) 705 | 1889-06-30 | Allocutiones | `ASS 21 (1888) 705, ass-21-1888.txt (form-feed page 705), read 2026-12-26: ll. 2-3 'ALLOCUTIO Sanctissimi D. N. Leonis Papae XIII habita in Consistorio die / 30 Iunii anno 1889' -- 30 June 1889, in the volume of 1888-89. Why the row stands: …` | `mag:leo-xiii/quod-nuper-1889` | a same-date record carries the entry's incipit as discourse-address; the join did not pass its class |
 | ASS 35 (1902) 643 | 1903-06-22 | Allocutiones | `ASS 35 (1902) 643, ass-35-1902.txt (form-feed page 643), read 2026-12-26: l. 21 'Die 22 Iunii 1903 in Palatio Apostolico Vaticano SSmus D. N. / Leo Papa XIII Consistorium Secretum habuit', l. 28 'Sanctitas Sua sequentem habuit allocutionem …` | `mag:leo-xiii/nobis-quidem-1903` | a same-date record carries the entry's incipit as discourse-address; the join did not pass its class |
 
-#### curated (54)
+#### curated (55)
 
 | Reference | Date | Category | Index line | Candidates | Note |
 |---|---|---|---|---|---|
@@ -279,6 +279,7 @@ Up to 5 examples per candidate genre, by reference:
 | AAS 68 (1976) 179 | 1976-01-02 | Homiliae | `2 In festo Praesentationis Domini, cum cerei Summo Pontifici ad inter populos paci dicato 179` | — | AAS 68 (1976) 179, aas-68-1976.txt ll. 362-364 under 'XIII - HOMILIAE': the index's two columns are interleaved. l. 362 '1976 Ian. 1 In Basilica Vaticana, die per totum orbem terrarum fovendae' (the World Day of Peace, 1 January, printing no page, which the parser drops), l. 363 '2 In festo Praesentationis Domini, cum cerei Summo Pontifici ad inter populos paci dicato 179', l. 364 '» Febr. antiquum morem traditi sunt 201': the 1 January homily runs on as '[fovendae] paci dicato 179', and the Presentation homily (2 February) as 'In festo Praesentationis Domini, cum cerei Summo Pontifici ad antiquum morem traditi sunt 201' (the 201 entry is held month-only). Read as one entry, the record would carry the date 1976-01-02, which is neither act's, and the head of the one with the page of the other. Held, not created, until a curated split repairs both (CodeRabbit, PR #80, r5060335962; the controller's ruling, 2026-12-26; owner follow-up). |
 | AAS 68 (1976) 265 | 1976-04-15 | Homiliae | `» Apr. Domini 265` | — | The index runs two entries together here (aas-68-1976.txt ll. 367-368, '» Mart. 15 In Patriarchali Archibasilica Lateranensi, feria V in Cena 7 In Basilica" Vaticana, i expleto saeculo ab obitu Pii XII P. M. . 216' / '» Apr. Domini 265'): the entry at 265 is the Holy Thursday homily at the Lateran (PDF page 265 of AAS-68-1976-ocr.pdf, pdftotext l. 7 'Domini », Beatissimo Patre Sacrum peragente. *', l. 31 '* Die 15 mensis aprilis a. 1976.'), whose description the parser reads as the single word `Domini`. Dated from the act by ACTA_INDEX_CORRECTIONS (the deferred addresses, ruling 3, read 2026-12-26); held until a curated entry or title reads the line, since the record's title would carry the OCR's text, never the act's. |
 | AAS 69 (1977) 47 | 1976-12-25 | Allocutiones | `» » 25 In sollemnitate Nativitatis D.N.I.Ch., Apostolicam Benedictio­ nem «Urbi et Orbi» impertiens . 47` | — | AAS 69 (1977) 47, aas-69-1977.txt ll. 271-272 under l. 256 'VIII - ALLOCUTIONES': the Christmas message *Urbi et Orbi* of 25 December 1976, which the index also lists under l. 445 'X - NUNTII RADIOTELEVISIFICI' (l. 447 '1976 Dec. 25 In sollemnitate Nativitatis D.N.I.C, ex externo Basilicae Vaticanae podio 47'), the entry matched to the shelf record `mag:paulus-vi/urbi-et-orbi-christmas-1976`. The volume prints one act at p. 47 (PDF page 47 of AAS-69-1977-ocr.pdf, read 2026-12-26, pdftotext ll. 5-8: 'II / Ad universos Christifideles, in sollemnitate Nativitatis D. N. I. Ch., antequam ex externo Basilicae Vaticanae podio « Urbi et Orbi » Beatissimus Pater impertiit Benedictionem Apostolicam. *'; footnote l. 80 'Die 25 m. decembris a. 1976'). The same act listed twice: held, the message's entry being the act's (owner, 2026-12-26, the deferred addresses' ruling 2). |
+| AAS 69 (1977) 575 | 1977-06-04 | Allocutiones | `» » Ad sacros Praesules ineridianae Gallicae regionis, occasione visi- 575` | — | the index's `ineridianae Gallicae regionis, occasione visi-` is the OCR's misspelling, cut at the line's wrap: the address of 4 June 1977 (AAS 69 (1977) 575, PDF page 575 of AAS-69-1977-ocr.pdf, pdftotext, read 2026-12-26) is headed 'Ad sacros Praesules meridianae Galliae Regionis, occasione ipsorum visitationis « Ad limina » coram admissos.*'. A record created from the line would carry a title the act does not print; held until a title correction can be curated (aas-69-1977.txt l. 360). |
 | AAS 70 (1978) 746 | 1978-09-13 | Allocutiones | `» » 13 Ad Romanae Civitatis supremum Moderatorem 747` | — | AAS 70 (1978) 746 (the index prints 747; ACTA_PAGE_CORRECTIONS), aas-70-1978.txt l. 417 under l. 404 'IV - ALLOCUTIONES': John Paul I's greeting to the Mayor of Rome at the Capitol, on his way to the Lateran the same day (p. 746, PDF page 746 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext ll. 5-7: 'Consistens ad Capitolium, Civitatis Moderatorem his verbis salutavit : / Onorevole Signor Sindaco,'). Its date is the narrative's, 13 September 1978 (p. 745 l. 31); vatican.va dates the address 23 September 1978 ('Al sindaco di Roma', https://www.vatican.va/content/john-paul-i/it/speeches/documents/hf_jp-i_spe_23091978_rome-mayor.html, read 2026-12-26). A disputed date, the Lateran homily's (ACTA_HOLDS '1978:747'): held until a third source settles it, issue #81 part 1 (owner, 2026-12-26). |
 | AAS 70 (1978) 747 | 1978-09-13 | Homiliae | `» » 13 In Lateranensi Basilica, die quo eiusdem possessionem cepit, Romanae dioecesis Episcopus . 747` | — | AAS 70 (1978) 747, aas-70-1978.txt ll. 400-401 under l. 396 'III - HOMILIAE': John Paul I's homily at his possession of the Lateran. The index and the volume's narrative (p. 745, PDF page 745 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext l. 31: 'Statuto die 13 m. septembris, e Vaticanis Aedibus profectus, Patriarchalem Basilicam Lateranensem Ioannes Paulus I adiit') date it 13 September 1978; vatican.va dates the day 23 September 1978. A disputed date: held until a third source (L'Osservatore Romano, or a historian) settles it, issue #81 part 1 (owner, 2026-12-26). |
 | AAS 73 (1981) 64 | 1980-11-16 | Itinera Apostolica | `» » 16 Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad audiendi sacrum praeceptum observandum, ad benevolen­…` | — | AAS 73 (1981) 64, aas-73-1981.txt ll. 392-397 (*Itinera Apostolica*, the German journey of November 1980): the head addresses a crowd, `ad Christifideles in diaspora … commorantes habita`, which the journeys' class rule holds; the *Christianos fratres a Sede Apostolica seiunctos* it would read as a named addressee are the words of the summary the volume prints after *habita*, not the addressee. Held for the later round that reads the crowd lines in the store (owner, 2026-12-26, the deferred addresses' ruling 4). |
@@ -933,9 +934,9 @@ A report filter, not a rule: an entry of the six address categories is listed un
 
 ## 5. Ordinals (ruling 3)
 
-Same-day groups of the six address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 881 groups, 2035 entries, the largest of 10. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1796 are created and 239 held (0 of them `possible-identity` by the in-run guard). Of the groups, 731 are created whole, 30 held whole, and 120 created in part. Page-ordered ordinals number the members of a stem that are created.
+Same-day groups of the six address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 881 groups, 2035 entries, the largest of 10. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1795 are created and 240 held (0 of them `possible-identity` by the in-run guard). Of the groups, 730 are created whole, 30 held whole, and 121 created in part. Page-ordered ordinals number the members of a stem that are created.
 
-Provisional stems (genre and date) with more than one record and at least one new: 637. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
+Provisional stems (genre and date) with more than one record and at least one new: 636. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
 
 | Stem | Records | Id | Reference | Title |
 |---|---:|---|---|---|
@@ -2192,7 +2193,7 @@ Every entry, with its class and outcome:
 
 ## 9. A sample of 30 provisional ids
 
-Every 208th of the 6247 new provisional records, by id, from the first.
+Every 208th of the 6246 new provisional records, by id, from the first.
 
 | Id | Reference | Index line |
 |---|---|---|
@@ -2224,8 +2225,8 @@ Every 208th of the 6247 new provisional records, by id, from the first.
 | `mag:paulus-vi/discourse-address-1970-11-09` | AAS 62 (1970) 773 | `» » 9 Ad Maiestatem Suam Hailé Selassié, Aethiopiae Imperato- rem 773` |
 | `mag:paulus-vi/discourse-address-1973-10-08` | AAS 65 (1973) 554 | `» » 8 Ad Excellentissimum Virum Lloyd Thomson, Summo Pontifici crediti muneris testes tradentem Litteras, quibus ab Austra­ liae Praeside apud Sedem Apostolicam primus cum aucto­ ritate Legatus constituitur 554` |
 | `mag:paulus-vi/discourse-address-1976-12-17` | AAS 68 (1976) 736 | `» » 17 Ad Exc.mum Virum S. A. M. S. Kibria, legatum Reipublicae Bangladesanae apud Sedem Apostolicam ...... 736` |
-| `mag:pius-xii/discourse-address-1939-10-18` | AAS 31 (1939) 611 | `» Oct. 18 Ad Legatum Lithuanae Nationis 611` |
-| `mag:pius-xii/discourse-address-1952-10-09` | AAS 44 (1952) 826 | `» Oct. 9 Moderatoribus ac alumnis Pont. Coli. Germanici-Hungarici, quar­ tum impletum saeculum ab eiusdem Collegii ortu celebrantibus . 826` |
+| `mag:pius-xii/discourse-address-1939-11-10` | AAS 31 (1939) 674 | `» Nov. 10 Ad Legatum Haitianae Nationis ......... 674` |
+| `mag:pius-xii/discourse-address-1952-10-12` | AAS 44 (1952) 830 | `» » 12 Viris, ab Actione Catholica ex tota Italia Romae in foro Sancti Pe­ tri coadunatis, tricesimum revolutum annum ab eorum unione condita celebrantibus 830` |
 
 ## 10. The entries ACTA_CREATE_AS creates under another class
 

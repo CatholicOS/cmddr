@@ -54352,7 +54352,7 @@
     }
   },
   {
-    "id": "mag:paulus-vi/discourse-address-1977-06-04-1",
+    "id": "mag:paulus-vi/discourse-address-1977-06-04",
     "title": "Ad Villelmum R. Tolbert, Reipublicae Liberianae Praesidem",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -54370,27 +54370,6 @@
       "volume": 69,
       "year": 1977,
       "page": 421
-    }
-  },
-  {
-    "id": "mag:paulus-vi/discourse-address-1977-06-04-2",
-    "title": "Ad sacros Praesules ineridianae Gallicae regionis, occasione visi-",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:paulus-vi",
-    "issuerType": "pope",
-    "date": "1977-06-04",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
-      "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 69,
-      "year": 1977,
-      "page": 575
     }
   },
   {

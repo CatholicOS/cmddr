@@ -2135,13 +2135,13 @@ era and in total; the AAS-only records of every other era are in the *after* col
 | `rp:pius-xi` | 158 | 1016 | 61 | 1174 |
 | `rp:pius-xii` | 260 | 1663 | 74 | 1923 |
 | `rp:ioannes-xxiii` | 193 | 617 | 0 | 810 |
-| `rp:paulus-vi` | 777 | 1707 | 92 | 2484 |
+| `rp:paulus-vi` | 777 | 1706 | 92 | 2483 |
 | `rp:ioannes-paulus-i` | 7 | 8 | 8 | 15 |
 | `rp:ioannes-paulus-ii` | 2105 | 2465 | 9 | 4570 |
 | `rp:benedictus-xvi` | 301 | 855 | 90 | 1156 |
 | `rp:franciscus-i` | 366 | 1822 | 0 | 2188 |
-| **Popes of the AAS** | **4536** | **10594** | **391** | **15130** |
-| **Registry** | **4975** | **10594** | **391** | **15774** |
+| **Popes of the AAS** | **4536** | **10593** | **391** | **15129** |
+| **Registry** | **4975** | **10593** | **391** | **15773** |
 
 The registry total also counts the 205 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
 
@@ -2204,15 +2204,15 @@ create-only category (homilies, sermons, allocutions) the join matches by a cura
 | `mag:benedictus-xvi/robensis-2012` | 2012-02-11 | papal-bull+apostolic-constitution | Constitutiones Apostolicae (AAS 104 (2012) 400: *Ad expeditius*); Constitutiones Apostolicae (AAS 104 (2012) 401: *Ad aptius provehendam*) | ambiguous (§5) |
 | `mag:benedictus-xvi/tenkodogoensis-2012` | 2012-02-11 | papal-bull+apostolic-constitution | Constitutiones Apostolicae (AAS 104 (2012) 400: *Ad expeditius*); Constitutiones Apostolicae (AAS 104 (2012) 401: *Ad aptius provehendam*) | ambiguous (§5) |
 | `mag:benedictus-xvi/segheneitensis-2012` | 2012-02-13 | papal-bull+apostolic-constitution | — | no index entry on this date |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-07-1` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-07-2` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-1` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-2` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-3` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-4` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-5` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-6` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-7` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-07-1` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | class mismatch or another act of the date (§6) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-07-2` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | class mismatch or another act of the date (§6) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-1` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | class mismatch or another act of the date (§6) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-2` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | class mismatch or another act of the date (§6) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-3` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | class mismatch or another act of the date (§6) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-4` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | class mismatch or another act of the date (§6) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-5` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | class mismatch or another act of the date (§6) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-6` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | class mismatch or another act of the date (§6) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-7` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | class mismatch or another act of the date (§6) |
 | `mag:benedictus-xvi/gbokensis-2012` | 2012-12-29 | papal-bull+apostolic-constitution | — | December: the next volume |
 | `mag:benedictus-xvi/katsinensis-alensis-2012` | 2012-12-29 | papal-bull+apostolic-constitution | — | December: the next volume |
 
