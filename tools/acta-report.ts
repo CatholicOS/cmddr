@@ -261,7 +261,12 @@ p('   evidence: the 40 ambiguous entries (§4) and the 12 documents two entries 
 p(`2. **The Francis shelves are selections, and the index is the record.** The index names ${constitutionsInIndex()} apostolic constitutions and ${lettersInIndex()}`);
 p('   apostolic letters over 2015–2024; vatican.va\'s apost_constitutions and apost_letters shelves carry 49 and 59 (plain) for the');
 p('   same pontificate, and the *bulls* shelf none of the ' + decretals + ' canonisation decretals. Almost every unmatched entry of §6 is a');
-p('   **shelf gap** of this kind, or since #72 a letter or message of a shelf not harvested, and every one prints a date and a page:');
+// §6's entries (harvestedness 'yes', as unmatchedBy reads them below): the index prints a page for
+// every one, and a day for all but the month-only ones, counted here, not typed.
+const sec6MonthOnly = result.unmatched.filter((u) => harvestedness(u.entry) === 'yes' && !/^\d{4}-\d{2}-\d{2}$/.test(u.entry.date));
+p('   **shelf gap** of this kind, or since #72 a letter or message of a shelf not harvested, and every one prints a page and'
+  + (sec6MonthOnly.length === 0 ? ' a date:'
+    : ` all but ${sec6MonthOnly.length} a full date (${sec6MonthOnly.map((u) => `${label(u.entry)}, ${cite(u.entry)}, the month only`).join('; ')}):`));
 p('   the creator made ' + creation.created.length + ' of them documents (§8) and held ' + creation.held.length + ' with a reason (§9).');
 p('3. **The index\'s chronology is not reliable at the ditto mark — and once it was the parser.** Two acts the shelf holds are');
 p('   entered under the wrong month (*Vultum Dei quaerere* reads 29 July for 29 June; *De concordia inter Codices* 31 March for');
