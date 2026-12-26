@@ -25,7 +25,7 @@ import {
   type ActaCreated, type ActaCreation, type ActaFlag, type ActaHoldRow,
 } from './src/acta/create.js';
 import { categoryForHeading } from './src/acta/categories.js';
-import { ACTA_CREATE_AS, ACTA_MATCH_OVERRIDES, curationKey, overrideKey } from './src/acta/curation.js';
+import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_MATCH_OVERRIDES, ACTA_UNREAD_LINES_HELD, curationKey, overrideKey } from './src/acta/curation.js';
 import { correctedEntry } from './src/acta/match.js';
 import { resolveIncipitCollisions } from './src/harvest/collisions.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
@@ -115,8 +115,8 @@ const count = <T>(xs: T[], key: (x: T) => string) => {
 };
 /** An entry as both runs know it: its reference, date and printed line, which both runs correct alike. */
 const runKey = (e: ActaEntry) => `${citeRef(e)}|${e.date}|${e.raw}`;
-/** An entry by its volume and its line as printed, which no correction touches. */
-const lineKey = (e: ActaEntry) => `${e.series}|${e.volume}|${e.part ?? ''}|${e.raw}`;
+/** An entry by its volume and its line as printed, which no correction touches; a curated entry (ACTA_CURATED_ENTRIES) may quote the line another entry is read from, and is told apart. */
+const lineKey = (e: ActaEntry) => `${e.series}|${e.volume}|${e.part ?? ''}|${e.raw}${e.pageSource === 'curated' ? '|curated' : ''}`;
 const pageKey = (e: ActaEntry) => `${e.series}:${e.volume}${e.part ? `-${e.part}` : ''}:${e.page}`;
 const createAsRow = (e: ActaEntry) => (e.series === 'ASS' ? undefined : ACTA_CREATE_AS[curationKey(e)]);
 /** The entries the spec brings in: the address categories, and the ACTA_CREATE_AS entries. */
@@ -651,6 +651,8 @@ p();
    * only` where no `Homilia` is printed, and `one page for the rite` where the line prints neither word.
    */
   const pagesPrinted = (e: ActaEntry): string => {
+    // A homily the index gives no page of its own, curated at its page (ACTA_CURATED_ENTRIES).
+    if (e.pageSource === 'curated') return 'homily page (curated entry)';
     const raw = e.raw.replace(/\s+/g, ' ');
     const at = raw.search(/Homilia/);
     if (at < 0) return /Proclamatio/.test(raw) ? 'Proclamatio only' : 'one page for the rite';
@@ -678,7 +680,7 @@ p();
     p();
     p('| Pages printed | Entries |');
     p('|---|---:|');
-    for (const k of ['homily page', 'shared page', 'Proclamatio only', 'one page for the rite']) p(`| ${k} | ${split.get(k) ?? 0} |`);
+    for (const k of ['homily page', 'homily page (curated entry)', 'shared page', 'Proclamatio only', 'one page for the rite']) p(`| ${k} | ${split.get(k) ?? 0} |`);
     p(`| **Total** | ${canon.length} |`);
     p();
     // Every canonisation entry beside a same-date entry of the core categories: one act indexed twice, or two acts.
@@ -741,7 +743,7 @@ for (const [key, row] of Object.entries(ACTA_CREATE_AS).sort((a, b) => cmp(a[0],
   p(`| ${code(key)} | ${code(row.indexLine)} | ${outcome(e)} | ${hs.length ? hs.map((h) => cands(now, h.candidates)).join('; ') : '—'} | ${hs.length ? hs.map((h) => md(h.note)).join('; ') : '—'} |`);
 }
 p();
-p('Two more addresses of the series the parser reads no entry for. Each needs a curated entry (ACTA_CURATED_ENTRIES, the owner\'s second rulings, spec §5.7 G) before an ACTA_CREATE_AS row can name it. The fixture lines, quoted, and what the join reads at each:');
+p('Two more addresses of the series the parser reads no entry for: a curated entry (ACTA_CURATED_ENTRIES, the owner\'s second rulings, spec §5.7 G) lets an ACTA_CREATE_AS row name one, and the owner holds the other (ACTA_UNREAD_LINES_HELD). The fixture lines, quoted, and what the join reads at each:');
 p();
 {
   /** The heading line and the lines after it up to the next heading, from the fixture. */
@@ -758,7 +760,12 @@ p();
     const onPage = now.acta.entries.filter((e) => e.series === 'AAS' && e.volume === volume && e.page === page);
     const parsed = onPage.filter((e) => e.pageSource !== 'curated');
     const curated = onPage.filter((e) => e.pageSource === 'curated');
-    const fate = curated.length ? ` Curated entry (ACTA_CURATED_ENTRIES): ${curated.map((e) => `${catId(e)}: ${line(e)}, ${outcome(e)}`).join('; ')}.` : ' Curated entry (ACTA_CURATED_ENTRIES): none.';
+    const key = `${year}:${page}`;
+    const held = ACTA_UNREAD_LINES_HELD[key];
+    if (curated.length && held) throw new Error(`${key}: both a curated entry and a held unread line`);
+    const fate = curated.length ? ` Curated entry (ACTA_CURATED_ENTRIES): ${curated.map((e) => `${catId(e)}: ${line(e)}, ${outcome(e)}`).join('; ')}.`
+      : held ? ` **Held** by the owner's ruling (ACTA_UNREAD_LINES_HELD \`${key}\`): ${md(held.reason)}`
+      : ' Curated entry (ACTA_CURATED_ENTRIES): none; no ruling holds it.';
     return `${file} ${rows.join('; ')}. Entries the parser reads at ${citeRef({ series: 'AAS', volume, year, page })}, of any category: ${parsed.length}${parsed.length ? ` (${parsed.map((e) => `${catId(e)}: ${line(e)}`).join('; ')})` : ''}.${fate}`;
   };
   p(`- **AAS 37 (1945) 33**, heading \`IUSTRUCTIO PASTORALIS\` (the OCR's *Instructio*), no date on the line: ${quote('aas-37-1945.txt', /IUSTRUCTIO PASTORALIS/, 1945, 33)}`);

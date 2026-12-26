@@ -12,7 +12,7 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 
 ## 1. Totals
 
-- Created by the plain run: 10256 — 4485 re-created (created by both runs), **5771 new** (32 minted, 5739 provisional). Of the new, 5771 are entries of the five address categories or ACTA_CREATE_AS, 0 other entries.
+- Created by the plain run: 10257 — 4485 re-created (created by both runs), **5772 new** (32 minted, 5740 provisional). Of the new, 5772 are entries of the five address categories or ACTA_CREATE_AS, 0 other entries.
 - Records the comparison run creates and the plain run does not: 0.
 - Held by the plain run: 2998 rows on 2998 entries; of these, 357 rows on 357 entries of the five address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2644 rows.
 - Flags on pinned records: 779 by the plain run (52 §4.1, 727 §4.2 of the ungated report's split), 775 by the comparison run; new flags: 4 (§1.4).
@@ -29,14 +29,14 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 | `rp:pius-xi` | 2 | 0 | 5 | 0 | 6 | 0 | 7 | 6 | 13 |
 | `rp:pius-xii` | 380 | 0 | 5 | 3 | 18 | 13 | 8 | 411 | 419 |
 | `rp:ioannes-xxiii` | 189 | 0 | 7 | 0 | 0 | 4 | 0 | 200 | 200 |
-| `rp:paulus-vi` | 964 | 2 | 53 | 0 | 0 | 0 | 0 | 1019 | 1019 |
+| `rp:paulus-vi` | 964 | 2 | 53 | 0 | 0 | 1 | 0 | 1020 | 1020 |
 | `rp:ioannes-paulus-i` | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | 8 |
 | `rp:ioannes-paulus-ii` | 1783 | 0 | 297 | 0 | 0 | 0 | 0 | 2080 | 2080 |
 | `rp:benedictus-xvi` | 399 | 0 | 274 | 0 | 0 | 0 | 0 | 673 | 673 |
 | `rp:franciscus-i` | 917 | 0 | 424 | 0 | 0 | 0 | 0 | 1341 | 1341 |
-| **Total** | 4658 | 2 | 1065 | 3 | 26 | 17 | 32 | 5739 | 5771 |
+| **Total** | 4658 | 2 | 1065 | 3 | 26 | 18 | 32 | 5740 | 5772 |
 
-The per-pope rows total 5771, the new count (the generator throws where they differ).
+The per-pope rows total 5772, the new count (the generator throws where they differ).
 
 ### 1.2 Every entry of the five address categories, by outcome
 
@@ -74,9 +74,9 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | Sermones | Pius XII | 19 | 0 | 18 | 0 | 1 |
 | **Sermones** | **all** | 29 | 0 | 26 | 0 | 3 |
 | Sollemnes canonizationes | Ioannes XXIII | 6 | 0 | 4 | 0 | 2 |
-| Sollemnes canonizationes | Paulus VI | 8 | 0 | 0 | 0 | 8 |
+| Sollemnes canonizationes | Paulus VI | 9 | 0 | 1 | 0 | 8 |
 | Sollemnes canonizationes | Pius XII | 19 | 0 | 13 | 0 | 6 |
-| **Sollemnes canonizationes** | **all** | 33 | 0 | 17 | 0 | 16 |
+| **Sollemnes canonizationes** | **all** | 34 | 0 | 18 | 0 | 16 |
 
 ### 1.3 Held entries and flags by reason
 
@@ -202,7 +202,7 @@ Up to 5 examples per candidate genre, by reference:
 | AAS 46 (1954) 357 | 1954-06-12 | Sollemnes canonizationes | `» Iunii 12 Beatorum Petri Aloisii Chanel, Martyris, Gasparis Del Bufalo, Iosephi Pignatelli, Dominici Savio, Confessorum, et Beatae Mariae Crucifixae Di Rosa, Virginis, in platea S. Petri ad valvas Basilicae Vaticanae peracta 357` | — | AAS 46 (1954) 357, aas-46-1954.txt ll. 269-272 under l. 265 'VI - IN SOLLEMNIBUS CANONIZATIONIBUS': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1954-06-12, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)). |
 | AAS 52 (1960) 497 | 1960-06-12 | Sollemnes canonizationes | `1960 Iun. 12 Beati Ioannis de Ribera, Confessoris, in Basilica Vaticana, in festo SSmae Trinitatis, peracta . . 497` | — | AAS 52 (1960) 497, aas-52-1960.txt ll. 26-27 under l. 25 'III - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1960-06-12, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)). |
 | AAS 53 (1961) 289 | 1961-05-11 | Sollemnes canonizationes | `1961 Maii 11 Beatae Mariae Bertillae Boscardin, Virginis, ex Instituto Soro­ rum Magistrarum a S. Dorothea Filiarum Sacrorum Cor­ dium, in Basilica Vaticana, in festo Ascensionis D. N. I. Ch., peracta 289` | — | AAS 53 (1961) 289, aas-53-1961.txt ll. 75-78 under l. 72 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1961-05-11, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)). |
-| AAS 56 (1964) 901 | 1964-10-18 | Sollemnes canonizationes | `1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium, die xvin mensis Octobris a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati­ cana peracta ...... .... 901` | — | AAS 56 (1964) 901, aas-56-1964.txt ll. 111-114 under l. 110 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1964-10-18, not the homily. The store text (~/development/sources/AAS/txt/aas-56-1964.txt, read 2026-12-26) prints at p. 901 'IN SOLLEMNI CANONIZATIONE' and the postulation 'Ad postulationem instanter, instantius, instantissime factam', at p. 902 the formula 'Ad honorem Sanctae et individuae Trinitatis' … 'Sanctos esse decernimus', and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,' -- the homily the index gives no page of its own. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)). |
+| AAS 56 (1964) 901 | 1964-10-18 | Sollemnes canonizationes | `1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium, die xvin mensis Octobris a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati­ cana peracta ...... .... 901` | — | AAS 56 (1964) 901, aas-56-1964.txt ll. 111-114 under l. 110 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1964-10-18, not the homily. The store text (~/development/sources/AAS/txt/aas-56-1964.txt, read 2026-12-26) prints at p. 901 'IN SOLLEMNI CANONIZATIONE' and the postulation 'Ad postulationem instanter, instantius, instantissime factam', at p. 902 the formula 'Ad honorem Sanctae et individuae Trinitatis' … 'Sanctos esse decernimus', and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,' -- the homily, which the index gives no page of its own; it is created at p. 903 from the curated entry ACTA_CURATED_ENTRIES '1964:903' (owner, 2026-12-26). Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)). |
 | AAS 59 (1967) 1017 | 1967-10-29 | Sollemnes canonizationes | `1967 Oct. 29 Beati Benildi, ex Instituto Fratrum Scholarum Christianarum, in Patriarchali Basilica Vaticana, in festo Domini nostri Iesu Christi Regis, peracta 1017` | — | AAS 59 (1967) 1017, aas-59-1967.txt ll. 66-68 under l. 64 'SOLLEMNIS CANONIZATIO': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1967-10-29, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)). |
 | AAS 62 (1970) 81 | 1970-01-25 | Sollemnes canonizationes | `1970 Ian. 25 Beatae Mariae a Solitudine Torres Acosta, virginis, funda­ tricis Instituti Servarum Infirmis Ministrantium, die XXV mensis ianuarii a. MCMLXX, dominica tertia per annum, in Basilica Vaticana peracta 81` | — | AAS 62 (1970) 81, aas-62-1970.txt ll. 37-40 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-01-25, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)). |
 | AAS 62 (1970) 385 | 1970-05-03 | Sollemnes canonizationes | `» Maii 3 Beati Leonardi Murialdi, Confessoris, conditoris Piae So­ cietatis Taurinensis a S. Ioseph, die III mensis maii a. MCMLXX, dominica sexta Paschae, in Basilica Vaticana peracta 385` | — | AAS 62 (1970) 385, aas-62-1970.txt ll. 41-44 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-05-03, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)). |
@@ -748,7 +748,7 @@ A report filter, not a rule: an entry of the five address categories is listed u
 
 ## 5. Ordinals (ruling 3)
 
-Same-day groups of the five address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 757 groups, 1715 entries, the largest of 18. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1522 are created and 193 held (0 of them `possible-identity` by the in-run guard). Of the groups, 652 are created whole, 31 held whole, and 74 created in part. Page-ordered ordinals number the members of a stem that are created.
+Same-day groups of the five address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 758 groups, 1717 entries, the largest of 18. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1523 are created and 194 held (0 of them `possible-identity` by the in-run guard). Of the groups, 652 are created whole, 31 held whole, and 75 created in part. Page-ordered ordinals number the members of a stem that are created.
 
 Provisional stems (genre and date) with more than one record and at least one new: 553. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
 
@@ -1001,10 +1001,10 @@ Created by the owner's ruling D (spec §5.7), and counted among the five address
 | Sollemnes canonizationes | Ioannes XXIII | 1961 | 1 | 0 | 0 | 1 |
 | Sollemnes canonizationes | Ioannes XXIII | 1962 | 1 | 0 | 0 | 1 |
 | Sollemnes canonizationes | Ioannes XXIII | 1963 | 2 | 0 | 0 | 2 |
-| Sollemnes canonizationes | Paulus VI | 1964 | 1 | 0 | 0 | 1 |
+| Sollemnes canonizationes | Paulus VI | 1964 | 2 | 0 | 0 | 2 |
 | Sollemnes canonizationes | Paulus VI | 1967 | 1 | 0 | 0 | 1 |
 | Sollemnes canonizationes | Paulus VI | 1970 | 6 | 0 | 0 | 6 |
-| **Sollemnes canonizationes** | **all** | | 33 | 0 | 5 | 28 |
+| **Sollemnes canonizationes** | **all** | | 34 | 0 | 5 | 29 |
 | Itinera Apostolica | Paulus VI | 1964 | 1 | 0 | 0 | 1 |
 | Itinera Apostolica | Paulus VI | 1967 | 3 | 0 | 0 | 3 |
 | Itinera Apostolica | Paulus VI | 1968 | 3 | 0 | 0 | 3 |
@@ -1068,6 +1068,7 @@ Created by the owner's ruling D (spec §5.7), and counted among the five address
 | Sollemnes canonizationes | AAS 55 (1963) 7 | 1962-12-09 | Ioannes XXIII | `1962 Dec. 9 Beatorum : Petri Iuliani Eymard, Confessoris, conditoris Congrega­tionis Presbyterorum et Societatis Ancillarum a Sanctissimo Sacramento; Antonii Mariae Pucci, Confessoris, sacerdotis ex Ordine Servorum Beatae Mariae Virginis; F…` | homily page | none | created `mag:ioannes-xxiii/homily-1962-12-09` |
 | Sollemnes canonizationes | AAS 55 (1963) 67 | 1963-01-20 | Ioannes XXIII | `1963 Ian. 20 Beati "Vincentii Pallotti, Confessoris, conditoris Societatis Aposto­ latus Catholici 65 Canonizationis formula 66 Summi Pontificis Homilia 67` | homily page | none | created `mag:ioannes-xxiii/homily-1963-01-20` |
 | Sollemnes canonizationes | AAS 56 (1964) 901 | 1964-10-18 | Paulus VI | `1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium, die xvin mensis Octobris a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati­ cana peracta ...... .... 901` | one page for the rite | none | held: curated |
+| Sollemnes canonizationes | AAS 56 (1964) 903 | 1964-10-18 | Paulus VI | `1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium, die xvin mensis Octobris a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati­ cana peracta ...... .... 901` | homily page (curated entry) | none | created `mag:paulus-vi/homily-1964-10-18` |
 | Sollemnes canonizationes | AAS 59 (1967) 1017 | 1967-10-29 | Paulus VI | `1967 Oct. 29 Beati Benildi, ex Instituto Fratrum Scholarum Christianarum, in Patriarchali Basilica Vaticana, in festo Domini nostri Iesu Christi Regis, peracta 1017` | one page for the rite | none | held: curated |
 | Sollemnes canonizationes | AAS 62 (1970) 81 | 1970-01-25 | Paulus VI | `1970 Ian. 25 Beatae Mariae a Solitudine Torres Acosta, virginis, funda­ tricis Instituti Servarum Infirmis Ministrantium, die XXV mensis ianuarii a. MCMLXX, dominica tertia per annum, in Basilica Vaticana peracta 81` | one page for the rite | none | held: curated |
 | Sollemnes canonizationes | AAS 62 (1970) 385 | 1970-05-03 | Paulus VI | `» Maii 3 Beati Leonardi Murialdi, Confessoris, conditoris Piae So­ cietatis Taurinensis a S. Ioseph, die III mensis maii a. MCMLXX, dominica sexta Paschae, in Basilica Vaticana peracta 385` | one page for the rite | none | held: curated |
@@ -1076,17 +1077,18 @@ Created by the owner's ruling D (spec §5.7), and counted among the five address
 | Sollemnes canonizationes | AAS 62 (1970) 488 | 1970-06-21 | Paulus VI | `» Iun. 21 Beati Nicolai Tavelié et sociorum martyrum ex ordine Fra­ trum Minorum, die xxi mensis iunii a. MCMLXX, domi­ nica quinta post Pentecosten, in Basilica Vaticana pe­ racta 488` | one page for the rite | none | held: curated |
 | Sollemnes canonizationes | AAS 62 (1970) 745 | 1970-10-25 | Paulus VI | `» Oct. 25 Beatorum Quadraginta Martyrum Angliae et Cambriae, die XXV mensis octobris a. MCMLXX, in Basilica Vaticana peracta 745` | one page for the rite | none | held: curated |
 
-### 8.2 The pages a canonisation line prints (33 entries)
+### 8.2 The pages a canonisation line prints (34 entries)
 
 Ruling D creates the canonisation homily at the homily's page. Only the first two kinds below print that page; for the others the page the record cites is the proclamation's or the rite's, read from the line, not from the volume.
 
 | Pages printed | Entries |
 |---|---:|
 | homily page | 15 |
+| homily page (curated entry) | 1 |
 | shared page | 2 |
 | Proclamatio only | 3 |
 | one page for the rite | 13 |
-| **Total** | 33 |
+| **Total** | 34 |
 
 ### 8.3 Canonisation entries beside a same-date entry of *Allocutiones*, *Homiliae*, *Sermones* (5 pairs)
 
@@ -1499,7 +1501,7 @@ No entry of *Allocutiones*, *Homiliae*, *Sermones* shares the pope and the date:
 
 ## 9. A sample of 30 provisional ids
 
-Every 191th of the 5739 new provisional records, by id, from the first.
+Every 191th of the 5740 new provisional records, by id, from the first.
 
 | Id | Reference | Index line |
 |---|---|---|
@@ -1531,8 +1533,8 @@ Every 191th of the 5739 new provisional records, by id, from the first.
 | `mag:paulus-vi/discourse-address-1970-05-09` | AAS 62 (1970) 439 | `» » 9 In Aede Sixtina habita, ad Sanctitatem Suam Vasken I, Catholicos de Etchmindzine, Patriarcham Supremum Armeniorum, quem comiter Beatissimus Pater excepit, pias cum eo fundens preces 439` |
 | `mag:paulus-vi/discourse-address-1974-03-14` | AAS 66 (1974) 235 | `» » 14 Membris Pontificiae Commissionis Biblicae Romae plenarium coetum habentibus 235` |
 | `mag:paulus-vi/discourse-address-1977-02-17-2` | AAS 69 (1977) 342 | `» » 17 Ad provinciae eccles. Compostellanae, in Hispania, sacros Praesules 342` |
-| `mag:pius-xii/discourse-address-1941-05-22` | AAS 33 (1941) 184 | `'» Maii 22 Ad puellas in Actione Catholica Romae adlaborantes . 184` |
-| `mag:pius-xii/discourse-address-1953-03-27` | AAS 45 (1953) 238 | `» » 27 Ad Parochos Urbis et Concionatores sacri temporis quadragesi­ malis 238` |
+| `mag:pius-xii/discourse-address-1941-04-20` | AAS 33 (1941) 155 | `» : Apr. 20 Ad laborantes in Actione Catholica ex Studiorum Ita­ liae Universitatibus Romae coadunatos 155` |
+| `mag:pius-xii/discourse-address-1953-03-19` | AAS 45 (1953) 230 | `» » 19 Docentibus atque Alumnis popularium scholarum ob Conven­ tum de adultorum institutione ex Italia Romae coadunatis 230` |
 
 ## 10. The Lenten addresses under *Hortationes*
 
@@ -1544,7 +1546,7 @@ The ACTA_CREATE_AS rows (curation.ts), which create Pius XII's Lenten address to
 | `1948:315` | `1948 Martii 10 Ad parochos Urbis et concionatores sacri temporis quadragesimalis 315` | created `mag:pius-xii/discourse-address-1948-03-10` | — | — |
 | `1949:182` | `1949 Martii 23 182` | created `mag:pius-xii/discourse-address-1949-03-23` | — | — |
 
-Two more addresses of the series the parser reads no entry for. Each needs a curated entry (ACTA_CURATED_ENTRIES, the owner's second rulings, spec §5.7 G) before an ACTA_CREATE_AS row can name it. The fixture lines, quoted, and what the join reads at each:
+Two more addresses of the series the parser reads no entry for: a curated entry (ACTA_CURATED_ENTRIES, the owner's second rulings, spec §5.7 G) lets an ACTA_CREATE_AS row name one, and the owner holds the other (ACTA_UNREAD_LINES_HELD). The fixture lines, quoted, and what the join reads at each:
 
-- **AAS 37 (1945) 33**, heading `IUSTRUCTIO PASTORALIS` (the OCR's *Instructio*), no date on the line: aas-37-1945.txt l. 278: 'IX - IUSTRUCTIO PASTORALIS'; l. 279: 'PAG.'; l. 280: 'Ad Parochos Urbis et concionatores sacri temporis qua­'; l. 281: 'dragesimalis : de Sacramentis . 33'. Entries the parser reads at AAS 37 (1945) 33, of any category: 0. Curated entry (ACTA_CURATED_ENTRIES): none.
+- **AAS 37 (1945) 33**, heading `IUSTRUCTIO PASTORALIS` (the OCR's *Instructio*), no date on the line: aas-37-1945.txt l. 278: 'IX - IUSTRUCTIO PASTORALIS'; l. 279: 'PAG.'; l. 280: 'Ad Parochos Urbis et concionatores sacri temporis qua­'; l. 281: 'dragesimalis : de Sacramentis . 33'. Entries the parser reads at AAS 37 (1945) 33, of any category: 0. **Held** by the owner's ruling (ACTA_UNREAD_LINES_HELD `1945:33`): Pius XII's Lenten address to the parish priests and Lenten preachers of Rome, on the Sacraments, which the index prints with no date. The act prints none either: the volume (~/development/sources/AAS/pdf/AAS-37-1945-ocr.pdf, pp. 33-43, read with pdftotext on 2026-12-26) opens p. 33 'INSTRUCTIO PASTORALIS / Ad Parochos Urbis et concionatores sacri temporis quadragesimalis: / de Sacramentis.' and closes p. 43 '… la Nostra paterna / Apostolica Benedizione.' with no dateline and no dating note; the only date is the fascicle's, '28 Februarii 1945' (Num. 2; the sheet signature 'ACTA, vol. XII, n. 2. — 28-2-945.'). Held until a date is found (owner, 2026-12-26).
 - **AAS 41 (1949) 182**, 23 March, a date and a page but no head: aas-41-1949.txt l. 475: 'XII - HORTATIO'; l. 477: '1949 Martii 23 182'. Entries the parser reads at AAS 41 (1949) 182, of any category: 0. Curated entry (ACTA_CURATED_ENTRIES): Hortationes: `XII - HORTATIO 1949 Martii 23 182`, created `mag:pius-xii/discourse-address-1949-03-23`.

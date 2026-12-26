@@ -1346,7 +1346,7 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
   },
   '1964:901': {
     indexLine: "1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium, die xvin mensis Octobris a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati­ cana peracta ...... .... 901",
-    reason: "AAS 56 (1964) 901, aas-56-1964.txt ll. 111-114 under l. 110 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1964-10-18, not the homily. The store text (~/development/sources/AAS/txt/aas-56-1964.txt, read 2026-12-26) prints at p. 901 'IN SOLLEMNI CANONIZATIONE' and the postulation 'Ad postulationem instanter, instantius, instantissime factam', at p. 902 the formula 'Ad honorem Sanctae et individuae Trinitatis' … 'Sanctos esse decernimus', and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,' -- the homily the index gives no page of its own. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 56 (1964) 901, aas-56-1964.txt ll. 111-114 under l. 110 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1964-10-18, not the homily. The store text (~/development/sources/AAS/txt/aas-56-1964.txt, read 2026-12-26) prints at p. 901 'IN SOLLEMNI CANONIZATIONE' and the postulation 'Ad postulationem instanter, instantius, instantissime factam', at p. 902 the formula 'Ad honorem Sanctae et individuae Trinitatis' … 'Sanctos esse decernimus', and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,' -- the homily, which the index gives no page of its own; it is created at p. 903 from the curated entry ACTA_CURATED_ENTRIES '1964:903' (owner, 2026-12-26). Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
   },
   '1967:1017': {
     indexLine: "1967 Oct. 29 Beati Benildi, ex Instituto Fratrum Scholarum Christianarum, in Patriarchali Basilica Vaticana, in festo Domini nostri Iesu Christi Regis, peracta 1017",
@@ -1541,10 +1541,11 @@ export interface CuratedEntry {
  * its source's parsed index after the splits (join.ts, applyCuratedEntries), marked `pageSource:
  * 'curated'`, so the matcher, the creator and the reports see an ordinary entry; the join throws
  * if the parser comes to read an entry at the key itself. The data test holds every row's lines to
- * its fixture and the parser to reading no entry there. One row: AAS 37 (1945) 33, the other
- * Lenten address the parser cannot read (`IUSTRUCTIO PASTORALIS`, no date on the line), is not
- * here, because the act prints no date (no dateline and no note; only the fascicle's, 28 February
- * 1945), so a row would carry a date the act does not give.
+ * its fixture and the parser to reading no entry there. Two rows: the Lenten address of 1949, whose
+ * line prints no head, and the homily of the 1964 canonisation of the Uganda martyrs, which the
+ * index gives no page of its own. AAS 37 (1945) 33, the other Lenten address the parser cannot
+ * read, is not here: the act prints no date, and the owner holds it until one is found
+ * (ACTA_UNREAD_LINES_HELD).
  */
 export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
   '1949:182': {
@@ -1563,6 +1564,57 @@ export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
       + "riuniti ancora una volta intorni / a Noi, diletti figli', with the note '* Data die 23 Martii mensis a. 1949.' -- Pius XII's "
       + "Lenten address to the parish priests and Lenten preachers of Rome, 23 March 1949, as the line dates it. Added as a curated entry "
       + "(owner, 2026-12-26 (spec §5.7, second rulings)); created as discourse-address by its ACTA_CREATE_AS row.",
+  },
+  // The owner's ruling of 2026-12-26 on the 1964 canonisation: the line at 901 is the decree, held
+  // (ACTA_HOLDS '1964:901'); the homily the same rite prints at 903 is created at its own page.
+  '1964:903': {
+    file: 'tools/fixtures/acta/aas-56-1964.txt',
+    lines: [111, 114],
+    indexLine: '1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti / sociorum Martyrum Ugandensium, die xvin mensis Octobris / a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati\u00ad / cana peracta ...... .... 901',
+    category: 'IN SOLLEMNI CANONIZATIONE',
+    pope: 'Paulus VI',
+    date: '1964-10-18',
+    page: 903,
+    description: 'Homilia in sollemni canonizatione Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium',
+    evidence: "aas-56-1964.txt l. 110 'IV - IN SOLLEMNI CANONIZATIONE', ll. 111-114: the canonisation of the Uganda martyrs, 18 October "
+      + "1964, printed with the one page 901, which the parser reads as the entry held as the decree (ACTA_HOLDS '1964:901'). The store "
+      + "text (~/development/sources/AAS/txt/aas-56-1964.txt, read 2026-12-26) prints at p. 901 'ACTA PAULI PP. VI / IN SOLLEMNI "
+      + "CANONIZATIONE / Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum / Martyrum Ugandensium' and the postulation "
+      + "'Ad postulationem instanter, instantius, instantissime factam'; at p. 902 the formula 'Ad honorem Sanctae et individuae Trinitatis' "
+      + "… 'Kalemba et viginti socios Martyres Sanctos esse decernimus'; and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,'. "
+      + "The homily of the rite, at its own page, created as a homily as the other canonisation homilies are (owner, 2026-12-26: "
+      + "'create the homily at p. 903').",
+  },
+};
+
+/** An index line the parser reads no entry from, which the owner holds rather than curating into an entry. */
+export interface UnreadLineHeld {
+  /** The fixture the lines are quoted from, and their 1-based line numbers, first and last. */
+  file: string;
+  lines: readonly [number, number];
+  /** The lines as extracted, each trimmed, joined by ` / ` (empty lines dropped). */
+  indexLine: string;
+  /** Why it is held, with the evidence read. */
+  reason: string;
+}
+
+/**
+ * Index lines the parser reads no entry from and the owner holds (homilies and addresses spec §5.7),
+ * keyed by curationKey: the counterpart of ACTA_HOLDS for a line with no entry to hold. Nothing is
+ * created from them; the addresses report (§10) states each, and the data test holds every row's
+ * lines to its fixture and the parser to reading no entry there.
+ */
+export const ACTA_UNREAD_LINES_HELD: Readonly<Record<string, UnreadLineHeld>> = {
+  '1945:33': {
+    file: 'tools/fixtures/acta/aas-37-1945.txt',
+    lines: [278, 281],
+    indexLine: 'IX - IUSTRUCTIO PASTORALIS / PAG. / Ad Parochos Urbis et concionatores sacri temporis qua\u00ad / dragesimalis : de Sacramentis . 33',
+    reason: "Pius XII's Lenten address to the parish priests and Lenten preachers of Rome, on the Sacraments, which the index prints "
+      + "with no date. The act prints none either: the volume (~/development/sources/AAS/pdf/AAS-37-1945-ocr.pdf, pp. 33-43, read with "
+      + "pdftotext on 2026-12-26) opens p. 33 'INSTRUCTIO PASTORALIS / Ad Parochos Urbis et concionatores sacri temporis quadragesimalis: / "
+      + "de Sacramentis.' and closes p. 43 '… la Nostra paterna / Apostolica Benedizione.' with no dateline and no dating note; the only "
+      + "date is the fascicle's, '28 Februarii 1945' (Num. 2; the sheet signature 'ACTA, vol. XII, n. 2. — 28-2-945.'). Held until a "
+      + "date is found (owner, 2026-12-26).",
   },
 };
 
