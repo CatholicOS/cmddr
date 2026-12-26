@@ -1087,6 +1087,21 @@ export function createFromActa(
   }
   for (const c of inRunHeld) collided.add(c);
   const kept = created.filter((c) => !collided.has(c));
+  // A pin of the full-date form was minted beside a same-year peer (invariant 11). Where the
+  // guards above held every such peer, nothing is left to lead the collision pass to restore
+  // the full date: the retained record takes its pin's id here, the pin being permanent
+  // (PR #79). Beside a surviving peer -- kept, or a document of the shelf -- the year form
+  // stands, and the collision pass extends both, as before.
+  const peerKeys = new Map<string, number>();
+  for (const d of [...docs, ...kept.map((c) => c.record)]) {
+    if (d.idStatus === 'minted' && !d.series) peerKeys.set(collisionKey(d), (peerKeys.get(collisionKey(d)) ?? 0) + 1);
+  }
+  for (const c of kept) {
+    const r = c.record;
+    if (r.idStatus !== 'minted' || r.series || r.incipit === undefined || peerKeys.get(collisionKey(r))! > 1) continue;
+    const fullId = mintId(r.issuerId, r.incipit, r.date, { fullDate: true });
+    if (r.id !== fullId && (pins.get(pinKey(c.entry)) ?? []).some((p) => p.idStatus === 'minted' && p.id === fullId)) r.id = fullId;
+  }
   const keptRecords = new Set(kept.map((c) => c.record));
   return { created: kept, held, flagged: flagged.filter((f) => keptRecords.has(f.record)) };
 }

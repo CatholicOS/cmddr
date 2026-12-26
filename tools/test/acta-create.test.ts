@@ -11,7 +11,7 @@ import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
 import { resolveIncipitCollisions } from '../src/harvest/collisions.js';
-import { indexPins, isActaBornIn, loadActaPins, pinKey, type ActaPin } from '../src/acta/pins.js';
+import { assertPinnedIdsKept, indexPins, isActaBornIn, loadActaPins, pinKey, type ActaPin } from '../src/acta/pins.js';
 import { mintId } from '../src/ids.js';
 import { slugify } from '../src/slug.js';
 import type { AssEntry } from '../src/acta/ass.js';
@@ -401,6 +401,27 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       expect(fullDate.held.map((h) => h.reason)).toEqual(['id-collision']);
       expect(fullDate.held[0]!.note).toContain('the pinned act mag:pius-xi/cum-proxime-1930-03-02 (pinned on AAS 22 (1930) 101) shares the incipit *Cum proxime* and the year 1930; a human decides whether the entry is the same act');
       expect(fullDate.held[0]!.note).not.toContain('collision pass');
+    });
+
+    it('gives the retained record its full-date pin when the guard holds its only same-year peer (PR #79)', () => {
+      // The pin was minted to the full date beside a peer of the year; the peer is now held,
+      // so no surviving record leads the collision pass to restore the full date.
+      const sameYear = { ...second, volume: 22, year: 1930, page: 303, date: '1930-11-10' };
+      const pinnedId = 'mag:pius-xi/cum-proxime-1930-03-02';
+      const pins = pinned(first, pinnedId);
+      const r = run([first, sameYear], [], pins);
+      expect(r.created.map((c) => [c.entry, c.record.id])).toEqual([[first, pinnedId]]);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[sameYear, 'id-collision']]);
+      // As the orchestrator runs it: the collision pass leaves the lone full-date id alone, and the pin guard passes.
+      const records = r.created.map((c) => c.record);
+      const before = new Map(records.map((d) => [d, d.id]));
+      resolveIncipitCollisions(records);
+      expect(records.map((d) => d.id)).toEqual([pinnedId]);
+      expect(() => assertPinnedIdsKept(before, new Set([pinnedId]))).not.toThrow();
+      // Beside a same-year peer the run keeps (both pinned), the year form stands for the collision pass to extend.
+      const both = indexPins([...pins.values(), ...pinned(sameYear, 'mag:pius-xi/cum-proxime-1930-11-10').values()].flat());
+      const kept = run([first, sameYear], [], both);
+      expect(kept.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930', 'mag:pius-xi/cum-proxime-1930']);
     });
 
     it('holds an incipit-less new entry beside a created act of the date on another reference', () => {

@@ -374,7 +374,7 @@ exhortations, constitutions, motu proprio, apostolic letters, and the bull class
 letters, the letters (*Epistulae*, *Epistulae Apostolicae*, *Litterae pastorales*) and the occasional video messages (*Nuntii
 televisifici*) — whether or not a vatican.va shelf of that class is harvested for the pope: since
 [#72](https://github.com/CatholicOS/cmddr/issues/72) no shelf gates creation, and a shelf act harvested later joins its *Acta*-born
-record and keeps that record's pinned id ([#71](https://github.com/CatholicOS/cmddr/issues/71)). The record is minted from the index's incipit exactly as a shelf incipit mints (provisional
+record: under a minted pin it takes that record's pinned id ([#71](https://github.com/CatholicOS/cmddr/issues/71)); under a provisional pin it keeps its own id and takes the reference only (a provisional pin is never imposed, `pinFor` in `tools/src/acta/pins.ts`). The record is minted from the index's incipit exactly as a shelf incipit mints (provisional
 where the index names a constitution by toponym alone), titled with the index's own entry, and carries `source.shelf` of the form
 `aas/{year}` with `url: null` and its `acta` reference as source and citation both; it carries no `keywords` or `actKind`, since an
 index line evidences neither. A **duplicate guard** holds, rather than creates, anything the shelf may already have: a same-date
