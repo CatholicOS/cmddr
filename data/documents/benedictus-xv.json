@@ -6548,9 +6548,9 @@
     }
   },
   {
-    "id": "mag:benedictus-xv/discourse-address-1920-12-16",
-    "title": "Optio ad Ecclesiam suburbicariam Tusculanam",
-    "idStatus": "provisional",
+    "id": "mag:benedictus-xv/cum-multa-hoc-tempore-1920",
+    "title": "Cum multa hoc tempore. Allocutio in Consistorio secreto",
+    "idStatus": "minted",
     "genre": "discourse-address",
     "issuerId": "rp:benedictus-xv",
     "issuerType": "pope",
@@ -6560,12 +6560,13 @@
       "shelf": "aas/1920",
       "retrieved": "2026-09-20"
     },
+    "incipit": "Cum multa hoc tempore",
     "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 12,
       "year": 1920,
-      "page": 588
+      "page": 585
     }
   },
   {

@@ -1566,7 +1566,7 @@
   },
   {
     "id": "mag:pius-xii/in-questo-giorno-1939",
-    "title": "In questo giórno. A Ssmo D. N. Pio Pp. XII habito, in pervigilio Nativitatis D. N. I. Ch., adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis",
+    "title": "In questo giorno. A Ssmo D. N. Pio Pp. XII habito, in pervigilio Nativitatis D. N. I. Ch., adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis",
     "idStatus": "minted",
     "genre": "discourse-address",
     "issuerId": "rp:pius-xii",
@@ -35150,6 +35150,27 @@
     }
   },
   {
+    "id": "mag:pius-xii/discourse-address-1956-05-01",
+    "title": "Sodalibus Societatum Christianarum Operariorum Italicorum (A.C.L.I.)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1956-05-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-48-1956-ocr.pdf",
+      "shelf": "aas/1956",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 48,
+      "year": 1956,
+      "page": 287
+    }
+  },
+  {
     "id": "mag:pius-xii/si-quocumque-1956",
     "title": "Si quocumque. Sanctus Bonifatius, Ep. et M., in praecipuum apud Deum Caelestem Patronum totius dioecesis Groningensis eligitur",
     "idStatus": "minted",
@@ -42131,6 +42152,27 @@
       "volume": 50,
       "year": 1958,
       "page": 361
+    }
+  },
+  {
+    "id": "mag:pius-xii/discourse-address-1958-05-01",
+    "title": "Sodalibus Societatis christianae operariorum italicorum (A.C.L.I.) ex Urbe et Romana Provincia in festo S._ Ioseph Opificis, in Basilica Vaticana coadunatis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1958-05-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-50-1958-ocr.pdf",
+      "shelf": "aas/1958",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 50,
+      "year": 1958,
+      "page": 365
     }
   },
   {

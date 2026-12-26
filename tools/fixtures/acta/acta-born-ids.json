@@ -752,6 +752,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/cum-multa-hoc-tempore-1920",
+  "idStatus": "minted",
+  "incipit": "Cum multa hoc tempore",
+  "acta": {
+   "series": "AAS",
+   "volume": 12,
+   "year": 1920,
+   "page": 585
+  }
+ },
+ {
   "id": "mag:benedictus-xv/cum-nostra-caritas-1917",
   "idStatus": "minted",
   "incipit": "Cum nostra caritas",
@@ -919,16 +930,6 @@
    "year": 1917,
    "part": "I",
    "page": 66
-  }
- },
- {
-  "id": "mag:benedictus-xv/discourse-address-1920-12-16",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 12,
-   "year": 1920,
-   "page": 588
   }
  },
  {
@@ -13194,6 +13195,16 @@
   }
  },
  {
+  "id": "mag:franciscus-i/discourse-address-2014-09-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 773
+  }
+ },
+ {
   "id": "mag:franciscus-i/discourse-address-2014-09-27",
   "idStatus": "provisional",
   "acta": {
@@ -13734,6 +13745,16 @@
   }
  },
  {
+  "id": "mag:franciscus-i/discourse-address-2015-05-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 107,
+   "year": 2015,
+   "page": 537
+  }
+ },
+ {
   "id": "mag:franciscus-i/discourse-address-2015-05-18",
   "idStatus": "provisional",
   "acta": {
@@ -13804,13 +13825,23 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2015-06-15",
+  "id": "mag:franciscus-i/discourse-address-2015-06-15-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 107,
    "year": 2015,
    "page": 614
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2015-06-15-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 107,
+   "year": 2015,
+   "page": 617
   }
  },
  {
@@ -14211,6 +14242,16 @@
    "volume": 107,
    "year": 2015,
    "page": 1325
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2015-12-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 28
   }
  },
  {
@@ -15684,6 +15725,16 @@
   }
  },
  {
+  "id": "mag:franciscus-i/discourse-address-2017-06-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 755
+  }
+ },
+ {
   "id": "mag:franciscus-i/discourse-address-2017-06-30",
   "idStatus": "provisional",
   "acta": {
@@ -15851,6 +15902,16 @@
    "volume": 109,
    "year": 2017,
    "page": 999
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2017-09-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 1002
   }
  },
  {
@@ -16864,6 +16925,16 @@
   }
  },
  {
+  "id": "mag:franciscus-i/discourse-address-2018-09-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 110,
+   "year": 2018,
+   "page": 1434
+  }
+ },
+ {
   "id": "mag:franciscus-i/discourse-address-2018-09-27",
   "idStatus": "provisional",
   "acta": {
@@ -17071,6 +17142,16 @@
    "volume": 111,
    "year": 2019,
    "page": 184
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2019-01-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 201
   }
  },
  {
@@ -17664,13 +17745,23 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2019-06-28",
+  "id": "mag:franciscus-i/discourse-address-2019-06-28-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 111,
    "year": 2019,
    "page": 1118
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2019-06-28-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1120
   }
  },
  {
@@ -17691,6 +17782,16 @@
    "volume": 111,
    "year": 2019,
    "page": 1405
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2019-09-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1409
   }
  },
  {
@@ -18384,6 +18485,16 @@
   }
  },
  {
+  "id": "mag:franciscus-i/discourse-address-2021-03-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 424
+  }
+ },
+ {
   "id": "mag:franciscus-i/discourse-address-2021-03-12",
   "idStatus": "provisional",
   "acta": {
@@ -18524,13 +18635,33 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2021-09-12",
+  "id": "mag:franciscus-i/discourse-address-2021-09-12-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 993
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2021-09-12-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 113,
    "year": 2021,
    "page": 999
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2021-09-12-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1007
   }
  },
  {
@@ -18551,6 +18682,26 @@
    "volume": 113,
    "year": 2021,
    "page": 1014
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2021-09-14-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1027
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2021-09-14-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1030
   }
  },
  {
@@ -18581,6 +18732,16 @@
    "volume": 113,
    "year": 2021,
    "page": 949
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2021-09-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 961
   }
  },
  {
@@ -18734,6 +18895,16 @@
   }
  },
  {
+  "id": "mag:franciscus-i/discourse-address-2021-12-03",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1286
+  }
+ },
+ {
   "id": "mag:franciscus-i/discourse-address-2021-12-04-1",
   "idStatus": "provisional",
   "acta": {
@@ -18750,7 +18921,37 @@
    "series": "AAS",
    "volume": 114,
    "year": 2022,
+   "page": 86
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2021-12-04-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
    "page": 91
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2021-12-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 96
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2021-12-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 105
   }
  },
  {
@@ -18941,6 +19142,36 @@
    "volume": 114,
    "year": 2022,
    "page": 495
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2022-04-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 632
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2022-04-03-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 643
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2022-04-03-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 650
   }
  },
  {
@@ -19214,6 +19445,26 @@
   }
  },
  {
+  "id": "mag:franciscus-i/discourse-address-2022-07-29-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1050
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2022-07-29-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1053
+  }
+ },
+ {
   "id": "mag:franciscus-i/discourse-address-2022-08-06",
   "idStatus": "provisional",
   "acta": {
@@ -19404,6 +19655,16 @@
   }
  },
  {
+  "id": "mag:franciscus-i/discourse-address-2022-10-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1248
+  }
+ },
+ {
   "id": "mag:franciscus-i/discourse-address-2022-10-08",
   "idStatus": "provisional",
   "acta": {
@@ -19484,13 +19745,43 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2022-11-04",
+  "id": "mag:franciscus-i/discourse-address-2022-11-04-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 114,
    "year": 2022,
    "page": 1397
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2022-11-04-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1404
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2022-11-04-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1408
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2022-11-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1417
   }
  },
  {
@@ -19541,6 +19832,16 @@
    "volume": 114,
    "year": 2022,
    "page": 1511
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2022-11-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1515
   }
  },
  {
@@ -19674,7 +19975,7 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2023-02-01",
+  "id": "mag:franciscus-i/discourse-address-2023-02-01-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -19684,7 +19985,27 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2023-02-02",
+  "id": "mag:franciscus-i/discourse-address-2023-02-01-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 219
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-02-02-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 224
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-02-02-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -19694,7 +20015,17 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2023-02-03",
+  "id": "mag:franciscus-i/discourse-address-2023-02-03-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 237
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-02-03-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -19914,6 +20245,36 @@
   }
  },
  {
+  "id": "mag:franciscus-i/discourse-address-2023-04-29-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 540
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-04-29-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 544
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-04-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 555
+  }
+ },
+ {
   "id": "mag:franciscus-i/discourse-address-2023-05-05",
   "idStatus": "provisional",
   "acta": {
@@ -20064,7 +20425,37 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2023-08-04",
+  "id": "mag:franciscus-i/discourse-address-2023-08-03-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 874
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-08-03-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 880
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-08-03-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 886
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-08-04-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -20074,7 +20465,27 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2023-08-05",
+  "id": "mag:franciscus-i/discourse-address-2023-08-04-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 894
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-08-05-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 896
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-08-05-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -20084,13 +20495,23 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2023-08-06",
+  "id": "mag:franciscus-i/discourse-address-2023-08-06-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 115,
    "year": 2023,
    "page": 904
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-08-06-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 907
   }
  },
  {
@@ -20121,6 +20542,16 @@
    "volume": 115,
    "year": 2023,
    "page": 1110
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-09-03",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 1116
   }
  },
  {
@@ -20324,7 +20755,17 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2023-12-07",
+  "id": "mag:franciscus-i/discourse-address-2023-12-07-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 30
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2023-12-07-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -20674,6 +21115,36 @@
   }
  },
  {
+  "id": "mag:franciscus-i/discourse-address-2024-04-28-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 573
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-04-28-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 575
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-04-28-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 577
+  }
+ },
+ {
   "id": "mag:franciscus-i/discourse-address-2024-05-02-1",
   "idStatus": "provisional",
   "acta": {
@@ -20770,11 +21241,21 @@
    "series": "AAS",
    "volume": 116,
    "year": 2024,
-   "page": 753
+   "page": 750
   }
  },
  {
   "id": "mag:franciscus-i/discourse-address-2024-05-18-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 753
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-05-18-4",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -20801,6 +21282,16 @@
    "volume": 116,
    "year": 2024,
    "page": 703
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-05-25-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 707
   }
  },
  {
@@ -20984,13 +21475,23 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2024-09-05",
+  "id": "mag:franciscus-i/discourse-address-2024-09-05-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 116,
    "year": 2024,
    "page": 1135
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-05-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1142
   }
  },
  {
@@ -21024,7 +21525,27 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2024-09-09",
+  "id": "mag:franciscus-i/discourse-address-2024-09-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1264
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-09-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1267
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-09-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -21034,13 +21555,33 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2024-09-10",
+  "id": "mag:franciscus-i/discourse-address-2024-09-10-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1276
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-10-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 116,
    "year": 2024,
    "page": 1278
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-11",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1287
   }
  },
  {
@@ -21051,6 +21592,16 @@
    "volume": 116,
    "year": 2024,
    "page": 1292
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1300
   }
  },
  {
@@ -21094,7 +21645,7 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2024-09-26",
+  "id": "mag:franciscus-i/discourse-address-2024-09-26-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -21104,13 +21655,63 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2024-09-28",
+  "id": "mag:franciscus-i/discourse-address-2024-09-26-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1307
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-27-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1311
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-27-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1315
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-28-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1319
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-28-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 116,
    "year": 2024,
    "page": 1321
+  }
+ },
+ {
+  "id": "mag:franciscus-i/discourse-address-2024-09-28-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1325
   }
  },
  {
@@ -24874,13 +25475,33 @@
   }
  },
  {
-  "id": "mag:franciscus-i/homily-2021-03-07",
+  "id": "mag:franciscus-i/homily-2021-03-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 418
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2021-03-07-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 113,
    "year": 2021,
    "page": 421
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2021-03-07-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 427
   }
  },
  {
@@ -25014,6 +25635,16 @@
   }
  },
  {
+  "id": "mag:franciscus-i/homily-2021-09-15",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1035
+  }
+ },
+ {
   "id": "mag:franciscus-i/homily-2021-09-23",
   "idStatus": "provisional",
   "acta": {
@@ -25071,6 +25702,36 @@
    "volume": 113,
    "year": 2021,
    "page": 1236
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2021-12-03-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1290
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2021-12-03-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1294
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2021-12-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 101
   }
  },
  {
@@ -25161,6 +25822,16 @@
    "volume": 114,
    "year": 2022,
    "page": 470
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2022-04-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 638
   }
  },
  {
@@ -25264,7 +25935,7 @@
   }
  },
  {
-  "id": "mag:franciscus-i/homily-2022-07-26",
+  "id": "mag:franciscus-i/homily-2022-07-26-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -25274,7 +25945,27 @@
   }
  },
  {
-  "id": "mag:franciscus-i/homily-2022-07-28",
+  "id": "mag:franciscus-i/homily-2022-07-26-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1026
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2022-07-28-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1038
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2022-07-28-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -25361,6 +26052,16 @@
    "volume": 114,
    "year": 2022,
    "page": 1339
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2022-11-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1413
   }
  },
  {
@@ -25461,6 +26162,16 @@
    "volume": 115,
    "year": 2023,
    "page": 145
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2023-02-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 208
   }
  },
  {
@@ -25581,6 +26292,46 @@
    "volume": 115,
    "year": 2023,
    "page": 866
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2023-08-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 901
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2023-09-03",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 1121
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2023-09-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 1130
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2023-09-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 1147
   }
  },
  {
@@ -25884,6 +26635,16 @@
   }
  },
  {
+  "id": "mag:franciscus-i/homily-2024-09-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1261
+  }
+ },
+ {
   "id": "mag:franciscus-i/homily-2024-09-10",
   "idStatus": "provisional",
   "acta": {
@@ -25931,6 +26692,16 @@
    "volume": 116,
    "year": 2024,
    "page": 1211
+  }
+ },
+ {
+  "id": "mag:franciscus-i/homily-2024-10-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1444
   }
  },
  {
@@ -54578,7 +55349,17 @@
   }
  },
  {
-  "id": "mag:ioannes-xxiii/discourse-address-1962-09-01",
+  "id": "mag:ioannes-xxiii/discourse-address-1962-09-01-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 661
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/discourse-address-1962-09-01-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -94641,6 +95422,16 @@
   }
  },
  {
+  "id": "mag:pius-xii/discourse-address-1956-05-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 48,
+   "year": 1956,
+   "page": 287
+  }
+ },
+ {
   "id": "mag:pius-xii/discourse-address-1956-05-06",
   "idStatus": "provisional",
   "acta": {
@@ -95418,6 +96209,16 @@
    "volume": 50,
    "year": 1958,
    "page": 361
+  }
+ },
+ {
+  "id": "mag:pius-xii/discourse-address-1958-05-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 50,
+   "year": 1958,
+   "page": 365
   }
  },
  {

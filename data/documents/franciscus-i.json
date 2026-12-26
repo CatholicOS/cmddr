@@ -5447,6 +5447,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/discourse-address-2014-09-21",
+    "title": "Ad Publicas Auctoritates apud Aedes Praesidiales Tiranae (Albania)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-09-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 773
+    }
+  },
+  {
     "id": "mag:franciscus-i/homily-2014-09-21-1",
     "title": "Dum Romanus Pontifex in platea vulgo dicta Madre Teresa Tiranae (Albania) Eucharistiam celebrat",
     "idStatus": "provisional",
@@ -8390,6 +8411,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/discourse-address-2015-05-07",
+    "title": "Ad Sodales Consilii coniuncti Coetus Ecclesiarum Europae (CEC) atque Consilii Coetuum Episcoporum Europae (CCEE)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2015-05-07",
+    "source": {
+      "url": null,
+      "shelf": "aas/2015",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 107,
+      "year": 2015,
+      "page": 537
+    }
+  },
+  {
     "id": "mag:franciscus-i/et-dabo-vobis-2015",
     "title": "« Et dabo vobis ». Venerabili Servo Dei Aloisio Caburlotto Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -8800,7 +8842,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2015-06-15",
+    "id": "mag:franciscus-i/discourse-address-2015-06-15-1",
     "title": "Ad Sessionem Plenariam Consociationis Operum pro Orientalibus Ecclesiis adiuvandis (R.O.A.C.O.)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -8818,6 +8860,27 @@
       "volume": 107,
       "year": 2015,
       "page": 614
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2015-06-15-2",
+    "title": "Ad Plenarium Conventum Foederationis Biblicae Catholicae (FEBIC)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2015-06-15",
+    "source": {
+      "url": null,
+      "shelf": "aas/2015",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 107,
+      "year": 2015,
+      "page": 617
     }
   },
   {
@@ -10754,6 +10817,27 @@
       "volume": 111,
       "year": 2019,
       "page": 1260
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2015-12-05",
+    "title": "Ad Sodales Associationis parentum scholarum catholicarum (AGESC)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2015-12-05",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 28
     }
   },
   {
@@ -18156,6 +18240,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/discourse-address-2017-06-28",
+    "title": "Ad Delegatos Confoederationis Italicae Collegii Opificum (CISL)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-06-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 755
+    }
+  },
+  {
     "id": "mag:franciscus-i/discourse-address-2017-06-30",
     "title": "Ad Sodales Instituti Internationalis Italici-Latini Americani (IILA)",
     "idStatus": "provisional",
@@ -18887,6 +18992,27 @@
       "volume": 109,
       "year": 2017,
       "page": 999
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2017-09-30",
+    "title": "Ad Sodales Consociationis Nationalis Municipiorum Italiae (ANCI)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-09-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1002
     }
   },
   {
@@ -23442,6 +23568,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/discourse-address-2018-09-21",
+    "title": "Ad Presbyteros et Sodales Curiae Archidioecesis Valentinae (in Hispania)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2018-09-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2018",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 110,
+      "year": 2018,
+      "page": 1434
+    }
+  },
+  {
     "id": "mag:franciscus-i/quis-nos-separabit-2018",
     "title": "« Quis nos separabit ». Venerabili Servae Dei Veronicae Antal, virgini et martyri, Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -24933,6 +25080,27 @@
       "volume": 111,
       "year": 2019,
       "page": 190
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2019-01-26",
+    "title": "Vigilia cum iuvenibus in Campo Sancti Ioannis Pauli II (Metro Park)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-01-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 201
     }
   },
   {
@@ -27461,7 +27629,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2019-06-28",
+    "id": "mag:franciscus-i/discourse-address-2019-06-28-1",
     "title": "Ad Delegationem Patriarchatus Oecumenici Constantinopolitani",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -27479,6 +27647,27 @@
       "volume": 111,
       "year": 2019,
       "page": 1118
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2019-06-28-2",
+    "title": "Ad Delegationes Retis Mundialis Precis ad mentem Papae (Apostolatus Precis) occasione CLXXV anniversarii",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-06-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1120
     }
   },
   {
@@ -27778,6 +27967,27 @@
       "volume": 111,
       "year": 2019,
       "page": 1412
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2019-09-02",
+    "title": "Ad sodales Consociationis Italianae Oncologiae Medicae (AIOM)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-09-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1409
     }
   },
   {
@@ -33051,7 +33261,49 @@
     }
   },
   {
-    "id": "mag:franciscus-i/homily-2021-03-07",
+    "id": "mag:franciscus-i/homily-2021-03-06",
+    "title": "Sancta Missa (in ecclesia cathedrali Chaldaea Sancti Ioseph, Bagdati)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-03-06",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 418
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2021-03-07",
+    "title": "Visitatio ad communitatem Qaraqosh (in ecclesia Immaculatae Conceptionis, Qaraqosh)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-03-07",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 424
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2021-03-07-1",
     "title": "Prex suffragii pro belli victimis (Hosh al-Bieaa - Mausilii)",
     "idStatus": "provisional",
     "genre": "homily",
@@ -33069,6 +33321,27 @@
       "volume": 113,
       "year": 2021,
       "page": 421
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2021-03-07-2",
+    "title": "Sancta Missa (in campo institutionis athleticae « Franso Hariri », Arbelae)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-03-07",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 427
     }
   },
   {
@@ -34525,7 +34798,28 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2021-09-12",
+    "id": "mag:franciscus-i/discourse-address-2021-09-12-1",
+    "title": "Occursus cum Episcopis (apud Musaeum Artium Liberalium, Budapestini)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-09-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 993
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2021-09-12-2",
     "title": "Occursus cum legatis Consilii Oecumenici Ecclesiarum et aliquarum communitatum Hebraicarum Hungariae (apud Musaeum Artium Liberalium, Budapestini)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -34543,6 +34837,27 @@
       "volume": 113,
       "year": 2021,
       "page": 999
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2021-09-12-3",
+    "title": "Occursus Oecumenicus (in Nuntiatura Apostolica, Bratislaviae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-09-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1007
     }
   },
   {
@@ -34631,6 +34946,48 @@
     }
   },
   {
+    "id": "mag:franciscus-i/discourse-address-2021-09-14-1",
+    "title": "Occursus cum communitate Cingarorum (apud vicum Luník IX, Cassoviae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-09-14",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1027
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2021-09-14-2",
+    "title": "Occursus cum iuvenibus (apud campum institutionis athleticae Luník IX, Cassoviae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-09-14",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1030
+    }
+  },
+  {
     "id": "mag:franciscus-i/homily-2021-09-14",
     "title": "Divina Liturgia byzantina s. Ioannis Chrysostomi (apud forum Mestská športová hala, Presoviae)",
     "idStatus": "provisional",
@@ -34688,6 +35045,27 @@
       "volume": 113,
       "year": 2021,
       "page": 979
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2021-09-15",
+    "title": "Sancta Missa (apud forum prospiciens Sanctuarium Nationale, loci v.d. Šaštin)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-09-15",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1035
     }
   },
   {
@@ -34815,6 +35193,27 @@
       "volume": 113,
       "year": 2021,
       "page": 932
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2021-09-25",
+    "title": "Ad Episcopos amicos Societatis « Opus Mariae » nuncupatae (v.d. Focolari)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-09-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 961
     }
   },
   {
@@ -35764,6 +36163,69 @@
     }
   },
   {
+    "id": "mag:franciscus-i/discourse-address-2021-12-03",
+    "title": "Occursus cum Sancto Synodo (in cathedrali orthodoxa, Nicosiae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-12-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1286
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2021-12-03-1",
+    "title": "Sancta Missa (in campo institutionis athleticae GSP, Nicosiae)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-12-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1290
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2021-12-03-2",
+    "title": "Prex Oecumenica cum Migrantibus (in ecclesia Sanctae Crucis, Nicosiae)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-12-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1294
+    }
+  },
+  {
     "id": "mag:franciscus-i/discourse-address-2021-12-04-1",
     "title": "Occursus cum Auctoritatibus, Societate Civili et Corpore Legatorum (in Palatio Praesidis, Athenis)",
     "idStatus": "provisional",
@@ -35786,6 +36248,27 @@
   },
   {
     "id": "mag:franciscus-i/discourse-address-2021-12-04-2",
+    "title": "Occursus cum Sua Beatitudine Hieronymo II (in aula Throni Palatii Archiepiscopalis Orthodoxi Graeciae, Athenis)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-12-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 86
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2021-12-04-3",
     "title": "Occursus cum Episcopis, Sacerdotibus, Viris et Mulieribus religiosis, Seminarii Tironibus et Catechistis (in Cathedrale Sancti Dionysii, Athenis)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -35803,6 +36286,69 @@
       "volume": 114,
       "year": 2022,
       "page": 91
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2021-12-05",
+    "title": "Visitatio profugorum (in sede acceptationis et agnitionis, Mytilenis)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-12-05",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 96
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2021-12-05",
+    "title": "In Sancta Missa (in aula v.d. Megaron Concert Hall, Athenis)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-12-05",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 101
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2021-12-06",
+    "title": "Occursus cum Iuvenibus (apud scholam Sancti Dionysii Sororum Ursulinarum in loco v.d. Maroussi, Athenis)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-12-06",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 105
     }
   },
   {
@@ -36943,6 +37489,90 @@
       "volume": 114,
       "year": 2022,
       "page": 495
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2022-04-02",
+    "title": "Occursus cum Auctoritatibus et Corpore Legatorum (in Aula Magna Concilii apud Palatium Magni Magistri, Vallettae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-04-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 632
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2022-04-02",
+    "title": "In Occursu precis (in Sanctuario Nationali « Ta’ Pinu », Gauli)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-04-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 638
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2022-04-03-1",
+    "title": "Visitatio cavernae Sancti Pauli (in Basilica Sancti Pauli, Rabati Melitae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-04-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 643
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2022-04-03-2",
+    "title": "Occursus cum Profugis (in Instituto pro Profugis « Giovanni XXIII Peace Lab », in loco v.d. Hal Far)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-04-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 650
     }
   },
   {
@@ -38287,7 +38917,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/homily-2022-07-26",
+    "id": "mag:franciscus-i/homily-2022-07-26-1",
     "title": "In Sancta Missa in campo institutionis athleticae Commonwealth Stadium (Edmundopoli)",
     "idStatus": "provisional",
     "genre": "homily",
@@ -38305,6 +38935,27 @@
       "volume": 114,
       "year": 2022,
       "page": 1021
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2022-07-26-2",
+    "title": "In Liturgia Verbi (in loco v.d. Lac Ste. Anne)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-07-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1026
     }
   },
   {
@@ -38329,7 +38980,28 @@
     }
   },
   {
-    "id": "mag:franciscus-i/homily-2022-07-28",
+    "id": "mag:franciscus-i/homily-2022-07-28-1",
+    "title": "In Sancta Missa (in Sanctuario v.d. Sainte-Anne-de-Beaupré)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-07-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1038
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2022-07-28-2",
     "title": "Vesperae cum Episcopis, Sacerdotibus, Diaconis, Viribus et Mulieribus Consecratis necnon Operatoribus Pastoralibus (in cathedrali v.d Notre-Dame de Québec)",
     "idStatus": "provisional",
     "genre": "homily",
@@ -38347,6 +39019,48 @@
       "volume": 114,
       "year": 2022,
       "page": 1043
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2022-07-29-1",
+    "title": "Occursus cum Delegatione Indigenarum adstantium in Quebeco (in Domo Archiepiscopi Quebeci)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-07-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1050
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2022-07-29-2",
+    "title": "Occursus cum Iuvenibus et cum Senibus (in Foro scholae primariae in oppido Iqaluit)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-07-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1053
     }
   },
   {
@@ -39046,6 +39760,27 @@
     "sourceGenreLabel": "motu_proprio"
   },
   {
+    "id": "mag:franciscus-i/discourse-address-2022-10-06",
+    "title": "Ad participes Conventus « Sanctitas hodie » (Istitutum Patristicum Augustinianum, Romae, 3-6 Octobris 2022)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-10-06",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1248
+    }
+  },
+  {
     "id": "mag:franciscus-i/discourse-address-2022-10-08",
     "title": "Ad participes Conventus Operis fundati « Centesimus Annus Pro Pontifice »",
     "idStatus": "provisional",
@@ -39416,7 +40151,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2022-11-04",
+    "id": "mag:franciscus-i/discourse-address-2022-11-04-1",
     "title": "Conclusio eventus « Bahrain Forum for Dialogue: East and West for Human Coexistence » (in Foro Al-Fida’ Palatii Regalis Sakhir, Awali)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -39434,6 +40169,48 @@
       "volume": 114,
       "year": 2022,
       "page": 1397
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2022-11-04-2",
+    "title": "Occursus cum Membris Muslims Council of Elders (in meschita Palatii Regalis Sakhir, Awali)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-11-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1404
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2022-11-04-3",
+    "title": "Occursus Oecumenicus et Prex pro Pace (in cathedrali templo Nostrae Dominae Arabiae, Awali)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-11-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1408
     }
   },
   {
@@ -39456,6 +40233,48 @@
       "volume": 115,
       "year": 2023,
       "page": 1356
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2022-11-05",
+    "title": "Occursus cum Iuvenibus (in schola Sacratissimi Cordis, Awali)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-11-05",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1417
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2022-11-05",
+    "title": "In Sancta Missa (in Nationali Campo institutionis athleticae Baharini, Awali)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-11-05",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1413
     }
   },
   {
@@ -39695,6 +40514,27 @@
       "volume": 114,
       "year": 2022,
       "page": 1476
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2022-11-26",
+    "title": "Ad participes XCVIII Coetus Unionis Superiorum Generalium (U.S.G.) de argumento: « Fratres omnes: qui ut pacis sint opifices vocantur » (Romae, 23-25 Novembris 2022)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-11-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1515
     }
   },
   {
@@ -40613,7 +41453,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2023-02-01",
+    "id": "mag:franciscus-i/discourse-address-2023-02-01-1",
     "title": "Occursus cum victimis violentiae in parte orientali Nationis (in sede Nuntiaturae Apostolicae, Kinshasae)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -40634,7 +41474,70 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2023-02-02",
+    "id": "mag:franciscus-i/discourse-address-2023-02-01-2",
+    "title": "Occursus cum Legatis Operum Caritatis (in sede Nuntiaturae Apostolicae, Kinshasae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-02-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 219
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2023-02-01",
+    "title": "Sancta Missa pro pace et iustitia (in Aëroporto « N’dolo », Kinshasae)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-02-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 208
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-02-02-1",
+    "title": "Occursus cum Iuvenibus et Catechistis (in « Campo institutionis athleticae Martyrum », Kinshasae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-02-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 224
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-02-02-2",
     "title": "Occursus precis cum Sacerdotibus, Diaconis, Viris et Mulieribus religiosis, Seminarii Tironibus (in cathedrale Nostrae Dominae de Congo, Kinshasae)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -40687,7 +41590,28 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2023-02-03",
+    "id": "mag:franciscus-i/discourse-address-2023-02-03-1",
+    "title": "Occursus cum Episcopis (in sede Conferentiae Episcopalis Nationalis Congensis, Kinshasae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-02-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 237
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-02-03-2",
     "title": "Occursus cum Auctoritatibus, Societate Civili et Corpore Legatorum (in Hortis Palatii Praesidentialis, Iubae)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -41734,6 +42658,69 @@
     }
   },
   {
+    "id": "mag:franciscus-i/discourse-address-2023-04-29-1",
+    "title": "Occursus cum pauperibus et profugis (in ecclesia S. Elisabeth Hungariae, Budapestini)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-04-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 540
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-04-29-2",
+    "title": "Occursus cum Iuvenibus (in campo institutionis athleticae Papp László, Budapestini)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-04-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 544
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-04-30",
+    "title": "Occursus cum Procuratoribus Universitatum et Culturae (in Facultate Disciplinae Informaticae et Scientiarum Bionicarum Universitatis Catholicae Petri Pázmány, Budapestini)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-04-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 555
+    }
+  },
+  {
     "id": "mag:franciscus-i/homily-2023-04-30",
     "title": "Sancta Missa (in Foro Kossuth Lajos, Budapestini)",
     "idStatus": "provisional",
@@ -42705,7 +43692,70 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2023-08-04",
+    "id": "mag:franciscus-i/discourse-address-2023-08-03-1",
+    "title": "Occursus cum Iuvenibus alumnis Universitatum Studiorum (apud Universitatem Catholicam Lusitanam, Olisipone)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-08-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 874
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-08-03-2",
+    "title": "Occursus cum Iuvenibus Operis fundati Scholas Occurrentes (Cascale)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-08-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 880
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-08-03-3",
+    "title": "Caeremonia Inaugurationis XXXVII Diei Mundialis Iuvenum (apud Hortos Eduardi VII, Olisipone)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-08-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 886
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-08-04-1",
     "title": "Occursus cum Delegatis quorumdam Institutorum Auxilii et Caritatis (apud Institutum paroeciale de Serafina, Olisipone)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -42726,7 +43776,49 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2023-08-05",
+    "id": "mag:franciscus-i/discourse-address-2023-08-04-2",
+    "title": "Via Crucis cum Iuvenibus (apud Hortos Eduardi VII, Olisipone)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-08-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 894
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-08-05-1",
+    "title": "Prex Rosarii cum Iuvenibus aegrotis (apud Sacellum Apparitionum Sanctuarii Dominae Nostrae de Fatima, Fatimae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-08-05",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 896
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-08-05-2",
     "title": "Vigilia cum Iuvenibus (apud Hortos Tagi, Olisipone)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -42768,7 +43860,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2023-08-06",
+    "id": "mag:franciscus-i/discourse-address-2023-08-06-1",
     "title": "Salutatio Angelica (apud Hortos Tagi, Olisipone)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -42786,6 +43878,48 @@
       "volume": 115,
       "year": 2023,
       "page": 904
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-08-06-2",
+    "title": "Occursus cum Voluntariis Diei Mundialis Iuvenum (apud Ambulacrum maritimum, in loco v.d. Algés)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-08-06",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 907
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2023-08-06",
+    "title": "Sancta Missa in Die Mundiali Iuvenum (apud Hortos Tagi, Olisipone)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-08-06",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 901
     }
   },
   {
@@ -42927,6 +44061,48 @@
       "volume": 115,
       "year": 2023,
       "page": 1110
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-09-03",
+    "title": "Occursus Oecumenicus et Interreligiosus (in theatro Hun, Ulanbatoriae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-09-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 1116
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2023-09-03",
+    "title": "Sancta Missa (in campo institutionis athleticae v.d. Steppe Arena, Ulanbatoriae)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-09-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 1121
     }
   },
   {
@@ -43078,6 +44254,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/homily-2023-09-22",
+    "title": "Prex Mariana cum Clericis dioecesanis (in basilica BMV Dominae Nostrae a Custodia, Massiliae)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-09-22",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 1130
+    }
+  },
+  {
     "id": "mag:franciscus-i/discourse-address-2023-09-23",
     "title": "Sessio Conclusiva Occursuum Mediterraneorum. (in Palatio Phari, Massiliae)",
     "idStatus": "provisional",
@@ -43096,6 +44293,27 @@
       "volume": 115,
       "year": 2023,
       "page": 1137
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2023-09-23",
+    "title": "Sancta Missa (in campo institutionis athleticae v.d. Vélodrome, Massiliae)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-09-23",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 1147
     }
   },
   {
@@ -43859,7 +45077,28 @@
     "sourceGenreLabel": "messages/lent"
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2023-12-07",
+    "id": "mag:franciscus-i/discourse-address-2023-12-07-1",
+    "title": "Ad Membra Societatis « Opus Mariae » nuncupatae (v.d. Focolari)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-12-07",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 30
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2023-12-07-2",
     "title": "Ad Membra Consociationis Nationalis s. Pauli Italiae (ANSPI) occasione LX anniversariae memoriae a fundatione",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -45520,6 +46759,69 @@
     }
   },
   {
+    "id": "mag:franciscus-i/discourse-address-2024-04-28-1",
+    "title": "In Occursu cum detentis (in Domo reclusionis pro Feminis, Venetiis, Insula Spinalonga)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-04-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 573
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-04-28-2",
+    "title": "In Occursu cum Artificibus (in Ecclesia S. Mariae Magdalenae, Venetiis, Insula Spinalonga)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-04-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 575
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-04-28-3",
+    "title": "In Occursu cum Iuvenibus (in Foro ante Basilicam Sanctae Mariae a Salute, Venetiis)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-04-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 577
+    }
+  },
+  {
     "id": "mag:franciscus-i/homily-2024-04-28",
     "title": "In Sancta Missa in Foro Sancti Marci (Venetiis)",
     "idStatus": "provisional",
@@ -45815,6 +47117,27 @@
   },
   {
     "id": "mag:franciscus-i/discourse-address-2024-05-18-2",
+    "title": "In Occursu cum Pueris et Adulescentulis (in Foro Sancti Zenonis, Veronae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-05-18",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 750
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-05-18-3",
     "title": "In Occursu « Arena Pacis – Iustitia et Pax se osculabuntur » (in Arena Veronae)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -45835,7 +47158,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2024-05-18-3",
+    "id": "mag:franciscus-i/discourse-address-2024-05-18-4",
     "title": "In Occursu cum Custodibus paenitentiariis publicae securitatis, cum detentis et Voluntariis (apud Domum detentionis in municipio v.d. Montorio, Veronae)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -46036,6 +47359,27 @@
       "volume": 116,
       "year": 2024,
       "page": 703
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-05-25-3",
+    "title": "Occasione I Diei Mundialis Puerorum (in Stadio Olympiaco, Romae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-05-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 707
     }
   },
   {
@@ -46914,7 +48258,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2024-09-05",
+    "id": "mag:franciscus-i/discourse-address-2024-09-05-1",
     "title": "In Occursu interreligioso (in meschita Istiqlal, Iacartae)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -46932,6 +48276,27 @@
       "volume": 116,
       "year": 2024,
       "page": 1135
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-05-2",
+    "title": "In Occursu cum iis qui ab operibus Caritatis adiuvantur (in sede Conferentiae Episcoporum Indonesiae, Iacartae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-05",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1142
     }
   },
   {
@@ -47019,7 +48384,70 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2024-09-09",
+    "id": "mag:franciscus-i/discourse-address-2024-09-08",
+    "title": "In Occursu cum fidelibus dioecesis Uanimitanae (in planitia ante ecclesiam cathedralem Sanctae Crucis, Uanimi, Papua Nova Guinea)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1264
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2024-09-08",
+    "title": "In Sancta Missa in Stadio Sir John Guise (Portu Moresbiensi, Papua Nova Guinea)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1261
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-09-1",
+    "title": "In Occursu cum Iuvenibus (in Stadio Sir John Guise , Portu Moresbiensi, Papua Nova Guinea)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-09",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1267
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-09-2",
     "title": "In Occursu cum Auctoritatibus, Societate Civili et Coetu Legatorum (in Palatio Praesidis, Dilii, Timoria Orientalis)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -47040,7 +48468,28 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2024-09-10",
+    "id": "mag:franciscus-i/discourse-address-2024-09-10-1",
+    "title": "In Visitatione Puerorum inhabilium (in Schola Irmãs Alma , Dilii, Timoria Orientalis)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-10",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1276
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-10-2",
     "title": "In Occursu cum Episcopis, Sacerdotibus, Diaconis, Viris et Mulieribus Consecratis, Seminarii Tironibus et Catechistis (in ecclesia cathedrali Immaculatae Conceptionis, Dilii, Timoria Orientalis)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -47079,6 +48528,27 @@
       "volume": 116,
       "year": 2024,
       "page": 1284
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-11",
+    "title": "In Occursu cum Iuvenibus (in Sede Congressuum Centro de Convenções, Dilii, Timoria Orientalis)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-11",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1287
     }
   },
   {
@@ -47145,6 +48615,27 @@
       "volume": 116,
       "year": 2024,
       "page": 1200
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-13",
+    "title": "In Occursu Interreligioso cum Iuvenibus (in Collegio Catholic Junior College, Singapurae)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-13",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1300
     }
   },
   {
@@ -47253,7 +48744,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2024-09-26",
+    "id": "mag:franciscus-i/discourse-address-2024-09-26-1",
     "title": "In Occursu cum Auctoritatibus, Societate Civili et Coetu Legatorum (Cercle Cité, Luxemburgi)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -47271,6 +48762,27 @@
       "volume": 116,
       "year": 2024,
       "page": 1303
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-26-2",
+    "title": "In Occursu cum Communitate catholica (in templo cathedrali Dominae Nostrae, Luxemburgi)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1307
     }
   },
   {
@@ -47298,7 +48810,70 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2024-09-28",
+    "id": "mag:franciscus-i/discourse-address-2024-09-27-1",
+    "title": "In Occursu cum Auctoritatibus, Societate Civili (in Castello v.d Laeken, Bruxellis)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-27",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1311
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-27-2",
+    "title": "In Occursu cum Magistris Universitariis (« Promotiezaal » in Universitate Catholica Lovaniensi)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-27",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1315
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-28-1",
+    "title": "In Occursu in paroecia Sancti Aegidii (in ecclesia Sancti Aegidii, Bruxellis)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1319
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-28-2",
     "title": "In Occursu cum Episcopis, Sacerdotibus, Diaconis, Viris et Mulieribus Consecratis, Seminarii Tironibus et Operatoribus Pastoralibus (in Basilica Sacratissimi Cordis Iesu, Koekelberg)",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -47316,6 +48891,27 @@
       "volume": 116,
       "year": 2024,
       "page": 1321
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2024-09-28-3",
+    "title": "In Occursu cum Alumnis Universitariis (in Universitate Catholica Lovaniensi)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1325
     }
   },
   {
@@ -47452,6 +49048,27 @@
       "volume": 116,
       "year": 2024,
       "page": 1211
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2024-10-06",
+    "title": "In Prece sacratissimi Rosarii pro Pace invocanda (in Papali Basilica S. Mariae Maioris)",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-10-06",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1444
     }
   },
   {

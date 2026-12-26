@@ -15877,7 +15877,28 @@
     }
   },
   {
-    "id": "mag:ioannes-xxiii/discourse-address-1962-09-01",
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-01-1",
+    "title": "Religiosis sodalibus e familia Cisterciensium Reformatorum (v. « Trappisti »), qui Romae generali Ordinis Consilio interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-09-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 661
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-01-2",
     "title": "Delectis viris ceterisque qui interfuerunt Conventui vi ex omnibus nationibus Romae habito studiis de praehistoria ac protohistoria ' provehendis",
     "idStatus": "provisional",
     "genre": "discourse-address",
