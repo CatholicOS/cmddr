@@ -1847,7 +1847,7 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     // Each row's genre, pinned as a literal (the Task 4b review): a row whose genre changes, or two
     // rows whose genres are swapped, fails here and not only in the created record.
     const PINNED: Readonly<Record<string, 'discourse-address' | 'homily'>> = {
-      '1945:33': 'discourse-address', '1946:182': 'discourse-address', '1948:315': 'discourse-address',
+      '1920:223': 'homily', '1945:33': 'discourse-address', '1946:182': 'discourse-address', '1948:315': 'discourse-address',
       '1949:182': 'discourse-address', '1967:844': 'homily', '1971:32': 'homily', '1971:52': 'homily',
       '1971:63': 'homily', '1971:81': 'homily', '1981:340': 'homily', '1983:300': 'homily', '1983:320': 'homily',
       '1983:765': 'homily', '1983:953': 'homily', '1983:959': 'homily', '1983:984': 'homily', '1983:992': 'homily',
@@ -1870,8 +1870,8 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
         .toEqual([[PINNED[key], at[0]!.page, correctedEntry(at[0]!).date]]);
       created.push(...r.created.map((c) => c.record.genre));
     }
-    // Counted from the created records, not the literal: 44 homilies, 4 addresses.
-    expect(created.filter((g) => g === 'homily')).toHaveLength(44);
+    // Counted from the created records, not the literal: 45 homilies, 4 addresses.
+    expect(created.filter((g) => g === 'homily')).toHaveLength(45);
     expect(created.filter((g) => g === 'discourse-address')).toHaveLength(4);
   });
 

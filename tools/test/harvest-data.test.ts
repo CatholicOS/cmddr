@@ -3237,7 +3237,13 @@ describe('the AAS reference (acta reference spec)', () => {
       if (categoryForHeading(e.category)!.id === ITINERA) {
         const read = itineraClass(e);
         expect('genre' in read ? read.genre : read.unread, key).not.toBe(row.genre);
-      } else expect(categoryForHeading(e.category)!.id in CREATED_CATEGORIES, key).toBe(false);
+      } else {
+        // An address category's line whose words and page print another class (1920:223, the canonisation *Homilia*
+        // read under *Allocutiones*): the heading's one class is not the row's. Any other heading creates nothing.
+        const c = categoryForHeading(e.category)!;
+        if (ADDRESS_CATEGORIES.has(c.id)) expect(c.classes.map((k) => k.genre), key).not.toContain(row.genre);
+        else expect(c.id in CREATED_CATEGORIES, key).toBe(false);
+      }
     }
     for (const key of Object.keys(ACTA_ADDRESS_INCIPITS)) {
       const e = entries.find((x) => actaCurationKey(x) === key && (!(key in ACTA_CURATED_ENTRIES) || x.pageSource === 'curated'))!;
@@ -3463,7 +3469,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The deferred addresses spec (owner, 2026-12-26) adds 435 AAS-born records (the addresses report §0): 1971 +82 (the
     // *Allocutiones* heading the parser now reads, and the 1970 journey), 1963 +28 (the shared pages read from the store),
     // the journeys of 1967-1994, 2006 and 2017 created by their own words, the canonisation homilies of 1947-1970, and
-    // single entries elsewhere whose date, page or fused line a curated row settles.
+    // single entries elsewhere whose date, page or fused line a curated row settles. PR #83's review: 1963 -1 (p. 641, its
+    // title's beginning on another line, held), 2006 +1 (the Kraków Mass, *eucaristica*; the Warsaw Mass held, its date disputed).
     const bySource = new Map<string, number>();
     for (const d of born) bySource.set(sourceOf(d), (bySource.get(sourceOf(d)) ?? 0) + 1);
     expect(Object.fromEntries([...bySource].sort())).toEqual({
@@ -3473,13 +3480,13 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       '1943': 24, '1944': 33, '1945': 48, '1946': 46, '1947': 82, '1948': 73, '1949': 96, '1950': 101, '1951': 120, '1952': 152, '1953': 115,
       '1954': 100, '1955': 120, '1956': 127, '1957': 119,
       '1958': 74,
-      '1959': 112, '1960': 107, '1961': 116, '1962': 149, '1963': 188, '1964': 122, '1965': 116, '1966': 110, '1967': 96, '1968': 85,
+      '1959': 112, '1960': 107, '1961': 116, '1962': 149, '1963': 187, '1964': 122, '1965': 116, '1966': 110, '1967': 96, '1968': 85,
       '1969': 91, '1970': 81, '1971': 108, '1972': 91,
       '1973': 135, '1974': 126, '1975': 133, '1976': 137, '1977': 162,
       '1978': 109,
       '1979': 152, '1980': 86, '1981': 63, '1982': 160, '1983-I': 127, '1984': 113, '1985': 88, '1986': 147, '1987': 119, '1988': 164, '1989': 149,
       '1990': 113, '1991': 100, '1992': 90, '1993': 96, '1994': 71, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 52,
-      '2003': 57, '2004': 74, '2005': 72, '2006': 110, '2007': 97, '2008': 126, '2009': 122,
+      '2003': 57, '2004': 74, '2005': 72, '2006': 111, '2007': 97, '2008': 126, '2009': 122,
       '2010': 115, '2011': 92, '2012': 90, '2013': 122, '2014': 138,
       '2015': 124, '2016': 182, '2017': 179, '2018': 160, '2019': 254, '2020': 82, '2021': 131, '2022': 160, '2023': 162, '2024': 184,
     });
@@ -3536,7 +3543,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       // creates the 1945 Lenten address. Round 2: the 1993 index's embedded `XI - ALLOCUTIONES` heading is recovered,
       // so 79 records created as homilies are addresses, and one more (p. 26) is created. The deferred addresses spec
       // (owner, 2026-12-26) adds 336 addresses and 99 homilies (ACTA_CREATE_AS now creates the journeys' homilies).
-      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336, homily: 1083 + 17 - 5 - 79 + 99, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
+    // PR #83's review: the 1920 canonisation homily is a homily (ACTA_CREATE_AS), AAS 55 (1963) 641 is held, and the
+    // Kraków Mass of 2006 (*eucaristica*) is created: 2 addresses fewer, 2 homilies more.
+      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2, homily: 1083 + 17 - 5 - 79 + 99 + 2, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3569,9 +3578,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // count stands (the Optio of 1920 held, the consistory's allocution created). PR #80's review: the fused entries held
     // (John Paul II 5, John XXIII 1, Paul VI 2 with 1976:179), the 1945 Lenten address created (Pius XII 1).
     // The deferred addresses spec (owner, 2026-12-26; the addresses report §0): Benedict XV 5, Benedict XVI 13,
-    // Francis 10, John Paul II 239, John XXIII 23, Paul VI 133, Pius X 1, Pius XII 11.
+    // Francis 10, John Paul II 239, John XXIII 23, Paul VI 133, Pius X 1, Pius XII 11. PR #83's review: Benedict XVI +1
+    // (the Kraków Mass of 2006), Paul VI -1 (AAS 55 (1963) 641 held).
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 271 + 5, 'rp:benedictus-xvi': 841 + 13, 'rp:franciscus-i': 1735 + 77 + 10, 'rp:ioannes-paulus-i': 8, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
+      'rp:benedictus-xv': 271 + 5, 'rp:benedictus-xvi': 841 + 13 + 1, 'rp:franciscus-i': 1735 + 77 + 10, 'rp:ioannes-paulus-i': 8, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
     });
     expect(born.every((d) => d.issuerId in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.issuerId]!)).toBe(true);
     // The *Epistulae* were created only where the letters shelf is harvested (Pius X, Pius XI,
@@ -3802,7 +3812,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // -3 the fused entries held (AAS 54 (1962) 778, AAS 68 (1976) 216; and 179 by ACTA_HOLDS; CodeRabbit, PR #80).
     // +154 the deferred addresses spec (owner, 2026-12-26): the 1971 *Allocutiones* heading (74), the shared pages of 1963
     // (28), the journeys of 1967-1971 by their own words, the canonisation homilies of 1960-1970, and the rest by curated row.
-    expect(era).toHaveLength(952 + 1161 + 1 - 3 + 154);
+    // -1 AAS 55 (1963) 641, whose title's beginning the index sets on another entry's line (ACTA_HOLDS; CodeRabbit, PR #83).
+    expect(era).toHaveLength(952 + 1161 + 1 - 3 + 154 - 1);
     expect(era.find((d) => d.id === 'mag:paulus-vi/quo-gravius-1975')).toBeUndefined();
     // Every AAS-born record of the era cites the whole-volume PDF of its volume, whose
     // number the year implies, and belongs to Pius XII (his last acts, AAS 51-52), John XXIII or Paul VI.
@@ -4018,7 +4029,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // 106 since the ungated creator (#72): 1, 3, 10, 21, 17, 26, 28 (the era report §2).
     // The homilies and addresses spec (owner, 2026-12-26) adds the era's homilies, sermons and allocutions: +539.
     // +13 the deferred addresses spec (owner, 2026-12-26): the 2006 journey's lines created by their own words.
-    expect(era).toHaveLength(106 + 539 + 13);
+    // +1 the Kraków Mass (AAS 98 (2006) 475), the class rule reading *eucaristica*; the Warsaw Mass (465) held, its date
+    // disputed (ACTA_HOLDS; CodeRabbit, PR #83).
+    expect(era).toHaveLength(106 + 539 + 13 + 1);
     for (const d of era) {
       expect(d.acta!.volume, d.id).toBe(d.acta!.year - 1908);
       expect(d.acta!.part, d.id).toBeUndefined();
@@ -4039,8 +4052,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // them (5 matched, 7 created), the narrow column setting their page after one space on a
     // continuation line the whole-line reading would not close (join.ts). 832 = 187 + 645 since the homilies and
     // addresses spec creates the era's 539 homilies and allocutions; 845 since the deferred addresses spec creates the
-    // 2006 journey's 13 lines by their own words.
-    expect(refs).toHaveLength(293 + 539 + 13);
+    // 2006 journey's 13 lines by their own words; 846 since PR #83's review creates the Kraków Mass.
+    expect(refs).toHaveLength(293 + 539 + 13 + 1);
     // Spot checks read in the fixtures: the encyclicals cite their pages, each verified against
     // the line the index prints -- `2003 Apr. 17 « Ecclesia de Eucharistia » … 433` (2003 fixture
     // l. 128-131), `2005 Dec. 25Deus Caritas est … 217` (2006, l. 132-134), `2007 Nov. 30 « Spe

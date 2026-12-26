@@ -805,6 +805,38 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + "AAS-49-1957-ocr.pdf, read with pypdf on 2026-12-26) -- 24 February 1957. The index line before the entry, `1.957 Ian. 16 Docentibus atque alumnis Universitatis studiorum Ibero-Ame- / ricanae in Mexico 65` (aas-49-1957.txt l. 474), prints the year as `1.957`, which the parser does not read as a year: the line is dropped (reported, §3) and the dittos after it inherit the year 1956 (and, on the next line, December) from *Docentibus Sodalitatum pro Schola Catholica in Bavaria* (31 December 1956). "
       + "CodeRabbit, PR #80.",
   },
+  // PR #83's review (CodeRabbit, 2026-12-26): the Benin-Uganda-Sudan journey of February 1993, whose first index line prints
+  // no year, so that its dittos inherit 1992 from the journey listed before it; each read against the volume's own dating note.
+  '1993:937': {
+    printed: '1992-02-03',
+    date: '1993-02-03',
+    indexLine: 'Febr. 3 Cotonuae, ad episcopos habita 937',
+    evidence: 'The volume\'s dating note to the address reads \'* Die 3 m. Februarii a. 1993.\' (AAS 85 (1993) 937, the store text ~/development/sources/AAS/txt/aas-85-1993.txt (its form-feed page 937), read 2026-12-26, l. 45694) -- 3 February 1993. The index opens the journey\'s list, under `Ex HABITIS DUM SUMMUS PONTIFEX AFRICAM OCCIDENTALEM ET ORIENTALEM / PERAGRAT DELECTAE ALLOCUTIONES` (aas-85-1993.txt ll. 397-399), with `Febr. 3 Cotonuae, ad episcopos habita 937` (l. 402), printing no year: the line and its dittos inherit 1992 from the journey listed before it (Santo Domingo, October 1992, ll. 387-392). CodeRabbit, PR #83.',
+  },
+  '1993:943': {
+    printed: '1992-02-03',
+    date: '1993-02-08',
+    indexLine: '» Kampalae, ad nationum oratores habita 943',
+    evidence: 'The volume\'s dating note to the address reads \'* Die 8 m. Februarii a. 1993.\' (AAS 85 (1993) 943, the store text ~/development/sources/AAS/txt/aas-85-1993.txt (its form-feed page 943), read 2026-12-26, l. 45999) -- 8 February 1993. The index opens the journey\'s list, under `Ex HABITIS DUM SUMMUS PONTIFEX AFRICAM OCCIDENTALEM ET ORIENTALEM / PERAGRAT DELECTAE ALLOCUTIONES` (aas-85-1993.txt ll. 397-399), with `Febr. 3 Cotonuae, ad episcopos habita 937` (l. 402), printing no year: the line and its dittos inherit 1992 from the journey listed before it (Santo Domingo, October 1992, ll. 387-392), and this line, printing no day (l. 403), Cotonou\'s day 3 as well. CodeRabbit, PR #83.',
+  },
+  '1993:947': {
+    printed: '1992-02-09',
+    date: '1993-02-09',
+    indexLine: '» 9 Kampalae, ad sodales Secretariae Synodi pro Africa habita . . 947',
+    evidence: 'The volume\'s dating note to the address reads \'* Die 9 m. Februarii a. 1993.\' (AAS 85 (1993) 947, the store text ~/development/sources/AAS/txt/aas-85-1993.txt (its form-feed page 947), read 2026-12-26, l. 46200) -- 9 February 1993. The index opens the journey\'s list, under `Ex HABITIS DUM SUMMUS PONTIFEX AFRICAM OCCIDENTALEM ET ORIENTALEM / PERAGRAT DELECTAE ALLOCUTIONES` (aas-85-1993.txt ll. 397-399), with `Febr. 3 Cotonuae, ad episcopos habita 937` (l. 402), printing no year: the line and its dittos inherit 1992 from the journey listed before it (Santo Domingo, October 1992, ll. 387-392). CodeRabbit, PR #83.',
+  },
+  '1993:956': {
+    printed: '1992-02-10',
+    date: '1993-02-10',
+    indexLine: '» 10 Khartumiae, ad Reipublicae praesidem habita 956',
+    evidence: 'The volume\'s dating note to the address reads \'* Die 10 m. Februarii a. 1993.\' (AAS 85 (1993) 956, the store text ~/development/sources/AAS/txt/aas-85-1993.txt (its form-feed page 956), read 2026-12-26, l. 46701) -- 10 February 1993. The index opens the journey\'s list, under `Ex HABITIS DUM SUMMUS PONTIFEX AFRICAM OCCIDENTALEM ET ORIENTALEM / PERAGRAT DELECTAE ALLOCUTIONES` (aas-85-1993.txt ll. 397-399), with `Febr. 3 Cotonuae, ad episcopos habita 937` (l. 402), printing no year: the line and its dittos inherit 1992 from the journey listed before it (Santo Domingo, October 1992, ll. 387-392). CodeRabbit, PR #83.',
+  },
+  '1993:959': {
+    printed: '1992-02',
+    date: '1993-02-10',
+    indexLine: '» » Khartumiae, ad Christifideles congregatos habita .... . 959',
+    evidence: 'The volume\'s dating note to the address reads \'* Die 10 m. Februarii a. 1993\' (AAS 85 (1993) 959, the store text ~/development/sources/AAS/txt/aas-85-1993.txt (its form-feed page 959), read 2026-12-26, l. 46861) -- 10 February 1993. The index opens the journey\'s list, under `Ex HABITIS DUM SUMMUS PONTIFEX AFRICAM OCCIDENTALEM ET ORIENTALEM / PERAGRAT DELECTAE ALLOCUTIONES` (aas-85-1993.txt ll. 397-399), with `Febr. 3 Cotonuae, ad episcopos habita 937` (l. 402), printing no year: the line and its dittos inherit 1992 from the journey listed before it (Santo Domingo, October 1992, ll. 387-392). CodeRabbit, PR #83.',
+  },
   '1986:302': {
     printed: '1985-10-17',
     date: '1985-11-17',
@@ -2053,9 +2085,18 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
     indexLine: "» Aug. 30 Moderatoribus atque Sodalibus Congregationis a Missione, qui / tertio et tricesimo Generali Conventui interfuerunt .... 744",
     reason: "Paul VI's address to the Congregation of the Mission (AAS 55 (1963) 744): the act's footnote and the index print 30 August 1963 (PDF page 744 of AAS-55-1963-ocr.pdf, pdftotext l. 31 '* Die 30 Augusti mensis a. 1963.'), vatican.va dates the address 31 August 1963. A disputed date, issue #81 part 1 (owner, 2026-12-26): held until a third source settles the date.",
   },
+  // PR #83's review (2026-12-26): a homily the journeys' class rule now reads (*eucaristica*), dated by the AAS a day before vatican.va dates it.
+  "2006:465": {
+    indexLine: "2006 Maii 25 In eucaristica celebratione apud Varsaviensem aream vulgo / Pilsudski ................. 465",
+    reason: "Benedict XVI's homily at the Mass in Pilsudski Square, Warsaw (AAS 98 (2006) 465): the index (aas-indice-2006.txt ll. 418-419) and the act's footnote print 25 May 2006 (giugno-2006.pdf, the June fascicle, p. 465, pdftotext -layout ll. 1687-1689 'I / In eucharistica celebratione apud Varsaviensem aream vulgo Piłsudski.*', l. 1706 '* Die 25 Maii 2006.'; read 2026-12-26), vatican.va dates the Mass 26 May 2006 ('Celebrazione eucaristica in Piazza Piłsudski, Varsavia', hf_ben-xvi_hom_20060526_varsavia, https://www.vatican.va/content/benedict-xvi/it/homilies/2006.index.html, read 2026-12-26). A disputed date, held as the dates of issue #81 part 1 are (owner, 2026-12-26): held until a third source settles the date.",
+  },
   "1963:648": {
     indexLine: "Ad clarissimos Viros e Legationibus extra ordinem ad sollemnia ginam 648",
     reason: "AAS 55 (1963), aas-55-1963.txt ll. 649-686 (Paul VI's *Allocutiones*): the index's two-column layout sets here the lines of two entries on one line, and the parser reads an entry from the second column's line with the first column's words. Line 650 sets 'Ad clarissimos Viros e Legationibus extra ordinem ad sollemnia' (the entry at 641) beside 'ginam 648', the end of l. 649 '» Iul. 1 Ad Maiestatis Suas Balduinum, Belgarum Regem, et Fabiolam Re-'. The act at 648 is that address to the King and Queen of the Belgians (PDF page 648 of AAS-55-1963-ocr.pdf, pdftotext l. 6 'Ad Maiestates Suas Balduinum, Belgarum Regem, et Fabiolam Reginam.*', l. 38 '* Die 1 Iulii a. 1963.'), whose line the parser leaves without a page: the entry's description is another act's. Held until a curated entry reads both lines (the deferred addresses, ruling 3; read 2026-12-26).",
+  },
+  "1963:641": {
+    indexLine: "» » » Coronationis missos, quos in Sacello Sixtino Summus Pontifex / comiter excepit 641",
+    reason: "AAS 55 (1963), aas-55-1963.txt ll. 649-653 (Paul VI's *Allocutiones*): the index's two-column layout sets the entry's first line, 'Ad clarissimos Viros e Legationibus extra ordinem ad sollemnia' (l. 650), beside 'ginam 648', the end of the line before it, so the parser reads that line as the entry at 648 (held, ACTA_HOLDS '1963:648') and this entry from its last two lines alone, 'Coronationis missos, quos in Sacello Sixtino Summus Pontifex / comiter excepit' (ll. 651-653): its title would lack its beginning. The act at 641 is the address of 1 July 1963 to the extraordinary missions at the coronation (PDF page 641 of AAS-55-1963-ocr.pdf, pdftotext ll. 26-28 'Ad clarissimos autem Viros ex recensitis extra ordinem Legationibus, / quos die prima Iulii in Sacello Sixtino excepit, Summus Pontifex hunc habuit sermonem : / Excellences, chers Messieurs,'), its date the index's. Held until a curated entry reads both lines, as the entry at 648 is (the deferred addresses, ruling 3; CodeRabbit, PR #83; read 2026-12-26).",
   },
   "1963:650": {
     indexLine: "Ad Excellentissimus Viros Leonidam Suzzi-Valli et Stelvium Monti-sidem 650",
@@ -3700,6 +3741,7 @@ export interface CreateAsRow {
  * And the journeys' lines the class rule holds as rite-only (a rite named, the act not) whose page
  * the store prints as the Pope's homily, vatican.va filing it among the homilies (owner, 2026-12-26:
  * 'If they are homilies yes; other discourses and addresses have a different genre'; Task 4b).
+ * And one *Allocutiones* line whose words and page print *Homilia*, the canonisation of 13 May 1920 (PR #83's review).
  */
 export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
   // The owner's ruling of 2026-12-26 (PR #80): the curated entry, dated from vatican.va (ACTA_CURATED_ENTRIES '1945:33').
@@ -3723,6 +3765,15 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
     indexLine: '1949 Martii 23 182',
     genre: 'discourse-address',
     evidence: "aas-41-1949.txt l. 475 'XII - HORTATIO', l. 477, the curated entry ACTA_CURATED_ENTRIES '1949:182' (owner, 2026-12-26 (spec §5.7, second rulings)). " + LENTEN_EVIDENCE,
+  },
+  // PR #83's review (2026-12-26): Benedict XV's homily at the canonisation of 13 May 1920, read under *Allocutiones*,
+  // whose line and page print *Homilia*: created as a homily, as the canonisation homilies are (the 1964:903 precedent).
+  '1920:223': {
+    indexLine: 'In solemni canonizatione Bb. Gabrielis a Virgine per\u00ad dolente et Margaritae Mariae Alacoque, habita in Basilica Vaticana, die 13 maii 1920, festo Ascen\u00ad sionis Domini........ Homilia Sanctissimi Domini Nostri 223',
+    genre: 'homily',
+    evidence: "aas-12-1920.txt ll. 365-373, under l. 354 'VIII. - SACRUM CONSISTORIUM' and the line l. 356 'Allocutio' the parser reads as the *Allocutiones* heading (the address class): 'In solemni canonizatione Bb. Gabrielis a Virgine per\u00ad / dolente et Margaritae Mariae Alacoque, habita in / … / Basilica Vaticana, die 13 maii 1920, festo Ascen\u00ad / sionis Domini........ / Homilia Sanctissimi Domini Nostri 223'. "
+      + "The volume (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26, as ACTA_INDEX_CORRECTIONS '1920:223' quotes it; ll. 7502-7504) prints at p. 222 ll. 2-5 'IN SOLEMNI CANONIZATIONE / BB. GABRIELIS A VIRGINE PERDOLENTE ET MARGARITAE MARIAE ALACOQUE, / HABITA IN BASILICA VATICANA, DIE XIII MAII MCMXX, FESTO ASCENSIONIS / DOMINI.' "
+      + "and at p. 223 ll. 2-4 'HOMILIA SANCTISSIMI DOMINI NOSTRI / VENERABILES FRATRES, DILECTI FILII, / Triumphalem recolentibus hodierno die reditum Iesu Do-': the homily of the rite, created as a homily as the other canonisation homilies are (the owner's ruling 5 of 2026-12-26; the 1964:903 precedent).",
   },
   // The deferred addresses (Task 4 review, 2026-12-26): the Mass in St Mary's Cathedral, Sydney, a line the split
   // AAS 63 (1971) 50/51/52 opens (ACTA_INDEX_SPLITS); the "Sacrum … peragente" synonym stays dropped (Task 1 review).
@@ -5148,8 +5199,8 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
     pdfPage: 177,
     pope: "Pius IX", category: "ALLOCUTIO", date: "1874-12-21",
     opening: "Conspici ente s Nos quo acerbitates et gravitatis",
-    description: "HABITA DIE XXI. DECEMBRIS MDCCCLXXIV. AD S. R. E. CARDINALES IN AEDIBUS VATICANIS —>&&>&5&4?*&&*—",
-    evidence: "ASS 8 (1874) 177, ass-08-1874.txt (form-feed page 177), read 2026-12-26: l. 13 'HABITA DIE XXI. DECEMBRIS MDCCCLXXIV.' -- 21 December 1874. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+    description: "HABITA DIE XXI. DECEMBRIS MDCCCLXXIV. AD S. R. E. CARDINALES IN AEDIBUS VATICANIS",
+    evidence: "ASS 8 (1874) 177, ass-08-1874.txt (form-feed page 177), read 2026-12-26: l. 13 'HABITA DIE XXI. DECEMBRIS MDCCCLXXIV.' -- 21 December 1874. The description is the scan's without the OCR of the printer's rule under the heading (l. 15 '—>&&>&5&4?*&&*—'; CodeRabbit, PR #83). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
   },
   "ASS:8:301": {
     pdfPage: 301,

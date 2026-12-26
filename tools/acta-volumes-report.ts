@@ -1313,7 +1313,7 @@ if (!ERA) throw new Error(`Unknown era '${eraKey}': ${Object.keys(ERAS).join(', 
 /** The era's sources, in volume order. */
 const SAMPLE: readonly ActaSource[] = AAS_SOURCES.filter(ERA.covers);
 const sampleKeys = SAMPLE.map((s) => s.key);
-const { parsed: parsedAll, missing } = loadActaIndexes(AAS_SOURCES);
+const { parsed: parsedAll, missing } = loadActaIndexes(ACTA_SOURCES);
 const allEntries = [...parsedAll.values()].flatMap((p) => p.entries);
 const resultAll = matchActa(allEntries, docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
 // The curated references, as the harvest applies them (join.ts): a match a row supersedes leaves `matches` before the creator runs.
@@ -2039,7 +2039,8 @@ p('|---|---|---|---|---|');
 {
   // The popes of the AAS: those an AAS source prints a part heading for. ACTA_POPES also
   // names the ASS's Pius IX and Leo XIII (phase 2c-i), who have no AAS-only record.
-  const aasIssuers = new Set(allEntries.map((e) => POPE_ISSUERS[e.pope]));
+  // The creator runs over every source, the ASS's too (as the harvest does): the AAS entries name these popes.
+  const aasIssuers = new Set(allEntries.filter((e) => e.series !== 'ASS').map((e) => POPE_ISSUERS[e.pope]));
   const issuers = [...new Set([...ACTA_POPES.map((x) => x.issuerId)])].filter((id) => aasIssuers.has(id));
   let tb = 0, ta = 0, ts = 0;
   for (const issuer of issuers) {

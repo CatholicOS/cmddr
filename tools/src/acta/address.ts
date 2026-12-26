@@ -23,8 +23,8 @@ export const ITINERA = 'Itinera Apostolica';
 
 /** The words of the journeys' class rule (itineraClass), each a Latin form the index prints; shown by the addresses report. */
 export const ITINERA_WORDS = {
-  /** The act named a homily: *Homilia* (`Hom.`), the Mass (*Missa*, capitalised: the lower-case *missa* is "sent"), the eucharistic celebration, and the Pope celebrating the Mass the text is delivered at (*a Summo Pontifice sacris litante habita*). *Sacrum … peragente* is no homily word: it names the setting, not the act (AAS 60 (1968) 636, an address to the sick, `Beatissimo Patre Sacrum ibidem peragente`; owner, 2026-12-26). */
-  homily: /\b[Hh]omili\w*|\bHom\b|\bMiss(?:a|ae|am|arum)\b|[Cc]elebratione euc?haristica|[Ee]uc?haristica celebratio\w*|\bsacris\b[^.;]{0,60}?\blitant\w*/u,
+  /** The act named a homily: *Homilia* (`Hom.`), the Mass (*Missa*, capitalised: the lower-case *missa* is "sent"), the eucharistic celebration (*eucharistica*, and *eucaristica* as AAS 98 (2006) 465 and 475 print it), and the Pope celebrating the Mass the text is delivered at (*a Summo Pontifice sacris litante habita*). *Sacrum … peragente* is no homily word: it names the setting, not the act (AAS 60 (1968) 636, an address to the sick, `Beatissimo Patre Sacrum ibidem peragente`; owner, 2026-12-26). */
+  homily: /\b[Hh]omili\w*|\bHom\b|\bMiss(?:a|ae|am|arum)\b|[Cc]elebratione euc?h?aristica|[Ee]uc?h?aristica celebratio\w*|\bsacris\b[^.;]{0,60}?\blitant\w*/u,
   /** The act named an address: *Allocutio*, *Sermo*, *Occursus*, a greeting or farewell (*salutatio*, *salutat*, *valedictio*), *alloquitur*. */
   address: /\b[Aa]llocuti\w*|\b[Ss]ermo(?:nem)?\b|\b[Oo]ccurs\w*|\b[Vv]aledicti\w*|\b[Ss]alutati\w*|\bsalutat\b|\balloqu\w*/u,
   /**
