@@ -30,7 +30,7 @@ import { categoryForHeading, PRINTED_HEADING_LINES } from './src/acta/categories
 import { ITINERA, ITINERA_UNREAD, ITINERA_WORDS, itineraClass, type ItineraUnread } from './src/acta/address.js';
 import { parseActaIndex } from './src/acta/index.js';
 import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey, overrideKey } from './src/acta/curation.js';
-import { correctedEntries, correctedEntry } from './src/acta/match.js';
+import { citedAt, correctedEntries, correctedEntry } from './src/acta/match.js';
 import { resolveIncipitCollisions } from './src/harvest/collisions.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
 import type { ActaEntry } from './src/acta/index.js';
@@ -398,9 +398,15 @@ const nowCreatedBy = new Map(now.creation.created.map((c) => [runKey(c.entry), c
 const nowHeldBy = new Map<string, ActaHoldRow[]>();
 for (const h of now.creation.held) nowHeldBy.set(runKey(h.entry), [...(nowHeldBy.get(runKey(h.entry)) ?? []), h]);
 const nowMatchedBy = new Map(now.acta.result.matches.map((m) => [runKey(m.entry), m]));
-/** The plain run's entries are the join's, as corrected (correctedEntries) and re-pointed (citedAt). */
+/**
+ * The plain run's entries are the join's, as corrected (correctedEntries) and re-pointed (citedAt): an entry
+ * is looked up by the key of the entry the join reads (`effective`), whichever form the caller holds -- the
+ * parsed entry, or one already corrected (both steps are idempotent: a correction fires only on the printed
+ * date, a re-pointing only on the page it re-points from). Before, a parsed entry the join had re-dated read
+ * "not reached" (CodeRabbit, PR #83, third review).
+ */
 const outcome = (e: ActaEntry): string => {
-  const k = runKey(e);
+  const k = runKey(effective(e));
   const c = nowCreatedBy.get(k);
   if (c !== undefined) return `created ${code(c.record.id)}`;
   const hs = nowHeldBy.get(k);
@@ -412,6 +418,8 @@ const outcome = (e: ActaEntry): string => {
 /** An entry as the join corrects it: the curated rows, then the ditto-chain confirmation (match.ts correctedEntries), which reads the whole run. */
 const correctedOf = ((raw: ActaEntry[]) => { const out = correctedEntries(raw); return new Map(raw.map((e, i) => [e, out[i]!])); })(now.acta.entries);
 const corrected = (e: ActaEntry) => correctedOf.get(e) ?? correctedEntry(e);
+/** The entry the join reads: corrected, then re-pointed (match.ts matchActa); a reprint keeps its corrected form. */
+const effective = (e: ActaEntry) => citedAt(corrected(e)).entry;
 /** A hold of the in-run guard's possible-identity rule (create.ts IN_RUN_DATE_NOTE). */
 const isInRunDateHold = (h: ActaHoldRow) => h.reason === 'possible-identity' && h.note.startsWith(IN_RUN_DATE_NOTE);
 /** The title the creator gives an entry's record (toActaDocument), by which a held candidate is traced to its entry. */
