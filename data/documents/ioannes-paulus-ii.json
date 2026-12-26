@@ -57252,10 +57252,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1991-12-16",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1991-12-16-1",
     "title": "Ad exc.mum virum Gerardum P. Ó Broin, Hiberniae Legatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1991-12-16",
@@ -57264,7 +57264,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57273,10 +57273,31 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1991-12-20",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1991-12-16-2",
+    "title": "Ad quosda m Hispaniae episcopos limina Apostolorum visitantes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1991-12-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 26
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1991-12-20",
     "title": "Ad exc.mu m virum Sergium Theophilum Balima, Burkinensem-Fasanum Legatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1991-12-20",
@@ -57285,7 +57306,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57294,10 +57315,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1991-12-21",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1991-12-21",
     "title": "Ad exc.mum virum Georgium A. Fernandez, Panamae Legatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1991-12-21",
@@ -57306,7 +57327,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57372,10 +57393,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1991-12-23",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1991-12-23",
     "title": "Ad Patre s cardinales quosdamque curiales imminente Nativi tate D.ni nostri Iesu Christi coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1991-12-23",
@@ -57384,7 +57405,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57511,10 +57532,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-04-1",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-04-1",
     "title": "Ad exc.mum virum Yaro Iosephum Mamman, Nigeriae Legatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-01-04",
@@ -57523,7 +57544,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57532,10 +57553,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-04-2",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-04-2",
     "title": "Ad quosdam Italiae episcopos in sacrorum liminum visitatione",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-01-04",
@@ -57544,7 +57565,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57585,10 +57606,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-09",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-09",
     "title": "Ad exc.mum virum Hamedem EI Abed, Tunesiae Legatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-01-09",
@@ -57597,7 +57618,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57606,10 +57627,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-10-1",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-10-1",
     "title": "Ad exc.mu m virum Mufleh R. Osmany, Bangladesiae Legatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-01-10",
@@ -57618,7 +57639,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57627,10 +57648,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-10-2",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-10-2",
     "title": "Ad eos qui plenari o coetui Pontificii Consilii de Cultura interfue runt coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-01-10",
@@ -57639,7 +57660,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57648,10 +57669,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-11",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-11",
     "title": "Ad nationum apud Sedem Apostolicam Legatos ineunte anno MCMXCII coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-01-11",
@@ -57660,7 +57681,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57669,10 +57690,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-13",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-13",
     "title": "Ad quosdam Galliae episcopos occasione oblata ad limina visi tationis coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-01-13",
@@ -57681,7 +57702,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57723,10 +57744,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-25",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-25",
     "title": "Ad quosdam Galliae episcopos occasione oblata ad limina visi tationis",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-01-25",
@@ -57735,7 +57756,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57744,10 +57765,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-31",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-31",
     "title": "Ad Sardiniae episcopos sacra limina visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-01-31",
@@ -57756,7 +57777,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57765,10 +57786,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-02-01",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-01",
     "title": "Ad quosdam Italiae episcopos in Apostolorum liminum visi tatione",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-02-01",
@@ -57777,7 +57798,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57786,10 +57807,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-02-07",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-07",
     "title": "Ad quosdam Galliae episcopos occasione oblata ad limina visi tationis",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-02-07",
@@ -57798,7 +57819,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57832,10 +57853,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-02-11",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-11",
     "title": "Ad eos qui plenario coetui Pontificii Consilii de Apostolatu pro valetudinis Administris interfuerunt coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-02-11",
@@ -57844,7 +57865,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57853,10 +57874,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-02-14",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-14",
     "title": "Ad quosdam Galliae sacros praesules sacra limina visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-02-14",
@@ -57865,7 +57886,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57899,10 +57920,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-02-17",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-17",
     "title": "Ad exc.mu m virum Georgium Christoyannis, Graeciae Legatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-02-17",
@@ -57911,7 +57932,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57945,10 +57966,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-02-29",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-29",
     "title": "Ad quosda m sacros praesules, Conferentiae episcoporum Scan-diae sodales, Apostolorum limina visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-02-29",
@@ -57957,7 +57978,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -57999,10 +58020,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-02",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-02",
     "title": "Ad exc.mum virum Hermetem Herrera Hernández, Cubae Le gatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-03-02",
@@ -58011,12 +58032,33 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
       "year": 1993,
       "page": 278
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-06",
+    "title": "Ad quosdam Galliae episcopos Apostolorum limina visitantes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-03-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 281
     }
   },
   {
@@ -58046,27 +58088,6 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-06",
-    "title": "Ad quosdam Galliae episcopos Apostolorum limina visitantes",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1992-03-06",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
-      "shelf": "aas/1993",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 85,
-      "year": 1993,
-      "page": 281
-    }
-  },
-  {
     "id": "mag:ioannes-paulus-ii/yamussukroensis-1992",
     "title": "Yamussukroënsis",
     "idStatus": "minted",
@@ -58093,10 +58114,10 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-07",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-07",
     "title": "Ad exc.mum virum Homerum Engin Lütem, Turciae Legatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-03-07",
@@ -58105,7 +58126,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58139,10 +58160,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-17-1",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-17-1",
     "title": "Ad quosdam Magnae Britanniae episcopos limina Apostolorum visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-03-17",
@@ -58151,7 +58172,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58160,10 +58181,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-17-2",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-17-2",
     "title": "Ad eos qui conventui Romae habito, de spirituali et phisica morientium cura interfuerunt coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-03-17",
@@ -58172,7 +58193,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58181,10 +58202,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-20",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-20",
     "title": "Ad eos qui plenario coetui Pontificii Consilii de Communicationibus Socialibus interfuerunt",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-03-20",
@@ -58193,7 +58214,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58202,10 +58223,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-21",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-21",
     "title": "Ad paenitentiarios basilicarum Urbis quosdamque sacerdotes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-03-21",
@@ -58214,7 +58235,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58223,10 +58244,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-23",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-23",
     "title": "Ad exc.mum virum Franciscum Eduardum Trusso, Argentinae Legatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-03-23",
@@ -58235,7 +58256,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58303,10 +58324,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-26",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-26",
     "title": "Ad quosdam Magnae Britanniae sacros praesules in sacrorum liminum visitatione",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-03-26",
@@ -58315,7 +58336,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58349,10 +58370,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-27",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-27",
     "title": "Ad exc.mum virum Robertum Iosephum Siman Jacir, Salvatoriae Legatum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-03-27",
@@ -58361,7 +58382,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58370,10 +58391,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-03-28",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-28",
     "title": "Ad quosdam Galliae episcopos occasione oblata ad limina visitationis",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-03-28",
@@ -58382,7 +58403,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58469,10 +58490,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-04-04",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-04",
     "title": "Ad quosdam Galliae sacros praesules limina Apostolorum visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-04-04",
@@ -58481,7 +58502,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58490,10 +58511,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-04-09",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-09",
     "title": "Ad catholicos Graeciae episcopos in sacrorum liminum visitatione",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-04-09",
@@ -58502,7 +58523,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58511,10 +58532,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-04-13",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-13",
     "title": "Ad eos qui generali capitulo Societatis a Sancto Paulo Apostolo interfuerunt coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-04-13",
@@ -58523,7 +58544,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58601,10 +58622,10 @@
     "sourceGenreLabel": "messages/urbi"
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-04-23",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-23",
     "title": "Ad quosdam seiunctos fratres coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-04-23",
@@ -58613,7 +58634,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58622,10 +58643,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-04-24",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-24",
     "title": "Ad eos qui VIII generali coetui consociationis « Azione Cattolica Italiana » cognominatae interfuerunt",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-04-24",
@@ -58634,7 +58655,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58668,10 +58689,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-04-25",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-25",
     "title": "Ad episcopos Austriae limina Apostolorum visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-04-25",
@@ -58680,7 +58701,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58733,10 +58754,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-04-30-1",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-30-1",
     "title": "Ad Burkinenses-Fasanos Nigritanosque episcopos sacra limina visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-04-30",
@@ -58745,7 +58766,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58754,10 +58775,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-04-30-2",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-30-2",
     "title": "Ad eos qui plenario coetui Congregationis pro Gentium evangelizatione interfuerunt coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-04-30",
@@ -58766,7 +58787,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58775,10 +58796,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-04-30-3",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-30-3",
     "title": "In vetusto et perinsigni olim patriarchali templo Dei Genetrici dicato quod nunc Basilica Aquileiae cognominatur ad Christifideles ibi congregatos habita",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-04-30",
@@ -58787,7 +58808,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58796,10 +58817,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-05-09-1",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-09-1",
     "title": "Ad eos qui plenario coetui Pontificii Consilii « Cor Unum » interfuerunt coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-05-09",
@@ -58808,7 +58829,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58817,10 +58838,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-05-09-2",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-09-2",
     "title": "Ad quosdam iurisperitos ex omnibus nationibus coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-05-09",
@@ -58829,7 +58850,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58838,10 +58859,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-05-11-1",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-11-1",
     "title": "Ad Ugandae episcopos sacra limina visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-05-11",
@@ -58850,7 +58871,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58859,10 +58880,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-05-11-2",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-11-2",
     "title": "Ad eos qui annuo generali coetui Pontificalium Operum Missionalium interfuerunt",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-05-11",
@@ -58871,7 +58892,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58937,10 +58958,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-05-14-1",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-14-1",
     "title": "Ad sodales Pontificii Consilii pro Laicis aliosque Christifideles coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-05-14",
@@ -58949,7 +58970,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58958,10 +58979,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-05-14-2",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-14-2",
     "title": "Ad Italiae episcopos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-05-14",
@@ -58970,7 +58991,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -58979,10 +59000,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-05-14-3",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-14-3",
     "title": "Ad eos qui conventui de « Evangelio Novo Mundo nuntiato » interfuerunt",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-05-14",
@@ -58991,7 +59012,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -59032,10 +59053,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-05-16",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-16",
     "title": "Ad Ruandae episcopos sacra limina visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-05-16",
@@ -59044,7 +59065,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -59174,10 +59195,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-05-24",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-24",
     "title": "Intra fines Capuanae archidioecesis habita XVI expleto saeculo a coadunatione Concilii « Capuani » cognominati",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-05-24",
@@ -59186,7 +59207,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -59270,10 +59291,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-05-29",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-29",
     "title": "Ad episcopos Africae Meridionalis limina Apostolorum visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-05-29",
@@ -59282,7 +59303,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -59378,10 +59399,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-06-01",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-06-01",
     "title": "Ad Bulgariae episcopos in sacrorum liminum visitatione",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-06-01",
@@ -59390,7 +59411,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -59469,10 +59490,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-06-22",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-06-22",
     "title": "Ad Cammaruniae episcopos Apostolorum sepulcra visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-06-22",
@@ -59481,7 +59502,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -59490,10 +59511,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-06-26",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-06-26",
     "title": "Ad episcopos Bohemos Moravos Slovachienses sacra limina visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-06-26",
@@ -59502,7 +59523,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -59511,10 +59532,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-07-03",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-07-03",
     "title": "Ad Belgii episcopos occasione oblata visitationis Apostolorum liminum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-07-03",
@@ -59523,7 +59544,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -59626,10 +59647,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-07-07",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-07-07",
     "title": "Ad Zimbabuae episcopos coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-07-07",
@@ -59638,7 +59659,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -59672,10 +59693,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-07-09",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-07-09",
     "title": "Ad Liberiae, Gambiae et Montis Leonini episcopos Romae congregatos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-07-09",
@@ -59684,7 +59705,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -59693,10 +59714,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-07-11",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-07-11",
     "title": "Ad Helvetiae episcopos coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-07-11",
@@ -59705,7 +59726,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60070,10 +60091,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-09-25",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-09-25",
     "title": "Ad Hiberniae episcopos habita",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-09-25",
@@ -60082,7 +60103,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60231,10 +60252,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-10-02",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-10-02",
     "title": "Ad Sudaniae episcopos sacra limina visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-10-02",
@@ -60243,7 +60264,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60529,10 +60550,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-10-26",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-10-26",
     "title": "Ad episcopos Tanzaniae limina Apostolorum visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-10-26",
@@ -60541,7 +60562,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60550,10 +60571,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-10-29",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-10-29",
     "title": "Ad Scotiae episcopos in visitatione sacrorum liminum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-10-29",
@@ -60562,7 +60583,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60571,10 +60592,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-10-31",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-10-31",
     "title": "Ad eos qui conventui Romae habito «de sententia, saeculo XVII volvente, super Galilaei doctrinis pronuntiata » interfuerunt",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-10-31",
@@ -60583,7 +60604,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60592,10 +60613,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-11-06",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-06",
     "title": "Ad episcopos Sloveniae sepulcra Apostolorum visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-11-06",
@@ -60604,7 +60625,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60613,10 +60634,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-11-09",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-09",
     "title": "Ad Croatiae episcopos in visitatione sacrorum liminum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-11-09",
@@ -60625,7 +60646,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60659,10 +60680,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-11-12",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-12",
     "title": "Ad eos qui plenario coetui Pontificii Consilii de Iustitia et Pace interfuerunt coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-11-12",
@@ -60671,7 +60692,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60680,10 +60701,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-11-13",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-13",
     "title": "Ad eos qui plenario coetui Pontificii Consilii pro Dialogo inter Religiones interfuerunt coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-11-13",
@@ -60692,7 +60713,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60701,10 +60722,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-11-14",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-14",
     "title": "Ad quosdam Germaniae sacros praesules occasione oblata visitationis sacrorum liminum",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-11-14",
@@ -60713,7 +60734,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60772,10 +60793,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-11-19",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-19",
     "title": "Ad episcopos Ármenos catholicos coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-11-19",
@@ -60784,7 +60805,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60793,7 +60814,49 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-20",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-20-1",
+    "title": "Ad quosdam Lusitanos episcopos coram admissos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-11-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 898
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-20-2",
+    "title": "Ad eos qui plenario coetui Congregationis pro Institutis vitae consecratae et Societatibus vitae apostolicae interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-11-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 903
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-20-3",
     "title": "Ad quosdam Lusitaniae episcopos limina sacra visitantes",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -60811,48 +60874,6 @@
       "volume": 86,
       "year": 1994,
       "page": 136
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/homily-1992-11-20-1",
-    "title": "Ad quosdam Lusitanos episcopos coram admissos",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1992-11-20",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
-      "shelf": "aas/1993",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 85,
-      "year": 1993,
-      "page": 898
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/homily-1992-11-20-2",
-    "title": "Ad eos qui plenario coetui Congregationis pro Institutis vitae consecratae et Societatibus vitae apostolicae interfuerunt",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1992-11-20",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
-      "shelf": "aas/1993",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 85,
-      "year": 1993,
-      "page": 903
     }
   },
   {
@@ -60906,10 +60927,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-11-27",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-27",
     "title": "Ad quosdam Lusitaniae sacros praesules limina Apostolorum visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-11-27",
@@ -60918,7 +60939,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60927,10 +60948,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-12-04",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-12-04",
     "title": "Ad quosdam Germaniae episcopos in sacrorum liminum visitatione",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-12-04",
@@ -60939,7 +60960,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60948,10 +60969,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-12-05",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-12-05",
     "title": "In aedibus Organismi compendiariis litteris F.A.O. nuncupati, ad eos qui conventui de escis hominibus suppeditandis interfuerunt, habita",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-12-05",
@@ -60960,7 +60981,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -60969,10 +60990,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-12-07",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-12-07",
     "title": "Ad eos qui sollemni coetui in Vaticanis aedibus habito ad Catechismum Catholicae Ecclesiae foras dandum interfuerunt",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-12-07",
@@ -60981,7 +61002,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -61023,10 +61044,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1992-12-11",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-12-11",
     "title": "Ad quosdam Galliae episcopos limina Apostolorum visitantes",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1992-12-11",
@@ -61035,7 +61056,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -61206,6 +61227,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1993-01-15",
+    "title": "Ad Poloniae episcopos limina Apostolorum visitantes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1993-01-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 1229
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/europae-orientalis-1993",
     "title": "Europae Orientalis",
     "idStatus": "minted",
@@ -61236,27 +61278,6 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1993-01-15",
-    "title": "Ad Poloniae episcopos limina Apostolorum visitantes",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1993-01-15",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
-      "shelf": "aas/1993",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 85,
-      "year": 1993,
-      "page": 1229
-    }
-  },
-  {
     "id": "mag:ioannes-paulus-ii/mexicopoli-in-celebri-1993",
     "title": "Mexicopoli in celebri",
     "idStatus": "minted",
@@ -61282,10 +61303,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1993-01-16",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1993-01-16",
     "title": "Ad nationum Legatos coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1993-01-16",
@@ -61294,7 +61315,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -61330,10 +61351,10 @@
     "sourceGenreLabel": "messages/communications"
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1993-01-28",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1993-01-28",
     "title": "Ad Hungariae episcopos in sacrorum liminum visitatione",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1993-01-28",
@@ -61342,7 +61363,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -61351,10 +61372,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1993-01-29",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1993-01-29",
     "title": "Ad Romanae Rotae auditores coram admissos",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1993-01-29",
@@ -61363,7 +61384,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,
@@ -61372,10 +61393,10 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1993-01-30",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1993-01-30",
     "title": "Ad eos qui plenario coetui Pontificii Consilii pro Familia interfuerunt",
     "idStatus": "provisional",
-    "genre": "homily",
+    "genre": "discourse-address",
     "issuerId": "rp:ioannes-paulus-ii",
     "issuerType": "pope",
     "date": "1993-01-30",
@@ -61384,7 +61405,7 @@
       "shelf": "aas/1993",
       "retrieved": "2026-09-13"
     },
-    "sourceGenreLabel": "Homiliae",
+    "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
       "volume": 85,

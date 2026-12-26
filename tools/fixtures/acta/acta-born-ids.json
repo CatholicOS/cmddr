@@ -42373,13 +42373,813 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-20",
+  "id": "mag:ioannes-paulus-ii/discourse-address-1991-12-16-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 23
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1991-12-16-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 26
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1991-12-20",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 33
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1991-12-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 35
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1991-12-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 37
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-04-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 45
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-04-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 48
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 52
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-10-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 54
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-10-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 57
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-11",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 62
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 73
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 143
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-01-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 246
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 251
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 255
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-11",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 261
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-14",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 265
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-17",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 269
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 272
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 278
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 281
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 286
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-17-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 335
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-17-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 340
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-20",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 344
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 346
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 350
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 353
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 357
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-03-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 360
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 366
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 372
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 407
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 410
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 413
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 417
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-30-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 481
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-30-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 486
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-04-30-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 490
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-09-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 495
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-09-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 498
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-11-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 588
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-11-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 593
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-14-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 596
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-14-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 600
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-14-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 608
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-16",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 657
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 662
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-05-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 671
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-06-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 676
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-06-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 680
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-06-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 684
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-07-03",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 689
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-07-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 695
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-07-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 700
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-07-11",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 706
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-09-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 713
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-10-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 749
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-10-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 754
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-10-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 758
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-10-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 764
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 772
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 776
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 780
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 783
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-14",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 787
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-19",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 893
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-20-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 898
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-20-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 903
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-20-3",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 86,
    "year": 1994,
    "page": 136
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-11-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 907
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-12-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 912
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-12-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 920
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-12-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 925
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1992-12-11",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 930
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1993-01-15",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 1229
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1993-01-16",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 1238
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1993-01-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 1249
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1993-01-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 1256
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1993-01-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 1260
   }
  },
  {
@@ -49506,476 +50306,6 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/homily-1991-12-16",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 23
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1991-12-20",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 33
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1991-12-21",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 35
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1991-12-23",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 37
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-04-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 45
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-04-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 48
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-09",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 52
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-10-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 54
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-10-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 57
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-11",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 62
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-13",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 73
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-25",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 143
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-31",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 246
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-02-01",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 251
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-02-07",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 255
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-02-11",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 261
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-02-14",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 265
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-02-17",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 269
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-02-29",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 272
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-02",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 278
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-06",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 281
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-07",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 286
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-17-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 335
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-17-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 340
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-20",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 344
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-21",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 346
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-23",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 350
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-26",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 353
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-27",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 357
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-03-28",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 360
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-04-04",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 366
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-04-09",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 372
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-04-13",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 407
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-04-23",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 410
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-04-24",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 413
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-04-25",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 417
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-04-30-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 481
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-04-30-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 486
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-04-30-3",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 490
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-05-09-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 495
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-05-09-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 498
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-05-11-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 588
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-05-11-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 593
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-05-14-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 596
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-05-14-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 600
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-05-14-3",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 608
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-05-16",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 657
-  }
- },
- {
   "id": "mag:ioannes-paulus-ii/homily-1992-05-17",
   "idStatus": "provisional",
   "acta": {
@@ -49983,26 +50313,6 @@
    "volume": 85,
    "year": 1993,
    "page": 241
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-05-24",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 662
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-05-29",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 671
   }
  },
  {
@@ -50016,16 +50326,6 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/homily-1992-06-01",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 676
-  }
- },
- {
   "id": "mag:ioannes-paulus-ii/homily-1992-06-21",
   "idStatus": "provisional",
   "acta": {
@@ -50036,76 +50336,6 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/homily-1992-06-22",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 680
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-06-26",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 684
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-07-03",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 689
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-07-07",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 695
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-07-09",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 700
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-07-11",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 706
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-09-25",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 713
-  }
- },
- {
   "id": "mag:ioannes-paulus-ii/homily-1992-09-27",
   "idStatus": "provisional",
   "acta": {
@@ -50113,226 +50343,6 @@
    "volume": 85,
    "year": 1993,
    "page": 648
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-10-02",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 749
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-10-26",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 754
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-10-29",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 758
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-10-31",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 764
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-11-06",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 772
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-11-09",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 776
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-11-12",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 780
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-11-13",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 783
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-11-14",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 787
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-11-19",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 893
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-11-20-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 898
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-11-20-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 903
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-11-27",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 907
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-12-04",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 912
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-12-05",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 920
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-12-07",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 925
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-12-11",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 930
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1993-01-15",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 1229
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1993-01-16",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 1238
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1993-01-28",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 1249
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1993-01-29",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 1256
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1993-01-30",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 1260
   }
  },
  {

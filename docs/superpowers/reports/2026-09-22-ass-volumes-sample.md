@@ -80,10 +80,10 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    pope, a class and a date name one act, where the 2003–2009 indexes produced 60 ambiguities in 1 118 entries (that era's report, §2).
    The 2 pages that two acts each share are curated in `ACTA_SHARED_PAGES` — ASS 33 p. 3 (*I luttuosi avvenimenti* and *Quas Tu*); ASS 33 p. 641 (*De ingenii* and *Le nostre ferme speranze*) —
    so both of each pair are written rather than both withheld by invariant 25.
-6. **The 32 unmatched divide three ways, and none of them is the join's doing.** 32 have **no shelf record at all on their
-   date** (§3.3's "Same date" column is empty for every one), and they are ASS 1 pp. 578, 744; ASS 12 pp. 13, 273, 275, 481, 486, 588, 636; ASS 23 pp. 427, 513, 522; ASS 33 pp. 212, 213, 396, 401, 404; ASS 41 pp. 21, 31, 37, 65, 130, 134, 300, 301, 580, 581, 622, 623, 748, 757, 766
+6. **The 32 unmatched divide four ways, and none of them is the join's doing.** 6 carry **no date the scanner read** (`????-??-??`), so whether the shelf has them is **unresolved** (§3.3): ASS 12 pp. 13, 486; ASS 33 p. 396; ASS 41 pp. 21, 31, 622, all allocutions, the ASS printing an allocution's date in its heading, not in a dateline. 26 have **no shelf record at all on their
+   date** (§3.3's "Same date" column is empty for every one), and they are ASS 1 pp. 578, 744; ASS 12 pp. 273, 275, 481, 588, 636; ASS 23 pp. 427, 513, 522; ASS 33 pp. 212, 213, 401, 404; ASS 41 pp. 37, 65, 130, 134, 300, 301, 580, 581, 623, 748, 757, 766
    — ASS 1's two apostolic letters of 1866, three acts of ASS 12 and three of ASS 23 the letters shelf does not hold,
-   the Lourdes letter of ASS 41 p. 65, the 7 allocutions the homilies and addresses spec brings to the join (ASS 12 pp. 13, 486; ASS 33 p. 396; ASS 41 pp. 21, 31, 130, 622), and 16 of class `BREVE`: the 2 the volumes head with the class word
+   the Lourdes letter of ASS 41 p. 65, the one allocution the homilies and addresses spec brings to the join (ASS 41 p. 130), and 16 of class `BREVE`: the 2 the volumes head with the class word
    (ASS 12 p. 588; ASS 33 p. 401), the 12 phase 2c-ii-a read from the ring and the 2 curated readings of phase 2c-iii
    (ASS 12 p. 636; ASS 33 p. 404), not one of which the briefs shelves
    hold. These are the registry's gap, not the scanner's: the act is printed, read, dated and
@@ -734,4 +734,4 @@ By genre: apostolic-letter 19, discourse-address 1, letter 3.
 
 ## 7. Corpus
 
-Documents: 15306; with an ASS reference: 480 (303 shelf records, the rest ASS-born; 65 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 300.
+Documents: 15307; with an ASS reference: 480 (303 shelf records, the rest ASS-born; 65 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 300.

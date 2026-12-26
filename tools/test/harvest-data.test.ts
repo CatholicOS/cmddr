@@ -2435,10 +2435,11 @@ describe('the recovered-incipit shelf', () => {
     // -1 the Optio of 1920 held (ruling A), whose allocution is created minted (*Cum multa hoc tempore*). PR #80's
     // review: -7 the address entries the parser fused across two index lines (fused-entry), +1 the Lenten
     // address of 1945 (AAS 37 (1945) 33, dated from vatican.va), -1 the 1976 Presentation homily the index
-    // interleaved with 1 January (ACTA_HOLDS '1976:179').
+    // interleaved with 1 January (ACTA_HOLDS '1976:179'). Round 2: +1 AAS 85 (1993) 26, whose head the OCR had
+    // glued to the embedded `XI - ALLOCUTIONES` heading (the parser now recovers the heading).
     const formal = everything.filter((d) => !isMessagesShelf(d.source?.shelf ?? null) && !isActaShelf(d.source?.shelf));
     expect(formal.filter((d) => d.idStatus === 'provisional')).toHaveLength(299);
-    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7);
+    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1);
   });
 
   it('keeps the two Leo XIV 2025 letters provisional, which AAS confirms have no incipit', () => {
@@ -3432,7 +3433,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // (docs/superpowers/reports/2026-12-26-acta-addresses.md §1.1). The final review (2026-12-26): +80 address heads the
     // OCR guard released (1956, 1958, 1962, 2014 one each, the rest 2015-2024); 1920 unchanged (the Optio held, the
     // consistory's allocution created). PR #80's review: the 7 fused entries held (1962, 1976, 1988, 1991, 1993
-    // three; 1976 two, one by ACTA_HOLDS '1976:179'), the Lenten address of 1945 created.
+    // three; 1976 two, one by ACTA_HOLDS '1976:179'), the Lenten address of 1945 created; round 2: 1993 +1 (p. 26).
     const bySource = new Map<string, number>();
     for (const d of born) bySource.set(sourceOf(d), (bySource.get(sourceOf(d)) ?? 0) + 1);
     expect(Object.fromEntries([...bySource].sort())).toEqual({
@@ -3447,7 +3448,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       '1973': 135, '1974': 125, '1975': 133, '1976': 132, '1977': 159,
       '1978': 105,
       '1979': 131, '1980': 85, '1981': 45, '1982': 135, '1983-I': 102, '1984': 104, '1985': 77, '1986': 130, '1987': 103, '1988': 135, '1989': 131,
-      '1990': 103, '1991': 92, '1992': 75, '1993': 86, '1994': 68, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 50,
+      '1990': 103, '1991': 92, '1992': 75, '1993': 87, '1994': 68, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 50,
       '2003': 57, '2004': 74, '2005': 72, '2006': 97, '2007': 97, '2008': 126, '2009': 122,
       '2010': 115, '2011': 92, '2012': 90, '2013': 122, '2014': 136,
       '2015': 124, '2016': 182, '2017': 172, '2018': 159, '2019': 254, '2020': 82, '2021': 131, '2022': 160, '2023': 162, '2024': 184,
@@ -3466,8 +3467,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The sample's 136 are 1931, 1958, 1978 and 2012's; 1909 and 1917-I count with their era (phase 2b-iii-b) since the recovery.
     // The ungated creator (#72) adds 724 across the eras; the homilies and addresses spec 5763, and its final
     // review 80 (address heads the OCR guard released; the Optio of 1920 held and the allocution created).
-    // PR #80's review: -7 fused entries held, -1 the interleaved 1976:179 held, +1 the Lenten address of 1945.
-    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7);
+    // PR #80's review: -7 fused entries held, -1 the interleaved 1976:179 held, +1 the Lenten address of 1945; round 2
+    // +1 (AAS 85 (1993) 26).
+    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1);
     const byClass = new Map<string, number>();
     for (const d of born) byClass.set(cls(d), (byClass.get(cls(d)) ?? 0) + 1);
     expect(Object.fromEntries([...byClass].sort())).toEqual({
@@ -3501,8 +3503,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       // Its final review (2026-12-26) adds 63 addresses and 17 homilies whose heads the OCR guard no longer misreads
       // (a parenthesis the 60-character cut opened); the Optio of 1920 is held and the consistory's allocution created.
       // PR #80's review holds 7 fused entries (3 addresses, 4 homilies) and the interleaved homily of 1976:179, and
-      // creates the 1945 Lenten address.
-      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2, homily: 1083 + 17 - 5, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
+      // creates the 1945 Lenten address. Round 2: the 1993 index's embedded `XI - ALLOCUTIONES` heading is recovered,
+      // so 79 records created as homilies are addresses, and one more (p. 26) is created.
+      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80, homily: 1083 + 17 - 5 - 79, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3535,7 +3538,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // count stands (the Optio of 1920 held, the consistory's allocution created). PR #80's review: the fused entries held
     // (John Paul II 5, John XXIII 1, Paul VI 2 with 1976:179), the 1945 Lenten address created (Pius XII 1).
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 271, 'rp:benedictus-xvi': 841, 'rp:franciscus-i': 1735 + 77, 'rp:ioannes-paulus-i': 8, 'rp:ioannes-paulus-ii': 2228 - 5, 'rp:ioannes-xxiii': 594 + 1 - 1, 'rp:paulus-vi': 1575 - 2, 'rp:pius-x': 164, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1,
+      'rp:benedictus-xv': 271, 'rp:benedictus-xvi': 841, 'rp:franciscus-i': 1735 + 77, 'rp:ioannes-paulus-i': 8, 'rp:ioannes-paulus-ii': 2228 - 5 + 1, 'rp:ioannes-xxiii': 594 + 1 - 1, 'rp:paulus-vi': 1575 - 2, 'rp:pius-x': 164, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1,
     });
     expect(born.every((d) => d.issuerId in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.issuerId]!)).toBe(true);
     // The *Epistulae* were created only where the letters shelf is harvested (Pius X, Pius XI,
@@ -3609,8 +3612,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // addressee or occasion among them (136 letters, 81 messages, 7 apostolic letters, 1 bull).
     // The homilies and addresses spec adds 5740, its provisional records (the owner's ruling 1, spec §5.6); its
     // final review's fix wave 79 (80 address heads released from the OCR guard, the Optio of 1920 held); PR #80's
-    // review -7 (7 fused entries held and the interleaved 1976:179, the 1945 Lenten address created).
-    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7);
+    // review -7 (7 fused entries held and the interleaved 1976:179, the 1945 Lenten address created); round 2 +1
+    // (AAS 85 (1993) 26, its head freed of the embedded heading).
+    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1);
   });
 
   it('creates the examples the sample report names (acta volumes spec §5)', () => {
@@ -3826,7 +3830,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The homilies and addresses spec (owner, 2026-12-26) adds the era's homilies, sermons and allocutions: +2327.
     // +1 since the OCR guard reads an address head's parenthesis to its close (the final review, 2026-12-26).
     // -5 the fused entries held (AAS 80 (1988) 1296, AAS 83 (1991) 1047, AAS 85 (1993) 130, 135, 888; CodeRabbit, PR #80).
-    expect(era).toHaveLength(201 + 2327 + 1 - 5);
+    // +1 AAS 85 (1993) 26, read once the embedded `XI - ALLOCUTIONES` heading is recovered (CodeRabbit, PR #80).
+    expect(era).toHaveLength(201 + 2327 + 1 - 5 + 1);
     // Every AAS-born record of a volume cites the whole-volume PDF (1983's part I by the name the index page gives
     // it), every one of an index PDF cites null; every 1983 reference carries part I; the popes are John Paul II and
     // Benedict XVI, and Francis since #72 (two letters and nine *Nuntii televisifici* of the 2013 and 2014 indexes;

@@ -7,7 +7,7 @@ for a document in an annual series (`series.id` and `series.year`; the occasion 
 signed). The issuer segment is always the local part of `issuerId`, so conciliar documents namespace under
 their council and record the promulgating pope separately. See the design specs for the minting rules.
 
-**15306 documents**, of which 6791 carry a provisional identifier — the source prints no incipit for them, so their id is genre-and-date based and may be re-minted.
+**15307 documents**, of which 6792 carry a provisional identifier — the source prints no incipit for them, so their id is genre-and-date based and may be re-minted.
 
 Every document appears in both views below; neither is a subset of the other.
 
@@ -27,7 +27,7 @@ Every document appears in both views below; neither is a subset of the other.
 | [`rp:paulus-vi`](documents/by-issuer/paulus-vi.md) | 2350 | 1963-06-24 – 1978-08-05 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/urbi_et_orbi; AAS index 1963–1978 (1573 AAS-only) |
 | [`oec:vatican-ii`](documents/by-issuer/vatican-ii.md) | 16 | 1963-12-04 – 1965-12-07 | — (conciliar) |
 | [`rp:ioannes-paulus-i`](documents/by-issuer/ioannes-paulus-i.md) | 15 | 1978-08-27 – 1978-09-28 | apost_letters, letters; AAS index 1978–1978 (8 AAS-only) |
-| [`rp:ioannes-paulus-ii`](documents/by-issuer/ioannes-paulus-ii.md) | 4328 | 1978-10-17 – 2005-04-01 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/tourism, messages/literacy, messages/urbi; AAS index 1978–2006 (2223 AAS-only) |
+| [`rp:ioannes-paulus-ii`](documents/by-issuer/ioannes-paulus-ii.md) | 4329 | 1978-10-17 – 2005-04-01 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/tourism, messages/literacy, messages/urbi; AAS index 1978–2006 (2224 AAS-only) |
 | [`rp:benedictus-xvi`](documents/by-issuer/benedictus-xvi.md) | 1142 | 2005-04-20 – 2013-02-28 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/urbi; AAS index 2005–2021 (841 AAS-only) |
 | [`rp:franciscus-i`](documents/by-issuer/franciscus-i.md) | 2178 | 2013-03-13 – 2025-04-20 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/poveri, messages/nonni, messages/bambini, messages/cura-creato, messages/urbi; AAS index 2013–2024 (1812 AAS-only) |
 | [`rp:leo-xiv`](documents/by-issuer/leo-xiv.md) | 40 | 2025-05-08 – 2026-08-29 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/mission, messages/sick, messages/vocations, messages/youth, messages/poor, messages/grandparents, messages/creation, messages/urbi |
@@ -41,9 +41,9 @@ Every document appears in both views below; neither is a subset of the other.
 | [`constitution`](documents/by-genre/constitution.md) | 6 | 1870-04-24 – 1965-12-07 |
 | [`declaration`](documents/by-genre/declaration.md) | 3 | 1965-10-28 – 1965-12-07 |
 | [`decree`](documents/by-genre/decree.md) | 9 | 1963-12-04 – 1965-12-07 |
-| [`discourse-address`](documents/by-genre/discourse-address.md) | 4781 | 1848-04-29 – 2024-11-28 |
+| [`discourse-address`](documents/by-genre/discourse-address.md) | 4861 | 1848-04-29 – 2024-11-28 |
 | [`encyclical`](documents/by-genre/encyclical.md) | 287 | 1740-12-03 – 2026-05-15 |
-| [`homily`](documents/by-genre/homily.md) | 1106 | 1926-10-28 – 2025-02-01 |
+| [`homily`](documents/by-genre/homily.md) | 1027 | 1926-10-28 – 2025-02-01 |
 | [`letter`](documents/by-genre/letter.md) | 1772 | 1863-12-21 – 2024-11-21 |
 | [`message`](documents/by-genre/message.md) | 619 | 1960-12-22 – 2026-08-15 |
 | [`papal-bull`](documents/by-genre/papal-bull.md) | 2592 | 1749-03-15 – 2026-01-08 |
@@ -75,7 +75,7 @@ This registry covers the **formal document shelves** of vatican.va. Deliberately
   harvested; the occasional residue is not yet.
 - **Year-partitioned `letters` shelves** — John XXIII, Benedict XV, and Paul VI onward. The
   `letters` shelf is harvested only where the aggregate index carries its items.
-- **The shelves are selections, and the *Acta Apostolicae Sedis* fill them only where a shelf is harvested.** 10154 documents are created from the annual *Acta Apostolicae Sedis* index (2015–2024) for acts the
+- **The shelves are selections, and the *Acta Apostolicae Sedis* fill them only where a shelf is harvested.** 10155 documents are created from the annual *Acta Apostolicae Sedis* index (2015–2024) for acts the
   harvested shelves lack — constitutions, apostolic letters, canonisation decretals; `source.shelf` is
   `aas/{year}`, the AAS column is their source as well as their citation, and their titles are the index's
   Latin entries. An AAS act in a category whose shelf is not harvested (letters, homilies, speeches, occasional

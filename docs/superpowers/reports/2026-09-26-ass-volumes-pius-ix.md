@@ -427,4 +427,4 @@ A year with no shelf record is a year the join has nothing to match; only the cr
 
 ## 7. Corpus
 
-Documents: 15306; carrying a reference into ASS 1–11: 69 (20 shelf records, 49 ASS-born); carrying any ASS reference: 480 (303 shelf records); shelf documents dated 1865–1878: 37.
+Documents: 15307; carrying a reference into ASS 1–11: 69 (20 shelf records, 49 ASS-born); carrying any ASS reference: 480 (303 shelf records); shelf documents dated 1865–1878: 37.
