@@ -221,14 +221,37 @@ for (const c of now.creation.created) {
   if (c.entry.pageSource !== 'corrected' || c.entry.printedPage === undefined) continue;
   correctedAct.set(actKey({ ...c.record, acta: { ...c.record.acta!, page: c.entry.printedPage } }), actKey(c.record));
 }
-const referenceCorrected = committedBorn.filter((d) => correctedAct.has(actKey(d)))
-  .map((d) => ({ id: d.id, from: d.acta!, to: correctedAct.get(actKey(d))! }))
-  .sort((x, y) => cmp(x.id, y.id));
-const committedPending = committedBorn.map((d) => {
-  const r = asPending(d);
-  return { ...r, act: correctedAct.get(r.act) ?? r.act };
-});
+/**
+ * The committed records read through the corrections: a record whose act is a corrected entry's printed one
+ * takes the corrected act -- unless the run also creates a record under the printed act itself, a different act
+ * committed at that page, which is not relabelled (the check then throws, or lists it as added).
+ */
+function remapCorrected(committed: readonly PendingRecord[], run: readonly PendingRecord[], printedToCorrected: ReadonlyMap<string, string>): { pending: PendingRecord[]; moved: { id: string; from: string; to: string }[] } {
+  const runActs = new Set(run.map((r) => r.act));
+  const moved: { id: string; from: string; to: string }[] = [];
+  const pending = committed.map((d) => {
+    const to = printedToCorrected.get(d.act);
+    if (to === undefined || runActs.has(d.act)) return d;
+    moved.push({ id: d.id, from: d.act, to });
+    return { ...d, act: to };
+  });
+  return { pending, moved: moved.sort((x, y) => cmp(x.id, y.id)) };
+}
 const runPending = now.creation.created.map((c) => asPending(c.record));
+const remapped = remapCorrected(committedBorn.map(asPending), runPending, correctedAct);
+const committedPending = remapped.pending;
+/** The page of an act key's reference (`AAS:80:1543|…`). */
+const actRef = (act: string) => ({ page: act.split('|')[0]!.split(':').pop()! });
+const bornById = new Map(committedBorn.map((d) => [d.id, d]));
+const referenceCorrected = remapped.moved.map((m) => ({ id: m.id, from: bornById.get(m.id)!.acta!, to: actRef(m.to) }));
+// The remap's self-test: a committed record at a printed act is relabelled, but not where the run also creates that act.
+{
+  const r = runPending[0]!;
+  const map = new Map([['printed|act', r.act]]);
+  const committed = [{ ...r, act: 'printed|act' }];
+  if (remapCorrected(committed, runPending, map).pending[0]!.act !== r.act) throw new Error('remap self-test: a committed record at the printed act is not relabelled');
+  if (remapCorrected(committed, [...runPending, { ...r, id: `${r.id}-other`, act: 'printed|act' }], map).pending[0]!.act !== 'printed|act') throw new Error('remap self-test: a different act the run creates at the printed page is relabelled');
+}
 // The check's self-test: each way a botched harvest can look pending fails, on the run's own records.
 {
   const throws = (label: string, committed: PendingRecord[], run: PendingRecord[], expect: 'throw' | 'null') => {
@@ -336,7 +359,7 @@ p();
 p(`- *Acta*-born records in the committed \`data/documents/\`: ${bornIds.length}. Created by the comparison run: ${beforeIds.length}; by the plain run: ${nowIds.length}.`);
 if (reproducedBy === 'pending') {
   p(`- **Pending the next harvest:** the code has moved on since the data was harvested (the *Acta*'s deferred addresses spec, 2026-12-26). Every committed *Acta*-born record's act (reference, date and genre) is created by the plain run; the plain run adds **${pending!.added.length} records** the next harvest writes, and renumbers ${pending!.renumbered.length} provisional id${pending!.renumbered.length === 1 ? '' : 's'}, a stem having gained a member (the spec's constraints: listed, never silent): ${pending!.renumbered.map((r) => `${code(r.from)} → ${r.to.map(code).join(' or ')}`).join('; ') || 'none'}. The added records, by category: ${[...count(pending!.added, (c) => catId(c.entry))].sort((a, b) => cmp(a[0], b[0])).map(([k, n]) => `${md(k)} ${n}`).join(', ')}.`);
-  p(`- **Reference corrected** (ACTA_PAGE_CORRECTIONS): ${referenceCorrected.length} committed record${referenceCorrected.length === 1 ? ' cites' : 's cite'} the page the index prints where the volume opens the act at another; the next harvest writes the corrected reference and the re-pin moves the pin: ${referenceCorrected.map((r) => `${code(r.id)} ${r.from.series} ${r.from.volume} (${r.from.year}) ${r.from.page} → ${r.to.split('|')[0]!.split(':').pop()}`).join('; ') || 'none'}.`);
+  p(`- **Reference corrected** (ACTA_PAGE_CORRECTIONS): ${referenceCorrected.length} committed record${referenceCorrected.length === 1 ? ' cites' : 's cite'} the page the index prints where the volume opens the act at another; the next harvest writes the corrected reference and the re-pin moves the pin: ${referenceCorrected.map((r) => `${code(r.id)} ${r.from.series} ${r.from.volume} (${r.from.year}) ${r.from.page} → ${r.to.page}`).join('; ') || 'none'}.`);
 }
 p(reproducedBy === 'pending' ? '- The rest of this report reads the plain run as the next harvest will write it.'
   : reproducedBy === 'comparison'
