@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readPlace, placesForEntries, placeKey } from '../src/places/read.js';
+import { readPlace, readPlaceForms, placesForEntries, placeKey } from '../src/places/read.js';
 import { actaSource, loadActaIndexes } from '../src/acta/join.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import { ITINERA } from '../src/acta/address.js';
@@ -192,6 +192,28 @@ describe('readPlace: the Task 1 review minors', () => {
     expect(readPlace('habita in sacrosancta patriarchali Basilica Vaticana post peractam sollemniter Cappellam Papalem')).toEqual({ printed: 'patriarchali Basilica Vaticana' });
     expect(readPlace('Habita in Patriarchali Archibasilicae Lateranensi, feria v in Coena Domini')).toEqual({ printed: 'Patriarchali Archibasilicae Lateranensi' });
     expect(readPlace('Habita in Patriarchali Arehibasiliea Lateranensi, feria quinta «in Gena Domini»')).toEqual({ printed: 'Patriarchali Arehibasiliea Lateranensi' });
+  });
+
+  it('reads the Sistine Chapel after *sacra* or before *Aede*, and the Lateran called *Papali* (AAS 59 (1967) 338, 68 (1976) 119 and 220, 116 (2024) 1458)', () => {
+    expect(readPlace('In Sixtina Aede habita, die dominica «Laetare», Emo P. D. Hamleto Ioanni Cardinali Cicognani')).toEqual({ printed: 'Sixtina Aede' });
+    expect(readPlace('In sacra Aede Sixtina a Beatissimo Patre habita, decem exactis annis a sublatis mutuis excommunicationibus')).toEqual({ printed: 'Aede Sixtina' });
+    expect(readPlace('In sacra Sixtina Aede habita curionibus ceteroque clero Romanae dioecesis')).toEqual({ printed: 'Sixtina Aede' });
+    expect(readPlace('Ad Conventum dioecesis Urbis « Resarcire lacerationem: praeter dissimilitudines » (in Papali Archibasilica S. Ioannis in Laterano)'))
+      .toEqual({ printed: 'Papali Archibasilica S. Ioannis in Laterano' });
+  });
+
+  it('reads a Roman site only as a whole word: *in Aula Regiae Domus* (the Quirinal, AAS 32 (1940) 21) is no *Aula Regia*', () => {
+    expect(readPlace('Ad Maiestates Suas Victorium Emmanuelem III Regem Italiae, Albaniae Imperatoremque Aethiopiae ac Reginam Imperatricem in Aula Regiae Domus')).toBeNull();
+    expect(readPlace('In Aula Regia Palatii Apostolici Vaticani habita')).toEqual({ printed: 'Aula Regia' });
+  });
+
+  it('gives the distinct forms of a line, marking the city after *apud* (readPlaceForms)', () => {
+    expect(readPlaceForms('In pago vulgo «Kehrsatz», apud Bernam, ad homines adscitos in Consilium Communitatum seiunctarum Helvetiae'))
+      .toEqual({ forms: [{ printed: 'Kehrsatz' }, { printed: 'Bernam', apud: true }], sameCity: false });
+    expect(readPlaceForms('In Insulis Philippinis, in Manilensi aëronavium portu')).toEqual({
+      forms: [{ printed: 'Insulis Philippinis', venue: 'in Manilensi aëronavium portu' }, { printed: 'Manilensi', venue: 'in aëronavium portu' }], sameCity: false,
+    });
+    expect(readPlaceForms('Eadem in urbe habitae homiliae et allocutiones')).toEqual({ forms: [], sameCity: true });
   });
 
   it('reads a city\'s adjective on a building whatever its case of letter (AAS 74 (1982) 919)', () => {

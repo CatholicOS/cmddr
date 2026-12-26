@@ -102,7 +102,7 @@ const ACT_VERB = String.raw`(?:habit(?:a|ae|us|i)|fact(?:a|ae|us|i)|prolat(?:a|a
 
 /** The sites of Rome, the Vatican and Castel Gandolfo (spec §7.2), in the ablative after `in`: the printed site is the place. */
 const BASILICA = String.raw`(?:[Aa]rchi|[Aa]rehi)?[Bb]asili[ce]ae?`;
-const ROMAN_SITE = new RegExp(String.raw`\b[Ii]n\s+(?:sacrosancta\s+)?((?:[Pp]atriarchali\s+)?${BASILICA}\s+(?:[Pp]atriarchali\s+)?(?:Vaticana|Petriana|Lateranensi|Liberiana|Ostiensi|(?:S\.|Sancti)\s+Petri|(?:S\.|Sancti)\s+Pauli(?:\s+extra\s+[Mm]o?enia)?|(?:S\.|Sanctae)\s+Mariae\s+Maioris|(?:S\.|Sancti)\s+Ioannis\s+in\s+Laterano|(?:SS\.\s?mi|Sanctissimi)\s+Salvatoris)|(?:Vaticana|Petriana|Lateranensi|Liberiana|Ostiensi)\s+(?:[Pp]atriarchali\s+)?${BASILICA}|Petriano\s+templo|Aede\s+Sixtina|Sixtina\s+sacra\s+Aede|Aula\s+Sixtina|Sacello\s+Sixtino|Aula\s+(?:Paulina|Clementina|Pauli\s+VI|Benedictionum|Consistorii|Regia|Ducali)|[Aa]edibus\s+Vaticanis|Palatio\s+Apostolico|[Ff]oro\s+(?:S\.|Sancti)\s+Petri|[Ff]oro\s+Petriano|Petriano\s+foro|Arce\s+Gandulfi|Civitate\s+Vaticana|[Hh]ortis\s+Vaticanis)|\b[Aa]pud\s+((?:S\.|Sanctum)\s+Petrum|Lateranum|Arcem\s+Gandulfi|Vaticanos\s+hortos|Aedes\s+Vaticanas|Sacellum\s+Sixtinum|Basilicam\s+Petrianam)|\bad\s+(Arcem\s+Gandulfi)\b|(?<![Ii]n\s)\b(Arce\s+Gandulfi)\b`, 'gu');
+const ROMAN_SITE = new RegExp(String.raw`\b[Ii]n\s+(?:sacrosancta\s+|sacra\s+)?((?:[Pp]atriarchali\s+|[Pp]apali\s+)?${BASILICA}\s+(?:[Pp]atriarchali\s+)?(?:Vaticana|Petriana|Lateranensi|Liberiana|Ostiensi|(?:S\.|Sancti)\s+Petri|(?:S\.|Sancti)\s+Pauli(?:\s+extra\s+[Mm]o?enia)?|(?:S\.|Sanctae)\s+Mariae\s+Maioris|(?:S\.|Sancti)\s+Ioannis\s+in\s+Laterano|(?:SS\.\s?mi|Sanctissimi)\s+Salvatoris)|(?:Vaticana|Petriana|Lateranensi|Liberiana|Ostiensi)\s+(?:[Pp]atriarchali\s+)?${BASILICA}|Petriano\s+templo|Aede\s+Sixtina|Sixtina\s+sacra\s+Aede|Sixtina\s+Aede|Aula\s+Sixtina|Sacello\s+Sixtino|Aula\s+(?:Paulina|Clementina|Pauli\s+VI|Benedictionum|Consistorii|Regia|Ducali)|[Aa]edibus\s+Vaticanis|Palatio\s+Apostolico|[Ff]oro\s+(?:S\.|Sancti)\s+Petri|[Ff]oro\s+Petriano|Petriano\s+foro|Arce\s+Gandulfi|Civitate\s+Vaticana|[Hh]ortis\s+Vaticanis)(?!\p{L})|\b[Aa]pud\s+((?:S\.|Sanctum)\s+Petrum|Lateranum|Arcem\s+Gandulfi|Vaticanos\s+hortos|Aedes\s+Vaticanas|Sacellum\s+Sixtinum|Basilicam\s+Petrianam)|\bad\s+(Arcem\s+Gandulfi)\b|(?<![Ii]n\s)\b(Arce\s+Gandulfi)\b`, 'gu');
 /** Castel Gandolfo, its own place (spec §7.2): with *Romae* it is a second place, not a site of Rome. */
 const GANDOLFO = /Gandulfi/u;
 /** Castel Gandolfo in the locative (`Arcis Gandulfi habita`). */
@@ -117,7 +117,7 @@ const ENVOY = /\b(?:[Ll]egat\w*|[Oo]rator\w*|[Nn]unti(?:us|um|i|o)\b|[Aa]mbascia
 const GEO_HEAD = /^(?:Portu|Litore|Insula|Insulis|Monte|Eremo|Convalle|Urbe\s+\p{Lu})/u;
 
 /** One reading: the printed place and the building it names. */
-interface Found { printed: string; venue?: string; site?: true; at: number }
+interface Found { printed: string; venue?: string; site?: true; apud?: true; at: number }
 
 /** A congress, a meeting, a symposium: a participle after its place agrees with it, not with the act. */
 const CONGRESS = /\b(?:[Cc]ongress\w*|[Cc]onvent(?:us|ui|um|u|ibus)|[Cc]oet(?:us|ui|um|u|ibus)|[Ss]ymposi\w*)\b/u;
@@ -147,9 +147,9 @@ const notACity = (name: string): boolean => name.split(/\s+/).some((w) => {
 
 function findAll(t: string): Found[] {
   const found: Found[] = [];
-  const push = (printed: string, at: number, venue?: string, site?: true) => {
+  const push = (printed: string, at: number, venue?: string, site?: true, apud?: true) => {
     const p = clean(printed);
-    if (p !== '') found.push({ printed: p, at, ...(venue ? { venue } : {}), ...(site ? { site } : {}) });
+    if (p !== '') found.push({ printed: p, at, ...(venue ? { venue } : {}), ...(site ? { site } : {}), ...(apud ? { apud } : {}) });
   };
 
   // The sites of Rome, the Vatican and Castel Gandolfo.
@@ -255,7 +255,7 @@ function findAll(t: string): Found[] {
     if (HOLY_SEE.test(name) || notACity(name) || /ana$/u.test(name) || ENVOY.test(t.slice(Math.max(0, m.index! - 40), m.index! + m[0].length + 20))) continue;
     // A name before a lower-case noun is an adjective of it (`apud Sybaritanam planitiem`).
     if (!CLAUSE_END.test(after)) continue;
-    push(name, m.index!);
+    push(name, m.index!, undefined, undefined, true);
   }
   // (apud Venue, City): the city of a venue the line names in brackets (`Sancta Missa (apud Hortos Tagi, Olisipone)`).
   for (const m of t.matchAll(new RegExp(String.raw`\(apud\s+([^,()]{2,60}),\s*(${NAME})\)`, 'gu'))) {
@@ -302,9 +302,26 @@ function withoutJourney(t: string): string {
  * Urbe* are one place (the site lies there); any other two printed places are two.
  */
 export function readPlace(description: string): { printed: string; venue?: string } | null | 'two-places' {
+  const { forms, sameCity } = readPlaceForms(description);
+  if (forms.length === 0) return null;
+  if (forms.length > 1 || sameCity) return 'two-places';
+  const f = forms[0]!;
+  return { printed: f.printed, ...(f.venue ? { venue: f.venue } : {}) };
+}
+
+/** One distinct place a line prints: as printed, its venue, and whether it follows *apud* (a city the act was near: the owner's ruling). */
+export interface PrintedForm { printed: string; venue?: string; apud?: true }
+
+/**
+ * The distinct places a line prints, in line order, as readPlace counts them (a site of Rome takes *Romae* in;
+ * a name read with and without its qualifier is one), and whether it names *the same city* as the line before.
+ * readPlace gives `'two-places'` where there are two or more forms or *eadem in urbe* beside one; the gazetteer's
+ * resolveReading collapses two forms where one place lies within the other, or one follows *apud* (Task 2).
+ */
+export function readPlaceForms(description: string): { forms: PrintedForm[]; sameCity: boolean } {
   const t = withoutJourney(lineWords(description));
   const found = findAll(t);
-  if (found.length === 0) return null;
+  if (found.length === 0) return { forms: [], sameCity: SAME_CITY.test(t) };
   // One place per printed form; a site of Rome takes Rome in.
   const byPrinted = new Map<string, Found>();
   for (const f of found.sort((a, b) => a.at - b.at)) if (!byPrinted.has(f.printed)) byPrinted.set(f.printed, f);
@@ -313,9 +330,10 @@ export function readPlace(description: string): { printed: string; venue?: strin
   // A name read twice, once with its qualifier (`Natali in Brasilia` and `Natali`): one place.
   distinct = distinct.filter((f) => !distinct.some((g) => g !== f && g.printed.startsWith(`${f.printed} `)));
   // A line naming its place and *the same city* as the line before (`Eadem in urbe …; adventus in urbem Philadelphiam …`) names two.
-  if (distinct.length > 1 || SAME_CITY.test(t)) return 'two-places';
-  const f = distinct[0]!;
-  return { printed: f.printed, ...(f.venue ? { venue: f.venue } : {}) };
+  return {
+    forms: distinct.map((f) => ({ printed: f.printed, ...(f.venue ? { venue: f.venue } : {}), ...(f.apud ? { apud: f.apud } : {}) })),
+    sameCity: SAME_CITY.test(t),
+  };
 }
 
 /**
