@@ -1794,6 +1794,18 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     expect(itineraClass(journey('Romam versus discessus ac telegrammata e velivolo missa'))).toEqual({ unread: 'other-kind' });
   });
 
+  it('reads an address whose prayer is only its setting (AAS 71 (1979) 1028), and holds a prayer named as the act or beside another act', () => {
+    // PR #83's review: *ante recitatas preces « Angelus Domini »* is when the allocutio was given, not a second act.
+    expect(itineraClass(journey('In summo monte v. « Marmolada » allocutio, ante recitatas preces « Angelus Domini »'))).toEqual({ genre: 'discourse-address' });
+    for (const d of [
+      'Preces in basilica Sancti Sepulcri et christifideles, Civitatum Rectores ac cives',
+      'Oratio « Angelus » apud ecclesiam Sancti Petri Claver Carthagine Columbiae atque visitatio apud Domum Sanctuarium Sancti Petri Claver',
+      'Summus Pontifex convenit operarios, opere carentes, Delgatos v. Unindustria, opificum Collegia, v. Confcooperative et Legacoop, et recitat orationem « Angelus » in Platea Maiore Bononiae',
+      // The context is set aside only beside an address word: a line with no act noun keeps its prayer.
+      'In summo monte, ante recitatas preces « Angelus Domini »',
+    ]) expect(itineraClass(journey(d)), d).toEqual({ unread: 'other-kind' });
+  });
+
   it('holds AAS 73 (1981) 64 by its curated row, the summary after *habita* naming the addressee the class rule reads', () => {
     const osnabrueck = journey('Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad benevolentiam in spe unitatis erga Christianos fratres a Sede Apostolica seiunctos omnes Summus Pontifex hortatur', { volume: 73, year: 1981, date: '1980-11-16', page: 64 });
     expect(itineraClass(osnabrueck)).toEqual({ genre: 'discourse-address' });

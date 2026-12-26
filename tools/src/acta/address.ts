@@ -40,6 +40,14 @@ export const ITINERA_WORDS = {
   summary: /\b(?:[Aa]llocutiones|[Hh]omiliae|[Ss]ermones|Delectae)\b/u,
   /** An act of another kind: a prayer, a message or telegram, a declaration, a blessing, a letter. */
   otherKind: /\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ll]itter\w*|[Ee]pistul\w*)\b|(?<![-\w])[Nn]unti(?:us|um|i)\b/u,
+  /**
+   * A prayer named as the setting of an address, not as the act: *ante* or *post* (*recitatas*) *preces*
+   * (*orationem*, *precationem*), with the prayer's name in guillemets -- AAS 71 (1979) 1028, `allocutio, ante
+   * recitatas preces « Angelus Domini »` (PR #83's review). Set aside before the other-kind test only where the
+   * line names an address (the *address* words); a line naming a prayer as its act, or a prayer beside another
+   * act (AAS 56 (1964) 158, 109 (2017) 1082 and 1102), is held as before.
+   */
+  prayerContext: /\b(?:ante|post)\s+(?:recitat\w*\s+)?(?:preces|precem|precationem|orationem)\b(?:\s*«[^»]*»)?/u,
   /** A rite named without its act: a beatification or canonisation (*ob decretos … honores*), an ordination, a dedication, a coronation, Vespers, a eucharistic congress, a Mass attended. */
   rite: /ob decretos|[Bb]eatific\w*|[Cc]anoniz\w*|[Oo]rdin(?:is|um|ationis|atione)\b|[Pp]resbyter(?:alis|atus)\b|[Dd]edicati\w*|[Cc]oronati\w*|[Vv]esper\w*|[Ee]ucharistic\w* (?:ab omnibus|ex universa|conventu|coetu)|[Cc]onventu [Ee]ucharistic\w*|Sacro inter\w*|Sacrificio Eucharistic\w*/u,
   /** A crowd as the only addressee. */
@@ -72,7 +80,8 @@ export function itineraClass(entry: Pick<ActaEntry, 'category' | 'incipit' | 'de
     .replace(/\s+/g, ' ').replace(/(\p{L})[\u00ad-]\s+(\p{L})/gu, '$1$2');
   const w = ITINERA_WORDS;
   if (w.summary.test(t)) return { unread: 'summary' };
-  if (w.otherKind.test(t)) return { unread: 'other-kind' };
+  // A prayer that is only the setting of a named address is not the act (prayerContext).
+  if (w.otherKind.test(w.address.test(t) ? t.replace(w.prayerContext, ' ') : t)) return { unread: 'other-kind' };
   const homily = w.homily.test(t);
   const address = w.address.test(t) || w.addressee.test(t);
   if (homily && address) return { unread: 'both-kinds' };
