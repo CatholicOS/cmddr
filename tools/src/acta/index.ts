@@ -126,7 +126,7 @@
  * the pope parts that end in a page number, with the lines consumed without an entry
  * counted; `parseRate` computes it from the `stats` the result carries.
  */
-import { categoryForHeading, normaliseHeading } from './categories.js';
+import { categoryForHeading, normaliseHeading, PRINTED_HEADING_LINES } from './categories.js';
 import { labelForBracket, popeForGenitive } from './popes.js';
 
 export interface ActaEntry {
@@ -279,6 +279,12 @@ export interface ActaParseOptions {
   bareIncipits?: boolean;
   /** The least length of a full line whose page follows one space, for an index PDF: 55 (the default), or 40 for the narrow column of 2010-2011. */
   fullLine?: 40 | 55;
+  /**
+   * The heading lines read as printed (categories.ts PRINTED_HEADING_LINES by default). For
+   * comparison only: tools/acta-addresses-report.ts passes an empty set to measure the entries
+   * the printed lines move (`XÍII - ALLOCUTIONES`, AAS 63 (1971)). Never passed by the harvest.
+   */
+  printedHeadingLines?: ReadonlySet<string>;
 }
 
 const MONTHS: Record<string, number> = {
@@ -1351,8 +1357,11 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
   // dot-only one (`I. LITTERAE ENCYCLICAE`, AAS 91 (1999) 5; `I. LITTERAE APOSTOLICAE MOTU
   // PROPRIO DATAE`, AAS 90 (1998) 457).
   let lastCategoryNumeral = 0;
+  // The heading lines read as printed (categories.ts `printedHeadingLines`).
+  const printedHeadings = opts.printedHeadingLines ?? PRINTED_HEADING_LINES;
   const numeralOf = (l: string): number | null => {
-    const m = l.match(/^\s*([IVXL]{1,5})\s*(?:[.-]?\s*[r•?]?\s*[–—-]|\.\s)/);
+    // A printed heading line's numeral is read without the OCR's accent (`XÍII`, categories.ts `printedHeadingLines`).
+    const m = (printedHeadings.has(l.trim()) ? l.normalize('NFD').replace(/\p{M}/gu, '') : l).match(/^\s*([IVXL]{1,5})\s*(?:[.-]?\s*[r•?]?\s*[–—-]|\.\s)/);
     return m ? romanToInt(m[1]!) : null;
   };
   let headingLines: string[] = [];     // the raw lines of the current category heading
@@ -1434,7 +1443,8 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
     result.pageless.push(build(open, null) as PagelessEntry);
     open = null;
   };
-  const isHeading = (l: string) => (HEADING_RE.test(l) || (columnar && MIXED_CASE_HEADING_RE.test(l) && categoryForHeading(normaliseHeading(l)) !== null))
+  // A heading line a row lists as printed (categories.ts `printedHeadingLines`: `XÍII - ALLOCUTIONES`, AAS 63 (1971)) is one too.
+  const isHeading = (l: string) => (HEADING_RE.test(l) || printedHeadings.has(l.trim()) || (columnar && MIXED_CASE_HEADING_RE.test(l) && categoryForHeading(normaliseHeading(l)) !== null))
     && readDateLine(l, null, columnar, year) === null;
   const isDateLine = (l: string) => readDateLine(l, prev ?? { day: 1, month: 1, year: 1900 }, columnar, year) !== null;
   // A blank-dated entry of the columnar layout (see `atEntryColumn`): capitalised, at the

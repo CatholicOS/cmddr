@@ -47,7 +47,7 @@ import { ACTA_POPES } from './popes.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
 import { indexPins, loadActaPins, pinKey, type ActaPin } from './pins.js';
-import { ADDRESS_CATEGORIES, addressIncipit, addressRuled } from './address.js';
+import { ADDRESS_CATEGORIES, addressIncipit, addressRuled, ITINERA, ITINERA_UNREAD, itineraClass } from './address.js';
 
 import { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
@@ -148,7 +148,7 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
     note: `created from the Acta, provisional by default (owner 2026-12-26, ruling 1): the speeches shelf is not harvested beyond Leo XIII, and the join matches only by curated row; measured in ${ADDRESSES_REPORT}`,
   },
   // The two sibling headings the owner ruled in (spec §5.7, ruling D): created as the address
-  // categories are. *Itinera Apostolica* is a follow-up, each of its entries to be ruled first.
+  // categories are. *Itinera Apostolica* follows, by the owner's ruling 4 of 2026-12-26 (below).
   'Concilium Vaticanum II (ritus)': {
     shelves: ['speeches'],
     note: `the addresses of the Council's opening and closing rites, created as discourse-address (owner 2026-12-26, ruling D), provisional by default; measured in ${ADDRESSES_REPORT}`,
@@ -156,6 +156,13 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
   'Sollemnes canonizationes': {
     shelves: ['homilies'],
     note: `the canonisation homilies, created as homily at the page the index cites (owner 2026-12-26, ruling D), provisional by default; measured in ${ADDRESSES_REPORT}`,
+  },
+  // The journeys (the Acta's deferred addresses spec, ruling 4): one heading for two classes, each
+  // line's class read from its words (address.ts, itineraClass); a line that names no act, or both
+  // kinds, and a line the address categories list at its date and page, are held.
+  'Itinera Apostolica': {
+    shelves: ['homilies', 'speeches'],
+    note: `the homilies and addresses of the journeys, created where the line names the act (owner 2026-12-26, ruling 4 of the deferred addresses), provisional by default; measured in ${ADDRESSES_REPORT}`,
   },
 };
 
@@ -243,7 +250,11 @@ export type HoldReason =
   /** An ASS entry whose two-word incipit fails the sanity guard (assIncipitSuspect), or an ASS_INCIPIT_HOLDS row: a reading must settle the text first. */
   | 'incipit-suspect'
   /** An ASS entry whose date falls outside the pontifical year its own dateline names (pontificalYear). */
-  | 'date-suspect';
+  | 'date-suspect'
+  /** An *Itinera Apostolica* line whose own words name no act of one class (address.ts, itineraClass; ruling 4 of the deferred addresses). */
+  | 'itinera-rule'
+  /** An *Itinera Apostolica* line that an entry of the address categories lists at its date and page: one act indexed twice, its entry there kept. */
+  | 'listed-twice';
 
 export interface ActaHoldRow {
   entry: ActaEntry;
@@ -618,6 +629,9 @@ export const titleContainsIncipit = (title: string, incipit: string): boolean =>
  * letter of another year (1914, 1921), and a brief entry of the ASS none of the shelf's
  * letters. No other characteristic divides a genre for the guards.
  */
+/** An entry's page as the invariant reads it (`AAS:63:115`). */
+const pageKey = (e: ActaEntry) => `${e.series}:${e.volume}${e.part ? `-${e.part}` : ''}:${e.page}`;
+
 const ofGenre = (d: DocumentRecord, cls: GenreClass): boolean =>
   d.genre === cls.genre
   && (d.characteristics ?? []).includes('in-forma-brevis') === (cls.requires === 'in-forma-brevis');
@@ -815,6 +829,18 @@ export function createFromActa(
     return row;
   };
 
+  // The entries of the address categories other than the journeys, by page and date (ruling 4): a
+  // journeys line at one of them is the same act listed twice. Every entry the join passes on, of
+  // whatever outcome.
+  const listedUnder = new Map<string, { entry: ActaEntry; category: string }[]>();
+  for (const e of [...result.matches.map((m) => m.entry), ...result.unmatched.map((u) => u.entry), ...result.ambiguous.map((a) => a.entry),
+    ...result.conflicts.flatMap((c) => c.entries), ...result.reprints, ...result.unknownPope]) {
+    const id = categoryForHeading(e.category)?.id;
+    if (e.series === 'ASS' || id === undefined || id === ITINERA || !ADDRESS_CATEGORIES.has(id)) continue;
+    const k = `${pageKey(e)}|${e.date}`;
+    listedUnder.set(k, [...(listedUnder.get(k) ?? []), { entry: e, category: id }]);
+  }
+
   // §2.3: what the join could not evidence stays with the join's report.
   for (const a of result.ambiguous) {
     hold(a.entry, 'ambiguous', `${a.candidates.length} shelf candidates of the class on the date; neither the incipit nor the toponym separates them`, a.candidates);
@@ -853,7 +879,9 @@ export function createFromActa(
     // An entry created as another class than its heading's (ACTA_CREATE_AS: Pius XII's Lenten
     // addresses under *Hortationes*, owner 2026-12-26); the heading's other entries stay held.
     const createAs = ass ? undefined : ACTA_CREATE_AS[key];
-    const headingClass = classOf(category);
+    // A journeys line's class is its own words' (itineraClass), the heading naming two.
+    const journey = !ass && category.id === ITINERA ? itineraClass(entry) : undefined;
+    const headingClass = journey !== undefined ? ('genre' in journey ? { genre: journey.genre } : null) : classOf(category);
     const cls: GenreClass | null = createAs !== undefined ? { genre: createAs.genre }
       : headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
         ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
@@ -861,6 +889,19 @@ export function createFromActa(
     if (options.withoutAddresses && (ADDRESS_CATEGORIES.has(category.id) || createAs !== undefined)) {
       hold(entry, 'not-created-category', `${ADDRESSES_OFF_NOTE}: ${category.id} was not created from the Acta`, u.sameDate);
       continue;
+    }
+    if (journey !== undefined && createAs === undefined) {
+      // The same act listed under the journeys and under an address category, at one date and page
+      // (ruling 4): the address category's entry is the act's, whatever becomes of it.
+      const twice = listedUnder.get(`${pageKey(entry)}|${entry.date}`);
+      if (twice !== undefined) {
+        hold(entry, 'listed-twice', `the index lists the act under ${twice.map((t) => `*${t.category}* (${citeRef(t.entry)}, ${t.entry.date})`).join(' and ')} too, at the same date and page; that entry is the act's`);
+        continue;
+      }
+      if ('unread' in journey) {
+        hold(entry, 'itinera-rule', `the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): ${ITINERA_UNREAD[journey.unread]} (${journey.unread})`, u.sameDate);
+        continue;
+      }
     }
     if (options.legacyGate && LEGACY_NOT_CREATED.has(category.id)) {
       hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: ${category.id} was not created from the Acta`, u.sameDate).legacyGate = true;
@@ -1092,7 +1133,6 @@ export function createFromActa(
   // misread onto another act's page (AAS 42 (1950) 37 for 373 and 375, AAS 43 (1951)
   // 660 for 666, AAS 45 (1953) 782 for one act indexed twice). Held, for the report,
   // until a curated row says which it is.
-  const pageKey = (e: ActaEntry) => `${e.series}:${e.volume}${e.part ? `-${e.part}` : ''}:${e.page}`;
   const citedByMatch = new Set(result.matches.map((m) => pageKey(m.entry)));
   const citedByCreated = new Map<string, ActaCreated[]>();
   for (const c of created) citedByCreated.set(pageKey(c.entry), [...(citedByCreated.get(pageKey(c.entry)) ?? []), c]);

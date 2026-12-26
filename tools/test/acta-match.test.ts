@@ -2,7 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { matchActa, citedAt, incipitAgrees, incipitSlug, shiftDate, toponymStems, titleHasToponym, titleHasToponymInner, titleIsToponym } from '../src/acta/match.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { DocumentRecord } from '../src/types.js';
-import { ACTA_CATEGORIES, categoryForHeading } from '../src/acta/categories.js';
+import { ACTA_CATEGORIES, categoryForHeading, PRINTED_HEADING_LINES } from '../src/acta/categories.js';
+import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
+import { parseActaIndex } from '../src/acta/index.js';
+import { readFileSync } from 'node:fs';
 
 const entry = (over: Partial<ActaEntry>): ActaEntry => ({
   series: 'AAS', volume: 115, year: 2023, page: 1, pope: 'Franciscus',
@@ -410,9 +413,55 @@ describe('matchActa: the create-only categories (homilies, sermons and allocutio
     expect(matchActa([rite, canonization], docs, { noCreateOnly: true }).skipped).toHaveLength(2);
   });
 
+  it('attempts the journeys as create-only (the deferred addresses, ruling 4), with both classes, and skips them under noCreateOnly', () => {
+    const journey = entry({ pope: 'Ioannes Paulus II', volume: 74, year: 1982, page: 611, category: 'ITINERA APOSTOLICA', date: '1982-02-15', incipit: null, description: 'Lacupoli, ad Nigeriae episcopos habita', raw: 'x 611' });
+    const itinera = ACTA_CATEGORIES.find((c) => c.id === 'Itinera Apostolica')!;
+    expect([itinera.createOnly, itinera.harvested, itinera.classes]).toEqual([true, 'no', [{ genre: 'homily' }, { genre: 'discourse-address' }]]);
+    const same = doc({ id: 'mag:ioannes-paulus-ii/discourse-address-1982-02-15', idStatus: 'provisional', genre: 'discourse-address', characteristics: undefined, issuerId: 'rp:ioannes-paulus-ii', date: '1982-02-15' });
+    const r = matchActa([journey], [same]);
+    expect([r.matches, r.skipped]).toEqual([[], []]);
+    expect(r.unmatched.map((u) => [u.entry.page, u.sameDate.map((c) => c.id)])).toEqual([[611, [same.id]]]);
+    expect(matchActa([journey], [same], { noCreateOnly: true }).skipped).toHaveLength(1);
+  });
+
   it('still skips a category the registry neither harvests nor creates', () => {
     const r = matchActa([entry({ category: 'ORATIO', pope: 'Pius XII', date: '1948-01-08' })], [shelf]);
     expect(r.skipped).toHaveLength(1);
     expect(r.unmatched).toEqual([]);
+  });
+});
+
+describe('the 1971 heading the OCR accents (the deferred addresses, ruling 1)', () => {
+  const src = ACTA_SOURCES.find((x) => x.key === '1971')!;
+  const parse = (lines?: ReadonlySet<string>) => parseActaIndex(readFileSync(src.file, 'utf8'), {
+    year: src.year, volume: src.volume, ...src.parse, ...(lines ? { printedHeadingLines: lines } : {}),
+  });
+  const byCat = (es: ActaEntry[]) => {
+    const m = new Map<string, number>();
+    for (const e of es) m.set(categoryForHeading(e.category)!.id, (m.get(categoryForHeading(e.category)!.id) ?? 0) + 1);
+    return m;
+  };
+
+  it('lists the one printed heading line, `XÍII - ALLOCUTIONES` of AAS 63 (1971), on the Allocutiones row', () => {
+    expect([...PRINTED_HEADING_LINES]).toEqual(['XÍII - ALLOCUTIONES']);
+    expect(ACTA_CATEGORIES.find((c) => c.id === 'Allocutiones')!.printedHeadingLines).toEqual(['XÍII - ALLOCUTIONES']);
+    expect(readFileSync(src.file, 'utf8').split('\n')[455]!.trim()).toBe('XÍII - ALLOCUTIONES');
+  });
+
+  it('files the line after the heading under Allocutiones, and moves the 75 entries the journey to Asia ran on with', () => {
+    const { parsed } = loadActaIndexes([src]);
+    const es = parsed.get('1971')!.entries;
+    const first = es.find((e) => e.date === '1970-12-14' && e.page === 115)!;
+    expect(first.raw).toContain('Ad Excellentissimum Virum Venantium. Flores');
+    expect(categoryForHeading(first.category)!.id).toBe('Allocutiones');
+    const now = byCat(parse().entries), before = byCat(parse(new Set()).entries);
+    expect(now.get('Allocutiones')! - (before.get('Allocutiones') ?? 0)).toBe(75);
+    // Before, 83 journey entries (the 1970-12-04 line fused with the heading was pageless); now nine.
+    expect([before.get('Itinera Apostolica'), now.get('Itinera Apostolica')]).toEqual([83, 9]);
+  });
+
+  it('reads no other line as a heading: the entries of every other category are unchanged', () => {
+    const now = byCat(parse().entries), before = byCat(parse(new Set()).entries);
+    for (const [k, n] of before) if (k !== 'Allocutiones' && k !== 'Itinera Apostolica') expect(now.get(k), k).toBe(n);
   });
 });

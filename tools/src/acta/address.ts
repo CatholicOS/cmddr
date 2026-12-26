@@ -12,7 +12,81 @@ import type { ActaEntry } from './index.js';
  * occasions and addressees, not incipits. With the two sibling headings of the owner's ruling D
  * (spec §5.7).
  */
-export const ADDRESS_CATEGORIES: ReadonlySet<string> = new Set(['Homiliae', 'Sermones', 'Allocutiones', 'Concilium Vaticanum II (ritus)', 'Sollemnes canonizationes']);
+export const ADDRESS_CATEGORIES: ReadonlySet<string> = new Set(['Homiliae', 'Sermones', 'Allocutiones', 'Concilium Vaticanum II (ritus)', 'Sollemnes canonizationes', 'Itinera Apostolica']);
+
+/**
+ * The journeys' heading (categories.ts), created by the owner's ruling 4 of 2026-12-26 (the Acta's
+ * deferred addresses spec): an entry of the address rule like the others, but one heading for two
+ * classes of act, so each line's class is read from its own words (itineraClass).
+ */
+export const ITINERA = 'Itinera Apostolica';
+
+/** The words of the journeys' class rule (itineraClass), each a Latin form the index prints; shown by the addresses report. */
+export const ITINERA_WORDS = {
+  /** The act named a homily: *Homilia* (`Hom.`), the Mass (*Missa*, capitalised: the lower-case *missa* is "sent"), the eucharistic celebration, and the Pope celebrating (*sacris … litante*, *Sacrum … peragente*). */
+  homily: /\b[Hh]omili\w*|\bHom\b|\bMiss(?:a|ae|am|arum)\b|[Cc]elebratione euc?haristica|[Ee]uc?haristica celebratio\w*|\bsacris\b[^.;]{0,60}?\blitant\w*|\bSacrum\b[^.;]{0,40}?\b(?:perag|celebra|facien)\w*/u,
+  /** The act named an address: *Allocutio*, *Sermo*, *Occursus*, a greeting or farewell (*salutatio*, *salutat*, *valedictio*), *alloquitur*. */
+  address: /\b[Aa]llocuti\w*|\b[Ss]ermo(?:nem)?\b|\b[Oo]ccurs\w*|\b[Vv]aledicti\w*|\b[Ss]alutati\w*|\bsalutat\b|\balloqu\w*/u,
+  /**
+   * A named addressee, in the case an addressee takes (after *ad*, *cum*, *convenit*, *salutat*, or the
+   * dative): bishops, cardinals, ambassadors, the clergy, priests and deacons, religious, the authorities
+   * and heads of state, academics, Jews, and other Christians -- the explicit addressees of the
+   * evidence's list (item 3). A crowd (*christifideles*, *iuvenes*, *populus*) is no named addressee:
+   * on a journey it is as often the congregation of a Mass.
+   */
+  addressee: /\b(?:episcop(?:os|is|um|o)|praesul(?:es|ibus|em|i)|cardinal(?:es|ibus)|legat(?:os|is|um|o)|corpus legatorum|cler(?:um|o|icis|icos)|sacerdot(?:es|ibus)|presbyter(?:os|is)|diacon(?:os|is)|religios(?:os|as|is)|auctoritat(?:es|ibus)|praesid(?:em|i)|regem|regi|imperatorem|academic(?:os|is)|professor(?:es|ibus)|iudae(?:os|is)|patriarch(?:am|ae)|lutheran(?:os|is)|(?:fratr|christian)\w*\b[^,;]{0,60}?\b(?:seiunct|separat)\w*|(?:nationum|gentium) oratores|oratores (?:gentium|nationum))\b/iu,
+  /** A line summing up several acts (`allocutiones et homiliae habitae`, 1979). */
+  summary: /\b(?:[Aa]llocutiones|[Hh]omiliae|[Ss]ermones|Delectae)\b/u,
+  /** An act of another kind: a prayer, a message or telegram, a declaration, a blessing, a letter. */
+  otherKind: /\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ll]itter\w*|[Ee]pistul\w*)\b|(?<![-\w])[Nn]unti(?:us|um|i)\b/u,
+  /** A rite named without its act: a beatification or canonisation (*ob decretos … honores*), an ordination, a dedication, a coronation, Vespers, a eucharistic congress, a Mass attended. */
+  rite: /ob decretos|[Bb]eatific\w*|[Cc]anoniz\w*|[Oo]rdin(?:is|um|ationis|atione)\b|[Pp]resbyter(?:alis|atus)\b|[Dd]edicati\w*|[Cc]oronati\w*|[Vv]esper\w*|[Ee]ucharistic\w* (?:ab omnibus|ex universa|conventu|coetu)|[Cc]onventu [Ee]ucharistic\w*|Sacro inter\w*|Sacrificio Eucharistic\w*/u,
+  /** A crowd as the only addressee. */
+  crowd: /\b(?:[Cc]hristifidel\w*|[Ff]idel\w*|[Ii]uven\w*|[Pp]opul\w*|[Cc]ives|[Cc]ivibus|[Mm]ultitudin\w*|[Ff]amili\w*|[Ii]ncol\w*|[Pp]eregrin\w*|catholicis)\b/u,
+} as const;
+
+/** Why the journeys' class rule creates nothing from a line: each a hold for a later curated row. */
+export type ItineraUnread = 'journey-list' | 'summary' | 'other-kind' | 'both-kinds' | 'rite-only' | 'crowd' | 'no-act';
+export const ITINERA_UNREAD: Readonly<Record<ItineraUnread, string>> = {
+  'journey-list': 'a line of the list of the year\'s journeys (`SUMMUS PONTIFEX HAS NATIONES INVISIT`), not an act',
+  'summary': 'a line summing up several acts',
+  'other-kind': 'the line names an act of another kind (a prayer, a message or telegram, a declaration, a blessing)',
+  'both-kinds': 'the line names both a homily and an address',
+  'rite-only': 'the line names the rite (a beatification, an ordination, a dedication, a eucharistic congress, a Mass attended), not the act',
+  'crowd': 'the line names a crowd as its only addressee, as often the congregation of a Mass',
+  'no-act': 'the line names neither a homily nor an address, nor an addressee of the rule\'s list',
+};
+
+/**
+ * The class of an *Itinera Apostolica* line, read from its own words only (the owner's ruling 4 of
+ * 2026-12-26: "create only where the line names the act"): `homily` where it names a homily or the Mass,
+ * `discourse-address` where it names an address or a named addressee (ITINERA_WORDS), and otherwise why
+ * not. A line of the journey list, a summary, one naming an act of another kind, one naming both kinds,
+ * a rite, or a crowd only is not read: held.
+ */
+export function itineraClass(entry: Pick<ActaEntry, 'series' | 'volume' | 'category' | 'incipit' | 'description'>): { genre: 'homily' | 'discourse-address' } | { unread: ItineraUnread } {
+  if (/HAS NATIONES INVISIT/.test(entry.category)) return { unread: 'journey-list' };
+  // The words as printed, a word the line breaks at its hyphen (soft or printed) joined.
+  const whole = [entry.incipit, entry.description].filter((x): x is string => x !== null && x !== '').join(' ')
+    .replace(/\s+/g, ' ').replace(/(\p{L})[\u00ad-]\s+(\p{L})/gu, '$1$2');
+  // AAS 73 (1981) follows the head of each address of the German journey with a sentence summing up
+  // its content (`… ad Christifideles … commorantes habita ad firmam … Fidei professionem … erga
+  // Christianos fratres a Sede Apostolica seiunctos … hortatur`, p. 64): the head, to its *habita*, is
+  // the line's, and the summary's words name no addressee. Measured over every journeys line: only
+  // that volume prints a sentence after *habita*.
+  const t = entry.series === 'AAS' && entry.volume === 73 ? whole.replace(/(\bhabita\b).*$/u, '$1') : whole;
+  const w = ITINERA_WORDS;
+  if (w.summary.test(t)) return { unread: 'summary' };
+  if (w.otherKind.test(t)) return { unread: 'other-kind' };
+  const homily = w.homily.test(t);
+  const address = w.address.test(t) || w.addressee.test(t);
+  if (homily && address) return { unread: 'both-kinds' };
+  if (homily) return { genre: 'homily' };
+  if (address) return { genre: 'discourse-address' };
+  if (w.rite.test(t)) return { unread: 'rite-only' };
+  if (w.crowd.test(t)) return { unread: 'crowd' };
+  return { unread: 'no-act' };
+}
 
 /**
  * Whether the address rule governs the entry: an AAS entry of ADDRESS_CATEGORIES, or one ACTA_CREATE_AS names.

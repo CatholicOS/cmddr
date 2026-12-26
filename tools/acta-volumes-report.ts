@@ -1964,6 +1964,8 @@ const HOLD_LABELS: Record<HoldReason, string> = {
   'series-not-created': 'A conciliar constitution the Acta Sanctae Sedis print: joined to the council\'s record, never created from the gazette',
   'incipit-suspect': 'An Acta Sanctae Sedis entry whose two-word incipit fails the sanity guard, or is held by name (ASS_INCIPIT_HOLDS): a reading of the store must settle the text',
   'date-suspect': 'An Acta Sanctae Sedis entry whose date falls outside the pontifical year its own dateline names: a reading of the store must settle it',
+  'itinera-rule': 'An *Itinera Apostolica* line whose own words name no act of one class (itineraClass): awaits a curated row',
+  'listed-twice': 'An *Itinera Apostolica* line an address category lists at its date and page: the act indexed twice, its entry there kept',
 };
 {
   const byReason = new Map<HoldReason, ActaHoldRow[]>();
