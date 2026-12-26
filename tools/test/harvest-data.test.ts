@@ -3191,7 +3191,10 @@ describe('the AAS reference (acta reference spec)', () => {
     const entries = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries);
     for (const [key, row] of Object.entries(ACTA_INDEX_CORRECTIONS)) {
       const [year, page] = key.split(':').map(Number);
-      const entry = entries.find((e) => e.year === year && e.page === page);
+      // Where two entries share a key (AAS 54 (1962) 786: the allocution and the council's rite),
+      // the row names the one that carries its printed date.
+      const at = entries.filter((e) => e.year === year && e.page === page);
+      const entry = at.find((e) => e.date === row.printed) ?? at[0];
       expect(entry, key).toBeDefined();
       expect(entry!.date, key).toBe(row.printed);
       // A correction changes the date; a confirmation (phase 2b-ii-a) keeps a date the
@@ -3200,8 +3203,8 @@ describe('the AAS reference (acta reference spec)', () => {
       else expect(row.date, key).not.toBe(row.printed);
     }
     for (const [key, row] of Object.entries(ACTA_HOLDS)) {
-      const [year, page] = key.split(':').map(Number);
-      const at = entries.filter((e) => e.year === year && e.page === page);
+      // An ASS row is keyed `ASS:{volume}:{page}` (curationKey), the deferred addresses' #81 holds.
+      const at = entries.filter((e) => actaCurationKey(e) === key);
       expect(at.length, key).toBeGreaterThan(0);
       // A row naming one entry (the act listed twice on one page) names exactly one of two or more at its key.
       if (row.entry !== undefined) {
@@ -4484,7 +4487,21 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     const creation = createFromActa(matchActa(entries, shelf), shelf);
     // The ids the harvest wrote are those of the created records, after the collision pass
     // (the two *Oblatis Nobis* of 1902 and the two *Cum sicut* of 1903 in the full-date form).
-    expect(assBorn.map((d) => overrideKey(d.acta!)).sort()).toEqual(creation.created.map((c) => overrideKey(c.entry)).sort());
+    // The deferred addresses (ruling 3) date 39 ASS allocutions by ASS_READINGS, of which this
+    // ASS-only run creates 25 that the data does not yet carry. Task 5's harvest writes 24 of them;
+    // the 25th, ASS 41 (1908) 31 (*Vi ringrazio*, Pius X to the new cardinals, 18 December 1907),
+    // the full run holds `same-incipit-elsewhere` beside the AAS's *Vi ringrazio* of 29 November
+    // 1911 (AAS 3 (1911) 655), which this run does not read. After the harvest the list is
+    // [ASS:41:31] alone, and this pin is restated.
+    const committed = new Set(assBorn.map((d) => overrideKey(d.acta!)));
+    const pending = creation.created.map((c) => overrideKey(c.entry)).filter((k) => !committed.has(k)).sort();
+    expect(pending).toEqual([
+      'ASS:10:161', 'ASS:13:198', 'ASS:14:49', 'ASS:16:353', 'ASS:18:309', 'ASS:18:49', 'ASS:20:614', 'ASS:31:267', 'ASS:33:396', 'ASS:34:260',
+      'ASS:36:268', 'ASS:36:273', 'ASS:37:231', 'ASS:39:30', 'ASS:40:266', 'ASS:41:21', 'ASS:41:31', 'ASS:41:622', 'ASS:4:10', 'ASS:4:641',
+      'ASS:5:245', 'ASS:7:165', 'ASS:7:363', 'ASS:8:177', 'ASS:8:301',
+    ]);
+    for (const k of pending) expect(ASS_READINGS[k], k).toBeDefined();
+    expect([...committed].sort()).toEqual(creation.created.map((c) => overrideKey(c.entry)).filter((k) => !pending.includes(k)).sort());
     // 167, and the ten allocutions the homilies and addresses spec creates from the ASS (its report §1.1: Pius IX 3,
     // Leo XIII 1, Pius X 6), the *Allocutiones* being created from the Acta since that spec (categories.ts `createOnly`).
     expect(assBorn).toHaveLength(167 + 10);
@@ -4550,11 +4567,19 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // `createOnly`): 42 of them held `unresolvable-date`, the ASS printing an allocution's date in its consistorial
     // heading and not in a dateline, and 2 `same-incipit-elsewhere` (ASS 2 (1867) 261, ASS 3 (1867) 289), as the
     // addresses report §2.2 lists.
+    // The deferred addresses (ruling 3) date 39 of the 42 (ASS_READINGS): 25 are created, and 14
+    // held by the guards -- 3 `class-mismatch` beside the same-date record of the act (ASS 6 (1870)
+    // 369 *Ordinem vestrum*, ASS 21 (1888) 705, ASS 35 (1902) 643), 1 `same-incipit-elsewhere`
+    // (ASS 13 (1880) 49), 1 `possible-identity` (ASS 17 (1884) 216), 6 `incipit-suspect` (the
+    // vernacular openings of Pius X's allocutions in ASS 37 and 39) and 3 `curated`, the dates
+    // in dispute (ACTA_HOLDS, issue #81 part 1: ASS 37 (1904) 150 and 154, ASS 40 (1907) 667).
+    // Three stay `unresolvable-date`: ASS 12 (1879) 13 and 486, which neither the store nor
+    // vatican.va dates, and ASS 36 (1903) 544, whose identity with vatican.va's text is unsure.
     expect(Object.fromEntries([...reasons].sort())).toEqual({
-      'class-mismatch': 25, 'date-suspect': 1, 'id-collision': 2, 'incipit-suspect': 2, 'page-shared': 2, 'possible-identity': 1, reprint: 2, 'same-incipit-elsewhere': 14 + 2,
-      'unresolvable-date': 42,
+      'class-mismatch': 25 + 3, curated: 3, 'date-suspect': 1, 'id-collision': 2, 'incipit-suspect': 2 + 6, 'page-shared': 2, 'possible-identity': 1 + 1, reprint: 2,
+      'same-incipit-elsewhere': 14 + 2 + 1, 'unresolvable-date': 3,
     });
-    expect(creation.held).toHaveLength(49 + 44);
+    expect(creation.held).toHaveLength(49 + 44 - 39 + 14);
   });
 
   it('pins the scan and the summa check per volume as the era report §2 says', () => {
@@ -4712,13 +4737,15 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // Christi*), and corrects the dates of ASS:20:209, ASS:28:196 and ASS:15:451.
     // Task 9b adds ten, each replacing a scanned entry the creator held: ASS:3:322, :3:380, :5:121,
     // :11:99, :13:337, :13:529, :21:65, :26:129, :26:439 and :26:449.
-    expect(Object.keys(ASS_READINGS)).toHaveLength(102);
+    // The deferred addresses (ruling 3) add 39: the allocutions the scan reads from their
+    // headings with no date, dated from the store or vatican.va.
+    expect(Object.keys(ASS_READINGS)).toHaveLength(141);
     const byVolume = new Map<string, number>();
     for (const k of Object.keys(ASS_READINGS)) {
       const v = `ass-${k.split(':')[1]}`;
       byVolume.set(v, (byVolume.get(v) ?? 0) + 1);
     }
-    expect(Object.fromEntries([...byVolume].sort())).toEqual({ 'ass-1': 3, 'ass-2': 4, 'ass-3': 4, 'ass-5': 4, 'ass-6': 2, 'ass-8': 6, 'ass-9': 2, 'ass-11': 2, 'ass-12': 2, 'ass-13': 4, 'ass-14': 2, 'ass-15': 6, 'ass-17': 3, 'ass-18': 1, 'ass-19': 1, 'ass-20': 3, 'ass-21': 1, 'ass-23': 5, 'ass-25': 1, 'ass-26': 4, 'ass-27': 2, 'ass-28': 3, 'ass-29': 5, 'ass-30': 4, 'ass-31': 3, 'ass-32': 1, 'ass-33': 7, 'ass-35': 2, 'ass-37': 1, 'ass-38': 1, 'ass-39': 1, 'ass-40': 3, 'ass-41': 9 });
+    expect(Object.fromEntries([...byVolume].sort())).toEqual({ 'ass-1': 3, 'ass-2': 4, 'ass-3': 4, 'ass-4': 2, 'ass-5': 5, 'ass-6': 3, 'ass-7': 2, 'ass-8': 8, 'ass-9': 2, 'ass-10': 1, 'ass-11': 2, 'ass-12': 2, 'ass-13': 6, 'ass-14': 3, 'ass-15': 6, 'ass-16': 1, 'ass-17': 4, 'ass-18': 3, 'ass-19': 1, 'ass-20': 4, 'ass-21': 2, 'ass-23': 5, 'ass-25': 1, 'ass-26': 4, 'ass-27': 2, 'ass-28': 3, 'ass-29': 5, 'ass-30': 4, 'ass-31': 4, 'ass-32': 1, 'ass-33': 8, 'ass-34': 1, 'ass-35': 3, 'ass-36': 2, 'ass-37': 9, 'ass-38': 1, 'ass-39': 3, 'ass-40': 5, 'ass-41': 12 });
   });
 
   it('writes no reference the era\'s own hazards would falsify: not into a page-offset range, not on Pius IX after his death or in a year his shelf is empty, not on Leo XIII before his election', () => {
@@ -4794,9 +4821,13 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
         'ASS 5:594 LITTERAE APOSTOLICAE -> mag:pius-ix/quo-impensiore-1870 curated',
         'ASS 7:629 EPISTOLA -> mag:pius-ix/omnem-sollicitudinem-1874 curated',
       ]);
+    // One since the deferred addresses (ruling 3) dated the allocution of ASS 6 (1870) 369 from
+    // its heading (ASS_READINGS): it stands beside *Ordinem vestrum*, the record of the act, which
+    // the join reaches by an ACTA_MATCH_OVERRIDES row only (the class rule is not run for the
+    // addresses), and the row is the owner's to rule on; until then the creator holds it.
     expect(era.unmatched.filter((u) => u.sameDate.length > 0)
       .map((u) => `ASS ${u.entry.volume}:${u.entry.page} ${u.entry.category} -> ${u.sameDate.map((c) => c.id).sort().join(' ')}`).sort())
-      .toEqual([]);
+      .toEqual(['ASS 6:369 ALLOCUTIO -> mag:pius-ix/ordinem-vestrum-1871']);
     expect(era.unmatched.filter((u) => u.nearMisses.length > 0)
       .map((u) => `ASS ${u.entry.volume}:${u.entry.page} ${u.entry.category} -> ${u.nearMisses.map((c) => c.id).sort().join(' ')}`).sort())
       .toEqual([]);

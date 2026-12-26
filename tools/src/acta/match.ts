@@ -30,7 +30,7 @@
  */
 import { slugify } from '../slug.js';
 import { categoryForHeading, type GenreClass } from './categories.js';
-import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey, overrideKey } from './curation.js';
+import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey, overrideKey, type IndexCorrection } from './curation.js';
 import type { MatchOverride, Reprint } from './curation.js';
 import { ACTA_POPES } from './popes.js';
 import { asFiled } from './ass-rulings.js';
@@ -250,9 +250,43 @@ export function citedAt(entry: ActaEntry, reprints: Readonly<Record<string, Repr
  * fires (the data tests assert every row does) rather than as a silent second correction.
  * `raw` is untouched: the report quotes the line as printed.
  */
-export function correctedEntry(entry: ActaEntry): ActaEntry {
-  const row = ACTA_INDEX_CORRECTIONS[curationKey(entry)];
+export function correctedEntry(entry: ActaEntry, table: Readonly<Record<string, IndexCorrection>> = ACTA_INDEX_CORRECTIONS): ActaEntry {
+  const row = table[curationKey(entry)];
   return row !== undefined && row.printed === entry.date ? { ...entry, date: row.date } : entry;
+}
+
+/**
+ * Every entry as the curated corrections re-date it (correctedEntry), then the ditto-chain
+ * confirmation (the deferred addresses, ruling 3): a row marked `chain` gives its year to every
+ * entry of its entry's chain -- a year the index does not print (`????`), inherited by ditto from
+ * the entry whose line carried the token (index.ts `dateNoteRef`) -- that no row of its own
+ * re-dates; the entry records the row (`dateConfirmedBy`), which the creator reads as the
+ * confirmation of its noted date. A row in the middle of the chain confirms the entries before it
+ * too, since all inherit one blank; an entry of another chain is never reached. A chain row whose
+ * entry is in no such chain, and two chain rows of one chain that give two years, are errors.
+ */
+export function correctedEntries(entries: readonly ActaEntry[], table: Readonly<Record<string, IndexCorrection>> = ACTA_INDEX_CORRECTIONS): ActaEntry[] {
+  const chainOf = (e: ActaEntry) => (e.date.startsWith('????') && e.dateNoteRef !== undefined
+    ? `${e.series}|${e.volume}|${e.part ?? ''}|${e.dateNoteRef}` : undefined);
+  const confirmed = new Map<string, { key: string; year: string }>();
+  for (const e of entries) {
+    const key = curationKey(e);
+    const row = table[key];
+    if (row?.chain !== true || row.printed !== e.date) continue;
+    const chain = chainOf(e);
+    if (chain === undefined) throw new Error(`ACTA_INDEX_CORRECTIONS ${key}: a chain row whose entry (${e.date}) is in no ditto chain of an unprinted year`);
+    const year = row.date.slice(0, 4);
+    const prior = confirmed.get(chain);
+    if (prior !== undefined && prior.year !== year) throw new Error(`ACTA_INDEX_CORRECTIONS ${prior.key} and ${key}: two chain rows of one ditto chain disagree on the year (${prior.year}, ${year})`);
+    if (prior === undefined) confirmed.set(chain, { key, year });
+  }
+  return entries.map((e) => {
+    const own = correctedEntry(e, table);
+    if (own !== e) return own;
+    const chain = chainOf(e);
+    const by = chain === undefined ? undefined : confirmed.get(chain);
+    return by === undefined ? e : { ...e, date: `${by.year}${e.date.slice(4)}`, dateConfirmedBy: by.key };
+  });
 }
 
 export interface MatchOptions {
@@ -278,7 +312,7 @@ export interface MatchOptions {
 }
 
 export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], opts: MatchOptions = {}): ActaMatchResult {
-  const entries = rawEntries.map(correctedEntry);
+  const entries = correctedEntries(rawEntries);
   // The class gate reads each record as its shelf filed it: a record #66's rulings made a
   // brief after the join (ASS_BRIEF_FORM, ass-rulings.ts) is read back to its shelf genre, so
   // a re-run of the join over data/ -- the reports, the data tests -- makes the match the row

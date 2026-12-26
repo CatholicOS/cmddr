@@ -162,6 +162,11 @@ export interface ActaEntry {
   dateNote?: string;
   /** For a note inherited by ditto: the curation key (`year:page`) of the entry whose line carried the misread token, so one curated confirmation of that entry confirms the chain. */
   dateNoteRef?: string;
+  /**
+   * Set by the join, never by the parser (match.ts correctedEntries): the key of the ACTA_INDEX_CORRECTIONS
+   * row, marked `chain`, whose year confirmed this entry's unprinted year through its ditto chain.
+   */
+  dateConfirmedBy?: string;
   /** The incipit, guillemets and trailing punctuation stripped; null when the entry prints none. */
   incipit: string | null;
   /**
@@ -1549,9 +1554,14 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
     const inheritedDate = inherited();
     if (dated === null && columnar && (inheritedDate !== null || pending !== null) && isBlankDatedEntry(i)) {
       const from: DateState = pending ?? inheritedDate!;
+      // Inside the ditto chain of a year the index does not print (`year` null), the entry
+      // inherits the chain's note and reference as a ditto does, so that the chain runs on
+      // through it (AAS 55 (1963) 648, 746) and one curated row can confirm it whole
+      // (match.ts correctedEntries). A repaired year's chain is left as it was.
+      const chain: Pick<DateState, 'note' | 'noteRef'> = from.year === null && from.note !== undefined ? { note: from.note, ...(from.noteRef ? { noteRef: from.noteRef } : {}) } : {};
       dated = from.month === null
         ? { date: null, state: from, unreadable: 'inherits an unreadable month', text: line.trimStart(), tokens: 0 }
-        : { date: { day: from.day, month: from.month, year: from.year }, text: line.trimStart(), tokens: 0 };
+        : { date: { day: from.day, month: from.month, year: from.year, ...chain }, text: line.trimStart(), tokens: 0, ...(chain.note ? { note: chain.note } : {}) };
       blankDated = true;
     }
     pending = null;
@@ -1654,7 +1664,8 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
         continue;
       }
       if (dated.unreadable) defect(category, `${dated.unreadable}: ${line.trim()}`);
-      if (dated.note) defect(category, `${dated.note}: ${line.trim()}`);
+      // A blank-dated entry prints no token of its own: the chain's note is the ditto's, not a defect of its line.
+      if (dated.note && !blankDated) defect(category, `${dated.note}: ${line.trim()}`);
       stats.dateLines++;
       prev = dated.date;
       open = { lines: [line], text: dated.text, category, pope, date: isoOf(dated.date), ...(dated.note ? { note: dated.note, state: dated.date } : {}), ...(blankDated ? { blankDated } : {}) };

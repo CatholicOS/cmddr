@@ -34,7 +34,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, actaSource, applyCuratedReferences, citeKey, citeRef, loadActaIndexes, sourceKeyOf, type ActaSource } from './src/acta/join.js';
-import { matchActa, correctedEntry, POPE_ISSUERS, isMonthOnly, isUnprintedYear, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
+import { matchActa, correctedEntries, POPE_ISSUERS, isMonthOnly, isUnprintedYear, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
   ADDRESS_CATEGORIES, addressIncipit, candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
@@ -1841,7 +1841,7 @@ p();
 p('| Reference | Pope | Date | Category | Entry | Outcome |');
 p('|---|---|---|---|---|---|');
 // The matcher and the creator carry the entry as the curated corrections re-date it
-// (match.ts, `correctedEntry`), a copy of the parser's: the outcome is looked up by what
+// (match.ts, `correctedEntries`), a copy of the parser's: the outcome is looked up by what
 // identifies the entry across the copy -- source, page and the index line.
 const sameEntry = (a: ActaEntry, b: ActaEntry): boolean => a.year === b.year && a.part === b.part && a.page === b.page && a.raw === b.raw;
 const outcome = (e: ActaEntry): string => {
@@ -1861,7 +1861,7 @@ function dataIdOf(d: DocumentRecord): string { return bornByKey.get(bornKey(d))?
 // (the nine letters of AAS 9-I (1917) 57-69 the OCR dates 1910 are 1916's, and stay listed
 // here as acts printed a year late), the index's otherwise.
 for (const s of SAMPLE) {
-  for (const e of entriesOf(s.key).map(correctedEntry).filter((e) => Number(e.date.slice(0, 4)) < s.year - 1)) {
+  for (const e of correctedEntries(entriesOf(s.key)).filter((e) => Number(e.date.slice(0, 4)) < s.year - 1)) {
     p(`| ${cite(e)} | ${e.pope} | ${e.date} | ${catId(e)} | ${label(e)} | ${outcome(e)} |`);
   }
 }

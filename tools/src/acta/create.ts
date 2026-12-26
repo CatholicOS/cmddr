@@ -954,9 +954,12 @@ export function createFromActa(
     // `dateNote`): the matcher may find the shelf record on that date, but nothing is
     // minted from a reading -- unless a curated row confirms it against the act's own
     // dating formula (ACTA_INDEX_CORRECTIONS, whose `date` then equals the reading), on
-    // this entry or on the entry whose line carried the token, which the dittos inherit.
+    // this entry or on the entry whose line carried the token, which the dittos inherit --
+    // or, for a year the index does not print, on any entry of its chain by a row marked
+    // `chain` (match.ts correctedEntries, which records the row in `dateConfirmedBy`).
     const confirmed = ACTA_INDEX_CORRECTIONS[key]?.date === entry.date
-      || (entry.dateNoteRef !== undefined && ACTA_INDEX_CORRECTIONS[entry.dateNoteRef]?.date.slice(0, 4) === entry.date.slice(0, 4));
+      || (entry.dateNoteRef !== undefined && ACTA_INDEX_CORRECTIONS[entry.dateNoteRef]?.date.slice(0, 4) === entry.date.slice(0, 4))
+      || entry.dateConfirmedBy !== undefined;
     if (entry.dateNote !== undefined && !confirmed) {
       hold(entry, 'unresolvable-date', `${entry.dateNote}; the date is the parser's reading, not the index's print`, u.sameDate);
       continue;

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { matchActa, citedAt, incipitAgrees, incipitSlug, shiftDate, toponymStems, titleHasToponym, titleHasToponymInner, titleIsToponym } from '../src/acta/match.js';
+import { matchActa, correctedEntries, citedAt, incipitAgrees, incipitSlug, shiftDate, toponymStems, titleHasToponym, titleHasToponymInner, titleIsToponym } from '../src/acta/match.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { DocumentRecord } from '../src/types.js';
 import { ACTA_CATEGORIES, categoryForHeading, PRINTED_HEADING_LINES } from '../src/acta/categories.js';
@@ -463,5 +463,42 @@ describe('the 1971 heading the OCR accents (the deferred addresses, ruling 1)', 
   it('reads no other line as a heading: the entries of every other category are unchanged', () => {
     const now = byCat(parse().entries), before = byCat(parse(new Set()).entries);
     for (const [k, n] of before) if (k !== 'Allocutiones' && k !== 'Itinera Apostolica') expect(now.get(k), k).toBe(n);
+  });
+});
+
+describe('the ditto-chain confirmation (the deferred addresses, ruling 3)', () => {
+  // A chain of a year the index does not print (index.ts: `????`, `dateNoteRef` the entry whose line carried the token).
+  const NOTE = 'the year column prints a ditto with nothing above it, or a token the OCR has broken: the year is not printed';
+  const at = (page: number, date: string, ref: string | undefined, year = 1963) =>
+    entry({ volume: year - 1908, year, page, date, dateNote: NOTE, ...(ref ? { dateNoteRef: ref } : {}), category: 'ALLOCUTIONES', raw: `${page}` });
+  const row = (printed: string, date: string, chain?: true) => ({ printed, date, indexLine: '', evidence: '', ...(chain ? { chain } : {}) });
+  const head = at(89, '????-01-04', '1963:89');
+  const mid = at(92, '????-01-06', '1963:89');
+  const tail = at(96, '????-01-25', '1963:89');
+  const other = at(671, '????-06-24', '1963:671');
+
+  it('confirms the year of every entry of the chain from one row that says so, and no entry of another chain', () => {
+    const out = correctedEntries([head, mid, tail, other], { '1963:89': row('????-01-04', '1963-01-04', true) });
+    expect(out.map((e) => [e.page, e.date, e.dateConfirmedBy])).toEqual([
+      [89, '1963-01-04', undefined], [92, '1963-01-06', '1963:89'], [96, '1963-01-25', '1963:89'], [671, '????-06-24', undefined],
+    ]);
+  });
+
+  it('confirms the whole chain from a row that sits mid-chain, the entries before it too (Review Focus 3)', () => {
+    const out = correctedEntries([head, mid, tail, other], { '1963:92': row('????-01-06', '1963-01-06', true) });
+    expect(out.map((e) => [e.page, e.date, e.dateConfirmedBy])).toEqual([
+      [89, '1963-01-04', '1963:92'], [92, '1963-01-06', undefined], [96, '1963-01-25', '1963:92'], [671, '????-06-24', undefined],
+    ]);
+  });
+
+  it('leaves the chain alone for a row that does not say so, and lets an entry\'s own row outrank the chain', () => {
+    expect(correctedEntries([head, mid], { '1963:89': row('????-01-04', '1963-01-04') }).map((e) => e.date)).toEqual(['1963-01-04', '????-01-06']);
+    const own = correctedEntries([head, mid, tail], { '1963:89': row('????-01-04', '1963-01-04', true), '1963:96': row('????-01-25', '1963-01-26') });
+    expect(own.map((e) => [e.date, e.dateConfirmedBy])).toEqual([['1963-01-04', undefined], ['1963-01-06', '1963:89'], ['1963-01-26', undefined]]);
+  });
+
+  it('throws on a chain row whose entry is in no unprinted-year chain, and on two rows of one chain that disagree on the year', () => {
+    expect(() => correctedEntries([entry({ year: 1963, volume: 55, page: 10, date: '1963-01-04' })], { '1963:10': row('1963-01-04', '1963-01-05', true) })).toThrow(/no ditto chain/);
+    expect(() => correctedEntries([head, mid], { '1963:89': row('????-01-04', '1963-01-04', true), '1963:92': row('????-01-06', '1962-01-06', true) })).toThrow(/disagree/);
   });
 });

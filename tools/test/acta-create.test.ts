@@ -627,6 +627,16 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
     expect(r.held[0]!.note).toContain('AAS 115 (2023) 1671, 115 (2023) 1674');
   });
 
+  it('creates an entry of an unprinted year\'s chain that a chain row confirmed (dateConfirmedBy), and holds it otherwise', () => {
+    // match.ts correctedEntries sets `dateConfirmedBy` where a row marked `chain` gave the chain its year,
+    // whether or not the row sits at the entry the chain's `dateNoteRef` names (the deferred addresses, ruling 3).
+    const noted = entry({ page: 263, dateNote: 'the year column prints a ditto with nothing above it, or a token the OCR has broken: the year is not printed', dateNoteRef: '2023:9999' });
+    expect(reasons(run([noted], []))).toEqual([['unresolvable-date', []]]);
+    const r = run([{ ...noted, dateConfirmedBy: '2023:9998' }], []);
+    expect(r.held).toEqual([]);
+    expect(r.created).toHaveLength(1);
+  });
+
   it('holds an entry whose printed date is not a calendar date', () => {
     const r = run([entry({ date: '2023-02-30' })], []);
     expect(reasons(r)).toEqual([['unresolvable-date', []]]);
@@ -1598,7 +1608,8 @@ describe('Task 9b: the curated rows that release the held ASS acts', () => {
 
   it('pins the rows: 10 readings added, 24 datelines filled, 6 ASS_DISTINCT, 4 overrides, 1 reprint, 1 brief form', () => {
     for (const k of [...ADDED, ...DATED]) expect(ASS_READINGS[k], k).toBeDefined();
-    expect(Object.keys(ASS_READINGS)).toHaveLength(102);
+    // 102 then; the deferred addresses (ruling 3) add 39 more.
+    expect(Object.keys(ASS_READINGS)).toHaveLength(141);
     expect(Object.keys(ASS_DISTINCT).sort()).toEqual(['ASS:36:349', 'ASS:36:578', 'ASS:37:16', 'ASS:39:531', 'ASS:40:193', 'ASS:40:195']);
     for (const k of ['ASS:24:203', 'ASS:26:129', 'ASS:26:449', 'ASS:36:10']) expect(ACTA_MATCH_OVERRIDES[k], k).toBeDefined();
     expect(ACTA_REPRINTS['ASS:23:206']).toMatchObject({ kind: 'reissue', citationOf: 'ASS:23:193' });

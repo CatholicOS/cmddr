@@ -1020,6 +1020,23 @@ minus principalem dioecesis Lafayettensis eliguntur ... 144 `, 'II - ACTA IOANNI
     expect(r.entries[7]!.dateNote).toMatch(/the year is not printed/);
   });
 
+  it('carries an unprinted year\'s ditto chain through the blank-dated entries inside it (AAS 55 (1963), the Allocutiones)', () => {
+    // `1968 Ian. 4` (John XXIII) and `1968 Iun. 24` (Paul VI), the OCR's for 1963: every entry after each
+    // inherits the blank year until a year is printed, the entries with no date column among them
+    // (`Ad clarissimos Viros …` 648, `Iis qui ex italico clero …` 746), and so does every ditto after
+    // such an entry: one chain each, named by the entry whose line carried the token (`dateNoteRef`).
+    const r = parseActaIndex(readFileSync('tools/fixtures/acta/aas-55-1963.txt', 'utf8'), { year: 1963, volume: 55, columnar: true, bareIncipits: true });
+    const unprinted = r.entries.filter((e) => e.date.startsWith('????') && e.category === 'ALLOCUTIONES');
+    const chains = new Map<string, number[]>();
+    for (const e of unprinted) chains.set(e.dateNoteRef ?? '(none)', [...(chains.get(e.dateNoteRef ?? '(none)') ?? []), e.page]);
+    expect(Object.fromEntries(chains)).toEqual({
+      '1963:89': [89, 92, 96, 99, 166, 229, 171, 232, 328, 332, 330, 343, 392, 395, 397, 448, 450, 455],
+      '1963:671': [671, 645, 647, 675, 648, 641, 649, 650, 651, 678, 680, 686, 652, 687, 654, 689, 744, 746, 750],
+    });
+    // The blank-dated entries carry the chain's note, as the dittos do; their own lines print no token, so no defect is added.
+    expect(unprinted.every((e) => e.dateNote?.includes('the year is not printed'))).toBe(true);
+  });
+
   it('reads a page number alone on its line after a line the OCR cut short, but not after a line that already ends in a page', () => {
     // AAS 58 (1966) 1207: `Illustri laude. - Titulo ac privilegiis Basilicae Minoris ecclesia` / `PAG.` / `569`, the entry's
     // other lines lost; AAS 48 (1956) 861: `… nuncupandus 647` / `9`, the `9` being the OCR's for the next entry's ditto.

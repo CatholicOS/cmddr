@@ -29,7 +29,7 @@ import { categoryForHeading, PRINTED_HEADING_LINES } from './src/acta/categories
 import { ITINERA, ITINERA_UNREAD, ITINERA_WORDS, itineraClass, type ItineraUnread } from './src/acta/address.js';
 import { parseActaIndex } from './src/acta/index.js';
 import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey, overrideKey } from './src/acta/curation.js';
-import { correctedEntry } from './src/acta/match.js';
+import { correctedEntries, correctedEntry } from './src/acta/match.js';
 import { resolveIncipitCollisions } from './src/harvest/collisions.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
 import type { ActaEntry } from './src/acta/index.js';
@@ -181,19 +181,24 @@ interface PendingRecord { id: string; idStatus: string; act: string }
  * where it looks pending but a harvest went wrong -- a renumbering to another stem, a committed id with
  * no new id to take (one act committed twice), or more committed records of an act than the run creates.
  */
-function pendingState(committed: readonly PendingRecord[], run: readonly PendingRecord[]): { renumbered: { from: string; to: string[] }[]; added: PendingRecord[] } | null {
+function pendingState(committed: readonly PendingRecord[], run: readonly PendingRecord[], redated: ReadonlySet<string> = new Set()): { renumbered: { from: string; to: string[] }[]; redated: { from: string; to: string[] }[]; added: PendingRecord[] } | null {
   const runActs = new Map<string, string[]>();
   for (const r of run) runActs.set(r.act, [...(runActs.get(r.act) ?? []), r.id]);
-  const runIds = new Set(run.map((r) => r.id));
-  const committedIds = new Set(committed.map((d) => d.id));
+  // The committed ids their own records keep: an id whose record moves (renumbered or re-dated) is free
+  // for another record of its stem to take.
+  const committedIds = new Set(committed.filter((d) => runActs.get(d.act)?.includes(d.id)).map((d) => d.id));
   const renumbered: { from: string; to: string[] }[] = [];
+  const moved: { from: string; to: string[] }[] = [];
   for (const d of committed) {
     const ids = runActs.get(d.act);
     if (ids === undefined) return null;   // an act of the data the plain run no longer creates
-    if (runIds.has(d.id)) continue;
+    if (ids.includes(d.id)) continue;   // its act keeps its id (another act may take an id this one gives up)
     if (d.idStatus !== 'provisional') return null;   // a minted id never moves
     const to = ids.filter((id) => !committedIds.has(id));
     if (to.length === 0) throw new Error(`pending check: the committed ${d.id} has no new id to take on its act (${d.act}); the act is committed twice`);
+    // A record the corrections re-date (ACTA_INDEX_CORRECTIONS, the ditto-chain confirmation) takes the
+    // stem of its new date: listed apart, the stem check reading every other record.
+    if (redated.has(d.id)) { moved.push({ from: d.id, to }); continue; }
     const off = to.filter((id) => bareProvisionalId(id) !== bareProvisionalId(d.id));
     if (off.length) throw new Error(`pending check: the committed ${d.id} would be renumbered to another stem (${off.join(', ')})`);
     renumbered.push({ from: d.id, to });
@@ -210,7 +215,7 @@ function pendingState(committed: readonly PendingRecord[], run: readonly Pending
     if (seen.get(r.act)! > (committedActs.get(r.act) ?? 0)) added.push(r);
   }
   if (added.length === 0) return null;   // nothing to add: a harvest has run, and the plain state's check applies
-  return { renumbered: renumbered.sort((x, y) => cmp(x.from, y.from)), added };
+  return { renumbered: renumbered.sort((x, y) => cmp(x.from, y.from)), redated: moved.sort((x, y) => cmp(x.from, y.from)), added };
 }
 const asPending = (d: DocumentRecord): PendingRecord => ({ id: d.id, idStatus: d.idStatus, act: actKey(d) });
 // A committed record citing the page the index prints, where ACTA_PAGE_CORRECTIONS gives the page the volume
@@ -220,6 +225,22 @@ const correctedAct = new Map<string, string>();
 for (const c of now.creation.created) {
   if (c.entry.pageSource !== 'corrected' || c.entry.printedPage === undefined) continue;
   correctedAct.set(actKey({ ...c.record, acta: { ...c.record.acta!, page: c.entry.printedPage } }), actKey(c.record));
+}
+// A committed record dated as the index prints, where ACTA_INDEX_CORRECTIONS or the ditto-chain confirmation
+// (match.ts correctedEntries) re-dates the entry: its act is the re-dated one, and §0 lists its id, which
+// takes the new date's stem.
+const printedDate = new Map<string, string>();
+{
+  const out = correctedEntries(now.acta.entries);
+  now.acta.entries.forEach((e, i) => {
+    const c = out[i]!;
+    if (c.date !== e.date && e.date !== null) printedDate.set(`${curationKey(c)}|${c.category}|${c.date}`, e.date);
+  });
+}
+for (const c of now.creation.created) {
+  const was = printedDate.get(`${curationKey(c.entry)}|${c.entry.category}|${c.entry.date}`);
+  if (was === undefined) continue;
+  correctedAct.set(`${pinKey(c.record.acta!)}|${was}|${c.record.genre}`, actKey(c.record));
 }
 /**
  * The committed records read through the corrections: a record whose act is a corrected entry's printed one
@@ -243,7 +264,7 @@ const committedPending = remapped.pending;
 /** The page of an act key's reference (`AAS:80:1543|…`). */
 const actRef = (act: string) => ({ page: act.split('|')[0]!.split(':').pop()! });
 const bornById = new Map(committedBorn.map((d) => [d.id, d]));
-const referenceCorrected = remapped.moved.map((m) => ({ id: m.id, from: bornById.get(m.id)!.acta!, to: actRef(m.to) }));
+const referenceCorrected = remapped.moved.filter((m) => actRef(m.from).page !== actRef(m.to).page).map((m) => ({ id: m.id, from: bornById.get(m.id)!.acta!, to: actRef(m.to) }));
 // The remap's self-test: a committed record at a printed act is relabelled, but not where the run also creates that act.
 {
   const r = runPending[0]!;
@@ -273,10 +294,12 @@ const referenceCorrected = remapped.moved.map((m) => ({ id: m.id, from: bornById
   const minted = runPending.find((r) => r.idStatus === 'minted')!;
   throws('minted moved', runPending.map((r) => (r === minted ? { ...r, id: `${minted.id}-moved` } : r)), runPending, 'null');
 }
-const pendingRaw = pendingState(committedPending, runPending);
+const redatedIds = new Set(remapped.moved.filter((m) => m.from.split('|').slice(-2, -1)[0] !== m.to.split('|').slice(-2, -1)[0]).map((m) => m.id));
+const pendingRaw = pendingState(committedPending, runPending, redatedIds);
 const createdById = new Map(now.creation.created.map((c) => [c.record.id, c]));
 const pending = pendingRaw === null ? null : {
   renumbered: pendingRaw.renumbered,
+  redated: pendingRaw.redated,
   added: pendingRaw.added.map((r) => createdById.get(r.id)!).sort((a, b) => refOrder(a.entry, b.entry)),
 };
 const reproducedBy: 'comparison' | 'plain' | 'pending' | null = sameIds(bornIds, beforeIds) ? 'comparison' : sameIds(bornIds, nowIds) ? 'plain' : pending !== null ? 'pending' : null;
@@ -314,7 +337,7 @@ const nowCreatedBy = new Map(now.creation.created.map((c) => [runKey(c.entry), c
 const nowHeldBy = new Map<string, ActaHoldRow[]>();
 for (const h of now.creation.held) nowHeldBy.set(runKey(h.entry), [...(nowHeldBy.get(runKey(h.entry)) ?? []), h]);
 const nowMatchedBy = new Map(now.acta.result.matches.map((m) => [runKey(m.entry), m]));
-/** The plain run's entries are the join's, as corrected (correctedEntry) and re-pointed (citedAt). */
+/** The plain run's entries are the join's, as corrected (correctedEntries) and re-pointed (citedAt). */
 const outcome = (e: ActaEntry): string => {
   const k = runKey(e);
   const c = nowCreatedBy.get(k);
@@ -325,7 +348,9 @@ const outcome = (e: ActaEntry): string => {
   if (m !== undefined) return `matched ${code(m.documentId)}`;
   return 'not reached';
 };
-const corrected = (e: ActaEntry) => correctedEntry(e);
+/** An entry as the join corrects it: the curated rows, then the ditto-chain confirmation (match.ts correctedEntries), which reads the whole run. */
+const correctedOf = ((raw: ActaEntry[]) => { const out = correctedEntries(raw); return new Map(raw.map((e, i) => [e, out[i]!])); })(now.acta.entries);
+const corrected = (e: ActaEntry) => correctedOf.get(e) ?? correctedEntry(e);
 /** A hold of the in-run guard's possible-identity rule (create.ts IN_RUN_DATE_NOTE). */
 const isInRunDateHold = (h: ActaHoldRow) => h.reason === 'possible-identity' && h.note.startsWith(IN_RUN_DATE_NOTE);
 /** The title the creator gives an entry's record (toActaDocument), by which a held candidate is traced to its entry. */
@@ -359,6 +384,7 @@ p();
 p(`- *Acta*-born records in the committed \`data/documents/\`: ${bornIds.length}. Created by the comparison run: ${beforeIds.length}; by the plain run: ${nowIds.length}.`);
 if (reproducedBy === 'pending') {
   p(`- **Pending the next harvest:** the code has moved on since the data was harvested (the *Acta*'s deferred addresses spec, 2026-12-26). Every committed *Acta*-born record's act (reference, date and genre) is created by the plain run; the plain run adds **${pending!.added.length} records** the next harvest writes, and renumbers ${pending!.renumbered.length} provisional id${pending!.renumbered.length === 1 ? '' : 's'}, a stem having gained a member (the spec's constraints: listed, never silent): ${pending!.renumbered.map((r) => `${code(r.from)} → ${r.to.map(code).join(' or ')}`).join('; ') || 'none'}. The added records, by category: ${[...count(pending!.added, (c) => catId(c.entry))].sort((a, b) => cmp(a[0], b[0])).map(([k, n]) => `${md(k)} ${n}`).join(', ')}.`);
+  p(`- **Re-dated** (ACTA_INDEX_CORRECTIONS, the ditto-chain confirmation; ids are draft): ${pending!.redated.length} committed record${pending!.redated.length === 1 ? ' carries' : 's carry'} the date the index prints where the volume dates the act otherwise; the next harvest writes the volume's date and the id takes its stem: ${pending!.redated.map((r) => `${code(r.from)} → ${r.to.map(code).join(' or ')}`).join('; ') || 'none'}.`);
   p(`- **Reference corrected** (ACTA_PAGE_CORRECTIONS): ${referenceCorrected.length} committed record${referenceCorrected.length === 1 ? ' cites' : 's cite'} the page the index prints where the volume opens the act at another; the next harvest writes the corrected reference and the re-pin moves the pin: ${referenceCorrected.map((r) => `${code(r.id)} ${r.from.series} ${r.from.volume} (${r.from.year}) ${r.from.page} → ${r.to.page}`).join('; ') || 'none'}.`);
 }
 p(reproducedBy === 'pending' ? '- The rest of this report reads the plain run as the next harvest will write it.'
