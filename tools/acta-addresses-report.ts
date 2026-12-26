@@ -173,29 +173,75 @@ const sameIds = (xs: string[], ys: string[]) => xs.length === ys.length && xs.ev
 // is still created by the plain run, a provisional one possibly renumbered (the spec's constraints),
 // and the plain run adds the records the next harvest writes: both listed in §0.
 const actKey = (d: DocumentRecord) => `${pinKey(d.acta!)}|${d.date}|${d.genre}`;
-const pending = (() => {
+/** A record as the pending check reads it: its id, its status and its act (reference, date and genre). */
+interface PendingRecord { id: string; idStatus: string; act: string }
+/**
+ * The pending state, or why the committed records are not one: null where the data is not between two
+ * harvests (an act the plain run no longer creates, a minted id that moved, nothing to add), and a throw
+ * where it looks pending but a harvest went wrong -- a renumbering to another stem, a committed id with
+ * no new id to take (one act committed twice), or more committed records of an act than the run creates.
+ */
+function pendingState(committed: readonly PendingRecord[], run: readonly PendingRecord[]): { renumbered: { from: string; to: string[] }[]; added: PendingRecord[] } | null {
   const runActs = new Map<string, string[]>();
-  for (const c of now.creation.created) runActs.set(actKey(c.record), [...(runActs.get(actKey(c.record)) ?? []), c.record.id]);
-  const nowSet = new Set(nowIds);
-  const bornSet = new Set(bornIds);
+  for (const r of run) runActs.set(r.act, [...(runActs.get(r.act) ?? []), r.id]);
+  const runIds = new Set(run.map((r) => r.id));
+  const committedIds = new Set(committed.map((d) => d.id));
   const renumbered: { from: string; to: string[] }[] = [];
-  for (const d of committedBorn) {
-    const ids = runActs.get(actKey(d));
+  for (const d of committed) {
+    const ids = runActs.get(d.act);
     if (ids === undefined) return null;   // an act of the data the plain run no longer creates
-    if (nowSet.has(d.id)) continue;
+    if (runIds.has(d.id)) continue;
     if (d.idStatus !== 'provisional') return null;   // a minted id never moves
-    renumbered.push({ from: d.id, to: ids.filter((id) => !bornSet.has(id)) });
+    const to = ids.filter((id) => !committedIds.has(id));
+    if (to.length === 0) throw new Error(`pending check: the committed ${d.id} has no new id to take on its act (${d.act}); the act is committed twice`);
+    const off = to.filter((id) => bareProvisionalId(id) !== bareProvisionalId(d.id));
+    if (off.length) throw new Error(`pending check: the committed ${d.id} would be renumbered to another stem (${off.join(', ')})`);
+    renumbered.push({ from: d.id, to });
   }
-  const committedActs = count(committedBorn, actKey);
-  const runCount = new Map<string, number>();
-  const added: ActaCreated[] = [];
-  for (const c of now.creation.created) {
-    const k = actKey(c.record);
-    runCount.set(k, (runCount.get(k) ?? 0) + 1);
-    if (runCount.get(k)! > (committedActs.get(k) ?? 0)) added.push(c);
+  const committedActs = count([...committed], (d) => d.act);
+  const runCount = count([...run], (r) => r.act);
+  for (const [act, n] of committedActs) {
+    if (n > (runCount.get(act) ?? 0)) throw new Error(`pending check: ${n} committed records of the act ${act}, and the run creates ${runCount.get(act) ?? 0}`);
   }
-  return { renumbered: renumbered.sort((a, b) => cmp(a.from, b.from)), added: added.sort((a, b) => refOrder(a.entry, b.entry)) };
-})();
+  const seen = new Map<string, number>();
+  const added: PendingRecord[] = [];
+  for (const r of run) {
+    seen.set(r.act, (seen.get(r.act) ?? 0) + 1);
+    if (seen.get(r.act)! > (committedActs.get(r.act) ?? 0)) added.push(r);
+  }
+  if (added.length === 0) return null;   // nothing to add: a harvest has run, and the plain state's check applies
+  return { renumbered: renumbered.sort((x, y) => cmp(x.from, y.from)), added };
+}
+const asPending = (d: DocumentRecord): PendingRecord => ({ id: d.id, idStatus: d.idStatus, act: actKey(d) });
+const committedPending = committedBorn.map(asPending);
+const runPending = now.creation.created.map((c) => asPending(c.record));
+// The check's self-test: each way a botched harvest can look pending fails, on the run's own records.
+{
+  const throws = (label: string, committed: PendingRecord[], run: PendingRecord[], expect: 'throw' | 'null') => {
+    let got: 'throw' | 'null' | 'pending';
+    try { got = pendingState(committed, run) === null ? 'null' : 'pending'; } catch { got = 'throw'; }
+    if (got !== expect) throw new Error(`pending check self-test (${label}): expected ${expect}, got ${got}`);
+  };
+  const prov = runPending.find((r) => r.idStatus === 'provisional')!;
+  // A harvest that wrote every record: nothing to add, so no pending state (the plain state's check then applies).
+  throws('nothing added', runPending, runPending, 'null');
+  // A committed provisional id on another stem than the run gives its act.
+  throws('wrong stem', runPending.map((r) => (r === prov ? { ...r, id: `${prov.id}x-1` } : r)), runPending, 'throw');
+  // One act committed twice: the second record has no new id to take.
+  throws('duplicate', [...runPending, { ...prov, id: `${bareProvisionalId(prov.id)}-99` }], runPending, 'throw');
+  // A harvest that wrote the new records but skipped a renumbering (a bare id where the run gives `-1`): nothing to add, so not pending.
+  const suffixed = runPending.find((r) => r.idStatus === 'provisional' && r.id.endsWith('-1'))!;
+  throws('skipped renumbering', runPending.map((r) => (r === suffixed ? { ...r, id: bareProvisionalId(r.id) } : r)), runPending, 'null');
+  // A minted id that moved: not pending.
+  const minted = runPending.find((r) => r.idStatus === 'minted')!;
+  throws('minted moved', runPending.map((r) => (r === minted ? { ...r, id: `${minted.id}-moved` } : r)), runPending, 'null');
+}
+const pendingRaw = pendingState(committedPending, runPending);
+const createdById = new Map(now.creation.created.map((c) => [c.record.id, c]));
+const pending = pendingRaw === null ? null : {
+  renumbered: pendingRaw.renumbered,
+  added: pendingRaw.added.map((r) => createdById.get(r.id)!).sort((a, b) => refOrder(a.entry, b.entry)),
+};
 const reproducedBy: 'comparison' | 'plain' | 'pending' | null = sameIds(bornIds, beforeIds) ? 'comparison' : sameIds(bornIds, nowIds) ? 'plain' : pending !== null ? 'pending' : null;
 if (reproducedBy === null) {
   const bornSet = new Set(bornIds);

@@ -1470,6 +1470,12 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
     indexLine: "» Oct. 25 Beatorum Quadraginta Martyrum Angliae et Cambriae, die XXV mensis octobris a. MCMLXX, in Basilica Vaticana peracta 745",
     reason: "AAS 62 (1970) 745, aas-62-1970.txt ll. 56-58 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-10-25, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
   },
+  // The deferred addresses (owner 2026-12-26, Task 1 review): a journeys line whose head names a crowd,
+  // the summary after it an addressee the class rule reads (itineraClass) -- held, not created from the summary's words.
+  '1981:64': {
+    indexLine: '» » 16 Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad audiendi sacrum praeceptum observandum, ad benevolen­ tiam in spe unitatis erga Christianos fratres a Sede Apo­ stolica seiunctos omnes Summus Pontifex hortatur . . 64',
+    reason: "AAS 73 (1981) 64, aas-73-1981.txt ll. 392-397 (*Itinera Apostolica*, the German journey of November 1980): the head addresses a crowd, `ad Christifideles in diaspora … commorantes habita`, which the journeys' class rule holds; the *Christianos fratres a Sede Apostolica seiunctos* it would read as a named addressee are the words of the summary the volume prints after *habita*, not the addressee. Held for the later round that reads the crowd lines in the store (owner, 2026-12-26, the deferred addresses' ruling 4).",
+  },
 };
 
 export interface PageCorrection {

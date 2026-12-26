@@ -23,8 +23,8 @@ export const ITINERA = 'Itinera Apostolica';
 
 /** The words of the journeys' class rule (itineraClass), each a Latin form the index prints; shown by the addresses report. */
 export const ITINERA_WORDS = {
-  /** The act named a homily: *Homilia* (`Hom.`), the Mass (*Missa*, capitalised: the lower-case *missa* is "sent"), the eucharistic celebration, and the Pope celebrating (*sacris … litante*, *Sacrum … peragente*). */
-  homily: /\b[Hh]omili\w*|\bHom\b|\bMiss(?:a|ae|am|arum)\b|[Cc]elebratione euc?haristica|[Ee]uc?haristica celebratio\w*|\bsacris\b[^.;]{0,60}?\blitant\w*|\bSacrum\b[^.;]{0,40}?\b(?:perag|celebra|facien)\w*/u,
+  /** The act named a homily: *Homilia* (`Hom.`), the Mass (*Missa*, capitalised: the lower-case *missa* is "sent"), the eucharistic celebration, and the Pope celebrating the Mass the text is delivered at (*a Summo Pontifice sacris litante habita*). *Sacrum … peragente* is no homily word: it names the setting, not the act (AAS 60 (1968) 636, an address to the sick, `Beatissimo Patre Sacrum ibidem peragente`; owner, 2026-12-26). */
+  homily: /\b[Hh]omili\w*|\bHom\b|\bMiss(?:a|ae|am|arum)\b|[Cc]elebratione euc?haristica|[Ee]uc?haristica celebratio\w*|\bsacris\b[^.;]{0,60}?\blitant\w*/u,
   /** The act named an address: *Allocutio*, *Sermo*, *Occursus*, a greeting or farewell (*salutatio*, *salutat*, *valedictio*), *alloquitur*. */
   address: /\b[Aa]llocuti\w*|\b[Ss]ermo(?:nem)?\b|\b[Oo]ccurs\w*|\b[Vv]aledicti\w*|\b[Ss]alutati\w*|\bsalutat\b|\balloqu\w*/u,
   /**
@@ -64,17 +64,11 @@ export const ITINERA_UNREAD: Readonly<Record<ItineraUnread, string>> = {
  * not. A line of the journey list, a summary, one naming an act of another kind, one naming both kinds,
  * a rite, or a crowd only is not read: held.
  */
-export function itineraClass(entry: Pick<ActaEntry, 'series' | 'volume' | 'category' | 'incipit' | 'description'>): { genre: 'homily' | 'discourse-address' } | { unread: ItineraUnread } {
+export function itineraClass(entry: Pick<ActaEntry, 'category' | 'incipit' | 'description'>): { genre: 'homily' | 'discourse-address' } | { unread: ItineraUnread } {
   if (/HAS NATIONES INVISIT/.test(entry.category)) return { unread: 'journey-list' };
   // The words as printed, a word the line breaks at its hyphen (soft or printed) joined.
-  const whole = [entry.incipit, entry.description].filter((x): x is string => x !== null && x !== '').join(' ')
+  const t = [entry.incipit, entry.description].filter((x): x is string => x !== null && x !== '').join(' ')
     .replace(/\s+/g, ' ').replace(/(\p{L})[\u00ad-]\s+(\p{L})/gu, '$1$2');
-  // AAS 73 (1981) follows the head of each address of the German journey with a sentence summing up
-  // its content (`… ad Christifideles … commorantes habita ad firmam … Fidei professionem … erga
-  // Christianos fratres a Sede Apostolica seiunctos … hortatur`, p. 64): the head, to its *habita*, is
-  // the line's, and the summary's words name no addressee. Measured over every journeys line: only
-  // that volume prints a sentence after *habita*.
-  const t = entry.series === 'AAS' && entry.volume === 73 ? whole.replace(/(\bhabita\b).*$/u, '$1') : whole;
   const w = ITINERA_WORDS;
   if (w.summary.test(t)) return { unread: 'summary' };
   if (w.otherKind.test(t)) return { unread: 'other-kind' };

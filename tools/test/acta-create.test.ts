@@ -1783,10 +1783,16 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     expect(itineraClass(journey('Romam versus discessus ac telegrammata e velivolo missa'))).toEqual({ unread: 'other-kind' });
   });
 
-  it('reads AAS 73 (1981)\'s head to its *habita*, not the summary after it', () => {
-    const osnabrueck = journey('Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad benevolentiam in spe unitatis erga Christianos fratres a Sede Apostolica seiunctos omnes Summus Pontifex hortatur', { volume: 73, year: 1981 });
-    expect(itineraClass(osnabrueck)).toEqual({ unread: 'crowd' });
-    expect(itineraClass({ ...osnabrueck, volume: 74 })).toEqual({ genre: 'discourse-address' });
+  it('holds AAS 73 (1981) 64 by its curated row, the summary after *habita* naming the addressee the class rule reads', () => {
+    const osnabrueck = journey('Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad benevolentiam in spe unitatis erga Christianos fratres a Sede Apostolica seiunctos omnes Summus Pontifex hortatur', { volume: 73, year: 1981, date: '1980-11-16', page: 64 });
+    expect(itineraClass(osnabrueck)).toEqual({ genre: 'discourse-address' });
+    const r = create([osnabrueck]);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => [h.reason, h.note.slice(0, 22)])).toEqual([['curated', 'AAS 73 (1981) 64, aas-']]);
+  });
+
+  it('reads no homily in *Sacrum … peragente*, which names the setting (owner, 2026-12-26: AAS 60 (1968) 636)', () => {
+    expect(itineraClass(journey('Infirmis habita in paroeciali ecclesia S. Caeciliae, Beatissimo Patre Sacrum ibidem peragente'))).toEqual({ unread: 'no-act' });
   });
 
   it('holds a journeys line an address category lists at its date and page as listed-twice, and creates the other entry', () => {
