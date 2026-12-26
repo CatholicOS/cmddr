@@ -20,6 +20,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_YEARS, applyCuratedReferences, loadActaIndexes } from './src/acta/join.js';
 import { matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
+import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import { createFromActa, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
@@ -39,7 +40,7 @@ const bornInDataAll = allDocs.filter((d) => isAasShelf(d.source?.shelf));
 const francis = docs.filter((d) => d.issuerId === 'rp:franciscus-i');
 const { parsed: parsedAll, missing: missingAll } = loadActaIndexes();
 const allEntries = [...parsedAll.values()].flatMap((p) => p.entries);
-const resultAll = matchActa(allEntries, docs);
+const resultAll = matchActa(allEntries, docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
 applyCuratedReferences(resultAll, docs);   // as the harvest applies them (join.ts); none touches 2015-2024
 const creationAll = createFromActa(resultAll, docs);
 // This report's scope: the ten index PDFs of 2015-2024.

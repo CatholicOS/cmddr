@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { applyAssBriefForm, asFiled, briefEvidence, firedLine, type BriefFormRow } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, applyAssReadings, loadActaIndexes } from '../src/acta/join.js';
 import { matchActa, type ActaMatch } from '../src/acta/match.js';
+import { indexPins, loadActaPins, pinSuccessor } from '../src/acta/pins.js';
 import { isActaShelf } from '../src/acta/create.js';
 import { ASS_BRIEF_FORM, ASS_BRIEF_FORM_HELD, ASS_READINGS, overrideKey } from '../src/acta/curation.js';
 import type { AssEntry, AssScan } from '../src/acta/ass.js';
@@ -92,7 +93,7 @@ describe('ASS_BRIEF_FORM agrees with briefEvidence over the matched shelf record
   const shelf = everything.filter((d) => !isActaShelf(d.source?.shelf));
   const byId = new Map(shelf.map((d) => [d.id, d]));
   const { parsed } = loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind === 'ass'));
-  const result = matchActa([...parsed.values()].flatMap((p) => p.entries), shelf);
+  const result = matchActa([...parsed.values()].flatMap((p) => p.entries), shelf, { successor: pinSuccessor(indexPins(loadActaPins())) });
   const matched = result.matches.filter((x) => x.entry.series === 'ASS');
   const isBrief = (d: Pick<DocumentRecord, 'genre' | 'characteristics'>) => d.genre === 'apostolic-letter' && (d.characteristics ?? []).includes('in-forma-brevis');
 

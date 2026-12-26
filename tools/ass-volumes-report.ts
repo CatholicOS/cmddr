@@ -15,6 +15,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, applyCuratedReferences, citeRef, loadActaIndexes } from './src/acta/join.js';
 import { matchActa, POPE_ISSUERS, type ActaCandidate, type ActaUnmatched } from './src/acta/match.js';
+import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import { createFromActa, isActaShelf } from './src/acta/create.js';
 import { assBorn, createdSection, heldSection, reclassifiedSection } from './src/acta/ass-born-report.js';
 import { categoryForHeading } from './src/acta/categories.js';
@@ -37,7 +38,7 @@ const sources = ACTA_SOURCES.filter((s) => s.kind === 'ass' && SAMPLE_VOLUMES.in
 const { parsed } = loadActaIndexes(sources);
 const scans = new Map(sources.map((s) => [s.key, JSON.parse(readFileSync(s.file, 'utf8')) as AssScan]));
 const entries = [...parsed.values()].flatMap((p) => p.entries) as AssEntry[];
-const result = matchActa(entries, docs);
+const result = matchActa(entries, docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
 // ACTA_CURATED_REFERENCES cites an AAS page by type (`series: 'AAS'`), and every row names a
 // document this ASS-only run never matches -- a `supersedes` the join did not make is a hard
 // error (join.ts). The table passed here is therefore empty: the curated references are the

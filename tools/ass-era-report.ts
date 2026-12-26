@@ -19,6 +19,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, loadActaIndexes, withinNoHeadingSpan } from './src/acta/join.js';
 import { matchActa, POPE_ISSUERS } from './src/acta/match.js';
+import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import { createFromActa, isActaShelf } from './src/acta/create.js';
 import { asFiled } from './src/acta/ass-rulings.js';
 import { assBorn, createdSection, heldSection, reclassifiedSection } from './src/acta/ass-born-report.js';
@@ -47,7 +48,7 @@ if (sources.length === 0) {
 const { parsed } = loadActaIndexes(sources);
 const scans = new Map(sources.map((s) => [s.key, JSON.parse(readFileSync(s.file, 'utf8')) as AssScan]));
 const entries = [...parsed.values()].flatMap((p) => p.entries) as AssEntry[];
-const result = matchActa(entries, docs);
+const result = matchActa(entries, docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
 const creation = createFromActa(result, docs);
 
 /** The years the era's volumes print, from the sources themselves. */
@@ -435,7 +436,13 @@ if (overrides.length === 0) p('None.');
 else {
   p('| Key | Document | Evidence |');
   p('|---|---|---|');
-  for (const [k, o] of overrides) p(`| ${k} | \`${o.documentId}\` | ${md(o.evidence)} |`);
+  // The row names the shelf record the harvest matched; where that record has since taken the
+  // entry's pin (#71), the saved id is shown beside it, as the curated match replays.
+  const savedId = (k: string) => result.matches.find((m) => m.by === 'curated' && `${m.entry.series}:${m.entry.volume}:${m.entry.page}` === k)?.documentId;
+  for (const [k, o] of overrides) {
+    const saved = savedId(k);
+    p(`| ${k} | \`${o.documentId}\`${saved !== undefined && saved !== o.documentId ? ` (saved as \`${saved}\`, its pinned id)` : ''} | ${md(o.evidence)} |`);
+  }
 }
 p();
 

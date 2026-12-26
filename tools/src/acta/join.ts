@@ -6,7 +6,7 @@
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { parseActaIndex, type ActaEntry, type ActaParseResult } from './index.js';
-import { matchActa, type ActaMatchResult } from './match.js';
+import { matchActa, type ActaMatchResult, type MatchOptions } from './match.js';
 import { ACTA_CURATED_REFERENCES, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS, overrideKey, type AssReading, type CuratedReference } from './curation.js';
 import { applyPageCorrections, applyPageRows, sidecarPath, type PagesSidecar } from './recover.js';
 import { categoryForHeading } from './categories.js';
@@ -434,10 +434,10 @@ export interface ActaJoin {
  * sources at once so a document claimed by two sources' entries is a conflict (match.ts)
  * rather than a silent overwrite.
  */
-export function applyActa(docs: DocumentRecord[]): ActaJoin {
+export function applyActa(docs: DocumentRecord[], opts: MatchOptions = {}): ActaJoin {
   const { parsed, missing } = loadActaIndexes();
   const entries = [...parsed.values()].flatMap((p) => p.entries);
-  const result = matchActa(entries, docs);
+  const result = matchActa(entries, docs, opts);
   const byId = new Map(docs.map((d) => [d.id, d]));
   for (const m of result.matches) {
     const { series, volume, year, part, page } = m.entry;

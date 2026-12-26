@@ -7,6 +7,7 @@ import { categoryForHeading } from '../src/acta/categories.js';
 import { pagelessKey, sidecarPath, type PagesSidecar } from '../src/acta/recover.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import { matchActa, type ActaMatch, type ActaMatchResult } from '../src/acta/match.js';
+import { indexPins, loadActaPins, pinSuccessor } from '../src/acta/pins.js';
 import { isActaShelf } from '../src/acta/create.js';
 import type { DocumentRecord } from '../src/types.js';
 
@@ -440,7 +441,7 @@ describe('the ASS entries PR 2 would mint from (2c-iii final review: an unmatche
       .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[])
       .filter((d) => !isActaShelf(d.source?.shelf));
     const { parsed } = loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind === 'ass'));
-    const result = matchActa([...parsed.values()].flatMap((p) => p.entries), docs);
+    const result = matchActa([...parsed.values()].flatMap((p) => p.entries), docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
     // The vocatives of the address; `Dilectus`/`Dilecti filius` in the nominative is the brief's subject, kept by ruling.
     const address = /^(Venerabil(?:es|is) Frat(?:res|er)\b|Dilect(?:e|i) Fili(?:i)?\b(?!us)|V[ée]n[ée]rables? Fr[èe]res?\b|Dilett[oi] [Ff]igli|Venerabil[ei] Fratell)/i;
     const at = result.unmatched.map((u) => u.entry).filter((e) => e.opening !== undefined && address.test(e.opening))
