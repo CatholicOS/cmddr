@@ -18,7 +18,7 @@ import { citeRef, loadActaIndexes } from './src/acta/join.js';
 import { addressRuled } from './src/acta/address.js';
 import { categoryForHeading } from './src/acta/categories.js';
 import { entryText, lineWords, placeKey, placesForEntries, readPlaceForms, type PlaceReading } from './src/places/read.js';
-import { loadGazetteer, resolveReading, REVIEW_PATH, type ReviewItem } from './src/places/gazetteer.js';
+import { formStatus, loadGazetteer, resolveReading, REVIEW_PATH, type ReviewItem } from './src/places/gazetteer.js';
 import { PLACE_OVERRIDES, PLACE_ROWS } from './src/places/curation.js';
 import { readFileSync } from 'node:fs';
 import type { ActaEntry } from './src/acta/index.js';
@@ -189,10 +189,11 @@ for (const e of entries) for (const f of formsOfEntry(e)) formReadings.set(f, (f
 const curatedForms = new Set(PLACE_ROWS.flatMap((r) => Object.keys(r.forms)));
 type FormKind = 'auto' | 'reviewed' | 'ambiguous' | 'unresolved';
 const formKind = (f: string): FormKind => {
-  const id = g.byForm.get(f);
-  if (id !== undefined) return g.get(id)!.status === 'unresolved' ? 'unresolved' : curatedForms.has(f) ? 'reviewed' : 'auto';
+  const st = formStatus(g, f);
+  if (st !== null) return st;
   return g.ambiguous.has(f) ? 'ambiguous' : 'unresolved';
 };
+const autoInReviewed = [...g.values()].reduce((n, e) => n + (e.autoForms?.length ?? 0), 0);
 const fk: Record<FormKind, { forms: number; readings: number }> = { auto: { forms: 0, readings: 0 }, reviewed: { forms: 0, readings: 0 }, ambiguous: { forms: 0, readings: 0 }, unresolved: { forms: 0, readings: 0 } };
 for (const [f, n] of formReadings) { fk[formKind(f)].forms++; fk[formKind(f)].readings += n; }
 const outcomes = { place: 0, unresolved: 0, ambiguous: 0, 'two-places': 0 };
@@ -219,7 +220,7 @@ p();
 p('Measured from `data/gazetteer.json` and `data/gazetteer-review.json`, which `tools/gazetteer.ts` writes (places phase 1 plan, Task 2): every printed form above, and every form of a line naming two places, mapped to a place by a curated row (`tools/src/places/curation.ts`, **reviewed**) or by the evidence bar (**auto**: exactly one candidate on Wikidata is a human settlement or a country, with one country, the qualifier\'s where the line prints one, and bears a Latin label or alias equal to a nominative of the form, or failing that an English one equal to the form as printed), or left in the review queue: **ambiguous** where two or more candidates pass, **unresolved** where none does. A reading resolves through `resolveReading`: a curated override first, then the form; a line naming two places collapses to one where one lies within the other or one is a city after *apud* beside the site the line names.');
 p();
 p(`- Entries: ${g.size} (auto ${status.auto}, reviewed ${status.reviewed}, unresolved ${status.unresolved}); of them sites with \`within\`: ${[...g.values()].filter((e) => e.within).length}, countries: ${[...g.values()].filter((e) => e.level === 'country').length}, regions: ${[...g.values()].filter((e) => e.level === 'region').length}.`);
-p(`- Forms: ${formReadings.size}. **Auto:** ${fk.auto.forms} (${fk.auto.readings} readings); **reviewed:** ${fk.reviewed.forms} (${fk.reviewed.readings}); **ambiguous:** ${fk.ambiguous.forms} (${fk.ambiguous.readings}); **unresolved:** ${fk.unresolved.forms} (${fk.unresolved.readings}).`);
+p(`- Forms: ${formReadings.size}, each counted by its own status (\`formStatus\`). **Auto:** ${fk.auto.forms} (${fk.auto.readings} readings; of them ${autoInReviewed} in a reviewed entry, its \`autoForms\`); **reviewed:** ${fk.reviewed.forms} (${fk.reviewed.readings}); **ambiguous:** ${fk.ambiguous.forms} (${fk.ambiguous.readings}); **unresolved:** ${fk.unresolved.forms} (${fk.unresolved.readings}).`);
 p(`- Readings (read, carried and two-places entries): ${KINDS.slice(0, 3).reduce((n, k) => n + counts[k], 0)}. **Resolved to a place:** ${outcomes.place}; unresolved: ${outcomes.unresolved}; ambiguous: ${outcomes.ambiguous}; two places kept: ${outcomes['two-places']}.`);
 p(`- Curated rows: ${PLACE_ROWS.length} (${curatedForms.size} forms); overrides: ${PLACE_OVERRIDES.length}; review queue: ${queue.length} forms.`);
 p();

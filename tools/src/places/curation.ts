@@ -1427,6 +1427,35 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     },
     note: '*Neocastri* (AAS 103 (2011) 738): Nicastro, now Lamezia Terme, where Benedict XVI said Mass on 9 October 2011.',
   },
+  // ——— Task 2 review round (the coordinator's rulings) ———
+  {
+    id: 'riese-pio-x', wikidata: 'Q46787', label: 'Riese Pio X', country: 'IT',
+    forms: {
+      'Riesii, in Italia': 'AAS 78 (1986) 247: Riesii, in Italia, occasione commemorationis S. Pii X',
+    },
+    note: 'The visit of 15 June 1985 to Riese Pio X (Treviso), the birthplace of St Pius X: not the Sicilian Riesi the evidence bar gave (Q477653), whose Latin name the form also matches.',
+  },
+  {
+    id: 'panama-city', wikidata: 'Q3306', label: 'Panama City', country: 'PA',
+    forms: {
+      Panama: 'AAS 111 (2019) 172: Summus Pontifex convenit Episcopos Americae Mediae in sacra aede Sancti Francisci Assisiensis in urbe Panama',
+    },
+    note: 'The coordinator\'s ruling (Task 2 review): a line that names a city (*in urbe Panama*) gives the city, not the country (Q804) the bare form matched. *Panamae* (AAS 75-I (1983) 724) stays at country level, for the owner.',
+  },
+  {
+    id: 'pagani', wikidata: 'Q81263', label: 'Pagani', country: 'IT',
+    forms: {
+      'Luceriam Alfaternam': 'AAS 83 (1991) 652: Apud Luceriam Alfaternam, ad sepulcrum S. Alfonsi M. de’ Liguori',
+    },
+    note: 'The coordinator\'s ruling (Task 2 review): *ad sepulcrum S. Alfonsi* is the tomb of St Alphonsus Liguori, at Pagani (Salerno), near Nocera (*Nuceria Alfaterna*). The index misprints *Nuceriam* as *Luceriam*.',
+  },
+  {
+    id: 'civita-castellana', wikidata: 'Q160954', label: 'Civita Castellana', country: 'IT',
+    forms: {
+      'Faleriis in Italia': 'AAS 80 (1988) 1527: Faleriis in Italia ad opifices',
+    },
+    note: 'Falerii, Civita Castellana: vatican.va lists for 1 May 1988 "Incontro con i lavoratori nella palestra comunale di Civita Castellana" (speeches/1988/may.index.html), the line\'s *ad opifices* of that date. Not the comune of Faleria.',
+  },
   // ——— The places the overrides name ———
   {
     id: 'velletri', wikidata: 'Q189236', label: 'Velletri', country: 'IT', forms: {},
@@ -1456,7 +1485,7 @@ export const PLACE_OVERRIDES: readonly PlaceOverride[] = [
   {
     key: '2013:697', printed: 'Sumaré', place: 'rio-de-janeiro',
     quote: 'AAS 105 (2013) 697: Ad comitatum coordinationis Coetus Episcoporum Americae Latinae (C.E.L.AM) apud studiorum sedem in urbe Sumaré',
-    note: 'The Sumaré study centre of Rio de Janeiro, where Francis met the CELAM committee on 28 July 2013 (World Youth Day): the index prints *in urbe Sumaré*, which names two Brazilian cities and is not the place.',
+    note: 'The Sumaré study centre (Centro de Estudos do Sumaré) in Rio de Janeiro, where Francis met the CELAM coordinating committee on 28 July 2013, during World Youth Day. The index prints *in urbe Sumaré*, which is not the place: the evidence bar found a municipality of São Paulo state (Q942135), a São Paulo neighbourhood (Q10374776) and two settlements (Q20059480, Q32152192) of that name (data/gazetteer-review.json), none of them where the meeting was held.',
   },
   {
     key: '2022:563', printed: 'Romae', place: 'civitavecchia',

@@ -29,6 +29,8 @@ export interface GazetteerEntry {
   forms: string[];
   /** `auto`: passed the evidence bar; `reviewed`: decided by a curated row; `unresolved`: a person found no place. */
   status: 'auto' | 'reviewed' | 'unresolved';
+  /** The forms of a `reviewed` entry that the evidence bar resolved, not a curated row: each its own status `auto` (formStatus). */
+  autoForms?: string[];
   /** A place above a settlement (spec §7a: "a reading that names only a region or country gives a place at that level"): a country, or a region. */
   level?: 'country' | 'region';
   note?: string;
@@ -67,6 +69,12 @@ export function resolveForm(g: Map<string, GazetteerEntry>, printed: string): st
   const id = byForm.get(printed);
   if (id !== undefined) return g.get(id)!.status === 'unresolved' ? null : id;
   return g instanceof Gazetteer && g.ambiguous.has(printed) ? 'ambiguous' : null;
+}
+
+/** A form's own status: `auto` where the evidence bar resolved it (in an auto entry, or listed in a reviewed entry's `autoForms`), else its entry's; `null` for a form no entry lists. */
+export function formStatus(g: Map<string, GazetteerEntry>, printed: string): GazetteerEntry['status'] | null {
+  for (const e of g.values()) if (e.forms.includes(printed)) return e.autoForms?.includes(printed) ? 'auto' : e.status;
+  return null;
 }
 
 /** Whether place `a` lies within place `b`: by `within`, followed up, or, `b` being a country's entry (`level: 'country'`), by `a`'s country. */

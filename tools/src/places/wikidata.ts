@@ -1,8 +1,8 @@
 /**
  * The gazetteer builder's Wikidata client and evidence bar (places phase 1 plan, Task 2; spec §8: "the
  * Wikidata resolution tool: an evidence bar (label, country, type city or town), run offline into
- * committed files, as crmedr's build_gazetteer.py does"). NEVER imported by the harvest: only
- * tools/gazetteer.ts uses it.
+ * committed files, as crmedr's build_gazetteer.py does"). NEVER imported by the harvest: tools/gazetteer.ts
+ * runs it, and tools/test/gazetteer.test.ts tests its pure helpers (nominatives, decide), which touch no network.
  *
  * It asks the Wikidata Query Service only (SPARQL, POSTed), in a few large requests rather than one per
  * name (the search API rate-limits an anonymous client within minutes): which items bear each name as a
@@ -248,11 +248,14 @@ export type Decision =
  * instance of a human settlement or a country (or a subclass), has exactly one country (in the qualifier's
  * country, where the line prints one), and bears a Latin label or alias equal to a nominative of the form;
  * failing any Latin match, an English (or `mul`) label or alias equal to the form as printed. A place that is
- * no longer one (Candidate.former: the Roman *Pisae*, the ancient *Beneventum*) is never a candidate. Two or more
- * such candidates are `ambiguous` and never resolved (Review Focus 3).
+ * no longer one (Candidate.former: the Roman *Pisae*, the ancient *Beneventum*) is never a candidate, nor is one
+ * with two or more countries (or none): those are dropped before the tiers, so they neither pass nor make a form
+ * ambiguous. Two or more remaining candidates in one tier are `ambiguous` and never resolved (Review Focus 3).
  */
 export function decide(head: string, candidates: readonly Candidate[], country?: string): Decision {
   const noms = new Set(nominatives(head).map(fold));
+  // A candidate with two or more countries (or none) is dropped here, before the Latin and English tiers:
+  // it never passes, and never makes a form ambiguous (Jerusalem, IL/PS, is decided only by a curated row).
   const eligible = candidates.filter((c) => c.settlement && !c.former && c.countries.length === 1 && (country === undefined || c.countries[0] === country));
   const la = eligible.filter((c) => c.la.some((n) => noms.has(fold(n))));
   const en = eligible.filter((c) => c.en.some((n) => fold(n) === fold(head)));

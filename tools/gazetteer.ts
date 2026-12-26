@@ -161,6 +161,7 @@ async function main(): Promise<void> {
       e.forms = [...e.forms, form].sort();
       // The form the bar resolved, recorded on the entry it joined (a curated entry stays `reviewed`).
       e.note = `${e.note ?? ''}${e.note ? '; ' : ''}*${form}* by the evidence bar (${by === 'la' ? 'Latin' : 'English'} name)`;
+      if (e.status !== 'auto') e.autoForms = [...(e.autoForms ?? []), form].sort();
       continue;
     }
     const base = placeSlug(c.label);

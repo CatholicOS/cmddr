@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { Gazetteer, loadGazetteer, resolveForm, resolveReading, liesWithin, REVIEW_PATH, type GazetteerEntry, type ReviewItem } from '../src/places/gazetteer.js';
+import { Gazetteer, formStatus, loadGazetteer, resolveForm, resolveReading, liesWithin, REVIEW_PATH, type GazetteerEntry, type ReviewItem } from '../src/places/gazetteer.js';
 import { PLACE_OVERRIDES, PLACE_QUALIFIERS, PLACE_ROWS, overrideKeyOf } from '../src/places/curation.js';
 import { decide, nominatives, type Candidate } from '../src/places/wikidata.js';
 import { entryText, placeKey, placesForEntries, readPlaceForms, type PlaceReading } from '../src/places/read.js';
@@ -99,8 +99,16 @@ describe('a form two places share (Review Focus 3)', () => {
   it('resolves to ambiguous in the gazetteer, unless a curated row names one place', () => {
     const t = new Gazetteer([], new Set(['Santiago']));
     expect(resolveForm(t, 'Santiago')).toBe('ambiguous');
-    const curated = PLACE_ROWS.some((r) => 'Santiago' in r.forms);
-    if (!curated) expect([null, 'ambiguous']).toContain(resolveForm(g, 'Santiago'));
+    // A real shared printed form: *Laci* (AAS 78 (1986) 553) bears the Latin name of Lago, Latsch and Laeken, and no
+    // curated row names one, so it resolves to no place.
+    const laci = review.find((r) => r.form === 'Laci')!;
+    expect(laci.reason).toBe('ambiguous');
+    expect(laci.candidates.filter((c) => c.settlement && c.matched === 'la').length).toBeGreaterThan(1);
+    expect(PLACE_ROWS.some((r) => 'Laci' in r.forms)).toBe(false);
+    expect(resolveForm(g, 'Laci')).toBe('ambiguous');
+    // *Sumaré* names several Brazilian places and stays ambiguous as a form; only its one line's override gives it a place.
+    expect(resolveForm(g, 'Sumaré')).toBe('ambiguous');
+    expect(PLACE_OVERRIDES.find((o) => o.printed === 'Sumaré')?.key).toBe('2013:697');
     // *Iacobopoli* names Santiago de Chile only by its curated row, which quotes the line (AAS 80 (1988) 147).
     expect(PLACE_ROWS.find((r) => 'Iacobopoli' in r.forms)?.id).toBe('santiago-chile');
     // Every form the queue holds as ambiguous resolves to ambiguous; every other form it holds, to none.
@@ -114,6 +122,45 @@ describe('a form two places share (Review Focus 3)', () => {
     expect(nominatives('Bruxellis')).toContain('Bruxellae');
     expect(nominatives('Olisipone')).toContain('Olisipo');
     expect(nominatives('Coloniae Agrippinae')).toContain('Colonia Agrippina');
+  });
+});
+
+describe('the Task 2 review rulings', () => {
+  it('gives *Riesii, in Italia* (AAS 78 (1986) 247, 15 June 1985) Riese Pio X, not the Sicilian Riesi', () => {
+    expect(resolveForm(g, 'Riesii, in Italia')).toBe('riese-pio-x');
+    expect(g.get('riese-pio-x')!.wikidata).toBe('Q46787');
+    expect([...g.values()].some((e) => e.wikidata === 'Q477653')).toBe(false);
+  });
+
+  it('gives a line naming a city (*in urbe Panama*) the city, the bare *Panamae* the country', () => {
+    expect(resolveForm(g, 'Panama')).toBe('panama-city');
+    expect(resolveForm(g, 'Panamae')).toBe('panama');
+    expect(g.get('panama')!.level).toBe('country');
+  });
+
+  it('gives no country-level entry a form some line prints after *in urbe* (but Hong Kong, a city that is its own territory, left for the owner)', () => {
+    const cityStates = new Set(['hong-kong']);
+    for (const [id, e] of g) {
+      if (e.level !== 'country' || cityStates.has(id)) continue;
+      for (const f of e.forms) for (const x of all) {
+        if (formsOf(x).includes(f)) expect(entryText(x), `${id}: ${f}`).not.toMatch(new RegExp(`\\b[Uu]rbe\\s+(?:«\\s*)?${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'u'));
+      }
+    }
+  });
+
+  it('gives *Luceriam Alfaternam* Pagani and *Faleriis in Italia* Civita Castellana', () => {
+    expect(resolveForm(g, 'Luceriam Alfaternam')).toBe('pagani');
+    expect(resolveForm(g, 'Faleriis in Italia')).toBe('civita-castellana');
+  });
+
+  it('records a form the evidence bar resolved inside a reviewed entry as auto', () => {
+    expect(g.get('london')!.status).toBe('reviewed');
+    expect(formStatus(g, 'Londinii')).toBe('auto');
+    expect(formStatus(g, 'Vestmonasteriensi')).toBe('reviewed');
+    for (const e of g.values()) for (const f of e.autoForms ?? []) {
+      expect(e.forms, f).toContain(f);
+      expect(PLACE_ROWS.some((r) => f in r.forms), f).toBe(false);
+    }
   });
 });
 
