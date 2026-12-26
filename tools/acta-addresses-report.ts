@@ -10,7 +10,8 @@
  * - the **plain run**, as the next harvest would;
  * - the **comparison run**, as the harvest stood before the spec: the join skips the address
  *   categories (`noCreateOnly`) and the creator holds the ACTA_CREATE_AS entries
- *   (`withoutAddresses`). It must reproduce the committed Acta-born records, which §0 checks.
+ *   (`withoutAddresses`). Before the harvest that applies the spec it must reproduce the committed
+ *   Acta-born records; after it, the plain run must. §0 checks which.
  *
  * A *new* record is one the plain run creates and the comparison run does not. Every number
  * is computed; the output is sorted and carries no date of generation. It never writes data/.
@@ -19,7 +20,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { applyActa, citeRef, type ActaJoin } from './src/acta/join.js';
-import { ACTA_PINS_PATH, applyPins, indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
+import { ACTA_PINS_PATH, applyPins, indexPins, loadActaPins, pinKey, pinSuccessor, type ActaPin } from './src/acta/pins.js';
 import {
   actaTitle, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, candidateKey, IN_RUN_DATE_NOTE, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isActaShelf, isReviewFirstFlag, PONTIFICATE_BEGAN,
   type ActaCreated, type ActaCreation, type ActaFlag, type ActaHoldRow,
@@ -57,10 +58,10 @@ interface Run {
 }
 
 /** One run: the join, the pin transfer and the creator as run.ts runs them, then the final passes. */
-const run = (comparison: boolean, extra: { withoutRuleA?: boolean } = {}): Run => {
+const run = (comparison: boolean, extra: { withoutRuleA?: boolean } = {}, runPins: readonly ActaPin[] = pins): Run => {
   const docs = loadAll().filter((d) => !isActaShelf(d.source?.shelf));
   const committedId = new Map(docs.map((d) => [d, d.id]));
-  const pinIndex = indexPins(pins);
+  const pinIndex = indexPins(runPins);
   const acta = applyActa(docs, { successor: pinSuccessor(pinIndex), noCreateOnly: comparison });
   applyPins(acta.result.matches, docs, pinIndex);
   const creation = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { withoutAddresses: comparison, ...extra });
@@ -81,8 +82,13 @@ const run = (comparison: boolean, extra: { withoutRuleA?: boolean } = {}): Run =
 
 const before = run(true);
 const now = run(false);
-/** The plain run with the possible-identity rules as before the owner's rule A (spec §5.7): what the rule releases (§1.7). */
-const noRuleA = run(false, { withoutRuleA: true });
+/**
+ * The plain run with the possible-identity rules as before the owner's rule A (spec §5.7): what the rule releases (§1.7).
+ * It reads the pins of the comparison run's records only: once the harvest has pinned the new records, their pins would
+ * keep them against the older rules, and the measure would change with the harvest. Before that harvest these are all the pins.
+ */
+const comparisonPinned = new Set(before.creation.created.map((c) => `${c.record.id}|${pinKey(c.record.acta!)}`));
+const noRuleA = run(false, { withoutRuleA: true }, pins.filter((p) => comparisonPinned.has(`${p.id}|${pinKey(p.acta)}`)));
 const committedBorn = loadAll().filter((d) => isActaShelf(d.source?.shelf));
 
 const md = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' / ');
@@ -149,16 +155,18 @@ const nowCreatedKeys = new Set(now.creation.created.map((c) => runKey(c.entry)))
 const lostCreated = before.creation.created.filter((c) => !nowCreatedKeys.has(runKey(c.entry))).sort((a, b) => refOrder(a.entry, b.entry));
 const freshNotAddress = fresh.filter((c) => !isAddressEntry(c.entry));
 
-// §0 -- the reproduction check: the comparison run's records against the committed Acta-born ones.
+// §0 -- the reproduction check: the committed Acta-born records against the runs' created ones.
+// Before the harvest that applies the spec, the comparison run reproduces them; after it, the plain
+// run does (as tools/aas-ungated-report.ts, the report reads the same in both states but for §0).
 const beforeIds = before.creation.created.map((c) => c.record.id).sort();
+const nowIds = now.creation.created.map((c) => c.record.id).sort();
 const bornIds = committedBorn.map((d) => d.id).sort();
-const bornSet = new Set(bornIds);
-const beforeSet = new Set(beforeIds);
-const onlyBefore = beforeIds.filter((id) => !bornSet.has(id));
-const onlyBorn = bornIds.filter((id) => !beforeSet.has(id));
-const reproduced = onlyBefore.length === 0 && onlyBorn.length === 0 && beforeIds.length === bornIds.length;
-if (!reproduced) {
-  throw new Error(`the comparison run does not reproduce the committed Acta-born records: ${beforeIds.length} created against ${bornIds.length} committed; only in the run: ${onlyBefore.slice(0, 10).join(', ') || 'none'}; only in data/: ${onlyBorn.slice(0, 10).join(', ') || 'none'}`);
+const sameIds = (xs: string[], ys: string[]) => xs.length === ys.length && xs.every((x, i) => x === ys[i]);
+const reproducedBy: 'comparison' | 'plain' | null = sameIds(bornIds, beforeIds) ? 'comparison' : sameIds(bornIds, nowIds) ? 'plain' : null;
+if (reproducedBy === null) {
+  const bornSet = new Set(bornIds);
+  const diff = (ids: string[]) => { const s = new Set(ids); return `${ids.filter((id) => !bornSet.has(id)).slice(0, 10).join(', ') || 'none'} only in the run, ${bornIds.filter((id) => !s.has(id)).slice(0, 10).join(', ') || 'none'} only in data/`; };
+  throw new Error(`neither run reproduces the committed Acta-born records (${bornIds.length} committed): the comparison run creates ${beforeIds.length} (${diff(beforeIds)}); the plain run creates ${nowIds.length} (${diff(nowIds)})`);
 }
 
 const nowFlagKeys = (fs: ActaFlag[]) => new Set(fs.map((f) => `${runKey(f.entry)}|${f.reason}`));
@@ -213,15 +221,17 @@ const inRunKind = (h: ActaHoldRow): 'address' | 'other-held' | 'pinned' =>
 
 p('# The *Acta*\'s homilies, sermons and allocutions, measured before they are applied');
 p();
-p(`Generated by \`tools/acta-addresses-report.ts\` from the index fixtures, the pins (\`${ACTA_PINS_PATH}\`) and the shelf records of the committed \`data/documents/\` (the *Acta*-born records set aside: the harvest builds them afresh). It measures what creating the index's ${ADDRESS_LIST.map((c) => `*${c}*`).join(', ')}, and the ${Object.keys(ACTA_CREATE_AS).length} *Hortationes* entries ACTA_CREATE_AS names, would do (homilies and addresses spec §5.3), for the owner's rulings of §5.6. Nothing here is committed to \`data/\`.`);
+p(`Generated by \`tools/acta-addresses-report.ts\` from the index fixtures, the pins (\`${ACTA_PINS_PATH}\`) and the shelf records of the committed \`data/documents/\` (the *Acta*-born records set aside: the harvest builds them afresh). It measures what creating the index's ${ADDRESS_LIST.map((c) => `*${c}*`).join(', ')}, and the ${Object.keys(ACTA_CREATE_AS).length} *Hortationes* entries ACTA_CREATE_AS names, would do (homilies and addresses spec §5.3), for the owner's rulings of §5.6. ${reproducedBy === 'comparison' ? 'Nothing here is committed to `data/`.' : 'The owner ruled (spec §5.7) and the harvest applied the rulings; the report reads the same before and after that harvest but for §0, a *new* record being defined against the comparison run, not against the pins.'}`);
 p();
 p(`The **plain run** is the next harvest: the join (which runs no class rule for ${CATS}, so their entries reach the creator unmatched unless an ACTA_MATCH_OVERRIDES row joins them), the pin transfer, the creator and the collision and ordinal passes. The **comparison run** is the harvest as it stood before the spec: the join skips ${CATS} as not harvested (\`noCreateOnly\`) and the creator holds the ACTA_CREATE_AS entries (\`withoutAddresses\`, note *${ADDRESSES_OFF_NOTE}*). A **new** record is one the plain run creates and the comparison run does not; the ids are the ones the harvest would write, after the collision and ordinal passes. ${HELD_NOT_MINTED[0]!.toUpperCase()}${HELD_NOT_MINTED.slice(1)}.`);
 p();
 
-p('## 0. The comparison run reproduces the committed data');
+p('## 0. The committed data is reproduced');
 p();
-p(`- *Acta*-born records in the committed \`data/documents/\`: ${bornIds.length}. Created by the comparison run: ${beforeIds.length}. Ids in one set and not the other: ${onlyBefore.length} of the comparison run, ${onlyBorn.length} of the committed data.`);
-p('- **Reproduced:** the comparison run\'s created ids equal the committed *Acta*-born ids, by count and by id (the generator throws where they do not).');
+p(`- *Acta*-born records in the committed \`data/documents/\`: ${bornIds.length}. Created by the comparison run: ${beforeIds.length}; by the plain run: ${nowIds.length}.`);
+p(reproducedBy === 'comparison'
+  ? '- **Reproduced by the comparison run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest stands as before the spec (the generator throws where neither run reproduces them).'
+  : '- **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned (the generator throws where neither run reproduces them).');
 p(`- Shelf records read: ${now.docs.length}. Pins: ${pins.length}.`);
 p();
 

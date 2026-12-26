@@ -678,6 +678,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-01-18",
+    "title": "Quam habuit Summus Pontifex, in festo Romanae S. Petri Cathedrae, in Magno Auditorio Pontificiae Universitatis Gregorianae, quo Beatissimus Pater se contulerat, Moderatorum, Docentium et Alumnorum e variis Nationibus plausu exceptus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-01-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 74
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/animo-nostro-1959",
     "title": "Animo Nostro. Ad Excmos Vicarios Apostolicos Vietnamensis regionis, in urbe Saigon Marialem Conventum celebraturos ad terminanda saecularia sollemnia ob apparitionem Deiparae Virginis Mariae in Lapurdensi specu indicta, itemque ad tria recolenda exacta saecula, postquam primi Vicarii Apostolici in eadem regione constituti sunt",
     "idStatus": "minted",
@@ -700,6 +721,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-01-25",
+    "title": "Ad Emos Patres Cardinales in Urbe praesentes habita, in coenobio Monachorum Benedictinorum ad S. Pauli extra Moenia, post Missarum sollemnia, quibus Beatissimus Pater in Patriarchali Basilica Ostiensi interfuerat",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-01-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 65
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/homily-1959-01-25",
+    "title": "Habita inter Missarum sollemnia in festo conversionis S. Pauli Apostoli, cum primum ad Patriarchalem Basilicam Ostiensem Summus Pontifex se contulit",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-01-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 70
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/certiores-quidem-1959",
     "title": "Certiores quidem. Ad Emum P. D. Franciscum tit. Sanctorum Ioannis et Pauli, S. R. E. Presb. Card. Spellman, Archiepiscopum Neo-Eboracensem, quem Legatum mittit Congressui Eucharistico ex Americae Centralis nationibus in urbe Guatemalensi celebrando",
     "idStatus": "minted",
@@ -719,6 +782,27 @@
       "volume": 51,
       "year": 1959,
       "page": 87
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-01-30",
+    "title": "Ad Viros e Societate Italica, quam vulgo « Unione Cristiana Imprenditori e Dirigenti » appellant, Romae coadunatos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-01-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 80
     }
   },
   {
@@ -808,6 +892,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-02-15",
+    "title": "Habita in Patriarchali Basilica Liberiana ad terminanda saecularia sollemnia ob mirabile visum B. Mariae Virg. Immaculatae in Lapurdensi specu",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-02-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 135
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/iquiquensis-aricensis-1959",
     "title": "Iquiquensis (Aricensis), con la quale viene creata la Prelatura Nullius di Arica con territorio dismembrato dalla diocesi di Iquique in Cile",
     "idStatus": "minted",
@@ -837,6 +942,27 @@
       "volume": 51,
       "year": 1959,
       "page": 680
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-02-18",
+    "title": "Quam habuit in Ecclesia S. Ludovici, Francorum Regis, cum primum eam invisit, adstantibus Emis Patribus Cardinalibus, Praelatis praeclarisque Viris e G-allica Natione",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-02-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 140
     }
   },
   {
@@ -965,6 +1091,27 @@
       "volume": 51,
       "year": 1959,
       "page": 415
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-03-01",
+    "title": "Mulieribus, quae interfuerunt Conventui IX Nationali, a coetu v. « Centro Italiano Femminile» (C.I.F.) Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-03-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 195
     }
   },
   {
@@ -1164,6 +1311,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-03-12",
+    "title": "Sacerdotibus ex Apostolica Cleri Unione, centesimo volvente anno ab ohitu S. Ioannis M. Vianney e tota Italia Romae coadunatis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-03-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 198
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-03-18",
+    "title": "Iis qui interfuerunt Internationali « Symposio » de singulorum civium in morbos cautione seu « prophylassi », Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-03-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 202
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/celsitudo-ex-humiltate-1959",
     "title": "Celsitudo ex humiltate, con la quale San Lorenzo da Brindisi viene dichiarato Dottore della Chiesa Universale",
     "idStatus": "minted",
@@ -1214,6 +1403,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/homily-1959-03-29",
+    "title": "Die Paschatis Resurrectionis D. N. I. Ch. habita, in Sollemni Missa Papali, in Patriarchali Basilica Vaticana",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-03-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 245
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/primo-exacto-1959",
     "title": "Primo exacto. Ad Emum P. D. Ioannem tit. Sanctae Priscae S. R. E. Presbyterum Cardinalem Urbani, Venetiarum Patriarcham, qui Legatus deligitur ad sollemnia in honorem S. Pii Papae X celebranda, sacris eius exuviis ad eam urbem delatis",
     "idStatus": "minted",
@@ -1233,6 +1443,48 @@
       "volume": 51,
       "year": 1959,
       "page": 348
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-04-01-1",
+    "title": "Iis qui interfuerunt Conventui II « des Ecrivains et Artistes Noirs », Romam indicto a « Société Africaine de Culture »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 259
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-04-01-2",
+    "title": "Moderatoribus ac Delegatis e Catholicarum Studiorum Universitatum Foederatione, qui Beatissimo Patri obsequii exhibendi causa Romam convenerant",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 299
     }
   },
   {
@@ -1400,6 +1652,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-04-07",
+    "title": "Ad eos qui Romae primum Ciceronianum Conventum ex omnibus Nationibus egerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 301
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/quantum-dilectionis-1959",
     "title": "Quantum dilectionis, con la quale San Gabriele dell'Addolorata viene dichiarato Patrono d'Abruzzo",
     "idStatus": "minted",
@@ -1422,6 +1695,48 @@
       "volume": 51,
       "year": 1959,
       "page": 462
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-04-11",
+    "title": "Delegatis Foederationis virorum ex omnibus Nationibus, qui tempore belli militiae vacarunt, VIII Conventum Romae celebraturis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 303
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/homily-1959-04-12",
+    "title": "Beati Caroli A Setia Et Beatae Ioachimae De Vedruna Vid. DE MAS I. Proclamatio 290 II. Homilia",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 290
     }
   },
   {
@@ -1461,6 +1776,27 @@
     },
     "incipit": "Mirabilis Tot",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-04-13",
+    "title": "Iis qui ad sollemnem Canonizationem Beati Caroli a Setia et Beatae Ioachimae de Vedruna de Mas Romam convenerant",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 304
+    }
   },
   {
     "id": "mag:ioannes-xxiii/onniatum-urbs-1959",
@@ -1532,6 +1868,27 @@
       "volume": 52,
       "year": 1960,
       "page": 757
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-04-16",
+    "title": "Habita in Patriarchali Archibasilica Lateranensi, ubi aderant Religiosi Sodales ex universo coetu Seraphicae Familiae, septingentésimo ac quinquagesimo vertente anno, ex quo franciscalis disciplinae Regulam Apostolica Sedes ratam habuit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 307
     }
   },
   {
@@ -1674,6 +2031,27 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-04-26",
+    "title": "Iis quae Romae interfuerunt Conventui, a mulieribus v. « Zelatrici delle Pontifìcie Opere Missionarie in Italia » indicto",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 349
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/renovans-faciem-1959",
     "title": "Renovans faciem, con la quale viene dichiarata Beata Elena Guerra fondatrice Istituto Santa Zita Suore Oblate dello Spirito Santo",
     "idStatus": "minted",
@@ -1696,6 +2074,48 @@
       "volume": 51,
       "year": 1959,
       "page": 337
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-04-27",
+    "title": "Christifidelibus Lucensibus, qui Romam venerunt, ut Beatificationi Venerabilis Dei Famulae Helenae G-uerra interessent",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 352
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-05-01",
+    "title": "Kalendis Maiis, in Basilica Vaticana, ad Italicorum operariorum coetum e Societatibus, quae vulgo « Associazioni Cristiane dei Lavoratori Italiam » (A.C.L.I.) appellantur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 355
     }
   },
   {
@@ -1774,6 +2194,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-05-04-1",
+    "title": "Iis qui interfuerunt Conventui III Nationali de catholicorum scriptis, cotidie vel in dies certos vulgatis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 359
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-05-04-2",
+    "title": "Christifidelibus e Canadensi regione, qui peregrinationem susceperunt, ut Romae sacris sollemnibus interessent, quibus Ven. Dei Famula Maria Margarita Dufrost de Lajemmerais, vidua d'Youville, Beata est renuntiata",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 363
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/nagasakiensis-qui-cotidie-1959",
     "title": "Nagasakiensis (Qui cotidie), che eleva al rango di arcidiocesi metropolitana, la diocesi di Nagasaki in Giappone",
     "idStatus": "minted",
@@ -1806,6 +2268,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-05-06",
+    "title": "Ad Excellentissimum Virum Ioannem Gronchi, Reipublicae Italicae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 364
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-05-11",
+    "title": "Ad christifideles in foro Sancti Petri coadunatos, quo urnae sollemniter delatae sunt, in quibus S. Pii Papae X et S. Ioannis Bosco sacrae asservantur exuviae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 367
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/si-ingratae-mentis-1959",
     "title": "Si ingratae mentis. Ad Emum P. D. Antonium tit. S. Laurentii in Panisperna S. R. E. Card. Caggiano, Rosariensem Episcopum, et ad ceteros Argentinae Sacrorum Antistites, saeculo exeunte ab initis inter Petri Sedem et Argentinam gentem publicae amicitiae rationibus; quinto simul ac vicesimo vertente anno ab archidioecesibus compluribus in ea Natione constitutis",
     "idStatus": "minted",
@@ -1825,6 +2329,27 @@
       "volume": 51,
       "year": 1959,
       "page": 417
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-05-14",
+    "title": "Ad Excellentissimum Virum Soekarno, Reipublicae Indonesianae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 372
     }
   },
   {
@@ -1853,6 +2378,48 @@
       "volume": 51,
       "year": 1959,
       "page": 401
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-05-17",
+    "title": "Ad Emos Patres, Excmos Praesules et christifideles, qui die Dominica Pentecostes in Basilica Vaticana interfuerunt sollemnibus Vesperis a Beatissimo Patre celebratis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 419
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-05-18",
+    "title": "Ad Excellentissimos Viros Marinum Benedictum Belluzzi et Augustinum Biordi, Supremos Marinianae Reipublicae Moderatores",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 423
     }
   },
   {
@@ -1906,6 +2473,27 @@
       "volume": 51,
       "year": 1959,
       "page": 695
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-05-22",
+    "title": "Ad Serenissimos Principes Paulum et Fridericam, Augustos Graecorum Regem ac Reginam • • •",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 424
     }
   },
   {
@@ -2077,6 +2665,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-05-26",
+    "title": "Ad Canonicos Regulares S. Augustini, e quattuor Congregationibus, quibus Ordo constat, feliciter mox inita foederatione",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 426
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/delhiensis-et-simlensis-simlensis-1959",
     "title": "Delhiensis et Simlensis (Simlensis), con la quale viene eretta la diocesi di Simla, in India, ricavandone il territorio dall'Arcidiocesi di Delhi",
     "idStatus": "minted",
@@ -2240,6 +2849,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-06-12-1",
+    "title": "Ad Excellentissimum Virum Celai Bayar, Turcarum Reipublicae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 427
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-06-12-2",
+    "title": "Sacerdotibus olim militibus Italicis addictis, qui Conventui Romae habito interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 470
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/abeunte-tibi-1959",
     "title": "Abeunte tibi. Ad Emum P. D. Aloisium S. E. E. Card. Stepinac, Archiepiscopum Zagrabiensem, quintum et vicesimum annum a suscepto episcopatu implentem",
     "idStatus": "minted",
@@ -2259,6 +2910,27 @@
       "volume": 51,
       "year": 1959,
       "page": 468
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-06-18",
+    "title": "Celsitudini Serenissimae Rainerio III, Principi Portus Herculis Monoeci, atque Celsitudini Serenissimae Gratiae, eiusdem Principis Coniugi",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-06-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 473
     }
   },
   {
@@ -2416,6 +3088,27 @@
       "volume": 51,
       "year": 1959,
       "page": 535
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-06-28",
+    "title": "A Beatissimo Patre habita, in Basilica Vaticana, iis qui interfuerunt primis Vesperis de festo SS. Apostolorum Petri et Pauli, sollemniter ab Eo peractis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-06-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 476
     }
   },
   {
@@ -2666,6 +3359,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-07-21",
+    "title": "Ad Excellentissimum Virum Nobusuke Kishi, supremi Consilii publicae rei administrandae in Japonia Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-07-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 584
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/rosas-caelitus-1959",
     "title": "Rosas Caelitus, con la quale il Santuario di Santa Teresa del Bambin Gesù ad Anzio, nella diocesi di Albano, viene elevato al rango di Basilica Minore",
     "idStatus": "minted",
@@ -2688,6 +3402,48 @@
       "volume": 51,
       "year": 1959,
       "page": 901
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-07-27",
+    "title": "Ad Excellentissimum Virum Carolum de Gaulle, Reipublicae Gallicae et Communitatis Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-07-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 474
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-07-29",
+    "title": "Iis qui interfuerunt Congressui ex omnibus nationibus Romae habito, de auxilio ferendo oculorum lumine privatis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-07-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 586
     }
   },
   {
@@ -2859,6 +3615,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-09-06",
+    "title": "Iis qui interfuerunt Conventui VI Nationali ab Italica Sodalitate Catholicorum elementarii ludi Magistrorum Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-09-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 703
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/respice-stellam-1959",
     "title": "« Respice Stellam », con la quale la B. M.V. di Guadalupe viene dichiarata patrona della diocesi di Basse-Terre e Pointe-à-Pitre in Francia a titolare della Basilica istituita nella medesima diocesi",
     "idStatus": "minted",
@@ -2881,6 +3658,27 @@
       "volume": 52,
       "year": 1960,
       "page": 78
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-09-25",
+    "title": "In Anselmiano Coenobio habita, in monte Aventino, adstantibus Abbate Primate ceterisque Abbatibus, Moderatoribus ac sodalibus quam plurimis Benedictini Ordinis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-09-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 706
     }
   },
   {
@@ -2913,6 +3711,69 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-10-01",
+    "title": "Iis qui ex variis Nationibus interfuerunt alteri Conventui a Sodalitate vulgo « Apostolat des Aveugles » Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-10-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 764
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-10-11-1",
+    "title": "Plusquam quingentis Missionalibus habita, in Vaticana Basilica, Christi cruci fixi imagine iisdem a Beatissimo Patre tradita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-10-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 766
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-10-11-2",
+    "title": "In Pontificio Collegio Foederatarum Americae septemtrionalis Civitatum in Urbe habita, centum impleto annorum spatio, ex quo sacrum idem Ephebeum conditum est",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-10-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 770
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/nell-udienza-1959",
     "title": "Nell'Udienza. Ad Emum P. D. Iosephum S. R. E. Cardinalem Pizzardo, Episcopum Albanensem, S. Congregationis de Seminariis et Studiorum Universitatibus Praefectum",
     "idStatus": "minted",
@@ -2932,6 +3793,48 @@
       "volume": 51,
       "year": 1959,
       "page": 809
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-10-13",
+    "title": "Teutonici Collegii S. Mariae de Anima iis qui nunc sunt vel qui fuerunt olim alumni, saecularia eiusdem Collegii agentibus sollemnia",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-10-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 775
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-10-14",
+    "title": "Ad virorum coetum, qui operam dabit ut clarissimo Servo Dei Nicolao Stenone, Episcopo, honores tribuantur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-10-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 818
     }
   },
   {
@@ -2957,6 +3860,48 @@
       "volume": 52,
       "year": 1960,
       "page": 142
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-10-17",
+    "title": "Iis qui interfuerunt Conventui alteri Italico v. «per la Civiltà del Lavoro »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-10-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 821
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-10-19",
+    "title": "Ad Praelatos Auditores ceterosque Officiales, Advocatos et Procuratores Tribunalis Sacrae Romanae Rotae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-10-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 822
     }
   },
   {
@@ -3185,6 +4130,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/homily-1959-11-04",
+    "title": "In Petriana Basilica habita a Summo Pontifice, in anniversario Coronationis suae, adstantibus Emis Patrihus S. R. E. Cardinalibus multisque sacris Praesulibus, Praelatis, Excellentissimis Viris et christifidelibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-11-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 814
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/cum-parvulum-1959",
     "title": "De Congo Belgico Et Ruanda Urundi. Cum parvulum. In Congo Belgico et Ruanda Urundi Ecclesiastica Hierarchia constituitur",
     "idStatus": "minted",
@@ -3207,6 +4173,27 @@
       "volume": 52,
       "year": 1960,
       "page": 372
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-11-10",
+    "title": "Delectis viris, qui interfuerunt Conventui Consilii v. «Food and agriculture Organization » (F.A.O.) opera Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-11-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 865
     }
   },
   {
@@ -3309,6 +4296,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-11-18",
+    "title": "Iis qui, ex utroque clero, Censorum librorum coetui interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-11-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 867
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/eo-accolto-1959",
     "title": "Eo accolto. Ad Emum P. D. Caietanum tit. S. Caeciliae S. R. E. Presb. Cardinalem Cicognani, Sacrae Rituum Congregationis Praefectum",
     "idStatus": "minted",
@@ -3350,6 +4358,27 @@
       "volume": 51,
       "year": 1959,
       "page": 810
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-11-22",
+    "title": "Quamplurimis sacrorum alumnis ex quibusdam Italicis Seminariis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-11-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 903
     }
   },
   {
@@ -3548,6 +4577,48 @@
       "volume": 52,
       "year": 1960,
       "page": 381
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-12-06",
+    "title": "Ad Excellentissimum Virum Dwight D. Eisenhower, Foederatarum Americae Septemtrionalis Civitatum Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-12-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 908
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1959-12-08",
+    "title": "Iis qui interfuerunt Conventui X Romae habito ab Italica Catholicorum iuris peritorum Sodalitate",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-12-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 45
     }
   },
   {
@@ -3761,6 +4832,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-10",
+    "title": "Sodalibus Actionis Catholicae e Romana dioecesi",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 83
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/aligera-cymba-1960",
     "title": "Aligera cymba, con la quale «Nossa Senhora do Ar» viene eletta patrona dell'Aeronautica della Lusitania",
     "idStatus": "minted",
@@ -3855,6 +4947,300 @@
       "volume": 52,
       "year": 1960,
       "page": 752
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-22",
+    "title": "Ad Excellentissimum Virum Conradum Adenauer, Supremi Consilii publicae rei administrandae Praesidem in Foederatis Germaniae Occidentalis Civitatibus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 90
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-24-1",
+    "title": "Habita in Romanae Synodi inauguratione",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 180
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-24-2",
+    "title": "Italicus Pontificiae Allocutionis textus, in Synodi inauguratione",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 191
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-25-1",
+    "title": "In prima Synodi sessione habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 201
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-25-2",
+    "title": "Italicus Pontificiae Allocutionis textus, in prima Synodi sessione",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 212
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-26-1",
+    "title": "In secunda Synodi sessione habita. &",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 221
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-26-2",
+    "title": "Italicus Pontificiae Allocutionis textus, in secunda Synodi sessione",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 231
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-27-1",
+    "title": "In tertia Synodi sessione habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 240
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-27-2",
+    "title": "Italicus Pontificiae Allocutionis textus, in tertia Synodi sessione",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 252
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-28-1",
+    "title": "Ad sacrorum alumnos e Romana dioecesi vel Romae studiorum causa commorantes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 262
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-28-2",
+    "title": "Italicus Allocutionis textus ad sacrorum alumnos habitae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 271
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-29",
+    "title": "Ad sacras virgines in Urbe suam Ecclesiae adiutricem operam navantes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 278
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-31-1",
+    "title": "Ad Romanam terminandam synodum habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 285
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-01-31-2",
+    "title": "Italicus Pontificiae Allocutionis textus, ad Romanam terminandam Synodum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-01-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 297
     }
   },
   {
@@ -3983,6 +5369,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-02-17-1",
+    "title": "Habita in Petriana Basilica, in sollemnibus exequiis pro anima Aloisii S. R. E. Cardinalis Stepinac, Archiepiscopi Zagrabiensis, antequam Summus Pontifex super tumulum Absolutionem faceret",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-02-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 91
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-02-17-2",
+    "title": "Habita, adstantibus Emis Patribus Cardinalibxis multisque Praelatis et Athenaeorum Moderatoribus, quinquaginta expletis annis ex quo Pontificium Institutum Biblicum eius Decessor S. Pius X in Urbe erexit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-02-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 152
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/cum-tria-saecula-1960",
     "title": "Cum tria saecula. Ad Revmum P. Villelmum Slattery, Moderatorem Generalem Congregationis Missionis, tertio exeunte saeculo a pio obitu S. Vincentii a Paulo et S. Ludovicae de Manilae",
     "idStatus": "minted",
@@ -4002,6 +5430,27 @@
       "volume": 52,
       "year": 1960,
       "page": 147
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-02-22",
+    "title": "Ad Excellentissimum Virum Emmanuelem Prado, Peruvianae Reipublicae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-02-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 95
     }
   },
   {
@@ -4396,6 +5845,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-03-22",
+    "title": "Iis qui interfuerunt coetibus a sodalitate v. « Comité International de la Neutralité de la Médecine » Romae habitis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-03-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 343
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-03-25",
+    "title": "Ad Moderatores et Moderatrices Religiosorum Ordinum Institutorumque, de solvendis in America Latina difficultatibus, ad rem religiosam quod attinet",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-03-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 344
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/quandoquidem-1960-03-26",
     "title": "Nictheroyensis Et Aliarum (Neo-Iguassuensis - Neo-Friburgensis). Quandoquidem. Quibusdam e Nictheroyensi aliisque dioecesibus detractis territoriis, dioeceses conduntur « Neo-Iguassuensis » et « Neo-Friburgensis », atque nova Provincia ecclesiastica constituitur, « Nictheroyensis » appellanda",
     "idStatus": "minted",
@@ -4418,6 +5909,27 @@
       "volume": 52,
       "year": 1960,
       "page": 876
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-04-02",
+    "title": "Iis qui interfuerunt Conventui Neapoli habito a Societate v. « Association Internationale de la Presse Sportive »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-04-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 349
     }
   },
   {
@@ -4544,6 +6056,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/homily-1960-04-10",
+    "title": "In Patriarchali Basilica Ostiensi habita, die Dominica in Palmis, ad E mos Patres S. R. E. Cardinales, Sacros Praesules, ceterumque Clerum et christifideles adstantes",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-04-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 339
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-04-11",
+    "title": "Ad Excmum Virum Nureddin Vergin, primum extra ordinem liberis cum mandatis Reipublicae Turcarum Oratorem, Summo Pontifici Litteras crediti sibi muneris testes porrigentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-04-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 351
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/cum-venerabilis-1960-04-12",
     "title": "Culmensis. Cum venerabilis. Templum SSmae Trinitatis in urbe Culmsa collegiatum efficitur",
     "idStatus": "minted",
@@ -4566,6 +6120,27 @@
       "volume": 52,
       "year": 1960,
       "page": 879
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-04-12",
+    "title": "Iis qui interfuerunt Consessui decimo a Consilio v. « Comité de Santé Publique de l'Union Européenne Occidentale » Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-04-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 352
     }
   },
   {
@@ -4698,6 +6273,48 @@
       "volume": 52,
       "year": 1960,
       "page": 759
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-04-23",
+    "title": "Iis quae interfuerunt Conventui a Catholicarum Adulescentularum Foederatione ex omnibus nationibus Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-04-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 390
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-04-24",
+    "title": "Iis qui interfuerunt Conventui primo de puerorum et adulescentium tutela, ex omnibus nationibus Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-04-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 394
     }
   },
   {
@@ -4901,6 +6518,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-05-03",
+    "title": "Iis qui interfuerunt Coetui Internationali Romae habito, in sede Instituti v. « Food and Agriculture Organization » (F. A. O.), de auxiliis ferendis ad famem e variis orbis terrae plagis depellendam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-05-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 463
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/eo-intendentes-1960",
     "title": "Eo intendentes",
     "idStatus": "minted",
@@ -4992,6 +6630,27 @@
       "volume": 54,
       "year": 1962,
       "page": 85
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-05-08",
+    "title": "In Basilica Vaticana habita, ritu peracto quo Summus Pontifex quattuordecim Sacris Praesulibus, e variis terrarum orbis regionibus, episcopale munus tradidit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-05-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 466
     }
   },
   {
@@ -5145,6 +6804,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/homily-1960-05-26",
+    "title": "In Patriarchali Archibasilica Lateranensi habita, in festo Ascensionis Domini, cum B. Gregorius Barbadicus, Episcopus et S. R. E. Cardinalis, Sanctorum adscriptus esset catalogo",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-05-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 453
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/terrenas-hominum-1960",
     "title": "Terrenas hominum. Cultus Sancti Gregorii BarTbadici, Confessoris Pontificis, universae Ecclesiae praecipitur",
     "idStatus": "minted",
@@ -5211,6 +6891,27 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-06-05",
+    "title": "Habita in Petriana Basilica, die dominica Pentecostes, post sollemnes Vesperas, adstantibus Emis Patribus Cardinalibus, Romanae Curiae Praelatis permultisque christifidelibus: de Oecumenico celebrando Concilio",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-06-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 517
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/superno-dei-1960",
     "title": "Lettera Apostolica «Motu Proprio» Superno Dei che istituisce le Commissioni preparatorie del Concilio Vaticano II",
     "idStatus": "minted",
@@ -5229,6 +6930,27 @@
     },
     "incipit": "Superno Dei",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-06-12",
+    "title": "Christifidelibus, qui e variis Hispaniae dioecesibus Romam convenerant, ut sollemni canonizationi Beati Ioannis de Ribera, Archiepiscopi Valentini, interessent",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 527
+    }
   },
   {
     "id": "mag:ioannes-xxiii/sacratissimo-verba-1960",
@@ -5272,6 +6994,48 @@
       "volume": 52,
       "year": 1960,
       "page": 561
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-06-18",
+    "title": "Ad Excellentissimum Virum Arturum Frondizi, Reipublicae Argentinae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-06-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 529
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-06-20",
+    "title": "Iis qui interfuerunt Conventui quinto a Sodalitate v. « Association Internationale des Educateurs des jeunes inadaptés » Romae habito . . . _",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-06-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 530
     }
   },
   {
@@ -5388,6 +7152,27 @@
       "volume": 52,
       "year": 1960,
       "page": 763
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-06-28",
+    "title": "In Basilica Vaticana habita, post primas Vesperas festi SS. Apostolorum Petri et Pauli, cum publice lecta esset Constitutio Apostolica, qua prima Romana Synodus promulgata est, cumque Emus Dnus Cardinalis Clemens Micara, Vicaria potestate Urbis Antistes, Cleri ac populi Romani nomine, Beatissimo Patri grates iterasset",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-06-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 563
     }
   },
   {
@@ -5740,6 +7525,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-07-27",
+    "title": "Delectis viris e multis Nationibus, qui Romam venerunt, ut Coetui quinto, quem « Caritas Internationalis » coegit, interessent",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-07-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 767
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/qui-aeque-1960",
     "title": "Ss. Assumptionis - Ss. Conceptionis In Paraguay (Caacupensis). Qui aeque. Detractis quibusdam territoriis ab Ecclesiis Ssmae Assumptionis et Ssmae Conceptionis in Paraguay, Praelatura « nullius » conditur, cuius nomen « Caacupensis » erit",
     "idStatus": "minted",
@@ -5857,6 +7663,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-08-24",
+    "title": "In Petriano foro habita ad athletas ex omnibus Nationibus, qui Romam convenerunt ut Ludos participarent Olympios",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-08-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 817
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-08-29",
+    "title": "Delectis Viris multarum Nationum e Consilio Olympiis certaminibus apparandis praeposito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-08-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 819
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/con-grande-1960",
     "title": "Con grande. Ad Emum P. D. Eliam tit. S. Marci S. R. E. Presbyterum Cardinalem dalla Costa, Archiepiscopum Florentinum, ob sacram peragendam in ea urbe Missionem",
     "idStatus": "minted",
@@ -5929,6 +7777,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-09-16",
+    "title": "Iis qui interfuerunt Conventui V ex omni natione, a Pontificia Academia Thomasiana Romae coacto",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-09-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 821
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/sollemnia-1960",
     "title": "Sollemnia. Ad Excmum P. D. Ioannem Carolum McQuaid, Archiepiscopum Dublinensem, primo expleto saeculo, ex quo Seminarium princeps Dublinensis archidioecesis conditum est",
     "idStatus": "minted",
@@ -5948,6 +7817,27 @@
       "volume": 52,
       "year": 1960,
       "page": 890
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-09-24",
+    "title": "Iis qui interfuerunt tertiae Congressioni ab Europae cardiologis Romae habitae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-09-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 824
     }
   },
   {
@@ -6023,6 +7913,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-10-01",
+    "title": "Ad Augustos Principes Bhumibol Adulyadej et Sirikit, Thailandiae Regem ac Reginam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-10-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 827
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/pietatis-marialis-1960",
     "title": "Pietatis marialis, con la quale viene conferito il titolo di Basilica Minore alla Chiesa Santa Maria del Carmine di Padova",
     "idStatus": "minted",
@@ -6070,6 +7981,69 @@
       "volume": 53,
       "year": 1961,
       "page": 263
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-10-08",
+    "title": "Celsitudini Serenissimae Francisco Iosepho II, Lichtenstonii Principi, et Celsitudini Serenissimae huius Principis Coniugi",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-10-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 828
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-10-20-1",
+    "title": "Ad alumnos Collegii S. Bedae in Urbe, qui Summum Pontificem laeti receperunt, nova prope Ostiensem Basilicam domo exstructa",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-10-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 893
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-10-20-2",
+    "title": "Ad Patres ac sacrarum disciplinarum ex universis nationibus alumnos Ordinis Cistercensium Strictions Observantiae, cum novam eiusdem Ordinis domum principem in Urbe ad Aquas Salvias Beatissimus Pater invisit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-10-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 896
     }
   },
   {
@@ -6220,6 +8194,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-10-25",
+    "title": "Ad Praelatos Auditores, Officiales et Advocatos Tribunalis Sacrae Romanae Rotae: de coniugii ac christianae familiae sanctimonia",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-10-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 898
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-10-28",
+    "title": "In Basilica Vaticana habita, in festo SS. Apostolorum Simonis et Iudae, postquam Summus Pontifex octo Sacris Praesulibus episcopale munus tradidit, altero exeunte anno ex quo ad Petri Cathedram evectus est",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-10-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 954
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/l-heureuse-nouvelle-1960",
     "title": "L'heureuse nouvelle. Ad Excmum P. D. Michaelem Bernard, Archiepiscopum Brazzapolitanum, ob sacra sollemnia indicta, cum Congensis Respublica sui iuris esse coepit",
     "idStatus": "minted",
@@ -6239,6 +8255,48 @@
       "volume": 52,
       "year": 1960,
       "page": 950
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-11-13",
+    "title": "In Petriana Basilica habita, post Sacram sollemnem Liturgiam, Byzantino-slavico ritu peractam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-11-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 958
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-11-15",
+    "title": "Ad Superiores Provinciales e religiosorum virorum Familiis, qui Romam convenerunt, ut Conventui interessent",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-11-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 964
     }
   },
   {
@@ -6339,6 +8397,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-11-24",
+    "title": "Ad Romanum utriusque ordinis Clerum, postquam primae Romanae Synodi leges vim obligandi habere inceperunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-11-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 967
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/papal-bull-1960-11-24",
     "title": "Saigonensis - Kontumensis (Mythoënsis-Dalatensis). Quod venerabiles. - Diviso territorio archidioecesim Saigonensis et Kontumensis, novae conduntur dioeceses « Mythoënsis » et « Dalatensis » appellandae",
     "idStatus": "provisional",
@@ -6434,6 +8513,48 @@
       "volume": 53,
       "year": 1961,
       "page": 529
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-12-03",
+    "title": "Ad Excellentissimum Virum Benedictum Nardone, Consilii Uruquarianae Orientalis Reipublicae gubernandae Praesidem 7",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-12-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 979
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1960-12-04",
+    "title": "Catholicis ex Italia diurnariis scriptoribus, qui Coetui II interfuerunt a v. « Unione Cattolica della Stampa Italiana » Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-12-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 1014
     }
   },
   {
@@ -6825,6 +8946,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-01-14",
+    "title": "Delectis e multis nationibus viris, qui interfuerunt Coetui decimo v., «.du Service Social», Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-01-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 102
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/iam-in-pontificatus-1961",
     "title": "Iam in Pontificatus, la Sacra Gerarchia istituita nel Vietnam",
     "idStatus": "minted",
@@ -6873,6 +9015,27 @@
       "volume": 53,
       "year": 1961,
       "page": 587
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-01-26",
+    "title": "Delectis viris, Romae conventum habentibus, e Coetu v. «Assembée Parlementaire Européenne » et e transmarinis nationibus Coetui v. « Communauté Economique Européenne » consociatis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-01-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 104
     }
   },
   {
@@ -7083,6 +9246,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-02-12",
+    "title": "Habita ad celebrandum tricesimum exactum annum, ex quo Radiophonica Statio Vaticana radioëlectricas undas emittere coepit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-02-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 151
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-02-13",
+    "title": "Ad Urbis curiones sacrosque temporis quadragesimalis concionatores. de sacrae orationis fontibus deque apta christifidelibus et accurata dicendi ratione",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-02-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 154
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/qui-in-via-1961",
     "title": "Qui, in via. Sanctus Patricius, Ep. et Conf., ac Sancta Anna, B. M. V. mater, caelestes Patroni aeque principales dioecesis Norvicensis constituuntur",
     "idStatus": "minted",
@@ -7124,6 +9329,27 @@
       "volume": 53,
       "year": 1961,
       "page": 217
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-02-19",
+    "title": "Sodalibus Societatis Sancti Pauli, quadragesimo exeunte anno ab eadem constituta Societate et a piissimo Andreae Caroli S. E. E. Cardinalis Ferrari obitu",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-02-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 159
     }
   },
   {
@@ -7270,6 +9496,48 @@
       "volume": 53,
       "year": 1961,
       "page": 604
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-03-17",
+    "title": "Hibernis Eomae degentibus habita, post Sacrum peractum, cum a pio S. Patricii obitu quintum et decimum impleretur saeculum . . *",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-03-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 221
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-03-18",
+    "title": "Iis qui interfuerunt coetui a Consociatione v. «International Business Machines » Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-03-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 225
     }
   },
   {
@@ -7851,6 +10119,69 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-04-11",
+    "title": "Ad Excellentissimum Virum Amyntorem Fanfani, Supremi Consilii publicae rei administrandae in Italia Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-04-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 227
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-04-16",
+    "title": "In Aede Sixtina habita, postquam Excmum P. D. Gabrielem Acacium Coussa, Sacrae Congregationis pro Ecclesia Orientali Adsessorem, Episcopum graeco ritu Summus Pontifex consecra vit ,.",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-04-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 265
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-04-21",
+    "title": "Iis qui Coetui primo interfuerunt, ex universa Italia Romae habito, de studio a Clero adhibendo in eligendis iuvandisque adulescentibus qui ad sacra ineunda munera vocantur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-04-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 308
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/al-termine-1961",
     "title": "Al termine. Ad Emum P. D. Ioannem tit. S. Priscae S. R. E. Presb. Cardinalem Urbani, Venetiarum Patriarcham, ob terminandum Coetum de christianae doctrinae institutione in eo Patriarchatu habitum",
     "idStatus": "minted",
@@ -7870,6 +10201,27 @@
       "volume": 53,
       "year": 1961,
       "page": 305
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-04-23",
+    "title": "Ad Excfños Praesules et christifideles e variis Orientis ritibus, adstantibus Moderatoribus et Officialibus S. Congregationis pro Ecclesia Orientali",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-04-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 314
     }
   },
   {
@@ -7942,6 +10294,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-05-03",
+    "title": "Delectis mulieribus, quae Conventui interfuerunt a Consociatione v. « Union Mondiale des Organisations Féminines Catholiques » Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-05-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 318
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-05-05",
+    "title": "Edimburgi Duce, comite",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-05-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 321
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/inter-frequentissima-1961",
     "title": "Urbis. Inter frequentissima. Templum S. Teresiae Virginis in titulis Presbyteralibus Cardinaliciis adnumeratur",
     "idStatus": "minted",
@@ -7986,6 +10380,27 @@
       "volume": 53,
       "year": 1961,
       "page": 705
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-05-12",
+    "title": "Sodalibus ex Actione Catholica v. « des Milieux indépendants », in Gallia, qui peregrinationis causa, Episcopis haud paucis comitantibus, Romam convenerant",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 323
     }
   },
   {
@@ -8064,6 +10479,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-05-21",
+    "title": "In Basilica Vaticana habita, die sacro Pentecostes, XIV Praesulum, e regionibus Africae, Americae et Asiae, episcopali • - consecratione a Beatissimo Patre peracta",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-05-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 358
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/apostolorum-exemplo-1961",
     "title": "Uruguaianensis (Angelopolitanae). Apostolorum exemplo. A dioeconstituitur dioecesis, «Portus Harcurtensis» nomine",
     "idStatus": "minted",
@@ -8111,6 +10547,27 @@
       "volume": 54,
       "year": 1962,
       "page": 369
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-05-23",
+    "title": "Delectis Viris e Consilio Curatorum rei municipalis urbis Lutetiae Parisiorum, qui ab eiusdem Consilii Praeside ducti Summum Pontificem viserunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-05-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 363
     }
   },
   {
@@ -8255,6 +10712,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-06-08",
+    "title": "Ad Maiestates Suas Balduinum, Belgarum Regem, eiusque coniugem Fabiolam Reginam, cum Summum Pontificem viserunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-06-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 364
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-06-12",
+    "title": "Eminentissimis Patribus, Excellentissimis Praesulibus ceterisque Membris Commissionis Centralis Concilio Oecumenico Vaticano altero parando, ad inaugurandos coetus, quibus eadem Commissio suos aggressa est labores",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 495
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/quinque-implenti-1961",
     "title": "Quinque implenti. Ad Revmum D. Anselmum Albareda, Abbatem O. S. B., Apostolicae Bibliothecae Praefectum, quinto et vicesimo exeunte anno ex quo eo munere fungi coepit.",
     "idStatus": "minted",
@@ -8318,6 +10817,27 @@
       "volume": 53,
       "year": 1961,
       "page": 606
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-06-20",
+    "title": "Ad Eminentissimos Patres Cardinales, Excellentissimus Praesules ceteraque Membra Commissionis Centralis Concilio Oecumenico Vaticano altero parando, quae coetibus interfuerunt, quibus eadem Commissio suorum initium sumpsit laborum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-06-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 499
     }
   },
   {
@@ -8501,6 +11021,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-07-06",
+    "title": "Habita, cum coetus cogeretur Commissionis de apostolatu laicorum Concilio Oecumenico Vaticano altero apparando: Beatissimus Pater christifideles hortatur ut preces effundant ad pacem inter gentes impetrandam, iustitia et caritate firmatam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-07-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 503
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/cognitum-est-1961",
     "title": "Puteolanae. Cognitum est. Puteolano Episcopo sacri Pallii usus conceditur",
     "idStatus": "minted",
@@ -8597,6 +11138,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-07-26",
+    "title": "Delectis sodalibus e Societate cui nomen « Pax Christi », qui Romam e variis nationibus peregrinati sunt, decimo volvente anno ab eadem Sodalitate constituta",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-07-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 557
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/honoris-tituli-1961",
     "title": "Honoris tituli. Titulus ac privilegia Basilicae Minoris ecclesiae B. Mariae Virg. in Caelum Assumptae in oppido Clusonio, dioecesis Bergomensis, conferuntur",
     "idStatus": "minted",
@@ -8616,6 +11178,27 @@
       "volume": 54,
       "year": 1962,
       "page": 92
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-07-29",
+    "title": "Ad Seminariorum Rectores, qui ex universa Italia coetibus interfuerunt de sacrorum alumnis ad praesentis aetatis rationem istituendis educandisque",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-07-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 559
     }
   },
   {
@@ -8726,6 +11309,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-09-06",
+    "title": "Iis qui interfuerunt Coetibus a Catholica Studiorum Universitate a Sacro Iesu Christi Corde Romae habitis, hoc proposito disserendi argumento: « La donna e la professione »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-09-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 610
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-09-08",
+    "title": "Rheumatologis, qui interfuerunt Conventui decimo e permultis Nationibus Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-09-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 613
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/message-1961-09-10",
     "title": "Radiomessaggio a tutto il mondo per la concordia tra le genti, 10 settembre 1961",
     "idStatus": "provisional",
@@ -8773,6 +11398,48 @@
       "volume": 54,
       "year": 1962,
       "page": 545
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-09-15",
+    "title": "Delectis viris qui interfuerunt Conventui Romae habito a Consilio v. « Commission Internationale de l'Etat Civil » (CIEC).",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-09-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 614
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-09-16",
+    "title": "Iis qui interfuerunt Coetibus ex universis nationibus Romae habitis, de Neurologia et de Electroencephalographia",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-09-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 615
     }
   },
   {
@@ -8839,6 +11506,27 @@
       "retrieved": "2026-09-12"
     },
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-10-06",
+    "title": "Iis qui interfuerunt Coetui a catholicis e variis nationibus habito -de cinematographica arte",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-10-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 678
+    }
   },
   {
     "id": "mag:ioannes-xxiii/semper-exspectatus-1961",
@@ -8957,6 +11645,90 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-10-20-1",
+    "title": "Ad Emum Dominum Cardinalem Sacrae Congregationis Consistorialis a Secretis et ad Excmos Praesules ceterosque ecclesiasticos viros e Supremo Consilio domo emigrantibus iuvandis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-10-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 717
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-10-20-2",
+    "title": "Viris habita qui praesunt G-allicae Sodalitati v. « Association nationale des Périodiques catholiques de province »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-10-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 719
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-10-24",
+    "title": "Ad sodales e Societate v. « Association de la Presse Etrangère en Italie »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-10-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 721
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-10-25",
+    "title": "Iis qui interfuerunt Coetui quinto Romae habito de « Apostolatu Maris »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-10-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 724
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/insignis-1961",
     "title": "Insignis. Sancta Anna, Beatae Mariae Virginis mater, eligitur praecipua apud Deum Patrona civitatis vulgo Itauna, in Divinopolitana dioecesi",
     "idStatus": "minted",
@@ -8976,6 +11748,111 @@
       "volume": 54,
       "year": 1962,
       "page": 704
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-10-28",
+    "title": "Ad sodales Pontificii disciplinis provehendis Collegii, quinto et vicesimo expleto anno ab eo constituto",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-10-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 726
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-11-03-1",
+    "title": "Ad Emorum Patrum coetum fausta omina B. P. deferentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-11-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 755
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-11-03-2",
+    "title": "Ad Legatorum coetum qui B. P. felicissima dedit omina",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-11-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 758
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-11-04-1",
+    "title": "Habita intra Missam Pontificalem « in anniversario Creationis et Coronationis Papae»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-11-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 760
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-11-04-2",
+    "title": "Ad Excmos Viros extra ordinem Legatos a variis Nationibus missos ad gratulationes et vota significanda B. P. octogesimum aetatis annum feliciter implenti",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-11-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 780
     }
   },
   {
@@ -9074,6 +11951,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-11-17",
+    "title": "Emis Patribus Cardinalibus, Excmis Episcopis ceterisque Membris Commissionis Centralis Oecumenico Vaticano II Concilio apparando: de absolutis laboribus B. P. gratulatur et pro absolvendis in posterum vota promit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-11-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 731
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/quantum-utilitatis-1961",
     "title": "Quantum utilitatis. Internuntiatura Apostolica pro Senegalensi Republica erigitur",
     "idStatus": "minted",
@@ -9137,6 +12035,27 @@
       "volume": 54,
       "year": 1962,
       "page": 426
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-11-22",
+    "title": "Iis qui interfuerunt Coetui XI a Consilio v. « Food and Agriculture Organization » (F.A.O.) Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-11-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 814
     }
   },
   {
@@ -9286,6 +12205,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-12-07",
+    "title": "Iis qui interfuerunt Coetui primo ex omnibus fere nationibus Romae habito de Radiophonia ac Televisione scholis iuvandis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-12-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 815
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/ad-dilectos-1961",
     "title": "Ad dilectos. Ad Emos Patres Cardinales atque Exemos Archiepiscopos et Episcopos Americae Latinae, quorum anxiam participat curam Beatissimus Pater ob pericula, quae fidei et christianae vitae actioni in iis regionibus impendent",
     "idStatus": "minted",
@@ -9399,6 +12339,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-12-13",
+    "title": "Ad Praelatos Auditores ceterosque Officiales, Advocatos et Procuratores Tribunalis Sacrae Romanae Rotae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-12-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 817
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/templo-principe-1961",
     "title": "Templo principe. Titulo ac privilegiis Basilicae Minoris ecclesia cathedralis Londinensis decoratur",
     "idStatus": "minted",
@@ -9418,6 +12379,27 @@
       "volume": 54,
       "year": 1962,
       "page": 772
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-12-16",
+    "title": "Iis qui e variis nationibus interfuerunt Conventui I Romae habito, de fidelibus qui hac aetate ad « perfectionis statum » vocantur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-12-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 32
     }
   },
   {
@@ -9521,6 +12503,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-12-24",
+    "title": "Ad Emorum Patrum Collegium Romanaeque Curiae Praelatos, fausta dantes omina Beatissimo Patri ob celebrandum festum Nativitatis Domini",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-12-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 37
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-12-25",
+    "title": "Nocte Nativitatis D. N. I. Ch. habita ad Coetum Legatorum Civitatum apud Sedem Apostolicam, post Sacrum iis adstantibus peractum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-12-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 41
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/humanae-salutis-1961",
     "title": "Humanae Salutis",
     "idStatus": "minted",
@@ -9575,6 +12599,27 @@
     "actKind": "liturgical",
     "medium": "radio",
     "sourceGenreLabel": "messages/urbi_et_orbi"
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1961-12-28",
+    "title": "Ad Excmos Viros Civitatum Legatos apud Apostolicam Sedem, post accepta ab eis, novo ineunte anno, felicissima omina",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-12-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 44
+    }
   },
   {
     "id": "mag:ioannes-xxiii/quintam-et-vicesimam-1961",
@@ -9835,6 +12880,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-01-23",
+    "title": "Emis Patribus Cardinalibus, Excmis Episcopis ceterisque Membris Commissionis Centralis Oecumenico Vaticano Secundo Concilio apparando habita, post tertium coetuum ordinem exactum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-01-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 97
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/munerum-officiorumque-1962",
     "title": "Munerum officiorumque. Sanctus Gabriel Archangelus omnium cum auctoritate Legatorum Reipublicae Argentinae praecipuus Patronus eligitur",
     "idStatus": "minted",
@@ -10024,6 +13090,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-02-20",
+    "title": "Cum quartae sessionis labores incohabantur Commissionis Centralis Concilio Oecumenico Vaticano secundo apparando, habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-02-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 164
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/commune-patriae-1962",
     "title": "Commune patriae. Sanctus Petrus de Alcantara regionis Extremadurae in Hispania Patronus aeque principalis, una cum Sancta Maria de Guadalupe, eligitur",
     "idStatus": "minted",
@@ -10043,6 +13130,27 @@
       "volume": 54,
       "year": 1962,
       "page": 773
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-02-22",
+    "title": "In Vaticana Basilica habita, in festo Cathedrae S. Petri Apostoli, ad Urbis curiones sacrosque temporis quadragesimalis concionatores, adstantibus etiam plurimis S. R. E. Cardinalibus, Episcopis, Romanae Curiae Praelatis, e Clero Romano sacerdotibus ac sacrorum alumnis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-02-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 167
     }
   },
   {
@@ -10125,6 +13233,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-02-27",
+    "title": "Habita post exactos labores sessionis quartae Commissionis Centralis Concilio Oecumenico Vaticano secundo apparando",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-02-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 176
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/sanctitatis-altrix-1962",
     "title": "Sanctitatis altrix. Ad Revmum Patrem Malcolmum La Velle, Congregationis Clericorum Excalceatorum SSmae Crucis et Passionis D. N. Iesu Christi Praepositum Generalem, centesimo exeunte anno ex quo S. Gabriel a Virgine Perdolente in Coelum migravit",
     "idStatus": "minted",
@@ -10166,6 +13295,27 @@
       "volume": 54,
       "year": 1962,
       "page": 707
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-03-08",
+    "title": "Membris et Consultoribus Secretariatus pro unitate Christianorum assequenda Concilio Oecumenico Vaticano secundo apparando",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-03-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 178
     }
   },
   {
@@ -10380,6 +13530,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-03-17",
+    "title": "Ad Excíñum Virum Ëamon de Valera, Hiberniae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-03-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 180
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-03-18",
+    "title": "Ad Excmum Virum Franciscum Orlich, Reipublicae Costaricensis electum Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-03-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 182
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/gratulamur-1962",
     "title": "Gratulamur. Ad Emum P. D. Petrum Tit. SSmae Trinitatis in Monte Pincio S. R. E. Presb. Cardinalem Gerlier, Archiepiscopum Lugdunensem, ob primum Missionalem ex omnibus nationibus Conventum, Lugduni celebrandum",
     "idStatus": "minted",
@@ -10534,6 +13726,48 @@
       "volume": 54,
       "year": 1962,
       "page": 846
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-04-03",
+    "title": "Habita post exactos labores sessionis quintae Commissionis Centralis Concilio Oecumenico Vaticano II apparando",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-04-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 219
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-04-04",
+    "title": "Iuris peritis qui interfuerunt Conventui Romae habito a Consilio v. « Comité Spécial pour la Paix Mondiale par le Droit »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-04-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 223
     }
   },
   {
@@ -10832,6 +14066,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-04-19",
+    "title": "Habita in Lateranensi Basilica, feria quinta Maioris Hebdomadae, episcopali peracta consecratione duodecim S. R. E. Cardinalium",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-04-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 286
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/message-1962-04-21",
     "title": "Ai fedeli di tutto il mondo nel giorno della Solennità di Pasqua",
     "idStatus": "provisional",
@@ -10883,6 +14138,27 @@
       "volume": 54,
       "year": 1962,
       "page": 282
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-04-25",
+    "title": "Ad Excellentissimum Virum Mauritium Yaméogo, Reipublicae v. «Haute-Volta» appellatae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-04-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 290
     }
   },
   {
@@ -11051,6 +14327,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-05-05",
+    "title": "Iis qui interfuerunt Conventui XLIX ab Italica Sodalitate obstetriciae artis ac gynecologiae Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 390
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/homily-1962-05-06",
+    "title": "Beati Martini de Porres, Confessoris, laici professi ex Ordine Praedicatorum 305 Canonizationis formula 306 Homilia",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 306
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/quae-verba-1962",
     "title": "Beirensis (Tetiensis). Quae verba. E dioecesi Beirensi nova fit dioecesis, « Tetiensis » cognominanda",
     "idStatus": "minted",
@@ -11101,6 +14419,111 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-05-07",
+    "title": "Peruvianis ceterisque, qui Romam venerunt, ut sollemni Canonizationi interessent Beati Martini de Porres, Confessoris",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 393
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-05-09",
+    "title": "Operariis catholicis e Sodalitate v. « Kolpingsverein », qui ad Urbem peregrinati sunt, primo saeculo volvente ab eadem constituta Sodalitate",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 394
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-05-12",
+    "title": "Habita post exactos labores Sessionis sextae Commissionis Centralis Concilio Oecumenico Vaticano secundo apparando",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 397
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-05-13",
+    "title": "Delectis sodalibus e Societate Italica v. «Unione Uomini di Azione Cattolica», in Urbem convenientibus quadragesimo expleto anno a constituta Sodalitate",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 400
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-05-18",
+    "title": "Argentariis, qui interfuerunt Coetui de re nummaria e variis nationibus Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 449
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/quemadmodum-vetus-1962",
     "title": "Quemadmodum vetus. Sancta Genovefa, Virgo, principalis caelestis Patrona Gallorum a publica tutela Militum constituitur",
     "idStatus": "minted",
@@ -11145,6 +14568,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-05-26-1",
+    "title": "Iis qui interfuerunt Conventui primo ex universi orbis regionibus Romae habito ad expendendas quaestiones, quae adulescentes spectant ad sacra suscipienda munera vocatos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 450
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-05-26-2",
+    "title": "Iis, qui e variis nationibus interfuerunt Conventui tertio v. « du tourisme social» Mediolani habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 453
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/sexaginta-annos-1962",
     "title": "Sexaginta annos. Ad Emum P. D. Benedictum S. R E. Cardinalem Aloisi Masella, Episcopum Praenestinum, Patriarchalis Basilicae Lateranensis Archipresbyterum atque S. Congregationis de disciplina Sacramentorum Praefectum, sexagesimo volvente anno ex quo sacerdotio est auctus",
     "idStatus": "minted",
@@ -11164,6 +14629,27 @@
       "volume": 54,
       "year": 1962,
       "page": 434
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-05-28",
+    "title": "Commentariorum diurnorum Moderatoribus primariisque Scriptoribus e plurimis nationibus, qui interfuerunt Conventui ab eorum Sodalitate Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 455
     }
   },
   {
@@ -11214,6 +14700,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-06-01",
+    "title": "Ad Coetum Italicum, cui nomen vulgo « Comitato Permanente degli Enti Cattolici per la Formazione Professionale»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-06-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 458
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/lumen-calabriae-1962",
     "title": "Lumen Calabriae. Sanctus Franciscus a Paula praecipuus eaelelestis Patronus universae Provinciae Ecclesiasticae Oalabrae declaratur",
     "idStatus": "minted",
@@ -11233,6 +14740,27 @@
       "volume": 55,
       "year": 1963,
       "page": 318
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-06-03",
+    "title": "In Basilica Vaticana habita, ut in quibusdam regionibus Africae pax inter cives ac concordia tandem arrideat",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-06-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 447
     }
   },
   {
@@ -11357,6 +14885,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/homily-1962-06-10",
+    "title": "Habita in Basilica Petriana, in festo Pentecostes, ad Emos Patres Cardinales, Sacros Praesules ceterumque Clerum et christifideles adstantes dum Sacrum pontificali ritu perageretur",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 437
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/amicus-sidua-1962",
     "title": "Amicus siduà. Beata Maria Virgo «a Quercu» principalis caelestis Patrona declaratur convallis «Nure» vulgo appellatae, intra fines Placentinae dioecesis",
     "idStatus": "minted",
@@ -11376,6 +14925,27 @@
       "volume": 55,
       "year": 1963,
       "page": 29
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-06-20",
+    "title": "Habita exactis laboribus Sessionis septimae Commissionis Centralis Concilio Oecumenico Vaticano secundo apparando : Summus Pontifex gaudet accuratam Concilii praeparationem ad finem esse perductam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-06-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 461
     }
   },
   {
@@ -11665,6 +15235,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-07-03",
+    "title": "Ad Excellentissimum Virum Antonium Segni, Reipublicae Italicae Praesidem •",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-07-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 520
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/ex-opportuno-1962",
     "title": "Ex opportuno. Beata Maria Virgo, Regina Mundi appellata, totius Quercopolitanae dioecesis caelestis Patrona renuntiatur",
     "idStatus": "minted",
@@ -11684,6 +15275,27 @@
       "volume": 55,
       "year": 1963,
       "page": 145
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-07-09",
+    "title": "Ad Excellentissimum Virum Adeodatum Macapagal, Reipublicae Insularum Philippinarum Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-07-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 523
     }
   },
   {
@@ -11946,6 +15558,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-08-01-1",
+    "title": "In Basilica Vaticana habita, eodem die quo, Beatissimo Patre adstante,Byzantino ritu funus celebratum est Emi Gabrielis Acacii Coussa, S. R. E. Cardinalis ac Sacrae Congregationis pro Ecclesia Orientali a secretis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-08-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 572
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-08-01-2",
+    "title": "Ad pueros et adolescentes templis addictos ac altari inservientes, e variis nationibus Romae pios coetus habentes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-08-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 573
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/supremi-muneris-1962-08-03",
     "title": "De Lourenço Marques (Inhambanianae). Supremi muneris. Detractis ab archidioecesi de Lourenço Marques quibusdam territoriis, nova dioecesis conditur « Inhambaniana » nomine",
     "idStatus": "minted",
@@ -11990,6 +15644,27 @@
       "volume": 55,
       "year": 1963,
       "page": 386
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-08-05",
+    "title": "Membris «Apostolatus maris» et «Apostolatus caeli», domo emigrantibus ac profugis, qui Romam peregrinati sunt, decimo exacto anno ab edita Constitutione Apostolica « Exsul Familia »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-08-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 576
     }
   },
   {
@@ -12095,6 +15770,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-08-10",
+    "title": "Ad sacrorum alumnos e variis Seminariis et ad tirones quorundam Religiosorum Ordinum ac Congregationum, ad Arcem Gandulfi habita, Eucharistico peracto sacrificio, cum Beatissimus Pater LViii ab inito sacerdotio diem anniversarium celebraret",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-08-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 581
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/message-1962-08-12",
     "title": "Radiomessaggio ai fedeli di tutto il mondo in occasione delle imprese di navigazione spaziale, 12 agosto 1962, Giovanni XXIII",
     "idStatus": "provisional",
@@ -12139,6 +15835,90 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-08-26-1",
+    "title": "Christifidelibus in cavaedio adstantibus Palatii Apostolici ad Arcem Gandulfi : Summus Pontifex animi pandit aegritudinem ob gentes Italicas terrae motus calamitate perculsas, laudans incepta ad auxilia ferenda",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-08-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 589
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-08-26-2",
+    "title": "Clero et christifidelibus e dioecesi suburbicaria Albanensi, ad Arcem Gandulfi habita ... ;",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-08-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 656
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-01",
+    "title": "Delectis viris ceterisque qui interfuerunt Conventui vi ex omnibus nationibus Romae habito studiis de praehistoria ac protohistoria ' provehendis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-09-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 665
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-02",
+    "title": "Iis qui ex Europae nationibus interfuerunt Coetui Romae habito a Consilio v. « di Cooperazione Culturale del Consiglio d'Europa »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-09-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 667
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/apostolic-letter-1962-09-05",
     "title": "Lettera Apostolica «Motu Proprio» Summi Pontificis electio, che contiene le norme riguardanti la Sede Apostolica vacante",
     "idStatus": "provisional",
@@ -12167,6 +15947,69 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-05",
+    "title": "Iis qui interfuerunt Conventui sexto ab addictis templis sacrisque e variis nationibus Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-09-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 669
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-08",
+    "title": "Iis qui interfuerunt Catholicorum Coetui ex omnibus nationibus Romae habito de re rustica",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-09-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 670
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-09",
+    "title": "Magistris pietatis Seminariorum, qui Coetui interfuerunt Romae habito de sacrorum alumnis ad sacram disciplinam informandis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-09-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 673
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/apostolic-letter-1962-09-11",
     "title": "Lettera Apostolica «Motu Proprio» Templorum Decus, per l'istituzione dei Canonici Onorari per le Basiliche Patriarcali",
     "idStatus": "provisional",
@@ -12191,6 +16034,90 @@
       "volume": 54,
       "year": 1962,
       "page": 753
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-22",
+    "title": "Iis qui interfuerunt Conventui VII ab Italica Sodalitate Catholicorum pueris docendis Magistrorum Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-09-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 711
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-24",
+    "title": "Iis qui interfuturi erant decimo septimo per hebdomadam Coetui ab Italica Sodalitate Sacris explanandis Litteris Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-09-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 715
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-25",
+    "title": "Ad Excellentissimum Virum Hubertum Maga, Reipublicae Dahomeyensis Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-09-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 720
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-09-29",
+    "title": "Iis qui interfuerunt Coetui e variis nationibus Romae habito a Consilio v. « Conseil International de la Musique de 1'U.N.E.S.C.O. »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-09-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 721
     }
   },
   {
@@ -12243,6 +16170,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-10-04",
+    "title": "Ad sodales Pontificii Sophorum Collegii ceterosque qui interfuerunt Senegalensis Praesidem 731 per hebdomadam Coetui, proposito argumento : « le problème du rayonnement cosmique dans l'espace interplanétaire»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-10-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 778
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/omnis-maculae-1962",
     "title": "Omnis maculae. Beata Maria Virgo Immaculata de «Lourdes» et S. Raphael Archangelus principales Patroni, atque S. Ioseph, eiusdem Deiparae Sponsus, secundarius Patronus universae dioecesis Fororaphaëllensis eliguntur",
     "idStatus": "minted",
@@ -12262,6 +16210,48 @@
       "volume": 56,
       "year": 1964,
       "page": 74
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-10-13-1",
+    "title": "Revmis Observatoribus Legatis, ad Oecumenicum Concilium missis cumenici Vaticani II Ritui interessent",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-10-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 807
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-10-13-2",
+    "title": "Ad diurnarios scriptores e variis nationibus, qui inchoandi Oecume-menici Concilii Vaticani II sollemnibus interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-10-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 816
     }
   },
   {
@@ -12403,6 +16393,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-10-28",
+    "title": "Ad Christifideles in Petriano foro die dominica adstantes, hora meridiana, post recitatas «angelicae salutationis» preces",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-10-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 859
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/ab-archangelo-1962",
     "title": "Ab Archangelo. Beata Maria Virgo «ab Angelo salutata» totius dioecesis Sanctae Mariae Angelorum praecipua Patrona eligitur",
     "idStatus": "minted",
@@ -12491,6 +16502,27 @@
       "volume": 56,
       "year": 1964,
       "page": 258
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/homily-1962-11-04",
+    "title": "In anniversario Coronationis habita, in Vaticana Basilica, infra Missam Pontificalem ritu Ambrosiano celebratam ab Emo Cardinali Archiepiscopo Mediolanensi",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-11-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 851
     }
   },
   {
@@ -12901,6 +16933,48 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-12-07",
+    "title": "Ad Patres Conciliares in Vaticana Basilica adunatos, qui primam Congregationum Generalium Concilii Oecumenici Vaticani II seriem concluserant",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 33
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-12-08",
+    "title": "Habita in Vaticana Basilica, in festo Immaculatae Conceptionis Beatae Mariae Virginis, post Missam Pontificalem ab Emo Cardinali eiusdem Basilicae Archipresbytero celebratam, cum prima Sessio Concilii Oecumenici Vaticani II finem caperet",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 35
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/religiosissimo-1962",
     "title": "Religiosissimo. Nova Statuta Ordinis Equestris Sancti Sepulchri Hierosolymitani approbantur",
     "idStatus": "minted",
@@ -12942,6 +17016,27 @@
       "volume": 55,
       "year": 1963,
       "page": 761
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/homily-1962-12-09",
+    "title": "Beatorum. Petri Iuliani Eymard, Confessoris, conditoris Congregationis Presbyterorum et Societatis Ancillarum a Sanctissimo Sacramento; Antonii Mariae Pucci, Confessoris, sacerdotis ex Ordine Servorum Beatae Mariae Virginis; Francisci Mariae a Camporubeo, Confessoris, laici professi ex Ordine Fratrum Minorum Capulatorum 5 Canonizationis formula 6 Summi Pontificis Homilia",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 7
     }
   },
   {
@@ -13055,6 +17150,27 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-12-16",
+    "title": "Ad Maiestatem Suam Mwambutsa IV, nationis v. « Burundi » Regem, qui publice Summum Pontificem invisit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 41
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/supremi-muneris-1962-12-17",
     "title": "Leonensis In Nicaragua (Esteliensis). Supremi muneris. E dioecesi Leonensi in Nicaragua detractis territoriis, nova dioecesis conditur, « Esteliensis » nomine",
     "idStatus": "minted",
@@ -13145,6 +17261,69 @@
     },
     "actKind": "liturgical",
     "sourceGenreLabel": "messages/urbi_et_orbi"
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-12-23-1",
+    "title": "Ad Emos Patres Cardinales et Romanae Curiae Praelatos, qui Beatissimo Patri per Emum Sacri Collegii Decanum fausta ominati sunt, proximo iam festo Nativitatis Iesu Christi",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 43
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-12-23-2",
+    "title": "Ad Excellentissimos Viros, qui apud Sanctam Sedem Legatorum munere funguntur, Summo Pontifici fausta ac felicia ominatos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 46
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/discourse-address-1962-12-25",
+    "title": "Die Nativitatis Domini Iesu Christi, adstantibus in foro S. Petri, post recitatas « angelicae salutationis » preces",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 48
+    }
   },
   {
     "id": "mag:ioannes-xxiii/christi-mandatum-1962",
@@ -13354,6 +17533,27 @@
       "volume": 56,
       "year": 1964,
       "page": 240
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/homily-1963-01-20",
+    "title": "Beati \"Vincentii Pallotti, Confessoris, conditoris Societatis Apostolatus Catholici 65 Canonizationis formula 66 Summi Pontificis Homilia",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-01-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 67
     }
   },
   {

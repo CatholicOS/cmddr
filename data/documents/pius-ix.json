@@ -882,7 +882,13 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Multiplices inter",
-    "sourceGenreLabel": "Allocuzione"
+    "sourceGenreLabel": "Allocuzione",
+    "acta": {
+      "series": "ASS",
+      "volume": 1,
+      "year": 1865,
+      "page": 193
+    }
   },
   {
     "id": "mag:pius-ix/meridionali-americae-1865",
@@ -1051,6 +1057,28 @@
     }
   },
   {
+    "id": "mag:pius-ix/luctuosum-et-nunquam-1866",
+    "title": "SANCTISSIMI DOMINI NOSTRI PII DIVINA PROVIDENTIA PAPAE IX, HABITA IN CONSISTORIO SECRETO DIE XXIX. OCTOBRIS MDCCCLXVI.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1866-10-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-02-1867-ocr.pdf",
+      "shelf": "ass/1867",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Luctuosum et nunquam",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 2,
+      "year": 1867,
+      "page": 268
+    }
+  },
+  {
     "id": "mag:pius-ix/faustissimo-illucescente-1867",
     "title": "Litterae in forma Brevis quibus SSmus D. N. Antistites qui Romam convenerunt ad centenaria Solemnia celebranda SS. Apo­ stolorum Petri et Pauli, inter Antistites Solio pontificio adstantes retulit.",
     "idStatus": "minted",
@@ -1093,6 +1121,28 @@
     },
     "incipit": "Singulari quidem",
     "sourceGenreLabel": "Allocuzione"
+  },
+  {
+    "id": "mag:pius-ix/universus-catholicus-1867",
+    "title": "SANCTISSIMI DOMINI NOSTRI PII DIVINA PROVIDENTIA PAPAE IX. HABITA IN CONSISTORIO SECRETO DIE XX. SEPTEMBRIS MDCCCLXVII.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1867-09-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-03-1867-ocr.pdf",
+      "shelf": "ass/1867",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Universus catholicus",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 3,
+      "year": 1867,
+      "page": 113
+    }
   },
   {
     "id": "mag:pius-ix/levate-1867",
@@ -2533,5 +2583,27 @@
       "in-forma-brevis"
     ],
     "sourceGenreLabel": "Breve"
+  },
+  {
+    "id": "mag:pius-ix/frequentia-et-conspectus-1877",
+    "title": "HABITA IN CONSISTORIO SECRETO DIE XXVIII DECEMBRIS 1877»",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1877-12-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-10-1877-1-639+supplemento-321-448-ocr.pdf",
+      "shelf": "ass/1877",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Frequentia et conspectus",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 10,
+      "year": 1877,
+      "page": 417
+    }
   }
 ]

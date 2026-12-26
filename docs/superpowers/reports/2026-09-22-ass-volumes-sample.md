@@ -69,19 +69,19 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    every header-mismatch of the sample is the OCR's reading of the right number, so the PDF page is the printed page in
    all five (spec §4's second question, answered yes *for the sample*; the series holds one genuine offset these five do
    not, ASS 7 (1872) pp. 496-547 — finding 15(d)).
-5. **64 references written, 62 by the unique rule and 2 by the opening rule, with 0 ambiguities and 0 conflicts.** Of the 99 entries,
-   90 fall in a category the registry harvests, and **64 of those 90 matched** (71.1 %): ASS 1 0, ASS 12 5, ASS 23 9,
+5. **65 references written, 62 by the unique rule and 2 by the opening rule, with 0 ambiguities and 0 conflicts.** Of the 99 entries,
+   90 fall in a category the registry harvests, and **65 of those 90 matched** (72.2 %): ASS 1 1, ASS 12 5, ASS 23 9,
    ASS 33 21, ASS 41 29 (§3). The rate climbs with the volume and with the shelf behind it, from nothing in 1865 to
    72.5 % in 1908. **The opening rule is what the ASS needed and the AAS did not.** An ASS entry carries no incipit —
    the volumes print no index, so the scanner reads the act's first eight words after the salutation (`incipit: null`,
-   `opening`), and the join matches an opening against the shelf's incipit as a prefix. 2 of the 64 matches rest on it
+   `opening`), and the join matches an opening against the shelf's incipit as a prefix. 2 of the 65 matches rest on it
    (§3.1): *Singulari curare* (41 p. 34), *In domibus* (41 p. 35). The other 62 are `unique` — one shelf record of the pope, the class and the day. No
    toponym match, no curated override, and **no ambiguity in the whole sample**: the era's shelf is thin enough that a
    pope, a class and a date name one act, where the 2003–2009 indexes produced 60 ambiguities in 1 118 entries (that era's report, §2).
    The 2 pages that two acts each share are curated in `ACTA_SHARED_PAGES` — ASS 33 p. 3 (*I luttuosi avvenimenti* and *Quas Tu*); ASS 33 p. 641 (*De ingenii* and *Le nostre ferme speranze*) —
    so both of each pair are written rather than both withheld by invariant 25.
-6. **The 25 unmatched divide three ways, and none of them is the join's doing.** 25 have **no shelf record at all on their
-   date** (§3.3's "Same date" column is empty for every one), and they are ASS 1 pp. 578, 744; ASS 12 pp. 273, 275, 481, 588, 636; ASS 23 pp. 427, 513, 522; ASS 33 pp. 212, 213, 401, 404; ASS 41 pp. 37, 65, 134, 300, 301, 580, 581, 623, 748, 757, 766
+6. **The 32 unmatched divide three ways, and none of them is the join's doing.** 32 have **no shelf record at all on their
+   date** (§3.3's "Same date" column is empty for every one), and they are ASS 1 pp. 578, 744; ASS 12 pp. 13, 273, 275, 481, 486, 588, 636; ASS 23 pp. 427, 513, 522; ASS 33 pp. 212, 213, 396, 401, 404; ASS 41 pp. 21, 31, 37, 65, 130, 134, 300, 301, 580, 581, 622, 623, 748, 757, 766
    — ASS 1's two apostolic letters of 1866, three acts of ASS 12 and three of ASS 23 the letters shelf does not hold,
    the Lourdes letter of ASS 41 p. 65, and 16 of class `BREVE`: the 2 the volumes head with the class word
    (ASS 12 p. 588; ASS 33 p. 401), the 12 phase 2c-ii-a read from the ring and the 2 curated readings of phase 2c-iii
@@ -90,7 +90,7 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    quoted here, and the shelf has never carried it. None is the `LITTERAE IN FORMA BREVIS` of ASS 23 and 33 (finding 9),
    none is held by the class rule against an encyclical (finding 7), and 0 is the Latin printing whose one candidate the
    Italian printing already claimed (finding 8). The creator makes a document of each the guards let through, and holds the rest (§4):
-   **22 documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2).
+   **23 documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2).
 7. **The two acts the class rule held are both resolved, and neither needed a match override.**
    *Catholicae Ecclesiae* of 20 November 1890, on the slave trade in Africa, is headed `LITTERAE circulares` at ASS 23
    p. 257 and shelved as an encyclical (`mag:leo-xiii/catholicae-ecclesiae-1890`). The join refused it while *letter* and
@@ -150,21 +150,21 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    and if the owner prefers that, `Reprint` needs a third `kind` (a first printing in the superseded series, cited at
    its re-issue) and the two rows re-keyed; README's phase 2b-iii-b paragraph and the 1909–1925 era report would then
    need the same correction they need today. Nothing here is load-bearing beyond those two rows.
-12. **The reverse gap is 31 documents, and it is Leo XIII's.** The shelf documents of the sample's years carrying no
-   reference at all (§5): Pius IX 2 (1865–66), Leo XIII 14 (0 in 1879, 11 in 1890–91, 3 in 1900–01), Pius X 15 (1908). Almost
+12. **The reverse gap is 30 documents, and it is Leo XIII's.** The shelf documents of the sample's years carrying no
+   reference at all (§5): Pius IX 1 (1865–66), Leo XIII 14 (0 in 1879, 11 in 1890–91, 3 in 1900–01), Pius X 15 (1908). Almost
    none of them has an ASS entry on its date — §5's last column is empty in all but a handful — so these are acts the
    five volumes do not print, not acts the scanner missed: the ASS published the Holy See's acts selectively, and a
    volume of 672–810 pages yields between 3 entries here (ASS 1, all three read by hand) and 44 (ASS 41). For the era as a whole the registry holds
-   496 shelf documents dated 1865–1908 and **297 of them now carry a reference** (§7), of which **64** are these five
+   496 shelf documents dated 1865–1908 and **300 of them now carry a reference** (§7), of which **65** are these five
    volumes' yield, phase 2c-ii-b's five of Pius X carrying the rest. That is the number 2c-ii moves, with 0 volumes left.
-13. **The allocutions are the one category the sample cannot decide, and the count that would decide it is 1.** 9 entries
-   are skipped as a category the registry does not harvest (§3.4): 8 allocutions and the chirograph of ASS 33 p. 714.
-   6 of the 8 allocutions carry no date the scanner could read (`????-??-??`): the ASS prints an allocution under its
+13. **The allocutions are the one category the sample cannot decide, and the count that would decide it is 0.** 1 entries
+   are skipped as a category the registry does not harvest (§3.4): 0 allocutions and the chirograph of ASS 33 p. 714.
+   0 of the 0 allocutions carry no date the scanner could read (`????-??-??`): the ASS prints an allocution under its
    consistorial heading with the date in the heading, not in a dateline, and the scanner reads datelines. Of the
-   3 skipped entries that are dated (two allocutions and the chirograph), **1 has a shelf record of the day on the**
+   1 skipped entries that are dated (two allocutions and the chirograph), **0 has a shelf record of the day on the**
    **addresses shelf** — *Multiplices inter*, ASS 1 p. 193,
    `mag:pius-ix/multiplices-inter-1865`. On that evidence the `harvested` flag for `ALLOCUTIO` cannot be decided here:
-   one match in 9 is no measurement. 2c-ii should read the allocution's heading for its date first, then count again
+   one match in 1 is no measurement. 2c-ii should read the allocution's heading for its date first, then count again
    over the series' 41 volumes; the consistorial allocutions of Pius IX and Leo XIII are a shelf of their own, and whether the
    registry wants them is a separate question from whether the join can find them.
 14. **9 provisional records sit in the era, and the sample cites 1 of them.** §6 lists each with what the ASS prints
@@ -469,16 +469,17 @@ reading with a narrower correction. That is a curation decision for the era that
 
 | Source | Entries | In a harvested category | Matched | unique | opening | toponym | curated | Ambiguous | Unmatched | Skipped (category not harvested) | Claimed twice | Shared pages |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ass-1 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
-| ass-12 | 12 | 10 | 5 | 5 | 0 | 0 | 0 | 0 | 5 | 2 | 0 | 0 |
+| ass-1 | 3 | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
+| ass-12 | 12 | 10 | 5 | 5 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 |
 | ass-23 | 13 | 13 | 9 | 9 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
-| ass-33 | 27 | 25 | 21 | 21 | 0 | 0 | 0 | 0 | 4 | 2 | 0 | 0 |
-| ass-41 | 44 | 40 | 29 | 27 | 2 | 0 | 0 | 0 | 11 | 4 | 0 | 0 |
+| ass-33 | 27 | 25 | 21 | 21 | 0 | 0 | 0 | 0 | 5 | 1 | 0 | 0 |
+| ass-41 | 44 | 40 | 29 | 27 | 2 | 0 | 0 | 0 | 15 | 0 | 0 | 0 |
 
 ### 3.1 Matches
 
 | Reference | Category | Date | Opening | Document | By |
 |---|---|---|---|---|---|
+| ASS 1 (1865) 193 | ALLOCUTIO | 1865-09-25 | *Multiplices inter machinationes artesque, quibus Christiani nominis hostes* | `mag:pius-ix/multiplices-inter-1865` | curated |
 | ASS 12 (1879) 3 | LITTERAE | 1879-06-01 | *Ingens Nobis attulit gaudium pastoralis sollicitudo vestra, Venerabiles* | `mag:leo-xiii/ci-siamo-grandemente-1879` | unique |
 | ASS 12 (1879) 97 | EPISTOLA ENCYCLICA | 1879-08-04 | *Aeterni Patris Unigenitus Filius, qui in terris apparuit,* | `mag:leo-xiii/aeterni-patris-1879` | unique |
 | ASS 12 (1879) 225 | LITTERAE | 1879-10-15 | *Iampridem considerando experiendoque intelleximus, teterrimum quod adversus Ecclesiam* | `mag:leo-xiii/iampridem-considerando-1879` | unique |
@@ -555,9 +556,11 @@ reading with a narrower correction. That is a curation decision for the era that
 |---|---|---|---|---|---|---|
 | ASS 1 (1865) 578 | LITTERAE APOSTOLICAE | 1866-02-12 | *Gravissimum supremi Nostri Apostolici ministerii munus omnino postulat,* | Litterae Apostolicae in forma Brevis quibus Romanae ephemeridi cui titulus La Civiltà Cattolica perennitati et perpetuitati consulitur (the editor's preface, p. 577). | — | — |
 | ASS 1 (1865) 744 | LITTERAE APOSTOLICAE | 1866-04-13 | *Quamvis Urbs Roma Beatissimos Apostolorum Principes tamquam praecipuos* | Litterae Apostolicae in forma Brevis quibus S. Catharina Senensis inter secundarios Almae Urbis coelestes Patronos recensetur (the editor's preface, p. 744). | — | — |
+| ASS 12 (1879) 13 | ALLOCUTIO | ????-??-?? | *Ingenti sane laetitia suavique animi iucunditate hodie perfundimur* | SANCTISSIMI DOMINI NOSTRI LEONIS XIII | — | — |
 | ASS 12 (1879) 273 | LITTERAE | 1879-08-28 | *Licet universum iam orbem pervaserint, non sine amplissimo* | SSMI D. N. LEONIS XIII QUOAD OPERA DOCTORIS | — | — |
 | ASS 12 (1879) 275 | LITTERAE | 1879-09-11 | *Gratulationes et officia Cleri tui, venerabilis Frater, qui* | SS. D. N. LEONIS XIII. AD EPISCOPUM VIGLEBANI | — | — |
 | ASS 12 (1879) 481 | LITTERAE | 1880-02-24 | *Libenti prorsus animo perlegimus commentarium a Te nuper* | SSmi. D. N. Leonis XIII ad Archiepiscopum Coloniensem; quibus declarat se passurum, concordiae tnaturandae gratia, ut nomina animarum pastorum Borussico Gubernio exhibeantur, ante cano­ nicam institutionem. | — | — |
+| ASS 12 (1879) 486 | ALLOCUTIO | ????-??-?? | *Pergratus Nobis perque iucundus est conspectus vester, dilecti* | Qua SSmus Pater Leo XIII respondit catholicis scientiarum cultori­ bus, magna affici laetitia de obsequio sibi ab illis praestito ; eis­ demque adpromittit Angelicum Doctorem omnium domiciliorum scientiarum, et bonarum artium patronum caelestem. | — | — |
 | ASS 12 (1879) 588 | BREVE | 1880-03-23 | *Benedicente Domino, variis iam in orbis regionibus Institutum* | quo Sodalitates ab adoratione perpetua SSmi Sacramenti eto. nuncupatae, plenaria ditantur Indulgentia, v?riis anni diebus lu- erandâ. | — | — |
 | ASS 12 (1879) 636 | BREVE | 1879-08-13 | *Ex debito Pastoralis officii humilitati Nostrae Divinitus commendati,* | Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam dividitur in duas partes, septentrionalem et meridionalem. Pars autem septentrionalis in Vicariatum distinctum erigitur et Fratribus Augustinianis Provinciae Insularum Philippinarum concreditur. | — | — |
 | ASS 23 (1890) 427 | LITTERAE APOSTOLICAE | 1890-11-12 | *Religiosus Ordo Benedicti Patris de rationibus Ecclesiae reique* | Sanctissimi D. N. Leonis XIII de regimine et disciplina Congregationis Anglo-Benedictinae novanda. | — | — |
@@ -565,15 +568,20 @@ reading with a narrower correction. That is a curation decision for the era that
 | ASS 23 (1890) 522 | MOTU PROPRIO | 1891-03-14 | *Ut mysticam Sponsam Christi, qui lux vera est,* | Sanctissimi D. N. Leonis XIII; de vaticana specula astronomica restituenda et amplificanda. | — | — |
 | ASS 33 (1900) 212 | BREVE | 1893-05-01 | *Cum, sicuti accepimus, pia Christifidelium Confraternitas sub titulo* | CONFRATERNITAS quotidianae et universalis adorationis, rite Taurini erecta, in­ dulgentiis honestatur. | — | — |
 | ASS 33 (1900) 213 | BREVE | 1894-08-21 | *Romanorum Pontificum praedecessorum Nostrorum vestigiis inhaerentes, pias fidelium* | CONFRATERNITAS eadem erigitur in primariam, aliisque dotatur indulgentiis | — | — |
+| ASS 33 (1900) 396 | ALLOCUTIO | ????-??-?? | *Prope iam exegimus piacularis anni urbana solemnia spatiumque* | SS.mi 0. N. Leonis PP. XIII | — | — |
 | ASS 33 (1900) 401 | BREVE | 1899-12-18 | *Quum, sicuti Nobis relatum est, a quodam Sacerdote* | , quo indulgentia centum dierum conceditur, quolibet die lucranda, recitan­ tibus submissam orationem pro conversione hebraeorum et turcarum. | — | — |
 | ASS 33 (1900) 404 | BREVE | 1900-03-10 | *Oblatis Nobis precibus a dilecto filio Caesare Cagliero* | Breve, quo indulgentia tercentum dierum conceditur recitantibus subiectam in calce orationem Mariae Auxiliatrici dicatam. | — | — |
+| ASS 41 (1908) 21 | ALLOCUTIO | ????-??-?? | *Relicturus Ecclesiam, quam sanguine suo acquisiverat, ac transiturus* | Quam Pius X habuit in Consistorio secreto diei 16 Dec. 1907, de mandaci ac insolenti modernistarum superbia. | — | — |
+| ASS 41 (1908) 31 | ALLOCUTIO | ????-??-?? | *Vi ringrazio, Signor Cardinale, dei sentimenti di devozione* | Pii PP. X die 18 Dec. 1907 habita ad novos Cardinales. | — | — |
 | ASS 41 (1908) 37 | BREVE | 1907-07-19 | *In hac Beati Petri Principis Apostolorum Cathedra, nullis* | Pontifex laudat Collegium Americanum Lovanii in Belgio oc­ casione quinquagesimi anni ab erectione. | — | — |
 | ASS 41 (1908) 65 | EPISTOLA | 1907-12-24 | *Solemnia sacra, quae in mensem Februarium proximum apparantur* | «Qua Pontifex mittit Legatum Apostolicum ad quinquagesima solemnia in honorem B. M. V. de Lourdes. | — | — |
+| ASS 41 (1908) 130 | ALLOCUTIO | 1908-02-13 | *Ringraziamo vivamente Lei, Signor Cardinale e con Lei* | Quam die 13 Februarii 1908 Pius X habuit ad Orientales. | — | — |
 | ASS 41 (1908) 134 | BREVE | 1907-11-27 | *Summa Deus hominum miseratione motus, mirifica subinde facit,* | Indulgentia plenaria in forma iubilaei conceditur visitantibus cryptam de " Massabielle „ civitatis Lapurdensis. | — | — |
 | ASS 41 (1908) 300 | BREVE | 1906-07-30 | *Neminem latet festum SSmi Corporis Christi Domini inter* | Indulgentia toties quoties pro visitantibus ecclesias congre­ gationis SS. Sacramenti in festo Corporis Christi. | — | — |
 | ASS 41 (1908) 301 | BREVE | 1908-02-01 | *Cum Nobis Apostolorum Principis Cathedram obtinentibus antiquius nihil* | Breve SS. D. N. Pii div. prov. PP. X quo sacerdotibus qui operam suam impendent pio Operi Propagationis Fidei facultas benedicendi Rosaria eisque adnectendi indulgen- tias a Patribus Crucigeris appellatas conceditur. | — | — |
 | ASS 41 (1908) 580 | BREVE | 1908-03-09 | *Retulit ad nos Quebecensis Archiepiscopus proximo Iunio mense,* | Indulgentia plenaria favore archidioecesis Quebecensis. | — | — |
 | ASS 41 (1908) 581 | BREVE | 1908-05-25 | *Cum sicuti ad Nos retulit hodiernus rector Diaconiae* | Indulgentia plenaria adnectitur piae exercitationi Septem Sab- batorum in honorem B. M. V. a Mercede. | — | — |
+| ASS 41 (1908) 622 | ALLOCUTIO | ????-??-?? | *L'emozione che, voi Monsignore Arcivescovo, provate con i* | A Pio X die 7 Sept. 1908 habita ad peregrinos Galliae. | — | — |
 | ASS 41 (1908) 623 | BREVE | 1908-04-14 | *Romani Pontifices qui universa in Ecclesiam sibi divinitus* | Praefectura Marochiensis erigitur in Vicariatum Apostolicum. | — | — |
 | ASS 41 (1908) 748 | BREVE | 1908-01-22 | *Christiani nominis dum nullo quidem tempore acerrimi desunt* | Breve beatificationis Ven. Servae Dei Mariae Magdalenae Postel, institutricis Sororum scholarum christianarum a Misericordia. | — | — |
 | ASS 41 (1908) 757 | BREVE | 1908-01-11 | *Inexhausta Deus charitate non desinit in Ecclesia sua* | Breve beatificationis Ven. Servae Dei Magdalenae Sophiae Barat, institutricis Societatis sororum a S. Corde Iesu. | — | — |
@@ -583,15 +591,7 @@ reading with a narrower correction. That is a curation decision for the era that
 
 | Reference | Category | Date | Opening | Shelf address on the date |
 |---|---|---|---|---|
-| ASS 1 (1865) 193 | ALLOCUTIO | 1865-09-25 | *Multiplices inter machinationes artesque, quibus Christiani nominis hostes* | `mag:pius-ix/multiplices-inter-1865` |
-| ASS 12 (1879) 13 | ALLOCUTIO | ????-??-?? | *Ingenti sane laetitia suavique animi iucunditate hodie perfundimur* | — |
-| ASS 12 (1879) 486 | ALLOCUTIO | ????-??-?? | *Pergratus Nobis perque iucundus est conspectus vester, dilecti* | — |
-| ASS 33 (1900) 396 | ALLOCUTIO | ????-??-?? | *Prope iam exegimus piacularis anni urbana solemnia spatiumque* | — |
 | ASS 33 (1900) 714 | CHIROGRAPHUM | 1901-06-11 | *Al compimento delle riforme richieste dalle presenti circostanze,* | — |
-| ASS 41 (1908) 21 | ALLOCUTIO | ????-??-?? | *Relicturus Ecclesiam, quam sanguine suo acquisiverat, ac transiturus* | — |
-| ASS 41 (1908) 31 | ALLOCUTIO | ????-??-?? | *Vi ringrazio, Signor Cardinale, dei sentimenti di devozione* | — |
-| ASS 41 (1908) 130 | ALLOCUTIO | 1908-02-13 | *Ringraziamo vivamente Lei, Signor Cardinale e con Lei* | — |
-| ASS 41 (1908) 622 | ALLOCUTIO | ????-??-?? | *L'emozione che, voi Monsignore Arcivescovo, provate con i* | — |
 
 ### 3.5 Claimed twice, and shared pages
 
@@ -604,11 +604,12 @@ reading with a narrower correction. That is a curation decision for the era that
 |---|---|---|
 | reprint | 1 | `ASS:23:206` |
 | same-incipit-elsewhere | 3 | `ASS:33:404`, `ASS:41:580`, `ASS:41:65` |
-| **total** | **4** | |
+| unresolvable-date | 6 | `ASS:12:13`, `ASS:12:486`, `ASS:33:396`, `ASS:41:21`, `ASS:41:31`, `ASS:41:622` |
+| **total** | **10** | |
 
 ### 4.2 Created (ASS-born documents)
 
-22 documents carry an ASS shelf (`source.shelf` `ass/{year}`) in these volumes, 0 of them with an incipit an `ASS_INCIPITS` row quotes (marked †; the rest are the first two words of the opening, run on past a word that cannot end a phrase, spec §4.1). Read from `data/documents/`.
+23 documents carry an ASS shelf (`source.shelf` `ass/{year}`) in these volumes, 0 of them with an incipit an `ASS_INCIPITS` row quotes (marked †; the rest are the first two words of the opening, run on past a word that cannot end a phrase, spec §4.1). Read from `data/documents/`.
 
 | Document | Incipit | Reference | Genre | Characteristics | Opening |
 |---|---|---|---|---|---|
@@ -632,10 +633,11 @@ reading with a narrower correction. That is a curation decision for the era that
 | `mag:pius-x/inexhausta-deus-1908` | Inexhausta Deus | ASS 41 (1908) 757 | apostolic-letter | in-forma-brevis | *Inexhausta Deus charitate non desinit in Ecclesia sua* |
 | `mag:pius-x/mirabilis-in-sanctis-1908` | Mirabilis in Sanctis | ASS 41 (1908) 766 | apostolic-letter | in-forma-brevis | *Mirabilis in Sanctis suis Deus, omni tempore Ecclesiae* |
 | `mag:pius-x/neminem-latet-1906` | Neminem latet | ASS 41 (1908) 300 | apostolic-letter | in-forma-brevis | *Neminem latet festum SSmi Corporis Christi Domini inter* |
+| `mag:pius-x/ringraziamo-vivamente-1908` | Ringraziamo vivamente | ASS 41 (1908) 130 | discourse-address | — | *Ringraziamo vivamente Lei, Signor Cardinale e con Lei* |
 | `mag:pius-x/romani-pontifices-1908` | Romani Pontifices | ASS 41 (1908) 623 | apostolic-letter | in-forma-brevis | *Romani Pontifices qui universa in Ecclesiam sibi divinitus* |
 | `mag:pius-x/summa-deus-1907` | Summa Deus | ASS 41 (1908) 134 | apostolic-letter | in-forma-brevis | *Summa Deus hominum miseratione motus, mirifica subinde facit,* |
 
-By genre: apostolic-letter 19, letter 3.
+By genre: apostolic-letter 19, discourse-address 1, letter 3.
 
 ### 4.3 Reclassified (`ASS_BRIEF_FORM`, `GENRE_OVERRIDES`)
 
@@ -653,12 +655,11 @@ By genre: apostolic-letter 19, letter 3.
 
 ## 5. Shelf documents of the volume years with no reference (the reverse gap)
 
-<details><summary><b>ass-1</b> — 2 documents dated 1865–1866 with no reference</summary>
+<details><summary><b>ass-1</b> — 1 documents dated 1865–1866 with no reference</summary>
 
 | Document | Date | Class | Incipit | ASS entries on this date |
 |---|---|---|---|---|
 | `mag:pius-ix/meridionali-americae-1865` | 1865-09-30 | letter | *Meridionali Americae* | — |
-| `mag:pius-ix/multiplices-inter-1865` | 1865-09-25 | discourse-address | *Multiplices inter* | ASS 1 (1865) 193 ALLOCUTIO *Multiplices inter machinationes artesque, quibus Christiani nominis hostes* |
 
 </details>
 
@@ -735,4 +736,4 @@ By genre: apostolic-letter 19, letter 3.
 
 ## 7. Corpus
 
-Documents: 9460; with an ASS reference: 467 (300 shelf records, the rest ASS-born; 64 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 297.
+Documents: 15233; with an ASS reference: 480 (303 shelf records, the rest ASS-born; 65 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 300.

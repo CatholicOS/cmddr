@@ -17,7 +17,13 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Ubi primum",
-    "sourceGenreLabel": "speeches"
+    "sourceGenreLabel": "speeches",
+    "acta": {
+      "series": "ASS",
+      "volume": 10,
+      "year": 1877,
+      "page": 577
+    }
   },
   {
     "id": "mag:leo-xiii/inscrutabili-dei-consilio-1878",
@@ -215,6 +221,28 @@
       "volume": 11,
       "year": 1878,
       "page": 420
+    }
+  },
+  {
+    "id": "mag:leo-xiii/amplissimi-ordinis-1879",
+    "title": "habita die 28 februarii 1879 ad S. E. R. Cardinales in aedibus Vaticanis.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1879-02-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-11-1878-ocr.pdf",
+      "shelf": "ass/1878",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Amplissimi Ordinis",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 11,
+      "year": 1878,
+      "page": 470
     }
   },
   {
@@ -6479,7 +6507,13 @@
       "retrieved": "2026-09-12"
     },
     "incipit": "Auspicandae celebritatis sacrae",
-    "sourceGenreLabel": "speeches"
+    "sourceGenreLabel": "speeches",
+    "acta": {
+      "series": "ASS",
+      "volume": 32,
+      "year": 1899,
+      "page": 321
+    }
   },
   {
     "id": "mag:leo-xiii/quum-sicuti-1899",

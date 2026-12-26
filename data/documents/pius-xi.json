@@ -7413,6 +7413,28 @@
     }
   },
   {
+    "id": "mag:pius-xi/iam-finis-1926",
+    "title": "Iam finis. Ad novensiles Episcopos e clero indigena Sinensi, habita inter Missarum solemnia consecrationis eorumdem in festo SS. App. Simonis et Iudae die xxviii octobris MDCCCCXXVI in Basilica Vaticana",
+    "idStatus": "minted",
+    "genre": "homily",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1926-10-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-18-1926-ocr.pdf",
+      "shelf": "aas/1926",
+      "retrieved": "2026-09-18"
+    },
+    "incipit": "Iam finis",
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 18,
+      "year": 1926,
+      "page": 432
+    }
+  },
+  {
     "id": "mag:pius-xi/nemo-ignorat-1926",
     "title": "Nemo ignorat. Ad R. D. Iulium Breton, rectorem, ad doctoresque decuriales Instituti Catholici Tolosani sacris disciplinis tradendis, quinquagesimo expleto anno a condito eodem Instituto",
     "idStatus": "minted",
@@ -11142,6 +11164,28 @@
     }
   },
   {
+    "id": "mag:pius-xi/il-nostro-benvenuto-1929",
+    "title": "II Nostro benvenuto. Ad Parochos Urbis et concionatores sacri temporis quadragesimalis",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1929-02-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-21-1929-ocr.pdf",
+      "shelf": "aas/1929",
+      "retrieved": "2026-09-18"
+    },
+    "incipit": "Il Nostro benvenuto",
+    "sourceGenreLabel": "Sermones",
+    "acta": {
+      "series": "AAS",
+      "volume": 21,
+      "year": 1929,
+      "page": 103
+    }
+  },
+  {
     "id": "mag:pius-xi/peruvianis-in-finibus-1929",
     "title": "Peruvianis in finibus",
     "idStatus": "minted",
@@ -11164,6 +11208,28 @@
       "volume": 21,
       "year": 1929,
       "page": 582
+    }
+  },
+  {
+    "id": "mag:pius-xi/vogliamo-anzitutto-1929",
+    "title": "Vogliamo anzitutto. Ad antecessores et alumnos Mediolanensis catholicae Universitatis a Ssmo Corde Iesu",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1929-02-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-21-1929-ocr.pdf",
+      "shelf": "aas/1929",
+      "retrieved": "2026-09-18"
+    },
+    "incipit": "Vogliamo anzitutto",
+    "sourceGenreLabel": "Sermones",
+    "acta": {
+      "series": "AAS",
+      "volume": 21,
+      "year": 1929,
+      "page": 110
     }
   },
   {
@@ -13858,6 +13924,27 @@
     }
   },
   {
+    "id": "mag:pius-xi/homily-1930-06-22",
+    "title": "In solemniis canonizationis Beatarum Catharinae Thomas et Luciae Filippini, Virginum, in Basilica Vaticana peracta",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1930-06-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-22-1930-ocr.pdf",
+      "shelf": "aas/1930",
+      "retrieved": "2026-09-18"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 22,
+      "year": 1930,
+      "page": 289
+    }
+  },
+  {
     "id": "mag:pius-xi/magistra-sancta-1930",
     "title": "Magistra sancta. Beata Lucia Filippini, fundatrix et antistita Instituti Magistrarum Piarum ab eius cognomine nuncupatarum. Sanctorum fastis adscribitur",
     "idStatus": "minted",
@@ -13921,6 +14008,27 @@
       "volume": 22,
       "year": 1930,
       "page": 465
+    }
+  },
+  {
+    "id": "mag:pius-xi/homily-1930-06-29",
+    "title": "In solemniis canonizationis Beatorum Ioannis de Brébeuf et VII Sociorum, Martyrum, Roberti Bellarmino, Episcopi ac Confessoris, ac Theophili a Curte, Confessoris, in solemnitate Principum Apostolorum in Basilica Vaticana peracta",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1930-06-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-22-1930-ocr.pdf",
+      "shelf": "aas/1930",
+      "retrieved": "2026-09-18"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 22,
+      "year": 1930,
+      "page": 293
     }
   },
   {
@@ -14574,6 +14682,28 @@
     }
   },
   {
+    "id": "mag:pius-xi/benedetto-il-natale-1930",
+    "title": "Benedetto il Natale. ad Emos Patres Cardinales una simul cum Praelatis Romanae Curiae in aulam Consistorialem conventos ad ominandum Beatissimo Patri in pervigilio Nativitatis D. N. Iesu Christi",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1930-12-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-22-1930-ocr.pdf",
+      "shelf": "aas/1930",
+      "retrieved": "2026-09-18"
+    },
+    "incipit": "Benedetto il Natale",
+    "sourceGenreLabel": "Sermones",
+    "acta": {
+      "series": "AAS",
+      "volume": 22,
+      "year": 1930,
+      "page": 529
+    }
+  },
+  {
     "id": "mag:pius-xi/ephesinam-synodum-1930",
     "title": "Ephesinam Synodum. Ad Emum P. D. Aloisium tit. S. Georgii in Velabro S. R. E. Presb. Cardinalem Sincero, Sacrae Congregationis pro Ecclesia Orientali a Secretis: De Ephesino Concilio, pleno iam saeculo xv a celebratione, in Orbe commemorando",
     "idStatus": "minted",
@@ -15192,6 +15322,27 @@
       "apostolic-constitution"
     ],
     "sourceGenreLabel": "apost_constitutions"
+  },
+  {
+    "id": "mag:pius-xi/discourse-address-1931-05-31",
+    "title": "Noi vogliamo dedicare, habitus in aula sacri Consistorii, post praelectum decretum super virtutibus Ven. S. D. Glyeerii Landriani, Sch. Piarum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1931-05-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-23-1931-ocr.pdf",
+      "shelf": "aas/1931",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sermones",
+    "acta": {
+      "series": "AAS",
+      "volume": 23,
+      "year": 1931,
+      "page": 229
+    }
   },
   {
     "id": "mag:pius-xi/clogheriensis-dioecesis-1931",
@@ -16211,6 +16362,28 @@
       "volume": 24,
       "year": 1932,
       "page": 70
+    }
+  },
+  {
+    "id": "mag:pius-xi/e-piaciuto-1932",
+    "title": "F piaciuto. Ad Christi fideles universos: habita in sacrosancta patriarchali Basilica Vaticana post peractam sollemniter Cappellani Papalem, die coronationis Sanctitatis Suae",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1932-02-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-24-1932-ocr.pdf",
+      "shelf": "aas/1932",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "È piaciuto",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 24,
+      "year": 1932,
+      "page": 65
     }
   },
   {
@@ -17672,6 +17845,28 @@
       "volume": 25,
       "year": 1933,
       "page": 150
+    }
+  },
+  {
+    "id": "mag:pius-xi/tante-opere-d-arte-1932",
+    "title": "Tante opere d'arte. Ex allocutione habita ad Emos Patres Cardinales ceterosque conventos, die 27 Octobris 1932, occasione dedicationis novae Pinacothecae Vaticanae, in ipsa sede : de arte sacra",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1932-10-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-24-1932-ocr.pdf",
+      "shelf": "aas/1932",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Tante opere d'arte",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 24,
+      "year": 1932,
+      "page": 355
     }
   },
   {
@@ -21449,6 +21644,27 @@
     }
   },
   {
+    "id": "mag:pius-xi/homily-1935-05-19",
+    "title": "Beatorum martyrum Ioannis S. B. E. Card. Fisheri, Episcopi Roffensis, ac Thomae Mori, Magni Angliae Cancellarii",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1935-05-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-27-1935-ocr.pdf",
+      "shelf": "aas/1935",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 27,
+      "year": 1935,
+      "page": 202
+    }
+  },
+  {
     "id": "mag:pius-xi/saevis-agitata-fluctibus-1935",
     "title": "Saevis agitata fluctibus. Beatis Ioanni Eisher, Eoffensi Episcopo, et Thomae More Martyribus Sanctorum Caelitum honores decernuntur",
     "idStatus": "minted",
@@ -23125,6 +23341,28 @@
       "volume": 29,
       "year": 1937,
       "page": 25
+    }
+  },
+  {
+    "id": "mag:pius-xi/la-vostra-presenza-1936",
+    "title": "La vostra presenza. In Arce Gandulphi, Ssmus D. N. Pius Pp. XI, adstantibus Episcopis, sacerdotibus, religiosis et fidelibus ex Hispania profugis, haec verba fecit",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1936-09-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-28-1936-ocr.pdf",
+      "shelf": "aas/1936",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "La vostra presenza",
+    "sourceGenreLabel": "Sermones",
+    "acta": {
+      "series": "AAS",
+      "volume": 28,
+      "year": 1936,
+      "page": 373
     }
   },
   {
@@ -25357,6 +25595,27 @@
     }
   },
   {
+    "id": "mag:pius-xi/discourse-address-1937-12-24",
+    "title": "Quem Ssmus D. N. Pius Papa XI habuit die xxiv Decembris a. MCMXXXVLT, in pervigilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1937-12-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-30-1938-ocr.pdf",
+      "shelf": "aas/1938",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sermones",
+    "acta": {
+      "series": "AAS",
+      "volume": 30,
+      "year": 1938,
+      "page": 20
+    }
+  },
+  {
     "id": "mag:pius-xi/apostolic-letter-1937-12-31-1",
     "title": "De pensionibus ordinandis",
     "idStatus": "provisional",
@@ -25827,6 +26086,27 @@
       "volume": 30,
       "year": 1938,
       "page": 357
+    }
+  },
+  {
+    "id": "mag:pius-xi/homily-1938-04-17",
+    "title": "In die Paschatis Resurrectionis D. N. Iesu Christi",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:pius-xi",
+    "issuerType": "pope",
+    "date": "1938-04-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-30-1938-ocr.pdf",
+      "shelf": "aas/1938",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 30,
+      "year": 1938,
+      "page": 151
     }
   },
   {

@@ -2011,6 +2011,29 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/ai-dilettissimi-nostri-figli-1917",
+    "title": "Ai dilettissimi nostri figli. Ad sacros quadragesi-",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-02-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Ai dilettissimi nostri figli",
+    "sourceGenreLabel": "Sermones",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 108
+    }
+  },
+  {
     "id": "mag:benedictus-xv/legislatricem-charitatis-ecclesiam-1917",
     "title": "Legislatricem charitatis Ecclesiam. Ad Petrum card. La Fontaine, patriarcham Venetiarum, ac venerabiles fratres episcopos Venetae regionis, communibus litteris occasione annui conventus reverenter datis, respondens",
     "idStatus": "minted",
@@ -3423,6 +3446,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/negli-anni-scorsi-1918",
+    "title": "Negli anni scorsi. Habitus ad parochos et ad quadragesimales in Urbe concionatores .....",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1918-02-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
+      "shelf": "aas/1918",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Negli anni scorsi",
+    "sourceGenreLabel": "Sermones",
+    "acta": {
+      "series": "AAS",
+      "volume": 10,
+      "year": 1918,
+      "page": 92
+    }
+  },
+  {
     "id": "mag:benedictus-xv/cum-sicuti-1918-03-01",
     "title": "Cum, sicuti. Archisodalitas S. Laurentii levitae et martyris, in templo metropolitano Edimburgensi erecta, indulgentiis augetur",
     "idStatus": "minted",
@@ -4450,6 +4495,50 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/ai-dilettissimi-figli-1919",
+    "title": "Ai dilettissimi figli. Ad parochos et ad quadragesi-",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-03-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Ai dilettissimi figli",
+    "sourceGenreLabel": "Sermones",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 111
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/antequam-ordinem-1919",
+    "title": "Antequam Ordinem. Allocutio SS. D. N. Benedi-3 3 cti PP. XV, habita in Consistorio diei 10 martii 1919 98 j",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-03-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Antequam Ordinem",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 97
+    }
+  },
+  {
     "id": "mag:benedictus-xv/nuper-1919",
     "title": "Nuper. Ad omnes catholici orbis Episcopos ceterosque locorum Ordinarios de Missionibus catholicis Terrae Sanctae iuvandis",
     "idStatus": "minted",
@@ -4763,6 +4852,28 @@
       "volume": 11,
       "year": 1919,
       "page": 307
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/nobis-quidem-1919",
+    "title": "Nobis quidem. Allocutio SS. D. N. Benedicti PP. XV, 257",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1919-07-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
+      "shelf": "aas/1919",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Nobis quidem",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 11,
+      "year": 1919,
+      "page": 257
     }
   },
   {
@@ -6434,6 +6545,27 @@
       "volume": 13,
       "year": 1921,
       "page": 189
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/discourse-address-1920-12-16",
+    "title": "Optio ad Ecclesiam suburbicariam Tusculanam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-12-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
+      "shelf": "aas/1920",
+      "retrieved": "2026-09-20"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 12,
+      "year": 1920,
+      "page": 588
     }
   },
   {
