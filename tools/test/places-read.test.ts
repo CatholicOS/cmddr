@@ -102,10 +102,16 @@ describe('placesForEntries over AAS 71 (1979), Itinera Apostolica (Review Focus 
     expect(placeAt(206)).toBe('two-places');
   });
 
-  it('carries a lead line\'s place to its dittos of the same day', () => {
-    // 29 Nov.: *Constantinopoli, in templo S. Georgii …* (1589), then three acts of the day that print no place.
+  it('carries only a group lead\'s place, to its dittos of the same day, each keeping its own venue', () => {
+    // A single act's line never leads: *Constantinopoli, in templo S. Georgii … salutationis verba* (1589) gives nothing to 1590-1593.
     expect(placeAt(1589)).toMatchObject({ printed: 'Constantinopoli' });
-    for (const page of [1590, 1592, 1593]) expect(placeAt(page)).toMatchObject({ printed: 'Constantinopoli', carried: true });
+    for (const page of [1590, 1592, 1593]) expect(placeAt(page)).toBeUndefined();
+    // A group lead (*Mexicopoli habitae allocutiones*, 171) carries to a ditto of its day; the ditto keeps the venue it prints.
+    const lead = at(171);
+    const ditto = { ...at(1592), date: lead.date };
+    expect(placesForEntries([lead, ditto]).get(placeKey(ditto))).toMatchObject({ printed: 'Mexicopoli', carried: true, venue: 'In cathedrali templo S. Ioannis Chrysostomi' });
+    const single = { ...at(1589), date: lead.date };
+    expect(placesForEntries([single, ditto]).get(placeKey(ditto))).toBeUndefined();
   });
 
   it('stops the carry at a new dated stop', () => {
@@ -131,12 +137,12 @@ describe('placesForEntries over AAS 71 (1979), Itinera Apostolica (Review Focus 
 
   it('stops the carry at a new heading', () => {
     // The same two lines, the second under another heading (a new journey's, or a new category).
-    const lead = at(1589);
-    const next = { ...at(1590), category: 'HOMILIAE' };
+    const lead = at(171);
+    const next = { ...at(1590), date: lead.date, category: 'HOMILIAE' };
     const m = placesForEntries([lead, next]);
-    expect(m.get(placeKey(lead))).toMatchObject({ printed: 'Constantinopoli' });
+    expect(m.get(placeKey(lead))).toMatchObject({ printed: 'Mexicopoli' });
     expect(m.get(placeKey(next))).toBeUndefined();
-    const journey = { ...at(1590), category: 'EX HABITIS DUM SUMMUS PONTIFEX TURCIAM PERAGRAT DELECTAE ALLOCUTIONES' };
+    const journey = { ...at(1590), date: lead.date, category: 'EX HABITIS DUM SUMMUS PONTIFEX TURCIAM PERAGRAT DELECTAE ALLOCUTIONES' };
     expect(categoryForHeading(journey.category)?.id).toBe(ITINERA);
     expect(placesForEntries([lead, journey]).get(placeKey(journey))).toBeUndefined();
   });
@@ -144,5 +150,61 @@ describe('placesForEntries over AAS 71 (1979), Itinera Apostolica (Review Focus 
   it('keys every reading by pagelessKey and page, uniquely', () => {
     const keys = entries.map(placeKey);
     expect(new Set(keys).size).toBe(keys.length);
+  });
+});
+
+describe('placesForEntries: the Task 1 review rulings', () => {
+  const { parsed } = loadActaIndexes([actaSource('1984')!, actaSource('1960')!, actaSource('1980')!, actaSource('1986')!]);
+  const find = (key: string, page: number, cat?: string): ActaEntry => {
+    const e = parsed.get(key)!.entries.find((x) => x.page === page && (cat === undefined || categoryForHeading(x.category)?.id === cat));
+    if (e === undefined) throw new Error(`no entry at ${key} p. ${page}`);
+    return e;
+  };
+  const placeOf = (key: string, page: number, cat?: string) => placesForEntries(parsed.get(key)!.entries).get(placeKey(find(key, page, cat)));
+
+  it('carries no single act\'s place (AAS 76 (1984) 1010, at Port Moresby, after the Mount Hagen Mass)', () => {
+    expect(placeOf('1984', 1010, ITINERA)).toBeUndefined();
+  });
+
+  it('reads no congress\'s place as the act\'s', () => {
+    expect(placeOf('1960', 824)).toBeUndefined();
+    expect(placeOf('1980', 1125)).toBeUndefined();
+    expect(placeOf('1986', 154)).toBeUndefined();
+    expect(readPlace('Iis qui interfuerunt tertiae Congressioni ab Europae cardiologis Romae habitae')).toBeNull();
+    expect(readPlace('Ad eos qui conventui de cosmologia in Civitate Vaticana habito interfuerunt')).toBeNull();
+    // A participle agreeing with the act is read, a council named before it notwithstanding (AAS 59 (1967) 59).
+    expect(readPlace('Ad Civitatis Magistrum et Administratorum Coetum Florentiae habita')).toEqual({ printed: 'Florentiae' });
+  });
+
+  it('gives a canonisation\'s homily the place of its proclamation line (AAS 52 (1960) 499)', () => {
+    expect(placeOf('1960', 499)).toMatchObject({ printed: 'Basilica Vaticana' });
+  });
+});
+
+describe('readPlace: the Task 1 review minors', () => {
+  it('reads the further forms of the Roman sites', () => {
+    expect(readPlace('In Petriano templo habita, XXV expleto anno ab inchoato Concilio Oecumenico Vaticano II')).toEqual({ printed: 'Petriano templo' });
+    expect(readPlace('Habita in Sixtina sacra Aede, Eucharistico Sacrificio a Beatissimo Patre concelebrato')).toEqual({ printed: 'Sixtina sacra Aede' });
+    expect(readPlace('Habita in Aula Sixtina sedecim diaconis e Pont. Collegio « Beda »')).toEqual({ printed: 'Aula Sixtina' });
+    expect(readPlace('Apud Sacellum Sixtinum in Eucharistica celebratione et administratione Sacramenti Baptismi')).toEqual({ printed: 'Sacellum Sixtinum' });
+    expect(readPlace('Occasione celebrationis Missae Chrismatis apud Basilicam Petrianam')).toEqual({ printed: 'Basilicam Petrianam' });
+    expect(readPlace('Moderatoribus et sociis e Sodalitate v. d. «Apostolato della sofferenza», Arce Gandulfi a Beatissimo Patre coram admissis')).toEqual({ printed: 'Arce Gandulfi' });
+    expect(readPlace('habita in sacrosancta patriarchali Basilica Vaticana post peractam sollemniter Cappellam Papalem')).toEqual({ printed: 'patriarchali Basilica Vaticana' });
+    expect(readPlace('Habita in Patriarchali Archibasilicae Lateranensi, feria v in Coena Domini')).toEqual({ printed: 'Patriarchali Archibasilicae Lateranensi' });
+    expect(readPlace('Habita in Patriarchali Arehibasiliea Lateranensi, feria quinta «in Gena Domini»')).toEqual({ printed: 'Patriarchali Arehibasiliea Lateranensi' });
+  });
+
+  it('reads a city\'s adjective on a building whatever its case of letter (AAS 74 (1982) 919)', () => {
+    expect(readPlace('In Cathedrali templo Cantuariensi habita')).toEqual({ printed: 'Cantuariensi', venue: 'in Cathedrali templo' });
+  });
+
+  it('reads no monastery as a city, but Münster (AAS 115 (2023) 866)', () => {
+    expect(readPlace('Vesperae cum Episcopis, Sacerdotibus, Diaconis, Viribus et Mulieribus Consecratis, Seminarii Tironibus necnon Operatoribus Pastoralibus (apud Monasterium Hieronymianorum, Olisipone)'))
+      .toEqual({ printed: 'Olisipone', venue: 'apud Monasterium Hieronymianorum' });
+    expect(readPlace('Monasterii, christifidelibus')).toEqual({ printed: 'Monasterii' });
+  });
+
+  it('gives Rome and Castel Gandolfo two places, Castel Gandolfo being its own (spec §7.2)', () => {
+    expect(readPlace('Romae, in Arce Gandulfi habita')).toBe('two-places');
   });
 });
