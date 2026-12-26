@@ -1,0 +1,375 @@
+/**
+ * The place reader (places and journeys spec §4.1, §7a; places phase 1 plan, Task 1): the place an
+ * AAS index line prints for a homily or an address, read from the line's own words, the way
+ * itineraClass (acta/address.ts) reads the act's kind. It reads only a few set forms whose meaning is
+ * certain, and a line printed in no such form gives `null`, never a guess:
+ *
+ * - a **locative opening the line**, before a comma or the line's verb (*Manilae, ad sacros Praesules
+ *   habita*; *Mexicopoli habitae allocutiones*; *Senae in Italia habita*), the qualifier it prints kept
+ *   with it (*Iacobopoli Chiliae*, *Natali in Brasilia*), since it tells apart two cities of one name;
+ * - a **locative before the act's verb** elsewhere in the line (*Sermo … Constantinopoli habitus*), the
+ *   verb agreeing with the act (*habita*, *habitus*, *habitae*, *facta*, *prolata*): *Romae habito*
+ *   agrees with a congress, not with the act, and is not read;
+ * - ***in urbe X*** and its kin (*in oppido X*, *in pago X*, *in insula X*, *in Nassaviensi urbe*),
+ *   only where the phrase ends the clause or is followed by the act's verb or its addressee: *in urbe
+ *   Manila habito* (a symposium held there) is not read;
+ * - ***Statio X*** (*Statio Dominicopoli, in Reipublicae Dominicanae urbe principe*);
+ * - ***In X***, where X is a place named by a noun of geography (*In Portu Principis*, *In Litore
+ *   Eburneo*, *In Insulis Philippinis*, *In Monte Haganone*), never a day, a feast or a rite;
+ * - ***apud X***, X a place and not the Holy See (*apud Sedem Apostolicam* names to whom an envoy is
+ *   sent) nor a building (*apud Basilicam*, kept as the venue); and never in an envoy's title (*in
+ *   aedibus Italiae apud Turciam legati*);
+ * - a **city's adjective on a building** (*in cathedrali templo Varsaviensi*, *in Teheraniensi
+ *   aëroportu*): the adjective is the printed place, the building the venue;
+ * - an **airport by its city's genitive** (*In urbis Romae aëronavium portu*, *In aëroportu urbis Colombo*);
+ * - a **building dedicated, then its city** (*in Stadio « Renato Dall'Ara » dicato Bononiae*);
+ * - a **city in brackets closing the line**, in the locative (*In Sancta Missa in Stadio Bentegodi (Veronae)*);
+ *   a country in the nominative there (*(Albania)*) qualifies the line and is not read;
+ * - the **sites of Rome, the Vatican and Castel Gandolfo** (*in Basilica Vaticana*, *In Patriarchali
+ *   Archibasilica Lateranensi*, *In Aede Sixtina*, *in Arce Gandulfi*), kept as printed: the owner
+ *   ruled that these acts get places too (spec §7.2), and the gazetteer maps each site.
+ *
+ * An addressee's genitive or adjective is never a place (*Ad episcopos Poloniae*: plan, Review Focus 1);
+ * a building is a `venue`, never the place (Review Focus 5). A line naming two places gives
+ * `'two-places'` (spec §5.2). A line's opening journey name (*Iter Apostolicum in Lusitaniam:*) names
+ * the journey's destination, not the act's place, and is set aside (withoutJourney). placesForEntries
+ * carries a lead line's place to its dittos (spec §7a), and the line before's to *eadem in urbe*.
+ */
+import { categoryForHeading } from '../acta/categories.js';
+import { addressRuled, ITINERA } from '../acta/address.js';
+import { pagelessKey } from '../acta/recover.js';
+import type { ActaEntry } from '../acta/index.js';
+
+/** The place of one entry: the place phrase as printed, the building it names (if any), whether carried from a lead line, and the line read. */
+export interface PlaceReading {
+  printed: string;
+  venue?: string;
+  carried?: true;
+  line: string;
+}
+
+/** The words of the line as printed: whitespace run together, a word the line breaks at its hyphen joined (as itineraClass reads them). */
+export const lineWords = (s: string): string =>
+  s.replace(/\s+/g, ' ').replace(/(\p{L})[\u00ad-]\s+(\p{L})/gu, '$1$2').trim();
+
+/** The text the reader reads of an entry: its head and description; a quoted head (an incipit in guillemets) is the text's opening, not the line's, and is left out. */
+export const entryText = (e: Pick<ActaEntry, 'incipit' | 'quoted' | 'description'>): string =>
+  lineWords([e.quoted ? null : e.incipit, e.description].filter((x): x is string => x !== null && x !== '').join(' '));
+
+// A capitalised word of a place name: letters, inner apostrophes and hyphens, or an abbreviation (`S.`).
+const W = String.raw`(?:\p{Lu}[\p{L}'’-]*\.?)`;
+// A place name: one to three such words, the connectors a name prints (`a Lacubus`, `de los`) allowed between.
+const NAME = String.raw`${W}(?:\s+(?:(?:a(?!\s+(?:Summo|Beatissimo|Pontifice|Sancto|S\.))|de|del|de los|de la|di)\s+)?${W}){0,2}`;
+// A name in guillemets (`« Bacolod »`), or bare; `v. d.` and `vulgo` before it allowed.
+const QNAME = String.raw`(?:(?:v\.\s?d\.?|vulgo)\s+)?(?:«\s*([^»]{1,40}?)\s*»|(${NAME}))`;
+
+/**
+ * Words that open a line but name no place: the act, the addressee in the dative, a day or a feast,
+ * the Pope, a time. A line-opening word followed by a comma is read as a locative unless it is one of these.
+ */
+const NOT_A_PLACE = new Set([
+  'Ad', 'In', 'Ob', 'Iis', 'Eis', 'Habita', 'Habitus', 'Habitae', 'Homilia', 'Hom', 'Allocutio', 'Allocutiones', 'Sermo', 'Nuntius', 'Nuntium', 'Post', 'Extra', 'Intra', 'Prope',
+  'Apud', 'Ex', 'E', 'Cum', 'Dum', 'Summus', 'Beatissimus', 'Benedictus', 'Franciscus', 'Ioannes', 'Paulus', 'Occursus', 'Sancta', 'Sanctae', 'Oratio', 'Declaratio',
+  'Itineris', 'Itinere', 'Statio', 'Telegrammata', 'Eucharistica', 'Dominica', 'Vigilia', 'Feria', 'Die', 'Calendis', 'Kalendis', 'Quibusdam', 'Viris', 'Mulieribus',
+  'Moderatoribus', 'Christifidelibus', 'Missionariis', 'Phthisiologis', 'Rheumatologis', 'Sodalibus', 'Legatis', 'Episcopis', 'Clero', 'Precatio', 'Preces', 'Lasciate',
+  'Magnus', 'Conventus', 'Visitatio', 'Valedictio', 'Salutatio', 'Adventus', 'Discessus', 'Profectio', 'Reditus', 'Sacrum', 'Missa', 'Celebratio',
+  'A', 'Iter', 'Occasione', 'Optio', 'Consistorio', 'Coetui', 'Quandoquidem', 'Specialis', 'Summo', 'Revmis', 'Argentariis', 'Dialogus', 'Ritus', 'Caeremonia',
+]);
+
+/** A country's or region's genitive: closing a line it names whose bishops, people or farewell, not where (`valedictio Columbiae`). */
+const COUNTRY_GENITIVE = /^(?:Italiae|Galliae|Hispaniae|Germaniae|Poloniae|Columbiae|Americae|Africae|Asiae|Europae|Indiae|Coreae|Bangladesae|Lusitaniae|Hungariae|Austriae|Helvetiae|Belgii|Hiberniae|Angliae|Scotiae|Croatiae|Sloveniae|Albaniae|Bulgariae|Romaniae|Lituaniae|Lettoniae|Estoniae|Ucrainae|Russiae|Graeciae|Turciae|Armeniae|Georgiae|Aegypti|Iordaniae|Palaestinae|Siciliae|Sardiniae|Liguriae|Lombardiae|Campaniae|Apuliae|Calabriae|Umbriae|Etruriae|Tusciae|Aemiliae|Venetiae|Siciliae|Mariae|Ecclesiae|Christi|Domini|Dei|Iesu)$/u;
+/** Building nouns, capitalised, that open a venue a city closes. */
+const VENUE_NOUN_CAP = String.raw`Palatio|Palatium|Nuntiaturam|Nuntiatura|Aedes|Aedibus|Domum|Domo|Centrum|Centro|Collegium|Collegio|Ecclesiam|Ecclesia|Cathedralem|Cathedrali|Stadium|Stadio|Aream|Area|Plateam|Platea|Forum|Foro|Hortos|Hortis|Campum|Campo|Sanctuarium|Sanctuario|Basilicam|Basilica|Templum|Templo|Seminarium|Seminario|Universitatem|Universitate|Aeroportum|Aeroportu|Monumentum|Memorialem|Musaeum|Institutum|Instituto|Sedem|Sede`;
+
+/** A person's genitive before the act's verb (`servorum Dei habita`), not a locative. */
+const PERSON_GENITIVE = /^(?:Dei|Domini|Christi|Iesu|Mariae|Virginis|Petri|Pauli|Ioannis|Iosephi|Ecclesiae|Concilii|Pontificis|Patris|Sancti|Beati|Beatae|Cardinalis|Italiae|Galliae|Hispaniae|Germaniae|Poloniae|Americae|Africae|Asiae|Europae|Urbi)$/u;
+
+/** Building and setting nouns: a phrase of one of these is the `venue`, never the place. */
+const VENUE_NOUN = String.raw`(?:aëroportu|aeroportu|aëronavium|portu|templo|templum|templi|ecclesia|ecclesiam|aede|aedibus|aedes|basilica|basilicam|cathedrali|cathedrale|sanctuario|sanctuarium|sacrario|coenobio|coenobii|seminario|stadio|foro|area|platea|hortis|horto|viridario|campo|palatio|palatium|aula|auditorio|domo|domum|nuntiatura|nuntiaturam|sedem|universitate|universitatem|collegio|collegium|curia|curiae|monasterio|monasterium|sacello|deversorio|amphitheatro|porticu|coemeterio|centro|centrum|fabricam|hospitale|paroecia|paroeciali|metropolitano|metropolitana|loco|suburbio)`;
+const VENUE_RE = new RegExp(String.raw`^${VENUE_NOUN}\b`, 'iu');
+
+/** The venue a place phrase prints beside it: `in` and a building, up to the clause's end, its verb, its addressee or its occasion. */
+function venueAt(rest: string): string | undefined {
+  const m = /^,?\s*(in\s+(?:\p{L}+\s+){0,2}?(?:aëroportu|aeroportu|aëronavium\s+portu|cathedrali\s+templo|templo|ecclesia|aede|aedibus|basilica|sanctuario|coenobio|seminario|stadio|foro|area|platea|hortis|viridario|palatio|aula)\b[^,;]*?)(?=\s*(?:[,;:]|$|\s(?:ad|habit\w*|fact\w*|prolat\w*|a Summo|ob|occasione|exeunte|ineunte|cum|antequam|inter|post)\b))/iu.exec(rest);
+  return m?.[1]?.trim().replace(/\s*«\s*/g, ' « ').replace(/\s*»\s*/g, ' » ').replace(/\s+/g, ' ').trim();
+}
+
+/** The verbs that agree with the act (a homily, an address, a sermon, the acts of a stop): a locative before one of these is the act's place. */
+const ACT_VERB = String.raw`(?:habit(?:a|ae|us|i)|fact(?:a|ae|us|i)|prolat(?:a|ae|us|i))\b`;
+
+/** The sites of Rome, the Vatican and Castel Gandolfo (spec §7.2), in the ablative after `in`: the printed site is the place. */
+const ROMAN_SITE = new RegExp(String.raw`\b[Ii]n\s+((?:[Pp]atriarchali\s+)?(?:[Aa]rchi)?[Bb]asilica\s+(?:[Pp]atriarchali\s+)?(?:Vaticana|Petriana|Lateranensi|Liberiana|Ostiensi|(?:S\.|Sancti)\s+Petri|(?:S\.|Sancti)\s+Pauli(?:\s+extra\s+[Mm]o?enia)?|(?:S\.|Sanctae)\s+Mariae\s+Maioris|(?:S\.|Sancti)\s+Ioannis\s+in\s+Laterano)|(?:Vaticana|Petriana|Lateranensi|Liberiana|Ostiensi)\s+(?:[Pp]atriarchali\s+)?(?:[Aa]rchi)?[Bb]asilica|Aede\s+Sixtina|Sacello\s+Sixtino|Aula\s+(?:Paulina|Clementina|Pauli\s+VI|Benedictionum|Consistorii|Regia|Ducali)|[Aa]edibus\s+Vaticanis|Palatio\s+Apostolico|[Ff]oro\s+(?:S\.|Sancti)\s+Petri|[Ff]oro\s+Petriano|Petriano\s+foro|Arce\s+Gandulfi|Civitate\s+Vaticana|[Hh]ortis\s+Vaticanis)|\b[Aa]pud\s+((?:S\.|Sanctum)\s+Petrum|Lateranum|Arcem\s+Gandulfi|Vaticanos\s+hortos|Aedes\s+Vaticanas)|\bad\s+(Arcem\s+Gandulfi)\b`, 'gu');
+/** Castel Gandolfo in the locative (`Arcis Gandulfi habita`). */
+const ARCIS_GANDULFI = /\bArcis Gandulfi\b(?=\s*(?:[,;]|$|\s(?:habit|coram|ad)\b))/u;
+
+/** The Holy See after *apud*: to whom an envoy is sent, not where the act is. */
+const HOLY_SEE = /^(?:Sedem|Sanctam|S\.|Apostolicam|Ap)\b/u;
+/** An envoy's title around *apud*: *Italiae apud Turciam legati*, *Legatum … apud …*. */
+const ENVOY = /\b(?:[Ll]egat\w*|[Oo]rator\w*|[Nn]unti(?:us|um|i|o)\b|[Aa]mbasciat\w*)/u;
+
+/** Nouns of geography that, after a line-opening *In*, name a place (*In Portu Principis*, *In Litore Eburneo*). */
+const GEO_HEAD = /^(?:Portu|Litore|Insula|Insulis|Monte|Eremo|Convalle|Urbe\s+\p{Lu})/u;
+
+/** One reading: the printed place and the building it names. */
+interface Found { printed: string; venue?: string; site?: true; at: number }
+
+/** Clean a printed name: guillemets and the trailing comma removed, whitespace run together. */
+const clean = (s: string): string => s.replace(/[«»]/g, '').replace(/[,;:.]+$/u, '').replace(/\s+/g, ' ').trim();
+
+/** What ends the clause of a place phrase: the line's end or punctuation, the act's verb, its addressee or its occasion (not a participle of something else held or living there: *in urbe Manila habito*). */
+const CLAUSE_END = /^\s*(?:$|[,;:)]|ibique\b|eademque\b|ad\b|ob\b|apud\b|habit(?:a|ae|us|i)\b|fact(?:a|ae|us)\b|prolat\w*\b|a Summo\b|allocuti\w*|homili\w*|sermo\b|verba\b|occasione\b|exeunte\b|ineunte\b|dum\b|in\s+(?:\p{L}+\s+)?(?:aëroportu|aëronavium|templo|ecclesia|foro|area|stadio|hortis|platea|continenti)\b|\((?:in\s+)?\p{Lu})/u;
+
+/** A word that is a building, an institution or a setting, or the title of a person: a name containing one names no city. */
+const NOT_A_CITY_WORD = /^(?:Stadium|Stadio|Forum|Foro|Portum|Aream|Area|Plateam|Platea|Hortos|Hortis|Campum|Campo|Sacellum|Sacello|Castrum|Capitolium|Colisaeum|Coemeterium|Carcerem|Institut\w*|Istitut\w*|Universitat\w*|Synagog\w*|Meschit\w*|Seminari\w*|Hospiti\w*|Sedem|Sede|Aedes|Aedibus|Aedium|Patriarchat\w*|Abbati\w*|Aeroport\w*|Palace|Konzerthaus|Vallem|Montem|Congregation\w*|Secretariat\w*|Cathedral\w*|Basilic\w*|Ecclesi\w*|Templ\w*|Palati\w*|Domum|Domo|Centrum|Centro|Collegi\w*|Nuntiatur\w*|Crucem|Monument\w*|Memorial\w*|Mausoleum|Musaeum|Sanctuari\w*|Specum|Pontifici\w*|Moderatorem|Praesidem|Duce|Pontifice|Patre|Legat\w*|Conference|Air|Expo|Sports|Hub|City)$/u;
+
+/** A name that is not a city's: a word of NOT_A_CITY_WORD or of NOT_A_PLACE, an all-capitals acronym (*FAO*, *ILVA*), an adjective (*Glasguensem*, *Sybaritanam*), a word cut at the line's end (*Se-*). */
+const notACity = (name: string): boolean => name.split(/\s+/).some((w) => {
+  const x = w.replace(/[.,]$/u, '');
+  return NOT_A_CITY_WORD.test(x) || NOT_A_PLACE.has(x) || /^\p{Lu}{2,}$/u.test(x) || /(?:ensem|ense|anam|inum|anum)$/u.test(x) || /-$/u.test(x);
+});
+
+function findAll(t: string): Found[] {
+  const found: Found[] = [];
+  const push = (printed: string, at: number, venue?: string, site?: true) => {
+    const p = clean(printed);
+    if (p !== '') found.push({ printed: p, at, ...(venue ? { venue } : {}), ...(site ? { site } : {}) });
+  };
+
+  // The sites of Rome, the Vatican and Castel Gandolfo.
+  for (const m of t.matchAll(ROMAN_SITE)) push(m[1] ?? m[2] ?? m[3]!, m.index!, undefined, true);
+  const ag = ARCIS_GANDULFI.exec(t);
+  if (ag) push('Arcis Gandulfi', ag.index, undefined, true);
+
+  // Statio X.
+  const st = new RegExp(String.raw`(?:^|;\s*)Statio\s+(?!in\b)(${NAME})`, 'u').exec(t);
+  if (st && !notACity(st[1]!)) push(st[1]!, st.index);
+
+  // A locative opening the line: `X,` or `X habita` / `X ad` / `X ob`, with the region it prints (`X in Region`, `X, in Region,`).
+  const lead = new RegExp(String.raw`^(${NAME})((?:,?\s+in\s+(?!urbe\b|eadem\b)${W}(?:\s+${W})?(?=\s*(?:,|$|\s(?:ad|ob|habit\w*)\b)))?)(?=\s*(?:,|\s(?:et\s+${W}\s+)?${ACT_VERB}|\s(?:ad|ob|apud|dum)\b|\s+in\s+(?:\p{L}+\s+){0,2}?${VENUE_NOUN}\b|\s+in\s+(?:\p{L}+\s+)?(?:[Cc]elebration\w*|Vesper\w*|Missa|[Ss]ollemni\w*|ritu|Vigilia\w*)\b))`, 'u').exec(t);
+  if (lead) {
+    const head = lead[1]!;
+    const words = head.split(/\s+/);
+    const region = lead[2] ?? '';
+    const regionWord = region.replace(/^,?\s+in\s+/u, '').split(/\s+/)[0] ?? '';
+    const last = words[words.length - 1]!.replace(/\.$/u, '');
+    const comma = /^\s*,/u.test(t.slice(head.length));
+    // Not the act, a dative or an accusative: without its comma a locative ends in -ae, -i or -e (`Mexicopoli habitae`, `Vera Cruce`); with it, any ending but a dative's or an accusative's (`Bruxellis,`, `Roskilde,`).
+    const caseOk = comma ? !/(?:ibus|as|um|am|em)$/u.test(last) : region !== '' ? !/(?:ibus|os|es|as|us|um|am|em)$/u.test(last) : /(?:ae|i|e)$/u.test(last);
+    // A nominative noun opening the line is its subject (`Inauguratio Anni Academici apud …`), not a locative.
+    if (caseOk && !notACity(head) && !/(?:tio|sio)$/u.test(words[0]!) && !/^(?:B|Beat\w+|Sanct(?:ae|o|i)\s+(?:Mariae|Ioannae|Ioannis|Petri|Pauli))\b/u.test(head) && !VENUE_RE.test(regionWord)) {
+      push(head + region, 0, venueAt(t.slice(lead[0].length)));
+      // `Mexicopoli et Oaxacae factae allocutiones`: a second locative joined to the first.
+      const two = new RegExp(String.raw`^\s+et\s+(${W})\s+${ACT_VERB}`, 'u').exec(t.slice(lead[0].length));
+      if (two) push(two[1]!, lead[0].length);
+    }
+  }
+
+  // A locative before the act's verb elsewhere in the line (`… Constantinopoli habitus`), not opening it: one word in -ae or -i, not a person's genitive.
+  for (const m of t.matchAll(new RegExp(String.raw`(?<=\s)(${W})(?:\s+in\s+(${W}))?\s+${ACT_VERB}`, 'gu'))) {
+    const name = m[1]!.replace(/\.$/u, '');
+    const before = t.slice(0, m.index!).trimEnd().split(/\s+/).pop() ?? '';
+    // After a capitalised genitive, adjective or abbreviation, the word is part of a name (`Americae Latinae`, `S. Georgii`, `Arcem Gandulfi`); after a genitive plural (`servorum Dei`), a genitive. After an accusative in -um (`Coetum Florentiae habita`) or a lower-case word it is read.
+    if (/^\p{Lu}.*(?:ae|i|is|orum|arum|us|a|o|em|am|\.)$/u.test(before) || /(?:orum|arum|publicae)$/u.test(before)) continue;
+    if (notACity(name) || !/(?:ae|i)$/u.test(name) || /ensi$/u.test(name) || PERSON_GENITIVE.test(name)) continue;
+    push(m[2] ? `${name} in ${m[2]}` : name, m.index!);
+  }
+
+  // In sollemnibus X habitis: the place of the rite the act is given at.
+  for (const m of t.matchAll(new RegExp(String.raw`\b[Ii]n sollemnibus\s+(${W})\s+habitis\b`, 'gu'))) push(m[1]!, m.index!);
+
+  // in urbe X / in oppido X / in pago X / in insula X; X in guillemets or bare.
+  for (const m of t.matchAll(new RegExp(String.raw`\b[Ii]n\s+(?:[Uu]rbe|oppido|pago|insula|vico)\s+(?:sancta\s+)?${QNAME}`, 'gu'))) {
+    let name = (m[1] ?? m[2]!).trim();
+    let after = t.slice(m.index! + m[0].length);
+    // A bare name runs no further than the clause allows: `in urbe Mosqua Moderatorem` is not read.
+    if (m[2] !== undefined && !CLAUSE_END.test(after)) {
+      const ws = name.split(/\s+/);
+      while (ws.length > 1 && !CLAUSE_END.test(after)) { after = ` ${ws.pop()}${after}`; }
+      name = ws.join(' ');
+    }
+    if (/^(?:eadem|principe|ipsa)$/u.test(name) || !CLAUSE_END.test(after) || (m[2] !== undefined && notACity(name))) continue;
+    push(name, m.index!);
+  }
+  // in Adj urbe / Adj in urbe (`Statio in Nassaviensi urbe`, `Ancyrana in urbe`), Adj a city's.
+  // Two adjectives on one city noun (`In Mexicana et Guadalaiarensi urbe`, `Mexicopolitana et Monterreyensi in urbe`) are two places.
+  const CADJ = String.raw`\p{Lu}\p{L}+(?:ensi|ana)`;
+  for (const m of t.matchAll(new RegExp(String.raw`\b(?:[Ii]n\s+(${CADJ})(?:\s+et\s+(${CADJ}))?\s+urbe|(${CADJ})(?:\s+et\s+(${CADJ}))?\s+in\s+urbe)\b`, 'gu'))) {
+    if (!CLAUSE_END.test(t.slice(m.index! + m[0].length))) continue;
+    push(m[1] ?? m[3]!, m.index!);
+    const second = m[2] ?? m[4];
+    if (second !== undefined) push(second, m.index! + 1);
+  }
+  // An airport named by its city's genitive: `In urbis Romae aëronavium portu(m)`, `In aëroportu urbis Colombo`.
+  for (const m of t.matchAll(new RegExp(String.raw`\b[Ii]n\s+(?:urbis\s+(${W})\s+(aëronavium\s+portum?|aëroport(?:u|um))|(aëroportu|aëriportu|aëronavium\s+portu)\s+urbis\s+(${W}))`, 'gu'))) {
+    push(m[1] ?? m[4]!, m.index!, `in ${(m[2] ?? m[3]!).replace(/portum$/u, 'portu')}`);
+  }
+  // A building named to its dedication and then its city: `in Stadio « Renato Dall'Ara » dicato Bononiae`.
+  for (const m of t.matchAll(new RegExp(String.raw`\bdicat(?:um|o|is|ae|a|am)\s+(${W})(?=\s*(?:$|[,;(]|\s(?:et|atque|occasione)\b))`, 'gu'))) {
+    if (!notACity(m[1]!) && /(?:ae|i|is)$/u.test(m[1]!) && !COUNTRY_GENITIVE.test(m[1]!)) push(m[1]!, m.index!);
+  }
+  // The city in brackets closing the line, in the locative (`In Sancta Missa in Stadio Bentegodi (Veronae)`, `(Bucarestiis)`); a country in the nominative (`(Albania)`) qualifies the line and is not read.
+  const br = new RegExp(String.raw`\((${NAME})\)\s*\.?\s*$`, 'u').exec(t);
+  if (br && /(?:ae|i|is)$/u.test(br[1]!) && !notACity(br[1]!) && !COUNTRY_GENITIVE.test(br[1]!)) push(br[1]!, br.index);
+  // Adventus in urbem X ibique …: the acts there.
+  for (const m of t.matchAll(new RegExp(String.raw`\bin\s+urbem\s+(${W})\s+ibique\b`, 'gu'))) push(m[1]!, m.index!);
+
+  // In X, X a place named by a noun of geography, opening the line or a clause (`In Portu Principis`, `In Ludoviciano Portu`).
+  for (const m of t.matchAll(new RegExp(String.raw`(?:^|[,;:]\s*)In\s+((?:${W}\s+)?(?:Portu|Litore|Insula|Insulis|Monte|Eremo|Convalle)(?:\s+(?:et\s+)?(?:${W}|\p{L}+ensi\w*|\p{L}+ano)){0,4}|Urbe\s+\p{Lu}\p{L}+)(?=\s*(?:[,;:]|$|\s(?:ad|ob|habit\w*|occasione|a Summo|dum|in)\b))`, 'gu'))) {
+    const name = m[1]!;
+    if (!GEO_HEAD.test(name) && !/^\S+\s+Portu$/u.test(name)) continue;
+    if (/^(?:Portu|Litore|Insula|Insulis|Monte|Eremo|Convalle)$/u.test(name)) continue;
+    push(name.replace(/^Urbe\s+/u, ''), m.index!, venueAt(t.slice(m.index! + m[0].length)));
+  }
+
+  // apud X: a city, not the Holy See, not a building (`apud Basilicam` is a venue), not in an envoy's title.
+  for (const m of t.matchAll(new RegExp(String.raw`\b[Aa]pud\s+(?:urbem\s+)?${QNAME}`, 'gu'))) {
+    const name = (m[1] ?? m[2]!).trim();
+    const after = t.slice(m.index! + m[0].length);
+    // A name in guillemets after a bare *apud* is a building's (`apud « Neuen Messe »`); an adjective in -ana a building's too (`apud Compostellana [basilicam]`).
+    if (m[1] !== undefined && !/^[Aa]pud\s+urbem/u.test(m[0])) continue;
+    if (HOLY_SEE.test(name) || notACity(name) || /ana$/u.test(name) || ENVOY.test(t.slice(Math.max(0, m.index! - 40), m.index! + m[0].length + 20))) continue;
+    // A name before a lower-case noun is an adjective of it (`apud Sybaritanam planitiem`).
+    if (!CLAUSE_END.test(after)) continue;
+    push(name, m.index!);
+  }
+  // (apud Venue, City): the city of a venue the line names in brackets (`Sancta Missa (apud Hortos Tagi, Olisipone)`).
+  for (const m of t.matchAll(new RegExp(String.raw`\(apud\s+([^,()]{2,60}),\s*(${NAME})\)`, 'gu'))) {
+    if (!notACity(m[2]!)) push(m[2]!, m.index!, `apud ${clean(m[1]!)}`);
+  }
+
+  // A city's adjective on a building: `in cathedrali templo Varsaviensi`, `in Teheraniensi aëroportu`, `in Romano aëronavium portu`.
+  const ADJ = String.raw`(\p{Lu}\p{L}+ensi|Romano)`;
+  const BLD = String.raw`(aëroportu|aeroportu|aëronavium\s+portu|portu\s+aëronavium|(?:cathedrali|metropolitano)\s+templo|templo\s+cathedrali|stadio)`;
+  for (const m of t.matchAll(new RegExp(String.raw`\b[Ii]n\s+(?:${BLD}\s+${ADJ}|${ADJ}\s+${BLD}|(aëronavium)\s+${ADJ}\s+(portu))\b`, 'gu'))) {
+    const adj = m[2] ?? m[3] ?? m[6]!;
+    const bld = m[1] ?? m[4] ?? `${m[5]} ${m[7]}`;
+    push(adj, m.index!, `in ${bld}`);
+  }
+
+  return found;
+}
+
+/**
+ * A line's opening journey name, removed (`Iter Apostolicum in Lusitaniam:`, `Iter apostolicum in Hispaniam -`,
+ * `Iter apostolicum in Turciam`): the journey's destination, which is the journey's (spec §5.3), not
+ * the act's place. The rest of the line is read as a line of its own, so that its opening locative is read
+ * (`… in Lusitaniam:Fatimae in Vesperarum celebratione`). The name ends at its colon or dash, or else after
+ * the destination's words in the accusative (`in Mexicum et Cubam`, `in Regnum Unitum`, `in Rempublicam Sancti Marini`).
+ */
+const JOURNEY_OPENING = /^Iter\s+(?:[Aa]postolic(?:um|am)|[Pp]astorale)?\s*(?:Summi\s+Pontificis\s+)?in\s+/u;
+function withoutJourney(t: string): string {
+  const m = JOURNEY_OPENING.exec(t);
+  if (m === null) return t;
+  const rest = t.slice(m[0].length);
+  const cut = /^[^:]{1,80}?(?::|\s[-–]\s)\s*/u.exec(rest);
+  if (cut !== null) return rest.slice(cut[0].length);
+  const words = rest.split(/\s+/);
+  let i = 0;
+  // The destination: accusatives (and *et*), and a republic's genitive name (`Rempublicam Sancti Marini`, `Rem Publicam Azerbaigianiam`).
+  while (i < words.length && (/^(?:et|urbem|Rem)$/u.test(words[i]!) || /^\p{Lu}\p{L}*(?:am|um|em|as|os|es|a|ae|is)$/u.test(words[i]!) && (i === 0 || /^(?:et|urbem|Rem|Regnum|Loca)$/u.test(words[i - 1]!) || /^(?:Unitum|Sancta|Publicam)$/u.test(words[i]!)))) i++;
+  if (i > 0 && /^(?:Rempublicam|Publicam)$/u.test(words[i - 1]!)) while (i < words.length && /^\p{Lu}\p{L}*i$/u.test(words[i]!)) i++;
+  return words.slice(i).join(' ');
+}
+
+/**
+ * The place an index line prints, from its own words only: `{ printed, venue? }`, `null` for a line that
+ * prints none in a form read, or `'two-places'` for a line naming two. A site of Rome and *Romae* or *in
+ * Urbe* are one place (the site lies there); any other two printed places are two.
+ */
+export function readPlace(description: string): { printed: string; venue?: string } | null | 'two-places' {
+  const t = withoutJourney(lineWords(description));
+  const found = findAll(t);
+  if (found.length === 0) return null;
+  // One place per printed form; a site of Rome takes Rome in.
+  const byPrinted = new Map<string, Found>();
+  for (const f of found.sort((a, b) => a.at - b.at)) if (!byPrinted.has(f.printed)) byPrinted.set(f.printed, f);
+  let distinct = [...byPrinted.values()];
+  if (distinct.some((f) => f.site)) distinct = distinct.filter((f) => f.site || !/^(?:Romae|Roma|Urbe)$/u.test(f.printed));
+  // A name read twice, once with its qualifier (`Natali in Brasilia` and `Natali`): one place.
+  distinct = distinct.filter((f) => !distinct.some((g) => g !== f && g.printed.startsWith(`${f.printed} `)));
+  // A line naming its place and *the same city* as the line before (`Eadem in urbe …; adventus in urbem Philadelphiam …`) names two.
+  if (distinct.length > 1 || SAME_CITY.test(t)) return 'two-places';
+  const f = distinct[0]!;
+  return { printed: f.printed, ...(f.venue ? { venue: f.venue } : {}) };
+}
+
+/**
+ * Whether a line names a place in a form not read: travel (*adventus*, *discessus*, *profectio*, *versus*,
+ * *iter*), a city, town or island named by its noun, an airport, the departure *ex urbe*. Such a line
+ * stops a carried place (Review Focus 2) and is given none.
+ */
+export const PLACE_HINT = new RegExp([
+  // Travel, and acts in flight.
+  String.raw`\b(?:[Aa]dventus|[Dd]iscessus|[Pp]rofectio|[Rr]editus|reversurus|rediturus|versus|[Ii]nitium|[Ii]tiner\w*|[Ii]ter|[Ss]tatio|[Pp]eregrinat\w*|velivol\w*|aëri\w*|aërio|aëreo|vehicul\w*)\b`,
+  // A city, a town, an island, a suburb or a spot named by its noun; an airport; outside or near a place.
+  String.raw`\b(?:[Uu]rb(?:e|is|em|s)|oppid\w*|pag(?:o|um)|vic(?:o|um)|insul\w*|suburbi\w*|in loco|aëroport\w*|aeroport\w*|aëronavium|[Ee]xtra|[Aa]pud|[Pp]rope)\b`,
+  // A city's adjective (`Edimburgensis`, `Claromontano`, `Manilensi`).
+  String.raw`\b\p{Lu}\p{L}+(?:ens(?:i|is|em|e|ium|ibus)|an(?:o|a|um|ae)|in(?:o|a|um))\b`,
+  // A locative closing the line (`… apud Collegium Nostrae Dominae Daccae`).
+  String.raw`\b\p{Lu}\p{L}+(?:ae|i)\s*[.)]?\s*$`,
+].join('|'), 'u');
+
+/** *The same city* as the line before (`Eadem in urbe habitae homiliae`, `Habitae in eadem urbe`): the line names its place by the line before's. */
+export const SAME_CITY = /\b(?:[Ee]adem\s+in\s+urbe|[Ii]n\s+eadem\s+urbe)\b/u;
+
+/** Travel words: a line naming its place and a journey's leg leads no dittos. */
+const TRAVEL = /\b(?:[Aa]dventus|[Dd]iscessus|[Pp]rofectio|[Rr]editus|reversurus|rediturus|versus|[Ii]nitium|[Ii]tiner\w*|[Ii]ter)\b/u;
+
+/** The key of an entry in placesForEntries' map: pagelessKey and the page. */
+export const placeKey = (e: ActaEntry): string => `${pagelessKey(e)}|${e.page}`;
+
+/**
+ * The place of every entry the address rule covers (addressRuled), in index order, keyed by placeKey.
+ * An entry's own reading comes first. An *Itinera Apostolica* entry that prints no place takes the place of
+ * the lead line before it (`carried: true`, spec §7a), as a ditto line takes its date, and only while:
+ *
+ * - it prints no place of its own, in a form read or not (PLACE_HINT): a line naming another place stops the carry;
+ * - it is under the same heading (a new journey's heading, or a new category, stops it);
+ * - it has the lead line's date: a new dated stop stops it (AAS 71 (1979) 1096, *Allocutiones et homiliae*
+ *   of 30 September, follows *Statio in urbe Dublino* of the 29th and was given at Galway and Knock);
+ * - the lead line named one place (`'two-places'` carries nothing).
+ *
+ * An entry with no reading and no carry is absent from the map.
+ */
+export function placesForEntries(entries: readonly ActaEntry[]): Map<string, PlaceReading | 'two-places'> {
+  const out = new Map<string, PlaceReading | 'two-places'>();
+  type Lead = { printed: string; category: string; date: string; source: string };
+  // The lead line whose place its dittos take; and the line before, whose place *eadem in urbe* takes.
+  let lead: Lead | null = null;
+  let before: Lead | null = null;
+  for (const e of entries) {
+    if (!addressRuled(e)) continue;
+    const source = `${e.series}|${e.volume}|${e.part ?? ''}`;
+    const t = entryText(e);
+    const line = lineWords(e.raw);
+    const itinera = categoryForHeading(e.category)?.id === ITINERA;
+    // A line of the year's list of journeys (`SUMMUS PONTIFEX HAS NATIONES INVISIT`) is no act (itineraClass): it is not read.
+    const own = /HAS NATIONES INVISIT/u.test(e.category) ? null : readPlace(t);
+    const prior = before;
+    before = null;
+    if (own === 'two-places') { out.set(placeKey(e), own); lead = null; continue; }
+    if (own !== null) {
+      out.set(placeKey(e), { printed: own.printed, ...(own.venue ? { venue: own.venue } : {}), line });
+      const here = { printed: own.printed, category: e.category, date: e.date, source };
+      // A line that also travels (`Initium itineris … et allocutio in Romano aëronavium portu`) leads no dittos: the acts after it may be in flight or at the next stop.
+      lead = itinera && !TRAVEL.test(t) ? here : null;
+      before = itinera ? here : null;
+      continue;
+    }
+    const same = (l: Lead | null): l is Lead => l !== null && itinera && l.category === e.category && l.source === source;
+    // *Eadem in urbe*, the line's only place: the line before's, on whatever day (AAS 71 (1979) 1251, after *Vasintoniae habitae* of the day before).
+    if (SAME_CITY.test(t) && same(prior)) {
+      out.set(placeKey(e), { printed: prior.printed, carried: true, line });
+      lead = { ...prior, date: e.date };
+      before = lead;
+      continue;
+    }
+    if (same(lead) && !PLACE_HINT.test(t) && lead.date === e.date) {
+      out.set(placeKey(e), { printed: lead.printed, carried: true, line });
+      before = lead;
+      continue;
+    }
+    lead = null;
+  }
+  return out;
+}
