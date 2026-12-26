@@ -22,6 +22,14 @@ export interface IndexCorrection {
   indexLine: string;
   /** The act's own dating evidence, quoted, and where it was read. */
   evidence: string;
+  /**
+   * The row confirms its entry's ditto chain (the deferred addresses, ruling 3): the entry is
+   * dated `????` (a year the index does not print), and the row's year is then the year of every
+   * entry of the same chain (index.ts `dateNoteRef`) that no row of its own re-dates, the entries
+   * before the row's as well as after it, and of no entry outside it (match.ts correctedEntries).
+   * Written only where the evidence shows the chain's acts to be of that year.
+   */
+  chain?: true;
 }
 
 /**
@@ -797,6 +805,38 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
       + "AAS-49-1957-ocr.pdf, read with pypdf on 2026-12-26) -- 24 February 1957. The index line before the entry, `1.957 Ian. 16 Docentibus atque alumnis Universitatis studiorum Ibero-Ame- / ricanae in Mexico 65` (aas-49-1957.txt l. 474), prints the year as `1.957`, which the parser does not read as a year: the line is dropped (reported, §3) and the dittos after it inherit the year 1956 (and, on the next line, December) from *Docentibus Sodalitatum pro Schola Catholica in Bavaria* (31 December 1956). "
       + "CodeRabbit, PR #80.",
   },
+  // PR #83's review (CodeRabbit, 2026-12-26): the Benin-Uganda-Sudan journey of February 1993, whose first index line prints
+  // no year, so that its dittos inherit 1992 from the journey listed before it; each read against the volume's own dating note.
+  '1993:937': {
+    printed: '1992-02-03',
+    date: '1993-02-03',
+    indexLine: 'Febr. 3 Cotonuae, ad episcopos habita 937',
+    evidence: 'The volume\'s dating note to the address reads \'* Die 3 m. Februarii a. 1993.\' (AAS 85 (1993) 937, the store text ~/development/sources/AAS/txt/aas-85-1993.txt (its form-feed page 937), read 2026-12-26, l. 45694) -- 3 February 1993. The index opens the journey\'s list, under `Ex HABITIS DUM SUMMUS PONTIFEX AFRICAM OCCIDENTALEM ET ORIENTALEM / PERAGRAT DELECTAE ALLOCUTIONES` (aas-85-1993.txt ll. 397-399), with `Febr. 3 Cotonuae, ad episcopos habita 937` (l. 402), printing no year: the line and its dittos inherit 1992 from the journey listed before it (Santo Domingo, October 1992, ll. 387-392). CodeRabbit, PR #83.',
+  },
+  '1993:943': {
+    printed: '1992-02-03',
+    date: '1993-02-08',
+    indexLine: '» Kampalae, ad nationum oratores habita 943',
+    evidence: 'The volume\'s dating note to the address reads \'* Die 8 m. Februarii a. 1993.\' (AAS 85 (1993) 943, the store text ~/development/sources/AAS/txt/aas-85-1993.txt (its form-feed page 943), read 2026-12-26, l. 45999) -- 8 February 1993. The index opens the journey\'s list, under `Ex HABITIS DUM SUMMUS PONTIFEX AFRICAM OCCIDENTALEM ET ORIENTALEM / PERAGRAT DELECTAE ALLOCUTIONES` (aas-85-1993.txt ll. 397-399), with `Febr. 3 Cotonuae, ad episcopos habita 937` (l. 402), printing no year: the line and its dittos inherit 1992 from the journey listed before it (Santo Domingo, October 1992, ll. 387-392), and this line, printing no day (l. 403), Cotonou\'s day 3 as well. CodeRabbit, PR #83.',
+  },
+  '1993:947': {
+    printed: '1992-02-09',
+    date: '1993-02-09',
+    indexLine: '» 9 Kampalae, ad sodales Secretariae Synodi pro Africa habita . . 947',
+    evidence: 'The volume\'s dating note to the address reads \'* Die 9 m. Februarii a. 1993.\' (AAS 85 (1993) 947, the store text ~/development/sources/AAS/txt/aas-85-1993.txt (its form-feed page 947), read 2026-12-26, l. 46200) -- 9 February 1993. The index opens the journey\'s list, under `Ex HABITIS DUM SUMMUS PONTIFEX AFRICAM OCCIDENTALEM ET ORIENTALEM / PERAGRAT DELECTAE ALLOCUTIONES` (aas-85-1993.txt ll. 397-399), with `Febr. 3 Cotonuae, ad episcopos habita 937` (l. 402), printing no year: the line and its dittos inherit 1992 from the journey listed before it (Santo Domingo, October 1992, ll. 387-392). CodeRabbit, PR #83.',
+  },
+  '1993:956': {
+    printed: '1992-02-10',
+    date: '1993-02-10',
+    indexLine: '» 10 Khartumiae, ad Reipublicae praesidem habita 956',
+    evidence: 'The volume\'s dating note to the address reads \'* Die 10 m. Februarii a. 1993.\' (AAS 85 (1993) 956, the store text ~/development/sources/AAS/txt/aas-85-1993.txt (its form-feed page 956), read 2026-12-26, l. 46701) -- 10 February 1993. The index opens the journey\'s list, under `Ex HABITIS DUM SUMMUS PONTIFEX AFRICAM OCCIDENTALEM ET ORIENTALEM / PERAGRAT DELECTAE ALLOCUTIONES` (aas-85-1993.txt ll. 397-399), with `Febr. 3 Cotonuae, ad episcopos habita 937` (l. 402), printing no year: the line and its dittos inherit 1992 from the journey listed before it (Santo Domingo, October 1992, ll. 387-392). CodeRabbit, PR #83.',
+  },
+  '1993:959': {
+    printed: '1992-02',
+    date: '1993-02-10',
+    indexLine: '» » Khartumiae, ad Christifideles congregatos habita .... . 959',
+    evidence: 'The volume\'s dating note to the address reads \'* Die 10 m. Februarii a. 1993\' (AAS 85 (1993) 959, the store text ~/development/sources/AAS/txt/aas-85-1993.txt (its form-feed page 959), read 2026-12-26, l. 46861) -- 10 February 1993. The index opens the journey\'s list, under `Ex HABITIS DUM SUMMUS PONTIFEX AFRICAM OCCIDENTALEM ET ORIENTALEM / PERAGRAT DELECTAE ALLOCUTIONES` (aas-85-1993.txt ll. 397-399), with `Febr. 3 Cotonuae, ad episcopos habita 937` (l. 402), printing no year: the line and its dittos inherit 1992 from the journey listed before it (Santo Domingo, October 1992, ll. 387-392). CodeRabbit, PR #83.',
+  },
   '1986:302': {
     printed: '1985-10-17',
     date: '1985-11-17',
@@ -845,6 +885,527 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
     indexLine: '» » 24 Ineunte secundo extraordinario coetu Synodi episcoporum, / viginti post annos quam Concilium Vaticanum II est con- / 426',
     evidence: "The volume's dating note to the address reads '* Die 24 m. Novembris a. 1985.' (AAS 78 (1986), the act opening at p. 426, AAS-78-1986-ocr.pdf, "
       + "read with pypdf on 2026-12-26) -- 24 November 1985. The index line before it, `» Nov. 5 331` (aas-78-1986.txt l. 256; for the homily `» Nov. 235`, l. 181), prints the new month with a page and no text the OCR kept, so the parser opens no entry there (reported, §3) and the dittos after it inherit October from the entry before. CodeRabbit, PR #80.",
+  },
+  // The deferred addresses, ruling 3 (owner, 2026-12-26): the address entries the index dates to the
+  // month only, or prints without a readable year, dated from the act itself, read in the store on
+  // 2026-12-26 (the volume text ~/development/sources/AAS/txt where it has the volume, the volume PDF
+  // through pdftotext otherwise; line numbers are the extraction's, on the act's page). A date only
+  // vatican.va gives is applied citing it, as 1919:111 and 1945:33, and listed in issue #81 part 2
+  // (1913:147, 1967:960). The two rows marked `chain` (1963:89, 1963:671) confirm the year of their
+  // whole ditto chain (match.ts correctedEntries). Then the index's wrong months the store exposed:
+  // AAS 75-I (1983), the June journey to Poland under `1983 Ian. 20`; AAS 80 (1988), the March chain
+  // after the fused 1296 and the June chain after the Reagan address's broken second line.
+  "1911:655": {
+    printed: "????-11",
+    date: "1911-11-29",
+    indexLine: "Vi ringrazio. - Habita occasione impositionis bireti / novis Cardinalibus",
+    evidence: "AAS 3 (1911) 655, aas-03-1911.txt (form-feed page 655), read 2026-12-26, ll. 15-17 'ALLOCUTIO / HABITA OCCASIONE IMPOSITIONIS B FRETI NOVIS CARDINALIBUS / DIE XXIX NOVEMBRIS MCMXI.' (the OCR's `B FRETI` for BIRETI), l. 18 'Vi ringrazio, Signor Cardinale' -- 29 November 1911. The index prints the month only, under a year column the parser cannot read (`????-11`).",
+  },
+  "1915:33": {
+    printed: "1915-01",
+    date: "1915-01-22",
+    indexLine: "1915 Ian. Convocare vos. - Habita in Consistorio ..... 33",
+    evidence: "AAS 7 (1915) 33, aas-07-1915.txt (form-feed page 33), read 2026-12-26, ll. 5-6 'ALLOCUTIO / HABITA IN CONSISTORIO DIEI 22 IANUARII 1915', l. 8 'Convocare vos hodierno die visum est Nobis' -- 22 January 1915. The index prints the month only.",
+  },
+  "1915:509": {
+    printed: "1915-12",
+    date: "1915-12-06",
+    indexLine: "Dec. Nostis profecto. - Habita in Consistorio . . . . . 509",
+    evidence: "AAS 7 (1915) 509, aas-07-1915.txt (form-feed page 509), read 2026-12-26, ll. 5-12 'SACRUM CONSISTORIUM / … / Die 6 decembris 1915 in palatio apostolico Vaticano habitum est / Consistorium secretum, cuius Acta ex ordine referuntur: / i. - ALLOCUTIO SS. D. N. BENEDICTI PP. XV / … / Nostis profecto quaenam obstiterint caussae' -- 6 December 1915 (l. 1 is the fascicle's date, 9 December). The index prints the month only.",
+  },
+  "1916:95": {
+    printed: "1916-03",
+    date: "1916-03-06",
+    indexLine: "1916 Mart. Al vescovo. - Ad divini verbi per Quadragesimam in / Urbe praecones.",
+    evidence: "AAS 8 (1916) 95, aas-08-1916.txt (form-feed page 95), read 2026-12-26, ll. 14-17 'SERMO / HABITUS DIE VI MARTII AD DIVINI VERBI PER QUADRAGESIMALI IN URBE / PRAECONES. / Al Vescovo che, secondo un lodevole costume' -- 6 March, of the volume's year 1916. The index prints the month only.",
+  },
+  "1916:465": {
+    printed: "1916-12",
+    date: "1916-12-04",
+    indexLine: "1916 Dec. Quandoquidem. - Habita in Consistorio.",
+    evidence: "AAS 8 (1916) 465, aas-08-1916.txt (form-feed page 465), read 2026-12-26, ll. 5-12 'SACRUM CONSISTORIUM / … / Die 4 decembris 1916 in palatio apostolico Vaticano habitum est / Consistorium secretum, cuius Acta ex ordine referuntur: / i. - ALLOCUTIO SS. D. N. BENEDICTI PP. XV / … / Quandoquidem quae huic Apostolicae Sedi' -- 4 December 1916 (l. 1 is the fascicle's date, 9 December). The index prints the month only.",
+  },
+  "1920:223": {
+    printed: "1920-05",
+    date: "1920-05-13",
+    indexLine: "In solemni canonizatione Bb. Gabrielis a Virgine per­ / dolente et Margaritae Mariae Alacoque, habita in / Basilica Vaticana, die 13 maii 1920, festo Ascen­ / sionis Domini........ / Homilia Sanctissimi Domini Nostri 223",
+    evidence: "AAS 12 (1920) 222-223, aas-12-1920.txt, read 2026-12-26: form-feed page 222 (its running head OCR'd `322`) ll. 2-5 'IN SOLEMNI CANONIZATIONE / BB. GABRIELIS A VIRGINE PERDOLENTE ET MARGARITAE MARIAE ALACOQUE, / HABITA IN BASILICA VATICANA, DIE XIII MAII MCMXX, FESTO ASCENSIONIS / DOMINI.'; the homily p. 223 ll. 2-4 'HOMILIA SANCTISSIMI DOMINI NOSTRI / VENERABILES FRATRES, DILECTI FILII, / Triumphalem recolentibus hodierno die reditum Iesu Do-' -- 13 May 1920. The index prints the month only.",
+  },
+  "1921:93": {
+    printed: "1921-02",
+    date: "1921-02-07",
+    indexLine: "Febr. È bello il nome. - Ad parochos et ad quadragesimae / in Urbe concionatores",
+    evidence: "AAS 13 (1921) 93, aas-13-1921.txt (form-feed page 93), read 2026-12-26, ll. 2-5 'SERMO / AD PAROCHOS ET AD QUADRAGESIMALIS IN URBE CONCIONATORES / (VII februarii MCMXXI) / E bello il nome di «uomini di Dio»' -- 7 February 1921. The index prints the month only.",
+  },
+  "1948:144": {
+    printed: "????-04-05",
+    date: "1948-04-05",
+    indexLine: "194S Apr. 5 Ad christifideles Romae coadunatos ad beatificationem Fratris Be­ / nildi celebrandam 144",
+    evidence: "AAS 40 (1948) 144, PDF page 144 of AAS-40-1948-ocr.pdf, read 2026-12-26, pdftotext l. 27 '… celebrandam*' (the heading's mark), l. 33 '* H a b i t a d i e 5 A p r i l i s m e n s i s a. 1 9 4 8 .' -- 5 April 1948. The index's year `194S` is broken (`????-04-05`); the day and month are the index's.",
+  },
+  "1949:218": {
+    printed: "1949-05",
+    date: "1949-05-06",
+    indexLine: "Maii Ad novum Legatum Reipublicae Panamensis 218",
+    evidence: "AAS 41 (1949) 218, PDF page 218 of AAS-41-1949-ocr.pdf, read 2026-12-26, pdftotext l. 29 'Ad Excmum Virum Ramon Arias Feraud, Panamensis Reipublicae Legatum … litteras publicas porrigentem*', l. 38 '* Habita die 6 Maii mensis a. 1949.' -- 6 May 1949. The index prints the month only.",
+  },
+  "1949:283": {
+    printed: "1949-05",
+    date: "1949-05-07",
+    indexLine: "» Ad Delegatos Sodalitatis, cui nomen « Union Internationale des As­ / sociations Patronales Catholiques », ob nonum Conventum inter­ / nationalem Romae coadunatos 283",
+    evidence: "AAS 41 (1949) 283, PDF page 283 of AAS-41-1949-ocr.pdf, read 2026-12-26, pdftotext l. 36 '* Habita die 7 Maii mensis a. 1949.' -- 7 May 1949. The index prints the month only.",
+  },
+  "1949:547": {
+    printed: "1949-09",
+    date: "1949-09-11",
+    indexLine: "» Sept. U Sociis Unionis sodalitatum cui nomen « Mouvement Ouvrier Chré­ / tien de Belgique », ad S. Sedem peregrinantibus ... . . 547",
+    evidence: "AAS 41 (1949) 547, PDF page 547 of AAS-41-1949-ocr.pdf, read 2026-12-26, pdftotext l. 30 'de Belgique », ad S. Sedem peregrinantium. *', l. 34 '* Habita die 11 Septembris mensis a. 1948.' -- the footnote prints 1948, the index (volume 1949, `Sept.`) and vatican.va ('Aux membres du Mouvement ouvrier chrétien de Belgique', 11 septembre 1949) 1949: the day is common to all three, the year disputed. The entry is held all the same (ACTA_HOLDS '1949:547', issue #81 part 1); this row gives it the day.",
+  },
+  "1955:551": {
+    printed: "1955-07",
+    date: "1955-07-26",
+    indexLine: "Iulii » Dirigentibus ac Sociis Sodalitatis ab Actione Catholica Belgicae, / « Jeunesse Indépendante Catholique Féminine » nuncupatae, / XXV annos ab eadem Sodalitate instituta celebrantibus, / Romae peregrinationis causa coadunatis 551",
+    evidence: "AAS 47 (1955) 551, PDF page 551 of AAS-47-1955-ocr.pdf, read 2026-12-26, pdftotext ll. 32-35 'ALLOCUTIO / Dirigentibus ac Sociis Sodalitatis ab Actione Catholica Belgicae, « Jvanesse Indépendante Catholique Féminine » nuncupatae, … causa coadunatis*', l. 38 (the footnote run into the text by the extraction) '* H a b i t a d i e 26 I u l i i m e n s i s a. 1955' -- 26 July 1955. The index prints the month only.",
+  },
+  "1955:601": {
+    printed: "1955-08",
+    date: "1955-08-26",
+    indexLine: "Aug. » Iis quae interfuerunt Conventui internationali e Dirigentibus / catholicis puellarum, quae « guides » vulgo appellantur, Ro­ / mae habito 601",
+    evidence: "AAS 47 (1955) 601, PDF page 601 of AAS-47-1955-ocr.pdf, read 2026-12-26, pdftotext l. 33 'puellarum, quae « guides » vulgo appellantur, Romae habito. *', l. 36 '* D i e 26 A u g u s t i m e n s i s a. 1955.' -- 26 August 1955. The index prints the month only.",
+  },
+  "1958:282": {
+    printed: "1958-04",
+    date: "1958-04-11",
+    indexLine: "» » n Iis qui interfuerunt Conventui studiorum de Monachatu virorum / Orientalium, Romae habito . 282",
+    evidence: "AAS 50 (1958) 282, PDF page 282 of AAS-50-1958-ocr.pdf, read 2026-12-26, pdftotext l. 14 'lis qui interfuerunt Conventui studiorum de Monachatu virorum Orientalium, Romae habito. *', l. 31 '* Habita die 11 Aprilis mensis a. 1958.' -- 11 April 1958. The index's day is the OCR's `n` (month only).",
+  },
+  "1961:728": {
+    printed: "1961-11",
+    date: "1961-11-07",
+    indexLine: "» » Concilio Oecumenico Vaticano II apparando: Beatissimi / Patris spes et vota 728",
+    evidence: "AAS 53 (1961) 728, PDF page 728 of AAS-53-1961-ocr.pdf, read 2026-12-26, pdftotext l. 13 'Habita in secunda plenaria Sessione Commissionis Centralis Concilio Oecumenico Vaticano H apparando: Beatissimi Patris spes et vota. *', l. 37 '* Die 7 Novembris mensis a. 1961.' -- 7 November 1961. The index prints the month only.",
+  },
+  "1962:786": {
+    printed: "1962-10",
+    date: "1962-10-11",
+    indexLine: ")) » il Ad S. Concilii Patres, ineunte PRIMA CONCILII SESSIONE .... 786",
+    evidence: "AAS 54 (1962) 785-786, PDF pages 785-786 of AAS-54-1962-ocr.pdf, read 2026-12-26, pdftotext: p. 785 ll. 22-34 'ACTA IOANNIS PP. XXIII / CONCILIUM OECUMENICUM VATICANUM II / SOLLEMNITER / INCHOATUR / Feria quinta, die xi Octobris anno m c m l x i i , Maternitatis Beatae Mariae / Virginis festo'; p. 786 ll. 14-21 'habita est haec / SUMMI PONTIFICIS ALLOCUTIO / Venerabiles / Fratres, / Gaudet Mater Ecclesia' -- 11 October 1962. The index's day is the OCR's `il` (month only). The row applies to the Allocutiones line alone (the other entry at the key, under *Concilium Vaticanum II (ritus)*, prints `1962 Oct. 11` and is held as OCR-damaged).",
+  },
+  "1966:649": {
+    printed: "1966-07",
+    date: "1966-07-11",
+    indexLine: "» » il Iis qui interfuerunt Coetui v. d. « Simposio » a theologis doctisque / viris habito de originali peccato 649",
+    evidence: "AAS 58 (1966) 649, PDF page 649 of AAS-58-1966-ocr.pdf, read 2026-12-26, pdftotext l. 31 '… habito de originali peccato. *', l. 37 '* Die 11 mensis iulii a. 1966.' -- 11 July 1966. The index's day is the OCR's `il` (month only).",
+  },
+  "1967:404": {
+    printed: "1967-04",
+    date: "1967-04-07",
+    indexLine: "» » T Ad Excmos Praesules e Coetu Italicorum Episcoporum, qui Romae / secundo post exactam Oecumenicam Synodum Conventui inter­ / fuerunt 404",
+    evidence: "AAS 59 (1967) 404, PDF page 404 of AAS-59-1967-ocr.pdf, read 2026-12-26, pdftotext l. 31 'secundo post exactam Oecumenicam Synodum Conventui interfuerunt. *', l. 50 '* Die 7 mensis aprilis a. 1967.' -- 7 April 1967. The index's day is the OCR's `T` (month only).",
+  },
+  "1967:513": {
+    printed: "1967-05",
+    date: "1967-05-10",
+    indexLine: "» » IO Christifidelibus in Petriana Basilica coram admissis 513",
+    evidence: "AAS 59 (1967) 513, PDF page 513 of AAS-59-1967-ocr.pdf, read 2026-12-26, pdftotext l. 6 'Christifidelibus in Petriana Basilica coram admissis. *', l. 36 '* Die .10 mensis maii a. 1967.' -- 10 May 1967. The index's day is the OCR's `IO` (month only).",
+  },
+  "1971:745": {
+    printed: "1971-09",
+    date: "1971-09-08",
+    indexLine: "» Sept. S Ad Benedictinos monachos, in Sublacensi sacro Specu, quo / Summus Pontifex, proximo iam die Episcopalis Synodi / ineundae, peregrinatus est . 745",
+    evidence: "AAS 63 (1971) 745, PDF page 745 of AAS-63-1971-ocr.pdf, read 2026-12-26, pdftotext l. 35 '… Pontifex, proximo iam die Episcopalis Synodi ineundae, peregrinatus est.*', l. 45 '* Die 8 mensis septembris a. 1971.' -- 8 September 1971. The index's day is the OCR's `S` (month only); the entry is one of the 75 of `XÍII - ALLOCUTIONES` (the deferred addresses, ruling 1).",
+  },
+  "1974:192": {
+    printed: "1974-02",
+    date: "1974-02-01",
+    indexLine: "» Febr. i Iis qui interfuerunt legumlatorum Coetui « Euro-Africano » Ro­ / mae celebrato 192",
+    evidence: "AAS 66 (1974) 192, PDF page 192 of AAS-66-1974-ocr.pdf, read 2026-12-26, pdftotext l. 18 'Iis qui interfuerunt legumlatorum Coetui « Euro-Africano » Romae celebrato. *', l. 39 '* Die 1 mensis februarii a. 1974.' -- 1 February 1974. The index's day is the OCR's `i` (month only).",
+  },
+  "1976:201": {
+    printed: "1976-02",
+    date: "1976-02-02",
+    indexLine: "» Febr. antiquum morem traditi sunt 201",
+    evidence: "AAS 68 (1976) 201, PDF page 201 of AAS-68-1976-ocr.pdf, read 2026-12-26, pdftotext l. 19 'In festo Praesentationis Domini, cum cerei, more antiquitus tradito, Beatissimo Patri oblati sunt. *', l. 31 '* Die 2 mensis februarii a. 1976.' -- 2 February 1976. The index prints the month only (its day lost to the line before).",
+  },
+  "1976:265": {
+    printed: "1976-04",
+    date: "1976-04-15",
+    indexLine: "» Apr. Domini 265",
+    evidence: "AAS 68 (1976) 265, PDF page 265 of AAS-68-1976-ocr.pdf, read 2026-12-26, pdftotext l. 7 'Domini », Beatissimo Patre Sacrum peragente. *', l. 31 '* Die 15 mensis aprilis a. 1976.' -- 15 April 1976. The index prints the month only.",
+  },
+  "1976:126": {
+    printed: "1976-12",
+    date: "1975-12-20",
+    indexLine: "» » Romanae Civitatis magistro et administrorum coetui, Anno Sacri / Iubilaei ad finem vertente 126",
+    evidence: "AAS 68 (1976) 126, PDF page 126 of AAS-68-1976-ocr.pdf, read 2026-12-26, pdftotext l. 6 'Romanae Civitatis magistro et Administratorum Coetui, Anno Sacro Iubilaei ad finem vertente. *', l. 34 (the footnote run into the text by the extraction) '* Die 20 mensis decembris a. 1975.' -- 20 December 1975, the Holy Year's end; the index's ditto reads December of 1976.",
+  },
+  "1976:458": {
+    printed: "1976-06",
+    date: "1976-06-11",
+    indexLine: "» » il Flandrensibus Viris a Secretis operariorum Consociationum Bel­ / gicae nationis, Romae studii causa degentibus 458",
+    evidence: "AAS 68 (1976) 458, PDF page 458 of AAS-68-1976-ocr.pdf, read 2026-12-26, pdftotext l. 14 'Flandrensihus Viris a Secretis operariorum consociationum Belgicae nationis, Romae studii causa degentibus.*', l. 31 '* Die 11 mensis iunii a. 1976.' -- 11 June 1976. The index's day is the OCR's `il` (month only).",
+  },
+  "1977:575": {
+    printed: "1977-06",
+    date: "1977-06-04",
+    indexLine: "» » Ad sacros Praesules ineridianae Gallicae regionis, occasione visi- / 575",
+    evidence: "AAS 69 (1977) 575, PDF page 575 of AAS-69-1977-ocr.pdf, read 2026-12-26, pdftotext l. 8 'Ad sacros Praesules meridianae Galliae Regionis, occasione ipsorum visitationis « Ad limina » coram admissos.*', l. 40 '* Die 4 m. iunii a. 1977.' -- 4 June 1977. The index prints the month only.",
+  },
+  "1978:111": {
+    printed: "1977-12",
+    date: "1977-12-03",
+    indexLine: "» » Ad Nicolaum Parsberg Sigurdsson, Islandiae apud Sedem Apo­ / stolicam Legatum 111",
+    evidence: "AAS 70 (1978) 111, PDF page 111 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext l. 9 '… Pontifici tradentem.*', l. 40 '* Die 3 m. decembris a. 1977.' -- 3 December 1977. The index prints the month only.",
+  },
+  "1978:112": {
+    printed: "1977-12",
+    date: "1977-12-03",
+    indexLine: "» » » Ad Salah Omar Al-Ali, Reipublicae Iraquianae apud Sedem Apo­ / stolicam Legatum 112",
+    evidence: "AAS 70 (1978) 112, PDF page 112 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext l. 7 'Ad Exc.um Virum Salali Omar Al-AIi, Reipublicae Iraquianae apud Sedem Apostolicam Legatum, demandati muneris testes Litteras Summo Pontifici tradentem.*', l. 34 '* Die 3 m. decembris a. 1977.' -- 3 December 1977. The index prints the month only.",
+  },
+  "1980:297": {
+    printed: "1980-03",
+    date: "1980-03-21",
+    indexLine: "» » Ad Exc.mum Virum Ioannem Bernardum Moli, apud Sanctam / Sedem Ugandae Legatum constitutum, crediti sibi muneris / testes Litteras Summo Pontifici tradentem 297",
+    evidence: "AAS 72 (1980) 297, PDF page 297 of AAS-72-1980-ocr.pdf, read 2026-12-26, pdftotext l. 15 '… Pontifici tradentem.*', l. 42 '* Die 21 m. Martii a. 1980.' -- 21 March 1980. The index prints the month only.",
+  },
+  "1985:642": {
+    printed: "1985-01",
+    date: "1985-01-11",
+    indexLine: "» » II Ad Exc.mum Virum Joung Hoon Kang, Coreae apud Sedem / Apostolicam constitutum Legatum 642",
+    evidence: "AAS 77 (1985) 642, PDF page 642 of AAS-77-1985-ocr.pdf, read 2026-12-26, pdftotext l. 11 'constitutum Legatum.*', l. 35 '* Die 11 m. Ianuarii a. 1985.' -- 11 January 1985. The index's day is the OCR's `II` (month only).",
+  },
+  "1986:409": {
+    printed: "1985-10",
+    date: "1985-10-28",
+    indexLine: "» » Ad eos qui mutuas relationes fovent inter Catholicos et Iudaeos, / XX anno elapso a promulgata declaratione «Nostra aetate» 409",
+    evidence: "AAS 78 (1986) 409, PDF page 409 of AAS-78-1986-ocr.pdf, read 2026-12-26, pdftotext l. 19 'habita.*', l. 39 '* Die 28 m. Octobris a. 1985.' -- 28 October 1985. The index prints the month only.",
+  },
+  "1986:356": {
+    printed: "1985-10",
+    date: "1985-11-14",
+    indexLine: "» » Ad eos qui, in Statibus Foederatis Americae Sept. itinerum / 356",
+    evidence: "AAS 78 (1986) 356, PDF page 356 of AAS-78-1986-ocr.pdf, read 2026-12-26, pdftotext l. 33 'procurationes exercent coram admissos.*', l. 46 '* Die 14 m. Novembris a. 1985.' -- 14 November 1985. The index prints no month of its own and its ditto reads October: the act is of November.",
+  },
+  "1986:369": {
+    printed: "1985-10",
+    date: "1985-11-18",
+    indexLine: "» » Ad eos qui plenario coetui Pontifici Consilii «Cor unum» / 369",
+    evidence: "AAS 78 (1986) 369, PDF page 369 of AAS-78-1986-ocr.pdf, read 2026-12-26, pdftotext l. 32 'coram admissos.*', l. 43 '* Die 18 m. Novembris a. 1985.' -- 18 November 1985. The index prints no month of its own and its ditto reads October: the act is of November.",
+  },
+  "1986:372": {
+    printed: "1985-10",
+    date: "1985-11-18",
+    indexLine: "» » Ad sodales Congr. SS. Redemptoris qui generali capitulo inter- / 372",
+    evidence: "AAS 78 (1986) 372, PDF page 372 of AAS-78-1986-ocr.pdf, read 2026-12-26, pdftotext l. 20 'Ad sodales Congregationis Ss.mi Redemptoris qui generali capitulo interfuerunt coram admissos.*', l. 39 '* Die 18 m. Novembris a. 1985.' -- 18 November 1985. The index prints no month of its own and its ditto reads October: the act is of November.",
+  },
+  "1986:420": {
+    printed: "1985-10",
+    date: "1985-11-21",
+    indexLine: "» » » Ad academicas auctoritates, docentes alumnosque Pont. Insti- / 420",
+    evidence: "AAS 78 (1986) 420, PDF page 420 of AAS-78-1986-ocr.pdf, read 2026-12-26, pdftotext l. 7 'Musica Sacra.*', l. 37 '* Die 21 m. Novembris a. 1985.' -- 21 November 1985. The index prints no month of its own and its ditto reads October: the act is of November.",
+  },
+  "1986:438": {
+    printed: "1985-12",
+    date: "1985-12-08",
+    indexLine: "» » Post expletam Synodum extraordinariam in basilica Petriana, / 438",
+    evidence: "AAS 78 (1986) 438, PDF page 438 of AAS-78-1986-ocr.pdf, read 2026-12-26, pdftotext l. 32 'Immaculatae in basilica Petriana mane habita.*', l. 50 '* Die 8 m. Decembris a. 1985.' -- 8 December 1985. The index prints the month only.",
+  },
+  "1986:613": {
+    printed: "1985-12",
+    date: "1985-12-19",
+    indexLine: "» » Ad quosdam episcopos rituum Syro-Malabarici et Syro-Malan- / 613",
+    evidence: "AAS 78 (1986) 613, PDF page 613 of AAS-78-1986-ocr.pdf, read 2026-12-26, pdftotext l. 31 'coram admissos.*', l. 36 '* Die 19 m. Decembris a. 1985.' -- 19 December 1985. The index prints the month only.",
+  },
+  "1988:369": {
+    printed: "1987-10",
+    date: "1987-10-01",
+    indexLine: "» Oct. In Vaticana basilica habita, VII ineunte ordinario generali / coetu Synodi Episcoporum 369",
+    evidence: "AAS 80 (1988) 369, PDF page 369 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 8 'episcoporum. *', l. 43 '* Die 1 m. Octobris a. 1987.' -- 1 October 1987. The index prints the month only.",
+  },
+  "1988:373": {
+    printed: "1987-10",
+    date: "1987-10-04",
+    indexLine: "In Petriana basilica habita, ob decretos Marcello Callo, Pe- / trinae Morosini et Antoniae Mesina Beatorum caelitum / honores 373",
+    evidence: "AAS 80 (1988) 373, PDF page 373 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 30 'caelitum honores.*', l. 53 '* Die 4 m. Octobris a. 1987.' -- 4 October 1987. The index prints the month only.",
+  },
+  "1988:702": {
+    printed: "1987-11",
+    date: "1987-11-01",
+    indexLine: "» Nov. In Vaticana basilica habita, ob decretos fratri Amoldo, Ul- / daricae Nisch et Blandinae Merten Beatorum caelitum ho­ / nores 702",
+    evidence: "AAS 80 (1988) 702, PDF page 702 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 10 'Udalricae Nisch et Blandinae Merten, Beatorum caelitum honores.*', l. 46 '* Die 1 m. Novembris a. 1987.' -- 1 November 1987. The index prints the month only.",
+  },
+  "1988:711": {
+    printed: "1987-12",
+    date: "1987-12-06",
+    indexLine: "» Dec. In templo Sancti Petri habita, adstante Ss.mo Demetrio I Con­ / stantinopolitano archiepiscopo et oecumenico Patriarcha 711",
+    evidence: "AAS 80 (1988) 711, PDF page 711 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 18 'In templo Sancti Petri habita, adstante Ss.mo Dimitrio I Constantinopolitano archiepiscopo et oecumenico Patriarcha.*', l. 39 '• D i e 6 m. Decembris a. 1887.' -- 6 December 1987 (the OCR's `1887`, a century before the pontificate, in a volume of 1987-88; Dimitrios I visited Rome from 3 to 7 December 1987). The index prints the month only.",
+  },
+  "1988:1107": {
+    printed: "1988-02",
+    date: "1988-02-02",
+    indexLine: "» Febr. In Vaticana basilica ad Religiosos Religiosasque, Mariali anno / volvente 1107",
+    evidence: "AAS 80 (1988) 1107, PDF page 1107 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 5 'In Vaticana basilica ad Religiosos Religiosasque Mariali anno volvente.*', l. 43 '* Die 2 m. Februarii a. 1988.' -- 2 February 1988. The index prints the month only.",
+  },
+  "1988:15": {
+    printed: "1987-09",
+    date: "1987-06-06",
+    indexLine: "sept. Foed. Civ 15",
+    evidence: "AAS 80 (1988) 15, PDF page 15 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 19 'Ad exc.mum virum Reginaldum Reagan, Praesidem Foederatarum Civitatum Americae Septemtrionalis.*', l. 45 '* Die 6 m. Iunii a. 1987.' -- 6 June 1987. The parsed entry is the second line of the Reagan entry, aas-80-1988.txt ll. 329-330 '1987 Iun. 6 Ad Exc.mum virum Reginaldum Reagan, Praesidem Americae / sept. Foed. Civ 15', whose `sept.` (of `Septemtrionalis`) the parser reads as a month: the line is the Reagan address, of 6 June 1987.",
+  },
+  "1989:643": {
+    printed: "1988-11",
+    date: "1988-11-10",
+    indexLine: "» » Iis qui generali capitulo Instituti Caritatis interfuerunt . . . 643",
+    evidence: "AAS 81 (1989) 643, PDF page 643 of AAS-81-1989-ocr.pdf, read 2026-12-26, pdftotext l. 14 'missos.*', l. 45 '* Die 10 m. Novembris a. 1988.' -- 10 November 1988. The index prints the month only.",
+  },
+  "1990:963": {
+    printed: "1990-03",
+    date: "1990-03-15",
+    indexLine: "» » is Ad sodales Pont. Consilii de Communicationibus Socialibus . 963",
+    evidence: "AAS 82 (1990) 963, aas-82-1990.txt (form-feed page 963), read 2026-12-26, l. 11 'cialibus interfuerunt coram admissos.*', l. 34 '* Die 15 m. Martii a. 1990.' -- 15 March 1990. The index's day is the OCR's `is` (month only).",
+  },
+  "1991:387": {
+    printed: "????-10-07",
+    date: "1990-10-07",
+    indexLine: "1Ö90 Oct. 7 Ob decretos Beatorum honores Iosepho Allamano et Hannibali / M. Di Francia 387",
+    evidence: "AAS 83 (1991) 387, PDF page 387 of AAS-83-1991-ocr.pdf, read 2026-12-26, pdftotext l. 7 'Hannibali Mariae Di Francia, Beatorum caelitum honores.*', l. 48 '* Die 7 m. Octobris a. 1990.' -- 7 October 1990. The index's year `1Ö90` is broken (`????`), and the dittos after it inherit the blank; the day and month are the index's.",
+  },
+  "1991:556": {
+    printed: "????-11-04",
+    date: "1990-11-04",
+    indexLine: "» Nov. 4 Ob decretos Beatorum honores Marthae Le Bouteiller, Aloisiae / Montaignac de Chauvanee et Elisabeth Vendramini . . . 556",
+    evidence: "AAS 83 (1991) 556, PDF page 556 of AAS-83-1991-ocr.pdf, read 2026-12-26, pdftotext l. 8 'In Petriana basilica habita, ob decretos Venerabilibus Marthae Le Bouteiller, Aloisiae de Montaignac de Chauvance, Mariae Schininà et Elisabethae Vendramini Bea[torum caelitum honores]', l. 41 '* Die 4 m. Novembris a. 1990.' -- 4 November 1990. The index's year `1Ö90` is broken (`????`), and the dittos after it inherit the blank; the day and month are the index's.",
+  },
+  "1991:715": {
+    printed: "????-12-09",
+    date: "1990-12-09",
+    indexLine: "» Dec. 9 Ob decretos Margaritae d'Youville Sanctorum honores . . . 715",
+    evidence: "AAS 83 (1991) 715, PDF page 715 of AAS-83-1991-ocr.pdf, read 2026-12-26, pdftotext l. 24 'Sanctorum caelitum honores.*', l. 63 '* Die 9 m. Decembris a. 1990.' -- 9 December 1990. The index's year `1Ö90` is broken (`????`), and the dittos after it inherit the blank; the day and month are the index's.",
+  },
+  "1992:497": {
+    printed: "1991-07",
+    date: "1991-07-06",
+    indexLine: "» Iul. Ad quosdam Italiae episcopos sacra limina visitantes .... 497",
+    evidence: "AAS 84 (1992) 497, PDF page 497 of AAS-84-1992-ocr.pdf, read 2026-12-26, pdftotext l. 24 'Ad quosdam Italiae episcopos sacra limina visitantes.*', l. 39 (the footnote run into the text) '* Die 6 m. Iulii a. 1991.' -- 6 July 1991. The index prints the month only.",
+  },
+  "1992:501": {
+    printed: "1991-07",
+    date: "1991-07-09",
+    indexLine: "» » Ad exc.mum virum Carolum Salmas de Gortari, Mexici Prae­ / sidem 501",
+    evidence: "AAS 84 (1992) 501, PDF page 501 of AAS-84-1992-ocr.pdf, read 2026-12-26, pdftotext l. 20 'Ad exc.mum virum Carolum Salmas de Gortari Mexici Praesidem.*', l. 44 '* Die 9 m. Iulii a. 1991.' -- 9 July 1991. The index prints the month only.",
+  },
+  "1992:504": {
+    printed: "1991-07",
+    date: "1991-07-09",
+    indexLine: "» » » Ad quosdam Italiae sacros praesules limina Apostolorum visi­ / tantes 504",
+    evidence: "AAS 84 (1992) 504, PDF page 504 of AAS-84-1992-ocr.pdf, read 2026-12-26, pdftotext l. 24 'Ad quosdam Italiae sacros praesules limina Apostolorum visitantes.*', l. 47 '* Die 9 m. Iulii a. 1991.' -- 9 July 1991. The index prints the month only.",
+  },
+  "1992:574": {
+    printed: "1991-09",
+    date: "1991-09-05",
+    indexLine: "» Sept. Ad episcopos Angolae insulaeque S. Thomae et Principis coram / admissos 574",
+    evidence: "AAS 84 (1992) 574, PDF page 574 of AAS-84-1992-ocr.pdf, read 2026-12-26, pdftotext l. 8 'Ad episcopos Angolae insulaeque S. Thomae et Principis coram admissos.*', l. 32 (the footnote run into the text) '* Die 5 Septembris 1991.' -- 5 September 1991. The index prints the month only.",
+  },
+  "2002:120": {
+    printed: "2001-11",
+    date: "2001-11-09",
+    indexLine: "» » Ad sodales Pontificii Consilii pro Dialogo inter Religiones . 120",
+    evidence: "AAS 94 (2002) 120, PDF page 120 of AAS-94-2002-ocr.pdf, read 2026-12-26, pdftotext l. 17 'Ad sodales Pontificii Consilii pro Dialogo inter Religiones.*', l. 42 '* Die 9 Novembris 2001.' -- 9 November 2001. The index prints the month only.",
+  },
+  "1913:147": {
+    printed: "1913-12",
+    date: "1913-02-23",
+    indexLine: "La vostra presenza. - Ad christifideles, qui occasione / solemnium saecularium pacis per Constantinianum / edictum Ecclesiae partae, almam Urbem peregrini / petierunt",
+    evidence: "AAS 5 (1913) 147, aas-05-1913.txt (form-feed page 147), read 2026-12-26, ll. 2-6 'ALLOCUTIO / AD CHRISTIFIDELES, QUI OCCASIONE SOLLEMNIUM SAECULARIUM PACIS PER / CONSTANTINIANUM EDICTUM ECCLESIAE PARTAE, ALMAM URBEM PERE- / GRINI PETIERUNT, / La vostra presenza, o figli diletti, Ci ricolma di grande leti-' -- the volume prints no date for the act. vatican.va dates it: 'Ai fedeli convenuti a Roma in occasione del XVI centenario della promulgazione dell'Editto di Costantino', 'Domenica, 23 febbraio 1913', opening 'La vostra presenza, o figli diletti, Ci ricolma di grande letizia' (https://www.vatican.va/content/pius-x/it/speeches/documents/hf_p-x_spe_19130223_pace-costantino.html, read 2026-12-26) -- 23 February 1913. A date only vatican.va gives (the precedent of 1919:111 and 1945:33), listed in issue #81 part 2 for the owner to confirm. The index (aas-05-1913.txt ll. 290-297) prints the line with no date of its own, after `Febr. ! 23 La vostra visita`, and the parser reads it `1913-12`.",
+  },
+  "1967:960": {
+    printed: "1967-09",
+    date: "1967-09-22",
+    indexLine: "» Sept. Ad Sodales Congregationis Sanctissimi Redemptoris, qui Romam / convenerunt, ut Generali religiosae suae communitatis Consilio / interessent 960",
+    evidence: "AAS 59 (1967) 960, PDF page 960 of AAS-59-1967-ocr.pdf, read 2026-12-26, pdftotext ll. 12-14 'ALLOCUTIONES / I / Ad Sodales Congregationis Sanctissimi Redemptoris, qui Romam convenerunt, ut Generali religiosae suae communitatis Consilio interessent. *', ll. 34-35 '* Allocutionis textum B. P. Sodalibus Coetum habentibus misit, cum illos tempore, / quo Generale Consilium coëgerunt (mense septembri exeunte), coram admittere non posset.' -- a text sent, no day. vatican.va dates it: 'Discorso di Paolo VI ai partecipanti al Capitolo Generale della Congregazione del SS.mo Redentore', 'Venerdì, 22 settembre 1967', opening 'Praesentia vestra haud mediocrem animi delectationem Nobis affert' (https://www.vatican.va/content/paul-vi/la/speeches/1967/september/documents/hf_p-vi_spe_19670922_congregazione-ss-redentore.html, read 2026-12-26) -- 22 September 1967. A date only vatican.va gives, listed in issue #81 part 2. The index prints the month only.",
+  },
+  "1963:89": {
+    printed: "????-01-04",
+    date: "1963-01-04",
+    chain: true,
+    indexLine: "1968 Ian. 4 Iis qui interfuerunt Conventui xxv ex universa Italica natione / Romae habito a Sodalitate v. «Movimento Laureati di Azione / Cattolica» 89",
+    evidence: "AAS 55 (1963), AAS-55-1963-ocr.pdf, read 2026-12-26, pdftotext, each act at its PDF page = printed page. The index's year `1968` (aas-55-1963.txt, John XXIII's *Allocutiones*), a year after the volume's, is the OCR's for 1963: the parser leaves it unprinted (`????`), and the eighteen entries after it inherit the blank by ditto (index.ts `dateNoteRef` '1963:89'). This row confirms the chain's year, 1963 (`chain`, the deferred addresses ruling 3); the day and month of each entry are the index's, and each agrees with its act's footnote (the act at 330 opens at 336, ACTA_PAGE_CORRECTIONS; 171's `1968` is the same OCR misreading). The footnote of every act of the chain prints the year, p. 89 l. 43 '* Die 4 Ianuarii mensis a. 1963.'; p. 92 l. 53 '* Die 6 Ianuarii mensis a. 1963.'; p. 96 l. 48 '* Die 25 Ianuarii mensis a. 1963.'; p. 99 l. 43 '* Die 27 Ianuarii mensis a. 1963.'; p. 166 l. 40 '* Die 2 Februarii mensis a. 1963.'; p. 229 l. 35 '* Die 8 Februarii mensis a. 1963.'; p. 171 l. 40 '* Die 11 Februarii mensis a. 1968.'; p. 232 l. 38 '* Die 19 Februarii mensis a. 1963.'; p. 328 l. 48 '* Die 17 Martii mensis a. 1963.'; p. 332 l. 59 '* Die 17 Martii mensis a. 1963.'; p. 336 l. 45 '* Die 19 Martii mensis a. 1963.'; p. 343 l. 40 '* Die 20 Martii mensis a. 1963.'; p. 392 l. 68 '* Die U Aprilis mensis a. 1963.'; p. 395 l. 49 '* Die 14 Aprilis mensis a. 1963.'; p. 397 l. 40 '* Die 28 Aprilis mensis a. 1963.'; p. 448 l. 62 '* Die 10 Maii mensis a. 1963.'; p. 450 l. 45 '* Die 10 Maii mensis a. 1963.'; p. 455 l. 39 '* Die 11 Maii mensis a. 1963.'.",
+  },
+  "1963:671": {
+    printed: "????-06-24",
+    date: "1963-06-24",
+    chain: true,
+    indexLine: "1968 Iun. 24 Ad Emum P. D. Card. vicaria potestate Urbis Antistitem; ad / Einum P. D. Card. Pro-Vicarium Generalem; ad Excfiium sacras / in Urbe vices gerentem, Excmos Episcopos Auxiliares, Revmos / Officiales Vicariatus, Urbis curiones eorumque adiutores, qui / Beatissimo Patri nuper electo obsequium significarunt ... 671",
+    evidence: "AAS 55 (1963), AAS-55-1963-ocr.pdf, read 2026-12-26, pdftotext, each act at its PDF page = printed page. The index's year `1968` (aas-55-1963.txt l. 637, Paul VI's *Allocutiones*, l. 636 'VI - ALLOCUTIONES') is the OCR's for 1963: the parser leaves it unprinted (`????`), and the eighteen entries after it inherit the blank by ditto, the four without a date column among them (index.ts `dateNoteRef` '1963:671'). This row confirms the chain's year, 1963 (`chain`, the deferred addresses ruling 3); the day and month are the index's. The act at 641 prints no footnote but its own words, l. 27 'quos die prima Iulii in Sacello Sixtino excepit, Summus Pontifex hunc habuit sermonem'. Five entries are held all the same: 744 by its disputed date (issue #81), and 648, 650, 652 and 746, whose lines the two-column layout interleaved (ACTA_HOLDS). The footnote of every act of the chain prints the year, p. 671 l. 33 '* Die 24 Iunii mensis a. 1963.'; p. 645 l. 34 '* Die 24 Iunii a. 1963.'; p. 647 l. 39 '* Die 29 Iunii a. 1963.'; p. 675 l. 32 '* Die 29 Iunii mensis a. 1963.'; p. 648 l. 38 '* Die 1 Iulii a. 1963.'; p. 649 l. 44 '* Die 2 Iulii a. 1963.'; p. 650 l. 54 '* Die 2 Iulii a. 1963'; p. 651 l. 34 '* Die 3 Iulii a. 1963.'; p. 652 l. 36 '* Die 11 Iulii a. 1963.'; p. 678 l. 29 '* Die 8 Iulii mensis a. 1963.'; p. 680 l. 33 '* Die 9 Iulii mensis a. 1963.'; p. 686 l. 41 '* Die 10 Iulii mensis a. 1963.'; p. 687 l. 34 '* Die 23 Iulii mensis a. 1963.'; p. 654 l. 36 '* Die 24 Iulii a. 1963.'; p. 689 l. 29 '* Die 30 Iulii mensis a. 1963.'; p. 744 l. 31 '* Die 30 Augusti mensis a. 1963.'; p. 746 l. 57 '* Die 31 Augusti mensis a. 1963.'; p. 750 l. 41 '* Die 6 Septembris mensis a. 1963.'.",
+  },
+  "1983:953": {
+    printed: "1983-01-20",
+    date: "1983-06-20",
+    indexLine: "1983 Ian. 20 Posnaniae, ob decretos Servae Dei Ursulae Ledóchowska Bea­ / torum caelitum honores 953",
+    evidence: "AAS 75-I (1983) 953, PDF page 953 of AAS-75-1983-I-ocr.pdf, read 2026-12-26, pdftotext l. 22 'tum honores.*', l. 39 '* Die 20 m. Iunii a. 1983.' -- 20 June 1983, the second journey to Poland (16-23 June). The index heads the chain's index page `1983 Ian. 20` (aas-75-1983-I.txt l. 621) where the month is June: every entry of pp. 953-997 inherits January.",
+  },
+  "1983:959": {
+    printed: "1983-01-20",
+    date: "1983-06-20",
+    indexLine: "» » » Catovieiae, occasione oblata vespertini marialis cultus ante / Imaginem B.M.V. «Piekary» cognominatala 959",
+    evidence: "AAS 75-I (1983) 959, PDF page 959 of AAS-75-1983-I-ocr.pdf, read 2026-12-26, pdftotext l. 25 'B. M. V. « Piekary » cognominatam.*', l. 50 '* Die 20 m. Iunii a. 1983.' -- 20 June 1983, the second journey to Poland (16-23 June). The index heads the chain's index page `1983 Ian. 20` (aas-75-1983-I.txt l. 621) where the month is June: every entry of pp. 953-997 inherits January.",
+  },
+  "1983:967": {
+    printed: "1983-01-21",
+    date: "1983-06-21",
+    indexLine: "» » 21 Vratislaviae, a Summo Pontifice in honorem S. Edvigis sacris / litante habita 967",
+    evidence: "AAS 75-I (1983) 967, PDF page 967 of AAS-75-1983-I-ocr.pdf, read 2026-12-26, pdftotext l. 32 'habita.*', l. 71 '* Die 21 m. Iunii a. 1983.' -- 21 June 1983, the second journey to Poland (16-23 June). The index heads the chain's index page `1983 Ian. 20` (aas-75-1983-I.txt l. 621) where the month is June: every entry of pp. 953-997 inherits January.",
+  },
+  "1983:974": {
+    printed: "1983-01-21",
+    date: "1983-06-21",
+    indexLine: "» » » In templo Sanctuario S. Annae apud Opolium habita . . . 974",
+    evidence: "AAS 75-I (1983) 974, PDF page 974 of AAS-75-1983-I-ocr.pdf, read 2026-12-26, pdftotext l. 75 'In templo Sanctuario S. Annae apud Opolium habita.*', l. 88 '* Die 21 m. Iunii a. 1983.' -- 21 June 1983, the second journey to Poland (16-23 June). The index heads the chain's index page `1983 Ian. 20` (aas-75-1983-I.txt l. 621) where the month is June: every entry of pp. 953-997 inherits January.",
+  },
+  "1983:980": {
+    printed: "1983-01-22",
+    date: "1983-06-22",
+    indexLine: "» » 22 Cracoviae, ad academicas Auctoritates, professores et alumnos / Universitatis Iagellonicae . 980",
+    evidence: "AAS 75-I (1983) 980, PDF page 980 of AAS-75-1983-I-ocr.pdf, read 2026-12-26, pdftotext l. 7 'tatis Iagellonicae.*', l. 60 '* Die 22 m. Iunii a. 1983.' -- 22 June 1983, the second journey to Poland (16-23 June). The index heads the chain's index page `1983 Ian. 20` (aas-75-1983-I.txt l. 621) where the month is June: every entry of pp. 953-997 inherits January.",
+  },
+  "1983:984": {
+    printed: "1983-01-22",
+    date: "1983-06-22",
+    indexLine: "» » » Cracoviae, ob decretos Dei Servis Raphaeli Kalinowski et Al­ / berto Chmielowski, Beatorum caelitum honores .... 984",
+    evidence: "AAS 75-I (1983) 984, PDF page 984 of AAS-75-1983-I-ocr.pdf, read 2026-12-26, pdftotext l. 21 'lowski, Beatorum caelitum honores.*', l. 46 '* Die 22 m. Iunii a. 1983.' -- 22 June 1983, the second journey to Poland (16-23 June). The index heads the chain's index page `1983 Ian. 20` (aas-75-1983-I.txt l. 621) where the month is June: every entry of pp. 953-997 inherits January.",
+  },
+  "1983:992": {
+    printed: "1983-01-22",
+    date: "1983-06-22",
+    indexLine: "» » » Extra Cracoviam in suburbio « Nowa Huta », occasione oblata / dedicationis novi templi Deo O.M. in honorem S. Maxi­ / miliani Kolbe 992",
+    evidence: "AAS 75-I (1983) 992, PDF page 992 of AAS-75-1983-I-ocr.pdf, read 2026-12-26, pdftotext l. 20 'tionis novi templi Deo O. M. in honorem S. Maximiliani Kolbe.*', l. 41 '* Die 22 m. Iunii a. 1983.' -- 22 June 1983, the second journey to Poland (16-23 June). The index heads the chain's index page `1983 Ian. 20` (aas-75-1983-I.txt l. 621) where the month is June: every entry of pp. 953-997 inherits January.",
+  },
+  "1983:997": {
+    printed: "1983-01-23",
+    date: "1983-06-23",
+    indexLine: "» » 23 In aëronavium portu « Kraków-Balice » ad ecclesiasticas et / civiles Auctoritates habita 997",
+    evidence: "AAS 75-I (1983) 997, PDF page 997 of AAS-75-1983-I-ocr.pdf, read 2026-12-26, pdftotext l. 43 'ritates habita.*', l. 63 '* Die 23 m. Iunii 1983.' -- 23 June 1983, the second journey to Poland (16-23 June). The index heads the chain's index page `1983 Ian. 20` (aas-75-1983-I.txt l. 621) where the month is June: every entry of pp. 953-997 inherits January.",
+  },
+  "1988:1299": {
+    printed: "1988-02-04",
+    date: "1988-03-04",
+    indexLine: "» » 4 Ad quosdam seiunctos Fratres 1299",
+    evidence: "AAS 80 (1988) 1299, PDF page 1299 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 6 'Ad quosdam seiunctos Fratres coram admissos.*', l. 71 '* Die 4 m. Martii a. 1988.' -- 4 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1301": {
+    printed: "1988-02-04",
+    date: "1988-03-04",
+    indexLine: "» » » Ad eos qui plenario coetui Pontificalium Operum Missionalium / Italiae interfuerunt 1301",
+    evidence: "AAS 80 (1988) 1301, PDF page 1301 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 7 'interfuerunt coram admissos.*', p. 1302 l. 41 '• Die 4 m. Martii a. 1988.' (the footnote set on the next page) -- 4 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1304": {
+    printed: "1988-02-05",
+    date: "1988-03-05",
+    indexLine: "» » 5 Ad quosdam episcopos Americae Sept. Foed. Civ 1304",
+    evidence: "AAS 80 (1988) 1304, PDF page 1304 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 8 'Ad quosdam episcopos Foederatarum Civitatum Americae Septemtrionalis limina Apostolorum visitantes.*', l. 40 '* Die 5. m. Martii a. 1988.' -- 5 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1310": {
+    printed: "1988-02-05",
+    date: "1988-03-05",
+    indexLine: "» » » Ad eos qui plenario coetui Secretariatus pro non credentibus / interfuerunt 1310",
+    evidence: "AAS 80 (1988) 1310, PDF page 1310 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 31 'coram admissos.*', l. 60 '* Die 5 m. Martii a. 1988.' -- 5 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1314": {
+    printed: "1988-02-07",
+    date: "1988-03-07",
+    indexLine: "» » 7 Ad Benini episcopos 1314",
+    evidence: "AAS 80 (1988) 1314, PDF page 1314 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 30 'Ad Benini episcopos in visitatione sacrorum liminum.*', l. 53 '* Die 7 m. Martii a. 1988.' -- 7 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1319": {
+    printed: "1988-02-11",
+    date: "1988-03-11",
+    indexLine: "» » 11 Ad eos qui plenario coetui Pont. Consilii Eucharisticis inter­ / nationalibus conventibus provehendis interfuerunt . . . 1319",
+    evidence: "AAS 80 (1988) 1319, PDF page 1319 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 6 'Ad eos qui plenario coetui Pontifìcii Consilii Eucharisticis internationalibus Conventibus provehendis interfuerunt.*', l. 61 '* Die 11 m. Martii a. 1988.' -- 11 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1323": {
+    printed: "1988-02-14",
+    date: "1988-03-14",
+    indexLine: "» » 14 Ad eos qui interfuerunt conventui Romae habito, XX anno ex­ / pleto a die quo Litt. Enc. Humanae vitae publici iuris / evaserunt 1323",
+    evidence: "AAS 80 (1988) 1323, PDF page 1323 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 7 'Encicl. « Humanae vitae » publici iuris evaserunt, coram admissos.*', l. 53 '* Die 14 m. Martii a. 1988.' -- 14 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1325": {
+    printed: "1988-02-17",
+    date: "1988-03-17",
+    indexLine: "» » 17 Ad Exc.mum virum Emmanuel Scammacca del Murgo e del­ / l'Agnone, Italiae apud S. Sedem Legatum 1325",
+    evidence: "AAS 80 (1988) 1325, PDF page 1325 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 33 'Italiae apud Sanctam Sedem Legatum.*', l. 49 '* Die 17 m. Martii a. 1988.' -- 17 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1329": {
+    printed: "1988-02-17",
+    date: "1988-03-17",
+    indexLine: "» » » Ad sodales quosdam coetus legibus in Europa ferendis . . . 1329",
+    evidence: "AAS 80 (1988) 1329, PDF page 1329 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 6 'Ad sodales quosdam coetus legibus in Europa ferentibus coram admissos.*', l. 44 '* Die 17 m. Martii a. 1988.' -- 17 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1331": {
+    printed: "1988-02-18",
+    date: "1988-03-18",
+    indexLine: "» » 18 Ad laicos qui in valetudinariis Ordinis Hospitalarii S. Ioannis / a Deo infirmorum curam suscipiunt 1331",
+    evidence: "AAS 80 (1988) 1331, PDF page 1331 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 28 'infirmorum curam suscipiunt coram admissos.*', l. 41 '* Die 18 m. Martii a. 1988.' -- 18 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1333": {
+    printed: "1988-02-19",
+    date: "1988-03-19",
+    indexLine: "» » 19 Ad opifices publicis Urbis curribus operam navantes, extra Por­ / tam Maiorem 1333",
+    evidence: "AAS 80 (1988) 1333, PDF page 1333 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 44 'Maiorem coram admissos.*', l. 61 '* Die 19 m. Martii a. 1988.' -- 19 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1339": {
+    printed: "1988-02-20",
+    date: "1988-03-20",
+    indexLine: "» » 20 Apud basilicam S. Pancratii in valetudinario mundi Salva­ / tori dicato 1339",
+    evidence: "AAS 80 (1988) 1339, PDF page 1339 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 18 'Apud basilicam Pancratii in valetudinario mundi Salvatori dicato, habita.*', l. 44 '* Die 20 m. Martii a. 1988.' -- 20 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1343": {
+    printed: "1988-02-24",
+    date: "1988-03-24",
+    indexLine: "» » 24 Ad Exc.mum virum Tarek Abdul Razzak Razzouqi, Cuvaiti / apud S. Sedem Legatum . . . 1343",
+    evidence: "AAS 80 (1988) 1343, PDF page 1343 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 16 'Apostolicam Legatum.*', l. 48 '* Die 24 m. Martii a. 1988.' -- 24 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:1346": {
+    printed: "1988-02-25",
+    date: "1988-03-25",
+    indexLine: "» » 25 Ad Exc.mum virum Ioannem C. Labouba, Gabonis apud S. Se­ / dem Legatum 1347",
+    evidence: "AAS 80 (1988) 1346, PDF page 1346 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 15 'Sedem Legatum.*', l. 46 '* Die 25 m. Martii a. 1988.' -- 25 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it. The index prints the act at 1347 (ACTA_PAGE_CORRECTIONS).",
+  },
+  "1988:1347": {
+    printed: "1988-02-26",
+    date: "1988-03-26",
+    indexLine: "» » 26 Ad Maliae episcopos 1347",
+    evidence: "AAS 80 (1988) 1347, PDF page 1347 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 28 'Ad Maliae episcopos sacra limina visitantes.*', l. 43 '* Die 26 m. Martii a. 1988.' -- 26 March 1988. The index's month token ` 4 Mart. 3` (aas-80-1988.txt l. 451) is read into the fused entry at 1296 (the `4` the OCR's for a ditto), so the entries of pp. 1299-1347 inherit February from the line before it.",
+  },
+  "1988:17": {
+    printed: "1987-09-19",
+    date: "1987-06-19",
+    indexLine: "» » 19 Ad Austriae episcopos 17",
+    evidence: "AAS 80 (1988) 17, PDF page 17 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 19 'Ad Austriae episcopos sacra limina visitantes.*', l. 44 '* Die 19 m. Iunii a. 1987.' -- 19 June 1987. The entry before it in the index is the Reagan address's second line (`sept. Foed. Civ 15`, aas-80-1988.txt l. 330; ACTA_INDEX_CORRECTIONS '1988:15'), whose `sept.` the parser reads as a month, so the dittos after it (pp. 17-34) inherit September until `» Iul. 6` (l. 337).",
+  },
+  "1988:25": {
+    printed: "1987-09-23",
+    date: "1987-06-23",
+    indexLine: "» » 23 Ad presbyteros qui curam pastoralem gerunt in consociatione / vulgo «Azione Cattolica Italiana» 25",
+    evidence: "AAS 80 (1988) 25, PDF page 25 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 36 'Cattolica Italiana coram admissos.*', no footnote readable on pp. 25-28 (the act opens p. 25 ll. 34-36 'III / Ad presbyteros qui curam pastoralem gerunt in consociatione vulgo Azione / Cattolica Italiana coram admissos.*', between the acts of 19 and 25 June); vatican.va dates it 'Agli assistenti ecclesiastici dell'Azione Cattolica italiana riuniti in Convegno', 23 June 1987 (https://www.vatican.va/content/john-paul-ii/it/speeches/1987/june/documents/hf_jp-ii_spe_19870623_azione-cattolica.html, read 2026-12-26), the day the index prints -- 23 June 1987. The entry before it in the index is the Reagan address's second line (`sept. Foed. Civ 15`, aas-80-1988.txt l. 330; ACTA_INDEX_CORRECTIONS '1988:15'), whose `sept.` the parser reads as a month, so the dittos after it (pp. 17-34) inherit September until `» Iul. 6` (l. 337).",
+  },
+  "1988:29": {
+    printed: "1987-09-25",
+    date: "1987-06-25",
+    indexLine: "» » 25 Ad Exc.mum virum Conradum Waldheim, Austriae Praesidem 29",
+    evidence: "AAS 80 (1988) 29, PDF page 29 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 6 'Ad exc.mum Virum Conradum Waldheim, Austriae Praesidem qui Summum Pontificem invisit.*', l. 40 '* Die 25 m. Iunii a. 1987.' -- 25 June 1987. The entry before it in the index is the Reagan address's second line (`sept. Foed. Civ 15`, aas-80-1988.txt l. 330; ACTA_INDEX_CORRECTIONS '1988:15'), whose `sept.` the parser reads as a month, so the dittos after it (pp. 17-34) inherit September until `» Iul. 6` (l. 337).",
+  },
+  "1988:31": {
+    printed: "1987-09-26",
+    date: "1987-06-26",
+    indexLine: "» » 26 Ad eos qui in Italia Christianorum unitatem fovent .... 31",
+    evidence: "AAS 80 (1988) 31, PDF page 31 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 31 'Ad eos qui in Italia Christianorum unitatem fovent coram admissos.*', l. 41 '* Die 26 m. Iunii a. 1987.' -- 26 June 1987. The entry before it in the index is the Reagan address's second line (`sept. Foed. Civ 15`, aas-80-1988.txt l. 330; ACTA_INDEX_CORRECTIONS '1988:15'), whose `sept.` the parser reads as a month, so the dittos after it (pp. 17-34) inherit September until `» Iul. 6` (l. 337).",
+  },
+  "1988:34": {
+    printed: "1987-09-27",
+    date: "1987-06-27",
+    indexLine: "» » 27 Ad christifideles qui e Lituania Romam petierunt, VI expleto / saeculo ab Evangelio illic nuntiato 34",
+    evidence: "AAS 80 (1988) 34, PDF page 34 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 18 'Evangelio illic nuntiato.*', l. 43 '* Die 27 in. Iunii a. 1987.' -- 27 June 1987. The entry before it in the index is the Reagan address's second line (`sept. Foed. Civ 15`, aas-80-1988.txt l. 330; ACTA_INDEX_CORRECTIONS '1988:15'), whose `sept.` the parser reads as a month, so the dittos after it (pp. 17-34) inherit September until `» Iul. 6` (l. 337).",
   },
 };
 
@@ -1190,6 +1751,13 @@ export interface ActaHold {
   indexLine: string;
   /** Why the owner has decided the entry is not to become a document. */
   reason: string;
+  /**
+   * Where the page carries the same act twice and one entry is to stand (the deferred addresses'
+   * ruling 2): the held entry's pageless key (`{date}|{CATEGORY}|{incipit}|{description, 60
+   * characters}`, recover.ts pagelessKey). The row holds that entry alone, and the others at the
+   * key are not held by it. Absent, the row holds every unmatched entry at the key.
+   */
+  entry?: string;
 }
 
 /**
@@ -1402,73 +1970,193 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
   },
   // The owner's second rulings of 2026-12-26 (homilies and addresses spec §5.7, canonisations): a
   // *Sollemnes canonizationes* line that prints only the rite's page, or only *Proclamatio*, is the decree
-  // (act) of canonisation, not the homily, and is held for a later phase that cross-matches the decrees
-  // with *Notitiae*. No decree is minted now: the genre of a papal decree of canonisation is not in
-  // genres.json. The lines that print a Homilia page stay created as homilies (16 rows: 13 + 3 of
+  // (act) of canonisation, not the homily. Held for good (the deferred addresses' ruling 5, 2026-12-26): the
+  // formula is not a document of its own, the decretal letter (`papal-bull`) being the instrument; the
+  // rite's homily is a record, twelve of them by ACTA_CURATED_ENTRIES. The lines that print a Homilia page stay created as homilies (16 rows: 13 + 3 of
   // the addresses report §8.2).
   '1940:169': {
     indexLine: "1940 Maii 2 Sanctarum Mariae a S. Euphrasia Pelletier et Gem- mae Galgani, Vv 169",
-    reason: "AAS 32 (1940) 169, aas-32-1940.txt ll. 340-341 under l. 339 'VII - SOLLEMNIA CANONIZATIONUM': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1940-05-02, not the homily. The homily of the day is the *Homiliae* entry at AAS 32 (1940) 171 (owner). Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 32 (1940) 169, aas-32-1940.txt ll. 340-341 under l. 339 'VII - SOLLEMNIA CANONIZATIONUM': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1940-05-02, not the homily. The homily of the day is the *Homiliae* entry at AAS 32 (1940) 171 (owner). Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1947:281': {
     indexLine: "» Iulii 6 Beati Michaelis Garicoïts, Confessoris, et beatae Elisabethae Bichier des Ages, Virginis, in Vaticana Basilica peracta. Proclamatio . 281",
-    reason: "AAS 39 (1947) 281, aas-39-1947.txt ll. 212-213 under l. 204 'IX - SOLLEMNES CANONIZATIONIS': the line prints only *Proclamatio* and its page, no Homilia page, so it is the decree (act) of canonisation of 1947-07-06, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 39 (1947) 281, aas-39-1947.txt ll. 212-213 under l. 204 'IX - SOLLEMNES CANONIZATIONIS': the line prints *Proclamatio* and its page, which the parser reads; the next line's 'Homilia 282' it drops, so the entry it reads is the decree (act) of canonisation of 1947-07-06, not the homily. The rite's homily, at p. 282, is created from the curated entry ACTA_CURATED_ENTRIES '1947:282'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1950:369': {
     indexLine: "» Maii 7 Beati Antonii Mariae Claret, Archiepiscopi, Proclamatio . . 369",
-    reason: "AAS 42 (1950) 369, aas-42-1950.txt ll. 367-368 under l. 362 'IX - SOLLEMNES CANONIZATIONES': the line prints only *Proclamatio* and its page, no Homilia page, so it is the decree (act) of canonisation of 1950-05-07, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 42 (1950) 369, aas-42-1950.txt ll. 367-368 under l. 362 'IX - SOLLEMNES CANONIZATIONES': the line prints *Proclamatio* and its page, which the parser reads; the next line's 'Homilia 370' it drops, so the entry it reads is the decree (act) of canonisation of 1950-05-07, not the homily. The rite's homily, at p. 370, is created from the curated entry ACTA_CURATED_ENTRIES '1950:370'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1950:579': {
     indexLine: "» » 24 Beatae Mariae Goretti, V. M., Proclamatio .... 579",
-    reason: "AAS 42 (1950) 579, aas-42-1950.txt ll. 380-381 under l. 362 'IX - SOLLEMNES CANONIZATIONES': the line prints only *Proclamatio* and its page, no Homilia page, so it is the decree (act) of canonisation of 1950-06-24, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 42 (1950) 579, aas-42-1950.txt ll. 380-381 under l. 362 'IX - SOLLEMNES CANONIZATIONES': the line prints *Proclamatio* and its page, which the parser reads; the next line's 'Homilia 580' it drops, so the entry it reads is the decree (act) of canonisation of 1950-06-24, not the homily. The rite's homily, at p. 580, is created from the curated entry ACTA_CURATED_ENTRIES '1950:580'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1954:306': {
     indexLine: "1954 Maii 29 Beati Pii Papae X, in platea S. Petri ad valvas Basilicae Va­ ticanae peracta 306",
-    reason: "AAS 46 (1954) 306, aas-46-1954.txt ll. 267-268 under l. 265 'VI - IN SOLLEMNIBUS CANONIZATIONIBUS': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1954-05-29, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 46 (1954) 306, aas-46-1954.txt ll. 267-268 under l. 265 'VI - IN SOLLEMNIBUS CANONIZATIONIBUS': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1954-05-29, not the homily. The rite's preached text is the *Allocutiones* entry at AAS 46 (1954) 307. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1954:357': {
     indexLine: "» Iunii 12 Beatorum Petri Aloisii Chanel, Martyris, Gasparis Del Bufalo, Iosephi Pignatelli, Dominici Savio, Confessorum, et Beatae Mariae Crucifixae Di Rosa, Virginis, in platea S. Petri ad valvas Basilicae Vaticanae peracta 357",
-    reason: "AAS 46 (1954) 357, aas-46-1954.txt ll. 269-272 under l. 265 'VI - IN SOLLEMNIBUS CANONIZATIONIBUS': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1954-06-12, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 46 (1954) 357, aas-46-1954.txt ll. 269-272 under l. 265 'VI - IN SOLLEMNIBUS CANONIZATIONIBUS': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1954-06-12, not the homily. The rite's preached text is the *Allocutiones* entry at AAS 46 (1954) 358. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1960:497': {
     indexLine: "1960 Iun. 12 Beati Ioannis de Ribera, Confessoris, in Basilica Vaticana, in festo SSmae Trinitatis, peracta . . 497",
-    reason: "AAS 52 (1960) 497, aas-52-1960.txt ll. 26-27 under l. 25 'III - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1960-06-12, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 52 (1960) 497, aas-52-1960.txt ll. 26-27 under l. 25 'III - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1960-06-12, not the homily. The rite's homily, at p. 499, is created from the curated entry ACTA_CURATED_ENTRIES '1960:499'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1961:289': {
     indexLine: "1961 Maii 11 Beatae Mariae Bertillae Boscardin, Virginis, ex Instituto Soro­ rum Magistrarum a S. Dorothea Filiarum Sacrorum Cor­ dium, in Basilica Vaticana, in festo Ascensionis D. N. I. Ch., peracta 289",
-    reason: "AAS 53 (1961) 289, aas-53-1961.txt ll. 75-78 under l. 72 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1961-05-11, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 53 (1961) 289, aas-53-1961.txt ll. 75-78 under l. 72 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1961-05-11, not the homily. The rite's homily, at p. 291, is created from the curated entry ACTA_CURATED_ENTRIES '1961:291'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1964:901': {
     indexLine: "1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium, die xvin mensis Octobris a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati­ cana peracta ...... .... 901",
-    reason: "AAS 56 (1964) 901, aas-56-1964.txt ll. 111-114 under l. 110 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1964-10-18, not the homily. The store text (~/development/sources/AAS/txt/aas-56-1964.txt, read 2026-12-26) prints at p. 901 'IN SOLLEMNI CANONIZATIONE' and the postulation 'Ad postulationem instanter, instantius, instantissime factam', at p. 902 the formula 'Ad honorem Sanctae et individuae Trinitatis' … 'Sanctos esse decernimus', and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,' -- the homily, which the index gives no page of its own; it is created at p. 903 from the curated entry ACTA_CURATED_ENTRIES '1964:903' (owner, 2026-12-26). Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 56 (1964) 901, aas-56-1964.txt ll. 111-114 under l. 110 'IV - IN SOLLEMNI CANONIZATIONE': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1964-10-18, not the homily. The store text (~/development/sources/AAS/txt/aas-56-1964.txt, read 2026-12-26) prints at p. 901 'IN SOLLEMNI CANONIZATIONE' and the postulation 'Ad postulationem instanter, instantius, instantissime factam', at p. 902 the formula 'Ad honorem Sanctae et individuae Trinitatis' … 'Sanctos esse decernimus', and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,' -- the homily, which the index gives no page of its own; it is created at p. 903 from the curated entry ACTA_CURATED_ENTRIES '1964:903' (owner, 2026-12-26). Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1967:1017': {
     indexLine: "1967 Oct. 29 Beati Benildi, ex Instituto Fratrum Scholarum Christianarum, in Patriarchali Basilica Vaticana, in festo Domini nostri Iesu Christi Regis, peracta 1017",
-    reason: "AAS 59 (1967) 1017, aas-59-1967.txt ll. 66-68 under l. 64 'SOLLEMNIS CANONIZATIO': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1967-10-29, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 59 (1967) 1017, aas-59-1967.txt ll. 66-68 under l. 64 'SOLLEMNIS CANONIZATIO': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1967-10-29, not the homily. The rite's homily, at p. 1018, is created from the curated entry ACTA_CURATED_ENTRIES '1967:1018'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1970:81': {
     indexLine: "1970 Ian. 25 Beatae Mariae a Solitudine Torres Acosta, virginis, funda­ tricis Instituti Servarum Infirmis Ministrantium, die XXV mensis ianuarii a. MCMLXX, dominica tertia per annum, in Basilica Vaticana peracta 81",
-    reason: "AAS 62 (1970) 81, aas-62-1970.txt ll. 37-40 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-01-25, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 62 (1970) 81, aas-62-1970.txt ll. 37-40 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-01-25, not the homily. The rite's homily, at p. 82, is created from the curated entry ACTA_CURATED_ENTRIES '1970:82'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1970:385': {
     indexLine: "» Maii 3 Beati Leonardi Murialdi, Confessoris, conditoris Piae So­ cietatis Taurinensis a S. Ioseph, die III mensis maii a. MCMLXX, dominica sexta Paschae, in Basilica Vaticana peracta 385",
-    reason: "AAS 62 (1970) 385, aas-62-1970.txt ll. 41-44 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-05-03, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 62 (1970) 385, aas-62-1970.txt ll. 41-44 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-05-03, not the homily. The rite's homily, at p. 386, is created from the curated entry ACTA_CURATED_ENTRIES '1970:386'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1970:394': {
     indexLine: "» » 10 Beatae Mariae Victoriae Teresiae Couderc, virginis, funda­ tricis Societatis Dominae Nostrae a Recessu Cenaculi, die x mensis maii a. MCMLXX, dominica septima Paschae, in Basilica Vaticana peracta 394",
-    reason: "AAS 62 (1970) 394, aas-62-1970.txt ll. 45-48 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-05-10, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 62 (1970) 394, aas-62-1970.txt ll. 45-48 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-05-10, not the homily. The rite's homily, at p. 395, is created from the curated entry ACTA_CURATED_ENTRIES '1970:395'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1970:481': {
     indexLine: "» » 31 Beati Ioannis de Avila, Presbyteris Confessoris, die xxxi mensis maii a. MCMLXX, dominica secunda post Pente­ costem in Basilica Vaticana peracta 481",
-    reason: "AAS 62 (1970) 481, aas-62-1970.txt ll. 49-51 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-05-31, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 62 (1970) 481, aas-62-1970.txt ll. 49-51 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-05-31, not the homily. The rite's homily, at p. 482, is created from the curated entry ACTA_CURATED_ENTRIES '1970:482'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1970:488': {
     indexLine: "» Iun. 21 Beati Nicolai Tavelié et sociorum martyrum ex ordine Fra­ trum Minorum, die xxi mensis iunii a. MCMLXX, domi­ nica quinta post Pentecosten, in Basilica Vaticana pe­ racta 488",
-    reason: "AAS 62 (1970) 488, aas-62-1970.txt ll. 52-55 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-06-21, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 62 (1970) 488, aas-62-1970.txt ll. 52-55 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-06-21, not the homily. The rite's homily, at p. 489, is created from the curated entry ACTA_CURATED_ENTRIES '1970:489'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1970:745': {
     indexLine: "» Oct. 25 Beatorum Quadraginta Martyrum Angliae et Cambriae, die XXV mensis octobris a. MCMLXX, in Basilica Vaticana peracta 745",
-    reason: "AAS 62 (1970) 745, aas-62-1970.txt ll. 56-58 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-10-25, not the homily. Held for the later phase that cross-matches the decrees of canonisation with *Notitiae*; no decree is minted now, the genre of a papal decree of canonisation not being in genres.json (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 62 (1970) 745, aas-62-1970.txt ll. 56-58 under l. 35 'III - SOLLEMNES CANONIZATIONES': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1970-10-25, not the homily. The rite's homily, at p. 746, is created from the curated entry ACTA_CURATED_ENTRIES '1970:746'. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
+  },
+  // The deferred addresses (owner 2026-12-26, Task 1 review): a journeys line whose head names a crowd,
+  // the summary after it an addressee the class rule reads (itineraClass) -- held, not created from the summary's words.
+  '1981:64': {
+    indexLine: '» » 16 Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad audiendi sacrum praeceptum observandum, ad benevolen­ tiam in spe unitatis erga Christianos fratres a Sede Apo­ stolica seiunctos omnes Summus Pontifex hortatur . . 64',
+    reason: "AAS 73 (1981) 64, aas-73-1981.txt ll. 392-397 (*Itinera Apostolica*, the German journey of November 1980): the head addresses a crowd, `ad Christifideles in diaspora … commorantes habita`, which the journeys' class rule holds; the *Christianos fratres a Sede Apostolica seiunctos* it would read as a named addressee are the words of the summary the volume prints after *habita*, not the addressee. Held for the later round that reads the crowd lines in the store (owner, 2026-12-26, the deferred addresses' ruling 4).",
+  },
+  // The deferred addresses (owner, 2026-12-26, ruling 2): one act the index lists twice on a page, the
+  // duplicate line held by its pageless key (`entry`) and the other kept; and the two acts of John
+  // Paul I's possession of the Lateran, whose date is disputed (issue #81).
+  "1977:47": {
+    indexLine: "» » 25 In sollemnitate Nativitatis D.N.I.Ch., Apostolicam Benedictio­ / nem «Urbi et Orbi» impertiens . 47",
+    entry: "1976-12-25|ALLOCUTIONES||In sollemnitate Nativitatis D.N.I.Ch., Apostolicam Benedicti",
+    reason: "AAS 69 (1977) 47, aas-69-1977.txt ll. 271-272 under l. 256 'VIII - ALLOCUTIONES': the Christmas message *Urbi et Orbi* of 25 December 1976, which the index also lists under l. 445 'X - NUNTII RADIOTELEVISIFICI' (l. 447 '1976 Dec. 25 In sollemnitate Nativitatis D.N.I.C, ex externo Basilicae Vaticanae podio 47'), the entry matched to the shelf record `mag:paulus-vi/urbi-et-orbi-christmas-1976`. The volume prints one act at p. 47 (PDF page 47 of AAS-69-1977-ocr.pdf, read 2026-12-26, pdftotext ll. 5-8: 'II / Ad universos Christifideles, in sollemnitate Nativitatis D. N. I. Ch., antequam ex externo Basilicae Vaticanae podio « Urbi et Orbi » Beatissimus Pater impertiit Benedictionem Apostolicam. *'; footnote l. 80 'Die 25 m. decembris a. 1976'). The same act listed twice: held, the message's entry being the act's (owner, 2026-12-26, the deferred addresses' ruling 2).",
+  },
+  "2017:605": {
+    indexLine: "12 Maii » Fatimae, Benedictio candelarum in Sacello Apparitionum / Sanctuarii Nostrae Dominae de Fátima . . . . . . . 605",
+    entry: "2017-05-12|HOMILIAE||Fatimae, Benedictio candelarum in Sacello Apparitionum Sanct",
+    reason: "AAS 109 (2017) 605, aas-indice-2017.txt ll. 322-323 under l. 297 'VIII – HOMILIAE': the blessing of candles at Fatima, 12 May 2017, listed out of order (between 1 March, l. 320, and 25 March, l. 326) and again in order at l. 344 ('12 » » Fatima, Benedictio candelarum in sacello Apparitionum . . 605'), and a third time under l. 670 'XIII – ITINERA APOSTOLICA' (ll. 690-691, held listed-twice). The fascicle acta-giugno2017.pdf prints one act at p. 605 (PDF page 55, read 2026-12-26, pdftotext ll. 5-12: 'ITINERA APOSTOLICA / PEREGRINATIO IN “SANCTUARIUM NOSTRAE DOMINAE DE FATIMA” / (12-13 MAII) / I / Benedictio candelarum in Sacello Apparitionum Sanctuarii Nostrae Dominae de Fatima.*'; footnote l. 33 '* Die 12 Maii 2017.'). The same act listed twice: this line held, the in-order line at l. 344 the act's (owner, 2026-12-26, the deferred addresses' ruling 2).",
+  },
+  "2017:607": {
+    indexLine: "13 » » Fatimae, Sancta Missa et Canonizatio Beatorum Francisci / Marto et Hyacinthae Marto . . . . . . . . . . . . 607",
+    entry: "2017-05-13|HOMILIAE||Fatimae, Sancta Missa et Canonizatio Beatorum Francisci Mart",
+    reason: "AAS 109 (2017) 607, aas-indice-2017.txt ll. 324-325 under l. 297 'VIII – HOMILIAE': the Mass and canonisation of Francisco and Jacinta Marto at Fatima, 13 May 2017, listed out of order (between 1 March, l. 320, and 25 March, l. 326) and again in order at ll. 345-346 ('13 » » Fatima, Sancta Missa et Canonizatio beatorum Francisci et Hyacinthae Marto . . 607'), and a third time under l. 670 'XIII – ITINERA APOSTOLICA' (held listed-twice). The fascicle acta-giugno2017.pdf prints one act at p. 607 (PDF page 57, read 2026-12-26, pdftotext ll. 5-6: 'II / Sancta Missa et Canonizatio beatorum Francisci Marto et Hyacinthae Marto.*'; footnote l. 34 '* Die 13 Maii 2017.'). The same act listed twice: this line held, the in-order line at ll. 345-346 the act's (owner, 2026-12-26, the deferred addresses' ruling 2).",
+  },
+  "2018:315": {
+    indexLine: "20 » » In Sancta Missa in planities urbis Huanchacensis . . . . . 315",
+    entry: "2018-01-20|ALLOCUTIONES||In Sancta Missa in planities urbis Huanchacensis",
+    reason: "AAS 110 (2018) 315, aas-indice-2018.txt l. 420 under l. 382 'XI – ALLOCUTIONES': the Mass at Huanchaco, 20 January 2018, which the index also lists under l. 316 'X – HOMILIAE' (l. 331 '20 » » In Sancta Missa in planitie urbis Huanchacensis. . . . . . . 315'). The fascicle acta-febbraio2018.pdf prints one act at p. 315 (PDF page 141, read 2026-12-26, pdftotext ll. 1-6: '315 / Acta Francisci Pp. / XIV / In Sancta Missa in planitie urbis Huanchacensis.*'; footnote l. 37 '* Die 20 Ianuarii 2018.'), a homily. The same act listed twice: held, the *Homiliae* entry being the act's (owner, 2026-12-26, the deferred addresses' ruling 2).",
+  },
+  "1978:747": {
+    indexLine: "» » 13 In Lateranensi Basilica, die quo eiusdem possessionem cepit, / Romanae dioecesis Episcopus . 747",
+    reason: "AAS 70 (1978) 747, aas-70-1978.txt ll. 400-401 under l. 396 'III - HOMILIAE': John Paul I's homily at his possession of the Lateran. The index and the volume's narrative (p. 745, PDF page 745 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext l. 31: 'Statuto die 13 m. septembris, e Vaticanis Aedibus profectus, Patriarchalem Basilicam Lateranensem Ioannes Paulus I adiit') date it 13 September 1978; vatican.va dates the day 23 September 1978. A disputed date: held until a third source (L'Osservatore Romano, or a historian) settles it, issue #81 part 1 (owner, 2026-12-26).",
+  },
+  "1978:746": {
+    indexLine: "» » 13 Ad Romanae Civitatis supremum Moderatorem 747",
+    reason: "AAS 70 (1978) 746 (the index prints 747; ACTA_PAGE_CORRECTIONS), aas-70-1978.txt l. 417 under l. 404 'IV - ALLOCUTIONES': John Paul I's greeting to the Mayor of Rome at the Capitol, on his way to the Lateran the same day (p. 746, PDF page 746 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext ll. 5-7: 'Consistens ad Capitolium, Civitatis Moderatorem his verbis salutavit : / Onorevole Signor Sindaco,'). Its date is the narrative's, 13 September 1978 (p. 745 l. 31); vatican.va dates the address 23 September 1978 ('Al sindaco di Roma', https://www.vatican.va/content/john-paul-i/it/speeches/documents/hf_jp-i_spe_23091978_rome-mayor.html, read 2026-12-26). A disputed date, the Lateran homily's (ACTA_HOLDS '1978:747'): held until a third source settles it, issue #81 part 1 (owner, 2026-12-26).",
+  },
+  // The deferred addresses, ruling 3: the dates in dispute (issue #81 part 1), dated by ACTA_INDEX_CORRECTIONS so that the
+  // hold names the dispute; and four entries of AAS 55 (1963) whose lines the index's layout interleaved.
+  "1949:547": {
+    indexLine: "» Sept. U Sociis Unionis sodalitatum cui nomen « Mouvement Ouvrier Chré­ / tien de Belgique », ad S. Sedem peregrinantibus ... . . 547",
+    reason: "The address to the Mouvement Ouvrier Chrétien de Belgique (AAS 41 (1949) 547, ACTA_INDEX_CORRECTIONS '1949:547'): the act's footnote prints 'Habita die 11 Septembris mensis a. 1948' (PDF page 547 of AAS-41-1949-ocr.pdf, pdftotext l. 34), where the index (`Sept.`, in the volume of 1949) and vatican.va ('Aux membres du Mouvement ouvrier chrétien de Belgique', 11 septembre 1949) give 1949. A disputed date, issue #81 part 1 (owner, 2026-12-26): held until a third source settles the date.",
+  },
+  "1963:744": {
+    indexLine: "» Aug. 30 Moderatoribus atque Sodalibus Congregationis a Missione, qui / tertio et tricesimo Generali Conventui interfuerunt .... 744",
+    reason: "Paul VI's address to the Congregation of the Mission (AAS 55 (1963) 744): the act's footnote and the index print 30 August 1963 (PDF page 744 of AAS-55-1963-ocr.pdf, pdftotext l. 31 '* Die 30 Augusti mensis a. 1963.'), vatican.va dates the address 31 August 1963. A disputed date, issue #81 part 1 (owner, 2026-12-26): held until a third source settles the date.",
+  },
+  // PR #83's review (2026-12-26): a homily the journeys' class rule now reads (*eucaristica*), dated by the AAS a day before vatican.va dates it.
+  "2006:465": {
+    indexLine: "2006 Maii 25 In eucaristica celebratione apud Varsaviensem aream vulgo / Pilsudski ................. 465",
+    reason: "Benedict XVI's homily at the Mass in Pilsudski Square, Warsaw (AAS 98 (2006) 465): the index (aas-indice-2006.txt ll. 418-419) and the act's footnote print 25 May 2006 (giugno-2006.pdf, the June fascicle, p. 465, pdftotext -layout ll. 1687-1689 'I / In eucharistica celebratione apud Varsaviensem aream vulgo Piłsudski.*', l. 1706 '* Die 25 Maii 2006.'; read 2026-12-26), vatican.va dates the Mass 26 May 2006 ('Celebrazione eucaristica in Piazza Piłsudski, Varsavia', hf_ben-xvi_hom_20060526_varsavia, https://www.vatican.va/content/benedict-xvi/it/homilies/2006.index.html, read 2026-12-26). A disputed date, held as the dates of issue #81 part 1 are (owner, 2026-12-26): held until a third source settles the date.",
+  },
+  "1963:648": {
+    indexLine: "Ad clarissimos Viros e Legationibus extra ordinem ad sollemnia ginam 648",
+    reason: "AAS 55 (1963), aas-55-1963.txt ll. 649-686 (Paul VI's *Allocutiones*): the index's two-column layout sets here the lines of two entries on one line, and the parser reads an entry from the second column's line with the first column's words. Line 650 sets 'Ad clarissimos Viros e Legationibus extra ordinem ad sollemnia' (the entry at 641) beside 'ginam 648', the end of l. 649 '» Iul. 1 Ad Maiestatis Suas Balduinum, Belgarum Regem, et Fabiolam Re-'. The act at 648 is that address to the King and Queen of the Belgians (PDF page 648 of AAS-55-1963-ocr.pdf, pdftotext l. 6 'Ad Maiestates Suas Balduinum, Belgarum Regem, et Fabiolam Reginam.*', l. 38 '* Die 1 Iulii a. 1963.'), whose line the parser leaves without a page: the entry's description is another act's. Held until a curated entry reads both lines (the deferred addresses, ruling 3; read 2026-12-26).",
+  },
+  "1963:641": {
+    indexLine: "» » » Coronationis missos, quos in Sacello Sixtino Summus Pontifex / comiter excepit 641",
+    reason: "AAS 55 (1963), aas-55-1963.txt ll. 649-653 (Paul VI's *Allocutiones*): the index's two-column layout sets the entry's first line, 'Ad clarissimos Viros e Legationibus extra ordinem ad sollemnia' (l. 650), beside 'ginam 648', the end of the line before it, so the parser reads that line as the entry at 648 (held, ACTA_HOLDS '1963:648') and this entry from its last two lines alone, 'Coronationis missos, quos in Sacello Sixtino Summus Pontifex / comiter excepit' (ll. 651-653): its title would lack its beginning. The act at 641 is the address of 1 July 1963 to the extraordinary missions at the coronation (PDF page 641 of AAS-55-1963-ocr.pdf, pdftotext ll. 26-28 'Ad clarissimos autem Viros ex recensitis extra ordinem Legationibus, / quos die prima Iulii in Sacello Sixtino excepit, Summus Pontifex hunc habuit sermonem : / Excellences, chers Messieurs,'), its date the index's. Held until a curated entry reads both lines, as the entry at 648 is (the deferred addresses, ruling 3; CodeRabbit, PR #83; read 2026-12-26).",
+  },
+  "1963:650": {
+    indexLine: "Ad Excellentissimus Viros Leonidam Suzzi-Valli et Stelvium Monti-sidem 650",
+    reason: "AAS 55 (1963), aas-55-1963.txt ll. 649-686 (Paul VI's *Allocutiones*): the index's two-column layout sets here the lines of two entries on one line, and the parser reads an entry from the second column's line with the first column's words. Line 657 sets 'Ad Excellentissimus Viros Leonidam Suzzi-Valli et Stelvium Monti-' (the entry at 651, the Captains Regent of San Marino) beside 'sidem 650', the end of l. 656 '» » » Ad Excellentissimum Virum Edmundum de Valera, Hiberniae Prae-'. The act at 650 is the address to President de Valera (PDF page 650 of AAS-55-1963-ocr.pdf, pdftotext l. 54 '* Die 2 Iulii a. 1963', the text in English, continued at 651 ll. 5-16 on Ireland's faith), whose line the parser leaves without a page: the entry's description is another act's. Held until a curated entry reads both lines (the deferred addresses, ruling 3; read 2026-12-26).",
+  },
+  "1963:652": {
+    indexLine: "Iis qui interfuerunt Coetui Romae habito a iuvenibus e variis natio­Secretarium 652",
+    reason: "AAS 55 (1963), aas-55-1963.txt ll. 649-686 (Paul VI's *Allocutiones*): the index's two-column layout sets here the lines of two entries on one line, and the parser reads an entry from the second column's line with the first column's words. Line 670 sets 'Iis qui interfuerunt Coetui Romae habito a iuvenibus e variis natio-' (the entry at 687) beside 'Secretarium 652', the end of l. 669 '» » 11 Ad Excellentissimum Virum U Thant, Consilii Nationum Unitarum'. The act at 652 is the address of 11 July 1963 (PDF page 652 of AAS-55-1963-ocr.pdf, pdftotext l. 36 '* Die 11 Iulii a. 1963.'), the index's U Thant line, which the parser leaves without a page: the entry's description is another act's. Held until a curated entry reads both lines (the deferred addresses, ruling 3; read 2026-12-26).",
+  },
+  "1963:746": {
+    indexLine: "Iis qui ex italico clero interfuerunt Coetui XIII per hebdomadam gationis causa susceptis, seu v. «tourisme» ....... 746",
+    reason: "AAS 55 (1963), aas-55-1963.txt ll. 649-686 (Paul VI's *Allocutiones*): the index's two-column layout sets here the lines of two entries on one line, and the parser reads an entry from the second column's line with the first column's words. Line 685 sets 'Iis qui ex italico clero interfuerunt Coetui XIII per hebdomadam' (the entry at 750, the clergy week at Orvieto) beside 'gationis causa susceptis, seu v. «tourisme» ....... 746', the end of the entry ll. 683-684 '>•> » 31 Iis qui interfuerunt Coetui ex omnibus nationibus Romae habito; / Consilii Unitarum Nationum opera, de peregrinationibus dele-', which the parser reads as no entry. The act at 746 is that address on tourism (PDF page 746 of AAS-55-1963-ocr.pdf, pdftotext ll. 20-22 'II / Iis qui interfuerunt Coetui … de peregrinationibus delectationis causa …', l. 57 '* Die 31 Augusti mensis a. 1963.'), of 31 August, where the entry inherits the 30th: its description and its day are another act's. Held until a curated entry reads the lines (the deferred addresses, ruling 3; read 2026-12-26).",
+  },
+  // The deferred addresses, ruling 3: entries dated from the act whose index line the OCR has left no title for.
+  "1967:404": {
+    indexLine: "» » T Ad Excmos Praesules e Coetu Italicorum Episcoporum, qui Romae / secundo post exactam Oecumenicam Synodum Conventui inter­ / fuerunt 404",
+    reason: "The index's day is the OCR's `T` (aas-59-1967.txt l. 632), which the parser reads as no day and leaves at the head of the description, so the title would open `T `. Dated from the act by ACTA_INDEX_CORRECTIONS (the deferred addresses, ruling 3, read 2026-12-26); held until a curated entry or title reads the line, since the record's title would carry the OCR's text, never the act's.",
+  },
+  "1967:513": {
+    indexLine: "» » IO Christifidelibus in Petriana Basilica coram admissis 513",
+    reason: "The index's day is the OCR's `IO` (aas-59-1967.txt l. 670), which the parser reads as no day and leaves at the head of the description, so the title would open `IO `. Dated from the act by ACTA_INDEX_CORRECTIONS (the deferred addresses, ruling 3, read 2026-12-26); held until a curated entry or title reads the line, since the record's title would carry the OCR's text, never the act's.",
+  },
+  "1971:745": {
+    indexLine: "» Sept. S Ad Benedictinos monachos, in Sublacensi sacro Specu, quo / Summus Pontifex, proximo iam die Episcopalis Synodi / ineundae, peregrinatus est . 745",
+    reason: "The index's day is the OCR's `S` (aas-63-1971.txt l. 609), which the parser reads as no day and leaves at the head of the description, so the title would open `S `. Dated from the act by ACTA_INDEX_CORRECTIONS (the deferred addresses, ruling 3, read 2026-12-26); held until a curated entry or title reads the line, since the record's title would carry the OCR's text, never the act's.",
+  },
+  "1985:642": {
+    indexLine: "» » II Ad Exc.mum Virum Joung Hoon Kang, Coreae apud Sedem / Apostolicam constitutum Legatum 642",
+    reason: "The index's day is the OCR's `II` (aas-77-1985.txt l. 325), which the parser reads as no day and leaves at the head of the description, so the title would open `II `. Dated from the act by ACTA_INDEX_CORRECTIONS (the deferred addresses, ruling 3, read 2026-12-26); held until a curated entry or title reads the line, since the record's title would carry the OCR's text, never the act's.",
+  },
+  "1988:15": {
+    indexLine: "sept. Foed. Civ 15",
+    reason: "The parsed entry is the second line of the address to President Reagan (aas-80-1988.txt ll. 329-330 '1987 Iun. 6 Ad Exc.mum virum Reginaldum Reagan, Praesidem Americae / sept. Foed. Civ 15'), whose first line the parser leaves without a page and whose `sept.` (of *Septemtrionalis*) it reads as a month: the title would be `Foed. Civ`. Dated from the act by ACTA_INDEX_CORRECTIONS (the deferred addresses, ruling 3, read 2026-12-26); held until a curated entry or title reads the line, since the record's title would carry the OCR's text, never the act's.",
+  },
+  "1976:265": {
+    indexLine: "» Apr. Domini 265",
+    reason: "The index runs two entries together here (aas-68-1976.txt ll. 367-368, '» Mart. 15 In Patriarchali Archibasilica Lateranensi, feria V in Cena 7 In Basilica\" Vaticana, i expleto saeculo ab obitu Pii XII P. M. . 216' / '» Apr. Domini 265'): the entry at 265 is the Holy Thursday homily at the Lateran (PDF page 265 of AAS-68-1976-ocr.pdf, pdftotext l. 7 'Domini », Beatissimo Patre Sacrum peragente. *', l. 31 '* Die 15 mensis aprilis a. 1976.'), whose description the parser reads as the single word `Domini`. Dated from the act by ACTA_INDEX_CORRECTIONS (the deferred addresses, ruling 3, read 2026-12-26); held until a curated entry or title reads the line, since the record's title would carry the OCR's text, never the act's.",
+  },
+  // ... and in the ASS, the three allocutions of issue #81 part 1, keyed `ASS:{volume}:{page}` (curationKey), the indexLine their scanned heading.
+  "ASS:37:150": {
+    indexLine: "Quam Pius PP. X habuit ad peregrinos operarios Galliae, prosperitatem et gloriam nationis Gallicae adseribens eius­ dem fidelitati ac devotioni erga Ecclesiam catholicam (i).",
+    reason: "Pius X's address to the French workers' pilgrimage (ASS 37 (1904) 150): the store dates the speeches it answers 8 September 1904 (ass-37-1904.txt p. 150 l. 17), vatican.va dates the address 9 September 1904 ('Soyez les bienvenus'). The date is ASS_READINGS 'ASS:37:150', the store's. A disputed date, issue #81 part 1 (owner, 2026-12-26): held until a third source settles it.",
+  },
+  "ASS:37:154": {
+    indexLine: "Pii PP. X ad Gallicam Societatem iuvenum de « Sillon », eo­ rum in fide et in opere fortitudinem commendantis (i).",
+    reason: "Pius X's address to the Sillon (ASS 37 (1904) 154): the store's day is the OCR's `n` (ass-37-1904.txt p. 154 l. 27 'die n septembris igo4'), vatican.va dates the address 2 September 1904 ('Al movimento Le Sillon'). The date is ASS_READINGS 'ASS:37:154', the store's. A disputed date, issue #81 part 1 (owner, 2026-12-26): held until a third source settles it.",
+  },
+  "ASS:40:667": {
+    indexLine: "Pii PP. X ad Legationem extraordinariam Abyssiniae (i).",
+    reason: "Pius X's address to the extraordinary legation of Abyssinia (ASS 40 (1907) 667): the store's footnote dates the legate's speech 7 October 1907 (ass-40-1907.txt p. 667 l. 36), vatican.va dates the address 8 October 1907 ('Alla legazione straordinaria d'Abissinia'). The date is ASS_READINGS 'ASS:40:667', the store's. A disputed date, issue #81 part 1 (owner, 2026-12-26): held until a third source settles it.",
+  },
+  // PR #83's second review: a title the OCR misspells (`ineridianae` for *meridianae*) and the line cut at its wrap
+  // (`occasione visi-`), the entry's date already corrected by ACTA_INDEX_CORRECTIONS '1977:575'. Held, as the
+  // misspelled incipits above are, rather than minting a title the act does not print.
+  "1977:575": {
+    indexLine: "» » Ad sacros Praesules ineridianae Gallicae regionis, occasione visi- / 575",
+    reason: "the index's `ineridianae Gallicae regionis, occasione visi-` is the OCR's misspelling, cut at the line's wrap: the address of 4 June 1977 "
+      + "(AAS 69 (1977) 575, PDF page 575 of AAS-69-1977-ocr.pdf, pdftotext, read 2026-12-26) is headed 'Ad sacros Praesules meridianae Galliae "
+      + "Regionis, occasione ipsorum visitationis « Ad limina » coram admissos.*'. A record created from the line would carry a title the act does "
+      + "not print; held until a title correction can be curated (aas-69-1977.txt l. 360).",
   },
 };
 
@@ -1490,9 +2178,11 @@ export interface PageCorrection {
  * opens the act at, with both pages read. Applied first of all in the join (join.ts,
  * applyPageCorrections), so the matcher, the creator and the shared-page check see the
  * act's page; a row whose entry the parser no longer opens, or whose printed page the
- * index no longer reads, is a hard error. The eight rows are the cases phases 2b-ii-c,
+ * index no longer reads, is a hard error. The first eight rows are the cases phases 2b-ii-c,
  * 2b-iii-a and 2b-iii-b named for this table (PR #37, #40, #41); every page was read in
- * the volume text on 2026-09-21.
+ * the volume text on 2026-09-21. The nineteen after them are the deferred addresses' (ruling 2): sixteen
+ * from the shared pages, three from the shifted page column of AAS 80 (1988); read on 2026-12-26.
+ * The last is the journeys' Mass at Mount Hagen, AAS 76 (1984) 1007 (Task 4b review, 2026-12-26).
  */
 export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
   // AAS 17 (1925): the index gives *Ex Apostolico officio* (Valença, 27 March 1925) the page
@@ -1559,6 +2249,156 @@ export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
     indexLine: '   » » 10 Fidelem populum. - B.M.V, in caelum Assumpta dioecesis Ba- / taënsis Patrona confirmatur 43',
     evidence: "AAS 82 (1990) p. 42 (PDF page 42 of AAS-82-1990-ocr.pdf, read 2026-09-21) prints, after a letter dated 23 September 1989, 'II / Beata Maria Virgo in caelum Assumpta dioecesis Bataënsis Patrona confirmatur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Fidelem populum, ad beatam patriam …' (10 October 1989). P. 43 opens *Inter sacras aedes* (Ouidah, 9 November 1989), which the index cites there.",
   },
+  // The deferred addresses (owner, 2026-12-26, ruling 2): an address or homily the index cites at its
+  // neighbour's page, each held page-shared until now; every page read in the volume on 2026-12-26. The
+  // correction releases the neighbour too.
+  // AAS 32 (1940): the index's `116` for the Easter homily, which opens at 146 (p. 116 opens the constitution *Aleppensis*).
+  "1940|1940-03-24|HOMILIAE||A Sanctissimo D. N. Pio Pp. XII, in Basilica Vaticana habita": {
+    printed: 116,
+    page: 146,
+    indexLine: "1940 Martii 24 A Sanctissimo D. N. Pio Pp. XII, in Basilica Vaticana / habita, inter sacra Paschatis sollemnia .... 116",
+    evidence: "AAS 32 (1940) p. 146 (PDF page 146 of AAS-32-1940-ocr.pdf, read 2026-12-26, pdftotext ll. 28-30) prints 'HOMILIA / A SANCTISSIMO D. N. PIO PP. XII, DIE XXIV MENSIS MARTII ANNI MDCCCCXXXX IN BASILICA VATICANA HABITA, INTER SACRA PASCHATIS SOLLEMNIA.' and opens 'Venerabiles Fratres ac Dilecti Filii,' (l. 32). P. 116 (ll. 26-41) opens 'IV / ALEPPENSIS (DE ISTANBUL) / A VICARIATU APOSTOLICO ALEPPENSI TERRITORIA URBIUM « ADANA », « MERSINA » AC « TARSO » SEPARANTUR ATQUE VICARIATUI APOSTOLICO DE ISTANBUL ADIUNGUNTUR' (9 December 1939), which the index cites there (aas-32-1940.txt l. 91) and the pinned `mag:pius-xii/papal-bull-1939-12-09` carries. The homily's line is aas-32-1940.txt l. 345 under l. 344 'VIII - HOMILIAE'.",
+  },
+  // AAS 47 (1955): the index's `755` for the address to the European Broadcasting Union, which opens at 775 (p. 755 opens *Etsi paterna*).
+  "1955|1955-10-21|ALLOCUTIONES||Iis qui interfuerunt Conventui totius Unionis Europaeae de R": {
+    printed: 755,
+    page: 775,
+    indexLine: "» 21 Iis qui interfuerunt Conventui totius Unionis Europaeae de / Radiodiffusione, Romae habito 755",
+    evidence: "AAS 47 (1955) p. 775 (PDF page 775 of AAS-47-1955-ocr.pdf, read 2026-12-26, pdftotext ll. 31-32) prints 'II / Iis qui interfuerunt Conventui totius Unionis Europaeae de Radiodiffusione, Romae habito. *', opening 'En vous souhaitant une cordiale bienvenue, Messieurs' (l. 33), the footnote 'Habita die 21 Octobris mensis a. 1955' (l. 37). P. 755 (ll. 58-68) opens 'II / S. IOSEPHI DE AMAZONES / APOSTOLICA PRAEFECTURA S. IOSEPHI DE AMAZONES AD GRADUM PERDUCITUR APOSTOLICI VICARIATUS …' (3 July 1956), which the index cites there (aas-47-1955.txt l. 165) and the pinned `mag:pius-xii/etsi-paterna-1956` carries. The address's line is aas-47-1955.txt l. 490 under l. 441 'VIII - ALLOCUTIONES'.",
+  },
+  // AAS 52 (1960): the index's `1001` for the address to the preparatory commissions of Vatican II, which opens at 1004 (p. 1001 opens *Quemadmodum Apostolici*).
+  "1960|1960-11-14|ALLOCUTIONES||Habita in Petriana Basilica ad consilia coetusque Concilio V": {
+    printed: 1001,
+    page: 1004,
+    indexLine: "» » 14 Habita in Petriana Basilica ad consilia coetusque Concilio Va­ / ticano II apparando . 1001",
+    evidence: "AAS 52 (1960) p. 1004 (PDF page 1004 of AAS-52-1960-ocr.pdf, read 2026-12-26, pdftotext ll. 5-9) prints 'ALLOCUTIONES / I / Habita in Petriana Basilica ad consilia coetusque Concilio Vaticano II apparando. * / Venerabiles Fratres, dilecti filii,', the footnote 'Die 14 Novembris mensis a. 1960' (l. 33). P. 1001 (ll. 14-18) opens 'II / NOVA DELEGATIO APOSTOLICA INSULAE MADAGASCARIAE ERIGITUR / IOANNES PP. XXIII / Ad perpetuam rei memoriam. — Quemadmodum Apostolici officii' (3 May 1960), which the index cites there (aas-52-1960.txt l. 287) and the shelf record `mag:ioannes-xxiii/quemadmodum-apostolici-1960` carries. The address's line is aas-52-1960.txt l. 540 under l. 427 'XIII - ALLOCUTIONES'.",
+  },
+  // AAS 68 (1976): the index's `489` for the address to the Libreria Editrice Vaticana, which opens at 498, the digits transposed (p. 489 opens *Ut de latere*).
+  "1976|1976-07-10|ALLOCUTIONES||Ad Moderatorem et administros Officinae Librariae, cui est v": {
+    printed: 489,
+    page: 498,
+    indexLine: "» » 10 Ad Moderatorem et administros Officinae Librariae, cui est vulgo / appellatio « Libreria Editrice Vaticana », quinquaginta exactis / annis ab eius constitutione 489",
+    evidence: "AAS 68 (1976) p. 498 (PDF page 498 of AAS-68-1976-ocr.pdf, read 2026-12-26, pdftotext ll. 19-24) prints 'ALLOCUTIONES / I / Ad Moderatorem et administros Officinae Librariae, cui vulgo appellatio « Libreria Editrice Vaticana », quinquaginta exactis annis ab eius constitutione. * / Carissimi figli della Libreria Editrice Vaticana,', the footnote 'Die 10 mensis iulii a. 1976' (l. 31). P. 489 (ll. 17-20) opens the apostolic letter '… Mariae Droste zu Vischering a divino Corde Iesu honores Beatorum deferuntur. / PAULUS PP. VI / Ad perpetuam rei memoriam. — Ut de latere Christi' (1 November 1975), which the index cites there (aas-68-1976.txt l. 141) and the pinned `mag:paulus-vi/ut-de-latere-1975` carries. The address's line is aas-68-1976.txt l. 474 under l. 389 'XIV - ALLOCUTIONES'.",
+  },
+  // AAS 69 (1977): the index's `528` for the address to the bishops of Provence-Méditerranée, which opens at 523 (p. 528 opens the next address, to Madagascar's bishops, which the index also cites at 528).
+  "1977|1977-05-05|ALLOCUTIONES||Ad sacros Praesules Galliae ecclesiasticarum circumscription": {
+    printed: 528,
+    page: 523,
+    indexLine: "» » 5 Ad sacros Praesules Galliae ecclesiasticarum circumscriptionum / Mediterraneam Provinciam spectantium, occasione visitationis / 528",
+    evidence: "AAS 69 (1977) p. 523 (PDF page 523 of AAS-69-1977-ocr.pdf, read 2026-12-26, pdftotext ll. 5-7) prints 'VI / Ad sacros Praesules ecclesiasticarum Galliae circumscriptionum Mediterraneam Provinciam spectantium, occasione visitationis « Ad limina » coram admissos. / Chers Frères', the footnote 'Die 5 m. maii a. 1977' (l. 34). P. 528 (ll. 19-21) opens 'VII / Ad Madagascariae sacros Praesules, occasione visitationis « Ad limina » coram admissos.*' (6 May 1977), cited there by the index's next line (aas-69-1977.txt l. 346). The entry's line is aas-69-1977.txt l. 343 under l. 256 'VIII - ALLOCUTIONES'.",
+  },
+  // AAS 70 (1978): the index's `747` for John Paul I's greeting to the Mayor of Rome on the day he took possession of the Lateran, which the volume prints at 746 (p. 747 opens the Lateran homily). The entry and the homily are held all the same (ACTA_HOLDS '1978:746', '1978:747'): their date is disputed (issue #81).
+  "1978|1978-09-13|ALLOCUTIONES||Ad Romanae Civitatis supremum Moderatorem": {
+    printed: 747,
+    page: 746,
+    indexLine: "» » 13 Ad Romanae Civitatis supremum Moderatorem 747",
+    evidence: "AAS 70 (1978) p. 746 (PDF page 746 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext ll. 5-8) prints, in the narrative begun on p. 745 (l. 31 'Statuto die 13 m. septembris, e Vaticanis Aedibus profectus, Patriarchalem Basilicam Lateranensem Ioannes Paulus I adiit'), 'Consistens ad Capitolium, Civitatis Moderatorem his verbis salutavit : / Onorevole Signor Sindaco, / Le sono vivamente grato per queste espressioni deferenti e sincere'. P. 747 (ll. 5-12) prints 'In Lateranensem deinde Basilicam ingressus est … hanc Homiliam pronuntiavit … / Ringrazio di cuore il Cardinale Vicario', the homily the index cites there (aas-70-1978.txt l. 400 under l. 396 'III - HOMILIAE'). The address's line is aas-70-1978.txt l. 417 under l. 404 'IV - ALLOCUTIONES'.",
+  },
+  // AAS 70 (1978): the index's `983` for John Paul II's address to the extraordinary missions, which opens at 978 (p. 983 opens his greeting to the Mayor of Rome, which the index also cites at 983); the index's page column is broken by the OCR here.
+  "1978|1978-10-23|ALLOCUTIONES||Ad Legationes extra ordinem, eadem de causa praesentes": {
+    printed: 983,
+    page: 978,
+    indexLine: "» » 23 Ad Legationes extra ordinem, eadem de causa praesentes . . 983",
+    evidence: "AAS 70 (1978) p. 978 (PDF page 978 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext ll. 13-16) prints 'Postridie autem, 23 m. octobris, mane, clarissimos eosdem Viros ex supra recensitis extra Ordinem Legationibus, in Aula Benedictionum coram admissos, consalutavit ad eosque hanc allocutionem habuit: / Excellences, Mesdames, Messieurs,'. P. 983 (ll. 18-21) prints 'Statuto die 12 m. novembris … Consistens ad Capitolium, Civitatis supremum Moderatorem hisce verbis resalutavit : / Signor Sindaco!' (12 November 1978), which the index cites there (aas-70-1978.txt l. 463). The entry's line is aas-70-1978.txt l. 462 under l. 446 'II - ALLOCUTIONES'.",
+  },
+  // AAS 74 (1982): the index's `436` for the address to bishops of Nigeria, which opens at 434 (p. 436 opens the next address, to the bishops of Piedmont, which the index also cites at 436).
+  "1982|1982-01-21|ALLOCUTIONES||Ad quosdam Nigeriae sacros praesules occasione oblata «ad Li": {
+    printed: 436,
+    page: 434,
+    indexLine: "» » 21 Ad quosdam Nigeriae sacros praesules occasione oblata «ad Li­ / mina » visitationis coram admissos 436",
+    evidence: "AAS 74 (1982) p. 434 (PDF page 434 of AAS-74-1982-ocr.pdf, read 2026-12-26, pdftotext ll. 15-17) prints 'VIII / Ad quosdam Nigeriae sacros praesules occasione oblata « ad Limina » visitationis coram admissos. *', the footnote 'Die 21 m. Ianuarii a. 1982' (l. 69). P. 436 (ll. 45-46) opens 'IX / Ad Pedemontii et Vallis Augustanae episcopos occasione oblata « ad Limina » visitationis coram admissos. *' (23 January 1982), cited there by the index's next line (aas-74-1982.txt l. 481). The entry's line is aas-74-1982.txt l. 479 under l. 370 'X - ALLOCUTIONES'.",
+  },
+  // AAS 76 (1984): the index's `260` for the address to bishops of Mexico, which opens at 360 (p. 260 opens *Fuisse Mariam*).
+  "1984|1983-10-01|ALLOCUTIONES||Ad quosdam Mexici episcopos occasione oblata « ad Limina » v": {
+    printed: 260,
+    page: 360,
+    indexLine: "» Oct. 1 Ad quosdam Mexici episcopos occasione oblata « ad Limina » / visitationis coram admissos 260",
+    evidence: "AAS 76 (1984) p. 360 (PDF page 360 of AAS-76-1984-ocr.pdf, read 2026-12-26, pdftotext ll. 16-20) prints 'II / Ad quosdam Mexici episcopos occasione oblata « ad Limina » visitationis coram admissos.* / Queridos Hermanos en el episcopado:', the footnote '* Die 1 m. Octobris a. 1983.' (l. 40). P. 260 (ll. 4-10) opens 'LITTERAE APOSTOLICAE / I / Maria, « Dei Mater », dioecesis Phanthietensis, in Vietnamia, Patrona confirmatur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Fuisse Mariam' (24 November 1983), which the index cites there (aas-76-1984.txt l. 176) and the shelf record `mag:ioannes-paulus-ii/fuisse-mariam-1983` carries. The address's line is aas-76-1984.txt l. 316 under l. 277 'XI - ALLOCUTIONES'.",
+  },
+  // AAS 77 (1985): the index's `137` for the address to the Italian bishops, which opens at 139 (p. 137 opens the address to the Argentine ambassador, which the index also cites at 137).
+  "1985|1984-10-15|ALLOCUTIONES||Ad Italiae episcopos coram admissos": {
+    printed: 137,
+    page: 139,
+    indexLine: "» » 15 Ad Italiae episcopos coram admissos 137",
+    evidence: "AAS 77 (1985) p. 139 (PDF page 139 of AAS-77-1985-ocr.pdf, read 2026-12-26, pdftotext ll. 5-6) prints 'V / Ad Italiae episcopos coram admissos.*', the footnote 'Die 15 m. Octobris a. 1984' (l. 37). P. 137 (ll. 5-7) opens 'IV / Ad Exc.mum Virum Iacobum Emmanuel de Estrada, Argentinae apud Sedem Apostolicam constitutum Legatum.*' (9 October 1984), cited there by the index's line before (aas-77-1985.txt l. 267). The entry's line is aas-77-1985.txt l. 270 under l. 261 'XIII - ALLOCUTIONES'.",
+  },
+  // AAS 78 (1986): the index's `1225` for the address to the priests of Cesena, which opens at 1235 (p. 1225 opens the address to members of the Opera di Maria, which the index also cites at 1225).
+  "1986|1986-05-10|ALLOCUTIONES||Cesenae, ad presbyteros": {
+    printed: 1225,
+    page: 1235,
+    indexLine: "» » 10 Cesenae, ad presbyteros 1225",
+    evidence: "AAS 78 (1986) p. 1235 (PDF page 1235 of AAS-78-1986-ocr.pdf, read 2026-12-26, pdftotext ll. 28-29) prints 'VII / Cesenae, in Italia, ad presbyteros habita.*', the footnote 'Die 10 m. Maii a. 1986' (l. 50). P. 1225 (ll. 25-26) opens 'V / Ad quosdam sodales Operis Mariae coram admissos.*' (4 May 1986), cited there by the index's line before (aas-78-1986.txt l. 387). The entry's line is aas-78-1986.txt l. 390 under l. 206 'X - ALLOCUTIONES'.",
+  },
+  // AAS 79 (1987): the index's `1503` for the address to the bishops of Malta, which opens at 1513 (p. 1503 opens the address to the Liberian ambassador, which the index also cites at 1503).
+  "1987|1987-06-04|ALLOCUTIONES||Melitae episcopis": {
+    printed: 1503,
+    page: 1513,
+    indexLine: "» Melitae episcopis 1503",
+    evidence: "AAS 79 (1987) p. 1513 (PDF page 1513 of AAS-79-1987-ocr.pdf, read 2026-12-26, pdftotext ll. 43-44) prints 'XIV / Ad Melitae episcopos sacra limina visitantes.*', the footnote 'Die 4 m. Iunii a. 1987' (l. 72). P. 1503 (ll. 25-27) opens 'XI / Ad exc.mum virum Guillelmum A. Givens, Liberiae apud Sanctam Sedem constitutum Legatum.*' (1 June 1987), cited there by the index's line before (aas-79-1987.txt l. 401). The entry's line is aas-79-1987.txt l. 406 under l. 258 'X - ALLOCUTIONES'. The volume's Index generalis gives Malta 1513 (evidence of 2026-12-26, its p. 1571 l. 32).",
+  },
+  // AAS 80 (1988): the index's `1347` for the address to the ambassador of Gabon, which opens at 1346 (p. 1347 opens the address to the bishops of Mali, which the index also cites at 1347). The key carries the parser's date, February: the volume dates both addresses March (below), the month the index prints as ` 4 Mart. 3` (aas-80-1988.txt l. 451), which the parser reads into the fused entry at 1296 (report §2.2), so the chain 1988-02-04…26 (pp. 1299-1347) carries a wrong month, which the ACTA_INDEX_CORRECTIONS rows '1988:1299' … '1988:1347' re-date to March (the deferred addresses, ruling 3). The key goes stale only if the parser learns to read that token: page corrections apply before index splits (join.ts), a split only inserts its row's entry and re-dates no ditto entry after it, and ACTA_INDEX_CORRECTIONS dates apply after the join.
+  "1988|1988-02-25|ALLOCUTIONES||Ad Exc.mum virum Ioannem C. Labouba, Gabonis apud S. Sedem L": {
+    printed: 1347,
+    page: 1346,
+    indexLine: "» » 25 Ad Exc.mum virum Ioannem C. Labouba, Gabonis apud S. Se­ / dem Legatum 1347",
+    evidence: "AAS 80 (1988) p. 1346 (PDF page 1346 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext ll. 13-15) prints 'XV / Ad exc.mum virum Ioannem Claudium Labouba, Gabonis apud Sanctam Sedem Legatum.*', the footnote 'Die 25 m. Martii a. 1988' (l. 46). P. 1347 (ll. 27-28) opens 'XVI / Ad Maliae episcopos sacra limina visitantes.*' (footnote l. 43 'Die 26 m. Martii a. 1988'), cited there by the index's next line (aas-80-1988.txt l. 478). The entry's line is aas-80-1988.txt l. 476 under l. 327 'XII - ALLOCUTIONES'.",
+  },
+  // AAS 82 (1990): the index's `422` for the homily of the canonisation of Agnes of Bohemia and Albert Chmielowski, which opens at 427 (p. 422 opens the homily of 1 November 1989, which the index also cites at 422).
+  "1990|1989-11-12|HOMILIAE||Ob decretos Agneti de Bohemia et Alberto Chmielowski Sanctor": {
+    printed: 422,
+    page: 427,
+    indexLine: "» » 12 Ob decretos Agneti de Bohemia et Alberto Chmielowski Sanc­ / torum honores . . 422",
+    evidence: "AAS 82 (1990) p. 427 (PDF page 427 of AAS-82-1990-ocr.pdf, read 2026-12-26, pdftotext ll. 16-18) prints 'II / In Petriana basilica habita ob decretos Beatis Agneti a Bohemia et Alberto Chmielowski Sanctorum caelitum honores.*', the footnote 'Die 12 m. Novembris a. 1989' (l. 50). P. 422 (ll. 15-18) opens 'HOMILIAE / I / In foro S. Petri habita ob decretos Dei Servis Gaspari Bertoni et Richardo Pampuri Beatorum caelitum honores.*' (1 November 1989), cited there by the index's line before (aas-82-1990.txt l. 190). The entry's line is aas-82-1990.txt l. 192 under l. 182 'XI - HOMILIAE'.",
+  },
+  // AAS 94 (2002): the index's `21` for the address to the bishops of Nicaragua, which opens at 40 -- the parser read the day, 21, as the page, the page column standing apart (p. 21 opens *Utinam beatam*).
+  "2002|2001-09-21|ALLOCUTIONES||Ad episcopos Nicaraguae": {
+    printed: 21,
+    page: 40,
+    indexLine: "» » 21 Ad episcopos Nicaraguae 21",
+    evidence: "AAS 94 (2002) p. 40 (PDF page 40 of AAS-94-2002-ocr.pdf, read 2026-12-26, pdftotext ll. 21-23) prints 'III / Ad episcopos Nicaraguae.* / Amadísimos Hermanos en el episcopado:', the footnote '* Die 21 Septembris 2001.' (l. 31). P. 21 (ll. 5-9) opens 'V / Venerabili Dei Servae Mariae a Sancti Ioannis Patrocinio Beatorum honores decernuntur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — « Utinam beatam' (11 March 2001), which the index cites there (aas-94-2002.txt l. 125) and the shelf record `mag:ioannes-paulus-ii/utinam-beatam-2001` carries. The address's line is aas-94-2002.txt l. 239 under l. 233 'XI - ALLOCUTIONES'.",
+  },
+  // AAS 106 (2014): the index's `69` for the homily of the Baptism of the Lord, which opens at 68 (p. 69 opens the vespers homily of 25 January, which the index also cites at 69).
+  "2014|2014-01-12|HOMILIAE||In Die Festo Baptismatis Domini, dum S.P. Eucharistiam celeb": {
+    printed: 69,
+    page: 68,
+    indexLine: "» » 12 In Die Festo Baptismatis Domini, dum S.P. Eucharistiam ce- / lebrat atque nonnullos pueros Sacro Fonte lustrat . . . 69",
+    evidence: "AAS 106 (2014) p. 68, the fascicle acta-febbraio2014.pdf (PDF page 6, read 2026-12-26, pdftotext ll. 1-6), prints '68 / … / II / In Die Festo Baptismatis Domini, dum Summus Pontifex Eucharistiam celebrat atque nonnullos pueros Sacro Fonte lustrat.*', the footnote '* Die 12 Ianuarii 2014.' (l. 29). P. 69 (PDF page 7, ll. 3-6) opens 'III / Exeunte Hebdomada Precationis pro Unitate Christianorum.*' (footnote l. 33 '* Die 25 Ianuarii 2014.'), cited there by the index's next line (aas-indice-2014.txt l. 221). The entry's line is aas-indice-2014.txt ll. 219-220 under l. 209 'VII – HOMILIAE'.",
+  },
+  // AAS 80 (1988): the index's page column shifted across four addresses of May 1988 (1532/1538/1543/1546,
+  // owner 2026-12-26): three corrections, Zambia's 1538 being right. Two of the entries were created by PR #80
+  // and take their corrected references; the report lists them in §0.
+  "1988|1988-05-03|ALLOCUTIONES||Ad Italiae episcopos": {
+    printed: 1538,
+    page: 1532,
+    indexLine: "  » » 3 Ad Italiae episcopos 1538",
+    evidence: "AAS 80 (1988) p. 1532 (PDF page 1532 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext ll. 38-39) prints, after the end of the address to the workers of Falerii of 1 May (the index's `Faleriis in Italia ad opifices 1527`), 'II / Ad Italiae episcopos habita.* / 1. « Salutatevi l'un l'altro col bacio di carità »', the footnote 'Die 3 m. Maii a. 1988' (l. 68). P. 1538 (ll. 5-6) opens 'III / Ad Zambiae episcopos sacra limina visitantes.*' (footnote l. 47 'Die 5 m. Maii a. 1988'), cited there by the index's next line (l. 495). The index's page column is shifted across four lines here (aas-80-1988.txt ll. 494-501 under l. 327 'XII - ALLOCUTIONES': `3 Ad Italiae episcopos 1538`, `5 Ad Zambiae episcopos 1538`, `» Ad eos qui conventui … slavo-byzantino … 1532`, `6 Ad eos qui conventui Pont. Operum Missionalium … 1543`), against the volume's 1532, 1538, 1543 and 1546.",
+  },
+  "1988|1988-05-05|ALLOCUTIONES||Ad eos qui conventui Romae habito de originibus et progressi": {
+    printed: 1532,
+    page: 1543,
+    indexLine: "  » » » Ad eos qui conventui Romae habito de originibus et progres­ / sione Christianae religionis in Oriente slavo-byzantino in­ / terfuerunt 1532",
+    evidence: "AAS 80 (1988) p. 1543 (PDF page 1543 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext ll. 18-21) prints, after the end of an address in English, 'IV / Ad eos qui conventui Romae habito de originibus et progressione Christianae religionis in Oriente slavo-byzantino interfuerunt coram admissos.* / Mesdames,', the footnote 'Die 5 m. Maii a. 1988' (l. 52). P. 1532 opens the address to the Italian bishops (the row above). The index's page column is shifted across four lines here (aas-80-1988.txt ll. 494-501 under l. 327 'XII - ALLOCUTIONES': `3 Ad Italiae episcopos 1538`, `5 Ad Zambiae episcopos 1538`, `» Ad eos qui conventui … slavo-byzantino … 1532`, `6 Ad eos qui conventui Pont. Operum Missionalium … 1543`), against the volume's 1532, 1538, 1543 and 1546. The record PR #80 created from the line, `mag:ioannes-paulus-ii/discourse-address-1988-05-05`, takes this reference (owner, 2026-12-26, ruling 2: one entry's page is wrong, correct it).",
+  },
+  "1988|1988-05-06|ALLOCUTIONES||Ad eos qui conventui Pont. Operum Missionalium interfuerunt": {
+    printed: 1543,
+    page: 1546,
+    indexLine: " 1988 Mai. 6 Ad eos qui conventui Pont. Operum Missionalium interfuerunt 1543",
+    evidence: "AAS 80 (1988) p. 1546 (PDF page 1546 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext ll. 7-11) prints 'V / Ad eos qui conventui Pontificalium Operum Missionalium interfuerunt coram admissos.* / 1. Ringrazio il Cardinale Prefetto della Congregazione per l'Evangelizzazione dei Popoli', the footnote 'Die 6 m. Maii a. 1988' (l. 51). P. 1543 opens the address to the conference on Slavo-Byzantine Christianity (the row above). The index's page column is shifted across four lines here (aas-80-1988.txt ll. 494-501 under l. 327 'XII - ALLOCUTIONES': `3 Ad Italiae episcopos 1538`, `5 Ad Zambiae episcopos 1538`, `» Ad eos qui conventui … slavo-byzantino … 1532`, `6 Ad eos qui conventui Pont. Operum Missionalium … 1543`), against the volume's 1532, 1538, 1543 and 1546. The record PR #80 created from the line, `mag:ioannes-paulus-ii/discourse-address-1988-05-06`, takes this reference (owner, 2026-12-26, ruling 2).",
+  },
+  // AAS 55 (1963): the index's `330` for John XXIII's address to the faithful of Bergamo at the beatification of Luigi Palazzolo (19 March 1963), which opens at 336; p. 330 lies inside the homily of 17 March for Elizabeth Seton (pp. 328-). The deferred addresses, ruling 3 (the index errors item 2 lists).
+  "1963|????-03-19|ALLOCUTIONES||Christifidelibus, e Bergomensi dioecesi quam plurimis, qui i": {
+    printed: 330,
+    page: 336,
+    indexLine: "» » 19 Christifidelibus, e Bergomensi dioecesi quam plurimis, qui in Pe­ / triana Basilica interfuerunt sollemnibus beatificationis Venera-\" / bilis Servi Dei Aloisii Mariae Palazzolo 330",
+    evidence: "AAS 55 (1963) p. 336 (PDF page 336 of AAS-55-1963-ocr.pdf, read 2026-12-26, pdftotext ll. 12-20) prints, after the close of the address of 17 March to the Cardinals (p. 332 ll. 6-, its footnote p. 332 l. 59 '* Die 17 Martii mensis a. 1963.'), 'III / Christifidelibus, e Bergomensi dioecesi quam plurimis, qui in Petriana / Basilica interfuerunt sollemnibus / beatificationis / Venerabilis Servi Dei / Aloisii Mariae Palazzolo. *', its footnote l. 45 '* Die 19 Martii mensis a. 1963.'. P. 330 (ll. 5-22) is the Italian text of the homily for Elizabeth Seton, which opens at 328 and runs to 332. The line is aas-55-1963.txt l. 488.",
+  },
+  // AAS 76 (1984): the index's `1022` for the Mass at Mount Hagen (8 May 1984), which opens at 1007; p. 1022 opens the address to the faithful of Bangkok (10 May), the next index line's own act (Task 4b review).
+  "1984|1984-05-08|EX HABITIS DUM SUMMUS PONTIFEX ASIAM ET OCEANIAM PERAGRAT DELECTAE ALLOCUTIONES||In Monte Haganone, occasione oblata Missae ad Fidem catho-": {
+    printed: 1022,
+    page: 1007,
+    indexLine: "» » 8 In Monte Haganone, occasione oblata Missae ad Fidem catho- / 1022",
+    evidence: "AAS 76 (1984) p. 1007 (PDF page 1007 of AAS-76-1984-ocr.pdf, read 2026-12-26, pdftotext) prints, after the close of the address at Port Moresby ('Trinity: Father, Son and Holy Spirit. Amen.', l. 22; '* * *', l. 27), l. 28 'In Monte Haganone, occasione oblata Missae ad Fidem catholicam propagandam habita.*', l. 32 'I greet you, people of the Highlands and Citizens of Papua New', and the footnote l. 50 '* Die 8 m. Maii a. 1984.' -- the Mass of 8 May 1984 at Mount Hagen. P. 1022 (same reading) closes the address to the King of Thailand (l. 18 'TJpon Your Majesty and Her Majesty the Queen'), then l. 21 'Bancokii, ad Christifideles congregatos habita.*', l. 23 'Dear brothers and sisters in Christ,', l. 40 '* Die 10 m. Maii a. 1984.': the act of the index's next line, `» » » Bancokii, ad Christifideles congregatos habita 1022` (aas-76-1984.txt l. 549), which keeps its page. No record of the data cites AAS 76 (1984) 1007, and no index line but this one is read there.",
+  },
 };
 
 export interface IndexSplit {
@@ -1567,8 +2407,13 @@ export interface IndexSplit {
   /** The text of the merged entry's description at which the second entry begins (cut off, with what follows). */
   at: string;
   /** The second entry, as its index lines print it and its own text dates and pages it. */
-  /** `category`: the heading the second entry stands under, when the merged entry runs over into the next heading (the merged entry's otherwise). */
-  entry: { incipit: string; description: string; date: string; page: number; category?: string };
+  /** `category`: the heading the second entry stands under, when the merged entry runs over into the next heading (the merged entry's otherwise). `incipit` null: the index names the act by its description alone. */
+  entry: { incipit: string | null; description: string; date: string; page: number; category?: string };
+  /**
+   * The page the first entry's own line prints, where the parser gave the merged entry the second's
+   * (the line's last number): `at` opens with it. Absent where the merged entry's page is the first's.
+   */
+  firstPage?: number;
   /** The page the second entry opens, its dating formula, and the first entry's close, quoted with where they were read. */
   evidence: string;
 }
@@ -1580,7 +2425,9 @@ export interface IndexSplit {
  * second entry with its incipit, date and page. Applied after the pages (join.ts, applyIndexSplits),
  * so the merged entry's key is the one its sidecar row names; a row whose entry the parser no longer
  * reads, or whose description no longer carries `at` followed by the second entry's text, is a hard
- * error. Two rows (PR #79, CodeRabbit; the owner's rulings of 2026-12-26).
+ * error. Two rows (PR #79, CodeRabbit; the owner's rulings of 2026-12-26), and eighteen on twelve entries
+ * the parser fused (the deferred addresses' ruling 6; two of them, 1968:636 and 1971:81, held by the
+ * journeys' class rule before the fused-entry check could see them).
  */
 export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
   // AAS 9-I (1917): the day column of the *Il 27 aprile* letter (5 May 1917) is lost and its `Il`
@@ -1629,6 +2476,142 @@ export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
       + "hf_ben-xv_spe_19190303_dilettissimi-figli.html). A sermon of its own, incipit *Ai dilettissimi figli*, 3 March 1919, at p. 111, "
       + "under the index's SERMO heading; *Nobis quidem* (p. 257) keeps its own entry (owner, 2026-12-26).",
   },
+  // The deferred addresses' ruling 6 (owner, 2026-12-26; CodeRabbit, PR #80): the entries held as fused-entry
+  // whose acts the store gives each with its page, date and head. The index prints each act's page; the parser
+  // gave the merged entry the last, so the first row of each gives the first entry its own (`firstPage`), and a
+  // line of three or more acts is cut by one row per act, each keyed on the entry the row before split off.
+  // AAS 59 (1967): the Fatima journey's index lists the Mass at the Cova da Iria (593) and the address to President Thomaz (597) on two lines, the second printing no date; the parser ran them together.
+  "1967|1967-05-13|SUMMI PONTIFICIS PEREGRINANTE ITER IN LUSITANIAM||In Convalle Iriensi habita, cum Sacrum Beatissimus Pater per": {
+    indexLines: "1967 Maii 13 In Convalle Iriensi habita, cum Sacrum Beatissimus Pater perageret 593 / Ad Excellentissimum Virum Americum Thomaz, Lusitanae Reipu­ / blicae Praesidem, in aëroportu «Monte Real» habita . . 597 (aas-59-1967.txt ll. 450-452)",
+    at: "593 ",
+    firstPage: 593,
+    entry: { incipit: null, description: "Ad Excellentissimum Virum Americum Thomaz, Lusitanae Reipublicae Praesidem, in aëroportu «Monte Real» habita", date: '1967-05-13', page: 597 },
+    evidence: "AAS 59 (1967), PDF pages 593 and 597 of AAS-59-1967-ocr.pdf (pdftotext, read 2026-12-26): p. 593 l. 16 'PEREGRINANTES ITER IN LUSITANIAM', l. 17 'Die XIII mensis maii a. MCMLXVII Beatissimus Pater, summo mane ex Urbe discedens', ll. 28-29 'Circiter meridiem, in Convalle Iriensi (v. Cova da Iria), magna circumdatus fidelium multitudine, sub divo Sacrum peregit'; p. 597 ll. 22-24 'Ceterae autem Allocutiones eodem die a Beatissimo Patre in Lusitania habitae hic referuntur : / Ad Excellentissimum Virum Americum Thomaz, Lusitanae Reipublicae'. Two acts of 13 May 1967: the first at 593, the address to the President at 597.",
+  },
+  // AAS 59 (1967): the Turkish journey's first two acts, the airport greeting to the President (833) and the address in the cathedral of the Holy Spirit (834), run together.
+  "1967|1967-07-25|SUMMI PONTIFICIS ITER IN TURCARUM REMPUBLICAM||In aëroportu v. d. « Yesilkoy » ad Turcarum Nationis Praesid": {
+    indexLines: "1967 Iul. 25 In aëroportu v. d. « Yesilkoy » ad Turcarum Nationis Praesidem / Constantinopoli prolata 833 / Clero et Christifidelibus, adunatis in ecclesia cathedrali Spiritui / Sancto Constantinopoli dicata . . 834 (aas-59-1967.txt ll. 470-473)",
+    at: "833 ",
+    firstPage: 833,
+    entry: { incipit: null, description: "Clero et Christifidelibus, adunatis in ecclesia cathedrali Spiritui Sancto Constantinopoli dicata", date: '1967-07-25', page: 834 },
+    evidence: "AAS 59 (1967), PDF pages 833-834 of AAS-59-1967-ocr.pdf (pdftotext, read 2026-12-26): p. 833 l. 16 'ITER IN TURCARUM REMPUBLICAM', l. 17 'Die XXV mensis iulii a. MCMLXVII Beatissimus Pater', ll. 28-29 'Haec sunt salutationis verba, quae Beatissimus Pater in aëroportu protulit / Nationis Praesidi :'; p. 834 ll. 26-27 'Clero et Christifidelibus, adunatis in ecclesia cathedrali Spiritui Sancto / Constantinopoli dicata. *', its note l. 37 '* Die 25 mensis iulii a. 1967.'. Two acts of 25 July 1967, at 833 and 834.",
+  },
+  // AAS 59 (1967): the five acts of 26 July 1967 (Istanbul and Smyrna), printed on five lines with one date, run together by the parser; four rows cut them in turn.
+  "1967|1967-07-26|SUMMI PONTIFICIS ITER IN TURCARUM REMPUBLICAM||Habita in paroeciali ecclesia S. Antonii Patavini, catholici": {
+    indexLines: "» » 26 Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Chri­ / stifidelibus in urbe Istanbul commorantibus, qui Sacro inter­ / fuerunt a Beatissimo Patre peracto 844 / Excellentissimis Viris Turcarum Reipublicae Praesidi, Supremi / Consilii publicae rei administrandae Praesidi aliisque publicae / rei Moderatoribus, qui Beatissimum Patrem in aëronavium por­ / tu salutarunt, antequam Smyrnam petens Constantinopoli di­ / scederet 846 / Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives, / qui laeti receperunt advenientem Summum Pontificem indeque / progredientem, autoraeda vectum, ad antiquam urbem Ephe- / sum, ut sacra loci illius monumenta inviseret 847 / Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedrali S. Ioannis 848 / Smyrnae in aëroportu habita, antequam^Beatissimus^ Pater veli- / volum conscenderet, in Italiam rediturus 849 (aas-59-1967.txt ll. 487-501)",
+    at: "844 ",
+    firstPage: 844,
+    entry: { incipit: null, description: "Excellentissimis Viris Turcarum Reipublicae Praesidi, Supremi Consilii publicae rei administrandae Praesidi aliisque publicae rei Moderatoribus, qui Beatissimum Patrem in aëronavium portu salutarunt, antequam Smyrnam petens Constantinopoli discederet 846 Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives, qui laeti receperunt advenientem Summum Pontificem indeque progredientem, autoraeda vectum, ad antiquam urbem Ephesum, ut sacra loci illius monumenta inviseret 847 Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedrali S. Ioannis 848 Smyrnae in aëroportu habita, antequam^Beatissimus^ Pater velivolum conscenderet, in Italiam rediturus", date: '1967-07-26', page: 846 },
+    evidence: "AAS 59 (1967), PDF pages 844-849 of AAS-59-1967-ocr.pdf (pdftotext, read 2026-12-26), each act with its note '* Die 26 mensis iulii a. 1967.': p. 844 l. 11 'Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Christifidelibus' (note l. 39); p. 846 ll. 27-30 'Excellentissimis Viris Turcarum Reipublicae Praesidi, Supremi Consilii / publicae rei administrandae Praesidi aliisque publicae rei Moderatoribus, … Smyrnam petens Costantinopoli discederet. *' (note l. 50); p. 847 l. 24 'Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives' (note l. 39); p. 848 l. 11 'Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedrali S. Ioannis. *' (note l. 36); p. 849 l. 26 'Smyrnae in aeroporto habita, antequam Beatissimus Pater velivolum' (note l. 39).",
+  },
+  "1967|1967-07-26|SUMMI PONTIFICIS ITER IN TURCARUM REMPUBLICAM||Excellentissimis Viris Turcarum Reipublicae Praesidi, Suprem": {
+    indexLines: "» » 26 Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Chri­ / stifidelibus in urbe Istanbul commorantibus, qui Sacro inter­ / fuerunt a Beatissimo Patre peracto 844 / Excellentissimis Viris Turcarum Reipublicae Praesidi, Supremi / Consilii publicae rei administrandae Praesidi aliisque publicae / rei Moderatoribus, qui Beatissimum Patrem in aëronavium por­ / tu salutarunt, antequam Smyrnam petens Constantinopoli di­ / scederet 846 / Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives, / qui laeti receperunt advenientem Summum Pontificem indeque / progredientem, autoraeda vectum, ad antiquam urbem Ephe- / sum, ut sacra loci illius monumenta inviseret 847 / Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedrali S. Ioannis 848 / Smyrnae in aëroportu habita, antequam^Beatissimus^ Pater veli- / volum conscenderet, in Italiam rediturus 849 (aas-59-1967.txt ll. 487-501)",
+    at: "846 ",
+    entry: { incipit: null, description: "Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives, qui laeti receperunt advenientem Summum Pontificem indeque progredientem, autoraeda vectum, ad antiquam urbem Ephesum, ut sacra loci illius monumenta inviseret 847 Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedrali S. Ioannis 848 Smyrnae in aëroportu habita, antequam^Beatissimus^ Pater velivolum conscenderet, in Italiam rediturus", date: '1967-07-26', page: 847 },
+    evidence: "As the row before: AAS 59 (1967), PDF pages 844-849 of AAS-59-1967-ocr.pdf (pdftotext, read 2026-12-26), each act with its note '* Die 26 mensis iulii a. 1967.'. The cut at 846.",
+  },
+  "1967|1967-07-26|SUMMI PONTIFICIS ITER IN TURCARUM REMPUBLICAM||Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque ": {
+    indexLines: "» » 26 Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Chri­ / stifidelibus in urbe Istanbul commorantibus, qui Sacro inter­ / fuerunt a Beatissimo Patre peracto 844 / Excellentissimis Viris Turcarum Reipublicae Praesidi, Supremi / Consilii publicae rei administrandae Praesidi aliisque publicae / rei Moderatoribus, qui Beatissimum Patrem in aëronavium por­ / tu salutarunt, antequam Smyrnam petens Constantinopoli di­ / scederet 846 / Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives, / qui laeti receperunt advenientem Summum Pontificem indeque / progredientem, autoraeda vectum, ad antiquam urbem Ephe- / sum, ut sacra loci illius monumenta inviseret 847 / Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedrali S. Ioannis 848 / Smyrnae in aëroportu habita, antequam^Beatissimus^ Pater veli- / volum conscenderet, in Italiam rediturus 849 (aas-59-1967.txt ll. 487-501)",
+    at: "847 ",
+    entry: { incipit: null, description: "Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedrali S. Ioannis 848 Smyrnae in aëroportu habita, antequam^Beatissimus^ Pater velivolum conscenderet, in Italiam rediturus", date: '1967-07-26', page: 848 },
+    evidence: "As the row before: AAS 59 (1967), PDF pages 844-849 of AAS-59-1967-ocr.pdf (pdftotext, read 2026-12-26), each act with its note '* Die 26 mensis iulii a. 1967.'. The cut at 847.",
+  },
+  "1967|1967-07-26|SUMMI PONTIFICIS ITER IN TURCARUM REMPUBLICAM||Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedra": {
+    indexLines: "» » 26 Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Chri­ / stifidelibus in urbe Istanbul commorantibus, qui Sacro inter­ / fuerunt a Beatissimo Patre peracto 844 / Excellentissimis Viris Turcarum Reipublicae Praesidi, Supremi / Consilii publicae rei administrandae Praesidi aliisque publicae / rei Moderatoribus, qui Beatissimum Patrem in aëronavium por­ / tu salutarunt, antequam Smyrnam petens Constantinopoli di­ / scederet 846 / Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives, / qui laeti receperunt advenientem Summum Pontificem indeque / progredientem, autoraeda vectum, ad antiquam urbem Ephe- / sum, ut sacra loci illius monumenta inviseret 847 / Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedrali S. Ioannis 848 / Smyrnae in aëroportu habita, antequam^Beatissimus^ Pater veli- / volum conscenderet, in Italiam rediturus 849 (aas-59-1967.txt ll. 487-501)",
+    at: "848 ",
+    entry: { incipit: null, description: "Smyrnae in aëroportu habita, antequam^Beatissimus^ Pater velivolum conscenderet, in Italiam rediturus", date: '1967-07-26', page: 849 },
+    evidence: "As the row before: AAS 59 (1967), PDF pages 844-849 of AAS-59-1967-ocr.pdf (pdftotext, read 2026-12-26), each act with its note '* Die 26 mensis iulii a. 1967.'. The cut at 848.",
+  },
+  // AAS 60 (1968): three addresses of 23 August 1968 in Colombia (618, 619, 624), printed on three lines with one date, run together; two rows cut them in turn.
+  "1968|1968-08-23|SUMMI PONTIFICIS PEREGRINANTE ITER IN COLUMBIAM||Ad Excellentissimum Virum Carolum Lleras Restrepo, Columbian": {
+    indexLines: "» » 23 Ad Excellentissimum Virum Carolum Lleras Restrepo, Colum- / bianae Reipublicae Praesidem, quem Beatissimus Pater / invisit 618 / Ad quamplurimos Columbianos agri cultores v. d. « campesi­ / nos», undique in Campo v. d. «S. José de Mosquera» coadu­ / natos 619 / Diurnariis technicisque Eadiophoniae ac Televisionis . . . 624 (aas-60-1968.txt ll. 336-342)",
+    at: "618 ",
+    firstPage: 618,
+    entry: { incipit: null, description: "Ad quamplurimos Columbianos agri cultores v. d. « campesinos», undique in Campo v. d. «S. José de Mosquera» coadunatos 619 Diurnariis technicisque Eadiophoniae ac Televisionis", date: '1968-08-23', page: 619 },
+    evidence: "AAS 60 (1968), PDF pages 618, 619 and 624 of AAS-60-1968-ocr.pdf (pdftotext, read 2026-12-26), each with its note '* Die 23 mensis augusti a. 1968.': p. 618 l. 19 'Ad Excellentissimum Virum Carolum Lleras Restrepo, Columbianae Reipublicae Praesidem, quem Beatissimus Pater invisit. *' (note l. 35); p. 619 l. 24 'Ad quamplurimis Columbianos agri cultores v. d. « campesinos », undique in Campo v. « S. José de Mosquera » coadunatos. *' (note l. 28); p. 624 l. 5 'Diurnariis technicisque Radiophoniae ac Televisionis. *' (note l. 32).",
+  },
+  "1968|1968-08-23|SUMMI PONTIFICIS PEREGRINANTE ITER IN COLUMBIAM||Ad quamplurimos Columbianos agri cultores v. d. « campesinos": {
+    indexLines: "» » 23 Ad Excellentissimum Virum Carolum Lleras Restrepo, Colum- / bianae Reipublicae Praesidem, quem Beatissimus Pater / invisit 618 / Ad quamplurimos Columbianos agri cultores v. d. « campesi­ / nos», undique in Campo v. d. «S. José de Mosquera» coadu­ / natos 619 / Diurnariis technicisque Eadiophoniae ac Televisionis . . . 624 (aas-60-1968.txt ll. 336-342)",
+    at: "619 ",
+    entry: { incipit: null, description: "Diurnariis technicisque Eadiophoniae ac Televisionis", date: '1968-08-23', page: 624 },
+    evidence: "As the row before: AAS 60 (1968), PDF pages 618, 619 and 624 of AAS-60-1968-ocr.pdf (pdftotext, read 2026-12-26), each with its note '* Die 23 mensis augusti a. 1968.'. The cut at 619.",
+  },
+  // AAS 63 (1971): two addresses of 28 November 1970 at Manila (19, 21) run together.
+  "1971|1970-11-28|SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM||In aede Studiorum Universitatis S. Thomae dicatae, ad iuvene": {
+    indexLines: "» » 28 In aede Studiorum Universitatis S. Thomae dicatae, ad iuve­ / nes Athenea frequentantes 19 / E.mis Patribus Cardinalibus et Exc.mis Praesulibus, qui « Epi­ / scoporum Symposio » ex universa Asia orientali, in urbe / Manila habito, interfuerunt . . . 21 (aas-63-1971.txt ll. 393-397)",
+    at: "19 ",
+    firstPage: 19,
+    entry: { incipit: null, description: "E.mis Patribus Cardinalibus et Exc.mis Praesulibus, qui « Episcoporum Symposio » ex universa Asia orientali, in urbe Manila habito, interfuerunt", date: '1970-11-28', page: 21 },
+    evidence: "AAS 63 (1971), PDF pages 19 and 21 of AAS-63-1971-ocr.pdf (pdftotext, read 2026-12-26): p. 19 l. 19 'In aede Studiorum Universitatis S. Thomae dicatae, ad iuvenes Athenaea / frequentantes.'; p. 21 ll. 22-23 'E.mis Patribus Cardinalibus et Exc.mis Praesulibus, qui « Episcoporum / Symposio » ex universa Asia orientali in urbe Manila habito interfuerunt.'. The volume prints no date of its own for either (the narrative dates the departure, p. 10 l. 17 'die xxvi mensis novembris', and the arrival in Manila, p. 14 l. 5 'Postridie'); the index dates both 28 November, as vatican.va does ('Al mondo universitario delle Filippine (Manila, 28 novembre 1970)', hf_p-vi_spe_19701128_universitari; 'A tutti i Vescovi del continente, Manila, Filippine (28 novembre 1970', hf_p-vi_spe_19701128_vescovi; https://www.vatican.va/content/paul-vi/it/speeches/1970.index.html, read 2026-12-26).",
+  },
+  // AAS 63 (1971): the three acts of the arrival at Sydney, 30 November 1970 (50, 51, 52), run together; two rows cut them in turn.
+  "1971|1970-11-30|SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM||In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, Rei": {
+    indexLines: "1970 Nov. 30 In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, / Reipublicae Moderatorem, Ioannem Gorton, Primum Ad­ / ministrum, ceterasque civiles et ecclesiasticas Auctoritates 50 / Sydneyensis urbis Magistro 51 / Clero et Christifidelibus habita in ecclesia cathedrali, B. Ma­ / riae Virgini dicata, Beatissimo Patre Sacrum ibidem per- / agente . 52 (aas-63-1971.txt ll. 420-426)",
+    at: "50 ",
+    firstPage: 50,
+    entry: { incipit: null, description: "Sydneyensis urbis Magistro 51 Clero et Christifidelibus habita in ecclesia cathedrali, B. Mariae Virgini dicata, Beatissimo Patre Sacrum ibidem peragente", date: '1970-11-30', page: 51 },
+    evidence: "AAS 63 (1971), PDF pages 50-52 of AAS-63-1971-ocr.pdf (pdftotext, read 2026-12-26): p. 50 ll. 20-21 'Die XXX mensis novembris, hora 17,30, in aëroportu Sydneyensi, ubi velivolum terram attigit, Beatissimus Pater haec habuit verba ad Exc.mos Viros / Paulum Hasluck'; p. 51 ll. 28-29 'E ceteris allocutionibus a Summo Pontifice habitis in urbe Sydney, hae referuntur: / Sydneyensis urbis Magistro.'; p. 52 ll. 44-45 'Clero et Christifidelibus habita in ecclesia cathedrali, B. Mariae Virgini / dicata, Beatissimo Patre Sacrum ibidem peragente.'. The volume dates the first; the index dates all three 30 November, as vatican.va dates the second and third ('Al Lord Mayor di Sydney (30 novembre 1970)', hf_p-vi_spe_19701130_lord-mayor; 'Santa Messa nella Cattedrale di Santa Maria a Sydney, in Australia', 30 novembre 1970, hf_p-vi_hom_19701130_australia; the speeches and homilies indexes of 1970, https://www.vatican.va/content/paul-vi/it/speeches/1970.index.html and …/homilies/1970.index.html, read 2026-12-26).",
+  },
+  "1971|1970-11-30|SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM||Sydneyensis urbis Magistro 51 Clero et Christifidelibus habi": {
+    indexLines: "1970 Nov. 30 In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, / Reipublicae Moderatorem, Ioannem Gorton, Primum Ad­ / ministrum, ceterasque civiles et ecclesiasticas Auctoritates 50 / Sydneyensis urbis Magistro 51 / Clero et Christifidelibus habita in ecclesia cathedrali, B. Ma­ / riae Virgini dicata, Beatissimo Patre Sacrum ibidem per- / agente . 52 (aas-63-1971.txt ll. 420-426)",
+    at: "51 ",
+    entry: { incipit: null, description: "Clero et Christifidelibus habita in ecclesia cathedrali, B. Mariae Virgini dicata, Beatissimo Patre Sacrum ibidem peragente", date: '1970-11-30', page: 52 },
+    evidence: "As the row before: AAS 63 (1971), PDF pages 50-52 of AAS-63-1971-ocr.pdf (pdftotext, read 2026-12-26). The cut at 51.",
+  },
+  // AAS 63 (1971): two addresses of 1 December 1970 at Sydney (53, 57) run together.
+  "1971|1970-12-01|SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM||Ad Exc.mos Praesules ex universae Oceaniae regionibus, qui E": {
+    indexLines: "» Dec. 1 Ad Exc.mos Praesules ex universae Oceaniae regionibus, qui / Episcoporum Coetui interfuerunt 53 / Universo clero in cathedrali ecclesia coadunato ... .57 (aas-63-1971.txt ll. 427-429)",
+    at: "53 ",
+    firstPage: 53,
+    entry: { incipit: null, description: "Universo clero in cathedrali ecclesia coadunato", date: '1970-12-01', page: 57 },
+    evidence: "AAS 63 (1971), PDF pages 53 and 57 of AAS-63-1971-ocr.pdf (pdftotext, read 2026-12-26): p. 53 l. 57 'Ad Exc.mos Praesules ex universae Oceaniae regionibus, qui Episcoporum'; p. 57 l. 44 'Universo clero in cathedrali ecclesia coadunato.'. The volume prints no date of its own; the index dates both 1 December, as vatican.va does ('Ai partecipanti alla Conferenza Episcopale Panoceanica (Sydney, 1° dicembre 1970)', hf_p-vi_spe_19701201_conferenza-panoceanica; 'Ai membri del clero (Sydney, 1° dicembre 1970)', hf_p-vi_spe_19701201_clero; https://www.vatican.va/content/paul-vi/it/speeches/1970.index.html, read 2026-12-26).",
+  },
+  // AAS 77 (1985): the date column of the Ottawa address (19 September 1984) is OCR'd '! » 19' at the end of the Fort Simpson line, so the parser ran it on.
+  "1985|1984-09-18|ITINERA APOSTOLICA||Ad auctochthones Simpsoniae Arcis habita 417 ! » 19 Ottavae ": {
+    indexLines: "» » 18 Ad auctochthones Simpsoniae Arcis habita 417 / ! » 19 Ottavae / », ad civiles Auctoritates et Nationum Legatos habita . . 423 (aas-77-1985.txt ll. 475-477)",
+    at: "417 ! » 19 ",
+    firstPage: 417,
+    entry: { incipit: null, description: "Ottavae », ad civiles Auctoritates et Nationum Legatos habita", date: '1984-09-19', page: 423 },
+    evidence: "AAS 77 (1985), PDF pages 417 and 423 of AAS-77-1985-ocr.pdf (pdftotext, read 2026-12-26): p. 417 l. 17 'Ad autochthones Simpsoniae Arcis habita.', note l. 43 '* Die 18 m. Septembris a. 1984.'; p. 423 l. 7 'Ottavae, ad civiles Auctoritates et Nationum Legatos habita.*', note l. 34 '* Die 19 m. Septembris a. 1984.'. Two acts: 18 September at 417, 19 September at 423.",
+  },
+  // AAS 80 (1988): the date column of the address of 3 March 1988 is OCR'd '4 Mart. 3' after the page of the English bishops' address (29 February), so the parser ran it on. The re-dated chain after it (pp. 1299-1347, ACTA_INDEX_CORRECTIONS) and the 1347 page correction are keyed on the parser's February dates, which the split leaves as they are.
+  "1988|1988-02-29|ALLOCUTIONES||Ad quosdam Angliae episcopos 1226 4 Mart. 3 Ad eos qui plena": {
+    indexLines: "» » 29 Ad quosdam Angliae episcopos 1226 / 4 Mart. 3 Ad eos qui plenario coetui Pont. Consilii instrumentis commu­ / nicationis socialis praepositi interfuerunt 1296 (aas-80-1988.txt ll. 450-452)",
+    at: "1226 4 Mart. 3 ",
+    firstPage: 1226,
+    entry: { incipit: null, description: "Ad eos qui plenario coetui Pont. Consilii instrumentis communicationis socialis praepositi interfuerunt", date: '1988-03-03', page: 1296 },
+    evidence: "AAS 80 (1988), PDF pages 1226 and 1296 of AAS-80-1988-ocr.pdf (pdftotext, read 2026-12-26): p. 1226 l. 35 'Ad quosdam Angliae episcopos occasione oblata visitationis sacrorum liminum coram admissos.*', note l. 58 '* Die 29 m. Februarii a. 1988.'; p. 1296 l. 9 'Ad eos qui plenario coetui Pontificii Consilii instrumentis communicationis', note l. 42 '* Die 3 m. Martii a. 1988.'. Two acts: 29 February at 1226, 3 March at 1296.",
+  },
+  // AAS 83 (1991): the date column of the Camerino address (19 March 1991) is OCR'd '» 2 19' after the page of the Italian bishops' address (16 March), so the parser ran it on.
+  "1991|1991-03-16|ALLOCUTIONES||Ad quosdam Italiae episcopos 1042 » 2 19 Camerini, ad academ": {
+    indexLines: "» » » Ad quosdam Italiae episcopos 1042 / » 2 19 Camerini, ad academicas auctoritates, docentes alumnosque / Universitatis 1047 (aas-83-1991.txt ll. 345-347)",
+    at: "1042 » 2 19 ",
+    firstPage: 1042,
+    entry: { incipit: null, description: "Camerini, ad academicas auctoritates, docentes alumnosque Universitatis", date: '1991-03-19', page: 1047 },
+    evidence: "AAS 83 (1991), PDF pages 1042 and 1047 of AAS-83-1991-ocr.pdf (pdftotext, read 2026-12-26): p. 1042 l. 33 'Ad quosdam Italiae episcopos in visitatione Apostolorum liminum.*', note l. 49 '* Die 16 m. Martii a. 1991.'; p. 1047 l. 20 'Camerini, in Italia, ad academicas Auctoritates docentes alumnosque', note l. 64 '* Die 19 m. Martii a. 1991.'. Two acts: 16 March at 1042, 19 March at 1047.",
+  },
+  // AAS 60 (1968): two acts of 24 August 1968 in Bogotá (635, 636) run together; masked until now by the journeys' crowd hold (Task 4 review).
+  "1968|1968-08-24|SUMMI PONTIFICIS PEREGRINANTE ITER IN COLUMBIAM||Infirmis habita in paroeciali ecclesia S. Caeeiliae, Beatiss": {
+    indexLines: "1968 Aug. 24 Infirmis habita in paroeciali ecclesia S. Caeeiliae, Beatissimo / Patre Sacrum ibidem peragente 635 / Christifidelibus paroeciae S. Caeeiliae, praesertim pueris atque / puellis ad sacram Sinaxim primum accedentibus .... 636 (aas-60-1968.txt ll. 352-355)",
+    at: "635 ",
+    firstPage: 635,
+    entry: { incipit: null, description: "Christifidelibus paroeciae S. Caeeiliae, praesertim pueris atque puellis ad sacram Sinaxim primum accedentibus", date: '1968-08-24', page: 636 },
+    evidence: "AAS 60 (1968), PDF pages 635-636 of AAS-60-1968-ocr.pdf (pdftotext, read 2026-12-26): p. 635 l. 16 'Infirmis habita, in paroeciali ecclesia S. Caeciliae, Beatissimo Patre Sacrum ibidem peragente. *', note l. 32 '* Die 24 mensis augusti a. 1968.'; p. 636 l. 5 'Christifidelibus paroeciae S. Caeciliae, praesertim pueris atque puellis', note l. 36 '* Die 24 mensis augusti a. 196S.' (the OCR's 'S'). Two acts of 24 August 1968, at 635 and 636.",
+  },
+  // AAS 63 (1971): the three acts of 4 December 1970 (Hong Kong 78, Colombo 80 and 81) run together; masked until now by the journeys' crowd hold (Task 4 review). Two rows cut them in turn.
+  "1971|1970-12-04|SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM||In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacr": {
+    indexLines: "» » 4 In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacro / a Summo Pontifice peracto intererant 78 / In aëroportu urbis Colombo, insulae Ceylon Capitis, itinere / parumper intermisso 80 / Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro 81 (aas-63-1971.txt ll. 449-453)",
+    at: "78 ",
+    firstPage: 78,
+    entry: { incipit: null, description: "In aëroportu urbis Colombo, insulae Ceylon Capitis, itinere parumper intermisso 80 Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro", date: '1970-12-04', page: 80 },
+    evidence: "AAS 63 (1971), PDF pages 78-81 of AAS-63-1971-ocr.pdf (pdftotext, read 2026-12-26): p. 78 l. 47 'Die iv mensis decembris, Beatissimus Pater terram attigit in urbe Hong'; p. 80 l. 49 'In aëroportu urbis Colombo, insulae Ceylon capitis, itinere parumper intermisso, Summus Pontifex Reipublicae Moderatori ceterisque Auctoritatibus qui'; p. 81 l. 18 'Christifideles quam plurimos, qui in aëroportu intererant Sacro, Beatissimus Pater ita alloquitur:'. The volume dates the first; the index dates all three 4 December, as vatican.va dates the Colombo acts ('Cerimonia di benvenuto all'Aeroporto di Colombo, Ceylon (4 dicembre 1970)', hf_p-vi_spe_19701204_arrivo-ceylon; 'Santa Messa all'Aeroporto di Colombo, capitale di Ceylon', 4 dicembre 1970, hf_p-vi_hom_19701204_colombo; https://www.vatican.va/content/paul-vi/it/speeches/1970.index.html and …/homilies/1970.index.html, read 2026-12-26).",
+  },
+  "1971|1970-12-04|SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM||In aëroportu urbis Colombo, insulae Ceylon Capitis, itinere ": {
+    indexLines: "» » 4 In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacro / a Summo Pontifice peracto intererant 78 / In aëroportu urbis Colombo, insulae Ceylon Capitis, itinere / parumper intermisso 80 / Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro 81 (aas-63-1971.txt ll. 449-453)",
+    at: "80 ",
+    entry: { incipit: null, description: "Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro", date: '1970-12-04', page: 81 },
+    evidence: "As the row before: AAS 63 (1971), PDF pages 78-81 of AAS-63-1971-ocr.pdf (pdftotext, read 2026-12-26). The cut at 80.",
+  },
 };
 
 /** An index line the parser reads no entry from, curated into an entry of its own. */
@@ -1658,11 +2641,12 @@ export interface CuratedEntry {
  * its source's parsed index after the splits (join.ts, applyCuratedEntries), marked `pageSource:
  * 'curated'`, so the matcher, the creator and the reports see an ordinary entry; the join throws
  * if the parser comes to read an entry at the key itself. The data test holds every row's lines to
- * its fixture and the parser to reading no entry there. Four rows: the Lenten addresses of 1945,
+ * its fixture and the parser to reading no entry there. Sixteen rows: the Lenten addresses of 1945,
  * whose line prints no date (dated from vatican.va, the act printing none), and of 1949, whose line
  * prints no head; the homily of the 1964 canonisation of the Uganda martyrs, which the index gives no
  * page of its own; and the allocution of the 1920 consistory, which the index names by its heading
- * alone.
+ * alone. Twelve more: the homilies of the canonisations of 1947-1970 whose line the parser reads as
+ * the decree (the deferred addresses' ruling 5).
  */
 export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
   // The owner's ruling of 2026-12-26 (PR #80): the Lenten address of 1945, dated from vatican.va.
@@ -1752,6 +2736,141 @@ export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
       + "… 'Kalemba et viginti socios Martyres Sanctos esse decernimus'; and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,'. "
       + "The homily of the rite, at its own page, created as a homily as the other canonisation homilies are (owner, 2026-12-26: "
       + "'create the homily at p. 903').",
+  },
+  // The deferred addresses' ruling 5 (owner, 2026-12-26): the homilies of the other twelve canonisations whose
+  // line the parser reads as the decree, held (ACTA_HOLDS), created at their own pages as 1964:903 is. Three
+  // lines (1947, 1950 twice) print the homily's page on a line the parser drops; nine print the rite's alone.
+  '1947:282': {
+    file: 'tools/fixtures/acta/aas-39-1947.txt',
+    lines: [212, 214],
+    indexLine: "» Iulii 6 Beati Michaelis Garicoïts, Confessoris, et beatae Elisabethae Bichier / des Ages, Virginis, in Vaticana Basilica peracta. Proclamatio . 281 / Homilia 282",
+    category: 'SOLLEMNES CANONIZATIONIS',
+    pope: 'Pius XII',
+    date: '1947-07-06',
+    page: 282,
+    description: "Homilia in sollemni canonizatione Beati Michaelis Garicoïts, Confessoris, et Beatae Ioannae Elisabethae Bichier des Ages, Virginis",
+    evidence: "aas-39-1947.txt l. 204 'IX - SOLLEMNES CANONIZATIONIS', ll. 212-214: the line prints *Proclamatio* and its page (281), which the parser reads as the entry held as the decree (ACTA_HOLDS '1947:281'), and on the next line 'Homilia 282' (l. 214), which it drops, opening no entry for it. The store text (AAS 39 (1947), PDF pages 281-282 of AAS-39-1947-ocr.pdf: the formula runs from p. 281 to p. 282 ll. 4-6 'Elisabeth Bichier des Ages, virginem, Sanctos esse decernimus / et definimus ac Sanctorum Catalogo adscribimus'; p. 282 l. 13 'HOMILIA SANCTISSIMI DOMINI NOSTRI', l. 14 'VENERABILES FRATRES, DILECTI FILII,', l. 16 'Quisquis rerum eventus, ad catholicam Ecclesiam quod'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1950:370': {
+    file: 'tools/fixtures/acta/aas-42-1950.txt',
+    lines: [367, 369],
+    indexLine: "» Maii 7 Beati Antonii Mariae Claret, Archiepiscopi, / Proclamatio . . 369 / Homilia 370",
+    category: 'SOLLEMNES CANONIZATIONES',
+    pope: 'Pius XII',
+    date: '1950-05-07',
+    page: 370,
+    description: "Homilia in sollemni canonizatione Beati Antonii Mariae Claret, Archiepiscopi",
+    evidence: "aas-42-1950.txt l. 362 'IX - SOLLEMNES CANONIZATIONES', ll. 367-369: the line prints *Proclamatio* and its page (369), which the parser reads as the entry held as the decree (ACTA_HOLDS '1950:369'), and on the next line 'Homilia 370' (l. 369), which it drops, opening no entry for it. The store text (AAS 42 (1950), PDF pages 369-370 of AAS-42-1950-ocr.pdf: the formula ends p. 370 l. 6 'consilio; Beatum Antonium Mariam Claret, Episcopum, Confessorem, Sanctum esse decernimus et definimus'; p. 370 l. 11 'HOMILIA SANCTISSIMI DOMINI NOSTRI', l. 12 'VENERABILES FRATRES, DILECTI FILII,', l. 14 'Cum vitam sancti caelitis Antonii Mariae Claret intenta'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1950:580': {
+    file: 'tools/fixtures/acta/aas-42-1950.txt',
+    lines: [380, 382],
+    indexLine: "» » 24 Beatae Mariae Goretti, V. M., / Proclamatio .... 579 / Homilia ...... 580",
+    category: 'SOLLEMNES CANONIZATIONES',
+    pope: 'Pius XII',
+    date: '1950-06-25',
+    page: 580,
+    description: "Homilia in sollemni canonizatione Beatae Mariae Goretti, Virginis et Martyris",
+    evidence: "aas-42-1950.txt l. 362 'IX - SOLLEMNES CANONIZATIONES', ll. 380-382: the line prints *Proclamatio* and its page (579), which the parser reads as the entry held as the decree (ACTA_HOLDS '1950:579'), and on the next line 'Homilia 580' (l. 382), which it drops, opening no entry for it. The store text (AAS 42 (1950), PDF pages 579-580 of AAS-42-1950-ocr.pdf: the formula at p. 579 ll. 76-81; p. 580 ll. 5-23 'Postridie vero in sollemni Missa Papali, post Evangelium haec fuit' (one word a line), l. 25 'HOMILIA SANCTISSIMI DOMINI NOSTRI', l. 26 'VENERABILES FRATRES, DILECTI FILII,', l. 29 '« Virginitas angelicum est vitae genus »'. The homily was preached the next day, in the Mass of 25 June 1950 ('Postridie'; the rite's line dates the canonisation, 24 June): the act's date, as vatican.va dates it ('Messa per la canonizzazione di Santa Maria Goretti', 25 giugno 1950, https://www.vatican.va/content/pius-xii/it/homilies.index.html, read 2026-12-26); pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1960:499': {
+    file: 'tools/fixtures/acta/aas-52-1960.txt',
+    lines: [26, 27],
+    indexLine: "1960 Iun. 12 Beati Ioannis de Ribera, Confessoris, in Basilica Vaticana, in / festo SSmae Trinitatis, peracta . . 497",
+    category: 'IN SOLLEMNI CANONIZATIONE',
+    pope: 'Ioannes XXIII',
+    date: '1960-06-12',
+    page: 499,
+    description: "Homilia in sollemni canonizatione Beati Ioannis de Ribera, Confessoris",
+    evidence: "aas-52-1960.txt l. 25 'III - IN SOLLEMNI CANONIZATIONE', ll. 26-27: the line prints one page for the rite, 497, which the parser reads as the entry held as the decree (ACTA_HOLDS '1960:497'); the index gives the homily no page of its own. The store text (AAS 52 (1960), PDF pages 497-499 of AAS-52-1960-ocr.pdf: the formula ends p. 499 l. 9 'Beatum Ioannem de Ribera Confessorem Sanctum esse decernimus et definimus'; ll. 13-15 'Tunc, praecinente Beatissimo Patre, hymnus Te Deum … decantatus est: postea, ante Missam Pontificalem, haec / subsecuta est', l. 17 'HOMILIA SANCTISSIMI DOMINI NOSTRI', l. 24 'Quod hodie arcanum augustissimae Trinitatis dogma'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1961:291': {
+    file: 'tools/fixtures/acta/aas-53-1961.txt',
+    lines: [75, 78],
+    indexLine: "1961 Maii 11 Beatae Mariae Bertillae Boscardin, Virginis, ex Instituto Soro­ / rum Magistrarum a S. Dorothea Filiarum Sacrorum Cor­ / dium, in Basilica Vaticana, in festo Ascensionis D. N. I. Ch., / peracta 289",
+    category: 'IN SOLLEMNI CANONIZATIONE',
+    pope: 'Ioannes XXIII',
+    date: '1961-05-11',
+    page: 291,
+    description: "Homilia in sollemni canonizatione Beatae Mariae Bertillae Boscardin, Virginis",
+    evidence: "aas-53-1961.txt l. 72 'IV - IN SOLLEMNI CANONIZATIONE', ll. 75-78: the line prints one page for the rite, 289, which the parser reads as the entry held as the decree (ACTA_HOLDS '1961:289'); the index gives the homily no page of its own. The store text (AAS 53 (1961), PDF pages 289-291 of AAS-53-1961-ocr.pdf: the formula at p. 290 ll. 75-80, ending p. 291 l. 9 'In nomine Pa … tris et Fi … Spiritus … Sancti. Amen.'; p. 291 l. 46 'SUMMI PONTIFICIS HOMILIA', l. 48 'Hodierno die, quadragesimo post Paschalia sollemnia, triumphans Christi Iesu celebratur in caelum reditus'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1967:1018': {
+    file: 'tools/fixtures/acta/aas-59-1967.txt',
+    lines: [66, 68],
+    indexLine: "1967 Oct. 29 Beati Benildi, ex Instituto Fratrum Scholarum Christianarum, in / Patriarchali Basilica Vaticana, in festo Domini nostri Iesu / Christi Regis, peracta 1017",
+    category: 'SOLLEMNIS CANONIZATIO',
+    pope: 'Paulus VI',
+    date: '1967-10-29',
+    page: 1018,
+    description: "Homilia in sollemni canonizatione Beati Benildi, ex Instituto Fratrum Scholarum Christianarum",
+    evidence: "aas-59-1967.txt l. 64 'SOLLEMNIS CANONIZATIO', ll. 66-68: the line prints one page for the rite, 1017, which the parser reads as the entry held as the decree (ACTA_HOLDS '1967:1017'); the index gives the homily no page of its own. The store text (AAS 59 (1967), PDF pages 1017-1018 of AAS-59-1967-ocr.pdf: p. 1018 l. 13 'Ad honorem Sanctae et Individuae Trinitatis', the formula to l. 20; ll. 21-22 'Infra Missam concelebratam … haec lecta est Summi Pontificis', l. 24 'HOMILIA', l. 29 'Un Santo, un Santo nuovo Noi abbiamo ora dichiarato appartenere'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1970:82': {
+    file: 'tools/fixtures/acta/aas-62-1970.txt',
+    lines: [37, 40],
+    indexLine: "1970 Ian. 25 Beatae Mariae a Solitudine Torres Acosta, virginis, funda­ / tricis Instituti Servarum Infirmis Ministrantium, die / XXV mensis ianuarii a. MCMLXX, dominica tertia per / annum, in Basilica Vaticana peracta 81",
+    category: 'SOLLEMNES CANONIZATIONES',
+    pope: 'Paulus VI',
+    date: '1970-01-25',
+    page: 82,
+    description: "Homilia in sollemni canonizatione Beatae Mariae a Solitudine Torres Acosta, Virginis",
+    evidence: "aas-62-1970.txt l. 35 'III - SOLLEMNES CANONIZATIONES', ll. 37-40: the line prints one page for the rite, 81, which the parser reads as the entry held as the decree (ACTA_HOLDS '1970:81'); the index gives the homily no page of its own. The store text (AAS 62 (1970), PDF pages 81-82 of AAS-62-1970-ocr.pdf: p. 82 l. 26 '« Ad honorem Sanctae et individuae Trinitatis', ll. 28-29 'Beatam Mariam a Solitudine Torres / Acosta Sanctam esse decernimus et definimus'; l. 33 'Post lectum Evangelium, a Summo Pontifice haec habita est', l. 35 'HOMILIA', l. 36 'Venerati Fratelli e diletti figli!'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1970:386': {
+    file: 'tools/fixtures/acta/aas-62-1970.txt',
+    lines: [41, 44],
+    indexLine: "» Maii 3 Beati Leonardi Murialdi, Confessoris, conditoris Piae So­ / cietatis Taurinensis a S. Ioseph, die III mensis maii a. / MCMLXX, dominica sexta Paschae, in Basilica Vaticana / peracta 385",
+    category: 'SOLLEMNES CANONIZATIONES',
+    pope: 'Paulus VI',
+    date: '1970-05-03',
+    page: 386,
+    description: "Homilia in sollemni canonizatione Beati Leonardi Murialdo, Confessoris",
+    evidence: "aas-62-1970.txt l. 35 'III - SOLLEMNES CANONIZATIONES', ll. 41-44: the line prints one page for the rite, 385, which the parser reads as the entry held as the decree (ACTA_HOLDS '1970:385'); the index gives the homily no page of its own. The store text (AAS 62 (1970), PDF pages 385-386 of AAS-62-1970-ocr.pdf: p. 386 l. 15 'Ad honorem Sanctae et Individuae Trinitatis', ll. 18-19 'Beatum Leonardum Murialdo presbyterum Confessorem Sanctum / esse decernimus ac definimus'; l. 23 'Post lectum Evangelium, a Summo Pontifice haec habita est', l. 25 'HOMILIA', l. 26 'Ecco un momento di gaudio pieno per la Chiesa pellegrina'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1970:395': {
+    file: 'tools/fixtures/acta/aas-62-1970.txt',
+    lines: [45, 48],
+    indexLine: "» » 10 Beatae Mariae Victoriae Teresiae Couderc, virginis, funda­ / tricis Societatis Dominae Nostrae a Recessu Cenaculi, / die x mensis maii a. MCMLXX, dominica septima Paschae, / in Basilica Vaticana peracta 394",
+    category: 'SOLLEMNES CANONIZATIONES',
+    pope: 'Paulus VI',
+    date: '1970-05-10',
+    page: 395,
+    description: "Homilia in sollemni canonizatione Beatae Mariae Victoriae Teresiae Couderc, Virginis",
+    evidence: "aas-62-1970.txt l. 35 'III - SOLLEMNES CANONIZATIONES', ll. 45-48: the line prints one page for the rite, 394, which the parser reads as the entry held as the decree (ACTA_HOLDS '1970:394'); the index gives the homily no page of its own. The store text (AAS 62 (1970), PDF pages 394-395 of AAS-62-1970-ocr.pdf: p. 395 l. 8 'Ad honorem Sanctae et Individuae Trinitatis', l. 10 'Beatam Teresiam Couderc Sanctam esse decernimus et definimus'; l. 13 'Post lectum Evangelium, a Summ,o Pontifice haec habita est', l. 15 'HOMILIA', l. 16 'La solennità di questo momento e di questo luogo'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1970:482': {
+    file: 'tools/fixtures/acta/aas-62-1970.txt',
+    lines: [49, 51],
+    indexLine: "» » 31 Beati Ioannis de Avila, Presbyteris Confessoris, die xxxi / mensis maii a. MCMLXX, dominica secunda post Pente­ / costem in Basilica Vaticana peracta 481",
+    category: 'SOLLEMNES CANONIZATIONES',
+    pope: 'Paulus VI',
+    date: '1970-05-31',
+    page: 482,
+    description: "Homilia in sollemni canonizatione Beati Ioannis de Avila, Presbyteri, Confessoris",
+    evidence: "aas-62-1970.txt l. 35 'III - SOLLEMNES CANONIZATIONES', ll. 49-51: the line prints one page for the rite, 481, which the parser reads as the entry held as the decree (ACTA_HOLDS '1970:481'); the index gives the homily no page of its own. The store text (AAS 62 (1970), PDF pages 481-482 of AAS-62-1970-ocr.pdf: p. 482 l. 24 'Ad honorem Sanctae et Individuae Trinitatis', ll. 26-27 'Beatum Ioannem de Avila presbyterum / Sanctum esse decernimus et definimus'; ll. 30-32 'Post lectum Evangelium, … a Summo Pontifice haec habita est', l. 34 'HOMILIA', l. 35 'Ringraziamo Iddio che, mediante questa esaltazione del'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1970:489': {
+    file: 'tools/fixtures/acta/aas-62-1970.txt',
+    lines: [52, 55],
+    indexLine: "» Iun. 21 Beati Nicolai Tavelié et sociorum martyrum ex ordine Fra­ / trum Minorum, die xxi mensis iunii a. MCMLXX, domi­ / nica quinta post Pentecosten, in Basilica Vaticana pe­ / racta 488",
+    category: 'SOLLEMNES CANONIZATIONES',
+    pope: 'Paulus VI',
+    date: '1970-06-21',
+    page: 489,
+    description: "Homilia in sollemni canonizatione Beati Nicolai Tavelić et sociorum martyrum ex ordine Fratrum Minorum",
+    evidence: "aas-62-1970.txt l. 35 'III - SOLLEMNES CANONIZATIONES', ll. 52-55: the line prints one page for the rite, 488, which the parser reads as the entry held as the decree (ACTA_HOLDS '1970:488'); the index gives the homily no page of its own. The store text (AAS 62 (1970), PDF pages 488-489 of AAS-62-1970-ocr.pdf: p. 489 l. 47 'Ad honorem Sanctae et Individuae Trinitatis', ll. 49-51 'beatos Nicolaum Tavelié, Deodatum de / Euticinio, Stephanum de Cuneo, Petrum de Narbona, fratres / Ordinis Minorum, Sanctos esse decernimus et definimus'; l. 53 'Post lectum Evangelium, a Summo Pontifice haec habita est.', l. 55 'HOMILIA', l. 56 'Ecco riconosciuta la gloria della santità a Nicola Tavelié di'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
+  },
+  '1970:746': {
+    file: 'tools/fixtures/acta/aas-62-1970.txt',
+    lines: [56, 58],
+    indexLine: "» Oct. 25 Beatorum Quadraginta Martyrum Angliae et Cambriae, die / XXV mensis octobris a. MCMLXX, in Basilica Vaticana / peracta 745 Index documentorum chronologico ordine digestus 869",
+    category: 'SOLLEMNES CANONIZATIONES',
+    pope: 'Paulus VI',
+    date: '1970-10-25',
+    page: 746,
+    description: "Homilia in sollemni canonizatione Beatorum Quadraginta Martyrum Angliae et Cambriae",
+    evidence: "aas-62-1970.txt l. 35 'III - SOLLEMNES CANONIZATIONES', ll. 56-58: the line prints one page for the rite, 745, which the parser reads as the entry held as the decree (ACTA_HOLDS '1970:745'); the index gives the homily no page of its own. The store text (AAS 62 (1970), PDF pages 745-746 of AAS-62-1970-ocr.pdf: p. 746 l. 17 'Ad honorem Sanctae et Individuae Trinitatis', l. 26 'Sanctos esse decernimus ac definimus, ac Sanctorum Catalogo adscribimus'; l. 29 'Post lectum Evangelium, a Summo Pontifice haec habita est', l. 31 'HOMILIA', l. 32 'We extend our greeting first of all to our venerable brother'; pdftotext, read 2026-12-26). The homily of the rite, at its own page, created as a homily as the other canonisation homilies are: the formula pronounced in the rite is not a document of its own (owner, 2026-12-26, the deferred addresses' ruling 5; the 1964:903 precedent).",
   },
 };
 
@@ -2613,7 +3732,7 @@ export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> 
 export interface CreateAsRow {
   /** The index line, quoted as extracted (whitespace run together). */
   indexLine: string;
-  genre: 'discourse-address';
+  genre: 'discourse-address' | 'homily';
   /** Why the entry is of the class, quoted. */
   evidence: string;
 }
@@ -2626,7 +3745,13 @@ export interface CreateAsRow {
  * addressIncipit) applies to these entries as to the address categories. The parser reads no
  * entry at the spec's other two (the 1945 line prints no date, the 1949 line no head): both are
  * curated entries (ACTA_CURATED_ENTRIES), the 1945 one, AAS 37 (1945) 33 (`IUSTRUCTIO PASTORALIS`),
- * dated from vatican.va, the act printing no date (owner, 2026-12-26).
+ * dated from vatican.va, the act printing no date (owner, 2026-12-26). And two *Itinera Apostolica* lines
+ * whose words name the setting, not the act (the Sydney cathedral and the Colombo airport Mass, 1970),
+ * each created as the homily the store prints (the deferred addresses, Task 4 review): the row outranks the journeys' class rule.
+ * And the journeys' lines the class rule holds as rite-only (a rite named, the act not) whose page
+ * the store prints as the Pope's homily, vatican.va filing it among the homilies (owner, 2026-12-26:
+ * 'If they are homilies yes; other discourses and addresses have a different genre'; Task 4b).
+ * And one *Allocutiones* line whose words and page print *Homilia*, the canonisation of 13 May 1920 (PR #83's review).
  */
 export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
   // The owner's ruling of 2026-12-26 (PR #80): the curated entry, dated from vatican.va (ACTA_CURATED_ENTRIES '1945:33').
@@ -2650,6 +3775,254 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
     indexLine: '1949 Martii 23 182',
     genre: 'discourse-address',
     evidence: "aas-41-1949.txt l. 475 'XII - HORTATIO', l. 477, the curated entry ACTA_CURATED_ENTRIES '1949:182' (owner, 2026-12-26 (spec §5.7, second rulings)). " + LENTEN_EVIDENCE,
+  },
+  // PR #83's review (2026-12-26): Benedict XV's homily at the canonisation of 13 May 1920, read under *Allocutiones*,
+  // whose line and page print *Homilia*: created as a homily, as the canonisation homilies are (the 1964:903 precedent).
+  '1920:223': {
+    indexLine: 'In solemni canonizatione Bb. Gabrielis a Virgine per\u00ad dolente et Margaritae Mariae Alacoque, habita in Basilica Vaticana, die 13 maii 1920, festo Ascen\u00ad sionis Domini........ Homilia Sanctissimi Domini Nostri 223',
+    genre: 'homily',
+    evidence: "aas-12-1920.txt ll. 365-373, under l. 354 'VIII. - SACRUM CONSISTORIUM' and the line l. 356 'Allocutio' the parser reads as the *Allocutiones* heading (the address class): 'In solemni canonizatione Bb. Gabrielis a Virgine per\u00ad / dolente et Margaritae Mariae Alacoque, habita in / … / Basilica Vaticana, die 13 maii 1920, festo Ascen\u00ad / sionis Domini........ / Homilia Sanctissimi Domini Nostri 223'. "
+      + "The volume (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26, as ACTA_INDEX_CORRECTIONS '1920:223' quotes it; ll. 7502-7504) prints at p. 222 ll. 2-5 'IN SOLEMNI CANONIZATIONE / BB. GABRIELIS A VIRGINE PERDOLENTE ET MARGARITAE MARIAE ALACOQUE, / HABITA IN BASILICA VATICANA, DIE XIII MAII MCMXX, FESTO ASCENSIONIS / DOMINI.' "
+      + "and at p. 223 ll. 2-4 'HOMILIA SANCTISSIMI DOMINI NOSTRI / VENERABILES FRATRES, DILECTI FILII, / Triumphalem recolentibus hodierno die reditum Iesu Do-': the homily of the rite, created as a homily as the other canonisation homilies are (the owner's ruling 5 of 2026-12-26; the 1964:903 precedent).",
+  },
+  // The deferred addresses (Task 4 review, 2026-12-26): the Mass in St Mary's Cathedral, Sydney, a line the split
+  // AAS 63 (1971) 50/51/52 opens (ACTA_INDEX_SPLITS); the "Sacrum … peragente" synonym stays dropped (Task 1 review).
+  '1971:52': {
+    indexLine: 'Clero et Christifidelibus habita in ecclesia cathedrali, B. Ma\u00ad riae Virgini dicata, Beatissimo Patre Sacrum ibidem per- agente . 52',
+    genre: 'homily',
+    evidence: "aas-63-1971.txt ll. 424-426 under the journey's heading 'SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM', the third act of "
+      + "the line split by ACTA_INDEX_SPLITS (30 November 1970): its words name the addressees and the setting ('Beatissimo Patre Sacrum ibidem "
+      + "peragente'), so the journeys' class rule reads it as an address. The store (PDF page 52 of AAS-63-1971-ocr.pdf, pdftotext, read "
+      + "2026-12-26) prints ll. 44-45 'Clero et Christifidelibus habita in ecclesia cathedrali, B. Mariae Virgini / dicata, Beatissimo Patre "
+      + "Sacrum ibidem peragente.' and opens l. 46 '\" Grace to you and peace from God the Father and the Lord Jesus', the Mass's greeting: "
+      + "the text preached at the Mass. vatican.va files it among the homilies: 'Santa Messa nella Cattedrale di Santa Maria a Sydney, in "
+      + "Australia', 30 novembre 1970 (hf_p-vi_hom_19701130_australia, https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/"
+      + "hf_p-vi_hom_19701130_australia.html). A homily (controller's ruling, Task 4 review, 2026-12-26).",
+  },
+  // The same ruling for the Mass at Colombo airport, the third act of the line split at AAS 63 (1971) 78/80/81.
+  '1971:81': {
+    indexLine: 'Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro 81',
+    genre: 'homily',
+    evidence: "aas-63-1971.txt l. 453 under the journey's heading 'SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM', the third act of "
+      + "the line split by ACTA_INDEX_SPLITS (4 December 1970): its words name the congregation of a Mass ('qui in aëroportu intererant Sacro'), "
+      + "so the journeys' class rule holds it as a crowd. The store (PDF page 81 of AAS-63-1971-ocr.pdf, pdftotext, read 2026-12-26) prints l. 18 "
+      + "'Christifideles quam plurimos, qui in aëroportu intererant Sacro, Beatissimus Pater ita alloquitur:', and the text speaks within the Mass: "
+      + "ll. 21-22 'have made it possible for us to share together / in this Eucharistie célébration, on Lanka's lo ved and holy soil', ll. 47-50 "
+      + "'if, in / this highest and characteristic act of our religion, we turn now to you / the fellow members of our Catholic Faith, to say how one "
+      + "we are — we / who share this one Bread at the altar'. vatican.va files it among the homilies: 'Santa Messa all'Aeroporto di Colombo, "
+      + "capitale di Ceylon', 4 dicembre 1970 (hf_p-vi_hom_19701204_colombo, https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/"
+      + "hf_p-vi_hom_19701204_colombo.html). A homily (controller's ruling, Task 4 review, 2026-12-26).",
+  },
+  // The rite-only *Itinera Apostolica* lines the store prints as the Pope's homily (owner, 2026-12-26: 'If they are homilies yes'; the deferred addresses, Task 4b).
+  '1967:844': {
+    indexLine: "» » 26 Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Chri­ stifidelibus in urbe Istanbul commorantibus, qui Sacro inter­ fuerunt a Beatissimo Patre peracto 844",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 844 of AAS-59-1967-ocr.pdf, pdftotext, read 2026-12-26) prints l. 11 'Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Christifidelibus' and the text, l. 24 'diletti Figli e Figlie, che vi stringete in preghiera attorno all'altare della Nostra Messa'; l. 39 '* Die 26 mensis iulii a. 1967.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa nella Chiesa di Sant'Antonio ad Istanbul, 26 luglio 1967', hf_p-vi_hom_19670726 (https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19670726.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1971:32': {
+    indexLine: "» » 29 Christifidelibus quam plurimis, praesertim iuvenibus, qui Sacri­ ficio Eucharistico adfuerunt a Summo Pontifice celebrato in foro v.d; «Quezon Circle» .......... 32",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 32 of AAS-63-1971-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 11-12 'Christifidelibus quam plurimis, praesertim iuvenibus, qui Sacrificio Eucharistico adfuerunt a Summo Pontifice celebrato in foro v. d. « Quezon / Circle ».' and the text, l. 13 'I, Paul, the successor of Saint Peter, charged with the pastoral mission for the whole Church'; the page prints no date note, the index's date agreeing with vatican.va's: the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa al «Quezon circle» di Manila, 29 novembre 1970', hf_p-vi_hom_19701129 (https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701129.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1971:63': {
+    indexLine: "» » 2 Ingenti iuvenum multitudini qui Sacro interfuerunt peracto a Beatissimo Patre . 63",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 63 of AAS-63-1971-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 20-21 'Ingenti iuvenum multitudini qui Sacro interfuerunt peracto a Beatissimo / Patre.' and the text, ll. 22-24 'Dear sons and daughters, / It was our wish to include in the programme of our meetings this / special contact with your world: that of the young people of Australia'; the page prints no date note, the index's date agreeing with vatican.va's: the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa ai giovani dell'Australia, Sydney, 2 dicembre 1970', hf_p-vi_hom_19701202 (https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701202.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1981:340': {
+    indexLine: "» » » In sollemnibus Manilae habitis ob decretos Ven. Dei Servis Laurentio Ruiz et Sociis eius beatorum caelitum honores 340",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 340 of AAS-73-1981-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'In sollemnibus Manilae habitis ob decretos Ven. Dei Servis Laurentio Ruiz / et Sociis eius beatorum caelitum honores.*' and the text, ll. 8-9 'Dear brothers and sisters in the Lord, / 1. The City of Manila and all the Philippines are filled with joy'; l. 48 '* Die 18 m. Februarii a. 1981.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19810218_beatificazione-ruiz (https://www.vatican.va/content/john-paul-ii/it/homilies/1981/documents/hf_jp-ii_hom_19810218_beatificazione-ruiz.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:300': {
+    indexLine: "1982 Nov. 5 In sollemnibus Hispali habitis ob decretos Ven. Dei Servae An- gelae a Cruce beatorum caelitum honores 300",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 300 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'In sollemnibus Hispali habitis ob decretos Ven. Dei Servae Angelae a / Cruce beatorum caelitum honores.*' and the text, ll. 8-11 'Señor Cardenal, / Hermanos en el episcopado, / queridos hermanos y hermanas: / 1. Hoy tengo la dicha de encontrarme por vez primera bajo el cielo'; l. 35 '* Die 5 m. Novembris a. 1982.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19821105_suorangela-siviglia (https://www.vatican.va/content/john-paul-ii/it/homilies/1982/documents/hf_jp-ii_hom_19821105_suorangela-siviglia.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:320': {
+    indexLine: "» » 8 Valentiae, in collatione sacri ordinis Presbyteralis habita . . 320",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 320 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints l. 12 'Valentiae, in collatione sacri ordinis Presbyteralis habita.*' and the text, ll. 16-18 '1. Somos hoy testigos de un gran acontecimiento : 141 diáconos, / procedentes de toda España, van a recibir la ordenación sacerdotal. / A esta celebración eucaristica se asocian'; l. 34 '* Die 8 m. Novembris a. 1982.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19821108_valencia (https://www.vatican.va/content/john-paul-ii/it/homilies/1982/documents/hf_jp-ii_hom_19821108_valencia.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:765': {
+    indexLine: "» » » In Portu Principis, occasione oblata Eucharistici conventus . 765",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 765 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints l. 8 'In Portu Principis, occasione oblata Eucharistici conventus.*' and the text, l. 17 'Nous célébrons en effet la clôture de votre grand Congrès eucharistique'; l. 37 '* Die 9 m. Martii a. 1983.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19830309_congresso-eucaristico (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830309_congresso-eucaristico.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:953': {
+    indexLine: "1983 Ian. 20 Posnaniae, ob decretos Servae Dei Ursulae Ledóchowska Bea­ torum caelitum honores 953",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 953 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 20-22 'Posnaniae, ob decretos Servae Dei Ursulae Ledóchowska Beatorum caeli- / tum honores.*' and the text, ll. 24-25 'Mech będzie pochwalony Jezus Chrystus! / 1. « T y jesteś Mesjasz (Chrystus), Syn Boga żywego))!'; l. 39 '* Die 20 m. Iunii a. 1983.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Solenne beatificazione di Madre Urszula Ledóchowska a Poznań, 20 giugno 1983', hf_jp-ii_hom_19830620_beatificazione-ledochowska (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830620_beatificazione-ledochowska.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1983:953' (the June 1983 chain) dates it 1983-06-20. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:959': {
+    indexLine: "» » » Catovieiae, occasione oblata vespertini marialis cultus ante Imaginem B.M.V. «Piekary» cognominatala 959",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 959 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 24-25 'Catoviciae, occasione oblata vespertini marialis cultus ante Imaginem / B. M. V. « Piekary » cognominatam.*' and the text, ll. 27-29 'Niech będzie pochwalony Jezus Chrystus! / 1. Drodzy Bracia i Siostry ! Z całego serca dziękuję Wam za zaprosze- / nie do Piekar.'; l. 50 '* Die 20 m. Iunii a. 1983.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Celebrazione mariana di ringraziamento e di implorazione a Katowice, 20 giugno 1983', hf_jp-ii_hom_19830620_katowice (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830620_katowice.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1983:959' (the June 1983 chain) dates it 1983-06-20. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:984': {
+    indexLine: "» » » Cracoviae, ob decretos Dei Servis Raphaeli Kalinowski et Al­ berto Chmielowski, Beatorum caelitum honores .... 984",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 984 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 20-21 'Cracoviae, ob decretos Dei Servis Raphaeli Kalinowski et Alberto Chmie- / lowski, Beatorum caelitum honores.*' and the text, ll. 23-26 'Niech będzie pochwalony Jezus Chrystus! / 1. « Pan jest moim pasterzem »... / Umiłowani moi Rodacy! / Pragnę dziś wspólnie z Wami oddać chwałę Panu'; l. 46 '* Die 22 m. Iunii a. 1983.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Solenne beatificazione di Padre Raffaele Kalinowski e di Fratel Alberto Chmielowski a Cracovia, 22 giugno 1983', hf_jp-ii_hom_19830622_beatificazione-kalinowski-chmielowski (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830622_beatificazione-kalinowski-chmielowski.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1983:984' (the June 1983 chain) dates it 1983-06-22. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1983:992': {
+    indexLine: "» » » Extra Cracoviam in suburbio « Nowa Huta », occasione oblata dedicationis novi templi Deo O.M. in honorem S. Maxi­ miliani Kolbe 992",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 992 of AAS-75-1983-I-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 19-20 'Extra Cracoviam in suburbio « Nowa Huta », occasione oblata dedica- / tionis novi templi Deo O. M. in honorem S. Maximiliani Kolbe.*' and the text, l. 25 'Powtarzam te słowa za pierwszym czytaniem liturgii poświęcenia'; l. 41 '* Die 22 m. Iunii a. 1983.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Consacrazione della nuova chiesa a Mistrzejowice a Nowa Huta, 22 giugno 1983', hf_jp-ii_hom_19830622_nowa-huta (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830622_nowa-huta.html). The index's date is not the act's: ACTA_INDEX_CORRECTIONS '1983:992' (the June 1983 chain) dates it 1983-06-22. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1985:397': {
+    indexLine: "» » » Marianopoli, ob decretos Ven. Servae Dei Leoniae Paradis Beatorum caelitum honores 397",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 397 of AAS-77-1985-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 12-13 'Marianopoli, ob decretos Ven. Servae Dei Leoniae Paradis Beatorum / caelitum honores.*' and the text, ll. 15-16 'Frères et Sœurs bien-aimés dans le Christ, / Je suis heureux d'être aujourd'hui chez vous, à Montréal'; l. 36 '* Die 11 m. Septembris a. 1984.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19840911_beatificazione-suor-paradis (https://www.vatican.va/content/john-paul-ii/it/homilies/1984/documents/hf_jp-ii_hom_19840911_beatificazione-suor-paradis.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1986:37': {
+    indexLine: "» » 10 Abidiani, occasione oblata dedicationis novae ecclesiae cathe­ dralis 37",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 37 of AAS-78-1986-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 16-17 'Abidiani, occasione oblata dedicationis novi cathedralis templi sub titulo / Dominae Nostrae ab Africa.*' and the text, ll. 19-20 '1. « Les vrais adorateurs adoreront le Père en esprit et en vérité ». / Une femme de Samarie interroge Jésus'; l. 37 '* Die 10 m. Augusti a. 1985.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19850810_cattedrale-abidjan (https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850810_cattedrale-abidjan.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1986:71': {
+    indexLine: "» » 15 Kinsasae, ob decretos Mariae Clementinae, in saeculo Nengapeta A. Anwarite, Beatorum caelitum honores ...... 71",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 71 of AAS-78-1986-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 11-13 'Kinsasae ob decretos S. D. Mariae Clementinae, religiosae professae / Instituti a Sacra Familia, in saeculo Nengapeta A. Anwarite, Beatorum / caelitum honores.*' and the text, ll. 15-17 '1. Aujourd'hui, l'Eglise regarde les cieux ouverts … Nous célébrons l'Assomption de Marie'; l. 45 '* Die 15 m. Augusti a. 1985.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19850815_beatificazione-kinshasa (https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850815_beatificazione-kinshasa.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1986:83': {
+    indexLine: "» » 18 Nairobiae, exeunte XLIII Eucharistico ab omnibus nationibus conventu . . . . . . . . . . . . . ..... 83",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 83 of AAS-78-1986-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 12-13 'Nairobiae, exeunte XLIII Eucharistico ab omnibus nationibus conventu, / habita.*' and the text, ll. 15-16 '\"Unless a grain of wheat falls on the ground and dies, / it remains only a single grain ; but if it dies, it yields a rieh harvest\"'; l. 43 '* Die 18 m. Augusti a. 1985.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19850818_congresso-eucaristico (https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850818_congresso-eucaristico.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1987:80': {
+    indexLine: "» » 5 Medellii, in collatione sacri Ordinis presbyteratus .... 80",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 80 of AAS-79-1987-ocr.pdf, pdftotext, read 2026-12-26) prints l. 23 'Medellii, in collatione sacri Ordinis presbyteratus habita.*' and the text, ll. 25-29 'Queridos hermanos en el sacerdocio de Cristo: / « No os llamo ya siervos... » / Durante la celebración de la última Cena Jesucristo pronunció'; l. 56 '* Die 5 m. Iulii a. 1986.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19860705_medellin (https://www.vatican.va/content/john-paul-ii/it/homilies/1986/documents/hf_jp-ii_hom_19860705_medellin.html) (vatican.va's title calls the ordinations episcopal; the store's head and text, l. 25 'Queridos hermanos en el sacerdocio de Cristo:', priestly). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1987:301': {
+    indexLine: "» » » Lugduni, ob decretos Antonio Chevrier Beatorum honores . 301",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 301 of AAS-79-1987-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 9-10 'Lugduni, ob decretos Dei servo Antonio Chevrier Beatorum caelitum / honores.*' and the text, ll. 12-14 '1. Père, Seigneur du ciel et de la terre, je proclame ta louange … / Ces paroles ont été prononcées pour la première fois par Jésus'; l. 46 '* Die 4 m. Octobris a. 1986.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19861004_beatificazione-lione-francia (https://www.vatican.va/content/john-paul-ii/it/homilies/1986/documents/hf_jp-ii_hom_19861004_beatificazione-lione-francia.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:163': {
+    indexLine: "» » » Iacobopoli, ob decretos Teresiae de los Andes Beatorum honores 163",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 163 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints l. 34 'Iacopoli, ob decretos Ven. Servae Dei Teresiae ex Andis Beatorum caelitum honores.*' and the text, ll. 39-40 'Estas palabras de San Pablo … resuenan con tonos nuevos en esta celebración eucaristica'; l. 49 '* Die 3 m. Aprilis a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Messa per la beatificazione di Suor Teresa de los Andes (Cile), 3 aprile 1987', hf_jp-ii_hom_19870403_beatificazione-suor-teresa (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870403_beatificazione-suor-teresa.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:206': {
+    indexLine: "» » 10 Bonaëropoli, in collatione Presbyteratus Ordinis 206",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 206 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints l. 32 'Bonaeropoli, in collatione sacri Ordinis presbyteratus habita.*' and the text, ll. 34-36 '« Familias de los pueblos, aclamad al Señor, … » / 1. La liturgia que estamos celebrando hoy, amadísimos en el Señor'; l. 58 '* Die 10 m. Aprilis a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Messa per i consacrati e gli operatori della pastorale a Buenos Aires (Argentina)', 10 aprile 1987, hf_jp-ii_hom_19870410_messa-buenos-aires (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870410_messa-buenos-aires.html): the same text, its epigraph 'Familias de los pueblos, aclamad al Señor', its opening 'La liturgia que estamos celebrando hoy, amadísimos en el Señor' and 'Somos totalmente suyos por la ordenación sacerdotal' (the Spanish page, read 2026-12-26), where the store heads it an ordination of priests. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:297': {
+    indexLine: "» Mai. 1 Coloniae Agrippinae, ob decretos Editae Stein Beatorum ho­ nores 297",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 297 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 32-33 'Coloniae Agrippinae, ob decretos Servae Dei Edithae Stein Beatorum / caelitum honores.*' and the text, ll. 35-39 '»Selig sind, die aus der großen Bedrängnis kommen …« / 1. Unter diesen seligen Männern und Frauen grüßen wir heute'; l. 45 '* Die 1 m. Maii a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19870501_messa-stadio-koln (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870501_messa-stadio-koln.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:319': {
+    indexLine: "» » 3 Monachii, ob decretos Ruperto Mayer Beatorum honores . . 319",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 319 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'Monachii, ob decretos Servo Dei Ruperto Mayer Beatorum caelitum / honores.*' and the text, l. 14 'Verehrte Mitbrüder, liebe Brüder und Schwestern !'; l. 43 '• Die 3 m. Maii a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19870503_messa-monaco (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870503_messa-monaco.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:405': {
+    indexLine: "» » » Lublini, in collatione Presbyteralis Ordinis 405",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 405 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 32-33 'Lublini, in collatione Sacri Ordinis Presbyteralis sub diu in regione / « Czuby » habita.*' and the text, ll. 35-36 '1. « Nazwałem was przyjaciółmi)).' / Dzisiaj na szlaku mojego pielgrzymowania w Ojczyźnie znajduje'; l. 40 '* Die 9 m. Iunii a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19870609_ordinaz-sacerdotali (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870609_ordinaz-sacerdotali.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:412': {
+    indexLine: "» » 10 Tarnoviae, ob decretos Carolinae Kózka Beatorum, honores . . 412",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 412 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 7-8 'Tarnoviae, ob decretos Servae Dei Carolinae Kózka Beatorum caelitum / honores, praesertim agricolis adstantibus, habita.*' and the text, ll. 10-11 '1. « Błogosławieni jesteście ». / Wysłuchaliśmy Chrystusowych słów z Kazania na Górze.'; l. 58 '* Die 10 m. Iunii a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19870609_beatificaz-carolina-kozka (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870609_beatificaz-carolina-kozka.html). vatican.va's id carries 9 June 1987 (`19870609`), a day before the act; its page dates the homily 'Tarnów - Mercoledì, 10 giugno 1987' (read 2026-12-26). The AAS governs: the index (`» » 10 Tarnoviae …`) and the store's note (l. 58) agree on 10 June 1987 (issue #81). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:482': {
+    indexLine: "» » 14 Varsaviae, ob decretos Michaeli Kozal Beatorum honores, exeun­ te Eucharistico ex universa Polonia conventu 482",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 482 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 7-9 'Varsaviae, in foro « Defilad », ob decretos Servo Dei Michaeli Kozal Bea- / torum caelitum honores, exeunte Eucharistico ex Universa Polonia con- / ventu habita.*' and the text, l. 11 'Zanim rozpocznę homilię, pragnę serdecznie powitać i pozdrowić'; l. 55 '* Die 14 m. Iunii a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19870614_cong-eucar-polacco (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870614_cong-eucar-polacco.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1989:339': {
+    indexLine: "» » 15 Maseri, ob decretos Iosepho Gérard Beatorum caelitum honores 339",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 339 of AAS-81-1989-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'Maseri, ob decretos ven. Dei Servo Iosepho Gérard, Beatorum caelitum / honores.*' and the text, ll. 12-13 'Bear Brothers and Sisters in Christ, / 1. On the day after the feast of the Triumph of the Cross of Christ'; l. 50 '* Die 15 m. Septembris a. 1988.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19880915_maseru (https://www.vatican.va/content/john-paul-ii/it/homilies/1988/documents/hf_jp-ii_hom_19880915_maseru.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1989:1238': {
+    indexLine: "» Mai. 2 Dionysiopoli Henoseos, ob decretos Ioanni B. Rousseau (fratri Scubilioni) Beatorum honores 1238",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 1238 of AAS-81-1989-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-7 'Dionysiopoli Henoseos, ob decretos Dei Servo Ioanni Bernardo Rousseau, / qui ab autochtonis Frater Scubilion appellatur, Beatorum caelitum ho- / nores.*' and the text, ll. 9-10 '1. « Vous êtes le sel de la terre ! Vous êtes la lumière du monde ! » Dans l'Evangile de saint Matthieu'; l. 45 '• Die 2 m. Mali a. 1989.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19890502_saint-denis (https://www.vatican.va/content/john-paul-ii/it/homilies/1989/documents/hf_jp-ii_hom_19890502_saint-denis.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1990:157': {
+    indexLine: "1989 Oct. 8 Seuli, exeunte XLIV Eucharistico ab omnibus nationibus conventu 157",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 157 of AAS-82-1990-ocr.pdf, pdftotext, read 2026-12-26) prints l. 7 'Seuli, exeunte XLIV Eucharistico ab omnibus nationibus conventu, habita.*' and the text, l. 56 'of celebrating this solemn Eucharist at the closing of the Forty-fourth'; l. 82 '* Die 8 m. Octobris a. 1989.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19891008_chiusura-congresso (https://www.vatican.va/content/john-paul-ii/it/homilies/1989/documents/hf_jp-ii_hom_19891008_chiusura-congresso.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1990:1401': {
+    indexLine: "1990 Mai. 6 Mexicopoli, ob decretos nonnullis Servis Dei Beatorum ho­ nores 1401",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 1401 of AAS-82-1990-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 30-32 'Mexicopoli, ob decretos Dei Servis Ioanni Didaco, confessori, Christo- / phoro, Antonio et Ioanni Tlaxcalensibus pueris martyribus, necnon Io- / sepho Mariae de Yermo …' and the text, l. 65 'sita pastoral a México desde este lugar sagrado'; l. 71 '* Die 6 m. Maii a. 1990': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19900506_citta-del-messico (https://www.vatican.va/content/john-paul-ii/it/homilies/1990/documents/hf_jp-ii_hom_19900506_citta-del-messico.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:356': {
+    indexLine: "1991 Iun. 2 Intra fines dioecesis Premisliensis habita ob decretos Dei servo Iosepho Sebastiano Pelczar Beatorum caelitum honores . . 356",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 356 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 20-21 'Intra fines dioecesis Premisliensis habita ob decretos Dei servo Iosepho Seba- / stiano Pelczar Beatorum caelitum honores.*' and the text, ll. 22-27 '1. « Nie każdy, który Mi mówi: \"Panie, Panie!\", wejdzie do królestwa niebieskiego … » / W dzisiejszym uroczystym dniu Kościół rzymski'; l. 41 '* Die 2 m. Iunii a. 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19910601_messa-rzeszow (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19910601_messa-rzeszow.html). vatican.va's id carries 1 June 1991 (`19910601`), a day before the act; its page dates the homily 'Chiesa del Sacro Cuore (Rzeszów) - Domenica, 2 giugno 1991' (read 2026-12-26). The AAS governs: the index (`1991 Iun. 2 …`) and the store's note (l. 41) agree on 2 June 1991 (issue #81). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:360': {
+    indexLine: "» » 5 Intra fines dioecesis Bialostocensis habita, ob decretos Dei ser­ vae Boleslavae Lament Beatorum caelitum honores . . . 360",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 360 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 34-35 'Intra fines dioecesis Białostocensis habita, ob decretos Dei servae Boleslavae La- / ment Beatorum caelitum honores.*' and the text, ll. 36-37 '1. « Witaj Królowo, Matko Miłosierdzia! » / Miasto Białystok oddalone jest prawie 200 km od Ostrej Bramy.'; l. 61 '* Die 5 m. Iunii a. 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19910605_beatificazione-bialystok (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19910605_beatificazione-bialystok.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:376': {
+    indexLine: "» » 9 Varsaviae, ob decretos Dei servo Raphaeli Chylinski Beatorum caelitum honores 376",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 376 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 22-23 'Varsaviae, ob decretos Dei servo Raphaeli Chyliński Beatorum caelitum / honores.*' and the text, ll. 24-28 '1. « Będziesz miłował (...) ». / Na poprzednich etapach mojego pielgrzymowania po ziemi ojczystej'; l. 43 '* Die 9 m. Iunii a. 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19910609_beatificazione-varsavia (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19910609_beatificazione-varsavia.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:609': {
+    indexLine: "1991 Oct. 13 Natali in Brasilia, exeunte XII conventu Eucharistico .... 609",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 609 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints l. 32 'Natali in Brasilia, exeunte XII conventu Eucharistico.*' and the text, ll. 33-38 '1. « Minha carne é verdadeiramente urna comida e meu sangue verda- / deramente urna bebida »- / Confesso junto a todos vós, caros irmäos e irmäs'; l. 39 '* Die 13 m. Octobris a. 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19911013_congresso-eucaristico (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19911013_congresso-eucaristico.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:629': {
+    indexLine: "» » 18 Florianopoli ob decretos Dei servae Paulinae a Sacro Corde Iesu Beatorum caelitum honores 629",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 629 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 28-29 'Florianopoli ob decretos Dei servae Paulinae a Sacro Corde Iesu Beatorum cae- / litum honores.*' and the text, ll. 30-33 '1. « Quando aparecer Cristo, que é a vossa vida … » / Minha alegría no dia de hoje, queridos irmäos e irmäs de Florianópolis e / de Santa Catarina, tem um motivo todo especial: a beatifìcacao da Madre'; l. 41 '* Die 18 m. Octobris a 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19911018_florianopolis (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19911018_florianopolis.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1992:873': {
+    indexLine: "1991 Aug. 13 Cracoviae, ob decretos Dei servae Angelae Salawa Beatorum caelitum honores 873",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 873 of AAS-84-1992-ocr.pdf, pdftotext, read 2026-12-26) prints l. 34 'Cracoviae, ob decretos Dei servae Angelae Salawa Beatorum caelitum honores.*' and the text, ll. 35-36 '« Otrzymaliście ducha przybrania za synów ». / Panie prezydencie Rzeczypospolitej'; l. 39 '* Die 13 m. Augusti a. 1991.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19910813_beatificazione-salawa (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/hf_jp-ii_hom_19910813_beatificazione-salawa.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1993:171': {
+    indexLine: "» » 25 Konakriae, occasione oblata sacrorum Ordinum collationis habita 171",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 171 of AAS-85-1993-ocr.pdf, pdftotext, read 2026-12-26) prints l. 5 'Konakriae, occasione oblata sacrorum Ordinum collationis habita.*' and the text, ll. 6-10 '1. « Le Seigneur... m'a envoyé »- / Quand Jésus avait trente ans, il est entré un jour de sabbat dans la'; l. 52 '* Die 25 m. Februarii a. 1992.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19920225_stadio-conakry (https://www.vatican.va/content/john-paul-ii/it/homilies/1992/documents/hf_jp-ii_hom_19920225_stadio-conakry.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1993:795': {
+    indexLine: "1992 Oct. 11 Sancti Dominici, ob decretos beato Ezechieli Moreno Sanctorum caelitum honores 795",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 795 of AAS-85-1993-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 46-47 'Sancti Dominici, ob decretos beato Ezechieli Moreno Sanctorum caelitum / honores.*' and the text, ll. 48-49 '« Levántate y resplandece, pues ha llegado tu luz » / 1. La conmemoración del V Centenario del comienzo de la evangelización del Nuevo Mundo'; l. 50 '* Die 11 m. Octobris a. 1992.': the Pope's homily at the rite. vatican.va files it among the homilies: hf_jp-ii_hom_19921011_v-centenario (https://www.vatican.va/content/john-paul-ii/it/homilies/1992/documents/hf_jp-ii_hom_19921011_v-centenario.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1994:265': {
+    indexLine: "1993 Iun. 13 Hispali, exeunte Eucharistico coetu ab omnibus nationibus . . 265",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 265 of AAS-86-1994-ocr.pdf, pdftotext, read 2026-12-26) prints l. 19 'Hispali, exeunte Eucharistico coetu ab omnibus nationibus.*' and the text, ll. 20-24 '1. ¡Alabado sea el Santísimo Sacramento del Altar! … congregados en torno a este altar, / que es hoy como el corazón de toda la Iglesia: Statio orbis'; l. 37 '* Die 13 m. Iunii a. 1993': the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa per la conclusione del XLV Congresso Eucaristico Internazionale nel «Campo de Feria» di Siviglia, 13 giugno 1993', hf_jp-ii_hom_19930613_statio-orbis (https://www.vatican.va/content/john-paul-ii/es/homilies/1993/documents/hf_jp-ii_hom_19930613_statio-orbis.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1994:281': {
+    indexLine: "» » 16 Matriti, ob decretos beato Henrico de Osso et Cervello Sancto­ rum caelitum honores 281",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 281 of AAS-86-1994-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 15-16 'Matriti, ob decretos beato Henrico de Osso et Cervello, Sanctorum caelitum / honores.*' and the text, ll. 17-20 '1. « Vosotros sois la sal de la tierra … » / Estas palabras del Señor resuenan … cada vez que la Iglesia se reúne para celebrar el don de la santidad'; l. 42 '* Die 16 m. Iunii a. 1993.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Canonizzazione del sacerdote spagnolo Enrique de Ossó y Cervelló nella «Plaza de Colón» a Madrid, 16 giugno 1993', hf_jp-ii_hom_19930616_canonizzazione-madrid (https://www.vatican.va/content/john-paul-ii/it/homilies/1993/documents/hf_jp-ii_hom_19930616_canonizzazione-madrid.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '2006:712': {
+    indexLine: "» » » Vesperarum celebratione in cathedrali templo Monacensi . 712",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (ottobre-2006.pdf (AAS 98 (2006), the October fascicle), p. 712, read 2026-12-26) prints ll. 928-930 (pdftotext -layout of the whole fascicle; l. 918 the running head '712 Acta Apostolicae Sedis – Commentarium Officiale') 'II / Vesperarum celebratione in cathedrali templo Monacensi.*' and the text, ll. 933-939 'Liebe Kommunionkinder! / Liebe Eltern und Erzieher! / Liebe Schwestern und Brüder! / Die Lesung, die wir jetzt gerade gehört haben, ist dem letzten Buch der / neutestamentlichen Schriften, der sogenannten Offenbarung des Johannes / entnommen'; l. 960 '* Die 10 Septembris 2006.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Celebrazione dei Vespri nella Cattedrale di München, 10 settembre 2006', hf_ben-xvi_hom_20060910_vespers-munich (https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060910_vespers-munich.html). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1984:976': {
+    indexLine: "» » 5 Taeguae, in collatione sacri ordinis Presbyteralis habita . . . 976",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 976 of AAS-76-1984-ocr.pdf, pdftotext, read 2026-12-26) prints l. 13 'Taeguae, in collatione sacri ordinis Presbyteralis habita.*' and the text, ll. 15-18 'Dear brothers and sisters in Christ, / Dear young men who are receiving the priesthood in this / impressile assembly of faith and fervent prayer, / 1. Here, this morning, in Taegu'; l. 48 '* Die 5 m. Maii a. 1984.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa con Ordinazioni Sacerdotali a Taegu', hf_jp-ii_hom_19840505_messa-taegu (https://www.vatican.va/content/john-paul-ii/it/homilies/1984/documents/hf_jp-ii_hom_19840505_messa-taegu.html). The parser dates it from the journey's first index line, which prints a date and a page but no words (index.ts `WORDLESS_DATED_RE`): 1984-05-05, the act's own date. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1984:990': {
+    indexLine: "» » » Seuli, ob decretos Coreanis martyribus Sanctorum caelitum ho- 990",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 990 of AAS-76-1984-ocr.pdf, pdftotext, read 2026-12-26) prints l. 5 'Seuli, ob decretos Coreanis martyribus Sanctorum caelitum honores.*' and the text, ll. 7-9 '\"Was it not necessary that the Ohrist should suffer these things / and enter into his glory\"? / 1. These words, taken from today's Gospel'; l. 47 '* Die 6 m. Maii a. 1984.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Santa Messa per la Canonizzazione di 103 martiri coreani', hf_jp-ii_hom_19840506_martiri-coreani (https://www.vatican.va/content/john-paul-ii/it/homilies/1984/documents/hf_jp-ii_hom_19840506_martiri-coreani.html). The parser dates it from the journey's first index line, which prints a date and a page but no words (index.ts `WORDLESS_DATED_RE`): 1984-05-06, the act's own date. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  '1988:1603': {
+    indexLine: "» » 16 Assumptionopoli, ob decretos Rocho González et sociis Sancto- 1603",
+    genre: 'homily',
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 1603 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'Assumptionopoli, ob decretos Ven. Dei Servis Rocho González et Sociis / eius, Sanctorum caelitum honores.*' and the text, ll. 8-12 '« j Señor, dueño nuestro, / qué admirable es tu nombre / en toda la tierra ! » / 1. Hoy, amadísimos hermanos y hermanas de Asunción'; l. 42 '* Die 16 m. Maii a. 1988.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Canonizzazione di Padre Rocco González, Alfonso Rodríguez e Juan del Castillo nel Campo «Ñu Guazú» di Asunción (Paraguay)', hf_jp-ii_hom_19880516_asuncion (https://www.vatican.va/content/john-paul-ii/it/homilies/1988/documents/hf_jp-ii_hom_19880516_asuncion.html). The parser dates it from the journey's first index line, which prints a date and a page but no words (index.ts `WORDLESS_DATED_RE`): 1988-05-16, the act's own date. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
   },
 };
 
@@ -3785,6 +5158,284 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
     dateline: 'Datum Romae apud S. Petrum sub Annulo Piscatoris die xxix Ianuarii MDCCCXCIV. Pontificatus Nostri Anno Decimosexto.',
     evidence: "ASS 26 (1893) 449-451, ass-26-1893.txt. p. 449 ll. 3-4 'LITTERAE in forma Brevis Sanctissimi D. N. Leonis XIII; quibus novae exhibentur / instructiones quoad Canonicos ad honorem.', l. 7 'Die 29 Ianuarii 1894.', l. 10 'Illud est proprium humanarum institutionum et legum, ut' (the act's first words). Dated p. 451 ll. 13-14 'Datum Romae apud S. Petrum sub Annulo Piscatoris die / xxix Ianuarii MDCCCXCIV. Pontificatus Nostri Anno Decimosexto.', countersigned l. 16 'M. CARD. RAMPOLLA.'; p. 451 l. 19 opens 'EX S. CONGREGATIONE CONCILII'. Why the scan misread it: the date line 'Die 29 Ianuarii 1894.' (l. 7), printed before the text, was taken as the opening. Answers the scanned entry at p. 449, whose opening it replaces. The act is `mag:leo-xiii/illud-est-1894` (ACTA_MATCH_OVERRIDES `ASS:26:449`).",
   },
+  // The deferred addresses, ruling 3 (owner, 2026-12-26): the allocutions the scan reads from their headings with no
+  // date, dated from the store (the heading, the narrative or the footnote; read 2026-12-26), or from vatican.va where
+  // the store prints none (36:268, 37:677; issue #81 part 2). The three in dispute (37:150, 37:154, 40:667) are dated
+  // so that their ACTA_HOLDS rows name issue #81 part 1. ASS 36 (1903) 544 (identity with vatican.va's text uncertain)
+  // and ASS 12 (1879) 13 and 486 (no date in either source) are left as the scan reads them.
+  "ASS:4:10": {
+    pdfPage: 10,
+    pope: "Pius IX", category: "ALLOCUTIO", date: "1868-06-22",
+    opening: "Nunquam certe fore putavissemus, Venerabiles Fratres, ut post",
+    description: "HABITA IN CONSISTORIO SECRETO DIE XXIL JUNII MDCCCLXV1II.",
+    evidence: "ASS 4 (1868) 10, ass-04-1868.txt (form-feed page 10), read 2026-12-26: l. 33 'HABITA IN CONSISTORIO SECRETO DIE XXIL JUNII MDCCCLXV1II.' (the OCR's `XXIL` for XXII and `LXV1II` for LXVIII) -- 22 June 1868. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:4:641": {
+    pdfPage: 641,
+    pope: "Pius IX", category: "ALLOCUTIO", date: "1869-06-25",
+    opening: "Novam, et catholicae Ecclesiae, eiusque immunitati, libertati, et",
+    description: "HABITA IN CONSISTORIO SECRETO",
+    evidence: "ASS 4 (1868) 641, ass-04-1868.txt (form-feed page 641), read 2026-12-26: ll. 10-13 'HABITA IN CONSISTORIO SECRETO / … / DIE XXV. IUNII MDCCCLXIX.' -- 25 June 1869, in the volume of 1868-69. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:5:245": {
+    pdfPage: 245,
+    pope: "Pius IX", category: "ALLOCUTIO", date: "1869-12-02",
+    opening: "Sacri Oecumenici Vaticani Concilii conventus post paucos hinc",
+    description: "« Habita in Congregatione Generali ante primam Sessionem Con­ cilii Vaticani a Sanctissimo Domino nostro Pio Divina Pro­ videntia PP. IX die 2 Decembris anno. 1869 ad Episcopos Catholici Orbis qui ad idem Concilium Romam convenerunt ».",
+    evidence: "ASS 5 (1869) 245, ass-05-1869.txt (form-feed page 245), read 2026-12-26: ll. 6-8 '« Habita in Congregatione Generali ante primam Sessionem Con- / cilii Vaticani a Sanctissimo Domino nostro Pio Divina Pro- / videntia PP. IX die 2 Decembris anno. 1869' -- 2 December 1869. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:6:369": {
+    pdfPage: 369,
+    pope: "Pius IX", category: "ALLOCUTIO", date: "1871-10-27",
+    opening: "Ordinem Vestrum amplissimum, usitati ritus solemnitate intermissa, huc",
+    description: "HABITA DIE XXVII. OCTOBRIS MDCCCLXXI.",
+    evidence: "ASS 6 (1870) 369, ass-06-1870.txt (form-feed page 369), read 2026-12-26: l. 13 'HABITA DIE XXVII. OCTOBRIS MDCCCLXXI.' -- 27 October 1871, in the volume of 1870-71. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:7:165": {
+    pdfPage: 165,
+    pope: "Pius IX", category: "ALLOCUTIO", date: "1872-12-23",
+    opening: "Iustus et misericors Deus, cuius inscrutabilia iudicia et",
+    description: "HABITA DIE XXIII DECEMBRIS MDCCCLXXII",
+    evidence: "ASS 7 (1872) 165, ass-07-1872.txt (form-feed page 165), read 2026-12-26: l. 22 'EX ACTIS PONTIFICIS LOCO CONSISTORIALIUM', l. 30 'HABITA DIE XXIII DECEMBRIS MDCCCLXXII' -- 23 December 1872. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:7:363": {
+    pdfPage: 363,
+    pope: "Pius IX", category: "ALLOCUTIO", date: "1873-07-25",
+    opening: "Quod praenunciavimus, Venerabiles Fratres, dum Vos alloquebamur, exeunte",
+    description: "HABITA DIE XXV IULII MDCCCLXXIII AD S. R. ECCLESIAE CARDINALES IN AEDIBUS VATICANIS.",
+    evidence: "ASS 7 (1872) 363, ass-07-1872.txt (form-feed page 363), read 2026-12-26: l. 1 'EX ACTIS PONTIFICIS LOCO CONSISTORIALIUM', l. 10 'HABITA DIE XXV IULII MDCCCLXXIII' -- 25 July 1873, in the volume of 1872-73. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category and description kept, and supplies the date (the precedent of `ASS:1:193`). The opening is the act's own words, not the scan's: the volume sets the first word letter-spaced, which the OCR splits (l. 14 '« Quod prae nuncia vi mus, Venerabiles Fratres, dum Vos', l. 15 'alloquebamur, exeunte'), read *Quod praenunciavimus* (CodeRabbit, PR #83, second review).",
+  },
+  "ASS:8:177": {
+    pdfPage: 177,
+    pope: "Pius IX", category: "ALLOCUTIO", date: "1874-12-21",
+    opening: "Conspicientes Nos quo acerbitates et gravitatis tribulationes Ecclesiae",
+    description: "HABITA DIE XXI. DECEMBRIS MDCCCLXXIV. AD S. R. E. CARDINALES IN AEDIBUS VATICANIS",
+    evidence: "ASS 8 (1874) 177, ass-08-1874.txt (form-feed page 177), read 2026-12-26: l. 13 'HABITA DIE XXI. DECEMBRIS MDCCCLXXIV.' -- 21 December 1874. The description is the scan's without the OCR of the printer's rule under the heading (l. 15 '—>&&>&5&4?*&&*—'; CodeRabbit, PR #83). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category and description kept, and supplies the date (the precedent of `ASS:1:193`). The opening is the act's own words, not the scan's: the volume sets the first word letter-spaced, which the OCR splits (l. 20 'Conspici ente s Nos quo acerbitates et gravitatis tribulationes', l. 21 'Ecclesiae Dei'), read *Conspicientes Nos* (CodeRabbit, PR #83, second review).",
+  },
+  "ASS:8:301": {
+    pdfPage: 301,
+    pope: "Pius IX", category: "ALLOCUTIO", date: "1875-03-15",
+    opening: "Curarum nostrarum partem esse agnoso.mles his praesertim miserrimis",
+    description: "HABITA DIE XV MARTII MDCCCLXXV AD S. R. E. CARDINALES",
+    evidence: "ASS 8 (1874) 301, ass-08-1874.txt (form-feed page 301), read 2026-12-26: l. 14 'HABITA DIE XV MARTII MDCCCLXXV AD S. R. E. CARDINALES' -- 15 March 1875, in the volume of 1874-75. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:10:161": {
+    pdfPage: 161,
+    pope: "Pius IX", category: "ALLOCUTIO", date: "1877-06-22",
+    opening: "Gratissimum est Nobis hodie conspectu frui frequentiaque Vestra,",
+    description: "HABITA DII XXII IUNII MDCCCLXXVII AD S. R. E. CARDINALIS",
+    evidence: "ASS 10 (1877) 161, ass-10-1877.txt (form-feed page 161), read 2026-12-26: l. 15 'HABITA DII XXII IUNII MDCCCLXXVII AD S. R. E. CARDINALIS' (the OCR's `DII` for DIE) -- 22 June 1877. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:13:49": {
+    pdfPage: 49,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1880-08-20",
+    opening: "Summi Pontificatus sacrosancta maiestas, quam sicut habemus ipsa",
+    description: "HABITA DIE XX AUGUSTI MDCCCLXXX AD S. R. E. CARDINALES IN AEDIBUS VATICANIS",
+    evidence: "ASS 13 (1880) 49, ass-13-1880.txt (form-feed page 49), read 2026-12-26: l. 14 'HABITA DIE XX AUGUSTI MDCCCLXXX' -- 20 August 1880. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:13:198": {
+    pdfPage: 198,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1880-12-13",
+    opening: "Si fuit in re christiana tempus ullum difficile",
+    description: "HABITA DIE XIII DECEMBRIS MDCCCLXXX AD S. R. E. CARDINALES IN AEDIBUS VATICANIS",
+    evidence: "ASS 13 (1880) 198, ass-13-1880.txt (form-feed page 198), read 2026-12-26: l. 12 'HABITA DIE XIII DECEMBRIS MDCCCLXXX AD S. R. E. CARDINALES' -- 13 December 1880. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:14:49": {
+    pdfPage: 49,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1881-08-04",
+    opening: "Convocare ad Nos maturavimus amplissimum Collegium Vestrum, ut",
+    description: "HABITA DIE IV AUGUSTI MDCCCLXXXI AD S. R. E. CARDINALES IN AEDIBUS VATICANIS",
+    evidence: "ASS 14 (1881) 49, ass-14-1881.txt (form-feed page 49), read 2026-12-26: l. 4 'De Consistorio secreto habito die 4 Augusti 1881.', l. 20 'HABITA DIE IV AUGUSTI MDCCCLXXXI AD S. R. E. CARDINALES' -- 4 August 1881. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:16:353": {
+    pdfPage: 353,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1884-03-24",
+    opening: "Post excitatus seditionum fluctus, quorum immanes impetus in",
+    description: "SSmi D. N. Leonis Papae XTIt; qua iterum damnatur et improbatur quidquid Romae actum est et agitur cum iniuria Apo­ stolicae Sedis.",
+    evidence: "ASS 16 (1883) 353, ass-16-1883.txt (form-feed page 353), read 2026-12-26: l. 1 'EX ACTIS CONSISTORIALIBUS', l. 8 'Hie ¿4 Marnt 1884.' (the OCR's for `Die 24 Martii 1884`), over the allocution -- 24 March 1884, in the volume of 1883-84. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
+  },
+  "ASS:17:216": {
+    pdfPage: 216,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1884-11-10",
+    opening: "Quam aspera in Ecclesiam saevire procella pergat, quam",
+    description: "SSmi D. N. LEONIS Papae XIII.",
+    evidence: "ASS 17 (1884) 216, ass-17-1884.txt (form-feed page 216), read 2026-12-26: l. 2 'EX ACTIS CONSISTORIALIBUS', l. 11 'EX CONSISTORIO HABITO DIE IO NOVEMBRIS 1884' (the OCR's `IO` for 10) -- 10 November 1884. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
+  },
+  "ASS:18:49": {
+    pdfPage: 49,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1885-07-27",
+    opening: "Ex quo Nos in hac ipsa dignitate loci",
+    description: "Sanctissimi D. N. LEONIS. XIII.",
+    evidence: "ASS 18 (1885) 49, ass-18-1885.txt (form-feed page 49), read 2026-12-26: l. 2 'EX ACTIS CONSISTORIALIBUS', l. 7 'Be Consistorio habito feria II die 27 \"Iulii 1885.' -- 27 July 1885. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
+  },
+  "ASS:18:309": {
+    pdfPage: 309,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1886-01-15",
+    opening: "Etsi res, de qua dicere instituimus, in communi",
+    description: "SS. D. N. Leonis Papae XIII.",
+    evidence: "ASS 18 (1885) 309, ass-18-1885.txt (form-feed page 309), read 2026-12-26: l. 2 'EX ACTIS CONSISTORIALIBUS', ll. 6-13 'De Consistorio habito die 15 Ianuarii 1866. In Palatio Apo- / stolico Vaticano fuit Consistorium secretum, … Postea habita' -- 15 January 1886 (the OCR's `1866`, before the pontificate, in the volume of 1885-86). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
+  },
+  "ASS:20:614": {
+    pdfPage: 614,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1888-06-01",
+    opening: "Mirandum sane fidei pietatisque publicae exemplum toto hoc",
+    description: "SANCTISSIMI DOMINI NOSTRI LEONIS DIVINA PROVIDENTIA PAPAE XIII HABITA IN CONSISTORIO KAL. IUNII AN. 1888.",
+    evidence: "ASS 20 (1887) 614, ass-20-1887.txt (form-feed page 614), read 2026-12-26: ll. 7-8 'Feria VI. Die 1. Iunii 1888 SSmus Dnus Noster Leo PP. XIII / in Palatio aplico. Vaticano habuit Consistorium secretum', l. 22 'HABITA IN CONSISTORIO KAL. IUNII AN. 1888.' -- 1 June 1888, in the volume of 1887-88. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:21:705": {
+    pdfPage: 705,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1889-06-30",
+    opening: "Quod nuper, cum Vos hoc ipso in loco",
+    description: "Sanctissimi D. N. Leonis Papae XIII habita in Consistorio die 30 Iunii anno 1889, qua dolet de conditione facta romano Pontifici quoad eius libertatem et dignitatem.",
+    evidence: "ASS 21 (1888) 705, ass-21-1888.txt (form-feed page 705), read 2026-12-26: ll. 2-3 'ALLOCUTIO Sanctissimi D. N. Leonis Papae XIII habita in Consistorio die / 30 Iunii anno 1889' -- 30 June 1889, in the volume of 1888-89. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:31:267": {
+    pdfPage: 267,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1898-11-28",
+    opening: "Priusquam referamus hodierno die ad amplissimum Collegium vestrum",
+    description: "SSmi D. N. Leonis XIII.",
+    evidence: "ASS 31 (1898) 267, ass-31-1898.txt (form-feed page 267), read 2026-12-26: l. 26 'EX ACTIS CONSISTORIALIBUS', l. 31 'DE CONSISTORIO HABITO DIE 28 NOVEMBRIS 1898.', l. 33 'ALLOCUTIO SSmi D. N. Leonis XIII.' -- 28 November 1898. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
+  },
+  "ASS:33:396": {
+    pdfPage: 396,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1900-12-17",
+    opening: "Prope iam exegimus piacularis anni urbana solemnia spatiumque",
+    description: "SS.mi 0. N. Leonis PP. XIII",
+    evidence: "ASS 33 (1900) 396, ass-33-1900.txt (form-feed page 396), read 2026-12-26: l. 11 'EX ACTIS CONSISTORIALIBUS', l. 16 'DE CONSISTORIO HABITO DIE 17 DECEMBRIS 1900.', l. 19 'ALLOCUTIO SS.mi 0. N. Leonis PP. XIII' -- 17 December 1900. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
+  },
+  "ASS:34:260": {
+    pdfPage: 260,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1901-12-16",
+    opening: "Afferre iucundiora velimus: at contra impellimur ac propemodum",
+    description: "SSmi D. N. Leonis Papae XIII.",
+    evidence: "ASS 34 (1901) 260, ass-34-1901.txt (form-feed page 260), read 2026-12-26: l. 21 'EX ACTIS CONSISTORIALIBUS', l. 25 'De Consistorio habito die 16 Decembris 1901' -- 16 December 1901. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
+  },
+  "ASS:35:643": {
+    pdfPage: 643,
+    pope: "Leo XIII", category: "ALLOCUTIO", date: "1903-06-22",
+    opening: "Nobis quidem apprime gratum, quod vos in huius",
+    description: "D. N. Leonis Divina Providentia Papae XIII habita in Consistorio die XXII Iunii anno MDCCCCIII.",
+    evidence: "ASS 35 (1902) 643, ass-35-1902.txt (form-feed page 643), read 2026-12-26: l. 21 'Die 22 Iunii 1903 in Palatio Apostolico Vaticano SSmus D. N. / Leo Papa XIII Consistorium Secretum habuit', l. 28 'Sanctitas Sua sequentem habuit allocutionem :', l. 31 'ALLOCUTIO D. N. Leonis Divina Providentia Papae XIII habita in Consistorio die' -- 22 June 1903, in the volume of 1902-03. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:37:231": {
+    pdfPage: 231,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1904-09-23",
+    opening: "Si Nous n'avions pas déjà d'autres motifs pour",
+    description: "Quam Pius PP. X habuit ad Commissionem peregrinorum Parisiensium de amore Dei erga Galliam (2).",
+    evidence: "ASS 37 (1904) 231, ass-37-1904.txt (form-feed page 231), read 2026-12-26: l. 33 '(2) Die 23 septembris 1904 Sanctitas Sua per relatam allocutionem re-' -- 23 September 1904; vatican.va agrees ('Si Nous n'avions', 23 settembre 1904). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
+  },
+  "ASS:37:296": {
+    pdfPage: 296,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1904-09-25",
+    opening: "Réconforté par les nobles sentiments exprimés dans l'adresse",
+    description: "Quam Pius PP. X habuit ad catholicam Associationem Iuventutis Gallicae de pietate, scientia et actione (i).",
+    evidence: "ASS 37 (1904) 296, ass-37-1904.txt (form-feed page 296), read 2026-12-26: l. 37 'quem die 2.5 Septembris 1904 nomine Associationis Iuventutis catholicae Galliae' (the OCR's `2.5` for 25) -- 25 September 1904; vatican.va agrees ('Réconforté', 25 settembre 1904). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope and category kept, and supplies the date. The opening is the act's own words, not the scan's, which read the editorial footnote (l. 36 '(i) Per relatam allocutionem Beatitudo Sua respondere dignata est sermoni,'): the act opens at l. 29 'Réconforté par les nobles sentiments exprimés dans l'adresse' (CodeRabbit, PR #83, second review). The description is the act's heading alone (ll. 27-28, 'Quam Pius PP. X habuit ad catholicam Associationem Iuventutis Gallicae de pietate, scientia et actione (i).'), without the address the scan ran on into (PR #83, third review).",
+  },
+  "ASS:37:359": {
+    pdfPage: 359,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1904-10-15",
+    opening: "Mi è ben grata la vostra presenza, o",
+    description: "Qua Pius PP. X commendat studium Associationis Iuriscon­ sultorum Galliae in iuribus Dei, Ecclesiae et Christifidelium defendendis (i).",
+    evidence: "ASS 37 (1904) 359, ass-37-1904.txt (form-feed page 359), read 2026-12-26: l. 34 '(i) Die i5 Octobris 1904 Sanctitas Sua in Audientia recepit Associationem' (the OCR's `i5` for 15) -- 15 October 1904; vatican.va agrees ('Mi è ben grata', 15 ottobre 1904). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope and category kept, and supplies the date. The opening is the act's own words, not the scan's, which read the editorial footnote (l. 34 '(i) Die i5 Octobris 1904 Sanctitas Sua in Audientia recepit Associationem'): the act opens at l. 26 'Mi è ben grata la vostra presenza, o figli diletti, chiari' (CodeRabbit, PR #83, second review). The description is the act's heading alone (ll. 23-25, 'Qua Pius PP. X commendat studium Associationis Iuriscon- / sultorum Galliae in iuribus Dei, Ecclesiae et Christifidelium defendendis (i).'), without the address the scan ran on into (PR #83, third review).",
+  },
+  "ASS:37:433": {
+    pdfPage: 433,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1904-12-12",
+    opening: "Io avrei voluto ricevervi ad uno ad uno,",
+    description: "Pii PP. X ad Episcopos solemniis quinquagenariis Immaculatae B. M.V. Conceptionis praesentes in Urbe (i).",
+    evidence: "ASS 37 (1904) 433, ass-37-1904.txt (form-feed page 433), read 2026-12-26: l. 26 '(i) SSmus Dominus Noster die 12 Decembris 1904, excipiens Episcopos' -- 12 December 1904; vatican.va agrees ('Io avrei voluto', 12 dicembre 1904). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope and category kept, and supplies the date. The opening is the act's own words after the salutation (l. 7 'Venerabili fratelli,'), not the scan's, which read the editorial footnote (l. 26 '(i) SSmus Dominus Noster die 12 Decembris 1904, excipiens Episcopos'): the act opens at l. 8 'Io avrei voluto ricevervi ad uno ad uno, in udienza par-' (CodeRabbit, PR #83, second review). The description is the act's heading alone (ll. 5-6, 'Pii PP. X ad Episcopos solemniis quinquagenariis Immaculatae B. M.V. Conceptionis praesentes in Urbe (i).'), without the salutation and address the scan ran on into (the same-kind sweep of PR #83's third review).",
+  },
+  "ASS:37:768": {
+    pdfPage: 768,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1905-04-24",
+    opening: "Maximae sint tibi grates, Venerabilis Frater, qui diserta",
+    description: "Quam Pius PP. X habuit ad iuvenes catholicos Poloniae (i).",
+    evidence: "ASS 37 (1904) 768, ass-37-1904.txt (form-feed page 768), read 2026-12-26: l. 35 '(i) Die 24 Aprilis 1905 Sanctitas Sua in privata Audientia excepit iuvenes' -- 24 April 1905, in the volume of 1904-05; vatican.va agrees ('Maximae sint', 24 aprile 1905). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope and category kept, and supplies the date. The opening is the act's own words, not the scan's, which read the editorial footnote (l. 35 '(i) Die 24 Aprilis 1905 Sanctitas Sua in privata Audientia excepit iuvenes'): the act opens at l. 5 'Maximae sint tibi grates, Venerabilis Frater, qui diserta' (CodeRabbit, PR #83, second review). The description is the act's heading alone (l. 4, 'Quam Pius PP. X habuit ad iuvenes catholicos Poloniae (i).'), without the address the scan ran on into (PR #83, third review).",
+  },
+  "ASS:39:28": {
+    pdfPage: 28,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1906-01-18",
+    opening: "I sentimenti, che Voi, Venerabile Fratello, mi avete",
+    description: "Pii PP. X ad Patriarcham Ciliciae Armenorum, de unione Ec­ clesiae Orientalis cum Latina pro viribus fovenda.",
+    evidence: "ASS 39 (1906) 28, ass-39-1906.txt (form-feed page 28), read 2026-12-26: l. 36 '(i) In Audientia diei 18 Ianuarii 1906 Summus Pontifex respondit sermoni' -- 18 January 1906. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
+  },
+  "ASS:39:30": {
+    pdfPage: 30,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1906-02-21",
+    opening: "Gravissimum apostolici muneris officium impleturi, vos hodierno die",
+    description: "SS. D. N. Pii div. prov. PP. X habita in Consistorio die XXI Februarii anno MDCCCCVI, in qua solemniter da­ mnatur lex separationis inter Ecclesiam et Statum in Gal­ lus sancita.",
+    evidence: "ASS 39 (1906) 30, ass-39-1906.txt (form-feed page 30), read 2026-12-26: ll. 5-6 'SS. D. N. Pii div. prov. PP. X habita in Consistorio die / XXI Februarii anno MDCCCCVI' -- 21 February 1906. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:40:266": {
+    pdfPage: 266,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1907-04-17",
+    opening: "Accogliamo colla più viva compiacenza i sentimenti di",
+    description: "Quam Pius PP. X habuit ad noviter creatos Cardinales die 17 Aprilis 1907, contra neo-reformismum religiosum.",
+    evidence: "ASS 40 (1907) 266, ass-40-1907.txt (form-feed page 266), read 2026-12-26: ll. 23-24 'Quam Pius PP. X habuit ad noviter creatos Cardinales die / 17 Aprilis 1907' -- 17 April 1907 (the date on a line of its own). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:41:21": {
+    pdfPage: 21,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1907-12-16",
+    opening: "Relicturus Ecclesiam, quam sanguine suo acquisiverat, ac transiturus",
+    description: "Quam Pius X habuit in Consistorio secreto diei 16 Dec. 1907, de mandaci ac insolenti modernistarum superbia.",
+    evidence: "ASS 41 (1908) 21, ass-41-1908.txt (form-feed page 21), read 2026-12-26: l. 12 'Quam Pius X habuit in Consistorio secreto diei 16 Dec. 1907,' -- 16 December 1907 (`Dec.` abbreviated). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:41:31": {
+    pdfPage: 31,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1907-12-18",
+    opening: "Vi ringrazio, Signor Cardinale, dei sentimenti di devozione",
+    description: "Pii PP. X die 18 Dec. 1907 habita ad novos Cardinales.",
+    evidence: "ASS 41 (1908) 31, ass-41-1908.txt (form-feed page 31), read 2026-12-26: l. 38 'Pii PP. X die 18 Dec. 1907 habita ad novos Cardinales.' -- 18 December 1907 (`Dec.` abbreviated). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:41:622": {
+    pdfPage: 622,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1908-09-07",
+    opening: "L'emozione che, voi Monsignore Arcivescovo, provate con i",
+    description: "A Pio X die 7 Sept. 1908 habita ad peregrinos Galliae.",
+    evidence: "ASS 41 (1908) 622, ass-41-1908.txt (form-feed page 622), read 2026-12-26: l. 5 'A Pio X die 7 Sept. 1908 habita ad peregrinos Galliae.' -- 7 September 1908 (`Sept.` abbreviated). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`), but the heading sets the date in a form HEADING_DATE_RE does not read (a capital-Roman day or year, `Kal.`, or the date on a line of its own), so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date (the precedent of `ASS:1:193`).",
+  },
+  "ASS:36:273": {
+    pdfPage: 273,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1903-11-30",
+    opening: "Volentieri benedico la Società di S. Girolamo per",
+    description: "Pii PP. X ad Societatem S. Hieronymi pro Sanctorum Evangeliorum diffusione. (1)",
+    evidence: "ASS 36 (1903) 273, ass-36-1903.txt (form-feed page 273), read 2026-12-26: ll. 24-25, the footnote on the society, 'Pontificatum, benemeritam Societatem laudavit atque approbavit ; die vero 30 No- / vembris 1903 dignatus est in Sua Audientia admittere socios in Urbe residentes:' -- 30 November 1903; vatican.va agrees ('Alla Società di S. Girolamo per la diffusione dei santi Vangeli', 30 novembre 1903, https://www.vatican.va/content/pius-x/it/speeches/documents/hf_p-x_spe_19031130_societa-san-girolamo.html, read 2026-12-26). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
+  },
+  "ASS:36:268": {
+    pdfPage: 268,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1903-09-28",
+    opening: "Vi sono estremamente riconoscente dei sentimenti di obbedienza,",
+    description: "A Pio PP. X habita ad Pontificium Seminarium Gallicum de Urbe. (1)",
+    evidence: "ASS 36 (1903) 268, ass-36-1903.txt (form-feed page 268), read 2026-12-26: ll. 26-27 'ALLOCUTIO / A Pio PP. X habita ad Pontificium Seminarium Gallicum de Urbe. (1)'; the footnote (ll. 34-39) gives the seminary's history only ('iam inde ab anno 1855 inchoatum fuit', 'die 14 Iulii a. 1859 per Bullam « In sublimi »'), no date for the act. vatican.va dates it: 'Ai sacerdoti del Pontificio Seminario Francese', 28 settembre 1903 (https://www.vatican.va/content/pius-x/it/speeches/documents/hf_p-x_spe_19030928_pontificio-seminario-francese.html, read 2026-12-26) -- 28 September 1903.  A date only vatican.va gives (the precedent of 1919:111 and 1945:33), listed in issue #81 part 2 for the owner to confirm. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`) and finds no date; the row is a replacement, the scan's pope, category and description kept, and supplies vatican.va's date. The opening is the act's own words after the salutation, not the scan's: l. 29 'Sacerdoti e chierici dilettissimi,' is the salutation on a line of its own, as `Venerabili fratelli,` at ASS 37 p. 433, and the act opens at l. 30 '« Vi sono estremamente riconoscente dei sentimenti di ob- / bedienza' (the same-kind sweep of PR #83's second review).",
+  },
+  "ASS:37:677": {
+    pdfPage: 677,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1905-06-04",
+    opening: "Dopo avere innalzato un inno di lode e",
+    description: "Quam Pius PP. X occasione XVI Conventus Internationalis Eucharistici habuit circa salutares Eucharistiae effectus (i).",
+    evidence: "ASS 37 (1904) 677, ass-37-1904.txt (form-feed page 677), read 2026-12-26: ll. 36-37 '(i) Hic Conventus solemniter celebratus fuit Romae a die i ad 7 Iu- / nii 1905 (N. R.).' -- the congress's days, not the act's. vatican.va dates it: 'Ai partecipanti al XVI Congresso internazionale eucaristico', 4 giugno 1905 (https://www.vatican.va/content/pius-x/it/speeches/documents/hf_p-x_spe_19050604_congresso-eucaristico.html, read 2026-12-26) -- 4 June 1905, within the congress's days.  A date only vatican.va gives (the precedent of 1919:111 and 1945:33), listed in issue #81 part 2 for the owner to confirm. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`) and finds no date; the row is a replacement, the scan's pope and category kept, and supplies vatican.va's date. The opening is the act's own words, not the scan's, which read the editorial footnote (l. 36 '(i) Hic Conventus solemniter celebratus fuit Romae a die i ad 7 Iu-'): the act opens at l. 6 'Dopo avere innalzato un inno di lode e di ringrazia-' (CodeRabbit, PR #83, second review). The description is the act's heading alone (ll. 4-5, 'Quam Pius PP. X occasione XVI Conventus Internationalis Eucharistici habuit circa salutares Eucharistiae effectus (i).'), without the address the scan ran on into (PR #83, third review).",
+  },
+  "ASS:37:150": {
+    pdfPage: 150,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1904-09-08",
+    opening: "Soyez les bienvenus, très chers fils, qui venez,",
+    description: "Quam Pius PP. X habuit ad peregrinos operarios Galliae, prosperitatem et gloriam nationis Gallicae adseribens eius­ dem fidelitati ac devotioni erga Ecclesiam catholicam (i).",
+    evidence: "ASS 37 (1904) 150, ass-37-1904.txt (form-feed page 150), read 2026-12-26: l. 17 'habitis die 8 septembris igo4 ab Exmo ac Revmo D. Germain, Archiepiscopo' (the footnote: the address answers the speeches made on 8 September 1904; the OCR's `igo4` for 1904) -- the store's 8 September 1904, where vatican.va dates the address ('Soyez les bienvenus') 9 settembre 1904.  The entry is held all the same (ACTA_HOLDS), the date being disputed: issue #81 part 1 (owner, 2026-12-26). Why the row stands: the scan finds no date at the heading (`anchor: 'heading'`, `????-??-??`); the row is a replacement, the scan's pope, category, description and opening kept, so that the hold names the dispute.",
+  },
+  "ASS:37:154": {
+    pdfPage: 154,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1904-09-11",
+    opening: "Chaque fois que les auteurs des Livres inspirés",
+    description: "Pii PP. X ad Gallicam Societatem iuvenum de « Sillon », eo­ rum in fide et in opere fortitudinem commendantis (i).",
+    evidence: "ASS 37 (1904) 154, ass-37-1904.txt (form-feed page 154), read 2026-12-26: l. 27 '(i) Sanctitas Sua die n septembris igo4 infra relata Allocutione respon-' (the OCR's `n` for a day, 11 read with the evidence of 2026-12-26 as likeliest, `igo4` for 1904) -- the store's day is unclear, and vatican.va dates the address ('Al movimento Le Sillon') 2 settembre 1904.  The entry is held all the same (ACTA_HOLDS), the date being disputed: issue #81 part 1 (owner, 2026-12-26). Why the row stands: the scan finds no date at the heading (`anchor: 'heading'`, `????-??-??`); the row is a replacement, the scan's pope, category, description and opening kept, so that the hold names the dispute.",
+  },
+  "ASS:40:667": {
+    pdfPage: 667,
+    pope: "Pius X", category: "ALLOCUTIO", date: "1907-10-07",
+    opening: "Sono veramente lieto dei sentimenti, che in nome",
+    description: "Pii PP. X ad Legationem extraordinariam Abyssiniae (i).",
+    evidence: "ASS 40 (1907) 667, ass-40-1907.txt (form-feed page 667), read 2026-12-26: l. 30 'ALLOCUTIO', l. 36 '(1) En nobilis sermo quem die 7 Octobris 1907 Legatus extraordinarius' -- the footnote dates the legate's speech that the pope answered, 7 October 1907; vatican.va dates the address ('Alla legazione straordinaria d'Abissinia') 8 ottobre 1907.  The entry is held all the same (ACTA_HOLDS), the date being disputed: issue #81 part 1 (owner, 2026-12-26). Why the row stands: the scan finds no date at the heading (`anchor: 'heading'`, `????-??-??`); the row is a replacement, the scan's pope, category, description and opening kept, so that the hold names the dispute.",
+  },
 };
 
 export interface AssPageOffset {
@@ -4353,6 +6004,52 @@ export const ACTA_SHARED_PAGES: Readonly<Record<string, SharedPage>> = {
       + "vigesimoquarto del Nostro Pontificato. LEO PP. XIII.' (the shelf's URL slug dates it 19010228, its record 1901-03-28, the "
       + "dateline's). The scanner enters both at 641 (ass-33-1900.entries.json, anchor `dateline`), and both letters are on the "
       + "letters shelf.",
+  },
+  // The deferred addresses (owner, 2026-12-26, ruling 2): the pages where two acts really begin, an
+  // address or homily beside a short letter or another address, each page read in the volume.
+  "AAS:51:190": {
+    documentIds: ["mag:ioannes-xxiii/octogesimum-natalem-1959", "mag:ioannes-xxiii/discourse-address-1959-02-10"],
+    evidence: "AAS 51 (1959) p. 190 (PDF page 190 of AAS-51-1959-ocr.pdf, read 2026-12-26, pdftotext ll. 9-31) opens two acts: 'II / AD EXCMUM P. D. LUDOVICUM SHVOY, EPISCOPUM ALBAE REGALENSIS, OCTOGESIMUM NATALEM AGENTEM. / IOANNES PP. XXIII / Octogesimum natalem, quem tu, Venerabilis Frater, mox celebraturus es …', a short letter ended on the page ('Ex Aedibus Vaticanis, die xxv m. Februarii a. MCMLIX.', l. 25), and, below it, 'ALLOCUTIONES / I / Ad Concionatores sacri temporis Quadragesimalis in Urbe. * / Diletti figli,' (ll. 28-31; footnote l. 36 'Habita die 10 Februarii mensis a. 1959'). The index cites both at 190 (aas-51-1959.txt l. 549 `25 Octogesimum natalem. - Ad Excmum P. D, Ludovicum Shvoy … 190`, l. 662 `» Febr. 10 Ad Concionatores sacri temporis Quadragesimalis in Urbe . . 190`).",
+  },
+  "AAS:58:512": {
+    documentIds: ["mag:paulus-vi/discourse-address-1966-06-16", "mag:paulus-vi/discourse-address-1966-06-20"],
+    evidence: "AAS 58 (1966) p. 512 (PDF page 512 of AAS-58-1966-ocr.pdf, read 2026-12-26, pdftotext ll. 5-32) prints two short addresses: 'XI / Ad Excellentissimum Virum Mohamad Nazir Isa Datuk Basa Nan Balimo, Reipublicae Indonesiae cum auctoritate Legatum, qui Summo Pontifici Litteras concrediti muneris fidem facientes tradidit.* / Mister Ambassador,' and, lower on the same page, 'XII / Ad Excellentissimum Virum Ioannem Schwarzenberg, Reipublicae Foederatarum Austriae Civitatum cum auctoritate Legatum … / Hochgeehrter Herr Botschafter!' (footnotes ll. 37-38 'Die 16 mensis iunii a. 1966', 'Die 20 mensis iunii a. 1966'). The index cites both at 512 (aas-58-1966.txt l. 627 `» » 16 Ad Excellentissimum Virum Mohamad Nazir Isa Datuk Basa Nan …`, l. 632 `1966 Iun. 20 Ad Excellentissimum Virum Ioannem Schwarzenberg …`).",
+  },
+  "AAS:58:902": {
+    documentIds: ["mag:paulus-vi/discourse-address-1966-10-06", "mag:paulus-vi/discourse-address-1966-10-08"],
+    evidence: "AAS 58 (1966) p. 902 (PDF page 902 of AAS-58-1966-ocr.pdf, read 2026-12-26, pdftotext ll. 5-33) prints two short addresses: 'VII / Ad Excellentissimum Virum Nyemba Wales Mbekeani, Summo Pontifici demandati muneris testes tradentem Litteras, quibus primus apud Sedem Apostolicam Reipublicae Malaviensis liberis cum mandatis Legatus constituitur. * / Mister Ambassador,' and, lower on the same page, 'VIII / Iis qui interfuerunt Coetui sexto Romae habito a Sodalitate Internationali Biologiae Clinicae. ** / Chers Messieurs,' (footnotes ll. 37-38 'Die 6 mensis octobris a. 1966', 'Die 8 mensis octobris a. 1966'). The index cites both at 902 (aas-58-1966.txt l. 682 `» » 6 Ad Excellentissimum Virum Nyemba Wales Mbekeani …`, l. 686 `» » 8 Iis qui interfuerunt Coetui sexto … Biologiae Clinicae 902`).",
+  },
+  "AAS:59:151": {
+    documentIds: ["mag:paulus-vi/discourse-address-1967-01-30", "mag:paulus-vi/discourse-address-1967-02-06-1"],
+    evidence: "AAS 59 (1967) p. 151 (PDF page 151 of AAS-59-1967-ocr.pdf, read 2026-12-26, pdftotext ll. 5-31) prints two short addresses: 'IX / Ad Excellentissimum Virum Il Yung Chung, Coreanae Reipublicae liberis cum mandatis Legatum, Summo Pontifici Litteras commissi muneris testes tradentem. * / Mister Ambassador,' and, lower on the same page, 'X / Ad Excellentissimum Virum Ioannem Baptistam Fritz, Haitianae Reipublicae cum auctoritate Legatum, Summo Pontifici Litteras demandati muneris testes tradentem. **' (footnotes ll. 42-43 'Die 30 mensis ianuarii 1967', 'Die 6 mensis februarii 1967'). The index cites both at 151 (aas-59-1967.txt l. 583 `» » 30 Ad Excellentissimum Virum II Yung Chung …`, l. 586 `» Febr. 6 Ad Excellentissimum Virum Ioannem Baptistam Fritz …`).",
+  },
+  "AAS:60:344": {
+    documentIds: ["mag:paulus-vi/discourse-address-1968-05-30", "mag:paulus-vi/discourse-address-1968-06-03"],
+    evidence: "AAS 60 (1968) p. 344 (PDF page 344 of AAS-60-1968-ocr.pdf, read 2026-12-26, pdftotext ll. 5-48) prints two short addresses: 'VII / Ad Excellentissimum Virum Iosephum Dudley Lawrence, Liberianae Reipublicae primum apud Sedem Apostolicam cum auctoritate Legatum … / Mister Ambassador,' and, lower on the same page, 'VIII / Ad Excellentissimum Virum Iosephum Desideratum Mobutu, Congolensis Reipublicae Praesidem. ** / Monsieur le Président,' (footnotes ll. 52-53 'Die 30 mensis maii a. 1968', 'Die 3 mensis iunii a. 1968'). The index cites both at 344 (aas-60-1968.txt l. 457 `» » 30 Ad Excellentissimum Virum Iosephum Dudley Lawrence …`, l. 461 `» Iun. 3 Ad Excellentissimum Virum Iosephum Desideratum Mobutu …`).",
+  },
+  "AAS:61:309": {
+    documentIds: ["mag:paulus-vi/discourse-address-1969-04-16-1", "mag:paulus-vi/discourse-address-1969-04-16-2"],
+    evidence: "AAS 61 (1969) p. 309 (PDF page 309 of AAS-61-1969-ocr.pdf, read 2026-12-26, pdftotext ll. 10-29) prints, after the end of an address in Spanish, 'II / Christifidelibus coram admissis, post habitum sermonem, Beatissimus Pater nuntiat Se proximo mense iunio Genavam iturum … / Il tema di queste Nostre parole' and, lower on the same page, 'III / Iis qui interfuerunt Coetui Internationali Societatum Biblicarum Catholicarum, Romae habito. ** / On April 24 of last year' (footnotes ll. 34-35, both 'Die 16 mensis aprilis a. 1969'). The index cites both at 309 (aas-61-1969.txt l. 444 `1969 Apr. 16 Christifidelibus coram admissis …`, l. 449 `» » » Iis qui interfuerunt Coetui Internationali Societatum Biblicarum Catholicarum …`); of one date, their ordinals follow the page's order.",
+  },
+  "AAS:61:568": {
+    documentIds: ["mag:paulus-vi/discourse-address-1969-07-28", "mag:paulus-vi/discourse-address-1969-07-30"],
+    evidence: "AAS 61 (1969) p. 568 (PDF page 568 of AAS-61-1969-ocr.pdf, read 2026-12-26, pdftotext ll. 5-60) prints two short addresses: 'VI / Ad Excellentissimum Virum Georgium M. Kamba, primum apud Sedem Apostolicam Reipublicae Ugandensis cum auctoritate Legatum … / Mister Ambassador,' and, lower on the same page, 'VII / Christifidelibus coram admissis habita a Beatissimo Patre, pridie quam in Ugandam iter faceret. ** / Diletti' (footnotes ll. 71-72 'Die 28 mensis iulii a. 1969', 'Die 30 mensis iulii a. 1969'). The index cites both at 568 (aas-61-1969.txt l. 538 `» » 28 Ad Excellentissimum Virum Georgium M. Kamba …`, l. 542 `» » 30 Christifidelibus coram admissis habita a Beatissimo Patre …`).",
+  },
+  "AAS:62:293": {
+    documentIds: ["mag:paulus-vi/discourse-address-1970-04-23", "mag:paulus-vi/discourse-address-1970-04-24-1"],
+    evidence: "AAS 62 (1970) p. 293 (PDF page 293 of AAS-62-1970-ocr.pdf, read 2026-12-26, pdftotext ll. 5-56) prints two short addresses: 'VII / Ad Excellentissimum Virum Ioannem Everett Robbins, Canadensis Nationis primum cum auctoritate Legatum … / Mister Ambassador,' and, lower on the same page, 'VIII / In Calaritano aëronavium portu habita ad honorabilem Virum Lucium Abis, Regionis Sardae Praesidem … / Signor Presidente della Regione Sarda!' (footnotes ll. 58-59 'Die 23 mensis aprilis a. 1970', 'Die 24 mensis aprilis a. 1970'). The index cites both at 293 (aas-62-1970.txt l. 405 `» » 23 Ad Excellentissimum Virum Ioannem Everett Robbins …`, l. 409 `» » 24 In Calaritano aëronavium portu habita …`).",
+  },
+  "AAS:68:661": {
+    documentIds: ["mag:paulus-vi/discourse-address-1976-10-16", "mag:paulus-vi/discourse-address-1976-10-21-1"],
+    evidence: "AAS 68 (1976) p. 661 (PDF page 661 of AAS-68-1976-ocr.pdf, read 2026-12-26, pdftotext ll. 5-26) prints two short addresses: 'III / Ad Patriarchatus Russiae peregrinos, coram admissos. * / Soyez les bienvenus ici, pèlerins de l'Eglise Russe' and, lower on the same page, 'IV / Ad Exc.mum Virum Liberinum Ndabakwaje, Burundiae apud Sedem Apostolicam liberis cum mandatis Legatum … / Monsieur' (footnotes ll. 34-35 'Die 16 m. octobris a. 1976', 'Die 21 m. octobris a. 1976'). The index cites both at 661 (aas-68-1976.txt l. 505 `» » 16 Ad Patriarchatus Russiae peregrinos, coram admissos . . . 661`, l. 506 `» » 21 Ad Exc.mum Virum Liberium Ndabakwaje …`).",
+  },
+  "AAS:74:266": {
+    documentIds: ["mag:ioannes-paulus-ii/valde-optabile-1981", "mag:ioannes-paulus-ii/homily-1982-01-01"],
+    evidence: "AAS 74 (1982) p. 266 (PDF page 266 of AAS-74-1982-ocr.pdf, read 2026-12-26, pdftotext ll. 15-54) prints 'IV / In Guinea Aequinoctiali seu « Aequatoriali » Nuntiatura Apostolica constituitur. / IOANNES PAULUS PP. II / Ad perpetuam rei memoriam. — Valde optabile est Nobis …', a short letter ended on the page ('die XXVIII mensis Decembris, anno Domini MCMLXXXI', ll. 27-28), and, below it, 'HOMILIA / Calendis Ianuariis in Vaticana basilica habita.* / « La Pace, dono di Dio affidato agli uomini »' (ll. 51-53; footnote l. 60 'Die 1 m. Ianuarii a. 1982'). The index cites both at 266 (aas-74-1982.txt l. 195 `» » 28 Valde optabile. - In Guinea Aequinoctiali …`, l. 318 `1982 Ian. 1 Calendis Ianuariis in Vaticana Basilica habita 266`).",
+  },
+  "AAS:80:603": {
+    documentIds: ["mag:ioannes-paulus-ii/discourse-address-1987-10-01", "mag:ioannes-paulus-ii/discourse-address-1987-10-29-1"],
+    evidence: "AAS 80 (1988) p. 603 (PDF page 603 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext ll. 5-34) prints 'ALLOCUTIONES / I / VII ineunte ordinario generali coetu Synodi episcoporum habita.* / In hac prima Synodi Episcoporum congressione …', a short address ended on the page (ll. 31-32), and, below it, 'II / Ad exc.mum virum Paulum Verbeek Rei publicae Foederatae Germaniae constitutum Legatum.*' (footnotes ll. 41-42 'Die 1 mensis Octobris a. 1987', 'Die 29 m. Octobris a. 1987'). The index cites both at 603 (aas-80-1988.txt l. 351 `» Oct. 1 VII ineunte ordinario generali coetu Synodi episcoporum . . 603`, l. 352 `» » 29 Ad Exc.mum virum Paulum Verbeek …`).",
   },
 };
 

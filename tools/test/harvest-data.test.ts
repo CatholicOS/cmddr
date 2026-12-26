@@ -12,10 +12,12 @@ import { readOrdinal, readOccasionYear } from '../src/harvest/seriesTitle.js';
 import { easterSunday } from '../src/dates.js';
 import { slugify } from '../src/slug.js';
 import { isActaShelf, isAasShelf, isAssShelf, createFromActa, ADDRESS_CATEGORIES, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
+import { ITINERA, itineraClass } from '../src/acta/address.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import { incipitSlug, matchActa } from '../src/acta/match.js';
 import { parseActaIndex } from '../src/acta/index.js';
 import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_DISTINCT, ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey as actaCurationKey, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
+import { pagelessKey } from '../src/acta/recover.js';
 import { applyActa, applyCuratedEntries, citeRef, loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
@@ -2436,10 +2438,15 @@ describe('the recovered-incipit shelf', () => {
     // review: -7 the address entries the parser fused across two index lines (fused-entry), +1 the Lenten
     // address of 1945 (AAS 37 (1945) 33, dated from vatican.va), -1 the 1976 Presentation homily the index
     // interleaved with 1 January (ACTA_HOLDS '1976:179'). Round 2: +1 AAS 85 (1993) 26, whose head the OCR had
-    // glued to the embedded `XI - ALLOCUTIONES` heading (the parser now recovers the heading).
+    // glued to the embedded `XI - ALLOCUTIONES` heading (the parser now recovers the heading). The deferred
+    // addresses spec (owner, 2026-12-26): +430, the provisional records among the 459 its harvest adds (the 1971
+    // *Allocutiones* heading, the journeys created by their own words, the shared pages and dates read from the
+    // store, the canonisation homilies and the fused entries split; the addresses report §0). PR #83's review: +3, the
+    // journeys' addresses to a city's officials (AAS 59 (1967) 847, 63 (1971) 51, 81 (1989) 686). Its second review: +1,
+    // the allocutio given before the Angelus (AAS 71 (1979) 1028, the prayer its setting: ITINERA_WORDS.prayerContext).
     const formal = everything.filter((d) => !isMessagesShelf(d.source?.shelf ?? null) && !isActaShelf(d.source?.shelf));
     expect(formal.filter((d) => d.idStatus === 'provisional')).toHaveLength(299);
-    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1);
+    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('keeps the two Leo XIV 2025 letters provisional, which AAS confirms have no incipit', () => {
@@ -3017,9 +3024,10 @@ describe('the AAS reference (acta reference spec)', () => {
     // since the ungated creator of #72 (Benedict XV's letters), 54 since the curated split of *Il 27 aprile* from *Habet hoc
     // virtus* (ACTA_INDEX_SPLITS, PR #79); AAS 9-II: the one curated reference. AAS 75-I
     // (1983): 35 matched and 19 created, 25 since #72 (the 1979-2014 report §2). The homilies and addresses spec creates
-    // one more in AAS 9-I, the Lenten sermon *Ai dilettissimi nostri figli* (p. 108), and 77 in AAS 75-I.
+    // one more in AAS 9-I, the Lenten sermon *Ai dilettissimi nostri figli* (p. 108), and 77 in AAS 75-I; the deferred
+    // addresses spec (owner, 2026-12-26) 25 more in AAS 75-I (the journeys of 1982-1983 created by their own words).
     expect(everything.filter((d) => d.acta?.year === 1917)).toHaveLength(6 + 55 + 1);
-    expect(everything.filter((d) => d.acta?.year === 1983)).toHaveLength(35 + 25 + 77);
+    expect(everything.filter((d) => d.acta?.year === 1983)).toHaveLength(35 + 25 + 77 + 25);
     // The examples the sample report names.
     const by = Object.fromEntries(cited.map((d) => [d.id, d.acta!]));
     expect(by['mag:pius-xi/quadragesimo-anno-1931']).toEqual({ series: 'AAS', volume: 23, year: 1931, page: 177 });
@@ -3190,7 +3198,10 @@ describe('the AAS reference (acta reference spec)', () => {
     const entries = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries);
     for (const [key, row] of Object.entries(ACTA_INDEX_CORRECTIONS)) {
       const [year, page] = key.split(':').map(Number);
-      const entry = entries.find((e) => e.year === year && e.page === page);
+      // Where two entries share a key (AAS 54 (1962) 786: the allocution and the council's rite),
+      // the row names the one that carries its printed date.
+      const at = entries.filter((e) => e.year === year && e.page === page);
+      const entry = at.find((e) => e.date === row.printed) ?? at[0];
       expect(entry, key).toBeDefined();
       expect(entry!.date, key).toBe(row.printed);
       // A correction changes the date; a confirmation (phase 2b-ii-a) keeps a date the
@@ -3198,9 +3209,15 @@ describe('the AAS reference (acta reference spec)', () => {
       if (row.date === row.printed) expect(entry!.dateNote, key).toBeDefined();
       else expect(row.date, key).not.toBe(row.printed);
     }
-    for (const key of Object.keys(ACTA_HOLDS)) {
-      const [year, page] = key.split(':').map(Number);
-      expect(entries.some((e) => e.year === year && e.page === page), key).toBe(true);
+    for (const [key, row] of Object.entries(ACTA_HOLDS)) {
+      // An ASS row is keyed `ASS:{volume}:{page}` (curationKey), the deferred addresses' #81 holds.
+      const at = entries.filter((e) => actaCurationKey(e) === key);
+      expect(at.length, key).toBeGreaterThan(0);
+      // A row naming one entry (the act listed twice on one page) names exactly one of two or more at its key.
+      if (row.entry !== undefined) {
+        expect(at.length, key).toBeGreaterThan(1);
+        expect(at.filter((e) => pagelessKey(e) === row.entry), key).toHaveLength(1);
+      }
     }
   });
 
@@ -3216,9 +3233,19 @@ describe('the AAS reference (acta reference spec)', () => {
       expect(flat(at[0]!.raw), key).toContain(flat(row.indexLine));
     }
     // An ACTA_CREATE_AS entry is one its heading's class would not create; an ACTA_ADDRESS_INCIPITS entry is of the address rule.
-    for (const key of Object.keys(ACTA_CREATE_AS)) {
+    for (const [key, row] of Object.entries(ACTA_CREATE_AS)) {
       const e = entries.find((x) => actaCurationKey(x) === key)!;
-      expect(categoryForHeading(e.category)!.id in CREATED_CATEGORIES, key).toBe(false);
+      // A journeys line: the class rule reads its own words, and the row names the class they do not (1971:52, the Sydney cathedral homily).
+      if (categoryForHeading(e.category)!.id === ITINERA) {
+        const read = itineraClass(e);
+        expect('genre' in read ? read.genre : read.unread, key).not.toBe(row.genre);
+      } else {
+        // An address category's line whose words and page print another class (1920:223, the canonisation *Homilia*
+        // read under *Allocutiones*): the heading's one class is not the row's. Any other heading creates nothing.
+        const c = categoryForHeading(e.category)!;
+        if (ADDRESS_CATEGORIES.has(c.id)) expect(c.classes.map((k) => k.genre), key).not.toContain(row.genre);
+        else expect(c.id in CREATED_CATEGORIES, key).toBe(false);
+      }
     }
     for (const key of Object.keys(ACTA_ADDRESS_INCIPITS)) {
       const e = entries.find((x) => actaCurationKey(x) === key && (!(key in ACTA_CURATED_ENTRIES) || x.pageSource === 'curated'))!;
@@ -3229,7 +3256,8 @@ describe('the AAS reference (acta reference spec)', () => {
   it('keeps every ACTA_CURATED_ENTRIES row live: its lines stand in the fixture, the parser reads no entry there, and the join adds exactly one curated entry', () => {
     const joined = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries);
     const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
-    expect(Object.keys(ACTA_CURATED_ENTRIES).sort()).toEqual(['1920:585', '1945:33', '1949:182', '1964:903']);
+    expect(Object.keys(ACTA_CURATED_ENTRIES).sort()).toEqual(['1920:585', '1945:33', '1947:282', '1949:182', '1950:370', '1950:580', '1960:499', '1961:291',
+      '1964:903', '1967:1018', '1970:386', '1970:395', '1970:482', '1970:489', '1970:746', '1970:82']);
     for (const [key, row] of Object.entries(ACTA_CURATED_ENTRIES)) {
       const source = ACTA_SOURCES.find((s) => s.file === row.file);
       expect(source, key).toBeDefined();
@@ -3271,6 +3299,12 @@ describe('the AAS reference (acta reference spec)', () => {
         expect(() => applyCuratedEntries(parseActaIndex(text, { year: source!.year, volume: source!.volume, ...(source!.part ? { part: source!.part } : {}), ...source!.parse }), source!, [[key, row]]), key).not.toThrow();
       }
       if (key === '1964:903') expect(twins.map(actaCurationKey), key).toEqual(['1964:901']);
+      // The deferred addresses' ruling 5: a canonisation homily's row quotes the line of the rite whose decree is held.
+      if (categoryForHeading(row.category)?.id === 'Sollemnes canonizationes') {
+        const rite = joined.filter((e) => e.pageSource !== 'curated' && flat(row.indexLine).startsWith(flat(e.raw.split('\n').map((l) => l.trim()).filter((l) => l !== '').join(' / '))));
+        expect(rite.map((e) => e.date), key).toEqual([rite[0]?.date]);
+        expect(ACTA_HOLDS[actaCurationKey(rite[0]!)], key).toBeDefined();
+      }
     }
   });
 
@@ -3434,24 +3468,31 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // OCR guard released (1956, 1958, 1962, 2014 one each, the rest 2015-2024); 1920 unchanged (the Optio held, the
     // consistory's allocution created). PR #80's review: the 7 fused entries held (1962, 1976, 1988, 1991, 1993
     // three; 1976 two, one by ACTA_HOLDS '1976:179'), the Lenten address of 1945 created; round 2: 1993 +1 (p. 26).
+    // The deferred addresses spec (owner, 2026-12-26) adds 435 AAS-born records (the addresses report §0): 1971 +82 (the
+    // *Allocutiones* heading the parser now reads, and the 1970 journey), 1963 +28 (the shared pages read from the store),
+    // the journeys of 1967-1994, 2006 and 2017 created by their own words, the canonisation homilies of 1947-1970, and
+    // single entries elsewhere whose date, page or fused line a curated row settles. PR #83's review: 1963 -1 (p. 641, its
+    // title's beginning on another line, held), 2006 +1 (the Kraków Mass, *eucaristica*; the Warsaw Mass held, its date disputed);
+    // 1967, 1971 and 1989 +1 each (the journeys' addresses to a city's officials: *Praefectum*, *Magistro*, *magistrum*).
+    // Its second review: 1979 +1 (AAS 71 (1979) 1028, an allocutio *ante recitatas preces « Angelus Domini »*); 1977 -1 (AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)).
     const bySource = new Map<string, number>();
     for (const d of born) bySource.set(sourceOf(d), (bySource.get(sourceOf(d)) ?? 0) + 1);
     expect(Object.fromEntries([...bySource].sort())).toEqual({
-      '1909': 2, '1910': 26, '1911': 59, '1912': 43, '1913': 30, '1914': 13, '1915': 29, '1916': 15, '1917-I': 55, '1918': 47, '1919': 36, '1920': 22, '1921': 52, '1922': 39, '1923': 58, '1924': 54, '1925': 45,
+      '1909': 2, '1910': 26, '1911': 59, '1912': 43, '1913': 31, '1914': 13, '1915': 31, '1916': 16, '1917-I': 55, '1918': 47, '1919': 36, '1920': 23, '1921': 53, '1922': 39, '1923': 58, '1924': 54, '1925': 45,
       '1926': 61, '1927': 94, '1928': 49, '1929': 22, '1930': 64, '1931': 61,
-      '1932': 85, '1933': 61, '1934': 39, '1935': 81, '1936': 68, '1937': 57, '1938': 71, '1939': 59, '1940': 71, '1941': 39, '1942': 42,
-      '1943': 24, '1944': 33, '1945': 48, '1946': 46, '1947': 81, '1948': 72, '1949': 94, '1950': 99, '1951': 120, '1952': 152, '1953': 115,
-      '1954': 100, '1955': 117, '1956': 127, '1957': 119,
-      '1958': 73,
-      '1959': 111, '1960': 105, '1961': 114, '1962': 148, '1963': 160, '1964': 122, '1965': 116, '1966': 105, '1967': 87, '1968': 82,
-      '1969': 87, '1970': 73, '1971': 26, '1972': 91,
-      '1973': 135, '1974': 125, '1975': 133, '1976': 132, '1977': 159,
-      '1978': 105,
-      '1979': 131, '1980': 85, '1981': 45, '1982': 135, '1983-I': 102, '1984': 104, '1985': 77, '1986': 130, '1987': 103, '1988': 135, '1989': 131,
-      '1990': 103, '1991': 92, '1992': 75, '1993': 87, '1994': 68, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 50,
-      '2003': 57, '2004': 74, '2005': 72, '2006': 97, '2007': 97, '2008': 126, '2009': 122,
-      '2010': 115, '2011': 92, '2012': 90, '2013': 122, '2014': 136,
-      '2015': 124, '2016': 182, '2017': 172, '2018': 159, '2019': 254, '2020': 82, '2021': 131, '2022': 160, '2023': 162, '2024': 184,
+      '1932': 85, '1933': 61, '1934': 39, '1935': 81, '1936': 68, '1937': 57, '1938': 71, '1939': 59, '1940': 72, '1941': 39, '1942': 42,
+      '1943': 24, '1944': 33, '1945': 48, '1946': 46, '1947': 82, '1948': 73, '1949': 96, '1950': 101, '1951': 120, '1952': 152, '1953': 115,
+      '1954': 100, '1955': 120, '1956': 127, '1957': 119,
+      '1958': 74,
+      '1959': 112, '1960': 107, '1961': 116, '1962': 149, '1963': 187, '1964': 122, '1965': 116, '1966': 110, '1967': 97, '1968': 85,
+      '1969': 91, '1970': 81, '1971': 109, '1972': 91,
+      '1973': 135, '1974': 126, '1975': 133, '1976': 137, '1977': 161,
+      '1978': 109,
+      '1979': 153, '1980': 86, '1981': 63, '1982': 160, '1983-I': 127, '1984': 113, '1985': 88, '1986': 147, '1987': 119, '1988': 164, '1989': 150,
+      '1990': 113, '1991': 100, '1992': 90, '1993': 96, '1994': 71, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 52,
+      '2003': 57, '2004': 74, '2005': 72, '2006': 111, '2007': 97, '2008': 126, '2009': 122,
+      '2010': 115, '2011': 92, '2012': 90, '2013': 122, '2014': 138,
+      '2015': 124, '2016': 182, '2017': 179, '2018': 160, '2019': 254, '2020': 82, '2021': 131, '2022': 160, '2023': 162, '2024': 184,
     });
     // Phase 2b' (spec §11) adds 79 from the seven index PDFs of 2003-2009, few while John
     // Paul II's shelves hold what the index prints and many once Benedict XVI's thin out
@@ -3468,8 +3509,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The ungated creator (#72) adds 724 across the eras; the homilies and addresses spec 5763, and its final
     // review 80 (address heads the OCR guard released; the Optio of 1920 held and the allocution created).
     // PR #80's review: -7 fused entries held, -1 the interleaved 1976:179 held, +1 the Lenten address of 1945; round 2
-    // +1 (AAS 85 (1993) 26).
-    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1);
+    // +1 (AAS 85 (1993) 26). The deferred addresses spec (owner, 2026-12-26): +435 (the addresses report §0).
+    // PR #83's review: +3 (the journeys' addresses to a city's officials); its second review +1 (AAS 71 (1979) 1028).
+    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
     const byClass = new Map<string, number>();
     for (const d of born) byClass.set(cls(d), (byClass.get(cls(d)) ?? 0) + 1);
     expect(Object.fromEntries([...byClass].sort())).toEqual({
@@ -3504,8 +3546,11 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       // (a parenthesis the 60-character cut opened); the Optio of 1920 is held and the consistory's allocution created.
       // PR #80's review holds 7 fused entries (3 addresses, 4 homilies) and the interleaved homily of 1976:179, and
       // creates the 1945 Lenten address. Round 2: the 1993 index's embedded `XI - ALLOCUTIONES` heading is recovered,
-      // so 79 records created as homilies are addresses, and one more (p. 26) is created.
-      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80, homily: 1083 + 17 - 5 - 79, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
+      // so 79 records created as homilies are addresses, and one more (p. 26) is created. The deferred addresses spec
+      // (owner, 2026-12-26) adds 336 addresses and 99 homilies (ACTA_CREATE_AS now creates the journeys' homilies).
+    // PR #83's review: the 1920 canonisation homily is a homily (ACTA_CREATE_AS), AAS 55 (1963) 641 is held, and the
+    // Kraków Mass of 2006 (*eucaristica*) is created: 2 addresses fewer, 2 homilies more; then 3 addresses more (a city's officials).
+      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1, homily: 1083 + 17 - 5 - 79 + 99 + 2, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3537,8 +3582,12 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // (2026-12-26) releases 80 address heads from the OCR guard: Pius XII 2, John XXIII 1, Francis 77; Benedict XV's
     // count stands (the Optio of 1920 held, the consistory's allocution created). PR #80's review: the fused entries held
     // (John Paul II 5, John XXIII 1, Paul VI 2 with 1976:179), the 1945 Lenten address created (Pius XII 1).
+    // The deferred addresses spec (owner, 2026-12-26; the addresses report §0): Benedict XV 5, Benedict XVI 13,
+    // Francis 10, John Paul II 239, John XXIII 23, Paul VI 133, Pius X 1, Pius XII 11. PR #83's review: Benedict XVI +1
+    // (the Kraków Mass of 2006), Paul VI -1 (AAS 55 (1963) 641 held); then Paul VI +2, John Paul II +1 (a city's officials).
+    // Its second review: John Paul II +1 (AAS 71 (1979) 1028, the allocutio before the Angelus); Paul VI -1 (AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)).
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 271, 'rp:benedictus-xvi': 841, 'rp:franciscus-i': 1735 + 77, 'rp:ioannes-paulus-i': 8, 'rp:ioannes-paulus-ii': 2228 - 5 + 1, 'rp:ioannes-xxiii': 594 + 1 - 1, 'rp:paulus-vi': 1575 - 2, 'rp:pius-x': 164, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1,
+      'rp:benedictus-xv': 271 + 5, 'rp:benedictus-xvi': 841 + 13 + 1, 'rp:franciscus-i': 1735 + 77 + 10, 'rp:ioannes-paulus-i': 8, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
     });
     expect(born.every((d) => d.issuerId in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.issuerId]!)).toBe(true);
     // The *Epistulae* were created only where the letters shelf is harvested (Pius X, Pius XI,
@@ -3613,8 +3662,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The homilies and addresses spec adds 5740, its provisional records (the owner's ruling 1, spec §5.6); its
     // final review's fix wave 79 (80 address heads released from the OCR guard, the Optio of 1920 held); PR #80's
     // review -7 (7 fused entries held and the interleaved 1976:179, the 1945 Lenten address created); round 2 +1
-    // (AAS 85 (1993) 26, its head freed of the embedded heading).
-    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1);
+    // (AAS 85 (1993) 26, its head freed of the embedded heading). The deferred addresses spec (owner, 2026-12-26): +430,
+    // the provisional records among its 435 (five minted by ACTA_ADDRESS_INCIPITS). PR #83's review: +3 (a city's officials);
+    // its second review +1 (AAS 71 (1979) 1028, the allocutio before the Angelus).
+    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('creates the examples the sample report names (acta volumes spec §5)', () => {
@@ -3698,7 +3749,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The homilies and addresses spec (owner, 2026-12-26) adds the era's homilies, sermons and allocutions: +389.
     // +1 since the OCR guard reads an address head's parenthesis to its close (the final review, 2026-12-26).
     // +1 the Lenten address of 1945 (AAS 37 (1945) 33), dated from vatican.va (owner, 2026-12-26).
-    expect(era).toHaveLength(1629 + 389 + 1 + 1);
+    // +10 the deferred addresses spec (owner, 2026-12-26): the canonisation homilies of 1947 and 1950, and the homily,
+    // sermon and addresses of 1940-1955 a curated row (date, page or shared page) settles.
+    expect(era).toHaveLength(1629 + 389 + 1 + 1 + 10);
     expect(by1957(born, 'mag:pius-xi/h-orti-conclusi-1933')).toBeUndefined();
     expect(by1957(born, 'mag:pius-xii/ex-antiqua-1951')).toBeUndefined();
     expect(by1957(born, 'mag:pius-xii/altissimus-creavit-1954')).toMatchObject({ date: '1954-11-11', acta: { volume: 48, year: 1956, page: 205 } });
@@ -3764,7 +3817,12 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The homilies and addresses spec (owner, 2026-12-26) adds the era's homilies, sermons and allocutions: +1161.
     // +1 since the OCR guard reads an address head's parenthesis to its close (the final review, 2026-12-26).
     // -3 the fused entries held (AAS 54 (1962) 778, AAS 68 (1976) 216; and 179 by ACTA_HOLDS; CodeRabbit, PR #80).
-    expect(era).toHaveLength(952 + 1161 + 1 - 3);
+    // +154 the deferred addresses spec (owner, 2026-12-26): the 1971 *Allocutiones* heading (74), the shared pages of 1963
+    // (28), the journeys of 1967-1971 by their own words, the canonisation homilies of 1960-1970, and the rest by curated row.
+    // -1 AAS 55 (1963) 641, whose title's beginning the index sets on another entry's line (ACTA_HOLDS; CodeRabbit, PR #83).
+    // +2 the journeys' addresses to a city's officials (AAS 59 (1967) 847, 63 (1971) 51; PR #83's review).
+    // -1 AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS); PR #83's second review.
+    expect(era).toHaveLength(952 + 1161 + 1 - 3 + 154 - 1 + 2 - 1);
     expect(era.find((d) => d.id === 'mag:paulus-vi/quo-gravius-1975')).toBeUndefined();
     // Every AAS-born record of the era cites the whole-volume PDF of its volume, whose
     // number the year implies, and belongs to Pius XII (his last acts, AAS 51-52), John XXIII or Paul VI.
@@ -3804,10 +3862,16 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // addresses spec adds his 352 homilies and allocutions of those years). Of 1967-1970 nothing is created but his
     // *Epistulae* (46), which no shelf of his carries, and since that spec his homilies and allocutions (283). Two of the
     // 352 are held since PR #80's review, the parser having fused them (AAS 68 (1976) 216, fused-entry; 179, ACTA_HOLDS).
+    // The deferred addresses spec (owner, 2026-12-26) creates 9 more of 1974-1977, on shared pages and dates read from
+    // the store.
     const isAddress = (d: DocumentRecord) => ADDRESS_CATEGORIES.has(d.sourceGenreLabel ?? '');
-    expect(era.filter((d) => d.issuerId === 'rp:paulus-vi' && d.acta!.year >= 1973)).toHaveLength(334 + 352 - 2);
+    // -1 AAS 69 (1977) 575 held, its title the OCR's (PR #83's second review).
+    expect(era.filter((d) => d.issuerId === 'rp:paulus-vi' && d.acta!.year >= 1973)).toHaveLength(334 + 352 - 2 + 9 - 1);
     expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970 && d.genre !== 'letter' && !isAddress(d))).toEqual([]);
-    expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970)).toHaveLength(46 + 283);
+    // The deferred addresses spec (owner, 2026-12-26) adds 24 of 1967-1970: the shared pages read from the store, the
+    // journeys' lines by their own words and the canonisation homilies of 1967 and 1970; +1 the address to Smyrna's
+    // prefect and rectors (AAS 59 (1967) 847, PR #83's review).
+    expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970)).toHaveLength(46 + 283 + 24 + 1);
     // Three constitutions *Qui divino* of 1977 (Ujjain, Chiquinquirá, Trnava): every id takes the full-date form
     // (invariant 11), and the sample's `mag:paulus-vi/qui-divino-1977` (AAS 70 (1978) 275) is re-minted with it.
     expect(by['mag:paulus-vi/qui-divino-1977']).toBeUndefined();
@@ -3831,7 +3895,11 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // +1 since the OCR guard reads an address head's parenthesis to its close (the final review, 2026-12-26).
     // -5 the fused entries held (AAS 80 (1988) 1296, AAS 83 (1991) 1047, AAS 85 (1993) 130, 135, 888; CodeRabbit, PR #80).
     // +1 AAS 85 (1993) 26, read once the embedded `XI - ALLOCUTIONES` heading is recovered (CodeRabbit, PR #80).
-    expect(era).toHaveLength(201 + 2327 + 1 - 5 + 1);
+    // +239 the deferred addresses spec (owner, 2026-12-26): mostly the journeys of 1979-1994 created by their own words,
+    // with the shared pages, dates and fused entries of 1980-2014 a curated row settles.
+    // +1 the Strasbourg address to the mayor and citizens (AAS 81 (1989) 686, *magistrum*; PR #83's review).
+    // +1 the Marmolada allocutio before the Angelus (AAS 71 (1979) 1028; PR #83's second review).
+    expect(era).toHaveLength(201 + 2327 + 1 - 5 + 1 + 239 + 1 + 1);
     // Every AAS-born record of a volume cites the whole-volume PDF (1983's part I by the name the index page gives
     // it), every one of an index PDF cites null; every 1983 reference carries part I; the popes are John Paul II and
     // Benedict XVI, and Francis since #72 (two letters and nine *Nuntii televisifici* of the 2013 and 2014 indexes;
@@ -3854,8 +3922,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
     }
     // Since the homilies and addresses spec, his 135 allocutions and 61 homilies of the two indexes besides (one
-    // allocution, AAS 106 (2014) 773, since the final review's OCR guard reads its parenthesis to its close).
-    expect(era.filter((d) => d.issuerId === 'rp:franciscus-i').map((d) => d.genre).sort()).toEqual([...Array(135).fill('discourse-address'), ...Array(61).fill('homily'), ...Array(2).fill('letter'), ...Array(9).fill('message')]);
+    // allocution, AAS 106 (2014) 773, since the final review's OCR guard reads its parenthesis to its close); two more
+    // homilies of January 2014 since the deferred addresses spec's page correction (the Baptism of the Lord at 68, the
+    // index citing it at 69 beside the vespers homily of 25 January).
+    expect(era.filter((d) => d.issuerId === 'rp:franciscus-i').map((d) => d.genre).sort()).toEqual([...Array(135).fill('discourse-address'), ...Array(61 + 2).fill('homily'), ...Array(2).fill('letter'), ...Array(9).fill('message')]);
     for (const d of everything.filter((d) => d.acta?.year === 1983)) expect(d.acta!.part, d.id).toBe('I');
     // The *Epistulae* were held for both popes (no letters shelf), Benedict XVI's decretals too (no bulls shelf), until
     // the shelf gate fell (#72): 70 letters (the era report §8) and 7 of his decretals are created now. John Paul
@@ -3971,7 +4041,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // index prints, many once Benedict XVI's thin out, with 2007 falling back on a short index.
     // 106 since the ungated creator (#72): 1, 3, 10, 21, 17, 26, 28 (the era report §2).
     // The homilies and addresses spec (owner, 2026-12-26) adds the era's homilies, sermons and allocutions: +539.
-    expect(era).toHaveLength(106 + 539);
+    // +13 the deferred addresses spec (owner, 2026-12-26): the 2006 journey's lines created by their own words.
+    // +1 the Kraków Mass (AAS 98 (2006) 475), the class rule reading *eucaristica*; the Warsaw Mass (465) held, its date
+    // disputed (ACTA_HOLDS; CodeRabbit, PR #83).
+    expect(era).toHaveLength(106 + 539 + 13 + 1);
     for (const d of era) {
       expect(d.acta!.volume, d.id).toBe(d.acta!.year - 1908);
       expect(d.acta!.part, d.id).toBeUndefined();
@@ -3991,8 +4064,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // ungated creator (#72). The `fullLine: 40` the seven sources carry adds 12 of
     // them (5 matched, 7 created), the narrow column setting their page after one space on a
     // continuation line the whole-line reading would not close (join.ts). 832 = 187 + 645 since the homilies and
-    // addresses spec creates the era's 539 homilies and allocutions.
-    expect(refs).toHaveLength(293 + 539);
+    // addresses spec creates the era's 539 homilies and allocutions; 845 since the deferred addresses spec creates the
+    // 2006 journey's 13 lines by their own words; 846 since PR #83's review creates the Kraków Mass.
+    expect(refs).toHaveLength(293 + 539 + 13 + 1);
     // Spot checks read in the fixtures: the encyclicals cite their pages, each verified against
     // the line the index prints -- `2003 Apr. 17 « Ecclesia de Eucharistia » … 433` (2003 fixture
     // l. 128-131), `2005 Dec. 25Deus Caritas est … 217` (2006, l. 132-134), `2007 Nov. 30 « Spe
@@ -4019,7 +4093,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #79 (the owner's rulings of 2026-12-26): -1 the fascicle signature of 1918 (ACTA_HOLDS), -2 the allocutions of
     // 1919 (under their heading), +1 *Il 27 aprile* (1917, ACTA_INDEX_SPLITS): Benedict XV's 153 *Epistulae*.
     // The homilies and addresses spec (owner, 2026-12-26) adds the era's homilies, sermons and allocutions: +9.
-    expect(era).toHaveLength(616 + 9);
+    // +6 the deferred addresses spec (owner, 2026-12-26): addresses and sermons of 1913-1921 a curated row (date, page or shared page) settles.
+    expect(era).toHaveLength(616 + 9 + 6);
     // Every AAS-born record of the era cites the whole-volume PDF of its volume (part I for 1917, whose part II is the Code)
     // and is Pius X's, Benedict XV's or Pius XI's; Pius X's and Pius XI's letters shelves are harvested, Benedict XV's is not.
     for (const d of era) {
@@ -4477,10 +4552,22 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     const creation = createFromActa(matchActa(entries, shelf), shelf);
     // The ids the harvest wrote are those of the created records, after the collision pass
     // (the two *Oblatis Nobis* of 1902 and the two *Cum sicut* of 1903 in the full-date form).
-    expect(assBorn.map((d) => overrideKey(d.acta!)).sort()).toEqual(creation.created.map((c) => overrideKey(c.entry)).sort());
+    // The deferred addresses (ruling 3) date 39 ASS allocutions by ASS_READINGS, of which this
+    // ASS-only run creates 25 the data did not carry before its harvest. That harvest wrote 24 of them;
+    // the 25th, ASS 41 (1908) 31 (*Vi ringrazio*, Pius X to the new cardinals, 18 December 1907),
+    // the full run holds `same-incipit-elsewhere` beside the AAS's *Vi ringrazio* of 29 November
+    // 1911 (AAS 3 (1911) 655), which this run does not read. So this run creates exactly one act the
+    // data does not carry, and that one is held by the full run (the ACTA_DISTINCT row is the owner's).
+    const committed = new Set(assBorn.map((d) => overrideKey(d.acta!)));
+    const pending = creation.created.map((c) => overrideKey(c.entry)).filter((k) => !committed.has(k)).sort();
+    expect(pending).toEqual(['ASS:41:31']);
+    for (const k of pending) expect(ASS_READINGS[k], k).toBeDefined();
+    expect([...committed].sort()).toEqual(creation.created.map((c) => overrideKey(c.entry)).filter((k) => !pending.includes(k)).sort());
     // 167, and the ten allocutions the homilies and addresses spec creates from the ASS (its report §1.1: Pius IX 3,
-    // Leo XIII 1, Pius X 6), the *Allocutiones* being created from the Acta since that spec (categories.ts `createOnly`).
-    expect(assBorn).toHaveLength(167 + 10);
+    // Leo XIII 1, Pius X 6), the *Allocutiones* being created from the Acta since that spec (categories.ts `createOnly`);
+    // and the 24 the deferred addresses spec dates by ASS_READINGS (Pius IX 8, Leo XIII 9, Pius X 7); and the 4 of ASS 37
+    // (pp. 296, 359, 677, 768) PR #83's second review reads by the act's opening, not the editorial footnote.
+    expect(assBorn).toHaveLength(167 + 10 + 24 + 4);
     // Until 2c-iii every unmatched ASS entry was held `series-not-created`, and the count was
     // the era's gap. Its history, kept for the reader of the reports:
     // 24: the harvest's `series-not-created 24` on 2026-09-25 -- every unmatched entry of the
@@ -4543,11 +4630,22 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // `createOnly`): 42 of them held `unresolvable-date`, the ASS printing an allocution's date in its consistorial
     // heading and not in a dateline, and 2 `same-incipit-elsewhere` (ASS 2 (1867) 261, ASS 3 (1867) 289), as the
     // addresses report §2.2 lists.
+    // The deferred addresses (ruling 3) date 39 of the 42 (ASS_READINGS): 25 are created, and 14
+    // held by the guards -- 3 `class-mismatch` beside the same-date record of the act (ASS 6 (1870)
+    // 369 *Ordinem vestrum*, ASS 21 (1888) 705, ASS 35 (1902) 643), 1 `same-incipit-elsewhere`
+    // (ASS 13 (1880) 49), 1 `possible-identity` (ASS 17 (1884) 216), 6 `incipit-suspect` (the
+    // vernacular openings of Pius X's allocutions in ASS 37 and 39) and 3 `curated`, the dates
+    // in dispute (ACTA_HOLDS, issue #81 part 1: ASS 37 (1904) 150 and 154, ASS 40 (1907) 667).
+    // Three stay `unresolvable-date`: ASS 12 (1879) 13 and 486, which neither the store nor
+    // vatican.va dates, and ASS 36 (1903) 544, whose identity with vatican.va's text is unsure.
+    // PR #83's second review releases the 6 `incipit-suspect`: the five of ASS 37 read by the act's opening, not the
+    // editorial footnote (pp. 296, 359, 677, 768 created; p. 433 held `possible-identity`), and *I sentimenti* (ASS 39
+    // (1906) 28), the guard reading the Italian article, held `possible-identity` beside the same-date bull.
     expect(Object.fromEntries([...reasons].sort())).toEqual({
-      'class-mismatch': 25, 'date-suspect': 1, 'id-collision': 2, 'incipit-suspect': 2, 'page-shared': 2, 'possible-identity': 1, reprint: 2, 'same-incipit-elsewhere': 14 + 2,
-      'unresolvable-date': 42,
+      'class-mismatch': 25 + 3, curated: 3, 'date-suspect': 1, 'id-collision': 2, 'incipit-suspect': 2, 'page-shared': 2, 'possible-identity': 1 + 1 + 2, reprint: 2,
+      'same-incipit-elsewhere': 14 + 2 + 1, 'unresolvable-date': 3,
     });
-    expect(creation.held).toHaveLength(49 + 44);
+    expect(creation.held).toHaveLength(49 + 44 - 39 + 14 - 4);
   });
 
   it('pins the scan and the summa check per volume as the era report §2 says', () => {
@@ -4705,13 +4803,15 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // Christi*), and corrects the dates of ASS:20:209, ASS:28:196 and ASS:15:451.
     // Task 9b adds ten, each replacing a scanned entry the creator held: ASS:3:322, :3:380, :5:121,
     // :11:99, :13:337, :13:529, :21:65, :26:129, :26:439 and :26:449.
-    expect(Object.keys(ASS_READINGS)).toHaveLength(102);
+    // The deferred addresses (ruling 3) add 39: the allocutions the scan reads from their
+    // headings with no date, dated from the store or vatican.va.
+    expect(Object.keys(ASS_READINGS)).toHaveLength(141);
     const byVolume = new Map<string, number>();
     for (const k of Object.keys(ASS_READINGS)) {
       const v = `ass-${k.split(':')[1]}`;
       byVolume.set(v, (byVolume.get(v) ?? 0) + 1);
     }
-    expect(Object.fromEntries([...byVolume].sort())).toEqual({ 'ass-1': 3, 'ass-2': 4, 'ass-3': 4, 'ass-5': 4, 'ass-6': 2, 'ass-8': 6, 'ass-9': 2, 'ass-11': 2, 'ass-12': 2, 'ass-13': 4, 'ass-14': 2, 'ass-15': 6, 'ass-17': 3, 'ass-18': 1, 'ass-19': 1, 'ass-20': 3, 'ass-21': 1, 'ass-23': 5, 'ass-25': 1, 'ass-26': 4, 'ass-27': 2, 'ass-28': 3, 'ass-29': 5, 'ass-30': 4, 'ass-31': 3, 'ass-32': 1, 'ass-33': 7, 'ass-35': 2, 'ass-37': 1, 'ass-38': 1, 'ass-39': 1, 'ass-40': 3, 'ass-41': 9 });
+    expect(Object.fromEntries([...byVolume].sort())).toEqual({ 'ass-1': 3, 'ass-2': 4, 'ass-3': 4, 'ass-4': 2, 'ass-5': 5, 'ass-6': 3, 'ass-7': 2, 'ass-8': 8, 'ass-9': 2, 'ass-10': 1, 'ass-11': 2, 'ass-12': 2, 'ass-13': 6, 'ass-14': 3, 'ass-15': 6, 'ass-16': 1, 'ass-17': 4, 'ass-18': 3, 'ass-19': 1, 'ass-20': 4, 'ass-21': 2, 'ass-23': 5, 'ass-25': 1, 'ass-26': 4, 'ass-27': 2, 'ass-28': 3, 'ass-29': 5, 'ass-30': 4, 'ass-31': 4, 'ass-32': 1, 'ass-33': 8, 'ass-34': 1, 'ass-35': 3, 'ass-36': 2, 'ass-37': 9, 'ass-38': 1, 'ass-39': 3, 'ass-40': 5, 'ass-41': 12 });
   });
 
   it('writes no reference the era\'s own hazards would falsify: not into a page-offset range, not on Pius IX after his death or in a year his shelf is empty, not on Leo XIII before his election', () => {
@@ -4746,10 +4846,14 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // The ASS-born documents (2c-iii PR 2) fill the shelf's empty years from the volumes'
     // own datelines -- five of 1869, the year of the Council's opening (Task 9b adds *Per
     // ephemerides*, to Archbishop Manning, ASS 5 (1869) 121) -- and none is dated after his death.
+    // Seven since the deferred addresses (ruling 3) date two allocutions of 1869 by ASS_READINGS, each
+    // read from its own heading: *Novam et catholicae* (ASS 4 (1868) 641, the secret consistory of
+    // 25 June 1869) and *Sacri oecumenici* (ASS 5 (1869) 245, the general congregation before the
+    // Council's first session, 2 December 1869).
     const piusBorn = assBorn.filter((d) => d.issuerId === 'rp:pius-ix');
     expect(piusBorn.filter((d) => d.date > '1878-02-07')).toEqual([]);
     expect(piusBorn.filter((d) => d.date.startsWith('1869')).map((d) => d.id).sort())
-      .toEqual(['mag:pius-ix/non-levi-1869', 'mag:pius-ix/per-ephemerides-1869', 'mag:pius-ix/quod-in-maximis-1869', 'mag:pius-ix/quum-in-litteris-1869', 'mag:pius-ix/supremi-apostolatus-1869']);
+      .toEqual(['mag:pius-ix/non-levi-1869', 'mag:pius-ix/novam-et-catholicae-1869', 'mag:pius-ix/per-ephemerides-1869', 'mag:pius-ix/quod-in-maximis-1869', 'mag:pius-ix/quum-in-litteris-1869', 'mag:pius-ix/sacri-oecumenici-1869', 'mag:pius-ix/supremi-apostolatus-1869']);
     // 3. Leo XIII was elected on 20 February 1878, and ASS 11 prints both pontificates' months
     //    (in the event, only his: every entry the scanner read there is his). A reference of
     //    his out of ASS 11 dated before the election would be an act attributed to the wrong
@@ -4787,9 +4891,14 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
         'ASS 5:594 LITTERAE APOSTOLICAE -> mag:pius-ix/quo-impensiore-1870 curated',
         'ASS 7:629 EPISTOLA -> mag:pius-ix/omnem-sollicitudinem-1874 curated',
       ]);
+    // One since the deferred addresses (ruling 3) dated the allocution of ASS 6 (1870) 369 from
+    // its heading (ASS_READINGS): it stands beside *Ordinem vestrum*, the record of the act, which
+    // the join reaches by an ACTA_MATCH_OVERRIDES row only (the class rule is not run for the
+    // addresses), and the row is the owner's to rule on; until then the creator holds it, and the deferred
+    // addresses' harvest wrote no record at ASS 6 (1870) 369 (the addresses report §6 lists it as a candidate join).
     expect(era.unmatched.filter((u) => u.sameDate.length > 0)
       .map((u) => `ASS ${u.entry.volume}:${u.entry.page} ${u.entry.category} -> ${u.sameDate.map((c) => c.id).sort().join(' ')}`).sort())
-      .toEqual([]);
+      .toEqual(['ASS 6:369 ALLOCUTIO -> mag:pius-ix/ordinem-vestrum-1871']);
     expect(era.unmatched.filter((u) => u.nearMisses.length > 0)
       .map((u) => `ASS ${u.entry.volume}:${u.entry.page} ${u.entry.category} -> ${u.nearMisses.map((c) => c.id).sort().join(' ')}`).sort())
       .toEqual([]);

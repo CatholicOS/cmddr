@@ -98,13 +98,17 @@ export function applyPageCorrections(result: ActaParseResult, rows: readonly { k
  * at which the second entry begins (`at`), and the second entry's incipit, description, date
  * and page. The merged description is cut before `at`; the second entry, inserted after it,
  * takes the merged entry's pope, category (unless the row names the heading it stands under) and part, and the raw lines from the one printing its
- * incipit's last word. A key no entry answers to, or a description that no longer carries `at`
- * followed by exactly the second entry's text, is a stale row and a hard error. Returns the
- * number of entries split.
+ * incipit's last word (an entry the index names by its description alone, `incipit` null: the one
+ * printing the description's first words). Where the merged entry took the second's page (the
+ * line's last number), `firstPage` gives the first entry the page its own line prints, the number
+ * `at` opens with. A second entry still carrying a third is cut again by a later row keyed on it.
+ * A key no entry answers to, a description that no longer carries `at` followed by exactly the
+ * second entry's text, or an `at` that does not open with `firstPage`, is a stale row and a hard
+ * error. Returns the number of entries split.
  */
 export function applyIndexSplits(
   result: ActaParseResult,
-  rows: readonly { key: string; at: string; entry: { incipit: string; description: string; date: string; page: number; category?: string } }[],
+  rows: readonly { key: string; at: string; firstPage?: number; entry: { incipit: string | null; description: string; date: string; page: number; category?: string } }[],
   label: string,
 ): number {
   let n = 0;
@@ -115,16 +119,28 @@ export function applyIndexSplits(
     if (at < 0 || e.description.slice(at + row.at.length) !== row.entry.description) {
       throw new Error(`stale index split ${row.key} in ${label}: the description no longer carries '${row.at}' followed by the second entry's text`);
     }
+    if (row.firstPage !== undefined && !row.at.startsWith(`${row.firstPage} `)) {
+      throw new Error(`stale index split ${row.key} in ${label}: the cut '${row.at}' does not open with the first entry's page ${row.firstPage}`);
+    }
     const lines = e.raw.split('\n');
-    const tail = row.entry.incipit.split(' ').pop()!;
-    const from = lines.findIndex((l, i) => i > 0 && l.includes(`${tail}.`));
+    let from: number;
+    if (row.entry.incipit !== null) {
+      const tail = row.entry.incipit.split(' ').pop()!;
+      from = lines.findIndex((l, i) => i > 0 && l.includes(`${tail}.`));
+    } else {
+      // No incipit: the line printing the description's first two words, or its first word.
+      const words = row.entry.description.split(' ');
+      from = lines.findIndex((l, i) => i > 0 && l.includes(words.slice(0, 2).join(' ')));
+      if (from < 0) from = lines.findIndex((l, i) => i > 0 && l.includes(words[0]!));
+    }
     const second: ActaEntry = {
       ...e, incipit: row.entry.incipit, quoted: false, toponym: null, description: row.entry.description,
       ...(row.entry.category !== undefined ? { category: row.entry.category } : {}),
       date: row.entry.date, page: row.entry.page, raw: from > 0 ? lines.slice(from).join('\n') : e.raw, incipitCurated: true, pageSource: 'split',
     };
-    delete second.printedPage; delete second.dateNote; delete second.dateNoteRef; delete second.alsoPages;
+    delete second.printedPage; delete second.dateNote; delete second.dateNoteRef; delete second.alsoPages; delete second.dateFromWordless;
     e.description = e.description.slice(0, at).trim();
+    if (row.firstPage !== undefined) e.page = row.firstPage;
     if (from > 0) e.raw = lines.slice(0, from).join('\n');
     result.entries.splice(result.entries.indexOf(e) + 1, 0, second);
     n++;

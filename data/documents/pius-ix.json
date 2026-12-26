@@ -1218,6 +1218,28 @@
     }
   },
   {
+    "id": "mag:pius-ix/nunquam-certe-1868",
+    "title": "HABITA IN CONSISTORIO SECRETO DIE XXIL JUNII MDCCCLXV1II.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1868-06-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-04-1868-ocr.pdf",
+      "shelf": "ass/1868",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Nunquam certe",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 4,
+      "year": 1868,
+      "page": 10
+    }
+  },
+  {
     "id": "mag:pius-ix/aeterni-patris-1868",
     "title": "Aeterni Patris",
     "idStatus": "minted",
@@ -1387,6 +1409,28 @@
     }
   },
   {
+    "id": "mag:pius-ix/novam-et-catholicae-1869",
+    "title": "HABITA IN CONSISTORIO SECRETO",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1869-06-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-04-1868-ocr.pdf",
+      "shelf": "ass/1868",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Novam et catholicae",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 4,
+      "year": 1868,
+      "page": 641
+    }
+  },
+  {
     "id": "mag:pius-ix/per-ephemerides-1869",
     "title": "SANCTISSIMI PATRIS AD ARCHIEPISCOPUM WESTMONASTERIENSEM",
     "idStatus": "minted",
@@ -1428,6 +1472,28 @@
       "volume": 5,
       "year": 1869,
       "page": 220
+    }
+  },
+  {
+    "id": "mag:pius-ix/sacri-oecumenici-1869",
+    "title": "« Habita in Congregatione Generali ante primam Sessionem Con­ cilii Vaticani a Sanctissimo Domino nostro Pio Divina Pro­ videntia PP. IX die 2 Decembris anno. 1869 ad Episcopos Catholici Orbis qui ad idem Concilium Romam convenerunt ».",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1869-12-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-05-1869-70-ocr.pdf",
+      "shelf": "ass/1869",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Sacri Oecumenici",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 5,
+      "year": 1869,
+      "page": 245
     }
   },
   {
@@ -1889,6 +1955,28 @@
     "sourceGenreLabel": "Epistola"
   },
   {
+    "id": "mag:pius-ix/iustus-et-misericors-1872",
+    "title": "HABITA DIE XXIII DECEMBRIS MDCCCLXXII",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1872-12-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-07-1872-73-ocr.pdf",
+      "shelf": "ass/1872",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Iustus et misericors",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 7,
+      "year": 1872,
+      "page": 165
+    }
+  },
+  {
     "id": "mag:pius-ix/quartus-supra-1873",
     "title": "Quartus supra",
     "idStatus": "minted",
@@ -1907,6 +1995,28 @@
     },
     "incipit": "Quartus supra",
     "sourceGenreLabel": "Enciclica"
+  },
+  {
+    "id": "mag:pius-ix/quod-praenunciavimus-1873",
+    "title": "HABITA DIE XXV IULII MDCCCLXXIII AD S. R. ECCLESIAE CARDINALES IN AEDIBUS VATICANIS.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1873-07-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-07-1872-73-ocr.pdf",
+      "shelf": "ass/1872",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Quod praenunciavimus",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 7,
+      "year": 1872,
+      "page": 363
+    }
   },
   {
     "id": "mag:pius-ix/etsi-multa-1873",
@@ -1997,6 +2107,28 @@
     }
   },
   {
+    "id": "mag:pius-ix/conspicientes-nos-1874",
+    "title": "HABITA DIE XXI. DECEMBRIS MDCCCLXXIV. AD S. R. E. CARDINALES IN AEDIBUS VATICANIS",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1874-12-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-08-1874-75-ocr.pdf",
+      "shelf": "ass/1874",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Conspicientes Nos",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 8,
+      "year": 1874,
+      "page": 177
+    }
+  },
+  {
     "id": "mag:pius-ix/gravibus-ecclesiae-1874",
     "title": "Gravibus Ecclesiae",
     "idStatus": "minted",
@@ -2039,6 +2171,28 @@
       "volume": 8,
       "year": 1874,
       "page": 251
+    }
+  },
+  {
+    "id": "mag:pius-ix/curarum-nostrarum-1875",
+    "title": "HABITA DIE XV MARTII MDCCCLXXV AD S. R. E. CARDINALES",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1875-03-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-08-1874-75-ocr.pdf",
+      "shelf": "ass/1874",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Curarum nostrarum",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 8,
+      "year": 1874,
+      "page": 301
     }
   },
   {
@@ -2560,6 +2714,28 @@
       "volume": 10,
       "year": 1877,
       "page": 209
+    }
+  },
+  {
+    "id": "mag:pius-ix/gratissimum-est-1877",
+    "title": "HABITA DII XXII IUNII MDCCCLXXVII AD S. R. E. CARDINALIS",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-ix",
+    "issuerType": "pope",
+    "date": "1877-06-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-10-1877-1-639+supplemento-321-448-ocr.pdf",
+      "shelf": "ass/1877",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Gratissimum est",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 10,
+      "year": 1877,
+      "page": 161
     }
   },
   {

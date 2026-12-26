@@ -34,7 +34,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, actaSource, applyCuratedReferences, citeKey, citeRef, loadActaIndexes, sourceKeyOf, type ActaSource } from './src/acta/join.js';
-import { matchActa, correctedEntry, POPE_ISSUERS, isMonthOnly, isUnprintedYear, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
+import { matchActa, correctedEntries, POPE_ISSUERS, isMonthOnly, isUnprintedYear, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
   ADDRESS_CATEGORIES, addressIncipit, candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
@@ -91,6 +91,8 @@ interface Era {
    * matches (`matched`) and the curated references (`curated`, ACTA_CURATED_REFERENCES rows citing an era volume).
    */
   reading2: (ctx: { matched: number; byHow: string; curated: number; references: number; created: number; byIssuer: string; byGenre: Map<string, number>; held: number; heldBy: Map<string, number>; guard: number; otherRules: number; otherRulesText: string; toponymIncipit: number; pageShared: number; provisional: number; epistulae: number; withoutEntry: number;
+    /** §11: the documents of the formal genres among those without an entry, and their readings by kind. */
+    formalWithoutEntry: number; formalReadings: Map<NoEntryKind, number>;
     /** The created entries (§8) whose page a curated reading supplied (`page read: ACTA_PAGE_READINGS`), in creation order. */
     createdPageRead: ActaEntry[];
     /** The created entries of the homilies and addresses spec (isAddressEntry), in creation order. */
@@ -372,6 +374,43 @@ const ERAS: Record<string, Era> = {
     partsSkippedNote: 'dicasteries, tribunals, offices, the death of Pius XI and the conclave of 1939',
   },
 };
+/**
+ * What the creator makes of the era's *Itinera Apostolica* entries, counted for the narratives (PR #83, third review):
+ * records the class rule reads from the line's own words, records a curated ACTA_CREATE_AS row gives a class (the
+ * rite-only homilies: AAS 63 (1971) 81, 73 (1981) 340), and holds by reason (`fused-entry` the combined entries,
+ * AAS 63 (1971) 12). Reads the module's `creation` when called, after the run.
+ */
+function journeyOutcomes(): string {
+  const isJourney = (e: ActaEntry) => categoryForHeading(e.category)?.id === 'Itinera Apostolica';
+  const created = creation.created.filter((c) => isJourney(c.entry));
+  const curatedRows = created.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)] !== undefined);
+  const held = creation.held.filter((h) => isJourney(h.entry));
+  const byReason = new Map<string, number>();
+  for (const h of held) byReason.set(h.reason, (byReason.get(h.reason) ?? 0) + 1);
+  const cite1 = (e: ActaEntry) => `AAS ${e.volume} (${e.year}) ${e.page}`;
+  const fused = held.filter((h) => h.reason === 'fused-entry');
+  return `the creator makes ${created.length - curatedRows.length} records where the line names its act`
+    + (curatedRows.length ? ` and ${curatedRows.length} where a curated \`ACTA_CREATE_AS\` row gives the class the line's words do not, as for the homilies whose line names only the rite (${curatedRows.slice(0, 2).map((c) => cite1(c.entry)).join(', ')}${curatedRows.length > 2 ? ', among others' : ''})` : '')
+    + `, and holds ${held.length} (${[...byReason].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${n} \`${r}\``).join(', ')}${fused.length ? `; the \`fused-entry\` holds are lines that combine two entries, as ${cite1(fused[0]!.entry)}` : ''}) (§8, §9)`;
+}
+/** The ACTA_SHARED_PAGES keys of the AAS volumes of the years lo-hi (the volume's year is its number + 1908, its part dropped). */
+const sharedPagesOfYears = (lo: number, hi: number): string[] => Object.keys(ACTA_SHARED_PAGES).filter((k) => k.startsWith('AAS:'))
+  .filter((k) => { const y = Number(k.split(':')[1]!.replace(/-I+$/, '')) + 1908; return y >= lo && y <= hi; });
+/**
+ * The ACTA_SHARED_PAGES rows the deferred addresses spec added (its ruling 2, read in the store on 2026-12-26), which the
+ * narratives of 1959-1977 and 1979-2014 list after the pages their own phases read and name.
+ */
+const DEFERRED_SHARED_PAGES: ReadonlySet<string> = new Set([
+  'AAS:51:190', 'AAS:58:512', 'AAS:58:902', 'AAS:59:151', 'AAS:60:344', 'AAS:61:309', 'AAS:61:568', 'AAS:62:293', 'AAS:68:661',
+  'AAS:74:266', 'AAS:80:603',
+]);
+const byKeyOrder = (a: string, b: string): number => {
+  const [, va, pa] = a.split(':'); const [, vb, pb] = b.split(':'); return Number(va!.replace(/-I+$/, '')) - Number(vb!.replace(/-I+$/, '')) || Number(pa) - Number(pb);
+};
+const sharedOfEra = sharedPagesOfYears(1959, 1977);
+const shared7914 = sharedPagesOfYears(1979, 2014);
+const shared7914Later = shared7914.filter((k) => DEFERRED_SHARED_PAGES.has(k)).sort(byKeyOrder);
+const sharedLater = sharedOfEra.filter((k) => DEFERRED_SHARED_PAGES.has(k)).sort(byKeyOrder);
 ERAS['1959-1977'] = {
   title: '# The AAS volumes of 1959–1977 (AAS 51–69): the phase-2b-ii-b report',
   intro: [
@@ -397,11 +436,11 @@ ERAS['1959-1977'] = {
     return [
       `1. **Every volume clears the floor over the harvested categories; the default mode carries eight of them.** ${era.length - under.length} of the`,
       `   ${era.length} volumes parse at 95 % or better over the harvested categories (§4)${under.length ? `; the ${under.length} below it -- ${under.map((k) => `${k} (${pct(harvestedParseRate(r(k).stats))})`).join(', ')} -- are explained below` : `, the lowest ${lowest[0]} at ${pct(lowest[1])}`}.`,
-      `   The overall rate falls under 95 % in ${underAll.length} (${underAll.join(', ')}) for the parts the join does not act on: Paul VI's journeys, which`,
+      `   The overall rate falls under 95 % in ${underAll.length} (${underAll.join(', ')}) for the parts outside the harvested categories the floor is measured over: Paul VI's journeys, which`,
       `   the volumes head one by one (*Peregrinatio Summi Pontificis in Palaestinam*, 1964; India, 1965; Fatima and Turkey, 1967;`,
-      `   Bogotá, 1968; Asia and Oceania, 1971: ${journeys} entries, and the *Dies N.* lines under them that the 2015–2024 journeys section`,
+      `   Bogotá, 1968; Asia and Oceania, 1971, and the *Dies N.* lines under them that the 2015–2024 journeys section`,
       `   prints too), the consistories' numbered items, and the head of his allocutions in AAS 55 and 56, which prints a ditto for the`,
-      `   year with nothing above it (reported, not harvested). What made the era readable at all is a change of extraction mode:`,
+      `   year with nothing above it (reported, not harvested). The ${journeys} journey entries the parser reads are not outside the join: *Itinera Apostolica* is create-only since the deferred addresses spec (ruling 4), so ${journeyOutcomes()}. What made the era readable at all is a change of extraction mode:`,
       `   in AAS 52, 54–58, 60 and 68 pypdf's layout mode fuses two physical lines into one with no gap between them -- the seam a`,
       `   word the OCR broke at the line end, its soft hyphen followed at once by the next line's text (\`Basilicae Mino­ris evehitur`,
       `   ecclesia cathedralis\`, AAS 52 (1960) 1035) -- so that continuations and page numbers landed on the wrong entries and the`,
@@ -504,13 +543,13 @@ ERAS['1959-1977'] = {
     `   era are ${c.provisional} (${c.createdAddresses.some((x) => x.provisional) ? `${c.provisional - c.createdAddresses.filter((x) => x.provisional).length} ` : ''}the sees the index names without an incipit${c.createdAddresses.some((x) => x.provisional) ? `, and ${c.createdAddresses.filter((x) => x.provisional).length} homilies and allocutions, below` : ''}). The *Epistulae* (${c.epistulae} entries) and *Litterae*`,
     `   *Decretales* of both popes, whose letters and bulls shelves are not harvested, are created all the same, no shelf gating`,
     `   creation since #72: ${c.createdIn('Epistulae', 'rp:ioannes-xxiii') + c.createdIn('Epistulae', 'rp:paulus-vi')} letters and ${c.createdIn('Litterae Decretales', 'rp:ioannes-xxiii') + c.createdIn('Litterae Decretales', 'rp:paulus-vi')} decretals of theirs, the rest held by the guard and the`,
-    `   rules (§9). Pius XII's last thirty-four acts (AAS 51 and 52) are created for him. One curated hold (§9): the`,
+    `   rules (§9). Pius XII's last ${c.createdOf('rp:pius-xii')} acts (AAS 51 and 52) are created for him. ${c.heldBy.get('curated') === 1 ? 'One curated hold' : `${c.heldBy.get('curated') ?? 0} curated holds`} (§9), among them the`,
     `   index's *Begnum Dei* for the Maturín constitution, which the act opens *Regnum Dei* (AAS 51 (1959) 101) -- an OCR`,
     `   misspelling that makes a well-formed word the damage rule cannot see, held rather than minted under it.${addressesSentence(c.createdAddresses)}`,
-    `3. **Two acts to a page, and one page misdrawn.** Seven pages of the era open two acts each, every one read in the volume`,
+    `3. **Two acts to a page, and one page misdrawn.** ${sharedOfEra.length} pages of the era open two acts each, every one read in the volume`,
     `   and curated in \`ACTA_SHARED_PAGES\`: AAS 60 (1968) 10 and AAS 64 (1972) 471, whose pairs are both on the apost_letters shelf`,
     `   (the first case of two *matched* records on one page, which invariant 25 admits only through the table), and AAS 65 (1973)`,
-    `   237, AAS 68 (1976) 256 and 400, AAS 69 (1977) 198 and 252, whose pairs are created. ${c.pageShared} entries cite a page another`,
+    `   237, AAS 68 (1976) 256 and 400, AAS 69 (1977) 198 and 252, whose pairs are created${sharedLater.length ? `; and the ${sharedLater.length} the deferred addresses spec read in the store (its ruling 2), ${sharedLater.map(citeKey).join(', ')}` : ''}. ${c.pageShared} entries cite a page another`,
     `   entry or a matched document cites and are held (*page-shared*), for a curated page correction this phase does not attempt:`,
     `   AAS 69 (1977) 245, read in the volume, is Jagdalpur's page given to Sagar's constitution of the same day${letterPages.length ? ';' : '.'}`,
     ...(letterPages.length ? [`   ${letterPages.join(', ')}, unread, are pages of *Epistulae*, a category created since #72 (no shelf gating creation); the entries are held.`] : []),
@@ -587,11 +626,14 @@ ERAS['1979-2014'] = {
       `   to a shape.** ${era.length - under.length} of the ${era.length} sources parse at 95 % or better over the harvested categories (§4)${under.length ? `; the ${under.length} below -- ${under.map((k) => `${k} (${pct(harvestedParseRate(r(k).stats))})`).join(', ')} --` : ''}`,
       `   ${under.length ? `is AAS 80 (1988), whose text layer drops the *text* of ${noText} messages under *Nuntii scripto dati* and *Nuntii televisifici* and prints their date and page alone` : ''}`,
       `   (\`»  Dec.  8  …  278\`, \`»  Febr.  2  …  1362\`, pp. 1834–1835): a line with no words is not an entry, and nothing in the file can supply them.`,
-      `   The overall rate falls under 95 % in ${underAll.length} (${underAll.join(', ')}) for the parts the join does not act on: John Paul II's journeys,`,
-      `   which the volumes head one by one under *Itinera apostolica* (\`EX HABITIS DUM SUMMUS PONTIFEX AFRICAM PERAGRAT DELECTAE ALLOCUTIONES\`,`,
+      `   The overall rate falls under 95 % in ${underAll.length} (${underAll.join(', ')}) for the parts outside the harvested categories the floor is measured over:`,
+      `   John Paul II's journeys, which the volumes head one by one under *Itinera apostolica* (\`EX HABITIS DUM SUMMUS PONTIFEX AFRICAM PERAGRAT DELECTAE ALLOCUTIONES\`,`,
       `   a heading per journey from 1980 to 1996, read by shape since every journey prints its own; \`SUMMUS PONTIFEX HAS NATIONES INVISIT\``,
-      `   over a list of the year's journeys from 1997; ${journeys} entries), the *Dies N.* lines of the 2013–2014 journeys section, the`,
+      `   over a list of the year's journeys from 1997), the *Dies N.* lines of the 2013–2014 journeys section, the`,
       `   consistories' numbered items and the 2013 index's inaugural ceremonies (*Pontificatus exordia*, *Sollemne initium ministerii*).`,
+      `   Outside the denominator is not outside the join: *Itinera Apostolica* is a create-only category since the deferred addresses spec`,
+      `   (ruling 4), so each of the ${journeys} journey entries the parser reads goes to the creator: ${journeyOutcomes()};`,
+      `   the lines it cannot read (the *Dies N.* lines among them) are the ones the overall rate counts against.`,
       `   The lowest three over the harvested categories after 1988: ${lowest.slice(1, 4).map(([k, v]) => `${k} (${pct(v)})`).join(', ')}.`,
       `2. **The 2010 and 2011 index PDFs are set in another hand than 2012–2024, and their text layer spaces the digits.** Their pages`,
       `   print the page number as spaced digits (\`.... 6 8 1\`, \`. . . 5 2 4\`; 132 and 159 lines of the two fixtures, none in any other`,
@@ -662,9 +704,9 @@ ERAS['1979-2014'] = {
     `   XVI's decretals with them, his bulls shelf not harvested (${c.createdIn('Litterae Decretales', 'rp:benedictus-xvi')} created, ${c.heldIn('Litterae Decretales', undefined, 'rp:benedictus-xvi')} held). The *Nuntii televisifici*, a category`,
     `   created from the *Acta* since #72, give ${c.createdIn('Nuntii televisifici')} messages (${c.heldIn('Nuntii televisifici')} held by the guard and the rules, §9).${addressesSentence(c.createdAddresses)}`,
     `3. **The volumes set two apostolic letters to a page as a matter of course, and the index gives two matched acts one page`,
-    `   twenty times.** Eighteen of those pages were read in the volumes and print two acts each (a nunciature erected and a basilica`,
+    `   twenty times.** ${shared7914.length - shared7914Later.length} of those pages were read in the volumes and print two acts each (a nunciature erected and a basilica`,
     `   raised, a patroness confirmed and a beatification): curated in \`ACTA_SHARED_PAGES\` with both headings and incipits quoted,`,
-    `   so invariant 25 admits the pairs. Two print one -- AAS 76 (1984) 946, Portus Blairensis's page given by the OCR to Cabinda's`,
+    `   so invariant 25 admits the pairs${shared7914Later.length ? `, as it does the ${shared7914Later.length} pages the deferred addresses spec read in the store (its ruling 2: ${shared7914Later.map(citeKey).join(', ')})` : ''}. Two print one -- AAS 76 (1984) 946, Portus Blairensis's page given by the OCR to Cabinda's`,
     `   constitution, which opens at 947; AAS 82 (1990) 43, *Inter sacras*'s page given by the index to *Fidelem populum*, which opens`,
     `   at 42 -- and the join withholds both references of an uncurated shared page (\`sharedPages\`, match.ts; §5), as the`,
     `   creator holds a created record on one${c.pageShared ? ` (${nOf(c.pageShared, 'created entry', 'created entries')} so held)` : ''}. Both pages are corrected now: \`ACTA_PAGE_CORRECTIONS\``,
@@ -1216,6 +1258,7 @@ ERAS['2003-2009'] = {
     ];
   },
   reading2: (c) => {
+    const rk = (k: NoEntryKind): number => c.formalReadings.get(k) ?? 0;
     const [b16, jp2] = ['rp:benedictus-xvi', 'rp:ioannes-paulus-ii'];
     const years = (ys: number[]) => ys.map((y) => c.createdFrom(String(y)));
     const [early, later] = [years([2003, 2004, 2005]), years([2006, 2007, 2008, 2009])];
@@ -1264,12 +1307,12 @@ ERAS['2003-2009'] = {
     `   \`LITTERAE DECRETALES\` and **not one matches** (§3): ${c.heldIn('Litterae Decretales', 'class-mismatch')} are held \`class-mismatch\` because vatican.va files the same act on the`,
     `   apostolic-letters shelf as an \`apostolic-letter\` where the index's category maps to \`papal-bull\` (§9), ${c.heldIn('Litterae Decretales') - c.heldIn('Litterae Decretales', 'class-mismatch')} ${c.heldIn('Litterae Decretales') - c.heldIn('Litterae Decretales', 'class-mismatch') === 1 ? 'is' : 'are'} held by the`,
     `   other rules, and ${c.createdIn('Litterae Decretales')} are created, the bulls shelf, not harvested for either pope, gating nothing since #72. The same difference is the largest single cause in §11: of the ${c.withoutEntry} shelf`,
-    `   documents of the two popes dated in the volume years that carry no reference, 118 are of the formal genres, and 45 of those 118`,
-    `   are dated to a canonisation or beatification day, whose entries of that date the reading names as the homily's; the acts`,
+    `   documents of the two popes dated in the volume years that carry no reference, ${c.formalWithoutEntry} are of the formal genres, and many of them`,
+    `   are dated to a canonisation or beatification day, the index's entries of that date being the rite's homily or address, another act; the acts`,
     `   themselves are the decretals, which the index files under \`LITTERAE DECRETALES\` and often in the following volume`,
-    `   (\`mag:ioannes-paulus-ii/dominus-adiutor-meus-2003\`, 4 May 2003, whose decretal the 2004 index prints at AAS 96 (2004) 81). Of the rest of the 118: 43 are the ambiguous days of`,
-    `   finding 4, 12 are December acts belonging to the next volume, 7 a class mismatch or another act of the date, 4 claimed twice,`,
-    `   3 filed under *Allocutiones*, 3 with no entry of their date at all and 1 possibly among the entries without a page.`,
+    `   (\`mag:ioannes-paulus-ii/dominus-adiutor-meus-2003\`, 4 May 2003, whose decretal the 2004 index prints at AAS 96 (2004) 81). §11 reads the ${c.formalWithoutEntry}: ${rk('ambiguous')} the ambiguous days of`,
+    `   finding 4, ${rk('december')} December acts belonging to the next volume, ${rk('other-act')} a class mismatch or another act of the date (the canonisation days among them), ${rk('claimed-twice')} claimed twice,`,
+    `   ${rk('create-only')} filed under a create-only category with the document's incipit, ${rk('no-entry')} with no entry of their date at all and ${rk('no-page')} possibly among the entries without a page${rk('not-harvested') + rk('month-only') ? `, and ${rk('not-harvested') + rk('month-only')} under a category not harvested or dated to the month` : ''}.`,
     `6. **One act of weight was held for a date, and a curated row settles it** (§6, §12; #44). John Paul II's post-synodal`,
     `   exhortation *Pastores gregis* was the era's single unreferenced act of the formal genres with an entry of its own. The 2004`,
     `   index enters it under \`I – ADHORTATIO APOSTOLICA POSTSYNODALIS\` at AAS 96 (2004) 825, dated **5 October 2003**, a`,
@@ -1313,7 +1356,7 @@ if (!ERA) throw new Error(`Unknown era '${eraKey}': ${Object.keys(ERAS).join(', 
 /** The era's sources, in volume order. */
 const SAMPLE: readonly ActaSource[] = AAS_SOURCES.filter(ERA.covers);
 const sampleKeys = SAMPLE.map((s) => s.key);
-const { parsed: parsedAll, missing } = loadActaIndexes(AAS_SOURCES);
+const { parsed: parsedAll, missing } = loadActaIndexes(ACTA_SOURCES);
 const allEntries = [...parsedAll.values()].flatMap((p) => p.entries);
 const resultAll = matchActa(allEntries, docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
 // The curated references, as the harvest applies them (join.ts): a match a row supersedes leaves `matches` before the creator runs.
@@ -1536,6 +1579,33 @@ const docsWithoutEntry = (k: string): DocumentRecord[] => {
   const issuers = popesOf(k).map((pp) => POPE_ISSUERS[pp]).filter((x): x is string => x !== undefined);
   return docs.filter((d) => issuers.includes(d.issuerId) && d.date.startsWith(String(s.year)) && !d.acta);
 };
+const FORMAL = new Set(['encyclical', 'apostolic-exhortation', 'papal-bull', 'apostolic-letter']);
+const entriesByDate = new Map<string, ActaEntry[]>();
+for (const e of entries) entriesByDate.set(e.date, [...(entriesByDate.get(e.date) ?? []), e]);
+const sameActCreateOnly = (e: ActaEntry, d: { incipit?: string }): boolean => {
+  if (!isCreateOnly(e)) return false;
+  const incipit = addressIncipit(e);
+  return incipit !== null && d.incipit !== undefined && slugify(d.incipit) === slugify(incipit);
+};
+/** The kinds of §11's reading, which the narrative counts (formalReadings). */
+type NoEntryKind = 'december' | 'ambiguous' | 'claimed-twice' | 'not-harvested' | 'create-only' | 'other-act' | 'month-only' | 'no-page' | 'no-entry';
+/** §11's reading of a shelf document of the era's popes without an entry: its kind and the text the table prints. */
+function noEntryReading(d: DocumentRecord, sourceKey: string): { kind: NoEntryKind; text: string } {
+  const same = entriesByDate.get(d.date) ?? [];
+  const monthOnly = entries.filter((e) => isMonthOnly(e) && d.date.startsWith(e.date) && e.pope !== undefined && POPE_ISSUERS[e.pope] === d.issuerId);
+  if (d.date.slice(5, 7) === '12') return { kind: 'december', text: 'December: the next volume' };
+  else if (same.some((e) => result.ambiguous.some((a) => a.entry === e && a.candidates.some((c) => c.id === d.id)))) return { kind: 'ambiguous', text: 'ambiguous (§5)' };
+  else if (same.some((e) => result.conflicts.some((c) => c.documentId === d.id))) return { kind: 'claimed-twice', text: 'claimed twice (§5)' };
+  else if (same.some((e) => !isAttempted(e))) return { kind: 'not-harvested', text: `the index files the act of this date under ${same.filter((e) => !isAttempted(e)).map(catId).join(', ')}, not harvested` };
+  // A create-only entry of the date is the act only where it carries the document's incipit (the incipit the creator
+  // reads, addressIncipit, as the unmatched reading above compares it): a journey line of the day names another act
+  // (PR #83's second review: the 1984 Korean journey beside *Universae Ecclesiae*, AAS 80 (1988) 1375).
+  else if (same.some((e) => sameActCreateOnly(e, d))) return { kind: 'create-only', text: `the index files the act of this date under ${[...new Set(same.filter((e) => sameActCreateOnly(e, d)).map(catId))].join(', ')}, a create-only category the class rule never joins (§8, §9)` };
+  else if (same.length) return { kind: 'other-act', text: 'class mismatch or another act of the date (§6)' };
+  else if (monthOnly.length) return { kind: 'month-only', text: `a month-only entry of ${monthOnly[0]!.date} may be it (${monthOnly.map((e) => `${cite(e)}: ${label(e)}`).join('; ')})` };
+  else if ((parsedAll.get(sourceKey)?.defects ?? []).some((x) => x.message.includes('without a page number'))) return { kind: 'no-page', text: 'no dated entry: possibly among the entries without a page (§3), or not in this volume' };
+  else return { kind: 'no-entry', text: 'no index entry on this date' };
+}
 const totals = { entries: 0, attempted: 0, matched: 0, ambiguous: 0, conflicts: 0, unmatched: 0, created: 0, held: 0, non: 0, early: 0, without: 0 };
 for (const s of SAMPLE) {
   const es = entriesOf(s.key);
@@ -1598,6 +1668,12 @@ p();
     provisional: created.filter((c) => c.record.idStatus === 'provisional').length,
     epistulae: entries.filter((e) => cat(e)?.id === 'Epistulae').length,
     withoutEntry: totals.without,
+    ...(() => {
+      const formal = SAMPLE.flatMap((s) => docsWithoutEntry(s.key).filter((d) => FORMAL.has(d.genre ?? '')).map((d) => noEntryReading(d, s.key).kind));
+      const byKind = new Map<NoEntryKind, number>();
+      for (const k of formal) byKind.set(k, (byKind.get(k) ?? 0) + 1);
+      return { formalWithoutEntry: formal.length, formalReadings: byKind };
+    })(),
     createdPageRead: created.filter((c) => c.entry.pageSource === 'reading').map((c) => c.entry),
     createdAddresses: created.filter((c) => isAddressEntry(c.entry)).map((c) => ({ entry: c.entry, provisional: c.record.idStatus === 'provisional', title: c.record.title })),
     createdIn: (category, issuerId) => created.filter((c) => catId(c.entry) === category && (issuerId === undefined || c.record.issuerId === issuerId)).length,
@@ -1803,7 +1879,10 @@ p();
   p();
   p('A row of `ACTA_PAGE_CORRECTIONS` (curation.ts) replaces the page an index line prints -- the OCR\'s digit, or the index\'s own slip --');
   p('with the page the volume opens the act at, both read; the entry is matched, created and checked for a shared page at the act\'s page.');
-  const corrected = entries.filter((e) => e.pageSource === 'corrected');
+  p('The date is the one the entry is matched and created at, an `ACTA_INDEX_CORRECTIONS` row\'s where one re-dates the line.');
+  // The date the entry is matched and created at: an ACTA_INDEX_CORRECTIONS row's, where one re-dates it (PR #83's review:
+  // AAS 80 (1988) 1346, printed 25 February, the act's 25 March), as the allocution tables give it.
+  const corrected = correctedEntries(entries).filter((e) => e.pageSource === 'corrected');
   if (corrected.length === 0) p('None among the era\'s sources.');
   else {
     p();
@@ -1841,7 +1920,7 @@ p();
 p('| Reference | Pope | Date | Category | Entry | Outcome |');
 p('|---|---|---|---|---|---|');
 // The matcher and the creator carry the entry as the curated corrections re-date it
-// (match.ts, `correctedEntry`), a copy of the parser's: the outcome is looked up by what
+// (match.ts, `correctedEntries`), a copy of the parser's: the outcome is looked up by what
 // identifies the entry across the copy -- source, page and the index line.
 const sameEntry = (a: ActaEntry, b: ActaEntry): boolean => a.year === b.year && a.part === b.part && a.page === b.page && a.raw === b.raw;
 const outcome = (e: ActaEntry): string => {
@@ -1861,7 +1940,7 @@ function dataIdOf(d: DocumentRecord): string { return bornByKey.get(bornKey(d))?
 // (the nine letters of AAS 9-I (1917) 57-69 the OCR dates 1910 are 1916's, and stay listed
 // here as acts printed a year late), the index's otherwise.
 for (const s of SAMPLE) {
-  for (const e of entriesOf(s.key).map(correctedEntry).filter((e) => Number(e.date.slice(0, 4)) < s.year - 1)) {
+  for (const e of correctedEntries(entriesOf(s.key)).filter((e) => Number(e.date.slice(0, 4)) < s.year - 1)) {
     p(`| ${cite(e)} | ${e.pope} | ${e.date} | ${catId(e)} | ${label(e)} | ${outcome(e)} |`);
   }
 }
@@ -1964,6 +2043,8 @@ const HOLD_LABELS: Record<HoldReason, string> = {
   'series-not-created': 'A conciliar constitution the Acta Sanctae Sedis print: joined to the council\'s record, never created from the gazette',
   'incipit-suspect': 'An Acta Sanctae Sedis entry whose two-word incipit fails the sanity guard, or is held by name (ASS_INCIPIT_HOLDS): a reading of the store must settle the text',
   'date-suspect': 'An Acta Sanctae Sedis entry whose date falls outside the pontifical year its own dateline names: a reading of the store must settle it',
+  'itinera-rule': 'An *Itinera Apostolica* line whose own words name no act of one class (itineraClass): awaits a curated row',
+  'listed-twice': 'An *Itinera Apostolica* line an address category lists at its date and page: the act indexed twice, its entry there kept',
 };
 {
   const byReason = new Map<HoldReason, ActaHoldRow[]>();
@@ -2037,7 +2118,8 @@ p('|---|---|---|---|---|');
 {
   // The popes of the AAS: those an AAS source prints a part heading for. ACTA_POPES also
   // names the ASS's Pius IX and Leo XIII (phase 2c-i), who have no AAS-only record.
-  const aasIssuers = new Set(allEntries.map((e) => POPE_ISSUERS[e.pope]));
+  // The creator runs over every source, the ASS's too (as the harvest does): the AAS entries name these popes.
+  const aasIssuers = new Set(allEntries.filter((e) => e.series !== 'ASS').map((e) => POPE_ISSUERS[e.pope]));
   const issuers = [...new Set([...ACTA_POPES.map((x) => x.issuerId)])].filter((id) => aasIssuers.has(id));
   let tb = 0, ta = 0, ts = 0;
   for (const issuer of issuers) {
@@ -2069,9 +2151,6 @@ p('formal genres are listed. A December act belongs to the next volume; an act w
 p('a class the index files under a category the join does not attempt is counted in §3 and §13; one the index files under a');
 p('create-only category (homilies, sermons, allocutions) the join matches by a curated row alone, and the creator\'s guards decide (§8, §9).');
 p();
-const FORMAL = new Set(['encyclical', 'apostolic-exhortation', 'papal-bull', 'apostolic-letter']);
-const entriesByDate = new Map<string, ActaEntry[]>();
-for (const e of entries) entriesByDate.set(e.date, [...(entriesByDate.get(e.date) ?? []), e]);
 for (const s of SAMPLE) {
   const ds = docsWithoutEntry(s.key);
   const byGenre = new Map<string, number>();
@@ -2084,17 +2163,7 @@ for (const s of SAMPLE) {
   for (const d of ds.filter((d) => FORMAL.has(d.genre ?? '')).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1)) {
     const same = entriesByDate.get(d.date) ?? [];
     const sameTxt = same.length ? same.map((e) => `${catId(e)} (${cite(e)}: ${label(e)})`).join('; ') : '—';
-    const monthOnly = entries.filter((e) => isMonthOnly(e) && d.date.startsWith(e.date) && e.pope !== undefined && POPE_ISSUERS[e.pope] === d.issuerId);
-    let reading: string;
-    if (d.date.slice(5, 7) === '12') reading = 'December: the next volume';
-    else if (same.some((e) => result.ambiguous.some((a) => a.entry === e && a.candidates.some((c) => c.id === d.id)))) reading = 'ambiguous (§5)';
-    else if (same.some((e) => result.conflicts.some((c) => c.documentId === d.id))) reading = 'claimed twice (§5)';
-    else if (same.some((e) => !isAttempted(e))) reading = `the index files the act of this date under ${same.filter((e) => !isAttempted(e)).map(catId).join(', ')}, not harvested`;
-    else if (same.some(isCreateOnly)) reading = `the index files the act of this date under ${[...new Set(same.filter(isCreateOnly).map(catId))].join(', ')}, a create-only category the class rule never joins (§8, §9)`;
-    else if (same.length) reading = 'class mismatch or another act of the date (§6)';
-    else if (monthOnly.length) reading = `a month-only entry of ${monthOnly[0]!.date} may be it (${monthOnly.map((e) => `${cite(e)}: ${label(e)}`).join('; ')})`;
-    else if ((parsedAll.get(s.key)?.defects ?? []).some((x) => x.message.includes('without a page number'))) reading = 'no dated entry: possibly among the entries without a page (§3), or not in this volume';
-    else reading = 'no index entry on this date';
+    const reading = noEntryReading(d, s.key).text;
     p(`| \`${d.id}\` | ${d.date} | ${cls({ genre: d.genre, characteristics: d.characteristics ?? [] })} | ${md(sameTxt)} | ${md(reading)} |`);
   }
   p();

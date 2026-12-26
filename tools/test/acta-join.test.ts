@@ -60,24 +60,30 @@ describe('loadActaIndexes with the sidecars (spec §10.3)', () => {
   });
   it('applies every curated index split: the merged entry ends at the cut, and the second entry stands with the row\'s incipit, date and page', () => {
     const { parsed } = loadActaIndexes();
-    expect(Object.keys(ACTA_INDEX_SPLITS).length).toBe(2);
-    for (const [key, row] of Object.entries(ACTA_INDEX_SPLITS)) {
+    expect(Object.keys(ACTA_INDEX_SPLITS).length).toBe(20);
+    const rows = Object.entries(ACTA_INDEX_SPLITS);
+    for (const [key, row] of rows) {
       const [source] = key.split('|');
       expect(actaSource(source!), key).toBeDefined();
       const entries = parsed.get(source!)!.entries;
       // The merged entry's key names its uncut description: the cut entry is the one before the split-off entry.
-      const second = entries.find((e) => e.pageSource === 'split' && e.incipit === row.entry.incipit && e.date === row.entry.date);
+      const second = entries.find((e) => e.pageSource === 'split' && e.incipit === row.entry.incipit && e.date === row.entry.date && e.page === row.entry.page);
       expect(second, key).toBeDefined();
       const first = entries[entries.indexOf(second!) - 1]!;
+      // A second entry a later row cuts again (a line of three or more acts) keeps the text before that row's cut.
+      const later = rows.find(([k]) => k === `${source}|${pagelessKey({ ...second!, description: row.entry.description })}`);
+      const own = later ? row.entry.description.slice(0, row.entry.description.indexOf(later[1].at)).trim() : row.entry.description;
       expect(`${source}|${pagelessKey({ ...first, description: `${first.description} ${row.at}${row.entry.description}` })}`, key).toBe(key);
       expect(first.description.includes(row.at.trim()), key).toBe(false);
-      expect([second!.incipit, second!.date, second!.page, second!.description], key).toEqual([row.entry.incipit, row.entry.date, row.entry.page, row.entry.description]);
+      expect([second!.incipit, second!.date, second!.page, second!.description], key).toEqual([row.entry.incipit, row.entry.date, row.entry.page, own]);
       expect(second!.category, key).toBe(row.entry.category ?? first.category);
+      // The first entry's own page, where the merged entry took the second's: the number the cut opens with.
+      if (row.firstPage !== undefined) expect([first.page, row.at.startsWith(`${row.firstPage} `)], key).toEqual([row.firstPage, true]);
     }
   });
   it('applies every curated page correction: the entry carries the volume\'s page, the printed one beside it, and no other entry of the source cites the corrected page', () => {
     const { parsed } = loadActaIndexes();
-    expect(Object.keys(ACTA_PAGE_CORRECTIONS).length).toBe(8);
+    expect(Object.keys(ACTA_PAGE_CORRECTIONS).length).toBe(29);
     for (const [key, row] of Object.entries(ACTA_PAGE_CORRECTIONS)) {
       const [source] = key.split('|');
       expect(actaSource(source!), key).toBeDefined();

@@ -35,7 +35,7 @@ import {
   ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
   curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow,
 } from './curation.js';
-import { assIncipit } from './ass-incipit.js';
+import { assIncipit, openingLanguage } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
 import { collisionKey } from '../harvest/collisions.js';
 import type { AssEntry } from './ass.js';
@@ -44,10 +44,11 @@ import {
   POPE_ISSUERS, incipitAgrees, incipitSlug, isMonthOnly, shiftDate, titleHasToponym, type ActaCandidate, type ActaMatchResult,
 } from './match.js';
 import { ACTA_POPES } from './popes.js';
+import { pagelessKey } from './recover.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
 import { indexPins, loadActaPins, pinKey, type ActaPin } from './pins.js';
-import { ADDRESS_CATEGORIES, addressIncipit, addressRuled } from './address.js';
+import { ADDRESS_CATEGORIES, addressIncipit, addressRuled, ITINERA, ITINERA_UNREAD, itineraClass } from './address.js';
 
 import { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
@@ -148,7 +149,7 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
     note: `created from the Acta, provisional by default (owner 2026-12-26, ruling 1): the speeches shelf is not harvested beyond Leo XIII, and the join matches only by curated row; measured in ${ADDRESSES_REPORT}`,
   },
   // The two sibling headings the owner ruled in (spec §5.7, ruling D): created as the address
-  // categories are. *Itinera Apostolica* is a follow-up, each of its entries to be ruled first.
+  // categories are. *Itinera Apostolica* follows, by the owner's ruling 4 of 2026-12-26 (below).
   'Concilium Vaticanum II (ritus)': {
     shelves: ['speeches'],
     note: `the addresses of the Council's opening and closing rites, created as discourse-address (owner 2026-12-26, ruling D), provisional by default; measured in ${ADDRESSES_REPORT}`,
@@ -156,6 +157,13 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
   'Sollemnes canonizationes': {
     shelves: ['homilies'],
     note: `the canonisation homilies, created as homily at the page the index cites (owner 2026-12-26, ruling D), provisional by default; measured in ${ADDRESSES_REPORT}`,
+  },
+  // The journeys (the Acta's deferred addresses spec, ruling 4): one heading for two classes, each
+  // line's class read from its words (address.ts, itineraClass); a line that names no act, or both
+  // kinds, and a line the address categories list at its date and page, are held.
+  'Itinera Apostolica': {
+    shelves: ['homilies', 'speeches'],
+    note: `the homilies and addresses of the journeys, created where the line names the act (owner 2026-12-26, ruling 4 of the deferred addresses), provisional by default; measured in ${ADDRESSES_REPORT}`,
   },
 };
 
@@ -243,7 +251,11 @@ export type HoldReason =
   /** An ASS entry whose two-word incipit fails the sanity guard (assIncipitSuspect), or an ASS_INCIPIT_HOLDS row: a reading must settle the text first. */
   | 'incipit-suspect'
   /** An ASS entry whose date falls outside the pontifical year its own dateline names (pontificalYear). */
-  | 'date-suspect';
+  | 'date-suspect'
+  /** An *Itinera Apostolica* line whose own words name no act of one class (address.ts, itineraClass; ruling 4 of the deferred addresses). */
+  | 'itinera-rule'
+  /** An *Itinera Apostolica* line that an entry of the address categories lists at its date and page: one act indexed twice, its entry there kept. */
+  | 'listed-twice';
 
 export interface ActaHoldRow {
   entry: ActaEntry;
@@ -511,7 +523,15 @@ export function assIncipitSuspect(incipit: string, opening: string): string | nu
   if (words.some((w) => /\p{N}/u.test(w))) return 'a digit in the incipit';
   // The Latin prepositions *a* and *e* are words of the registry's incipits (`mag:pius-x/quas-e-1903`,
   // `mag:pius-x/opus-a-catechismis-1903`); any other lone letter is a split word or a mark (`S`, `u`, `i`, `H`).
-  if (words.some((w) => [...w].length < 2 && w !== 'a' && w !== 'e')) return 'a one-letter word other than the prepositions a and e';
+  // In an Italian opening two more one-letter words are words, as incipitDamaged admits them in the AAS: the article *I*
+  // opening it before a lower-case word (`I sentimenti, che Voi, Venerabile Fratello, mi avete`, ASS 39 (1906) 28; PR #83's
+  // review) and the verb *è* (`Mi è ben grata la vostra presenza`, ASS 37 (1904) 359). Measured over the 573 computed ASS
+  // incipits: they admit those two entries, and `I luttuosi` (ASS 33 p. 3), which the join matches to its shelf record;
+  // a footnote mark (`(i) Per relatam`) or a split capital in a Latin opening stays held.
+  const italian = (): boolean => openingLanguage(opening.split(/\s+/).map((x) => x.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''))) === 'it';
+  const italianWord = (w: string, i: number): boolean =>
+    ((i === 0 && w === 'I' && /^\p{Ll}{2,}$/u.test(words[1] ?? '')) || w === 'è' || w === 'È') && italian();
+  if (words.some((w, i) => [...w].length < 2 && w !== 'a' && w !== 'e' && !italianWord(w, i))) return 'a one-letter word other than the prepositions a, e and, in an Italian opening, the article I and the verb è';
   if (!/^\p{L}/u.test(words[0]!)) return 'the first word does not begin with a letter';
   if (!words.every((w) => /^\p{L}+(?:['’-]\p{L}+)*$/u.test(w))) return 'a character other than a letter inside a word';
   if (words.some((w) => HEADER_WORDS.has(w.toUpperCase()))) return 'a header or signature word (PP, PAPA, CARD, CARDINALIS)';
@@ -618,6 +638,9 @@ export const titleContainsIncipit = (title: string, incipit: string): boolean =>
  * letter of another year (1914, 1921), and a brief entry of the ASS none of the shelf's
  * letters. No other characteristic divides a genre for the guards.
  */
+/** An entry's page as the invariant reads it (`AAS:63:115`). */
+const pageKey = (e: ActaEntry) => `${e.series}:${e.volume}${e.part ? `-${e.part}` : ''}:${e.page}`;
+
 const ofGenre = (d: DocumentRecord, cls: GenreClass): boolean =>
   d.genre === cls.genre
   && (d.characteristics ?? []).includes('in-forma-brevis') === (cls.requires === 'in-forma-brevis');
@@ -815,6 +838,18 @@ export function createFromActa(
     return row;
   };
 
+  // The entries of the address categories other than the journeys, by page and date (ruling 4): a
+  // journeys line at one of them is the same act listed twice. Every entry the join passes on, of
+  // whatever outcome.
+  const listedUnder = new Map<string, { entry: ActaEntry; category: string }[]>();
+  for (const e of [...result.matches.map((m) => m.entry), ...result.unmatched.map((u) => u.entry), ...result.ambiguous.map((a) => a.entry),
+    ...result.conflicts.flatMap((c) => c.entries), ...result.reprints, ...result.unknownPope]) {
+    const id = categoryForHeading(e.category)?.id;
+    if (e.series === 'ASS' || id === undefined || id === ITINERA || !ADDRESS_CATEGORIES.has(id)) continue;
+    const k = `${pageKey(e)}|${e.date}`;
+    listedUnder.set(k, [...(listedUnder.get(k) ?? []), { entry: e, category: id }]);
+  }
+
   // §2.3: what the join could not evidence stays with the join's report.
   for (const a of result.ambiguous) {
     hold(a.entry, 'ambiguous', `${a.candidates.length} shelf candidates of the class on the date; neither the incipit nor the toponym separates them`, a.candidates);
@@ -853,7 +888,9 @@ export function createFromActa(
     // An entry created as another class than its heading's (ACTA_CREATE_AS: Pius XII's Lenten
     // addresses under *Hortationes*, owner 2026-12-26); the heading's other entries stay held.
     const createAs = ass ? undefined : ACTA_CREATE_AS[key];
-    const headingClass = classOf(category);
+    // A journeys line's class is its own words' (itineraClass), the heading naming two.
+    const journey = !ass && category.id === ITINERA ? itineraClass(entry) : undefined;
+    const headingClass = journey !== undefined ? ('genre' in journey ? { genre: journey.genre } : null) : classOf(category);
     const cls: GenreClass | null = createAs !== undefined ? { genre: createAs.genre }
       : headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
         ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
@@ -861,6 +898,21 @@ export function createFromActa(
     if (options.withoutAddresses && (ADDRESS_CATEGORIES.has(category.id) || createAs !== undefined)) {
       hold(entry, 'not-created-category', `${ADDRESSES_OFF_NOTE}: ${category.id} was not created from the Acta`, u.sameDate);
       continue;
+    }
+    // An ACTA_CREATE_AS journeys line skips the journeys' checks, listed-twice among them: its row
+    // decides it (acta-create.test.ts, 'does not hold an ACTA_CREATE_AS journeys line as listed-twice').
+    if (journey !== undefined && createAs === undefined) {
+      // The same act listed under the journeys and under an address category, at one date and page
+      // (ruling 4): the address category's entry is the act's, whatever becomes of it.
+      const twice = listedUnder.get(`${pageKey(entry)}|${entry.date}`);
+      if (twice !== undefined) {
+        hold(entry, 'listed-twice', `the index lists the act under ${twice.map((t) => `*${t.category}* (${citeRef(t.entry)}, ${t.entry.date})`).join(' and ')} too, at the same date and page; that entry is the act's`);
+        continue;
+      }
+      if ('unread' in journey) {
+        hold(entry, 'itinera-rule', `the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): ${ITINERA_UNREAD[journey.unread]} (${journey.unread})`, u.sameDate);
+        continue;
+      }
     }
     if (options.legacyGate && LEGACY_NOT_CREATED.has(category.id)) {
       hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: ${category.id} was not created from the Acta`, u.sameDate).legacyGate = true;
@@ -912,9 +964,12 @@ export function createFromActa(
     // `dateNote`): the matcher may find the shelf record on that date, but nothing is
     // minted from a reading -- unless a curated row confirms it against the act's own
     // dating formula (ACTA_INDEX_CORRECTIONS, whose `date` then equals the reading), on
-    // this entry or on the entry whose line carried the token, which the dittos inherit.
+    // this entry or on the entry whose line carried the token, which the dittos inherit --
+    // or, for a year the index does not print, on any entry of its chain by a row marked
+    // `chain` (match.ts correctedEntries, which records the row in `dateConfirmedBy`).
     const confirmed = ACTA_INDEX_CORRECTIONS[key]?.date === entry.date
-      || (entry.dateNoteRef !== undefined && ACTA_INDEX_CORRECTIONS[entry.dateNoteRef]?.date.slice(0, 4) === entry.date.slice(0, 4));
+      || (entry.dateNoteRef !== undefined && ACTA_INDEX_CORRECTIONS[entry.dateNoteRef]?.date.slice(0, 4) === entry.date.slice(0, 4))
+      || entry.dateConfirmedBy !== undefined;
     if (entry.dateNote !== undefined && !confirmed) {
       hold(entry, 'unresolvable-date', `${entry.dateNote}; the date is the parser's reading, not the index's print`, u.sameDate);
       continue;
@@ -971,7 +1026,9 @@ export function createFromActa(
     // §5 -- the owner's holds.
     // A curated entry is the ruling that adds it: a hold at its key holds the parsed line
     // beside it (ACTA_HOLDS '1920:585', the consistory; the allocution is curated there).
-    const curated = entry.pageSource === 'curated' ? undefined : ACTA_HOLDS[key];
+    // A row naming one entry (`entry`, the act listed twice on one page) holds that entry alone.
+    const holdRow = entry.pageSource === 'curated' ? undefined : ACTA_HOLDS[key];
+    const curated = holdRow !== undefined && (holdRow.entry === undefined || holdRow.entry === pagelessKey(entry)) ? holdRow : undefined;
     if (curated !== undefined) {
       hold(entry, 'curated', curated.reason);
       continue;
@@ -1092,7 +1149,6 @@ export function createFromActa(
   // misread onto another act's page (AAS 42 (1950) 37 for 373 and 375, AAS 43 (1951)
   // 660 for 666, AAS 45 (1953) 782 for one act indexed twice). Held, for the report,
   // until a curated row says which it is.
-  const pageKey = (e: ActaEntry) => `${e.series}:${e.volume}${e.part ? `-${e.part}` : ''}:${e.page}`;
   const citedByMatch = new Set(result.matches.map((m) => pageKey(m.entry)));
   const citedByCreated = new Map<string, ActaCreated[]>();
   for (const c of created) citedByCreated.set(pageKey(c.entry), [...(citedByCreated.get(pageKey(c.entry)) ?? []), c]);

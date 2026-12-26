@@ -113,6 +113,28 @@
     }
   },
   {
+    "id": "mag:pius-x/vi-sono-1903",
+    "title": "A Pio PP. X habita ad Pontificium Seminarium Gallicum de Urbe. (1)",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-09-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Vi sono",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 268
+    }
+  },
+  {
     "id": "mag:pius-x/e-supremi-1903",
     "title": "E Supremi",
     "idStatus": "minted",
@@ -214,6 +236,28 @@
       "motu-proprio"
     ],
     "sourceGenreLabel": "motu_proprio"
+  },
+  {
+    "id": "mag:pius-x/volentieri-benedico-1903",
+    "title": "Pii PP. X ad Societatem S. Hieronymi pro Sanctorum Evangeliorum diffusione. (1)",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1903-11-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-36-1903-4-ocr.pdf",
+      "shelf": "ass/1903",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Volentieri benedico",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 36,
+      "year": 1903,
+      "page": 273
+    }
   },
   {
     "id": "mag:pius-x/societatem-caecilianam-1903",
@@ -1867,6 +1911,72 @@
     }
   },
   {
+    "id": "mag:pius-x/si-nous-1904",
+    "title": "Quam Pius PP. X habuit ad Commissionem peregrinorum Parisiensium de amore Dei erga Galliam (2).",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-09-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Si Nous",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 231
+    }
+  },
+  {
+    "id": "mag:pius-x/reconforte-par-les-nobles-1904",
+    "title": "Quam Pius PP. X habuit ad catholicam Associationem Iuventutis Gallicae de pietate, scientia et actione (i).",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-09-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Réconforté par les nobles",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 296
+    }
+  },
+  {
+    "id": "mag:pius-x/mi-e-1904",
+    "title": "Qua Pius PP. X commendat studium Associationis Iuriscon­ sultorum Galliae in iuribus Dei, Ecclesiae et Christifidelium defendendis (i).",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-10-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Mi è",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 359
+    }
+  },
+  {
     "id": "mag:pius-x/e-peractis-1904",
     "title": "E peractis",
     "idStatus": "minted",
@@ -2826,6 +2936,28 @@
     }
   },
   {
+    "id": "mag:pius-x/maximae-sint-1905",
+    "title": "Quam Pius PP. X habuit ad iuvenes catholicos Poloniae (i).",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1905-04-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Maximae sint",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 768
+    }
+  },
+  {
     "id": "mag:pius-x/sollicito-vehementer-1905",
     "title": "Sollicito vehementer",
     "idStatus": "minted",
@@ -2975,6 +3107,28 @@
     },
     "incipit": "Almae Urbis Nostrae",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:pius-x/dopo-avere-1905",
+    "title": "Quam Pius PP. X occasione XVI Conventus Internationalis Eucharistici habuit circa salutares Eucharistiae effectus (i).",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1905-06-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Dopo avere",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 677
+    }
   },
   {
     "id": "mag:pius-x/quibus-nos-1905",
@@ -3610,6 +3764,28 @@
       "volume": 39,
       "year": 1906,
       "page": 75
+    }
+  },
+  {
+    "id": "mag:pius-x/gravissimum-apostolici-1906",
+    "title": "SS. D. N. Pii div. prov. PP. X habita in Consistorio die XXI Februarii anno MDCCCCVI, in qua solemniter da­ mnatur lex separationis inter Ecclesiam et Statum in Gal­ lus sancita.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1906-02-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-39-1906-ocr.pdf",
+      "shelf": "ass/1906",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Gravissimum apostolici",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 39,
+      "year": 1906,
+      "page": 30
     }
   },
   {
@@ -4642,6 +4818,28 @@
     }
   },
   {
+    "id": "mag:pius-x/accogliamo-colla-1907",
+    "title": "Quam Pius PP. X habuit ad noviter creatos Cardinales die 17 Aprilis 1907, contra neo-reformismum religiosum.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1907-04-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-40-1907-ocr.pdf",
+      "shelf": "ass/1907",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Accogliamo colla",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 40,
+      "year": 1907,
+      "page": 266
+    }
+  },
+  {
     "id": "mag:pius-x/quam-multa-1907",
     "title": "Quam multa",
     "idStatus": "minted",
@@ -5121,6 +5319,28 @@
     },
     "incipit": "Delatum sodalibus",
     "sourceGenreLabel": "letters"
+  },
+  {
+    "id": "mag:pius-x/relicturus-ecclesiam-1907",
+    "title": "Quam Pius X habuit in Consistorio secreto diei 16 Dec. 1907, de mandaci ac insolenti modernistarum superbia.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1907-12-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Relicturus Ecclesiam",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 21
+    }
   },
   {
     "id": "mag:pius-x/progredientem-aetatis-1908",
@@ -5646,6 +5866,28 @@
       "volume": 41,
       "year": 1908,
       "page": 555
+    }
+  },
+  {
+    "id": "mag:pius-x/l-emozione-che-1908",
+    "title": "A Pio X die 7 Sept. 1908 habita ad peregrinos Galliae.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1908-09-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-41-1908-ocr.pdf",
+      "shelf": "ass/1908",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "L'emozione che",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 41,
+      "year": 1908,
+      "page": 622
     }
   },
   {
@@ -11181,6 +11423,28 @@
       "volume": 5,
       "year": 1913,
       "page": 117
+    }
+  },
+  {
+    "id": "mag:pius-x/la-vostra-presenza-1913",
+    "title": "La vostra presenza. Ad christifideles, qui occasione solemnium saecularium pacis per Constantinianum edictum Ecclesiae partae, almam Urbem peregrini petierunt",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1913-02-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-05-1913-ocr.pdf",
+      "shelf": "aas/1913",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "La vostra presenza",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 5,
+      "year": 1913,
+      "page": 147
     }
   },
   {

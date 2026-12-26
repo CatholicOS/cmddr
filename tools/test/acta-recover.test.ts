@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { applyIndexSplits, applyPageCorrections, pagelessKey, parseIndexGeneralis, latinDate, formulaNear, findIncipit, recoverPages, applyPageRows } from '../src/acta/recover.js';
 import { parseActaIndex, type ActaEntry, type ActaParseResult, type PagelessEntry } from '../src/acta/index.js';
+import { ACTA_SOURCES } from '../src/acta/join.js';
+import { readFileSync } from 'node:fs';
 
 describe('pagelessKey', () => {
   it('keys a pageless entry by date, category, incipit and the head of its description', () => {
@@ -476,6 +478,23 @@ describe('applyIndexSplits', () => {
     expect(() => applyIndexSplits(r, [row(key(r), { at: 'maggio. - ' })], 'ACTA_INDEX_SPLITS')).toThrow(/stale index split/);
     const r2 = parse();
     expect(() => applyIndexSplits(r2, [row(key(r2), { description: 'Ad alium' })], 'ACTA_INDEX_SPLITS')).toThrow(/stale index split/);
+  });
+  it('gives the first entry its own page where the merged entry took the second\'s, and opens a second entry the index names by its description alone', () => {
+    // AAS 80 (1988), aas-80-1988.txt ll. 449-451: the date column of 3 March OCR'd `4 Mart. 3` after the page 1226.
+    const src = ACTA_SOURCES.find((x) => x.key === '1988')!;
+    const fresh = () => parseActaIndex(readFileSync(src.file, 'utf8'), { year: src.year, volume: src.volume, ...src.parse });
+    const r = fresh();
+    const merged = r.entries.find((e) => e.description.startsWith('Ad quosdam Angliae episcopos 1226'))!;
+    expect(merged.page).toBe(1296);
+    const split = { key: pagelessKey(merged), at: '1226 4 Mart. 3 ', firstPage: 1226,
+      entry: { incipit: null, description: merged.description.slice(merged.description.indexOf('Ad eos')), date: '1988-03-03', page: 1296 } };
+    expect(applyIndexSplits(r, [split], 'test')).toBe(1);
+    const i = r.entries.indexOf(merged);
+    expect([merged.description, merged.date, merged.page, merged.pageSource]).toEqual(['Ad quosdam Angliae episcopos', '1988-02-29', 1226, undefined]);
+    expect(r.entries[i + 1]).toMatchObject({ incipit: null, date: '1988-03-03', page: 1296, pageSource: 'split', raw: expect.stringMatching(/^ *4 Mart\. 3 Ad eos/) });
+    expect(merged.raw).not.toContain('Ad eos');
+    // An `at` that does not open with the first entry's page is a stale row.
+    expect(() => applyIndexSplits(fresh(), [{ ...split, firstPage: 1225 }], 'ACTA_INDEX_SPLITS')).toThrow(/does not open with the first entry's page 1225/);
   });
 });
 

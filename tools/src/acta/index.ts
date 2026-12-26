@@ -126,7 +126,7 @@
  * the pope parts that end in a page number, with the lines consumed without an entry
  * counted; `parseRate` computes it from the `stats` the result carries.
  */
-import { categoryForHeading, normaliseHeading } from './categories.js';
+import { categoryForHeading, normaliseHeading, PRINTED_HEADING_LINES } from './categories.js';
 import { labelForBracket, popeForGenitive } from './popes.js';
 
 export interface ActaEntry {
@@ -162,6 +162,17 @@ export interface ActaEntry {
   dateNote?: string;
   /** For a note inherited by ditto: the curation key (`year:page`) of the entry whose line carried the misread token, so one curated confirmation of that entry confirms the chain. */
   dateNoteRef?: string;
+  /**
+   * Set by the join, never by the parser (match.ts correctedEntries): the key of the ACTA_INDEX_CORRECTIONS
+   * row, marked `chain`, whose year confirmed this entry's unprinted year through its ditto chain.
+   */
+  dateConfirmedBy?: string;
+  /**
+   * The journey's dated line with no words (see the parser's `wordless`) whose year and month
+   * this entry inherits by ditto, whitespace run together: the entry's date is read through a
+   * line that opens no entry of its own, and the reports list it (the deferred addresses, Task 4b).
+   */
+  dateFromWordless?: string;
   /** The incipit, guillemets and trailing punctuation stripped; null when the entry prints none. */
   incipit: string | null;
   /**
@@ -279,6 +290,12 @@ export interface ActaParseOptions {
   bareIncipits?: boolean;
   /** The least length of a full line whose page follows one space, for an index PDF: 55 (the default), or 40 for the narrow column of 2010-2011. */
   fullLine?: 40 | 55;
+  /**
+   * The heading lines read as printed (categories.ts PRINTED_HEADING_LINES by default). For
+   * comparison only: tools/acta-addresses-report.ts passes an empty set to measure the entries
+   * the printed lines move (`XÍII - ALLOCUTIONES`, AAS 63 (1971)). Never passed by the harvest.
+   */
+  printedHeadingLines?: ReadonlySet<string>;
 }
 
 const MONTHS: Record<string, number> = {
@@ -891,7 +908,7 @@ export function splitEntryText(text: string, opts: { bareIncipits?: boolean; con
  * OCR misread beyond the table (`» Ott. 3` is listed; an unlisted word is not): the
  * entries after it that inherit the month are unreadable too, until a printed month.
  */
-interface DateState {
+export interface DateState {
   day: number | null;
   month: number | null;
   /**
@@ -906,10 +923,12 @@ interface DateState {
   note?: string;
   /** The curation key (`year:page`) of the entry whose line carried the misread token, set when that entry closes; the dittos inherit it. */
   noteRef?: string;
+  /** A journey's dated line with no words that set this state: inherited by the dittos after it while the year or month is inherited. */
+  wordless?: string;
 }
 
 /** A date line read: the resolved date (day null for a month-only entry), and the text after the date tokens. */
-interface DateLine {
+export interface DateLine {
   date: DateState | null;
   /** Why the date did not resolve: a ditto with nothing to inherit, a day out of range. */
   unreadable?: string;
@@ -924,12 +943,15 @@ interface DateLine {
 
 type DateToken = { kind: 'ditto' } | { kind: 'year'; n: number | null } | { kind: 'month'; n: number | null } | { kind: 'day'; n: number | null };
 
+/** A dated line of nothing but its date tokens and a page (see the main loop's `wordless`). */
+const WORDLESS_DATED_RE = /^\s*(?:\d{4}|»)\s+(?:[A-Z][a-z]{2,5}\.?|»)\s+(?:\d{1,2}|»)\s+\d{1,4}\s*$/;
+
 /**
  * Read the date tokens at the head of a line, tolerant of the layout mode's spacing and
  * of stray punctuation between them; null when the line opens no entry. `volumeYear`
- * bounds the OCR-year repair below.
+ * bounds the OCR-year repair below. Exported for the tests of its paths (the wordless mark).
  */
-function readDateLine(line: string, prev: DateState | null, columnar: boolean, volumeYear?: number): DateLine | null {
+export function readDateLine(line: string, prev: DateState | null, columnar: boolean, volumeYear?: number): DateLine | null {
   const tokens = line.trim().split(/\s+/);
   // OCR punctuation stuck to the first token (`.1978 Sept. 3`); an `i` or `l` for the
   // year's first digit (`i944 Maii 11`, `i 945 Apr. 15`, AAS 37, 1945), split or not.
@@ -1069,6 +1091,11 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
   let rest = line.replace(/^\s+/, '');
   for (let k = 0; k < i + joined; k++) rest = rest.replace(/^\S+\s*/, '');
   const text = rest;
+  // The provenance mark of a journey's wordless line (`wordless`): every date or state this function returns that keeps a
+  // field (year, month or day) inherited from `prev` carries `prev`'s mark, on every path, columnar or not, so that the
+  // entries the line dates, and the lines that inherit from them in turn, are never read as dated by their own tokens
+  // (CodeRabbit, PR #83, second to fourth reviews). A line that types every field it keeps inherits nothing.
+  const markIf = (inherits: boolean): Pick<DateState, 'wordless'> => (inherits && prev?.wordless ? { wordless: prev.wordless } : {});
 
   if (!columnar) {
     // The index PDFs: three positional tokens, day-first (`5 Dec. 2022`, `30 Sep. »`,
@@ -1079,7 +1106,7 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
     if (seq.length === 2 && at(0)!.kind === 'month' && (at(1)!.kind === 'year' || at(1)!.kind === 'ditto')) {
       const year = at(1)!.kind === 'year' ? (at(1) as { n: number | null }).n : prev?.year;
       if (year === undefined || year === null) return { date: null, unreadable: 'a ditto with nothing to inherit', text, tokens: seq.length };
-      return { date: { day: null, month: (at(0) as { n: number }).n, year }, text, tokens: seq.length };
+      return { date: { day: null, month: (at(0) as { n: number }).n, year, ...markIf(at(1)!.kind === 'ditto') }, text, tokens: seq.length };
     }
     if (seq.length !== 3) return null;
     const yearFirst = at(0)!.kind === 'year' || at(2)!.kind === 'day';
@@ -1094,7 +1121,7 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
     }
     if (day === null) return { date: null, unreadable: 'a ditto day after a month-only entry', text, tokens: seq.length };
     if (day < 1 || day > 31 || year < 1900) return { date: null, unreadable: 'out of range', text, tokens: seq.length };
-    return { date: { day, month, year }, text, tokens: seq.length };
+    return { date: { day, month, year, ...markIf(yTok.kind === 'ditto' || mTok.kind === 'ditto' || dTok.kind === 'ditto') }, text, tokens: seq.length };
   }
 
   // The columnar layout: typed tokens stand for themselves; a `»` stands for the next
@@ -1134,7 +1161,7 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
     // The month is the OCR's, here or on the entry this one inherits from: the year is
     // kept for the entries after, the entry itself is unreadable.
     return {
-      date: null, state: { year, month: null, day: null }, text, tokens: seq.length, ...(note ? { note } : {}),
+      date: null, state: { year, month: null, day: null, ...markIf(yHow !== 'typed') }, text, tokens: seq.length, ...(note ? { note } : {}),
       unreadable: mHow === 'typed' ? `unreadable month '${tokens[seq.findIndex((t) => t.kind === 'month')]}'` : 'inherits an unreadable month',
     };
   }
@@ -1145,13 +1172,16 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
     day = prev.day;
   } else day = mHow === 'blank' ? (prev?.day ?? null) : null;
   if (year !== null && (year < 1900 || (volumeYear !== undefined && year > volumeYear + 1))) return { date: null, unreadable: `year ${year} out of range`, text, tokens: seq.length };
+  // The fields inherited from `prev`: a year or month not typed (a blank day inherits only under a blank month), or a
+  // day a ditto stands for under a typed month. The month-only shapes below keep the inherited year and month, and carry the mark too.
+  const { wordless } = markIf(yHow !== 'typed' || mHow !== 'typed' || dHow === 'ditto');
   // An OCR-misread day (`» Mai. 80`, `» Nov. 38`; `2$>`): the month is read, the day is
   // not -- the entry is month-only and reported, and the ditto chain after it keeps the month.
   if (dHow === 'typed' && (typed.day as { n: number | null }).n === null) {
-    return { date: { day: null, month, year, ...(note ? { note } : {}) }, unreadable: `day '${tokens[seq.findIndex((t) => t.kind === 'day')]}' unreadable, read as month-only`, text, tokens: seq.length, ...(note ? { note } : {}) };
+    return { date: { day: null, month, year, ...(note ? { note } : {}), ...(wordless ? { wordless } : {}) }, unreadable: `day '${tokens[seq.findIndex((t) => t.kind === 'day')]}' unreadable, read as month-only`, text, tokens: seq.length, ...(note ? { note } : {}) };
   }
-  if (day !== null && (day < 1 || day > 31)) return { date: { day: null, month, year, ...(note ? { note } : {}) }, unreadable: `day ${day} out of range, read as month-only`, text, tokens: seq.length, ...(note ? { note } : {}) };
-  return { date: { day, month, year, ...(note ? { note } : {}), ...(noteRef ? { noteRef } : {}) }, text, tokens: seq.length, ...(note ? { note } : {}) };
+  if (day !== null && (day < 1 || day > 31)) return { date: { day: null, month, year, ...(note ? { note } : {}), ...(wordless ? { wordless } : {}) }, unreadable: `day ${day} out of range, read as month-only`, text, tokens: seq.length, ...(note ? { note } : {}) };
+  return { date: { day, month, year, ...(note ? { note } : {}), ...(noteRef ? { noteRef } : {}), ...(wordless ? { wordless } : {}) }, text, tokens: seq.length, ...(note ? { note } : {}) };
 }
 
 /** The bracketed date (and pope) of an earlier act before its incipit, in the index PDFs. */
@@ -1351,15 +1381,18 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
   // dot-only one (`I. LITTERAE ENCYCLICAE`, AAS 91 (1999) 5; `I. LITTERAE APOSTOLICAE MOTU
   // PROPRIO DATAE`, AAS 90 (1998) 457).
   let lastCategoryNumeral = 0;
+  // The heading lines read as printed (categories.ts `printedHeadingLines`).
+  const printedHeadings = opts.printedHeadingLines ?? PRINTED_HEADING_LINES;
   const numeralOf = (l: string): number | null => {
-    const m = l.match(/^\s*([IVXL]{1,5})\s*(?:[.-]?\s*[r•?]?\s*[–—-]|\.\s)/);
+    // A printed heading line's numeral is read without the OCR's accent (`XÍII`, categories.ts `printedHeadingLines`).
+    const m = (printedHeadings.has(l.trim()) ? l.normalize('NFD').replace(/\p{M}/gu, '') : l).match(/^\s*([IVXL]{1,5})\s*(?:[.-]?\s*[r•?]?\s*[–—-]|\.\s)/);
     return m ? romanToInt(m[1]!) : null;
   };
   let headingLines: string[] = [];     // the raw lines of the current category heading
   let headingOpen = false;             // the previous line was a category heading (continuations attach)
   let prev: DateState | null = null;
   // `date` carries a month-only value for an entry whose day is not printed.
-  let open: { lines: string[]; text: string; date: string; category: string; pope: string; note?: string; state?: DateState; blankDated?: boolean } | null = null;
+  let open: { lines: string[]; text: string; date: string; category: string; pope: string; note?: string; state?: DateState; blankDated?: boolean; wordless?: string } | null = null;
   const unseen = new Set<string>();
   const unmapped = new Set<string>();
 
@@ -1420,7 +1453,7 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
     // extraction (determinism check, task 2 brief step 5).
     const built: ActaEntry | PagelessEntry = {
       series: 'AAS', volume, year, ...(opts.part ? { part: opts.part } : {}), ...(page !== null ? { page, ...(alsoPages ? { alsoPages } : {}) } : {}),
-      pope: entryPope, category: o.category, date: entryDate, ...(o.note ? { dateNote: o.note } : {}), ...(o.state?.noteRef ? { dateNoteRef: o.state.noteRef } : {}),
+      pope: entryPope, category: o.category, date: entryDate, ...(o.note ? { dateNote: o.note } : {}), ...(o.state?.noteRef ? { dateNoteRef: o.state.noteRef } : {}), ...(o.wordless ? { dateFromWordless: o.wordless } : {}),
       ...splitEntryText(entryText, { bareIncipits, constitution: categoryForHeading(o.category)?.classes.some((c) => c.requires === 'apostolic-constitution') ?? false }),
       raw: o.lines.map((l) => l.replace(/\s+$/, '')).join('\n'),
     } as ActaEntry | PagelessEntry;
@@ -1434,7 +1467,8 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
     result.pageless.push(build(open, null) as PagelessEntry);
     open = null;
   };
-  const isHeading = (l: string) => (HEADING_RE.test(l) || (columnar && MIXED_CASE_HEADING_RE.test(l) && categoryForHeading(normaliseHeading(l)) !== null))
+  // A heading line a row lists as printed (categories.ts `printedHeadingLines`: `XÍII - ALLOCUTIONES`, AAS 63 (1971)) is one too.
+  const isHeading = (l: string) => (HEADING_RE.test(l) || printedHeadings.has(l.trim()) || (columnar && MIXED_CASE_HEADING_RE.test(l) && categoryForHeading(normaliseHeading(l)) !== null))
     && readDateLine(l, null, columnar, year) === null;
   const isDateLine = (l: string) => readDateLine(l, prev ?? { day: 1, month: 1, year: 1900 }, columnar, year) !== null;
   // A blank-dated entry of the columnar layout (see `atEntryColumn`): capitalised, at the
@@ -1539,9 +1573,15 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
     const inheritedDate = inherited();
     if (dated === null && columnar && (inheritedDate !== null || pending !== null) && isBlankDatedEntry(i)) {
       const from: DateState = pending ?? inheritedDate!;
+      // Inside the ditto chain of a year the index does not print (`year` null), the entry
+      // inherits the chain's note and reference as a ditto does, so that the chain runs on
+      // through it (AAS 55 (1963) 648, 746) and one curated row can confirm it whole
+      // (match.ts correctedEntries). A repaired year's chain is left as it was.
+      // A date the journey's wordless line set keeps its mark (`wordless`), as a ditto's does: the mark is the date's provenance.
+      const chain: Pick<DateState, 'note' | 'noteRef'> = from.year === null && from.note !== undefined ? { note: from.note, ...(from.noteRef ? { noteRef: from.noteRef } : {}) } : {};
       dated = from.month === null
         ? { date: null, state: from, unreadable: 'inherits an unreadable month', text: line.trimStart(), tokens: 0 }
-        : { date: { day: from.day, month: from.month, year: from.year }, text: line.trimStart(), tokens: 0 };
+        : { date: { day: from.day, month: from.month, year: from.year, ...chain, ...(from.wordless ? { wordless: from.wordless } : {}) }, text: line.trimStart(), tokens: 0, ...(chain.note ? { note: chain.note } : {}) };
       blankDated = true;
     }
     pending = null;
@@ -1644,13 +1684,28 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
         continue;
       }
       if (dated.unreadable) defect(category, `${dated.unreadable}: ${line.trim()}`);
-      if (dated.note) defect(category, `${dated.note}: ${line.trim()}`);
+      // A blank-dated entry prints no token of its own: the chain's note is the ditto's, not a defect of its line.
+      if (dated.note && !blankDated) defect(category, `${dated.note}: ${line.trim()}`);
       stats.dateLines++;
       prev = dated.date;
-      open = { lines: [line], text: dated.text, category, pope, date: isoOf(dated.date), ...(dated.note ? { note: dated.note, state: dated.date } : {}), ...(blankDated ? { blankDated } : {}) };
+      open = { lines: [line], text: dated.text, category, pope, date: isoOf(dated.date), ...(dated.note ? { note: dated.note, state: dated.date } : {}), ...(blankDated ? { blankDated } : {}), ...(dated.date.wordless ? { wordless: dated.date.wordless } : {}) };
     } else if (open === null) {
       stats.consumed++;
       defect(category, `line outside any entry: ${line.trim()}`);
+      // A dated line with no words but its page (the layout mode set the act's words
+      // elsewhere: `1984 Mai. 3 … 963`, the first line of John Paul II's Korean journey,
+      // AAS 76 (1984)) opens no entry, but its date still governs the dittos after it:
+      // unread, the chain's `» » 4` would inherit the September 1983 of the entries before
+      // the journey's heading (the deferred addresses, Task 4b). Read under the journeys
+      // alone: elsewhere such a line moves the dates of acts created before the homilies and
+      // addresses spec (the measurement of Task 4b's fix round), which a curated row settles.
+      const wordless: DateLine | null = categoryForHeading(category)?.id === 'Itinera Apostolica' && WORDLESS_DATED_RE.test(line) ? readDateLine(line.replace(/\d{1,4}\s*$/, 'X'), prev, columnar, year) : null;
+      // A line that only repeats the date in force (AAS 76 (1984) `» » » 971`, all dittos, after the
+      // entry of 4 May at 967) changes nothing, and marks no ditto after it: the dittos keep the mark
+      // of the line that set the date.
+      const repeats = wordless?.date != null && prev !== null && prev.year === wordless.date.year
+        && prev.month === wordless.date.month && prev.day === wordless.date.day;
+      if (wordless?.date && !repeats) prev = { ...wordless.date, wordless: line.replace(/\s+/g, ' ').trim() };
       continue;
     } else {
       // A continuation; a repeated date at a page top is dropped from the text.

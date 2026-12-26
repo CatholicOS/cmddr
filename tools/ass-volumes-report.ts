@@ -13,13 +13,13 @@
  * Usage: npx tsx tools/ass-volumes-report.ts > docs/superpowers/reports/2026-09-22-ass-volumes-sample.md
  */
 import { readFileSync, readdirSync } from 'node:fs';
-import { ACTA_SOURCES, applyCuratedReferences, citeRef, loadActaIndexes } from './src/acta/join.js';
+import { ACTA_SOURCES, applyActa, applyCuratedReferences, citeRef, loadActaIndexes } from './src/acta/join.js';
 import { matchActa, POPE_ISSUERS, type ActaCandidate, type ActaUnmatched } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import { createFromActa, isActaShelf } from './src/acta/create.js';
 import { assBorn, createdSection, heldSection, reclassifiedSection } from './src/acta/ass-born-report.js';
 import { categoryForHeading } from './src/acta/categories.js';
-import { ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_READINGS, ASS_PAGE_OFFSETS } from './src/acta/curation.js';
+import { ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from './src/acta/curation.js';
 import type { AssScan, AssEntry } from './src/acta/ass.js';
 import type { DocumentRecord } from './src/types.js';
 
@@ -312,9 +312,34 @@ p(`   quoted here, and the shelf has never carried it. ${umBrevis.length === 0 ?
 p(`   ${umClassHold.length === 0 ? 'none is' : `${umClassHold.length} ${umClassHold.length === 1 ? 'is' : 'are'}`} held by the class rule against an encyclical (finding 7), and ${umClaimedElsewhere.length} is the Latin printing whose one candidate the`);
 p(`   Italian printing already claimed (finding 8). ${creation.created.length === 0 ? `No documents were created for this range; each held entry is listed with its reason in §4:` : `The creator makes a document of each the guards let through, and holds the rest (§4):`}`);
 const bornN = assBorn(allDocs, (v) => SAMPLE_VOLUMES.includes(v)).length;
+/**
+ * The entries this sample run creates and the full run (every AAS and ASS volume, as the
+ * harvest runs it) holds: read from that run, never typed, with the reason and the
+ * references its hold rests on. Computed only when the two counts differ.
+ */
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const longDate = (iso: string): string => { const [y, m, d] = iso.split('-').map(Number) as [number, number, number]; return `${d} ${MONTH_NAMES[m - 1]} ${y}`; };
+const sampleOnlyHolds = (): string => {
+  const bornKeys = new Set(assBorn(allDocs, (v) => SAMPLE_VOLUMES.includes(v)).map((d) => overrideKey(d.acta!)));
+  const only = creation.created.filter((c) => !bornKeys.has(overrideKey(c.entry)));
+  const fresh = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+    .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[])
+    .filter((d) => !isActaShelf(d.source?.shelf));
+  const pinIndex = indexPins(loadActaPins());
+  const full = createFromActa(applyActa(fresh, { successor: pinSuccessor(pinIndex) }).result, fresh, undefined, undefined, pinIndex);
+  const heldBy = new Map(full.held.map((h) => [overrideKey(h.entry), h]));
+  return only.map((c) => {
+    const e = c.entry;
+    const h = heldBy.get(overrideKey(e));
+    const what = `ASS ${e.volume} p. ${e.page}, *${c.record.incipit ?? c.record.title}* of ${longDate(c.record.date)}`;
+    if (h === undefined) return `${what}, which the full run does not create`;
+    const against = h.candidates.map((k) => `\`${k.actaRef ?? k.id}\``);
+    return `${what}, held there as \`${h.reason}\`${against.length ? ` against ${against.join(', ')}` : ''}`;
+  }).join('; ');
+};
 p(creation.created.length === 0
   ? `   **No documents were created for this range**; each held entry is listed with its reason in §4.`
-  : `   **${bornN} documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2).${creation.created.length === bornN ? '' : ` This sample run alone creates ${creation.created.length}: the full run holds ${creation.created.length - bornN} of them (ASS 33 p. 404, *Oblatis Nobis* of 10 March 1900, which it also sees printed in ASS 32: an id-collision on both printings), so it is not among the ${bornN} listed.`}`);
+  : `   **${bornN} documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2).${creation.created.length === bornN ? '' : ` This sample run alone creates ${creation.created.length}: the full run holds ${creation.created.length - bornN === 1 ? 'one' : creation.created.length - bornN} of them (${sampleOnlyHolds()}), so ${creation.created.length - bornN === 1 ? 'it is' : 'they are'} not among the ${bornN} listed.`}`);
 p(`7. **The two acts the class rule held are both resolved, and neither needed a match override.**`);
 p(`   *Catholicae Ecclesiae* of 20 November 1890, on the slave trade in Africa, is headed \`LITTERAE circulares\` at ASS 23`);
 p(`   p. 257 and shelved as an encyclical (\`mag:leo-xiii/catholicae-ecclesiae-1890\`). The join refused it while *letter* and`);

@@ -5,9 +5,10 @@ import {
   assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED, LEGACY_GATE_NOTE,
   candidateKey, heldCandidate, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, addressIncipit, headClosingParentheses, fusedEntry,
 } from '../src/acta/create.js';
-import { matchActa, incipitSlug, POPE_ISSUERS } from '../src/acta/match.js';
+import { matchActa, incipitSlug, POPE_ISSUERS, correctedEntry } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
-import { ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ASS_BRIEF_FORM, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, ASS_READINGS, overrideKey } from '../src/acta/curation.js';
+import { itineraClass } from '../src/acta/address.js';
+import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ASS_BRIEF_FORM, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, ASS_READINGS, overrideKey } from '../src/acta/curation.js';
 import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
@@ -626,6 +627,16 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
     expect(r.held[0]!.note).toContain('AAS 115 (2023) 1671, 115 (2023) 1674');
   });
 
+  it('creates an entry of an unprinted year\'s chain that a chain row confirmed (dateConfirmedBy), and holds it otherwise', () => {
+    // match.ts correctedEntries sets `dateConfirmedBy` where a row marked `chain` gave the chain its year,
+    // whether or not the row sits at the entry the chain's `dateNoteRef` names (the deferred addresses, ruling 3).
+    const noted = entry({ page: 263, dateNote: 'the year column prints a ditto with nothing above it, or a token the OCR has broken: the year is not printed', dateNoteRef: '2023:9999' });
+    expect(reasons(run([noted], []))).toEqual([['unresolvable-date', []]]);
+    const r = run([{ ...noted, dateConfirmedBy: '2023:9998' }], []);
+    expect(r.held).toEqual([]);
+    expect(r.created).toHaveLength(1);
+  });
+
   it('holds an entry whose printed date is not a calendar date', () => {
     const r = run([entry({ date: '2023-02-30' })], []);
     expect(reasons(r)).toEqual([['unresolvable-date', []]]);
@@ -1155,6 +1166,16 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
       expect(assIncipitSuspect('Constanti H', 'Constanti H unga')).not.toBeNull();
       expect(assIncipitSuspect('A Noi', 'A Noi')).not.toBeNull();
     });
+    it('allows the Italian article I opening an Italian opening (ASS 39 (1906) 28, I sentimenti) and the verb è (ASS 37 (1904) 359), and no lone I elsewhere', () => {
+      expect(assIncipitSuspect('I sentimenti', 'I sentimenti, che Voi, Venerabile Fratello, mi avete')).toBeNull();
+      expect(assIncipitSuspect('I luttuosi', 'I luttuosi avvenimenti, che si succedono in Gina,')).toBeNull();
+      expect(assIncipitSuspect('Mi è', 'Mi è ben grata la vostra presenza, o')).toBeNull();
+      // a Latin opening, a split capital, a footnote mark
+      expect(assIncipitSuspect('I nter', 'I nter multiplices curas')).not.toBeNull();
+      expect(assIncipitSuspect('I Nostri', 'I Nostri della diocesi')).not.toBeNull();
+      expect(assIncipitSuspect('i Per relatam', '(i) Per relatam allocutionem Beatitudo Sua respondere dignata')).not.toBeNull();
+      expect(assIncipitSuspect('Fra I', 'Fra I molti e gravi uffici, ai quali')).not.toBeNull();
+    });
     it('passes a vernacular opening as a Latin one (mag:leo-xiii/il-divisamento-1893, mag:pius-x/le-moment-1908)', () => {
       expect(assIncipitSuspect('Il divisamento', 'Il divisamento di celebrare')).toBeNull();
       expect(assIncipitSuspect("Le moment", 'Le moment est venu')).toBeNull();
@@ -1176,8 +1197,8 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
   const create = (entries: ActaEntry[], docs: DocumentRecord[] = [], options = {}) =>
     createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, new Map(), options);
 
-  it('creates the three categories and the two sibling headings (owner 2026-12-26, ruling D), and no other new one', () => {
-    expect([...ADDRESS_CATEGORIES].sort()).toEqual(['Allocutiones', 'Concilium Vaticanum II (ritus)', 'Homiliae', 'Sermones', 'Sollemnes canonizationes']);
+  it('creates the three categories, the two sibling headings (owner 2026-12-26, ruling D) and the journeys (ruling 4 of the deferred addresses), and no other new one', () => {
+    expect([...ADDRESS_CATEGORIES].sort()).toEqual(['Allocutiones', 'Concilium Vaticanum II (ritus)', 'Homiliae', 'Itinera Apostolica', 'Sermones', 'Sollemnes canonizationes']);
     expect(CREATED_CATEGORIES['Homiliae']!.shelves).toEqual(['homilies']);
     expect(CREATED_CATEGORIES['Sermones']!.shelves).toEqual(['speeches']);
     expect(CREATED_CATEGORIES['Allocutiones']!.shelves).toEqual(['speeches']);
@@ -1597,7 +1618,8 @@ describe('Task 9b: the curated rows that release the held ASS acts', () => {
 
   it('pins the rows: 10 readings added, 24 datelines filled, 6 ASS_DISTINCT, 4 overrides, 1 reprint, 1 brief form', () => {
     for (const k of [...ADDED, ...DATED]) expect(ASS_READINGS[k], k).toBeDefined();
-    expect(Object.keys(ASS_READINGS)).toHaveLength(102);
+    // 102 then; the deferred addresses (ruling 3) add 39 more.
+    expect(Object.keys(ASS_READINGS)).toHaveLength(141);
     expect(Object.keys(ASS_DISTINCT).sort()).toEqual(['ASS:36:349', 'ASS:36:578', 'ASS:37:16', 'ASS:39:531', 'ASS:40:193', 'ASS:40:195']);
     for (const k of ['ASS:24:203', 'ASS:26:129', 'ASS:26:449', 'ASS:36:10']) expect(ACTA_MATCH_OVERRIDES[k], k).toBeDefined();
     expect(ACTA_REPRINTS['ASS:23:206']).toMatchObject({ kind: 'reissue', citationOf: 'ASS:23:193' });
@@ -1647,11 +1669,12 @@ describe('Task 9b: the curated rows that release the held ASS acts', () => {
 });
 
 describe('the created-category table', () => {
-  it('names only categories of categories.ts with exactly one class, and every harvested category is created or explained', () => {
+  it('names only categories of categories.ts with exactly one class, but the journeys, and every harvested category is created or explained', () => {
     for (const id of Object.keys(CREATED_CATEGORIES)) {
       const c = ACTA_CATEGORIES.find((x) => x.id === id);
       expect(c, id).toBeDefined();
-      expect(c!.classes, id).toHaveLength(1);
+      // The journeys name two classes, each line's read from its own words (address.ts, itineraClass).
+      expect(c!.classes, id).toHaveLength(id === 'Itinera Apostolica' ? 2 : 1);
       // Harvested, or a create-only category (categories.ts: the homilies, sermons and allocutions).
       expect(c!.harvested !== 'no' || c!.createOnly === true, id).toBe(true);
     }
@@ -1722,5 +1745,161 @@ describe('helpers', () => {
   it('toActaDocument stamps the retrieval date it is given', () => {
     const d = toActaDocument(entry({}), 'rp:franciscus-i', { genre: 'apostolic-letter' }, categoryForHeading('LITTERAE APOSTOLICAE')!, '2030-01-01');
     expect(d.source!.retrieved).toBe('2030-01-01');
+  });
+});
+
+describe('createFromActa: the journeys, by the line\'s own words (the deferred addresses, ruling 4)', () => {
+  const journey = (description: string, over: Partial<ActaEntry> = {}) => entry({
+    pope: 'Ioannes Paulus II', volume: 74, year: 1982, category: 'ITINERA APOSTOLICA', date: '1982-02-15', page: 611,
+    incipit: null, description, raw: `» » 15 ${description} 611`, ...over,
+  });
+  const create = (entries: ActaEntry[], docs: DocumentRecord[] = [], options = {}) =>
+    createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, new Map(), options);
+  const held = (r: ReturnType<typeof create>) => r.held.map((h) => [h.reason, h.note.match(/\(([a-z-]+)\)$/)?.[1] ?? null]);
+
+  it('creates a line naming a homily or the Mass as homily, provisional, its words in the title', () => {
+    for (const d of ['Homilia in Missa apud Air Defense Stadium Cairi', 'In templo cathedrali Cracoviensi, infra Missam', 'Homilia in celebratione eucharistica Monachii habita', 'In area Templi Sanctuarii Fatimensis a Summo Pontifice sacris litante habita']) {
+      const r = create([journey(d)]);
+      expect(r.held, d).toEqual([]);
+      const rec = r.created[0]!.record;
+      expect([rec.id, rec.genre, rec.idStatus, rec.sourceGenreLabel], d).toEqual(['mag:ioannes-paulus-ii/homily-1982-02-15', 'homily', 'provisional', 'Itinera Apostolica']);
+      expect(rec.title, d).toContain(d.slice(0, 20));
+    }
+    expect(itineraClass(journey('Sancta Missa in Stadio « Renato Dall’Ara » dicato Bononiae'))).toEqual({ genre: 'homily' });
+  });
+
+  it('creates a line naming an address, an Occursus or an addressee of the evidence\'s list as discourse-address', () => {
+    for (const d of ['Allocutio in Romano aëronavium portu, itinere confecto', 'Occursus cum iuvenibus Missionis dioecesanae', 'Lacupoli, ad Nigeriae episcopos habita',
+      'Manilae, ad nationum Legatos habita', 'Apud Ars, ad clerum Gallicum', 'Vindobonae, Iudaeis', 'Varsaviae, ad Christianos fratres a Sede Apostolica seiunctos', 'Bogotae, ad civiles Auctoritates']) {
+      const r = create([journey(d)]);
+      expect(r.held, d).toEqual([]);
+      expect([r.created[0]!.record.id, r.created[0]!.record.genre], d).toEqual(['mag:ioannes-paulus-ii/discourse-address-1982-02-15', 'discourse-address']);
+    }
+  });
+
+  it('holds a line naming both kinds (review focus 2), as itinera-rule', () => {
+    for (const d of ['In urbe Puebla habita homilia; ad Episcopos Americae Latinae, III generali caetui adsistentes, allocutio', 'Sancta Missa in area portus Carthaginis Columbiae et valedictio Columbiae']) {
+      const r = create([journey(d)]);
+      expect(r.created, d).toEqual([]);
+      expect(held(r), d).toEqual([['itinera-rule', 'both-kinds']]);
+      expect(r.held[0]!.note).toContain('names both a homily and an address');
+    }
+  });
+
+  it('holds a crowd, a summary, a journey-list line, a rite without its act, another kind of act, and a line naming none', () => {
+    const cases: [ActaEntry, string][] = [
+      [journey('Caracis, ad Christifideles congregatos'), 'crowd'],
+      [journey('Allocutiones et homiliae habitae; discessus e natione Dominicana'), 'summary'],
+      [journey('Poloniam', { category: 'ITINERA APOSTOLICA SUMMUS PONTIFEX HAS NATIONES INVISIT' }), 'journey-list'],
+      [journey('Lugduni, ob decretos Antonio Chevrier Beatorum honores'), 'rite-only'],
+      [journey('Telegrammata ex aërio vehiculo data'), 'other-kind'],
+      [journey('Bruxellis, ad artium cultores'), 'no-act'],
+    ];
+    for (const [e, why] of cases) {
+      const r = create([e]);
+      expect(r.created, why).toEqual([]);
+      expect(held(r), why).toEqual([['itinera-rule', why]]);
+    }
+    // The lower-case *missa* is "sent", no Mass: a telegram line is held, not created as a homily.
+    expect(itineraClass(journey('Romam versus discessus ac telegrammata e velivolo missa'))).toEqual({ unread: 'other-kind' });
+  });
+
+  it('reads an address whose prayer is only its setting (AAS 71 (1979) 1028), and holds a prayer named as the act or beside another act', () => {
+    // PR #83's review: *ante recitatas preces « Angelus Domini »* is when the allocutio was given, not a second act.
+    expect(itineraClass(journey('In summo monte v. « Marmolada » allocutio, ante recitatas preces « Angelus Domini »'))).toEqual({ genre: 'discourse-address' });
+    for (const d of [
+      'Preces in basilica Sancti Sepulcri et christifideles, Civitatum Rectores ac cives',
+      'Oratio « Angelus » apud ecclesiam Sancti Petri Claver Carthagine Columbiae atque visitatio apud Domum Sanctuarium Sancti Petri Claver',
+      'Summus Pontifex convenit operarios, opere carentes, Delgatos v. Unindustria, opificum Collegia, v. Confcooperative et Legacoop, et recitat orationem « Angelus » in Platea Maiore Bononiae',
+      // The context is set aside only beside an address word: a line with no act noun keeps its prayer.
+      'In summo monte, ante recitatas preces « Angelus Domini »',
+    ]) expect(itineraClass(journey(d)), d).toEqual({ unread: 'other-kind' });
+  });
+
+  it('holds AAS 73 (1981) 64 by its curated row, the summary after *habita* naming the addressee the class rule reads', () => {
+    const osnabrueck = journey('Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad benevolentiam in spe unitatis erga Christianos fratres a Sede Apostolica seiunctos omnes Summus Pontifex hortatur', { volume: 73, year: 1981, date: '1980-11-16', page: 64 });
+    expect(itineraClass(osnabrueck)).toEqual({ genre: 'discourse-address' });
+    const r = create([osnabrueck]);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => [h.reason, h.note.slice(0, 22)])).toEqual([['curated', 'AAS 73 (1981) 64, aas-']]);
+  });
+
+  it('holds only the entry a curated row names by its pageless key, where the index lists one act twice on a page (AAS 110 (2018) 315)', () => {
+    const at315 = { pope: 'Franciscus', volume: 110, year: 2018, date: '2018-01-20', page: 315, incipit: null };
+    const homily = entry({ ...at315, category: 'HOMILIAE', description: 'In Sancta Missa in planitie urbis Huanchacensis', raw: '20 » »  In Sancta Missa in planitie urbis Huanchacensis.  .  .  .  .  .  315' });
+    const address = entry({ ...at315, category: 'ALLOCUTIONES', description: 'In Sancta Missa in planities urbis Huanchacensis', raw: '20 » » In Sancta Missa in planities urbis Huanchacensis   .  .  .  .  .  315' });
+    const r = create([homily, address]);
+    expect(r.created.map((c) => [c.record.id, c.record.genre])).toEqual([['mag:franciscus-i/homily-2018-01-20', 'homily']]);
+    expect(r.held.map((h) => [h.entry.category, h.reason])).toEqual([['ALLOCUTIONES', 'curated']]);
+  });
+
+  it('does not hold an ACTA_CREATE_AS journeys line as listed-twice: the row, not the address category, decides it (create.ts)', () => {
+    // AAS 98 (2006) 712, the Munich Vespers (ACTA_CREATE_AS '2006:712'), beside a synthetic *Homiliae* entry at its date and page.
+    const vespers = journey('Vesperarum celebratione in cathedrali templo Monacensi', { volume: 98, year: 2006, date: '2006-09-10', page: 712, pope: 'Benedictus XVI' });
+    const twin = entry({ volume: 98, year: 2006, date: '2006-09-10', page: 712, pope: 'Benedictus XVI', category: 'HOMILIAE', incipit: null, description: 'In Vesperis Monachii', raw: '» » 10 In Vesperis Monachii 712' });
+    const r = create([vespers, twin]);
+    // The row's entry reaches the page check, which holds both as page-shared; it is never held listed-twice.
+    expect(r.held.map((h) => [h.entry.category, h.reason])).toEqual([['ITINERA APOSTOLICA', 'page-shared'], ['HOMILIAE', 'page-shared']]);
+    // The same pair on a page no row names: the journeys line is held listed-twice, as the rule holds it.
+    const off = create([{ ...vespers, page: 713, raw: vespers.raw.replace('712', '713') }, { ...twin, page: 713, raw: twin.raw.replace('712', '713') }]);
+    expect(off.held.map((h) => [h.entry.category, h.reason])).toEqual([['ITINERA APOSTOLICA', 'listed-twice']]);
+  });
+
+  it('reads no homily in *Sacrum … peragente*, which names the setting (owner, 2026-12-26: AAS 60 (1968) 636)', () => {
+    expect(itineraClass(journey('Infirmis habita in paroeciali ecclesia S. Caeciliae, Beatissimo Patre Sacrum ibidem peragente'))).toEqual({ unread: 'no-act' });
+  });
+
+  it('holds a journeys line an address category lists at its date and page as listed-twice, and creates the other entry', () => {
+    const twin = journey('Homilia in Missa apud Air Defense Stadium Cairi', { volume: 109, year: 2017, date: '2017-04-29', page: 512, pope: 'Franciscus' });
+    const homily = entry({ volume: 109, year: 2017, date: '2017-04-29', page: 512, category: 'HOMILIAE', incipit: null, description: 'In Missa apud Air Defense Stadium Cairi', raw: '» » 29 In Missa apud Air Defense Stadium Cairi 512' });
+    const r = create([twin, homily]);
+    expect(r.created.map((c) => [c.record.sourceGenreLabel, c.record.id])).toEqual([['Homiliae', 'mag:franciscus-i/homily-2017-04-29']]);
+    expect(r.held.map((h) => [h.reason, h.entry.category])).toEqual([['listed-twice', 'ITINERA APOSTOLICA']]);
+    expect(r.held[0]!.note).toContain('*Homiliae* (AAS 109 (2017) 512, 2017-04-29)');
+    // On another page the two are distinct acts (rule A): both created.
+    expect(create([{ ...twin, page: 513 }, homily]).created).toHaveLength(2);
+  });
+
+  it('creates every ACTA_CREATE_AS entry with the row\'s genre, at its own reference, dated as corrected (the deferred addresses, Task 4b)', () => {
+    // Each row's entry alone, over the real fixtures: what the row decides is the class, so the
+    // created record's genre must be the row's -- a homily under *Itinera Apostolica* (the
+    // rite-only journeys lines, owner 2026-12-26), a discourse-address under *Hortationes*.
+    const entries = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries).filter((e) => e.series === 'AAS');
+    const keyOf = (e: ActaEntry) => `${e.year}:${e.page}`;
+    // Each row's genre, pinned as a literal (the Task 4b review): a row whose genre changes, or two
+    // rows whose genres are swapped, fails here and not only in the created record.
+    const PINNED: Readonly<Record<string, 'discourse-address' | 'homily'>> = {
+      '1920:223': 'homily', '1945:33': 'discourse-address', '1946:182': 'discourse-address', '1948:315': 'discourse-address',
+      '1949:182': 'discourse-address', '1967:844': 'homily', '1971:32': 'homily', '1971:52': 'homily',
+      '1971:63': 'homily', '1971:81': 'homily', '1981:340': 'homily', '1983:300': 'homily', '1983:320': 'homily',
+      '1983:765': 'homily', '1983:953': 'homily', '1983:959': 'homily', '1983:984': 'homily', '1983:992': 'homily',
+      '1984:976': 'homily', '1984:990': 'homily', '1985:397': 'homily', '1986:37': 'homily', '1986:71': 'homily',
+      '1986:83': 'homily', '1987:80': 'homily', '1987:301': 'homily', '1988:163': 'homily', '1988:206': 'homily',
+      '1988:297': 'homily', '1988:319': 'homily', '1988:405': 'homily', '1988:412': 'homily', '1988:482': 'homily',
+      '1988:1603': 'homily', '1989:339': 'homily', '1989:1238': 'homily', '1990:157': 'homily',
+      '1990:1401': 'homily', '1992:356': 'homily', '1992:360': 'homily', '1992:376': 'homily',
+      '1992:609': 'homily', '1992:629': 'homily', '1992:873': 'homily', '1993:171': 'homily', '1993:795': 'homily',
+      '1994:265': 'homily', '1994:281': 'homily', '2006:712': 'homily',
+    };
+    expect(Object.fromEntries(Object.entries(ACTA_CREATE_AS).map(([k, r]) => [k, r.genre]))).toEqual(PINNED);
+    const created: (string | null)[] = [];
+    for (const [key] of Object.entries(ACTA_CREATE_AS)) {
+      const at = entries.filter((e) => keyOf(e) === key && (!(key in ACTA_CURATED_ENTRIES) || e.pageSource === 'curated'));
+      expect(at, key).toHaveLength(1);
+      const r = create(at);
+      expect(r.held.map((h) => h.reason), key).toEqual([]);
+      expect(r.created.map((c) => [c.record.genre, c.record.acta?.page, c.record.date]), key)
+        .toEqual([[PINNED[key], at[0]!.page, correctedEntry(at[0]!).date]]);
+      created.push(...r.created.map((c) => c.record.genre));
+    }
+    // Counted from the created records, not the literal: 45 homilies, 4 addresses.
+    expect(created.filter((g) => g === 'homily')).toHaveLength(45);
+    expect(created.filter((g) => g === 'discourse-address')).toHaveLength(4);
+  });
+
+  it('holds the journeys as before the spec under withoutAddresses, the comparison run', () => {
+    const r = create([journey('Lacupoli, ad Nigeriae episcopos habita')], [], { withoutAddresses: true });
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => [h.reason, h.note])).toEqual([['not-created-category', `${ADDRESSES_OFF_NOTE}: Itinera Apostolica was not created from the Acta`]]);
   });
 });

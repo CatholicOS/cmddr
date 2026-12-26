@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parseActaIndex, splitEntryText, joinLines, romanToInt, parseRate, harvestedParseRate, NESTED_TOC_HEADINGS } from '../src/acta/index.js';
+import { parseActaIndex, readDateLine, splitEntryText, joinLines, romanToInt, parseRate, harvestedParseRate, NESTED_TOC_HEADINGS } from '../src/acta/index.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 
 /** Wrap an excerpt of the chronological index in the title page and part heading it needs. */
@@ -285,6 +285,123 @@ const volume = (body: string, pope = 'I. - ACTA PII PP. XI') => `               
 ${body}
 `;
 const columnar = { columnar: true };
+
+describe('parseActaIndex: a journey\'s dated line with no words (the deferred addresses, Task 4b fix round)', () => {
+  it('sets the date the dittos after it inherit, under *Itinera Apostolica* only, and marks the entries so dated', () => {
+    const body = (heading: string) => `                                      I - ALLOCUTIONES
+1983       Sept.       10     Vindobonae, ad Christifideles congregatos . . 139
+${heading}
+1984       Mai.         3                                                                                                                    963
+  »           »         4     Cuanginae, ad catechumenos et ad Christifideles congregatos .                                                  967`;
+    const journey = parseActaIndex(volume(body('                                              XVII - ITINERA APOSTOLICA'), 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(journey.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [967, '1984-05-04', '1984 Mai. 3 963'],
+    ]);
+    // Elsewhere the line is reported and read as before: its measurement moved acts created before the spec.
+    const other = parseActaIndex(volume(body('                                              II - NUNTII'), 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(other.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [967, '1983-09-04', null],
+    ]);
+  });
+
+  it('keeps the mark on a blank-dated entry that inherits the wordless line\'s date, and on the dittos after it (PR #83, second review)', () => {
+    // No committed index prints this sequence (measured 2026-12-26: the 25 entries the mark dates are the same with and
+    // without it); the mark is the date's provenance, which the addresses report selects by, so it is not dropped.
+    const body = `                                      I - ALLOCUTIONES
+1983       Sept.       10     Vindobonae, ad Christifideles congregatos . . 139
+                                              XVII - ITINERA APOSTOLICA
+1984       Mai.         3                                                                                                                    963
+                              Seuli, ad Episcopos Coreae . .                                                                                965
+  »           »         »     Cuanginae, ad catechumenos et ad Christifideles congregatos .                                                  967`;
+    const r = parseActaIndex(volume(body, 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(r.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [965, '1984-05-03', '1984 Mai. 3 963'], [967, '1984-05-03', '1984 Mai. 3 963'],
+    ]);
+  });
+
+  it('keeps the mark on an entry whose OCR-damaged day leaves it month-only under the wordless line\'s month (PR #83, third review)', () => {
+    // The damaged-day fallback (a day out of range, or one the OCR broke) returns the month-only shape; the year and month are
+    // still the wordless line's, so the mark stays. No committed entry takes the path (measured 2026-12-26: the 25 marked
+    // entries are the same with and without the change).
+    const body = `                                      I - ALLOCUTIONES
+1983       Sept.       10     Vindobonae, ad Christifideles congregatos . . 139
+                                              XVII - ITINERA APOSTOLICA
+1984       Mai.         3                                                                                                                    963
+  »           »         38    Seuli, ad Episcopos Coreae . .                                                                                965
+  »           »         4     Cuanginae, ad catechumenos et ad Christifideles congregatos .                                                  967`;
+    const r = parseActaIndex(volume(body, 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(r.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [965, '1984-05', '1984 Mai. 3 963'], [967, '1984-05-04', '1984 Mai. 3 963'],
+    ]);
+  });
+
+  // Every path of readDateLine that returns a date or a state, with the wordless line's date in force (PR #83, fourth review):
+  // a field inherited from it carries its mark, a line that types every field it keeps carries none. The non-columnar rows
+  // guard paths no committed index reaches (the index PDFs open an entry on a wordless line, so no state there is marked).
+  const W = { year: 1984, month: 5, day: 3, wordless: '1984 Mai. 3 963' };
+  const mark = { wordless: W.wordless };
+  it.each([
+    ['columnar, all dittos', '» » » Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: 3, ...mark } }],
+    ['columnar, year and month dittos, day typed', '» » 4 Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: 4, ...mark } }],
+    ['columnar, year and month typed, day a ditto', '1984 Mai. » Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: 3, ...mark } }],
+    ['columnar, year a ditto, month and day blank', '» Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: 3, ...mark } }],
+    ['columnar, every field typed', '1984 Mai. 4 Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: 4 } }],
+    ['columnar, year and month typed, day blank (month-only)', '1984 Mai. Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: null } }],
+    ['columnar, an OCR-broken day under an inherited year', '» Mai. 2$> Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: null, ...mark } }],
+    ['columnar, a day out of range under an inherited year and month', '» » 38 Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: null, ...mark } }],
+    ['columnar, an unreadable month keeping the inherited year', '» Xyzab 4 Seuli, ad Episcopos', true, { date: null, state: { year: 1984, month: null, day: null, ...mark } }],
+    ['columnar, an unreadable month under a typed year', '1984 Xyzab 4 Seuli, ad Episcopos', true, { date: null, state: { year: 1984, month: null, day: null } }],
+    ['non-columnar, year-first dittos', '» » 4 Seuli, ad Episcopos', false, { date: { year: 1984, month: 5, day: 4, ...mark } }],
+    ['non-columnar, day-first with a year ditto', '» Maii 1984 Seuli', false, { date: { year: 1984, month: 5, day: 3, ...mark } }],
+    ['non-columnar, every field typed', '4 Maii 1984 Seuli', false, { date: { year: 1984, month: 5, day: 4 } }],
+    ['non-columnar, month-only under a year ditto', 'Maii » Seuli', false, { date: { year: 1984, month: 5, day: null, ...mark } }],
+    ['non-columnar, month-only under a typed year', 'Maii 1984 Seuli', false, { date: { year: 1984, month: 5, day: null } }],
+  ] as const)('readDateLine carries the wordless mark on every inherited field: %s', (_path, line, columnarLayout, expected) => {
+    const r = readDateLine(line, W, columnarLayout, 1984);
+    expect(r).toMatchObject(expected);
+    if (expected.date !== null) expect(r!.date).toEqual(expected.date);
+    else expect(r!.state).toEqual(expected.state);
+  });
+
+  it('keeps the mark through an unreadable month that keeps the wordless line\'s year, onto the entries after it (PR #83, fourth review)', () => {
+    const body = `                                      I - ALLOCUTIONES
+1983       Sept.       10     Vindobonae, ad Christifideles congregatos . . 139
+                                              XVII - ITINERA APOSTOLICA
+1984       Mai.         3                                                                                                                    963
+  »           Xyzab     4     Seuli, ad Episcopos Coreae . .                                                                                965
+  »           Iun.      2     Cuanginae, ad catechumenos et ad Christifideles congregatos .                                                  967`;
+    const r = parseActaIndex(volume(body, 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(r.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [967, '1984-06-02', '1984 Mai. 3 963'],
+    ]);
+  });
+
+  it('keeps the mark on a later line that reuses the year a marked entry carried on (PR #83, fourth review)', () => {
+    const body = `                                      I - ALLOCUTIONES
+1983       Sept.       10     Vindobonae, ad Christifideles congregatos . . 139
+                                              XVII - ITINERA APOSTOLICA
+1984       Mai.         3                                                                                                                    963
+  »           »         4     Seuli, ad Episcopos Coreae . .                                                                                965
+  »           Iun.      2     Cuanginae, ad catechumenos et ad Christifideles congregatos .                                                  967
+1984       Iun.         3     Bangkok, ad Christifideles . .                                                                                970`;
+    const r = parseActaIndex(volume(body, 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(r.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [965, '1984-05-04', '1984 Mai. 3 963'], [967, '1984-06-02', '1984 Mai. 3 963'], [970, '1984-06-03', null],
+    ]);
+  });
+
+  it('dates the 1984 Asia and the 1988 journeys from the fixtures as the volumes do', () => {
+    const at = (file: string, year: number, vol: number) => parseActaIndex(readFileSync(`tools/fixtures/acta/${file}`, 'utf8'), { year, volume: vol, columnar: true })
+      .entries.filter((e) => e.dateFromWordless !== undefined).map((e) => e.date);
+    const y84 = at('aas-76-1984.txt', 1984, 76);
+    const y88 = at('aas-80-1988.txt', 1988, 80);
+    // The act's own date note (pdftotext of the volume, read 2026-12-26): AAS 76 (1984) 976 '* Die 5 m. Maii a. 1984.', 1021 '* Die 10 m. Maii a. 1984.'; AAS 80 (1988) 820 '* Die 19 m. Septembris a. 1987.', 1603 '* Die 16 m. Maii a. 1988.'.
+    expect(y84.filter((d) => d.startsWith('1984-05'))).toHaveLength(12);
+    expect(y88.filter((d) => d.startsWith('1988-05'))).toHaveLength(4);
+    expect(y88.filter((d) => d.startsWith('1987-09'))).toHaveLength(5);
+    expect(y84.length + y88.length).toBe(25);
+  });
+});
 
 describe('parseActaIndex on the volumes (acta volumes spec §4)', () => {
   it('takes the volume and part from the caller when the fixture prints no title page', () => {
@@ -1018,6 +1135,23 @@ minus principalem dioecesis Lafayettensis eliguntur ... 144 `, 'II - ACTA IOANNI
     ]);
     expect(r.entries[1]!.toponym).toBe('PORTUS MORESBY (Insulae Yule et Daruensis)');
     expect(r.entries[7]!.dateNote).toMatch(/the year is not printed/);
+  });
+
+  it('carries an unprinted year\'s ditto chain through the blank-dated entries inside it (AAS 55 (1963), the Allocutiones)', () => {
+    // `1968 Ian. 4` (John XXIII) and `1968 Iun. 24` (Paul VI), the OCR's for 1963: every entry after each
+    // inherits the blank year until a year is printed, the entries with no date column among them
+    // (`Ad clarissimos Viros …` 648, `Iis qui ex italico clero …` 746), and so does every ditto after
+    // such an entry: one chain each, named by the entry whose line carried the token (`dateNoteRef`).
+    const r = parseActaIndex(readFileSync('tools/fixtures/acta/aas-55-1963.txt', 'utf8'), { year: 1963, volume: 55, columnar: true, bareIncipits: true });
+    const unprinted = r.entries.filter((e) => e.date.startsWith('????') && e.category === 'ALLOCUTIONES');
+    const chains = new Map<string, number[]>();
+    for (const e of unprinted) chains.set(e.dateNoteRef ?? '(none)', [...(chains.get(e.dateNoteRef ?? '(none)') ?? []), e.page]);
+    expect(Object.fromEntries(chains)).toEqual({
+      '1963:89': [89, 92, 96, 99, 166, 229, 171, 232, 328, 332, 330, 343, 392, 395, 397, 448, 450, 455],
+      '1963:671': [671, 645, 647, 675, 648, 641, 649, 650, 651, 678, 680, 686, 652, 687, 654, 689, 744, 746, 750],
+    });
+    // The blank-dated entries carry the chain's note, as the dittos do; their own lines print no token, so no defect is added.
+    expect(unprinted.every((e) => e.dateNote?.includes('the year is not printed'))).toBe(true);
   });
 
   it('reads a page number alone on its line after a line the OCR cut short, but not after a line that already ends in a page', () => {

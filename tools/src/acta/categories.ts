@@ -68,6 +68,16 @@ export interface ActaCategory {
    * record nothing evidences; the creator's guards hold what may already be registered.
    */
   createOnly?: true;
+  /**
+   * Heading lines as the fixture prints them (trimmed) whose numeral the OCR has accented, so
+   * that the parser's heading rule, which reads the numeral's letters, does not see a heading
+   * there (index.ts, `isHeading`): each is read as a heading of the row, the line itself and no
+   * other. Listed line by line rather than by widening the numeral (the owner's deferred
+   * rulings of 2026-12-26, ruling 1): measured over every fixture, an accented numeral opens
+   * two lines, this row's and AAS 12 (1920) 602 `ÍV. - PONTIFICIA COMMISSIO`, outside a pope's
+   * part, so a widened numeral would read a second line for nothing.
+   */
+  printedHeadingLines?: readonly string[];
 }
 
 /**
@@ -318,7 +328,11 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // The speeches shelf is out of scope. The OCR of AAS 40 (1948) reads `ALIOCUTIONES`. The
   // *Index generalis rerum* of AAS 6 (1914) 729 and AAS 8 (1916) 497 head a single
   // allocution with the singular `ALLOCUTIO` (`ALLOCUTIO, 694.`; `ALLOCUTIO, 465.`).
-  { id: 'Allocutiones', headings: ['ALLOCUTIONES', 'ALIOCUTIONES', 'ALLOCUTIO'], classes: [{ genre: 'discourse-address' }], harvested: 'no', createOnly: true },
+  // AAS 63 (1971) heads the category `XÍII - ALLOCUTIONES` (aas-63-1971.txt l. 456, the OCR's
+  // accented numeral): unread, its 75 allocutions of December 1970 to December 1971 ran on
+  // under the journey to Asia and Oceania before it (`printedHeadingLines`).
+  { id: 'Allocutiones', headings: ['ALLOCUTIONES', 'ALIOCUTIONES', 'ALLOCUTIO'], printedHeadingLines: ['XÍII - ALLOCUTIONES'],
+    classes: [{ genre: 'discourse-address' }], harvested: 'no', createOnly: true },
   // Pius XII's *Hortationes*: the Lenten address to the parish priests and preachers of
   // Rome (1945 `IUSTRUCTIO PASTORALIS`, the OCR's *Instructio*; 1946 `HORTATIO
   // PASTORALIS`, *Ad Parochos Urbis et concionatores sacri temporis quadragesimalis*, 16
@@ -439,9 +453,10 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // IN LUSITANIAM` (Fatima, May 1967) and `SUMMI PONTIFICIS ITER IN TURCARUM REMPUBLICAM`
   // (July 1967; AAS 59 (1967) 1150), `SUMMI PONTIFICIS PEREGRINANTE ITER IN COLUMBIAM`
   // (Bogotá, August 1968; AAS 60 (1968) 843), `SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM
-  // ET OCEANIAM` (November-December 1970, 83 entries; AAS 63 (1971) 969-975): the homilies
-  // and addresses of the journey, each with a page, as the 2015-2024 journeys section
-  // re-lists them. Nothing to match, nothing to create.
+  // ET OCEANIAM` (November-December 1970; AAS 63 (1971) 969-975, nine entries, the 75 after
+  // them being the volume's *Allocutiones*, whose heading the OCR accents: see that row): the
+  // homilies and addresses of the journey, each with a page, as the 2015-2024 journeys section
+  // re-lists them.
   // John Paul II's journeys: AAS 71 (1979) 1641 heads the category `XIV - ITINERA
   // APOSTOLICA` alone (the Mexico journey of January 1979, its addresses with a page each);
   // from AAS 72 (1980) to AAS 88 (1996) the heading is followed by a sub-heading per journey
@@ -454,7 +469,11 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // its own; from AAS 89 (1997) the heading runs `ITINERA APOSTOLICA` / `SUMMUS PONTIFEX
   // HAS NATIONES INVISIT:` over a list of the year's journeys, a page each. The 2010-2014
   // indexes head the section `ITINERA APOSTOLICA, VISITATIONES PASTORALES, ITINERA` as
-  // 2015-2024 do. Nothing to match, nothing to create.
+  // 2015-2024 do.
+  // Created from the *Acta*, as the address categories are (the owner's ruling 4 of 2026-12-26, the
+  // Acta's deferred addresses spec): one heading for two classes of act, so the creator reads each
+  // line's class from its own words (address.ts, itineraClass) and holds a line that names neither,
+  // or both. The two classes let the join attempt the heading; `createOnly`, it matches by curated row only.
   { id: 'Itinera Apostolica',
     headings: [
       'ITINERA APOSTOLICA, VISITATIONES PASTORALES, VISITATIONES, ITINERA',
@@ -479,7 +498,7 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
       // DATO NUNTIO AUTOCHTHONIBUS TOTIUS AMERICAE` (AAS 85 (1993) 1306).
       /^(?:ITINERA APOSTOLICA )?EX HABITIS (?:DUM SUMMUS PONTIFEX )?.*\bDE[LT]ECTA[ES] ALLOCUTIONES\b/,
     ],
-    classes: [], harvested: 'no' },
+    classes: [{ genre: 'homily' }, { genre: 'discourse-address' }], harvested: 'no', createOnly: true },
   // One-off categories, each printed in a single year; no row for any of them.
   // AAS 66 (1974) 764 heads the instruction on the pontifical secret (4 February 1974)
   // `RESCRIPTUM EX AUDIENTIA`; AAS 55 (1963) and 56-57 print `RESCRIPTUM` alone.
@@ -567,6 +586,9 @@ export function categoryForHeading(heading: string): ActaCategory | null {
   const h = normaliseHeading(heading);
   return BY_HEADING.get(h) ?? ACTA_CATEGORIES.find((c) => c.patterns?.some((re) => re.test(h))) ?? null;
 }
+
+/** Every row's `printedHeadingLines`, the trimmed lines the parser reads as headings though its heading rule does not. */
+export const PRINTED_HEADING_LINES: ReadonlySet<string> = new Set(ACTA_CATEGORIES.flatMap((c) => c.printedHeadingLines ?? []));
 
 export const categoryById = (id: string): ActaCategory | undefined =>
   ACTA_CATEGORIES.find((c) => c.id === id);
