@@ -1950,14 +1950,14 @@ p();
 p('## 8. Created from the Acta');
 p();
 {
-  const normalised = (d: DocumentRecord): string => { const { id: _id, ...rest } = d; return JSON.stringify(rest, Object.keys(rest).sort()); };
+  const normalised = (d: DocumentRecord): string => { const { id: _id, place: _place, ...rest } = d; return JSON.stringify(rest, Object.keys(rest).sort()); };
   const fromCreator = new Map(creation.created.map((c) => [bornKey(c.record), c.record]));
   const onlyData = bornInData.filter((d) => !fromCreator.has(bornKey(d))).map((d) => d.id);
   const onlyCreator = creation.created.filter((c) => !bornByKey.has(bornKey(c.record))).map((c) => c.record.id);
   const differing = bornInData.filter((d) => { const c = fromCreator.get(bornKey(d)); return c !== undefined && normalised(c) !== normalised(d); }).map((d) => d.id);
   p(`The data carries **${bornInData.length}** AAS-only records from the era and the creator, re-run here over the shelf records, produces **${creation.created.length}**`
     + (onlyData.length === 0 && onlyCreator.length === 0 && differing.length === 0
-      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign).'
+      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign, and places, which the places pass writes after them).'
       : ` — **not the same**: only in the data ${onlyData.map((id) => `\`${id}\``).join(', ') || '—'}; only from the creator ${onlyCreator.map((id) => `\`${id}\``).join(', ') || '—'}; differing ${differing.map((id) => `\`${id}\``).join(', ') || '—'}.`));
   p();
   p('Each record carries `source.url` = the whole-volume PDF for a volume source and `null` for an index PDF (spec 2a §4), the');

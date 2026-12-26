@@ -81,6 +81,11 @@
       "volume": 70,
       "year": 1978,
       "page": 939
+    },
+    "place": {
+      "id": "vatican-city",
+      "printed": "Civitate Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -123,6 +128,11 @@
       "volume": 70,
       "year": 1978,
       "page": 944
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -345,6 +355,11 @@
       "volume": 70,
       "year": 1978,
       "page": 984
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Lateranensi Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -648,6 +663,11 @@
       "volume": 71,
       "year": 1979,
       "page": 10
+    },
+    "place": {
+      "id": "st-mary-major",
+      "printed": "Basilica Liberiana",
+      "source": "aas-index"
     }
   },
   {
@@ -785,6 +805,11 @@
       "volume": 71,
       "year": 1979,
       "page": 14
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "Basilica Sancti Pauli",
+      "source": "aas-index"
     }
   },
   {
@@ -893,6 +918,11 @@
       "volume": 71,
       "year": 1979,
       "page": 17
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -1015,6 +1045,11 @@
       "volume": 71,
       "year": 1979,
       "page": 94
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -1281,6 +1316,11 @@
       "volume": 71,
       "year": 1979,
       "page": 247
+    },
+    "place": {
+      "id": "nassau",
+      "printed": "Nassaviensi",
+      "source": "aas-index"
     }
   },
   {
@@ -1302,6 +1342,12 @@
       "volume": 71,
       "year": 1979,
       "page": 249
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index",
+      "venue": "in aëronavium portu"
     }
   },
   {
@@ -1323,6 +1369,11 @@
       "volume": 71,
       "year": 1979,
       "page": 250
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "Aedibus Vaticanis",
+      "source": "aas-index"
     }
   },
   {
@@ -1344,6 +1395,11 @@
       "volume": 71,
       "year": 1979,
       "page": 340
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -1874,6 +1930,11 @@
       "volume": 71,
       "year": 1979,
       "page": 571
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -1937,6 +1998,11 @@
       "volume": 71,
       "year": 1979,
       "page": 577
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Lateranensi Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -1958,6 +2024,11 @@
       "volume": 71,
       "year": 1979,
       "page": 580
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -2281,6 +2352,11 @@
       "volume": 71,
       "year": 1979,
       "page": 583
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -2765,6 +2841,11 @@
       "volume": 71,
       "year": 1979,
       "page": 719
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -2893,6 +2974,11 @@
       "volume": 71,
       "year": 1979,
       "page": 648
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -3813,6 +3899,12 @@
       "volume": 71,
       "year": 1979,
       "page": 1030
+    },
+    "place": {
+      "id": "belluno",
+      "printed": "Bellunensi",
+      "source": "aas-index",
+      "venue": "in stadio"
     }
   },
   {
@@ -3913,6 +4005,11 @@
       "volume": 71,
       "year": 1979,
       "page": 1377
+    },
+    "place": {
+      "id": "loreto",
+      "printed": "Laureti",
+      "source": "aas-index"
     }
   },
   {
@@ -4209,6 +4306,12 @@
       "volume": 71,
       "year": 1979,
       "page": 1275
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romano",
+      "source": "aas-index",
+      "venue": "in aëronavium portu"
     }
   },
   {
@@ -4496,6 +4599,11 @@
       "volume": 71,
       "year": 1979,
       "page": 1395
+    },
+    "place": {
+      "id": "pompei",
+      "printed": "Pompeii",
+      "source": "aas-index"
     }
   },
   {
@@ -4999,6 +5107,12 @@
       "volume": 71,
       "year": 1979,
       "page": 1583
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romano",
+      "source": "aas-index",
+      "venue": "in aëronavium portu"
     }
   },
   {
@@ -5066,6 +5180,12 @@
       "volume": 71,
       "year": 1979,
       "page": 1589
+    },
+    "place": {
+      "id": "istanbul",
+      "printed": "Constantinopoli",
+      "source": "aas-index",
+      "venue": "in templo S. Georgii"
     }
   },
   {
@@ -5197,6 +5317,12 @@
       "volume": 71,
       "year": 1979,
       "page": 1612
+    },
+    "place": {
+      "id": "izmir",
+      "printed": "Smyrnae",
+      "source": "aas-index",
+      "venue": "in aëronavium portu"
     }
   },
   {
@@ -5218,6 +5344,11 @@
       "volume": 71,
       "year": 1979,
       "page": 1615
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index"
     }
   },
   {
@@ -5239,6 +5370,11 @@
       "volume": 71,
       "year": 1979,
       "page": 1608
+    },
+    "place": {
+      "id": "ephesus",
+      "printed": "Ephesi",
+      "source": "aas-index"
     }
   },
   {
@@ -5285,6 +5421,11 @@
       "volume": 71,
       "year": 1979,
       "page": 1510
+    },
+    "place": {
+      "id": "st-mary-major",
+      "printed": "Patriarchali Basilica Liberiana",
+      "source": "aas-index"
     }
   },
   {
@@ -5591,6 +5732,11 @@
       "volume": 71,
       "year": 1979,
       "page": 1513
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -5645,6 +5791,11 @@
       "volume": 72,
       "year": 1980,
       "page": 63
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Patriarchali Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -5740,6 +5891,11 @@
       "volume": 72,
       "year": 1980,
       "page": 68
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -6195,6 +6351,11 @@
       "volume": 72,
       "year": 1980,
       "page": 197
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Lateranum",
+      "source": "aas-index"
     }
   },
   {
@@ -6297,6 +6458,11 @@
       "volume": 72,
       "year": 1980,
       "page": 206
+    },
+    "place": {
+      "id": "vatican-city",
+      "printed": "Aula Paulina",
+      "source": "aas-index"
     }
   },
   {
@@ -6761,6 +6927,11 @@
       "volume": 72,
       "year": 1980,
       "page": 268
+    },
+    "place": {
+      "id": "norcia",
+      "printed": "Nursiae in Umbria",
+      "source": "aas-index"
     }
   },
   {
@@ -6849,6 +7020,11 @@
       "volume": 72,
       "year": 1980,
       "page": 274
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "Petriano foro",
+      "source": "aas-index"
     }
   },
   {
@@ -6870,6 +7046,11 @@
       "volume": 72,
       "year": 1980,
       "page": 277
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -6891,6 +7072,11 @@
       "volume": 72,
       "year": 1980,
       "page": 280
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Lateranensi Archibasiliea",
+      "source": "aas-index"
     }
   },
   {
@@ -6912,6 +7098,11 @@
       "volume": 72,
       "year": 1980,
       "page": 283
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -7256,6 +7447,11 @@
       "volume": 72,
       "year": 1980,
       "page": 394
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "aedibus Vaticanis",
+      "source": "aas-index"
     }
   },
   {
@@ -7578,6 +7774,11 @@
       "volume": 72,
       "year": 1980,
       "page": 618
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "aedibus Vaticanis",
+      "source": "aas-index"
     }
   },
   {
@@ -7860,6 +8061,11 @@
       "volume": 72,
       "year": 1980,
       "page": 635
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "aedibus Vaticanis",
+      "source": "aas-index"
     }
   },
   {
@@ -7906,6 +8112,11 @@
       "volume": 72,
       "year": 1980,
       "page": 597
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -8015,6 +8226,11 @@
       "volume": 72,
       "year": 1980,
       "page": 644
+    },
+    "place": {
+      "id": "vatican-city",
+      "printed": "Aula Paulina",
+      "source": "aas-index"
     }
   },
   {
@@ -8306,6 +8522,11 @@
       "volume": 72,
       "year": 1980,
       "page": 1018
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -8327,6 +8548,11 @@
       "volume": 72,
       "year": 1980,
       "page": 1024
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -8348,6 +8574,11 @@
       "volume": 72,
       "year": 1980,
       "page": 989
+    },
+    "place": {
+      "id": "laquila",
+      "printed": "Aquilae in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -8369,6 +8600,11 @@
       "volume": 72,
       "year": 1980,
       "page": 1031
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -8415,6 +8651,11 @@
       "volume": 72,
       "year": 1980,
       "page": 1034
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -8507,6 +8748,11 @@
       "volume": 72,
       "year": 1980,
       "page": 995
+    },
+    "place": {
+      "id": "siena",
+      "printed": "Senae in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -8528,6 +8774,11 @@
       "volume": 72,
       "year": 1980,
       "page": 1046
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -8570,6 +8821,11 @@
       "volume": 72,
       "year": 1980,
       "page": 1048
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -8637,6 +8893,11 @@
       "volume": 72,
       "year": 1980,
       "page": 1011
+    },
+    "place": {
+      "id": "otranto",
+      "printed": "Hidrunti in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -8780,6 +9041,11 @@
       "volume": 72,
       "year": 1980,
       "page": 1094
+    },
+    "place": {
+      "id": "vatican-city",
+      "printed": "Aula Paulina",
+      "source": "aas-index"
     }
   },
   {
@@ -8826,6 +9092,11 @@
       "volume": 72,
       "year": 1980,
       "page": 1101
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "aedibus Vaticanis",
+      "source": "aas-index"
     }
   },
   {
@@ -9107,6 +9378,11 @@
       "volume": 72,
       "year": 1980,
       "page": 1086
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -9402,6 +9678,12 @@
       "volume": 73,
       "year": 1981,
       "page": 49
+    },
+    "place": {
+      "id": "cologne",
+      "printed": "Coloniensi",
+      "source": "aas-index",
+      "venue": "in metropolitano templo"
     }
   },
   {
@@ -9444,6 +9726,11 @@
       "volume": 73,
       "year": 1981,
       "page": 75
+    },
+    "place": {
+      "id": "mainz",
+      "printed": "Mogontiaci",
+      "source": "aas-index"
     }
   },
   {
@@ -9465,6 +9752,11 @@
       "volume": 73,
       "year": 1981,
       "page": 78
+    },
+    "place": {
+      "id": "mainz",
+      "printed": "Mogontiaci",
+      "source": "aas-index"
     }
   },
   {
@@ -9486,6 +9778,12 @@
       "volume": 73,
       "year": 1981,
       "page": 82
+    },
+    "place": {
+      "id": "fulda",
+      "printed": "Fuldae",
+      "source": "aas-index",
+      "venue": "in Seminario conciliari"
     }
   },
   {
@@ -9507,6 +9805,12 @@
       "volume": 73,
       "year": 1981,
       "page": 92
+    },
+    "place": {
+      "id": "altotting",
+      "printed": "Ottingae",
+      "source": "aas-index",
+      "venue": "in urbis platea"
     }
   },
   {
@@ -9796,6 +10100,11 @@
       "volume": 73,
       "year": 1981,
       "page": 24
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "aedibus Vaticanis",
+      "source": "aas-index"
     }
   },
   {
@@ -10013,6 +10322,11 @@
       "volume": 73,
       "year": 1981,
       "page": 152
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -10486,6 +10800,12 @@
       "volume": 73,
       "year": 1981,
       "page": 304
+    },
+    "place": {
+      "id": "manila",
+      "printed": "Manilae",
+      "source": "aas-index",
+      "venue": "in templo sanctuario Beatae Mariae Virginis a Perpetuo Succursu"
     }
   },
   {
@@ -10507,6 +10827,12 @@
       "volume": 73,
       "year": 1981,
       "page": 309
+    },
+    "place": {
+      "id": "manila",
+      "printed": "Manilae",
+      "source": "aas-index",
+      "venue": "in cathedrali templo"
     }
   },
   {
@@ -10528,6 +10854,11 @@
       "volume": 73,
       "year": 1981,
       "page": 314
+    },
+    "place": {
+      "id": "manila",
+      "printed": "Manilae",
+      "source": "aas-index"
     }
   },
   {
@@ -10549,6 +10880,11 @@
       "volume": 73,
       "year": 1981,
       "page": 319
+    },
+    "place": {
+      "id": "manila",
+      "printed": "Manilae",
+      "source": "aas-index"
     }
   },
   {
@@ -10570,6 +10906,11 @@
       "volume": 73,
       "year": 1981,
       "page": 350
+    },
+    "place": {
+      "id": "manila",
+      "printed": "Manilae",
+      "source": "aas-index"
     }
   },
   {
@@ -10591,6 +10932,11 @@
       "volume": 73,
       "year": 1981,
       "page": 340
+    },
+    "place": {
+      "id": "manila",
+      "printed": "Manilae",
+      "source": "aas-index"
     }
   },
   {
@@ -10637,6 +10983,11 @@
       "volume": 73,
       "year": 1981,
       "page": 356
+    },
+    "place": {
+      "id": "cebu-city",
+      "printed": "Caebuae",
+      "source": "aas-index"
     }
   },
   {
@@ -10658,6 +11009,12 @@
       "volume": 73,
       "year": 1981,
       "page": 368
+    },
+    "place": {
+      "id": "davao-city",
+      "printed": "Davao",
+      "source": "aas-index",
+      "near": true
     }
   },
   {
@@ -10723,6 +11080,11 @@
       "volume": 73,
       "year": 1981,
       "page": 405
+    },
+    "place": {
+      "id": "tokyo",
+      "printed": "Tokii",
+      "source": "aas-index"
     }
   },
   {
@@ -10744,6 +11106,11 @@
       "volume": 73,
       "year": 1981,
       "page": 401
+    },
+    "place": {
+      "id": "guam",
+      "printed": "Guam",
+      "source": "aas-index"
     }
   },
   {
@@ -10765,6 +11132,11 @@
       "volume": 73,
       "year": 1981,
       "page": 410
+    },
+    "place": {
+      "id": "tokyo",
+      "printed": "Tokii",
+      "source": "aas-index"
     }
   },
   {
@@ -10941,6 +11313,11 @@
       "volume": 73,
       "year": 1981,
       "page": 266
+    },
+    "place": {
+      "id": "terni",
+      "printed": "Interamnae, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -11358,6 +11735,11 @@
       "volume": 73,
       "year": 1981,
       "page": 485
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -11878,6 +12260,11 @@
       "volume": 73,
       "year": 1981,
       "page": 668
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -11950,6 +12337,11 @@
       "volume": 73,
       "year": 1981,
       "page": 662
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -12046,6 +12438,11 @@
       "volume": 73,
       "year": 1981,
       "page": 673
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -12205,6 +12602,11 @@
       "volume": 73,
       "year": 1981,
       "page": 716
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -13511,6 +13913,11 @@
       "volume": 74,
       "year": 1982,
       "page": 266
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -13996,6 +14403,11 @@
       "volume": 74,
       "year": 1982,
       "page": 381
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "Basilica Ostiensi",
+      "source": "aas-index"
     }
   },
   {
@@ -14357,6 +14769,11 @@
       "volume": 74,
       "year": 1982,
       "page": 611
+    },
+    "place": {
+      "id": "lagos",
+      "printed": "Lacupoli",
+      "source": "aas-index"
     }
   },
   {
@@ -14453,6 +14870,11 @@
       "volume": 74,
       "year": 1982,
       "page": 619
+    },
+    "place": {
+      "id": "lagos",
+      "printed": "Lacupoli",
+      "source": "aas-index"
     }
   },
   {
@@ -14495,6 +14917,11 @@
       "volume": 74,
       "year": 1982,
       "page": 624
+    },
+    "place": {
+      "id": "cotonou",
+      "printed": "Cotonuae",
+      "source": "aas-index"
     }
   },
   {
@@ -14516,6 +14943,11 @@
       "volume": 74,
       "year": 1982,
       "page": 626
+    },
+    "place": {
+      "id": "cotonou",
+      "printed": "Cotonuae",
+      "source": "aas-index"
     }
   },
   {
@@ -14537,6 +14969,11 @@
       "volume": 74,
       "year": 1982,
       "page": 629
+    },
+    "place": {
+      "id": "libreville",
+      "printed": "Liberopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -14558,6 +14995,12 @@
       "volume": 74,
       "year": 1982,
       "page": 631
+    },
+    "place": {
+      "id": "malabo",
+      "printed": "Malabensi",
+      "source": "aas-index",
+      "venue": "in aëronavium portu"
     }
   },
   {
@@ -15481,6 +15924,11 @@
       "volume": 74,
       "year": 1982,
       "page": 776
+    },
+    "place": {
+      "id": "bologna",
+      "printed": "Bononiae, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -15835,6 +16283,11 @@
       "volume": 74,
       "year": 1982,
       "page": 821
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -16070,6 +16523,12 @@
       "volume": 74,
       "year": 1982,
       "page": 926
+    },
+    "place": {
+      "id": "coventry",
+      "printed": "Coventriam",
+      "source": "aas-index",
+      "near": true
     }
   },
   {
@@ -16142,6 +16601,11 @@
       "volume": 74,
       "year": 1982,
       "page": 931
+    },
+    "place": {
+      "id": "edinburgh",
+      "printed": "Edimburgi",
+      "source": "aas-index"
     }
   },
   {
@@ -16184,6 +16648,12 @@
       "volume": 74,
       "year": 1982,
       "page": 932
+    },
+    "place": {
+      "id": "glasgow",
+      "printed": "Glasguam",
+      "source": "aas-index",
+      "near": true
     }
   },
   {
@@ -16205,6 +16675,11 @@
       "volume": 74,
       "year": 1982,
       "page": 943
+    },
+    "place": {
+      "id": "cardiff",
+      "printed": "Cardiffae",
+      "source": "aas-index"
     }
   },
   {
@@ -16382,6 +16857,12 @@
       "volume": 74,
       "year": 1982,
       "page": 1041
+    },
+    "place": {
+      "id": "buenos-aires",
+      "printed": "Bonaerensi",
+      "source": "aas-index",
+      "venue": "in aëronavium portu"
     }
   },
   {
@@ -16445,6 +16926,11 @@
       "volume": 74,
       "year": 1982,
       "page": 1054
+    },
+    "place": {
+      "id": "buenos-aires",
+      "printed": "Bonaëropoli",
+      "source": "aas-index"
     }
   },
   {
@@ -16512,6 +16998,11 @@
       "volume": 74,
       "year": 1982,
       "page": 992
+    },
+    "place": {
+      "id": "geneva",
+      "printed": "Genavae",
+      "source": "aas-index"
     }
   },
   {
@@ -16533,6 +17024,12 @@
       "volume": 74,
       "year": 1982,
       "page": 1006
+    },
+    "place": {
+      "id": "geneva",
+      "printed": "Genavae",
+      "source": "aas-index",
+      "venue": "in aedibus Instituti"
     }
   },
   {
@@ -16635,6 +17132,11 @@
       "volume": 74,
       "year": 1982,
       "page": 987
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -16842,6 +17344,11 @@
       "volume": 74,
       "year": 1982,
       "page": 1024
+    },
+    "place": {
+      "id": "vatican-city",
+      "printed": "Aula Paulina",
+      "source": "aas-index"
     }
   },
   {
@@ -17398,6 +17905,11 @@
       "volume": 74,
       "year": 1982,
       "page": 1141
+    },
+    "place": {
+      "id": "rimini",
+      "printed": "Arimini, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -17514,6 +18026,12 @@
       "volume": 74,
       "year": 1982,
       "page": 1152
+    },
+    "place": {
+      "id": "padua",
+      "printed": "Patavii",
+      "source": "aas-index",
+      "venue": "in templo sanctuario « del Santo » vulgo cognominato"
     }
   },
   {
@@ -17764,6 +18282,11 @@
       "volume": 74,
       "year": 1982,
       "page": 1241
+    },
+    "place": {
+      "id": "concesio",
+      "printed": "Concesii",
+      "source": "aas-index"
     }
   },
   {
@@ -17871,6 +18394,11 @@
       "volume": 74,
       "year": 1982,
       "page": 1213
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -18123,6 +18651,11 @@
       "volume": 74,
       "year": 1982,
       "page": 1219
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -18584,6 +19117,11 @@
       "year": 1983,
       "part": "I",
       "page": 241
+    },
+    "place": {
+      "id": "madrid",
+      "printed": "Matriti",
+      "source": "aas-index"
     }
   },
   {
@@ -18606,6 +19144,11 @@
       "year": 1983,
       "part": "I",
       "page": 19
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -18628,6 +19171,11 @@
       "year": 1983,
       "part": "I",
       "page": 250
+    },
+    "place": {
+      "id": "avila",
+      "printed": "Abulae",
+      "source": "aas-index"
     }
   },
   {
@@ -18650,6 +19198,11 @@
       "year": 1983,
       "part": "I",
       "page": 271
+    },
+    "place": {
+      "id": "madrid",
+      "printed": "Matriti",
+      "source": "aas-index"
     }
   },
   {
@@ -18672,6 +19225,11 @@
       "year": 1983,
       "part": "I",
       "page": 279
+    },
+    "place": {
+      "id": "madrid",
+      "printed": "Matriti",
+      "source": "aas-index"
     }
   },
   {
@@ -18694,6 +19252,11 @@
       "year": 1983,
       "part": "I",
       "page": 265
+    },
+    "place": {
+      "id": "madrid",
+      "printed": "Matriti",
+      "source": "aas-index"
     }
   },
   {
@@ -18716,6 +19279,11 @@
       "year": 1983,
       "part": "I",
       "page": 300
+    },
+    "place": {
+      "id": "seville",
+      "printed": "Hispali",
+      "source": "aas-index"
     }
   },
   {
@@ -18738,6 +19306,11 @@
       "year": 1983,
       "part": "I",
       "page": 305
+    },
+    "place": {
+      "id": "zaragoza",
+      "printed": "Caesaraugustae",
+      "source": "aas-index"
     }
   },
   {
@@ -18760,6 +19333,11 @@
       "year": 1983,
       "part": "I",
       "page": 320
+    },
+    "place": {
+      "id": "valencia",
+      "printed": "Valentiae",
+      "source": "aas-index"
     }
   },
   {
@@ -18782,6 +19360,12 @@
       "year": 1983,
       "part": "I",
       "page": 328
+    },
+    "place": {
+      "id": "santiago-de-compostela",
+      "printed": "Compostelae",
+      "source": "aas-index",
+      "venue": "in cathedrali templo Sancti Iacobi"
     }
   },
   {
@@ -18940,6 +19524,11 @@
       "year": 1983,
       "part": "I",
       "page": 130
+    },
+    "place": {
+      "id": "palermo",
+      "printed": "Panormi",
+      "source": "aas-index"
     }
   },
   {
@@ -20386,6 +20975,11 @@
       "year": 1983,
       "part": "I",
       "page": 695
+    },
+    "place": {
+      "id": "san-jose",
+      "printed": "Iosephopoli in Ora Divite",
+      "source": "aas-index"
     }
   },
   {
@@ -20434,6 +21028,12 @@
       "year": 1983,
       "part": "I",
       "page": 744
+    },
+    "place": {
+      "id": "guatemala-city",
+      "printed": "Guatimalopoli",
+      "source": "aas-index",
+      "venue": "in templo Sanctuario SS.mi Cordis Iesu"
     }
   },
   {
@@ -20456,6 +21056,11 @@
       "year": 1983,
       "part": "I",
       "page": 771
+    },
+    "place": {
+      "id": "port-au-prince",
+      "printed": "Portu Principis",
+      "source": "aas-index"
     }
   },
   {
@@ -20478,6 +21083,11 @@
       "year": 1983,
       "part": "I",
       "page": 765
+    },
+    "place": {
+      "id": "port-au-prince",
+      "printed": "Portu Principis",
+      "source": "aas-index"
     }
   },
   {
@@ -20670,6 +21280,11 @@
       "year": 1983,
       "part": "I",
       "page": 425
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -21426,6 +22041,11 @@
       "year": 1983,
       "part": "I",
       "page": 609
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -21536,6 +22156,12 @@
       "year": 1983,
       "part": "I",
       "page": 824
+    },
+    "place": {
+      "id": "milan",
+      "printed": "Mediolani",
+      "source": "aas-index",
+      "venue": "in area Cathedralis basilicae"
     }
   },
   {
@@ -21558,6 +22184,11 @@
       "year": 1983,
       "part": "I",
       "page": 827
+    },
+    "place": {
+      "id": "milan",
+      "printed": "Mediolani",
+      "source": "aas-index"
     }
   },
   {
@@ -21877,6 +22508,11 @@
       "year": 1983,
       "part": "I",
       "page": 896
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -21899,6 +22535,11 @@
       "year": 1983,
       "part": "I",
       "page": 900
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -21921,6 +22562,11 @@
       "year": 1983,
       "part": "I",
       "page": 904
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -21943,6 +22589,11 @@
       "year": 1983,
       "part": "I",
       "page": 940
+    },
+    "place": {
+      "id": "czestochowa",
+      "printed": "Cestochoviae",
+      "source": "aas-index"
     }
   },
   {
@@ -21965,6 +22616,11 @@
       "year": 1983,
       "part": "I",
       "page": 953
+    },
+    "place": {
+      "id": "poznan",
+      "printed": "Posnaniae",
+      "source": "aas-index"
     }
   },
   {
@@ -21987,6 +22643,11 @@
       "year": 1983,
       "part": "I",
       "page": 959
+    },
+    "place": {
+      "id": "katowice",
+      "printed": "Catovieiae",
+      "source": "aas-index"
     }
   },
   {
@@ -22034,6 +22695,11 @@
       "year": 1983,
       "part": "I",
       "page": 967
+    },
+    "place": {
+      "id": "wroclaw",
+      "printed": "Vratislaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -22056,6 +22722,11 @@
       "year": 1983,
       "part": "I",
       "page": 980
+    },
+    "place": {
+      "id": "krakow",
+      "printed": "Cracoviae",
+      "source": "aas-index"
     }
   },
   {
@@ -22097,6 +22768,11 @@
       "year": 1983,
       "part": "I",
       "page": 984
+    },
+    "place": {
+      "id": "krakow",
+      "printed": "Cracoviae",
+      "source": "aas-index"
     }
   },
   {
@@ -22413,6 +23089,12 @@
       "volume": 76,
       "year": 1984,
       "page": 32
+    },
+    "place": {
+      "id": "lourdes",
+      "printed": "Lapurdi, in Gallia",
+      "source": "aas-index",
+      "venue": "in area templi Sanctuarii Immaculatae V. M."
     }
   },
   {
@@ -22434,6 +23116,11 @@
       "volume": 76,
       "year": 1984,
       "page": 38
+    },
+    "place": {
+      "id": "lourdes",
+      "printed": "Lapurdi, in Gallia",
+      "source": "aas-index"
     }
   },
   {
@@ -22641,6 +23328,12 @@
       "volume": 76,
       "year": 1984,
       "page": 163
+    },
+    "place": {
+      "id": "vienna",
+      "printed": "Vindobonae",
+      "source": "aas-index",
+      "venue": "in Palatio « Hofburg »"
     }
   },
   {
@@ -22662,6 +23355,11 @@
       "volume": 76,
       "year": 1984,
       "page": 152
+    },
+    "place": {
+      "id": "vienna",
+      "printed": "Vindobonae",
+      "source": "aas-index"
     }
   },
   {
@@ -23059,6 +23757,11 @@
       "volume": 76,
       "year": 1984,
       "page": 76
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -23277,6 +23980,11 @@
       "volume": 76,
       "year": 1984,
       "page": 81
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -23444,6 +24152,11 @@
       "volume": 76,
       "year": 1984,
       "page": 263
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -24179,6 +24892,11 @@
       "volume": 76,
       "year": 1984,
       "page": 350
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -24815,6 +25533,11 @@
       "volume": 76,
       "year": 1984,
       "page": 558
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -24981,6 +25704,11 @@
       "volume": 76,
       "year": 1984,
       "page": 661
+    },
+    "place": {
+      "id": "bari",
+      "printed": "Barii",
+      "source": "aas-index"
     }
   },
   {
@@ -25112,6 +25840,11 @@
       "volume": 76,
       "year": 1984,
       "page": 563
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -25237,6 +25970,11 @@
       "volume": 76,
       "year": 1984,
       "page": 569
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -25825,6 +26563,11 @@
       "volume": 76,
       "year": 1984,
       "page": 976
+    },
+    "place": {
+      "id": "daegu",
+      "printed": "Taeguae",
+      "source": "aas-index"
     }
   },
   {
@@ -25846,6 +26589,11 @@
       "volume": 76,
       "year": 1984,
       "page": 990
+    },
+    "place": {
+      "id": "seoul",
+      "printed": "Seuli",
+      "source": "aas-index"
     }
   },
   {
@@ -25886,6 +26634,11 @@
       "volume": 76,
       "year": 1984,
       "page": 1003
+    },
+    "place": {
+      "id": "port-moresby",
+      "printed": "Portu Moresbiensi",
+      "source": "aas-index"
     }
   },
   {
@@ -25928,6 +26681,11 @@
       "volume": 76,
       "year": 1984,
       "page": 1007
+    },
+    "place": {
+      "id": "mount-hagen",
+      "printed": "Monte Haganone",
+      "source": "aas-index"
     }
   },
   {
@@ -25949,6 +26707,11 @@
       "volume": 76,
       "year": 1984,
       "page": 1021
+    },
+    "place": {
+      "id": "bangkok",
+      "printed": "Bancokii",
+      "source": "aas-index"
     }
   },
   {
@@ -26143,6 +26906,11 @@
       "volume": 76,
       "year": 1984,
       "page": 839
+    },
+    "place": {
+      "id": "viterbo",
+      "printed": "Viterbii",
+      "source": "aas-index"
     }
   },
   {
@@ -26292,6 +27060,11 @@
       "volume": 77,
       "year": 1985,
       "page": 23
+    },
+    "place": {
+      "id": "geneva",
+      "printed": "Genavae",
+      "source": "aas-index"
     }
   },
   {
@@ -26359,6 +27132,11 @@
       "volume": 77,
       "year": 1985,
       "page": 51
+    },
+    "place": {
+      "id": "einsiedeln",
+      "printed": "Eremo S. Mariae",
+      "source": "aas-index"
     }
   },
   {
@@ -26380,6 +27158,11 @@
       "volume": 77,
       "year": 1985,
       "page": 60
+    },
+    "place": {
+      "id": "einsiedeln",
+      "printed": "Eremo S. Mariae",
+      "source": "aas-index"
     }
   },
   {
@@ -26559,6 +27342,11 @@
       "volume": 76,
       "year": 1984,
       "page": 854
+    },
+    "place": {
+      "id": "vatican-city",
+      "printed": "Aula Paulina",
+      "source": "aas-index"
     }
   },
   {
@@ -26934,6 +27722,11 @@
       "volume": 77,
       "year": 1985,
       "page": 467
+    },
+    "place": {
+      "id": "fano",
+      "printed": "Fani, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -27121,6 +27914,12 @@
       "volume": 77,
       "year": 1985,
       "page": 389
+    },
+    "place": {
+      "id": "montreal",
+      "printed": "Marianopoli",
+      "source": "aas-index",
+      "venue": "in templo sanctuario S. Ioseph"
     }
   },
   {
@@ -27142,6 +27941,11 @@
       "volume": 77,
       "year": 1985,
       "page": 397
+    },
+    "place": {
+      "id": "montreal",
+      "printed": "Marianopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -27209,6 +28013,11 @@
       "volume": 77,
       "year": 1985,
       "page": 429
+    },
+    "place": {
+      "id": "ottawa",
+      "printed": "Ottavae",
+      "source": "aas-index"
     }
   },
   {
@@ -27271,6 +28080,11 @@
       "volume": 77,
       "year": 1985,
       "page": 8
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -27426,6 +28240,11 @@
       "volume": 77,
       "year": 1985,
       "page": 354
+    },
+    "place": {
+      "id": "santo-domingo",
+      "printed": "Dominicopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -27619,6 +28438,11 @@
       "volume": 77,
       "year": 1985,
       "page": 118
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -28904,6 +29728,11 @@
       "volume": 77,
       "year": 1985,
       "page": 869
+    },
+    "place": {
+      "id": "lima",
+      "printed": "Limae",
+      "source": "aas-index"
     }
   },
   {
@@ -29538,6 +30367,11 @@
       "volume": 77,
       "year": 1985,
       "page": 956
+    },
+    "place": {
+      "id": "loreto",
+      "printed": "Laureti in Piceno",
+      "source": "aas-index"
     }
   },
   {
@@ -29584,6 +30418,11 @@
       "volume": 77,
       "year": 1985,
       "page": 945
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -29835,6 +30674,11 @@
       "volume": 78,
       "year": 1986,
       "page": 512
+    },
+    "place": {
+      "id": "utrecht",
+      "printed": "Ultraiecti",
+      "source": "aas-index"
     }
   },
   {
@@ -29856,6 +30700,11 @@
       "volume": 78,
       "year": 1986,
       "page": 571
+    },
+    "place": {
+      "id": "brussels",
+      "printed": "Bruxellis",
+      "source": "aas-index"
     }
   },
   {
@@ -29877,6 +30726,11 @@
       "volume": 78,
       "year": 1986,
       "page": 579
+    },
+    "place": {
+      "id": "leuven",
+      "printed": "Lovanii",
+      "source": "aas-index"
     }
   },
   {
@@ -30207,6 +31061,11 @@
       "volume": 78,
       "year": 1986,
       "page": 247
+    },
+    "place": {
+      "id": "riese-pio-x",
+      "printed": "Riesii, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -30291,6 +31150,11 @@
       "volume": 77,
       "year": 1985,
       "page": 1025
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriano templo",
+      "source": "aas-index"
     }
   },
   {
@@ -30404,6 +31268,11 @@
       "volume": 78,
       "year": 1986,
       "page": 144
+    },
+    "place": {
+      "id": "teramo",
+      "printed": "Terami, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -30609,6 +31478,11 @@
       "volume": 78,
       "year": 1986,
       "page": 37
+    },
+    "place": {
+      "id": "abidjan",
+      "printed": "Abidiani",
+      "source": "aas-index"
     }
   },
   {
@@ -30630,6 +31504,11 @@
       "volume": 78,
       "year": 1986,
       "page": 43
+    },
+    "place": {
+      "id": "yaounde",
+      "printed": "Iaundensi",
+      "source": "aas-index"
     }
   },
   {
@@ -30651,6 +31530,11 @@
       "volume": 78,
       "year": 1986,
       "page": 71
+    },
+    "place": {
+      "id": "kinshasa",
+      "printed": "Kinsasae",
+      "source": "aas-index"
     }
   },
   {
@@ -30697,6 +31581,11 @@
       "volume": 78,
       "year": 1986,
       "page": 83
+    },
+    "place": {
+      "id": "nairobi",
+      "printed": "Nairobiae",
+      "source": "aas-index"
     }
   },
   {
@@ -30789,6 +31678,11 @@
       "volume": 78,
       "year": 1986,
       "page": 20
+    },
+    "place": {
+      "id": "liechtenstein",
+      "printed": "Lichtensteni",
+      "source": "aas-index"
     }
   },
   {
@@ -30873,6 +31767,11 @@
       "volume": 77,
       "year": 1985,
       "page": 1120
+    },
+    "place": {
+      "id": "genoa",
+      "printed": "Ianuae, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -31095,6 +31994,11 @@
       "volume": 77,
       "year": 1985,
       "page": 1125
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -31274,6 +32178,11 @@
       "volume": 78,
       "year": 1986,
       "page": 230
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -31358,6 +32267,11 @@
       "volume": 78,
       "year": 1986,
       "page": 318
+    },
+    "place": {
+      "id": "cagliari",
+      "printed": "Calari",
+      "source": "aas-index"
     }
   },
   {
@@ -31899,6 +32813,11 @@
       "volume": 78,
       "year": 1986,
       "page": 438
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -32709,6 +33628,11 @@
       "volume": 78,
       "year": 1986,
       "page": 493
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "basilica Ostiensi",
+      "source": "aas-index"
     }
   },
   {
@@ -32797,6 +33721,11 @@
       "volume": 78,
       "year": 1986,
       "page": 745
+    },
+    "place": {
+      "id": "delhi",
+      "printed": "Delii",
+      "source": "aas-index"
     }
   },
   {
@@ -34232,6 +35161,11 @@
       "volume": 78,
       "year": 1986,
       "page": 1230
+    },
+    "place": {
+      "id": "imola",
+      "printed": "Imolae",
+      "source": "aas-index"
     }
   },
   {
@@ -34253,6 +35187,11 @@
       "volume": 78,
       "year": 1986,
       "page": 1235
+    },
+    "place": {
+      "id": "cesena",
+      "printed": "Cesenae",
+      "source": "aas-index"
     }
   },
   {
@@ -34358,6 +35297,11 @@
       "volume": 78,
       "year": 1986,
       "page": 983
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -35091,6 +36035,12 @@
       "volume": 79,
       "year": 1987,
       "page": 34
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index",
+      "venue": "in novis aedibus consociationis « Centro Italiano di Solidarietà »"
     }
   },
   {
@@ -35207,6 +36157,11 @@
       "volume": 78,
       "year": 1986,
       "page": 988
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -35270,6 +36225,11 @@
       "volume": 79,
       "year": 1987,
       "page": 189
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -35340,6 +36300,11 @@
       "volume": 79,
       "year": 1987,
       "page": 58
+    },
+    "place": {
+      "id": "bogota",
+      "printed": "Bogotae",
+      "source": "aas-index"
     }
   },
   {
@@ -35382,6 +36347,11 @@
       "volume": 79,
       "year": 1987,
       "page": 95
+    },
+    "place": {
+      "id": "medellin",
+      "printed": "Medellii",
+      "source": "aas-index"
     }
   },
   {
@@ -35403,6 +36373,11 @@
       "volume": 79,
       "year": 1987,
       "page": 80
+    },
+    "place": {
+      "id": "medellin",
+      "printed": "Medellii",
+      "source": "aas-index"
     }
   },
   {
@@ -35698,6 +36673,11 @@
       "volume": 79,
       "year": 1987,
       "page": 250
+    },
+    "place": {
+      "id": "aosta",
+      "printed": "Augustae Praetoriae",
+      "source": "aas-index"
     }
   },
   {
@@ -36000,6 +36980,11 @@
       "volume": 79,
       "year": 1987,
       "page": 301
+    },
+    "place": {
+      "id": "lyon",
+      "printed": "Lugduni",
+      "source": "aas-index"
     }
   },
   {
@@ -36046,6 +37031,12 @@
       "volume": 79,
       "year": 1987,
       "page": 317
+    },
+    "place": {
+      "id": "ars-sur-formans",
+      "printed": "Ars",
+      "source": "aas-index",
+      "near": true
     }
   },
   {
@@ -36067,6 +37058,11 @@
       "volume": 79,
       "year": 1987,
       "page": 334
+    },
+    "place": {
+      "id": "lyon",
+      "printed": "Lugduni",
+      "source": "aas-index"
     }
   },
   {
@@ -36151,6 +37147,11 @@
       "volume": 79,
       "year": 1987,
       "page": 180
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -36353,6 +37354,11 @@
       "volume": 79,
       "year": 1987,
       "page": 834
+    },
+    "place": {
+      "id": "florence",
+      "printed": "Florentiae",
+      "source": "aas-index"
     }
   },
   {
@@ -36462,6 +37468,11 @@
       "volume": 79,
       "year": 1987,
       "page": 859
+    },
+    "place": {
+      "id": "perugia",
+      "printed": "Perusiae",
+      "source": "aas-index"
     }
   },
   {
@@ -36483,6 +37494,11 @@
       "volume": 79,
       "year": 1987,
       "page": 865
+    },
+    "place": {
+      "id": "assisi",
+      "printed": "Assisii",
+      "source": "aas-index"
     }
   },
   {
@@ -36504,6 +37520,11 @@
       "volume": 79,
       "year": 1987,
       "page": 871
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "Aula Regia",
+      "source": "aas-index"
     }
   },
   {
@@ -36845,6 +37866,11 @@
       "volume": 79,
       "year": 1987,
       "page": 929
+    },
+    "place": {
+      "id": "suva",
+      "printed": "Suvae, in Insulis Fisiensibus",
+      "source": "aas-index"
     }
   },
   {
@@ -36866,6 +37892,11 @@
       "volume": 79,
       "year": 1987,
       "page": 935
+    },
+    "place": {
+      "id": "wellington",
+      "printed": "Vellingtonii, in Nova Zelandia",
+      "source": "aas-index"
     }
   },
   {
@@ -36887,6 +37918,11 @@
       "volume": 79,
       "year": 1987,
       "page": 942
+    },
+    "place": {
+      "id": "canberra",
+      "printed": "Camberrae",
+      "source": "aas-index"
     }
   },
   {
@@ -36908,6 +37944,11 @@
       "volume": 79,
       "year": 1987,
       "page": 946
+    },
+    "place": {
+      "id": "canberra",
+      "printed": "Camberrae",
+      "source": "aas-index"
     }
   },
   {
@@ -36929,6 +37970,11 @@
       "volume": 79,
       "year": 1987,
       "page": 954
+    },
+    "place": {
+      "id": "sydney",
+      "printed": "Sydneii",
+      "source": "aas-index"
     }
   },
   {
@@ -36950,6 +37996,11 @@
       "volume": 79,
       "year": 1987,
       "page": 962
+    },
+    "place": {
+      "id": "sydney",
+      "printed": "Sydneii",
+      "source": "aas-index"
     }
   },
   {
@@ -37419,6 +38470,11 @@
       "volume": 79,
       "year": 1987,
       "page": 1146
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -37461,6 +38517,12 @@
       "volume": 79,
       "year": 1987,
       "page": 1153
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index",
+      "venue": "in aedibus \"Congr a Resurrectione D. N. I. C"
     }
   },
   {
@@ -38077,6 +39139,11 @@
       "volume": 79,
       "year": 1987,
       "page": 1301
+    },
+    "place": {
+      "id": "civitavecchia",
+      "printed": "Centumcellis",
+      "source": "aas-index"
     }
   },
   {
@@ -38386,6 +39453,11 @@
       "volume": 80,
       "year": 1988,
       "page": 147
+    },
+    "place": {
+      "id": "santiago-chile",
+      "printed": "Iacobopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -38407,6 +39479,11 @@
       "volume": 80,
       "year": 1988,
       "page": 163
+    },
+    "place": {
+      "id": "santiago-chile",
+      "printed": "Iacobopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -38478,6 +39555,11 @@
       "volume": 80,
       "year": 1988,
       "page": 186
+    },
+    "place": {
+      "id": "viedma",
+      "printed": "Viedmae, in Argentina",
+      "source": "aas-index"
     }
   },
   {
@@ -38499,6 +39581,11 @@
       "volume": 80,
       "year": 1988,
       "page": 206
+    },
+    "place": {
+      "id": "buenos-aires",
+      "printed": "Bonaëropoli",
+      "source": "aas-index"
     }
   },
   {
@@ -38702,6 +39789,11 @@
       "volume": 80,
       "year": 1988,
       "page": 289
+    },
+    "place": {
+      "id": "cologne",
+      "printed": "Coloniae Agrippinae",
+      "source": "aas-index"
     }
   },
   {
@@ -38723,6 +39815,11 @@
       "volume": 80,
       "year": 1988,
       "page": 297
+    },
+    "place": {
+      "id": "cologne",
+      "printed": "Coloniae Agrippinae",
+      "source": "aas-index"
     }
   },
   {
@@ -38769,6 +39866,11 @@
       "volume": 80,
       "year": 1988,
       "page": 319
+    },
+    "place": {
+      "id": "munich",
+      "printed": "Monachii",
+      "source": "aas-index"
     }
   },
   {
@@ -38887,6 +39989,11 @@
       "volume": 79,
       "year": 1987,
       "page": 1295
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -39387,6 +40494,11 @@
       "volume": 79,
       "year": 1987,
       "page": 1449
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -39431,6 +40543,11 @@
       "volume": 80,
       "year": 1988,
       "page": 386
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -39452,6 +40569,11 @@
       "volume": 80,
       "year": 1988,
       "page": 390
+    },
+    "place": {
+      "id": "lublin",
+      "printed": "Lublini",
+      "source": "aas-index"
     }
   },
   {
@@ -39473,6 +40595,11 @@
       "volume": 80,
       "year": 1988,
       "page": 405
+    },
+    "place": {
+      "id": "lublin",
+      "printed": "Lublini",
+      "source": "aas-index"
     }
   },
   {
@@ -39494,6 +40621,11 @@
       "volume": 80,
       "year": 1988,
       "page": 412
+    },
+    "place": {
+      "id": "tarnow",
+      "printed": "Tarnoviae",
+      "source": "aas-index"
     }
   },
   {
@@ -39515,6 +40647,12 @@
       "volume": 80,
       "year": 1988,
       "page": 420
+    },
+    "place": {
+      "id": "krakow",
+      "printed": "Cracoviensi",
+      "source": "aas-index",
+      "venue": "in templo cathedrali"
     }
   },
   {
@@ -39561,6 +40699,11 @@
       "volume": 80,
       "year": 1988,
       "page": 433
+    },
+    "place": {
+      "id": "szczecin",
+      "printed": "Stettini",
+      "source": "aas-index"
     }
   },
   {
@@ -39607,6 +40750,11 @@
       "volume": 80,
       "year": 1988,
       "page": 488
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -39628,6 +40776,11 @@
       "volume": 80,
       "year": 1988,
       "page": 482
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -39823,6 +40976,11 @@
       "volume": 80,
       "year": 1988,
       "page": 10
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -40306,6 +41464,11 @@
       "volume": 80,
       "year": 1988,
       "page": 125
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arcem Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -40390,6 +41553,11 @@
       "volume": 80,
       "year": 1988,
       "page": 266
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -40453,6 +41621,11 @@
       "volume": 80,
       "year": 1988,
       "page": 369
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -40553,6 +41726,11 @@
       "volume": 80,
       "year": 1988,
       "page": 373
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -40674,6 +41852,11 @@
       "volume": 80,
       "year": 1988,
       "page": 379
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriano templo",
+      "source": "aas-index"
     }
   },
   {
@@ -40771,6 +41954,11 @@
       "volume": 80,
       "year": 1988,
       "page": 586
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -40893,6 +42081,11 @@
       "volume": 80,
       "year": 1988,
       "page": 597
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -40971,6 +42164,11 @@
       "volume": 80,
       "year": 1988,
       "page": 702
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -41648,6 +42846,11 @@
       "volume": 80,
       "year": 1988,
       "page": 707
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -42360,6 +43563,11 @@
       "volume": 80,
       "year": 1988,
       "page": 997
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -42811,6 +44019,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1102
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "basilica Ostiensi",
+      "source": "aas-index"
     }
   },
   {
@@ -42832,6 +44045,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1186
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index"
     }
   },
   {
@@ -42963,6 +44181,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1107
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -44008,6 +45231,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1399
+    },
+    "place": {
+      "id": "verona",
+      "printed": "Veronae, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -44224,6 +45452,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1112
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -44461,6 +45694,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1527
+    },
+    "place": {
+      "id": "civita-castellana",
+      "printed": "Faleriis in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -44669,6 +45907,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1603
+    },
+    "place": {
+      "id": "asuncion",
+      "printed": "Assumptionopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -44709,6 +45952,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1276
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -44881,6 +46129,12 @@
       "volume": 80,
       "year": 1988,
       "page": 1762
+    },
+    "place": {
+      "id": "bologna",
+      "printed": "Bononiae",
+      "source": "aas-index",
+      "venue": "in aedibus almae Matris studiorum"
     }
   },
   {
@@ -44944,6 +46198,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1404
+    },
+    "place": {
+      "id": "messina",
+      "printed": "Messanae, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -45009,6 +46268,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1410
+    },
+    "place": {
+      "id": "reggio-calabria",
+      "printed": "Regii Iulii",
+      "source": "aas-index"
     }
   },
   {
@@ -45171,6 +46435,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1510
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -45257,6 +46526,11 @@
       "volume": 81,
       "year": 1989,
       "page": 218
+    },
+    "place": {
+      "id": "vienna",
+      "printed": "Vindobonae",
+      "source": "aas-index"
     }
   },
   {
@@ -45278,6 +46552,11 @@
       "volume": 81,
       "year": 1989,
       "page": 231
+    },
+    "place": {
+      "id": "salzburg",
+      "printed": "Salisburgi",
+      "source": "aas-index"
     }
   },
   {
@@ -45299,6 +46578,11 @@
       "volume": 81,
       "year": 1989,
       "page": 246
+    },
+    "place": {
+      "id": "salzburg",
+      "printed": "Salisburgi",
+      "source": "aas-index"
     }
   },
   {
@@ -45498,6 +46782,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1084
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "Petriano foro",
+      "source": "aas-index"
     }
   },
   {
@@ -45553,6 +46842,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1516
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriano templo",
+      "source": "aas-index"
     }
   },
   {
@@ -45654,6 +46948,11 @@
       "volume": 80,
       "year": 1988,
       "page": 1521
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -45912,6 +47211,11 @@
       "volume": 81,
       "year": 1989,
       "page": 12
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -46138,6 +47442,11 @@
       "volume": 81,
       "year": 1989,
       "page": 322
+    },
+    "place": {
+      "id": "harare",
+      "printed": "Hararae, in Zimbabua",
+      "source": "aas-index"
     }
   },
   {
@@ -46289,6 +47598,11 @@
       "volume": 81,
       "year": 1989,
       "page": 339
+    },
+    "place": {
+      "id": "maseru",
+      "printed": "Maseri",
+      "source": "aas-index"
     }
   },
   {
@@ -46335,6 +47649,11 @@
       "volume": 81,
       "year": 1989,
       "page": 345
+    },
+    "place": {
+      "id": "maputo",
+      "printed": "Maputi",
+      "source": "aas-index"
     }
   },
   {
@@ -46630,6 +47949,11 @@
       "volume": 81,
       "year": 1989,
       "page": 168
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -46811,6 +48135,11 @@
       "volume": 81,
       "year": 1989,
       "page": 284
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -47041,6 +48370,11 @@
       "volume": 81,
       "year": 1989,
       "page": 290
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -47826,6 +49160,11 @@
       "volume": 81,
       "year": 1989,
       "page": 533
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -48133,6 +49472,11 @@
       "volume": 81,
       "year": 1989,
       "page": 736
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -49701,6 +51045,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1091
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -49917,6 +51266,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1095
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -50080,6 +51434,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1226
+    },
+    "place": {
+      "id": "antananarivo",
+      "printed": "Tananarivi",
+      "source": "aas-index"
     }
   },
   {
@@ -50126,6 +51485,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1243
+    },
+    "place": {
+      "id": "lusaka",
+      "printed": "Lusacae",
+      "source": "aas-index"
     }
   },
   {
@@ -50168,6 +51532,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1238
+    },
+    "place": {
+      "id": "saint-denis",
+      "printed": "Dionysiopoli Henoseos",
+      "source": "aas-index"
     }
   },
   {
@@ -50214,6 +51583,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1252
+    },
+    "place": {
+      "id": "blantyre",
+      "printed": "Blantiriae",
+      "source": "aas-index"
     }
   },
   {
@@ -50499,6 +51873,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1334
+    },
+    "place": {
+      "id": "oslo",
+      "printed": "Osloae",
+      "source": "aas-index"
     }
   },
   {
@@ -50520,6 +51899,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1352
+    },
+    "place": {
+      "id": "roskilde",
+      "printed": "Roskilde",
+      "source": "aas-index"
     }
   },
   {
@@ -50541,6 +51925,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1357
+    },
+    "place": {
+      "id": "copenhagen",
+      "printed": "Havniae, in Dania",
+      "source": "aas-index"
     }
   },
   {
@@ -50587,6 +51976,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1361
+    },
+    "place": {
+      "id": "uppsala",
+      "printed": "Upsalae",
+      "source": "aas-index"
     }
   },
   {
@@ -50678,6 +52072,11 @@
       "volume": 81,
       "year": 1989,
       "page": 1200
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -51569,6 +52968,12 @@
       "volume": 82,
       "year": 1990,
       "page": 286
+    },
+    "place": {
+      "id": "pisa",
+      "printed": "Pisae",
+      "source": "aas-index",
+      "venue": "in aedibus Universitatis"
     }
   },
   {
@@ -51861,6 +53266,11 @@
       "volume": 82,
       "year": 1990,
       "page": 758
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -51954,6 +53364,11 @@
       "volume": 82,
       "year": 1990,
       "page": 157
+    },
+    "place": {
+      "id": "seoul",
+      "printed": "Seuli",
+      "source": "aas-index"
     }
   },
   {
@@ -52023,6 +53438,11 @@
       "volume": 82,
       "year": 1990,
       "page": 169
+    },
+    "place": {
+      "id": "dili",
+      "printed": "Dilii",
+      "source": "aas-index"
     }
   },
   {
@@ -52044,6 +53464,11 @@
       "volume": 82,
       "year": 1990,
       "page": 175
+    },
+    "place": {
+      "id": "jakarta",
+      "printed": "Iacartae",
+      "source": "aas-index"
     }
   },
   {
@@ -52348,6 +53773,11 @@
       "volume": 82,
       "year": 1990,
       "page": 577
+    },
+    "place": {
+      "id": "taranto",
+      "printed": "Tarenti, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -53673,6 +55103,12 @@
       "volume": 82,
       "year": 1990,
       "page": 816
+    },
+    "place": {
+      "id": "ouagadougou",
+      "printed": "Uagadugi",
+      "source": "aas-index",
+      "venue": "in aedibus Consilii CEAO nuncupati"
     }
   },
   {
@@ -53722,6 +55158,11 @@
       "volume": 82,
       "year": 1990,
       "page": 821
+    },
+    "place": {
+      "id": "ndjamena",
+      "printed": "Nediamenae, in Tzadia",
+      "source": "aas-index"
     }
   },
   {
@@ -54104,6 +55545,11 @@
       "volume": 82,
       "year": 1990,
       "page": 967
+    },
+    "place": {
+      "id": "ivrea",
+      "printed": "Eporediae, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -54662,6 +56108,11 @@
       "volume": 82,
       "year": 1990,
       "page": 1390
+    },
+    "place": {
+      "id": "velehrad",
+      "printed": "Veleradii, in Moravia",
+      "source": "aas-index"
     }
   },
   {
@@ -55058,6 +56509,11 @@
       "volume": 82,
       "year": 1990,
       "page": 1401
+    },
+    "place": {
+      "id": "mexico-city",
+      "printed": "Mexicopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -55129,6 +56585,11 @@
       "volume": 82,
       "year": 1990,
       "page": 1440
+    },
+    "place": {
+      "id": "mexico-city",
+      "printed": "Mexicopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -55499,6 +56960,11 @@
       "volume": 83,
       "year": 1991,
       "page": 59
+    },
+    "place": {
+      "id": "malta",
+      "printed": "Melitae",
+      "source": "aas-index"
     }
   },
   {
@@ -55901,6 +57367,11 @@
       "volume": 83,
       "year": 1991,
       "page": 186
+    },
+    "place": {
+      "id": "benevento",
+      "printed": "Beneventi",
+      "source": "aas-index"
     }
   },
   {
@@ -56348,6 +57819,11 @@
       "volume": 83,
       "year": 1991,
       "page": 209
+    },
+    "place": {
+      "id": "dar-es-salaam",
+      "printed": "Irenopoli Tanzaniae",
+      "source": "aas-index"
     }
   },
   {
@@ -56369,6 +57845,11 @@
       "volume": 83,
       "year": 1991,
       "page": 213
+    },
+    "place": {
+      "id": "bujumbura",
+      "printed": "Buiumburae",
+      "source": "aas-index"
     }
   },
   {
@@ -56417,6 +57898,11 @@
       "volume": 83,
       "year": 1991,
       "page": 218
+    },
+    "place": {
+      "id": "kigali",
+      "printed": "Kigaliae",
+      "source": "aas-index"
     }
   },
   {
@@ -56568,6 +58054,11 @@
       "volume": 83,
       "year": 1991,
       "page": 393
+    },
+    "place": {
+      "id": "ferrara",
+      "printed": "Ferrariae",
+      "source": "aas-index"
     }
   },
   {
@@ -56925,6 +58416,11 @@
       "volume": 83,
       "year": 1991,
       "page": 476
+    },
+    "place": {
+      "id": "genoa",
+      "printed": "Ianuae",
+      "source": "aas-index"
     }
   },
   {
@@ -57348,6 +58844,11 @@
       "volume": 83,
       "year": 1991,
       "page": 649
+    },
+    "place": {
+      "id": "naples",
+      "printed": "Neapoli",
+      "source": "aas-index"
     }
   },
   {
@@ -57369,6 +58870,11 @@
       "volume": 83,
       "year": 1991,
       "page": 652
+    },
+    "place": {
+      "id": "pagani",
+      "printed": "Luceriam Alfaternam",
+      "source": "aas-index"
     }
   },
   {
@@ -57390,6 +58896,11 @@
       "volume": 83,
       "year": 1991,
       "page": 657
+    },
+    "place": {
+      "id": "aversa",
+      "printed": "Aversae",
+      "source": "aas-index"
     }
   },
   {
@@ -58813,6 +60324,11 @@
       "volume": 83,
       "year": 1991,
       "page": 1047
+    },
+    "place": {
+      "id": "camerino",
+      "printed": "Camerini",
+      "source": "aas-index"
     }
   },
   {
@@ -58834,6 +60350,11 @@
       "volume": 83,
       "year": 1991,
       "page": 1053
+    },
+    "place": {
+      "id": "matelica",
+      "printed": "Matilicae",
+      "source": "aas-index"
     }
   },
   {
@@ -59325,6 +60846,11 @@
       "volume": 84,
       "year": 1992,
       "page": 118
+    },
+    "place": {
+      "id": "potenza",
+      "printed": "Potentiae, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -59601,6 +61127,11 @@
       "volume": 84,
       "year": 1992,
       "page": 279
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -59828,6 +61359,11 @@
       "volume": 84,
       "year": 1992,
       "page": 367
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -59849,6 +61385,11 @@
       "volume": 84,
       "year": 1992,
       "page": 371
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -59891,6 +61432,11 @@
       "volume": 84,
       "year": 1992,
       "page": 376
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -60042,6 +61588,12 @@
       "volume": 84,
       "year": 1992,
       "page": 311
+    },
+    "place": {
+      "id": "mantua",
+      "printed": "Mantuam",
+      "source": "aas-index",
+      "near": true
     }
   },
   {
@@ -60274,6 +61826,11 @@
       "volume": 84,
       "year": 1992,
       "page": 508
+    },
+    "place": {
+      "id": "susa",
+      "printed": "Segusii, in Italia",
+      "source": "aas-index"
     }
   },
   {
@@ -60420,6 +61977,11 @@
       "volume": 84,
       "year": 1992,
       "page": 873
+    },
+    "place": {
+      "id": "krakow",
+      "printed": "Cracoviae",
+      "source": "aas-index"
     }
   },
   {
@@ -60494,6 +62056,11 @@
       "volume": 84,
       "year": 1992,
       "page": 903
+    },
+    "place": {
+      "id": "budapest",
+      "printed": "Budapestini",
+      "source": "aas-index"
     }
   },
   {
@@ -61154,6 +62721,11 @@
       "volume": 84,
       "year": 1992,
       "page": 614
+    },
+    "place": {
+      "id": "natal",
+      "printed": "Natali in Brasilia",
+      "source": "aas-index"
     }
   },
   {
@@ -61175,6 +62747,11 @@
       "volume": 84,
       "year": 1992,
       "page": 609
+    },
+    "place": {
+      "id": "natal",
+      "printed": "Natali in Brasilia",
+      "source": "aas-index"
     }
   },
   {
@@ -61245,6 +62822,11 @@
       "volume": 84,
       "year": 1992,
       "page": 629
+    },
+    "place": {
+      "id": "florianopolis",
+      "printed": "Florianopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -61555,6 +63137,11 @@
       "volume": 84,
       "year": 1992,
       "page": 951
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -61760,6 +63347,11 @@
       "volume": 84,
       "year": 1992,
       "page": 1132
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -62751,6 +64343,11 @@
       "volume": 85,
       "year": 1993,
       "page": 148
+    },
+    "place": {
+      "id": "popenguine",
+      "printed": "Poponguine",
+      "source": "aas-index"
     }
   },
   {
@@ -62772,6 +64369,11 @@
       "volume": 85,
       "year": 1993,
       "page": 153
+    },
+    "place": {
+      "id": "dakar",
+      "printed": "Dacariae",
+      "source": "aas-index"
     }
   },
   {
@@ -62818,6 +64420,11 @@
       "volume": 85,
       "year": 1993,
       "page": 165
+    },
+    "place": {
+      "id": "banjul",
+      "printed": "Baniulae",
+      "source": "aas-index"
     }
   },
   {
@@ -62839,6 +64446,11 @@
       "volume": 85,
       "year": 1993,
       "page": 171
+    },
+    "place": {
+      "id": "conakry",
+      "printed": "Konakriae",
+      "source": "aas-index"
     }
   },
   {
@@ -63993,6 +65605,11 @@
       "volume": 85,
       "year": 1993,
       "page": 241
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -64206,6 +65823,11 @@
       "volume": 85,
       "year": 1993,
       "page": 318
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -64314,6 +65936,11 @@
       "volume": 85,
       "year": 1993,
       "page": 504
+    },
+    "place": {
+      "id": "luanda",
+      "printed": "Luandae",
+      "source": "aas-index"
     }
   },
   {
@@ -65266,6 +66893,11 @@
       "volume": 85,
       "year": 1993,
       "page": 795
+    },
+    "place": {
+      "id": "santo-domingo",
+      "printed": "Sancti Dominici",
+      "source": "aas-index"
     }
   },
   {
@@ -66350,6 +67982,11 @@
       "volume": 85,
       "year": 1993,
       "page": 937
+    },
+    "place": {
+      "id": "cotonou",
+      "printed": "Cotonuae",
+      "source": "aas-index"
     }
   },
   {
@@ -66396,6 +68033,11 @@
       "volume": 85,
       "year": 1993,
       "page": 943
+    },
+    "place": {
+      "id": "kampala",
+      "printed": "Kampalae",
+      "source": "aas-index"
     }
   },
   {
@@ -66417,6 +68059,11 @@
       "volume": 85,
       "year": 1993,
       "page": 956
+    },
+    "place": {
+      "id": "khartoum",
+      "printed": "Khartumiae",
+      "source": "aas-index"
     }
   },
   {
@@ -67174,6 +68821,11 @@
       "volume": 86,
       "year": 1994,
       "page": 38
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -67308,6 +68960,11 @@
       "volume": 86,
       "year": 1994,
       "page": 254
+    },
+    "place": {
+      "id": "shkoder",
+      "printed": "Scodrae",
+      "source": "aas-index"
     }
   },
   {
@@ -67329,6 +68986,11 @@
       "volume": 86,
       "year": 1994,
       "page": 259
+    },
+    "place": {
+      "id": "tirana",
+      "printed": "Tiranae",
+      "source": "aas-index"
     }
   },
   {
@@ -67471,6 +69133,11 @@
       "volume": 86,
       "year": 1994,
       "page": 314
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -67881,6 +69548,11 @@
       "volume": 86,
       "year": 1994,
       "page": 265
+    },
+    "place": {
+      "id": "seville",
+      "printed": "Hispali",
+      "source": "aas-index"
     }
   },
   {
@@ -67902,6 +69574,11 @@
       "volume": 86,
       "year": 1994,
       "page": 276
+    },
+    "place": {
+      "id": "madrid",
+      "printed": "Matriti",
+      "source": "aas-index"
     }
   },
   {
@@ -67942,6 +69619,11 @@
       "volume": 86,
       "year": 1994,
       "page": 281
+    },
+    "place": {
+      "id": "madrid",
+      "printed": "Matriti",
+      "source": "aas-index"
     }
   },
   {
@@ -68348,6 +70030,11 @@
       "volume": 86,
       "year": 1994,
       "page": 415
+    },
+    "place": {
+      "id": "denver",
+      "printed": "Denverii",
+      "source": "aas-index"
     }
   },
   {
@@ -68369,6 +70056,11 @@
       "volume": 86,
       "year": 1994,
       "page": 426
+    },
+    "place": {
+      "id": "denver",
+      "printed": "Denverii",
+      "source": "aas-index"
     }
   },
   {
@@ -68467,6 +70159,11 @@
       "volume": 86,
       "year": 1994,
       "page": 476
+    },
+    "place": {
+      "id": "vilnius",
+      "printed": "Vilnae",
+      "source": "aas-index"
     }
   },
   {
@@ -68488,6 +70185,11 @@
       "volume": 86,
       "year": 1994,
       "page": 479
+    },
+    "place": {
+      "id": "vilnius",
+      "printed": "Vilnae",
+      "source": "aas-index"
     }
   },
   {
@@ -68509,6 +70211,11 @@
       "volume": 86,
       "year": 1994,
       "page": 484
+    },
+    "place": {
+      "id": "riga",
+      "printed": "Rigae",
+      "source": "aas-index"
     }
   },
   {
@@ -68615,6 +70322,11 @@
       "volume": 86,
       "year": 1994,
       "page": 396
+    },
+    "place": {
+      "id": "asti",
+      "printed": "Hastae",
+      "source": "aas-index"
     }
   },
   {
@@ -69121,6 +70833,11 @@
       "volume": 86,
       "year": 1994,
       "page": 400
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -71192,6 +72909,11 @@
       "volume": 87,
       "year": 1995,
       "page": 165
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -72392,6 +74114,11 @@
       "volume": 87,
       "year": 1995,
       "page": 582
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -72874,6 +74601,11 @@
       "volume": 87,
       "year": 1995,
       "page": 606
+    },
+    "place": {
+      "id": "catania",
+      "printed": "Catanae",
+      "source": "aas-index"
     }
   },
   {
@@ -73658,6 +75390,11 @@
       "volume": 87,
       "year": 1995,
       "page": 990
+    },
+    "place": {
+      "id": "port-moresby",
+      "printed": "Portu Moresbiensi",
+      "source": "aas-index"
     }
   },
   {
@@ -73729,6 +75466,11 @@
       "volume": 87,
       "year": 1995,
       "page": 996
+    },
+    "place": {
+      "id": "colombo",
+      "printed": "Columbopoli in Taprobane",
+      "source": "aas-index"
     }
   },
   {
@@ -74644,6 +76386,11 @@
       "volume": 88,
       "year": 1996,
       "page": 147
+    },
+    "place": {
+      "id": "trento",
+      "printed": "Tridenti",
+      "source": "aas-index"
     }
   },
   {
@@ -74721,6 +76468,11 @@
       "volume": 88,
       "year": 1996,
       "page": 152
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -74911,6 +76663,11 @@
       "volume": 88,
       "year": 1996,
       "page": 157
+    },
+    "place": {
+      "id": "olomouc",
+      "printed": "Olomucii",
+      "source": "aas-index"
     }
   },
   {
@@ -75454,6 +77211,11 @@
       "volume": 88,
       "year": 1996,
       "page": 250
+    },
+    "place": {
+      "id": "bratislava",
+      "printed": "Posonii in Slovakia",
+      "source": "aas-index"
     }
   },
   {
@@ -75855,6 +77617,11 @@
       "volume": 88,
       "year": 1996,
       "page": 498
+    },
+    "place": {
+      "id": "loreto",
+      "printed": "Laureti in Piceno",
+      "source": "aas-index"
     }
   },
   {
@@ -76140,6 +77907,11 @@
       "volume": 89,
       "year": 1997,
       "page": 92
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -76365,6 +78137,11 @@
       "volume": 88,
       "year": 1996,
       "page": 633
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -77848,6 +79625,11 @@
       "volume": 88,
       "year": 1996,
       "page": 745
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -78125,6 +79907,11 @@
       "volume": 88,
       "year": 1996,
       "page": 844
+    },
+    "place": {
+      "id": "tunis",
+      "printed": "Tuneti",
+      "source": "aas-index"
     }
   },
   {
@@ -78392,6 +80179,11 @@
       "volume": 88,
       "year": 1996,
       "page": 913
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -78663,6 +80455,11 @@
       "volume": 88,
       "year": 1996,
       "page": 918
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -78982,6 +80779,11 @@
       "volume": 88,
       "year": 1996,
       "page": 922
+    },
+    "place": {
+      "id": "berlin",
+      "printed": "Berolini",
+      "source": "aas-index"
     }
   },
   {
@@ -79662,6 +81464,11 @@
       "volume": 89,
       "year": 1997,
       "page": 26
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -80033,6 +81840,11 @@
       "volume": 89,
       "year": 1997,
       "page": 160
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -81621,6 +83433,11 @@
       "volume": 90,
       "year": 1998,
       "page": 143
+    },
+    "place": {
+      "id": "prague",
+      "printed": "Pragae",
+      "source": "aas-index"
     }
   },
   {
@@ -81742,6 +83559,11 @@
       "volume": 90,
       "year": 1998,
       "page": 41
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -82108,6 +83930,11 @@
       "volume": 90,
       "year": 1998,
       "page": 387
+    },
+    "place": {
+      "id": "zakopane",
+      "printed": "Zakopane",
+      "source": "aas-index"
     }
   },
   {
@@ -82179,6 +84006,11 @@
       "volume": 90,
       "year": 1998,
       "page": 393
+    },
+    "place": {
+      "id": "krakow",
+      "printed": "Cracoviae",
+      "source": "aas-index"
     }
   },
   {
@@ -82219,6 +84051,11 @@
       "volume": 90,
       "year": 1998,
       "page": 399
+    },
+    "place": {
+      "id": "krosno",
+      "printed": "Krosno",
+      "source": "aas-index"
     }
   },
   {
@@ -82765,6 +84602,11 @@
       "volume": 90,
       "year": 1998,
       "page": 514
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -82903,6 +84745,11 @@
       "volume": 90,
       "year": 1998,
       "page": 529
+    },
+    "place": {
+      "id": "bologna",
+      "printed": "Bononiae",
+      "source": "aas-index"
     }
   },
   {
@@ -83019,6 +84866,11 @@
       "volume": 90,
       "year": 1998,
       "page": 405
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -83604,6 +85456,11 @@
       "volume": 90,
       "year": 1998,
       "page": 568
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -84824,6 +86681,11 @@
       "volume": 90,
       "year": 1998,
       "page": 976
+    },
+    "place": {
+      "id": "onitsha",
+      "printed": "Onitshae",
+      "source": "aas-index"
     }
   },
   {
@@ -85515,6 +87377,11 @@
       "volume": 90,
       "year": 1998,
       "page": 1004
+    },
+    "place": {
+      "id": "vercelli",
+      "printed": "Vercellis",
+      "source": "aas-index"
     }
   },
   {
@@ -85905,6 +87772,12 @@
       "volume": 91,
       "year": 1999,
       "page": 192
+    },
+    "place": {
+      "id": "vienna",
+      "printed": "Vindobonae",
+      "source": "aas-index",
+      "venue": "in foro heroibus dicato"
     }
   },
   {
@@ -86597,6 +88470,11 @@
       "volume": 91,
       "year": 1999,
       "page": 256
+    },
+    "place": {
+      "id": "brescia",
+      "printed": "Brixiae",
+      "source": "aas-index"
     }
   },
   {
@@ -89044,6 +90922,11 @@
       "volume": 91,
       "year": 1999,
       "page": 1045
+    },
+    "place": {
+      "id": "torun",
+      "printed": "Toruni",
+      "source": "aas-index"
     }
   },
   {
@@ -89065,6 +90948,11 @@
       "volume": 91,
       "year": 1999,
       "page": 1051
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
     }
   },
   {
@@ -89729,6 +91617,11 @@
       "volume": 92,
       "year": 2000,
       "page": 48
+    },
+    "place": {
+      "id": "maribor",
+      "printed": "Lavantiae",
+      "source": "aas-index"
     }
   },
   {
@@ -90864,6 +92757,11 @@
       "volume": 92,
       "year": 2000,
       "page": 576
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "basilica Ostiensi",
+      "source": "aas-index"
     }
   },
   {
@@ -91205,6 +93103,11 @@
       "volume": 92,
       "year": 2000,
       "page": 580
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -91354,6 +93257,11 @@
       "volume": 92,
       "year": 2000,
       "page": 621
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -91396,6 +93304,11 @@
       "volume": 92,
       "year": 2000,
       "page": 625
+    },
+    "place": {
+      "id": "jerusalem",
+      "printed": "Hierosolymae",
+      "source": "aas-index"
     }
   },
   {
@@ -91790,6 +93703,11 @@
       "volume": 92,
       "year": 2000,
       "page": 677
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index"
     }
   },
   {
@@ -92195,6 +94113,11 @@
       "volume": 92,
       "year": 2000,
       "page": 724
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Lateranum",
+      "source": "aas-index"
     }
   },
   {
@@ -92216,6 +94139,11 @@
       "volume": 92,
       "year": 2000,
       "page": 727
+    },
+    "place": {
+      "id": "vatican-city",
+      "printed": "Sanctum Petrum",
+      "source": "aas-index"
     }
   },
   {
@@ -92340,6 +94268,11 @@
       "volume": 92,
       "year": 2000,
       "page": 734
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index"
     }
   },
   {
@@ -92417,6 +94350,11 @@
       "volume": 92,
       "year": 2000,
       "page": 817
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index"
     }
   },
   {
@@ -93851,6 +95789,11 @@
       "volume": 93,
       "year": 2001,
       "page": 310
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -94037,6 +95980,11 @@
       "volume": 93,
       "year": 2001,
       "page": 344
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "basilica Ostiensi",
+      "source": "aas-index"
     }
   },
   {
@@ -100007,6 +101955,12 @@
       "volume": 95,
       "year": 2003,
       "page": 248
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index",
+      "venue": "in palatio Montis citatorii"
     }
   },
   {
@@ -105830,6 +107784,11 @@
       "volume": 96,
       "year": 2004,
       "page": 940
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {

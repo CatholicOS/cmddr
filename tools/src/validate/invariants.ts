@@ -2,7 +2,7 @@ import { slugify } from '../slug.js';
 import { MINTED_ID_RE, PROVISIONAL_ID_RE, parseId, issuerLocalPart } from '../ids.js';
 import { KNOWN_PONTIFF_IDS, KNOWN_COUNCIL_IDS } from '../mappings/index.js';
 import { ACTA_SHARED_PAGES } from '../acta/curation.js';
-import type { DocumentRecord } from '../types.js';
+import { PLACE_GENRES, type DocumentRecord } from '../types.js';
 
 export interface Violation { rule: number; id: string; message: string }
 
@@ -37,10 +37,23 @@ export function expectedOrdinal(row: SeriesLike, year: number): number {
     + (row.renumberings ?? []).filter((r) => r.fromYear <= year).reduce((sum, r) => sum + r.offset, 0);
 }
 
-/** Invariants 8-13, 15-25 of the design specs. (14 lives in the assessment checker.) */
+/**
+ * The place ids invariant 26 accepts: the entries of data/gazetteer.json whose status is not
+ * `unresolved`. An unresolved entry is a form a person found no place for, and resolveForm gives
+ * it none (places/gazetteer.ts), so no record may name it.
+ */
+export function acceptedPlaceIds(gazetteer: Readonly<Record<string, { status: string }>>): Set<string> {
+  return new Set(Object.entries(gazetteer).filter(([, e]) => e.status !== 'unresolved').map(([id]) => id));
+}
+
+/**
+ * Invariants 8-13, 15-26 of the design specs. (14 lives in the assessment checker.) `places`,
+ * the accepted ids of data/gazetteer.json (acceptedPlaceIds), is what invariant 26 resolves
+ * `place.id` against; without it only the genre half of 26 is checked.
+ */
 export function checkDocuments(
   docs: DocumentRecord[], genres: GenreLike[], keywords: KeywordLike[] = [],
-  series: SeriesLike[] = [],
+  series: SeriesLike[] = [], places?: ReadonlySet<string>,
 ): Violation[] {
   const genreIds = new Set(genres.map((g) => g.id));
   const keywordIds = new Set(keywords.map((k) => k.id));
@@ -237,6 +250,18 @@ export function checkDocuments(
     if (d.idStatus === 'provisional' && local !== null) {
       const k = `${local}|${slugify(d.genre ?? d.sourceGenreLabel ?? '')}|${d.date}`;
       byProvisionalGroup.set(k, [...(byProvisionalGroup.get(k) ?? []), d]);
+    }
+
+    // Rule 26 (places and journeys spec §2, §5.2): a place stands on a homily or an address
+    // only, and names a gazetteer place. Like rule 25's for `acta`, this is the only invariant
+    // that reads `place`, which bears on nothing but where the act was given.
+    if (d.place !== undefined) {
+      if (d.genre === null || !PLACE_GENRES.has(d.genre)) {
+        out.push({ rule: 26, id: d.id, message: `place on genre ${d.genre ?? 'null'}: only homily and discourse-address take one` });
+      }
+      if (places !== undefined && !places.has(d.place.id)) {
+        out.push({ rule: 26, id: d.id, message: `place.id '${d.place.id}' is not a resolved place of data/gazetteer.json` });
+      }
     }
 
     // Rule 25 (acta reference spec §3): one page of the Acta opens one act, so no two

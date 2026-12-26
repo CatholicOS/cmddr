@@ -7432,6 +7432,11 @@
       "volume": 18,
       "year": 1926,
       "page": 432
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -13942,6 +13947,11 @@
       "volume": 22,
       "year": 1930,
       "page": 289
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -14029,6 +14039,11 @@
       "volume": 22,
       "year": 1930,
       "page": 293
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -16384,6 +16399,11 @@
       "volume": 24,
       "year": 1932,
       "page": 65
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "patriarchali Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { checkDocuments, checkAssessments, expectedOrdinal, type GenreLike } from '../src/validate/invariants.js';
+import { acceptedPlaceIds, checkDocuments, checkAssessments, expectedOrdinal, type GenreLike } from '../src/validate/invariants.js';
 import type { DocumentRecord } from '../src/types.js';
 
 const GENRES: GenreLike[] = [
@@ -514,5 +514,43 @@ describe('the series form of a minted id (messages spec §3)', () => {
     const lent = { ...easter, id: 'mag:franciscus-i/lent-2024', genre: 'message', actKind: undefined,
       series: { id: 'lent', year: 2024 } };
     expect(seriesRules([easter, lent])).not.toContain(11);
+  });
+});
+
+describe('checkDocuments: place (invariant 26)', () => {
+  const PLACE_GENRES_ROWS: GenreLike[] = [...GENRES, { id: 'homily', issuerTypes: ['pope'] }];
+  const homily: DocumentRecord = {
+    id: 'mag:ioannes-paulus-ii/homily-1979-01-28', title: 'Homilia', idStatus: 'provisional', genre: 'homily',
+    issuerId: 'rp:ioannes-paulus-ii', issuerType: 'pope', date: '1979-01-28',
+    place: { id: 'puebla', printed: 'Puebla', source: 'aas-index' },
+  };
+  const places = new Set(['puebla']);
+  const rules26 = (docs: DocumentRecord[], ids?: ReadonlySet<string>) =>
+    checkDocuments(docs, PLACE_GENRES_ROWS, [], [], ids).filter((v) => v.rule === 26);
+
+  it('passes a homily whose place.id is in the gazetteer', () => {
+    expect(rules26([homily], places)).toEqual([]);
+  });
+
+  it('fails a place.id absent from the gazetteer', () => {
+    const v = rules26([{ ...homily, place: { ...homily.place!, id: 'atlantis' } }], places);
+    expect(v).toHaveLength(1);
+    expect(v[0]!.message).toMatch(/atlantis/);
+  });
+
+  it('fails a place.id whose gazetteer entry is unresolved: only auto and reviewed entries are accepted', () => {
+    const ids = acceptedPlaceIds({
+      puebla: { status: 'auto' }, rome: { status: 'reviewed' }, laci: { status: 'unresolved' },
+    });
+    expect([...ids].sort()).toEqual(['puebla', 'rome']);
+    expect(rules26([homily, { ...homily, id: 'mag:x/homily-1', place: { ...homily.place!, id: 'rome' } }], ids)).toEqual([]);
+    const v = rules26([{ ...homily, place: { ...homily.place!, id: 'laci' } }], ids);
+    expect(v).toHaveLength(1);
+    expect(v[0]!.message).toMatch(/'laci' is not a resolved place/);
+  });
+
+  it('fails a place on a genre other than homily and discourse-address', () => {
+    const letter = { ...good, place: homily.place };
+    expect(rules26([letter], places)).toHaveLength(1);
   });
 });

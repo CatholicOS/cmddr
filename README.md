@@ -569,6 +569,18 @@ Concrete documents live in [`data/documents/`](data/documents/), rendered as
 `npm run harvest` and checked by `npm run validate`; see
 [SCHEMA.md](SCHEMA.md#identifier-minting).
 
+A homily or an address whose line in the AAS index prints where it was given carries a `place`: a place of the gazetteer,
+[`data/gazetteer.json`](data/gazetteer.json), each with its Wikidata item, English label and country, built offline by
+`npm run gazetteer` from cached Wikidata answers and the curated rows of `tools/src/places/curation.ts`. Following the
+owner's ruling, St Peter's Basilica and the Apostolic Palace are in Vatican City; the Lateran, St Mary Major and St Paul's
+Outside the Walls are in Rome, their extraterritorial status notwithstanding; Castel Gandolfo is its own place. The place
+does not enter the id. The registry cites the act by it in a Place column (*Homily at Puebla, 28 January 1979*) and lists it in two further views: every homily and address given
+in a country, [`registry/places/by-country/`](registry/places/by-country/) (a site counted under the country of the place
+it lies within, Jerusalem under Israel and Palestine both), and every one given at a place or at the sites within it,
+[`registry/places/by-place/`](registry/places/by-place/); `registry/documents.md` links each country. The
+[places report](docs/superpowers/reports/2026-12-26-places.md) measures the reading, the gazetteer and the records; see
+[SCHEMA.md](SCHEMA.md#controlled-vocabularies) for the field.
+
 ---
 
 ### Table 2 — Statement Assessments
