@@ -50,8 +50,8 @@ import { indexPins, loadActaPins, pinKey, type ActaPin } from './pins.js';
 import { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 
-/** The note of the three categories the shelf gate held (#72), until the ungated report measures them. */
-const PLACEHOLDER_NOTE = 'created without a shelf gate (#72); counts in the ungated report';
+/** Where the three categories the shelf gate held (#72) are measured: every count is the report's, none is typed here. */
+const UNGATED_REPORT = 'docs/superpowers/reports/2026-12-24-aas-ungated.md';
 /** The Brevia row's measurement (ASS-born documents, Task 9, 2026-12-23, over the 41 ASS volumes). */
 const BRIEFS_NOTE = '127 ASS entries 1865-1908: 13 matched to a shelf record, 94 created, 20 held by the guards; no AAS index prints the heading';
 
@@ -107,10 +107,20 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
     note: 'the letters shelf is harvested for Pius X, Pius XI, Pius XII and John Paul I (pontiffs.ts); no shelf gates creation (#72), so the letters of every other pope are created too',
   },
   // The three categories the shelf gate held (#72): created for every pope, the duplicate
-  // guard deciding. The notes are placeholders until the ungated report measures them.
-  'Epistulae Apostolicae': { shelves: ['letters', 'apost_letters'], note: PLACEHOLDER_NOTE },
-  'Litterae pastorales': { shelves: ['letters'], note: PLACEHOLDER_NOTE },
-  'Nuntii televisifici': { shelves: ['pont-messages'], note: PLACEHOLDER_NOTE },
+  // guard deciding, by the owner's ruling on the measurement (2026-12-26). The counts are
+  // the ungated report's (§1, "The three categories the gate held"), generated from the data.
+  'Epistulae Apostolicae': {
+    shelves: ['letters', 'apost_letters'],
+    note: `created without a shelf gate (#72, owner 2026-12-26): vatican.va files the class on the letters or the apost_letters shelf, and the guard decides; measured in ${UNGATED_REPORT}`,
+  },
+  'Litterae pastorales': {
+    shelves: ['letters'],
+    note: `created without a shelf gate (#72, owner 2026-12-26): the 2010 pastoral letter to the Catholics of Ireland stands on Benedict XVI's year-partitioned letters shelf, not harvested; measured in ${UNGATED_REPORT}`,
+  },
+  'Nuntii televisifici': {
+    shelves: ['pont-messages'],
+    note: `created without a shelf gate (#72, owner 2026-12-26): the video messages stand on the year-partitioned pont-messages shelf, not harvested (#4); measured in ${UNGATED_REPORT}`,
+  },
   // The briefs of the ASS (ASS-born documents spec §6.1): printed by the ASS only, whose
   // entries pass no shelf gate (§6.1.1), and no AAS index prints the heading. Measured on 2026-12-23 (BRIEFS_NOTE).
   'Brevia': {
