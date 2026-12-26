@@ -132,6 +132,17 @@ The measurement report is `docs/superpowers/reports/2026-12-26-acta-addresses.md
   Each ASS join is checked against the store text first. The 1998 message and *Non semel* (1848) are declined.
 - **F. Shared pages.** They stay held. Reading those pages is a follow-up.
 - **G. The 1945 and 1949 Lenten addresses** (AAS 37 (1945) 33; AAS 41 (1949) 182) are added as curated entries quoting their index lines.
+- **The owner's second rulings (2026-12-26), after the re-measure and the curated rows:**
+  - **Canonisations.** A *Sollemnes canonizationes* line distinguishes the decree (act) of canonisation from the homily. Where a Homilia page is printed, the homily is created at that page. A line printing only the rite's page or only *Proclamatio* is the decree, and is held for a later phase that cross-matches the decrees with *Notitiae*. This covers AAS 32 (1940) 169 (the decree; the homily is the *Homiliae* entry at 171), AAS 39 (1947) 281, and AAS 42 (1950) 369 and 579. No decree is minted now: the genre of a papal decree of canonisation is not in `genres.json`, where `decree` is the councils' genre and decretal letters are `papal-bull`.
+  - **Francis, 3 December 2015.** AAS 107 (2015) 1325 and AAS 108 (2016) 25: if both print the same address, one record cites both.
+  - **C, corrected.** The word filter's 22 holds are sorted.
+    - Held (12):
+      - the three acts of the 1920 consistory: AAS 12 (1920) 585, 589 and 593;
+      - the seven in-flight press conferences of 2008–2012;
+      - two question-and-answer dialogues: AAS 102 (2010) 397 and AAS 106 (2014) 362.
+    - Released as addresses (10): 1946:152, 1960:1014, 1963:675, 1963:864, 1967:505, 2010:635, 2014:77, 2014:173, 2015:155 and 2015:189.
+  - **G.** A small table of curated entries for index lines the parser does not read. Each row quotes its line. A liveness test fails if the parser comes to read that line.
+  - **B.** The draft's 28 incipits are confirmed, with the OCR corrected: *È piaciuto*, *Il Nostro benvenuto*, *In questo giorno*. *Sollemnis conventus* (AAS 31 (1939) 245) is the received designation of Pius XII's allocution of 24 June 1939 to the students of the ecclesiastical institutes of Rome. All other heads stay provisional.
 
 ## 6. Constraints (as for #72)
 - Harvest and reports are deterministic, and the harvest never reads the previous `data/`.
