@@ -418,10 +418,10 @@ shelf column is thin can yield few references however well it scans — the join
 
 | Decade | Shelf documents | With a reference | Without |
 |---|---|---|---|
-| 1860s (1865–1870) | 16 | 7 | 9 |
-| 1870s (1870–1879) | 33 | 15 | 18 |
+| 1860s (1865–1870) | 16 | 8 | 8 |
+| 1870s (1870–1879) | 33 | 16 | 17 |
 | 1880s (1880–1890) | 88 | 38 | 50 |
-| 1890s (1890–1900) | 146 | 83 | 63 |
+| 1890s (1890–1900) | 146 | 84 | 62 |
 | 1900s (1900–1908) | 247 | 178 | 69 |
 
 ## 7. Totals
