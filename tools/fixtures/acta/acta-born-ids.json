@@ -955,16 +955,6 @@
   }
  },
  {
-  "id": "mag:benedictus-xv/discourse-address-1920-05-13",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 12,
-   "year": 1920,
-   "page": 223
-  }
- },
- {
   "id": "mag:benedictus-xv/diuturnae-munus-disciplinae-1917",
   "idStatus": "minted",
   "incipit": "Diuturnae munus disciplinae",
@@ -1344,6 +1334,16 @@
    "year": 1917,
    "part": "I",
    "page": 264
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/homily-1920-05-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 12,
+   "year": 1920,
+   "page": 223
   }
  },
  {
@@ -8193,6 +8193,16 @@
    "volume": 98,
    "year": 2006,
    "page": 441
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/homily-2006-05-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 98,
+   "year": 2006,
+   "page": 475
   }
  },
  {
@@ -44421,26 +44431,6 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-03-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 937
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-03-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 943
-  }
- },
- {
   "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-07",
   "idStatus": "provisional",
   "acta": {
@@ -44448,16 +44438,6 @@
    "volume": 85,
    "year": 1993,
    "page": 255
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-10",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 956
   }
  },
  {
@@ -45148,6 +45128,36 @@
    "volume": 85,
    "year": 1993,
    "page": 1260
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1993-02-03",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 937
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1993-02-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 943
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1993-02-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 956
   }
  },
  {
@@ -64168,16 +64178,6 @@
    "volume": 55,
    "year": 1963,
    "page": 675
-  }
- },
- {
-  "id": "mag:paulus-vi/discourse-address-1963-07-01",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 55,
-   "year": 1963,
-   "page": 641
   }
  },
  {

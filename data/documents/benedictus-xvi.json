@@ -3980,6 +3980,27 @@
     }
   },
   {
+    "id": "mag:benedictus-xvi/homily-2006-05-28",
+    "title": "In eucaristica celebratione Cracoviae habita apud saepta loci Błonie",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-05-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 475
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/homily-2006-06-03",
     "title": "Ad motus ecclesiales atque novas communitates",
     "idStatus": "provisional",

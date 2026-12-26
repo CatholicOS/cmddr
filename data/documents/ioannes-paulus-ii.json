@@ -62557,48 +62557,6 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-03-1",
-    "title": "Cotonuae, ad episcopos habita",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1992-02-03",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
-      "shelf": "aas/1993",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Itinera Apostolica",
-    "acta": {
-      "series": "AAS",
-      "volume": 85,
-      "year": 1993,
-      "page": 937
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-03-2",
-    "title": "Kampalae, ad nationum oratores habita",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1992-02-03",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
-      "shelf": "aas/1993",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Itinera Apostolica",
-    "acta": {
-      "series": "AAS",
-      "volume": 85,
-      "year": 1993,
-      "page": 943
-    }
-  },
-  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-07",
     "title": "Ad quosdam Galliae episcopos occasione oblata ad limina visi tationis",
     "idStatus": "provisional",
@@ -62642,27 +62600,6 @@
       "volume": 96,
       "year": 2004,
       "page": 720
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-10",
-    "title": "Khartumiae, ad Reipublicae praesidem habita",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1992-02-10",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
-      "shelf": "aas/1993",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Itinera Apostolica",
-    "acta": {
-      "series": "AAS",
-      "volume": 85,
-      "year": 1993,
-      "page": 956
     }
   },
   {
@@ -66353,6 +66290,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1993-02-03",
+    "title": "Cotonuae, ad episcopos habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1993-02-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 937
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/mariale-templum-1993",
     "title": "Mariale templum",
     "idStatus": "minted",
@@ -66375,6 +66333,48 @@
       "volume": 85,
       "year": 1993,
       "page": 406
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1993-02-08",
+    "title": "Kampalae, ad nationum oratores habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1993-02-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 943
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1993-02-10",
+    "title": "Khartumiae, ad Reipublicae praesidem habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1993-02-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 956
     }
   },
   {

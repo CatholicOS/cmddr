@@ -2134,10 +2134,10 @@ era and in total; the AAS-only records of every other era are in the *after* col
 | `rp:pius-xi` | 158 | 1016 | 61 | 1174 |
 | `rp:pius-xii` | 260 | 1663 | 74 | 1923 |
 | `rp:ioannes-xxiii` | 193 | 617 | 0 | 810 |
-| `rp:paulus-vi` | 777 | 1706 | 92 | 2483 |
+| `rp:paulus-vi` | 777 | 1705 | 92 | 2482 |
 | `rp:ioannes-paulus-i` | 7 | 8 | 8 | 15 |
 | `rp:ioannes-paulus-ii` | 2105 | 2463 | 9 | 4568 |
-| `rp:benedictus-xvi` | 301 | 854 | 90 | 1155 |
+| `rp:benedictus-xvi` | 301 | 855 | 90 | 1156 |
 | `rp:franciscus-i` | 366 | 1822 | 0 | 2188 |
 | **Popes of the AAS** | **4536** | **10590** | **391** | **15126** |
 | **Registry** | **4975** | **10590** | **391** | **15766** |

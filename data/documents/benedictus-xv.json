@@ -5664,27 +5664,6 @@
     }
   },
   {
-    "id": "mag:benedictus-xv/discourse-address-1920-05-13",
-    "title": "In solemni canonizatione Bb. Gabrielis a Virgine perdolente et Margaritae Mariae Alacoque, habita in Basilica Vaticana, die 13 maii 1920, festo Ascensionis Domini........ Homilia Sanctissimi Domini Nostri",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:benedictus-xv",
-    "issuerType": "pope",
-    "date": "1920-05-13",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
-      "shelf": "aas/1920",
-      "retrieved": "2026-09-20"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 12,
-      "year": 1920,
-      "page": 223
-    }
-  },
-  {
     "id": "mag:benedictus-xv/ecclesiae-consuetudo-1920",
     "title": "Ecclesiae consuetudo. B. Margaritae Mariae Alacoque, virgini, moniali a Visitatione sanctae Mariae, sanctorum honores decernuntur",
     "idStatus": "minted",
@@ -5704,6 +5683,27 @@
       "volume": 12,
       "year": 1920,
       "page": 486
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/homily-1920-05-13",
+    "title": "In solemni canonizatione Bb. Gabrielis a Virgine perdolente et Margaritae Mariae Alacoque, habita in Basilica Vaticana, die 13 maii 1920, festo Ascensionis Domini........ Homilia Sanctissimi Domini Nostri",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1920-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-12-1920-ocr.pdf",
+      "shelf": "aas/1920",
+      "retrieved": "2026-09-20"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 12,
+      "year": 1920,
+      "page": 223
     }
   },
   {

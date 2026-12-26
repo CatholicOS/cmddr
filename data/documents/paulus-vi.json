@@ -254,27 +254,6 @@
     }
   },
   {
-    "id": "mag:paulus-vi/discourse-address-1963-07-01",
-    "title": "Coronationis missos, quos in Sacello Sixtino Summus Pontifex comiter excepit",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:paulus-vi",
-    "issuerType": "pope",
-    "date": "1963-07-01",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
-      "shelf": "aas/1963",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 55,
-      "year": 1963,
-      "page": 641
-    }
-  },
-  {
     "id": "mag:paulus-vi/hospes-eram-1963",
     "title": "Hospes eram",
     "idStatus": "minted",

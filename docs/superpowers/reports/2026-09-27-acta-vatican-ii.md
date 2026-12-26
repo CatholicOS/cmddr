@@ -113,8 +113,8 @@ Those four parts hold **18 entries** — AAS 54 1, AAS 56 2, AAS 57 3, AAS 58 12
 | Issuer | No reference | Of |
 |---|---|---|
 | `rp:ioannes-paulus-ii` | 682 | 4,568 |
-| `rp:benedictus-xvi` | 122 | 1,155 |
-| `rp:paulus-vi` | 122 | 2,483 |
+| `rp:benedictus-xvi` | 122 | 1,156 |
+| `rp:paulus-vi` | 122 | 2,482 |
 | `rp:leo-xiii` | 117 | 354 |
 | `rp:pius-x` | 109 | 529 |
 | `rp:franciscus-i` | 98 | 2,188 |
