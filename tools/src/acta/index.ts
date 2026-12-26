@@ -1570,10 +1570,11 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       // inherits the chain's note and reference as a ditto does, so that the chain runs on
       // through it (AAS 55 (1963) 648, 746) and one curated row can confirm it whole
       // (match.ts correctedEntries). A repaired year's chain is left as it was.
+      // A date the journey's wordless line set keeps its mark (`wordless`), as a ditto's does: the mark is the date's provenance.
       const chain: Pick<DateState, 'note' | 'noteRef'> = from.year === null && from.note !== undefined ? { note: from.note, ...(from.noteRef ? { noteRef: from.noteRef } : {}) } : {};
       dated = from.month === null
         ? { date: null, state: from, unreadable: 'inherits an unreadable month', text: line.trimStart(), tokens: 0 }
-        : { date: { day: from.day, month: from.month, year: from.year, ...chain }, text: line.trimStart(), tokens: 0, ...(chain.note ? { note: chain.note } : {}) };
+        : { date: { day: from.day, month: from.month, year: from.year, ...chain, ...(from.wordless ? { wordless: from.wordless } : {}) }, text: line.trimStart(), tokens: 0, ...(chain.note ? { note: chain.note } : {}) };
       blankDated = true;
     }
     pending = null;
