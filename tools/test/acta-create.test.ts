@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import {
   createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
   assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED, LEGACY_GATE_NOTE,
-  candidateKey, heldCandidate, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, addressIncipit,
+  candidateKey, heldCandidate, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, addressIncipit, headClosingParentheses,
 } from '../src/acta/create.js';
 import { matchActa, incipitSlug, POPE_ISSUERS } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
@@ -1212,6 +1212,16 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
     expect(curated.title).toContain('Dum Summus Pontifex');
   });
 
+  it('titles an entry whose head the curated incipit corrects with the corrected words (ruling B of the final review)', () => {
+    const lent = pius({ pope: 'Pius XI', volume: 24, year: 1932, page: 65, date: '1932-02-12', incipit: 'F piaciuto', description: 'Ad Christi fideles universos' });
+    const row = { indexLine: 'F piaciuto', incipit: 'È piaciuto', evidence: 'test' };
+    const rec = create([lent], [], { addressIncipits: { '1932:65': { ...row, printed: 'F piaciuto' } } }).created[0]!.record;
+    expect([rec.incipit, rec.title]).toEqual(['È piaciuto', 'È piaciuto. Ad Christi fideles universos']);
+    // Without `printed`, the title keeps the index's head, as a homily's occasion is kept.
+    expect(create([lent], [], { addressIncipits: { '1932:65': row } }).created[0]!.record.title).toBe('F piaciuto. Ad Christi fideles universos');
+    expect(() => create([{ ...lent, incipit: 'E piaciuto' }], [], { addressIncipits: { '1932:65': { ...row, printed: 'F piaciuto' } } })).toThrow(/stale ACTA_ADDRESS_INCIPITS row 1932:65/);
+  });
+
   it('holds an Allocutiones entry with a month-only date as unresolvable-date', () => {
     const r = create([pius({ date: '1948-01' })]);
     expect(r.created).toEqual([]);
@@ -1229,6 +1239,21 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
     const r = create([pius({})], [shelf]);
     expect(r.created).toEqual([]);
     expect(r.held.map((h) => [h.reason, h.candidates.map((c) => c.id)])).toEqual([['possible-identity', ['mag:pius-xii/vi-ringrazio-1948']]]);
+  });
+
+  it('reads an address head whose parenthesis the 60-character cut opens on to its close, and holds one the index leaves open', () => {
+    expect(headClosingParentheses('Sodalibus Societatum Christianarum Operariorum Italicorum (A.C.L.I.) ex Urbe'))
+      .toBe('Sodalibus Societatum Christianarum Operariorum Italicorum (A.C.L.I.)');
+    expect(headClosingParentheses('Religiosis sodalibus e familia Cisterciensium Reformatorum (v. « Trappisti »), qui Romae'))
+      .toBe('Religiosis sodalibus e familia Cisterciensium Reformatorum (v. « Trappisti »)');
+    expect(headClosingParentheses('Ad Sodales coram admissos. Alia')).toBe('Ad Sodales coram admissos');
+    const head = (description: string, page: number) => pius({ incipit: null, description, page, raw: `1956 Mai. 1 ${description} ${page}` });
+    const r = create([head('Sodalibus Societatum Christianarum Operariorum Italicorum (A.C.L.I.)', 287),
+      head('Occursus cum communitate Hebraica (apud forum Rybné námestie, Bratislaviae', 288)]);
+    expect(r.created.map((c) => c.entry.page)).toEqual([287]);
+    expect(r.held.map((h) => [h.entry.page, h.reason])).toEqual([[288, 'ocr-damaged']]);
+    // The note quotes the cut head, as before.
+    expect(r.held[0]!.note).toContain("'Occursus cum communitate Hebraica (apud forum Rybné námestie'");
   });
 
   it('creates the 1948 Lenten address as discourse-address and leaves Ad clerum indigenam matched', () => {

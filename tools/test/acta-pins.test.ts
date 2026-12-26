@@ -167,6 +167,16 @@ describe('Acta pins', () => {
     expect(pinFor(entry({ incipit: null }), 'rp:pius-xii', two)).toBeUndefined();
   });
 
+  it('an address reads its curated incipit (addressIncipit), the OCR corrected, not the parser\'s head', () => {
+    // AAS 24 (1932) 65: the index prints `F piaciuto`; ACTA_ADDRESS_INCIPITS reads *È piaciuto*.
+    const acta = { series: 'AAS', volume: 24, year: 1932, page: 65 } as const;
+    const pins = indexPins([aasPin('mag:pius-xi/e-piaciuto-1932', 'È piaciuto', { acta })]);
+    const address = entry({ volume: 24, year: 1932, page: 65, pope: 'Pius XI', category: 'ALLOCUTIONES', date: '1932-02-12', incipit: 'F piaciuto' });
+    expect(pinFor(address, 'rp:pius-xi', pins)?.id).toBe('mag:pius-xi/e-piaciuto-1932');
+    // An address with no curated row has no incipit to test, whatever head the parser reads.
+    expect(pinFor({ ...address, page: 66 }, 'rp:pius-xi', indexPins([aasPin('mag:pius-xi/f-piaciuto-1932', 'F piaciuto', { acta: { ...acta, page: 66 } })]))).toBeUndefined();
+  });
+
   it('two ASS pins on one reference: the opening-derived incipit chooses', () => {
     const acta = { series: 'ASS', volume: 20, year: 1887, page: 209 } as const;
     const pins = indexPins([

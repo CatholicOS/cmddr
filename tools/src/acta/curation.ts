@@ -1256,11 +1256,19 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
   },
   // The owner's ruling C of 2026-12-26 (homilies and addresses spec §5.7), as corrected by the second
   // rulings: of the 22 entries the addresses report (§4) lists as consistory acts or press conferences,
-  // 12 are held, each by its own row -- the three acts of the 1920 consistory, the seven in-flight press
-  // conferences of 2008-2012 and two question-and-answer dialogues -- and 10 are released as addresses.
+  // 12 are held, each by its own row -- the three acts of the 1920 consistory the filter lists, the seven
+  // in-flight press conferences of 2008-2012 and two question-and-answer dialogues -- and 10 are released
+  // as addresses. A fourth act of that consistory, the Optio at 588, is held by ruling A of the final review.
   '1920:585': {
     indexLine: "1920 Dec. 16 Consistorium secretum. 585",
-    reason: "AAS 12 (1920) 585, aas-12-1920.txt l. 378: the secret consistory of 16 December 1920 itself. One of the three acts of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    reason: "AAS 12 (1920) 585, aas-12-1920.txt l. 378: the line names the secret consistory of 16 December 1920 itself, whose acts open at p. 585 -- the volume (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26) prints there 'Consistorium secretum, cuius Acta ex ordine referuntur: / I. - CAMERARIATUS SACRI S. R. E. CARDINALIUM COLLEGII', then on the same page 'II. - ALLOCUTIO SS. D. N. BENEDICTI PP. XV / Cum multa hoc tempore'. The line is the consistory, not an address: the allocution it opens with is created from its own curated entry (ACTA_CURATED_ENTRIES '1920:585', the index's l. 380 'Allocutio'). The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings; the line reworded by ruling A of the final review))."
+  },
+  // The owner's ruling A of 2026-12-26 (final review): the option for the suburbicarian see of
+  // Frascati, which the parser read under the Allocutio heading, is a consistory act like the
+  // provision and the pallium. The word filter of §4 did not list it.
+  '1920:588': {
+    indexLine: "Optio ad Ecclesiam suburbicariam Tusculanam . . 588",
+    reason: "AAS 12 (1920) 588, aas-12-1920.txt l. 381: the option of Cardinal Cagliero for the suburbicarian church of Frascati in the consistory of 16 December 1920. The parser reads the line under the index's l. 380 'Allocutio', but the volume (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26) prints it as the consistory's third act, after the allocution: 'III. - OPTIO AD TUSCULANAM ECCLESIAM / Postea Emus et Rmus D. Ioannes, tituli Sancti Bernardi ad Thermas, S. R. E. Presbyter Cardinalis Cagliero, optavit ecclesiam suburbicariam Tusculanam.' An act of the consistory, as the provision (589) and the pallium (593) are, not an address. Held, not created (owner, 2026-12-26 (ruling A of the final review))."
   },
   '1920:589': {
     indexLine: "Provisio ecclesiarum 589",
@@ -1587,6 +1595,31 @@ export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
       + "riuniti ancora una volta intorni / a Noi, diletti figli', with the note '* Data die 23 Martii mensis a. 1949.' -- Pius XII's "
       + "Lenten address to the parish priests and Lenten preachers of Rome, 23 March 1949, as the line dates it. Added as a curated entry "
       + "(owner, 2026-12-26 (spec §5.7, second rulings)); created as discourse-address by its ACTA_CREATE_AS row.",
+  },
+  // The owner's ruling A of 2026-12-26 (final review): the allocution of the 1920 consistory, which the
+  // index enters by the heading 'Allocutio' alone, no page beside it. Its key is the page the parser's
+  // line for the consistory itself (ACTA_HOLDS '1920:585', held) reads: the allocution opens on that page.
+  '1920:585': {
+    file: 'tools/fixtures/acta/aas-12-1920.txt',
+    lines: [378, 380],
+    indexLine: '1920 Dec. 16 Consistorium secretum. 585 / Camerariatus sacri S. R. E. Cardinalium Collegii . . / Allocutio',
+    category: 'ALLOCUTIO',
+    pope: 'Benedictus XV',
+    date: '1920-12-16',
+    page: 585,
+    description: 'Allocutio in Consistorio secreto',
+    evidence: "aas-12-1920.txt l. 378 '1920 Dec. 16 Consistorium secretum. 585', l. 379 'Camerariatus sacri S. R. E. Cardinalium Collegii . .', "
+      + "l. 380 'Allocutio': the index names the allocution of the secret consistory of 16 December 1920 by its heading alone, with no page, "
+      + "so the parser opens no entry for it (it reads l. 378 as the consistory, held as ACTA_HOLDS '1920:585', and l. 381 as the Optio, "
+      + "held as ACTA_HOLDS '1920:588'). The volume (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26) prints at "
+      + "p. 585 'SACRUM CONSISTORIUM / Die 16 decembris 1920, in palatio Apostolico Vaticano, habitum est / Consistorium secretum, cuius Acta "
+      + "ex ordine referuntur: / I. - CAMERARIATUS …', then 'II. - ALLOCUTIO SS. D. N. BENEDICTI PP. XV / Cum multa hoc tempore, ut scitis, "
+      + "Nobis sollicitudinis sint', running to p. 588 'Restat ut Episcoporum ordinem suppleamus.' vatican.va gives the same act: "
+      + "'Allocuzione durante il Concistoro segreto (16 dicembre 1920)', headed 'CONCISTORO SEGRETO / ALLOCUZIONE DEL SANTO PADRE BENEDETTO XV "
+      + "/ CUM MULTA HOC', 'Giovedì, 16 dicembre 1920' (hf_ben-xv_spe_19201216_concistoro-segreto, https://www.vatican.va/content/benedict-xv/it/"
+      + "speeches/documents/hf_ben-xv_spe_19201216_concistoro-segreto.html; the PDF of the same name, read 2026-12-26). No record cites "
+      + "p. 585: the Camerariatus, which the page also opens, is not an entry. Added as a curated entry (owner, 2026-12-26 (ruling A of "
+      + "the final review)).",
   },
   // The owner's ruling of 2026-12-26 on the 1964 canonisation: the line at 901 is the decree, held
   // (ACTA_HOLDS '1964:901'); the homily the same rite prints at 903 is created at its own page.
@@ -2314,15 +2347,24 @@ export interface AddressIncipitRow {
   incipit: string;
   /** Where the incipit is read, quoted, and the owner's sorting it follows. */
   evidence: string;
+  /**
+   * The parser's head, as the OCR reads it, that the incipit corrects (`F piaciuto` for *È
+   * piaciuto*): the title then reads the incipit in its place, before the index's description
+   * (the owner's ruling B of the final review, 2026-12-26). The creator throws if the parser's
+   * head is no longer this.
+   */
+  printed?: string;
 }
 
 /**
  * The true incipits among the heads the index prints under *Homiliae*, *Sermones* and
  * *Allocutiones* (homilies and addresses spec §5.1, the owner's ruling 1 of 2026-12-26): an
  * entry of these categories takes the provisional id unless a row here names its incipit,
- * keyed by curationKey. The 29 rows are the 28 heads the owner confirmed from the draft list of the
- * addresses report §3 heads (the second rulings of 2026-12-26, spec §5.7 B; *La vostra presenza* opens two
- * acts), three with the OCR corrected; every other head stays provisional. The data test holds every key
+ * keyed by curationKey. The 31 rows: 29 for the 28 heads the owner confirmed from the draft list of the
+ * addresses report §3 heads (the second rulings of 2026-12-26, spec §5.7 B; *La vostra presenza* opens
+ * two acts), three of them with the OCR corrected; the sermon of 1919 split from *Nobis quidem* (AAS 11 (1919) 111);
+ * and the allocution of the 1920 consistory (AAS 12 (1920) 585, a curated entry; ruling A of the final
+ * review). Every other head stays provisional. The data test holds every key
  * to a parsed AAS entry whose raw text carries the quoted line.
  */
 export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> = {
@@ -2330,6 +2372,11 @@ export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> 
     indexLine: "La vostra presenza. - Ad christifideles, qui occasione solemnium saecularium pacis per Constantinianum edictum Ecclesiae partae, almam Urbem peregrini petierunt",
     incipit: "La vostra presenza",
     evidence: "AAS 5 (1913) 147, aas-05-1913.txt ll. 294-297: the index sets the act's opening words before its description, as it cites a letter (`La vostra presenza. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+  },
+  '1920:585': {
+    indexLine: "Allocutio",
+    incipit: "Cum multa hoc tempore",
+    evidence: "AAS 12 (1920) 585, the curated entry ACTA_CURATED_ENTRIES '1920:585' (aas-12-1920.txt l. 380 'Allocutio'): the volume prints 'II. - ALLOCUTIO SS. D. N. BENEDICTI PP. XV / Cum multa hoc tempore, ut scitis, Nobis sollicitudinis sint' (the store text ~/development/sources/AAS/txt/aas-12-1920.txt, read 2026-12-26), and vatican.va heads the allocution 'CUM MULTA HOC' (hf_ben-xv_spe_19201216_concistoro-segreto). An incipit (owner, 2026-12-26 (ruling A of the final review))."
   },
   '1936:373': {
     indexLine: "1936 Sept. 14 La vostra presenza. - In Arce Gandulphi, Ssmus D. N. Pius Pp. XI, adstantibus Episcopis, sacerdotibus, re­ ligiosis et fidelibus ex Hispania profugis, haec verba fecit 373",
@@ -2379,12 +2426,14 @@ export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> 
   '1932:65': {
     indexLine: "1932 Febr. 12 F piaciuto. - Ad Christi fideles universos: habita in sacro­ sancta patriarchali Basilica Vaticana post peractam sollemniter Cappellani Papalem, die coronationis Sanctitatis Suae . .65",
     incipit: "È piaciuto",
-    evidence: "AAS 24 (1932) 65, aas-24-1932.txt ll. 370-373: the index sets the act's opening words before its description, as it cites a letter (`F piaciuto. - …`); the index's `F piaciuto` is the OCR's `F` for `È`; corrected by the owner's ruling. Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    evidence: "AAS 24 (1932) 65, aas-24-1932.txt ll. 370-373: the index sets the act's opening words before its description, as it cites a letter (`F piaciuto. - …`); the index's `F piaciuto` is the OCR's `F` for `È`; corrected by the owner's ruling, in the title too (ruling B of the final review). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    printed: "F piaciuto",
   },
   '1929:103': {
     indexLine: "1929 Febr. 11 II Nostro benvenuto. - Ad Parochos Urbis et concionato­ res sacri temporis quadragesimalis 103",
     incipit: "Il Nostro benvenuto",
-    evidence: "AAS 21 (1929) 103, aas-21-1929.txt ll. 336-337: the index sets the act's opening words before its description, as it cites a letter (`II Nostro benvenuto. - …`); the index's `II` is the OCR's for `Il`; corrected by the owner's ruling. Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    evidence: "AAS 21 (1929) 103, aas-21-1929.txt ll. 336-337: the index sets the act's opening words before its description, as it cites a letter (`II Nostro benvenuto. - …`); the index's `II` is the OCR's for `Il`; corrected by the owner's ruling, in the title too (ruling B of the final review). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    printed: "II Nostro benvenuto",
   },
   '1926:432': {
     indexLine: "1926 oct. 28 Iam finis. - Ad novensiles Episcopos e clero indigena Si­ nensi, habita inter Missarum solemnia consecrationis eorumdem in festo SS. App. Simonis et Iudae die xxviii octobris MDCCCCXXVI in Basilica Vaticana . . . 432",
@@ -2404,7 +2453,8 @@ export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> 
   '1940:5': {
     indexLine: "1939 Dec. 24 In questo giórno. - A Ssmo D. N. Pio Pp. XII habito, in pervigilio Nativitatis D. N. I. Ch., adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis 5",
     incipit: "In questo giorno",
-    evidence: "AAS 32 (1940) 5, aas-32-1940.txt ll. 360-363: the index sets the act's opening words before its description, as it cites a letter (`In questo giórno. - …`); the index's `giórno` carries an OCR accent; corrected by the owner's ruling. Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    evidence: "AAS 32 (1940) 5, aas-32-1940.txt ll. 360-363: the index sets the act's opening words before its description, as it cites a letter (`In questo giórno. - …`); the index's `giórno` carries an OCR accent; corrected by the owner's ruling, in the title too (ruling B of the final review). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    printed: "In questo giórno",
   },
   '1912:261': {
     indexLine: "1912 Apr. 14 Je vous remercie. - Ad pueros prima vice sacra Com­ munione refectos, qui, Sedem apostolicam venera­ turi, e Gallia peregrinantes advenerunt ....",

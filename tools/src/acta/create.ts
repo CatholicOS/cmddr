@@ -47,6 +47,7 @@ import { ACTA_POPES } from './popes.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
 import { indexPins, loadActaPins, pinKey, type ActaPin } from './pins.js';
+import { ADDRESS_CATEGORIES, addressIncipit, addressRuled } from './address.js';
 
 import { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
@@ -158,34 +159,9 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
   },
 };
 
-/**
- * The categories of the address rule (homilies and addresses spec §5.1): their heads are mostly
- * occasions and addressees, not incipits. With the two sibling headings of the owner's ruling D
- * (spec §5.7).
- */
-export const ADDRESS_CATEGORIES: ReadonlySet<string> = new Set(['Homiliae', 'Sermones', 'Allocutiones', 'Concilium Vaticanum II (ritus)', 'Sollemnes canonizationes']);
-
-/**
- * Whether the address rule governs the entry: an AAS entry of ADDRESS_CATEGORIES, or one ACTA_CREATE_AS names.
- * It also decides the owner's rule A (spec §5.7): such an entry is held as a possible identity only
- * against a record of its own genre, and two such entries of one date on different pages are distinct acts.
- */
-const addressRuled = (entry: ActaEntry): boolean =>
-  entry.series !== 'ASS'
-  && (ADDRESS_CATEGORIES.has(categoryForHeading(entry.category)?.id ?? '') || ACTA_CREATE_AS[curationKey(entry)] !== undefined);
-
-/**
- * The incipit the creator reads for an entry (the owner's ruling 1 of 2026-12-26): for an AAS
- * entry of the address categories, or an ACTA_CREATE_AS entry, only a curated
- * ACTA_ADDRESS_INCIPITS row's, since the parser's head there is usually an occasion or an
- * addressee (`Ad novum Legatum Reipublicae Dominicanae`, AAS 40 (1948) 73) -- so the entry takes
- * the provisional id, and stays in the incipit-less class of the possible-identity rule (spec
- * §5.2). Any other entry's own `incipit`. The title keeps the head (actaTitle); an ASS entry is
- * never affected (its incipit is assIncipit's). The matcher reads `entry.incipit` unchanged.
- */
-export function addressIncipit(entry: ActaEntry, table: Readonly<Record<string, AddressIncipitRow>> = ACTA_ADDRESS_INCIPITS): string | null {
-  return addressRuled(entry) ? table[curationKey(entry)]?.incipit ?? null : entry.incipit;
-}
+// The address rule's categories and incipit (ADDRESS_CATEGORIES, addressRuled, addressIncipit)
+// live in address.ts, which pins.ts reads too; re-exported here.
+export { ADDRESS_CATEGORIES, addressIncipit } from './address.js';
 
 /**
  * Harvested categories deliberately *not* created from the *Acta*, with the reason: each
@@ -430,6 +406,25 @@ export function actaTitle(entry: ActaEntry): string {
 }
 
 /**
+ * The head of an entry's description as `createFromActa` quotes it -- to the first full stop
+ * or colon that no abbreviation explains, and at most `limit` characters -- except that a
+ * parenthesis open at either cut runs on to its close: `Sodalibus ... Italicorum (A.C.L.I.)`,
+ * `Reformatorum (v. « Trappisti »)`. Nothing after the close is read.
+ */
+export function headClosingParentheses(description: string, limit = 60): string {
+  let depth = 0;
+  for (let i = 0; i < description.length; i++) {
+    const c = description[i]!;
+    if (c === '(') depth++;
+    else if (c === ')') { depth = Math.max(0, depth - 1); if (depth === 0 && i >= limit) return description.slice(0, i + 1); }
+    else if (depth === 0 && i >= limit) return description.slice(0, i);
+    else if (depth === 0 && (c === '.' || c === ':') && /\s/.test(description[i + 1] ?? '')
+      && !/[A-Z]/.test(description[i - 1] ?? '')) return description.slice(0, i);
+  }
+  return description;
+}
+
+/**
  * An unbalanced bracket, a character outside letters, digits and the index's punctuation,
  * or a lone capital hyphenated to the word after it (`G-UYANAE`, AAS 51 (1959) 21;
  * `G-AUHATINAE`, AAS 62 (1970) 29: the OCR's mark inside a see's name).
@@ -599,6 +594,24 @@ const classOf = (category: ActaCategory): GenreClass | null =>
   category.classes.length === 1 ? category.classes[0]! : null;
 
 /**
+ * An entry whose head an ACTA_ADDRESS_INCIPITS row corrects (`printed`: the OCR's `F piaciuto`
+ * for *È piaciuto*), with the row's incipit as its head, so the title reads the corrected words
+ * before the index's description (the owner's ruling B of the final review, 2026-12-26). So too a
+ * curated entry (ACTA_CURATED_ENTRIES), which has no head of its own, where a row names its
+ * incipit (*Cum multa hoc tempore*, AAS 12 (1920) 585, ruling A). Any other entry as it is.
+ */
+function correctedHead(entry: ActaEntry, addressIncipits: Readonly<Record<string, AddressIncipitRow>>): ActaEntry {
+  if (!addressRuled(entry)) return entry;
+  const row = addressIncipits[curationKey(entry)];
+  if (row !== undefined && entry.pageSource === 'curated' && entry.incipit === null) return { ...entry, incipit: row.incipit };
+  if (row?.printed === undefined) return entry;
+  if (entry.incipit !== row.printed) {
+    throw new Error(`stale ACTA_ADDRESS_INCIPITS row ${curationKey(entry)}: it corrects the head '${row.printed}', and the parser reads '${entry.incipit}'`);
+  }
+  return { ...entry, incipit: row.incipit };
+}
+
+/**
  * The record for an entry that passed every rule (spec §4). `source.url` is the
  * whole-volume PDF for a volume source (1909-2002) and null for an index PDF (the
  * fascicle era), `source.retrieved` the fixture's date, both from the sources table
@@ -621,7 +634,7 @@ export function toActaDocument(
       : mintId(issuerId, incipit, entry.date),
     // An ASS entry with no description (ASS 8 (1874) 493: the scan read no display heading)
     // takes its opening as printed, as an AAS entry with none takes its incipit.
-    title: ass ? entry.description.trim() || (entry as AssEntry).opening.trim() : actaTitle(entry),
+    title: ass ? entry.description.trim() || (entry as AssEntry).opening.trim() : actaTitle(correctedHead(entry, addressIncipits)),
     idStatus: provisional ? 'provisional' : 'minted',
     genre: cls.genre,
     issuerId,
@@ -876,18 +889,25 @@ export function createFromActa(
     // S. Martini - Villavicentiensis (De Mitu). - A Vicariatu` is one head).
     // An entry of the address rule (addressIncipit) reads its parser's incipit as the head it is:
     // the title prints it, so the head's check applies, and the incipit's stricter one does not.
+    // For an address, the check runs a parenthesis open at the cut on to its close
+    // (`Italicorum (A.C.L.I.)`, `Reformatorum (v. « Trappisti »)`): the cut would leave a
+    // bracket the index closes, and read it as the OCR's. The note still quotes the cut head;
+    // the other entries keep the cut head (the comparison run reproduces the committed data).
     const ruled = !ass && addressRuled(entry);
-    const head = entry.incipit === null && entry.toponym === null ? entry.description.split(/(?<![A-Z])[.:]\s/)[0]!.slice(0, 60)
+    const described = entry.incipit === null && entry.toponym === null;
+    const head = described ? entry.description.split(/(?<![A-Z])[.:]\s/)[0]!.slice(0, 60)
       : ruled ? entry.incipit : null;
+    const wholeHead = described && ruled ? headClosingParentheses(entry.description) : head;
     const fromVolume = sourceOfEntry(entry)?.kind === 'volume';
     // In a volume, a head or toponym that opens with anything but a capital or a guillemet
     // (`-Hodiernos Namurcensis`, `8. Fidei in Argentina`, `privilegiis Basilicae Minoris` --
     // a continuation line read as an entry), or that mixes cases inside a word (`lAbenti`,
     // `BaMasensis`), is the OCR's too.
     const headDamaged = (t: string) => fromVolume && (!/^[\p{Lu}«]/u.test(t) || /\p{Ll}\p{Lu}/u.test(t));
-    const checks: { text: string | null; kind: 'incipit' | 'toponym' | 'head of the entry' }[] = [
-      { text: ruled ? null : entry.incipit, kind: 'incipit' }, { text: entry.toponym, kind: 'toponym' }, { text: head, kind: 'head of the entry' }];
-    const damaged = ass ? undefined : checks.find(({ text: t, kind }) => t !== null
+    const checks: { text: string | null; tested: string | null; kind: 'incipit' | 'toponym' | 'head of the entry' }[] = [
+      { text: ruled ? null : entry.incipit, tested: ruled ? null : entry.incipit, kind: 'incipit' },
+      { text: entry.toponym, tested: entry.toponym, kind: 'toponym' }, { text: head, tested: wholeHead, kind: 'head of the entry' }];
+    const damaged = ass ? undefined : checks.find(({ tested: t, kind }) => t !== null
       && !(kind === 'incipit' && entry.incipitCurated)   // a curated split's incipit is read from the act (ACTA_INDEX_SPLITS)
       && (ocrDamaged(t) || (fromVolume && kind === 'incipit' && incipitDamaged(t)) || (kind !== 'incipit' && headDamaged(t))));
     if (damaged !== undefined) {
@@ -904,7 +924,9 @@ export function createFromActa(
       }
     }
     // §5 -- the owner's holds.
-    const curated = ACTA_HOLDS[key];
+    // A curated entry is the ruling that adds it: a hold at its key holds the parsed line
+    // beside it (ACTA_HOLDS '1920:585', the consistory; the allocution is curated there).
+    const curated = entry.pageSource === 'curated' ? undefined : ACTA_HOLDS[key];
     if (curated !== undefined) {
       hold(entry, 'curated', curated.reason);
       continue;

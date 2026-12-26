@@ -1,5 +1,6 @@
 import { mintProvisionalId, parseId } from '../ids.js';
 import type { DocumentRecord } from '../types.js';
+import { isActaShelf } from '../acta/shelves.js';
 
 /** A provisional id without its ordinal: `…-2013-10-13-3` -> `…-2013-10-13`. Only a suffix
  *  after the full date is an ordinal, so the day segment is never misread as one. */
@@ -9,7 +10,7 @@ const byTitle = (a: DocumentRecord, b: DocumentRecord): number =>
   a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
 
 /** An *Acta*-born record: it took its place from the Acta index, so it carries `acta`. */
-const isActaBorn = (d: DocumentRecord): boolean => /^(aas|ass)\//.test(d.source?.shelf ?? '') && d.acta !== undefined;
+const isActaBorn = (d: DocumentRecord): boolean => isActaShelf(d.source?.shelf) && d.acta !== undefined;
 
 /** Genres whose ordinal groups follow the Acta page. Every other genre keeps title order,
  *  so no existing id moves (owner ruling 2026-12-26; rule for other genres pending). */

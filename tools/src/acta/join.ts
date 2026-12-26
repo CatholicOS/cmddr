@@ -433,7 +433,8 @@ export function loadActaIndexes(sources: readonly ActaSource[] = ACTA_SOURCES, l
 /**
  * The curated entries of one source (ACTA_CURATED_ENTRIES): each becomes an entry of the parsed index,
  * marked `pageSource: 'curated'`, whose `raw` is the quoted fixture lines. A row whose key the parser
- * itself now reads an entry at, or whose lines the fixture no longer carries, is a hard error. So is a
+ * itself now reads an entry at (one that no ACTA_HOLDS row holds, or one read from the row's own lines),
+ * or whose lines the fixture no longer carries, is a hard error. So is a
  * parsed entry read from the same lines that no ACTA_HOLDS row holds (`holds`; a test passes its own):
  * one line would otherwise become two records (the 1964 canonisation: the decree at 901 is held, the
  * homily curated at 903).
@@ -450,8 +451,13 @@ export function applyCuratedEntries(r: ActaParseResult, s: ActaSource, rows: rea
       date: row.date, incipit: null, quoted: false, toponym: null, description: row.description, raw: quoted.join('\n'), pageSource: 'curated',
     };
     if (curationKey(entry) !== key) throw new Error(`curated entry ${key}: the row names ${curationKey(entry)}`);
-    if (r.entries.some((e) => curationKey(e) === key)) throw new Error(`stale curated entry ${key}: the parser now reads an entry there`);
     const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
+    // A parsed entry at the key is the parser reading the act itself -- unless an ACTA_HOLDS row
+    // holds it and it is read from other lines: the line of the 1920 consistory, whose acts open at
+    // the page the allocution does (ACTA_HOLDS '1920:585'). A held key never holds the curated entry.
+    if (r.entries.some((e) => curationKey(e) === key && (holds[key] === undefined || flat(e.raw) === flat(entry.raw)))) {
+      throw new Error(`stale curated entry ${key}: the parser now reads an entry there`);
+    }
     for (const e of r.entries.filter((x) => x.pageSource !== 'curated' && flat(x.raw) === flat(entry.raw))) {
       if (holds[curationKey(e)] === undefined) {
         throw new Error(`curated entry ${key}: the parsed entry ${curationKey(e)} is read from the same lines and no ACTA_HOLDS row holds it`);
