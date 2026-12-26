@@ -92,6 +92,45 @@ export function applyPageCorrections(result: ActaParseResult, rows: readonly { k
   return n;
 }
 
+/**
+ * Divide an entry the parser read as two run together, from a curated split
+ * (ACTA_INDEX_SPLITS): the row names the merged entry by its key, the text of its description
+ * at which the second entry begins (`at`), and the second entry's incipit, description, date
+ * and page. The merged description is cut before `at`; the second entry, inserted after it,
+ * takes the merged entry's pope, category and part, and the raw lines from the one printing its
+ * incipit's last word. A key no entry answers to, or a description that no longer carries `at`
+ * followed by exactly the second entry's text, is a stale row and a hard error. Returns the
+ * number of entries split.
+ */
+export function applyIndexSplits(
+  result: ActaParseResult,
+  rows: readonly { key: string; at: string; entry: { incipit: string; description: string; date: string; page: number } }[],
+  label: string,
+): number {
+  let n = 0;
+  for (const row of rows) {
+    const e = result.entries.find((x) => pagelessKey(x) === row.key);
+    if (e === undefined) throw new Error(`stale index split ${row.key} in ${label}: no entry of the fixture is opened under that key`);
+    const at = e.description.indexOf(row.at);
+    if (at < 0 || e.description.slice(at + row.at.length) !== row.entry.description) {
+      throw new Error(`stale index split ${row.key} in ${label}: the description no longer carries '${row.at}' followed by the second entry's text`);
+    }
+    const lines = e.raw.split('\n');
+    const tail = row.entry.incipit.split(' ').pop()!;
+    const from = lines.findIndex((l, i) => i > 0 && l.includes(`${tail}.`));
+    const second: ActaEntry = {
+      ...e, incipit: row.entry.incipit, quoted: false, toponym: null, description: row.entry.description,
+      date: row.entry.date, page: row.entry.page, raw: from > 0 ? lines.slice(from).join('\n') : e.raw, incipitCurated: true,
+    };
+    delete second.pageSource; delete second.printedPage; delete second.dateNote; delete second.dateNoteRef; delete second.alsoPages;
+    e.description = e.description.slice(0, at).trim();
+    if (from > 0) e.raw = lines.slice(0, from).join('\n');
+    result.entries.splice(result.entries.indexOf(e) + 1, 0, second);
+    n++;
+  }
+  return n;
+}
+
 export type PageRun = [number, number];
 
 export interface IndexGeneralis {

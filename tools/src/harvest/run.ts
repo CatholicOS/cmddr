@@ -450,7 +450,7 @@ assertOverrideSubjectsKept(overrideSubjects, pinJoins);
     console.warn(`Flagged pinned record ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map(finalId).join(', ')}`);
   }
   if (audit.length) {
-    console.warn(`Flagged pinned records against other pinned records only: ${audit.length} (listed in docs/superpowers/reports/2026-12-24-aas-ungated.md §4.2)`);
+    console.warn(`Flags on pinned records against other pinned records only: ${audit.length} on ${new Set(audit.map((f) => f.record)).size} records (listed in docs/superpowers/reports/2026-12-24-aas-ungated.md §4.2)`);
   }
 }
 {

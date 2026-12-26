@@ -413,7 +413,7 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
 
     it('creates a pinned incipit-less act and holds a new entry of the date on another reference (in-run possible-identity)', () => {
       const bare = { ...first, page: 404, incipit: null, raw: '2 Martii 1930 Ad Episcopos .... 404' };
-      const pins = indexPins([{ id: 'mag:pius-xi/epistle-1930-03-02', idStatus: 'provisional', acta: { series: 'AAS', volume: 22, year: 1930, page: 404 } }]);
+      const pins = indexPins([{ id: 'mag:pius-xi/letter-1930-03-02', idStatus: 'provisional', acta: { series: 'AAS', volume: 22, year: 1930, page: 404 } }]);
       const r = run([first, bare], [], pins);
       expect(r.created.map((c) => c.entry)).toEqual([bare]);
       expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[first, 'possible-identity']]);
@@ -473,6 +473,48 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       const both = indexPins([{ id: 'mag:pius-xi/cum-proxime-1930', idStatus: 'minted', incipit: 'Cum proxime', acta: { series: 'AAS', volume: 22, year: 1930, page: 101 } },
         { id: 'mag:pius-xi/cum-proxime-1930', idStatus: 'minted', incipit: 'Cum proxime', acta: { series: 'AAS', volume: 22, year: 1930, page: 202 } }]);
       expect(run([first, twice], [], both).held.map((h) => h.reason)).toEqual(['id-collision', 'id-collision']);
+    });
+
+    // PR #79 (CodeRabbit): a pinned record absent from the run is compared by incipit across years,
+    // as a present one is (spec §4.3), not by its slug and year alone.
+    it('holds a new entry whose incipit a pinned record absent from the run carries in another year', () => {
+      const r = run([second], [], pinned(first, 'mag:pius-xi/cum-proxime-1930'));
+      expect(r.created).toEqual([]);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[second, 'same-incipit-elsewhere']]);
+      expect(r.held[0]!.note).toContain('mag:pius-xi/cum-proxime-1930 (pinned on AAS 22 (1930) 101)');
+      // A distinct-acts row (ACTA_DISTINCT) naming the pin's reference lets it through.
+      const distinct = { 'AAS:22:101': { distinctFrom: ['AAS:23:202'], evidence: 'test' } };
+      const through = createFromActa(matchActa([second], []), [], '2026-09-12', ASS_DISTINCT, pinned(first, 'mag:pius-xi/cum-proxime-1930'), { actaDistinct: distinct });
+      expect(through.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1931']);
+    });
+
+    it('creates two entries of one incipit an ACTA_DISTINCT row rules distinct acts, and holds them without it', () => {
+      const distinct = { 'AAS:22:101': { distinctFrom: ['AAS:23:202'], evidence: 'test' } };
+      const r = createFromActa(matchActa([first, second], []), [], '2026-09-12', ASS_DISTINCT, new Map(), { actaDistinct: distinct });
+      expect(r.held).toEqual([]);
+      expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930', 'mag:pius-xi/cum-proxime-1931']);
+      // Without the row both are held, as above; a row naming another reference releases neither.
+      const other = createFromActa(matchActa([first, second], []), [], '2026-09-12', ASS_DISTINCT, new Map(), { actaDistinct: { 'AAS:22:101': { distinctFrom: ['AAS:23:203'], evidence: 'test' } } });
+      expect(other.created).toEqual([]);
+      expect(other.held.map((h) => h.reason)).toEqual(['same-incipit-elsewhere', 'same-incipit-elsewhere']);
+    });
+
+    // PR #79 (CodeRabbit, architecture): a provisional pin protects its reference's ordinal, not
+    // whatever act the reference now carries; its genre and date must be the record's.
+    it('counts a provisional pin as the record\'s only where its genre and date, ordinal stripped, are the record\'s', () => {
+      const substitute = { ...first, page: 404, date: '1930-05-01', incipit: null, description: 'Ad Episcopum Alium', raw: '1 Maii 1930 Ad Episcopum Alium .... 404' };
+      const other = { ...first, page: 500, date: '1930-05-01', incipit: 'Aliud opus', description: 'Ad Quendam', raw: '1 Maii 1930 Aliud opus. Ad Quendam .... 500' };
+      const provisional = (id: string) => indexPins([{ id, idStatus: 'provisional', acta: { series: 'AAS', volume: 22, year: 1930, page: 404 } }]);
+      // The pin names another date: not the record's pin, and the two new entries are held alike.
+      const stale = run([substitute, other], [], provisional('mag:pius-xi/letter-1930-03-02'));
+      expect(stale.created).toEqual([]);
+      expect(stale.held.map((h) => [h.entry.page, h.reason])).toEqual([[404, 'possible-identity'], [500, 'possible-identity']]);
+      // Another genre: the same.
+      expect(run([substitute, other], [], provisional('mag:pius-xi/apostolic-letter-1930-05-01')).created).toEqual([]);
+      // The record's genre and date, with an ordinal: pinned, kept and flagged, the other held.
+      const kept = run([substitute, other], [], provisional('mag:pius-xi/letter-1930-05-01-2'));
+      expect(kept.created.map((c) => c.entry)).toEqual([substitute]);
+      expect(kept.held.map((h) => [h.entry, h.reason])).toEqual([[other, 'possible-identity']]);
     });
   });
 
@@ -637,6 +679,16 @@ describe('createFromActa on the volumes (acta volumes spec §5)', () => {
     expect(notes(mixed)).toEqual(Array(2).fill(['page-shared', 'a matched shelf document and 1 other entry of the index cite']));
   });
 
+  // PR #79 (CodeRabbit): a pinned entry on a page a matched shelf document cites is no flag but an
+  // identity question; writing both would fail invariant 25 after the harvest, so it fails before.
+  it('throws, naming the page, the shelf record and the pin, when a pinned entry shares its page with a matched shelf document', () => {
+    const shelf = doc({ id: 'mag:franciscus-i/ius-nativum-2023', incipit: 'Ius nativum', date: '2023-02-20' });
+    const alt = entry({ incipit: 'Alterum opus', date: '2023-02-21', page: 263 });
+    const pins = indexPins([{ id: 'mag:franciscus-i/alterum-opus-2023', idStatus: 'minted', incipit: 'Alterum opus', acta: { series: 'AAS', volume: 115, year: 2023, page: 263 } }]);
+    expect(() => run([entry({ page: 263 }), alt], [shelf], pins))
+      .toThrow(/AAS:115:263.*mag:franciscus-i\/ius-nativum-2023.*mag:franciscus-i\/alterum-opus-2023.*ACTA_SHARED_PAGES/);
+  });
+
   it('never creates a month-only entry, and holds an OCR-damaged incipit or toponym', () => {
     const month = run([pius({ date: '1929-03', incipit: 'Pro munere', page: 317 })], []);
     expect(month.created).toEqual([]);
@@ -659,7 +711,8 @@ describe('createFromActa on the volumes (acta volumes spec §5)', () => {
     const typeset = run([
       entry({ pope: 'Franciscus', year: 2019, volume: 111, category: 'LITTERAE APOSTOLICAE MOTU PROPRIO DATAE', date: '2019-06-01', page: 1, incipit: 'Lex N. DCXXVI', description: 'De re', raw: 'x' }),
       entry({ pope: 'Franciscus', year: 2019, volume: 111, category: 'LITTERAE APOSTOLICAE', date: '2019-11-30', page: 2, incipit: 'Il 30 novembre 2019', quoted: true, description: 'De re', raw: 'x' }),
-    ], []);
+      // No pins: the committed pin of *Il 30 novembre 2019* stands on its own reference, and would hold this one (PR #79).
+    ], [], new Map());
     expect(typeset.created.map((c) => c.entry.page)).toEqual([1, 2]);
     // A toponym-and-incipit constitution of 1958 mints from the incipit, the toponym in the title.
     const both = run([entry({
@@ -668,6 +721,14 @@ describe('createFromActa on the volumes (acta volumes spec §5)', () => {
       raw: '1957 Apr. 10 SANTAREMENSIS (Obidensis). Cum sit. - Distractis quibusdam municipiis 24',
     })], []);
     expect(both.created[0]!.record).toMatchObject({ id: 'mag:pius-xii/cum-sit-1957', title: 'Santaremensis (Obidensis). Cum sit. Distractis quibusdam municipiis' });
+  });
+
+  it('creates the second entry of a curated split, whose incipit the row reads from the act, though a volume\'s digit would hold it', () => {
+    // ACTA_INDEX_SPLITS (PR #79): *Il 27 aprile*, AAS 9-I (1917) 265, the date its incipit opens with being the letter's text.
+    const letter = pius({ pope: 'Benedictus XV', year: 1917, volume: 9, part: 'I', category: 'EPISTOLAE', date: '1917-05-05', page: 265,
+      incipit: 'Il 27 aprile', description: 'Ad Petrum S. R. E. card. Gasparri', raw: 'aprile. - Ad Petrum S. R. E. card. Gasparri' });
+    expect(run([letter], [], new Map()).held.map((h) => h.reason)).toEqual(['ocr-damaged']);
+    expect(run([{ ...letter, incipitCurated: true }], [], new Map()).created.map((c) => c.record.id)).toEqual(['mag:benedictus-xv/il-27-aprile-1917']);
   });
 });
 
@@ -807,7 +868,8 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     expect(r.created).toEqual([]);
     expect(r.held).toMatchObject([{ reason: 'same-incipit-elsewhere', candidates: [{ id: 'mag:leo-xiii/quod-iam-diu-1899' }] }]);
     // A word-boundary prefix only: `quod-iam-d` is no incipit of `quod-iam-diu-…`.
-    expect(run([e], [{ ...shelf, incipit: 'Quod iam d' }]).created).toHaveLength(1);
+    // No pins: a committed pin of the incipit on another reference would hold the entry (PR #79).
+    expect(run([e], [{ ...shelf, incipit: 'Quod iam d' }], new Map()).created).toHaveLength(1);
   });
 
   it('holds an entry beside a same-date record of any genre that prints no incipit (possible identity across genres)', () => {
@@ -1049,6 +1111,11 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
         expect(isActaBornIn(d!), `${p.id} is no longer Acta-born, nor shelved with the Acta`).toBe(true);
       } else {
         expect(keys.has(pinKey(p.acta)), `${p.id}: its reference ${pinKey(p.acta)} left data/`).toBe(true);
+        // The pin protects the ordinal, not whatever act the reference carries (PR #79): a record of
+        // the reference has the pin's genre and date, the ordinal set aside.
+        const stem = (id: string) => id.replace(/(-\d{4}-\d{2}-\d{2})-\d+$/, '$1');
+        expect(everything.filter((d) => d.acta && pinKey(d.acta) === pinKey(p.acta)).map((d) => stem(d.id)), `${p.id}: no record of its genre and date on ${pinKey(p.acta)}`)
+          .toContain(stem(p.id));
       }
     }
     const pinnedIds = new Set(ids);

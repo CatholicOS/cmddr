@@ -1257,6 +1257,28 @@ export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
   },
 };
 
+export interface IndexSplit {
+  /** The index lines of both entries, quoted as extracted. */
+  indexLines: string;
+  /** The text of the merged entry's description at which the second entry begins (cut off, with what follows). */
+  at: string;
+  /** The second entry, as its index lines print it and its own text dates and pages it. */
+  entry: { incipit: string; description: string; date: string; page: number };
+  /** The page the second entry opens, its dating formula, and the first entry's close, quoted with where they were read. */
+  evidence: string;
+}
+
+/**
+ * Two index entries the parser read as one -- the second's date column lost to the OCR, so its
+ * line ran on as the first's continuation -- keyed `{source}|{pageless key}` of the merged entry
+ * as the page corrections are, each row cutting the merged description at `at` and opening the
+ * second entry with its incipit, date and page. Applied after the pages (join.ts, applyIndexSplits),
+ * so the merged entry's key is the one its sidecar row names; a row whose entry the parser no longer
+ * reads, or whose description no longer carries `at` followed by the second entry's text, is a hard
+ * error (PR #79, CodeRabbit).
+ */
+export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {};
+
 export interface PageReading {
   /** The act's first page, read in the volume. */
   page: number;
@@ -1890,6 +1912,23 @@ export const ASS_DISTINCT: Readonly<Record<string, AssDistinctRow>> = {
     evidence: "ASS 40 (1907) 195-203, ass-40-1907.txt (the curated reading ASS:40:195): p. 195 ll. 6-7 'Breve solemnis beatificationis Ven. Iuliae Billiart, institu- / tricis Congregationis Sororum Beatae Mariae Virginis.', l. 12 'Quod Ioannes vidit in monte Sion Virginum agmen sequi'; dated p. 203 ll. 19-20 'Datum Romae apud Sanctum Petrum sub annulo Pisca- / toris, die XIX Martii anno MCMVI, Pontificatus Nostri anno III.'. The brief of the beatification of Julie Billiart. `religiosorum-ordinum-1906` is another act of the day, the motu proprio *Religiosorum Ordinum* (…/motu_proprio/documents/hf_p-x_motu-proprio_19060319_religiosorum-ordinum.html), whose incipit and form (a motu proprio, not a brief) differ.",
   },
 };
+
+/** Two index entries of one issuer and one incipit, ruled distinct acts, so the in-run guard creates both. */
+export interface ActaDistinctRow {
+  /** The references (pinKey, `AAS:{volume}[-{part}]:{page}`) of the other entries or pinned records the entry is not. */
+  distinctFrom: readonly string[];
+  /** The index lines of both entries, quoted, and the ruling. */
+  evidence: string;
+}
+
+/**
+ * AAS entries the in-run guard (create.ts, #72) would hold against another entry of the run, or a
+ * pinned record, carrying the same incipit, which a ruling has found to be two acts -- the
+ * *Acta* counterpart of ASS_DISTINCT, keyed by the entry's reference (pinKey). A row applies both
+ * ways: the entry is not held against the references it names, nor they against it. The data test
+ * holds every key and `distinctFrom` reference to an entry of the run with the same issuer and incipit.
+ */
+export const ACTA_DISTINCT: Readonly<Record<string, ActaDistinctRow>> = {};
 
 /**
  * #66's rulings on a record a shelf already holds (ASS-born documents spec §4.4; ass-rulings.ts).

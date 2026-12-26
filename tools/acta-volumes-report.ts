@@ -36,7 +36,9 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, actaSource, applyCuratedReferences, citeKey, citeRef, loadActaIndexes, sourceKeyOf, type ActaSource } from './src/acta/join.js';
 import { matchActa, correctedEntry, POPE_ISSUERS, isMonthOnly, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
-import { createFromActa, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason } from './src/acta/create.js';
+import {
+  candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
+} from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { ACTA_POPES } from './src/acta/popes.js';
 import { ACTA_CURATED_REFERENCES, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES } from './src/acta/curation.js';
@@ -935,6 +937,10 @@ ERAS['1909-1925'] = {
   reading2: (c) => {
     // The page rule's holds of Benedict XV's letters, which the shelf gate held before #72.
     const bxvShared = c.heldEntries('page-shared').filter((e) => catId(e) === 'Epistulae' && POPE_ISSUERS[e.pope] === 'rp:benedictus-xv');
+    // The fascicle signature an index page prints at its foot (`Acta, vol. X, n. 12. - 5-12-918.`), held by its own
+    // curated row (PR #79, the owner's ruling of 2026-12-26), not among the misspelt incipits.
+    const signatures = c.heldEntries('curated').filter((e) => /^Acta, vol/.test(e.incipit ?? ''));
+    const misspelt = (c.heldBy.get('curated') ?? 0) - signatures.length;
     // The created entries at a page read by hand, which the sentence below names one by one: its
     // count is §8's \`page read\` rows, and a row the sentence does not name (or names in vain) stops the report.
     const pageRead = c.createdPageRead.map((e) => citeRef(e));
@@ -991,11 +997,11 @@ ERAS['1909-1925'] = {
     `   against two shelf letters of the day under other incipits; three letters of 14 May 1923 against \`perlibenti-sane-1923\`,`,
     `   whose incipit the index prints as *Perlibenti* alone)${(c.heldBy.get('not-created-category') ?? 0) > 0 ? ` and ${c.heldBy.get('not-created-category')} in categories not created from the *Acta* (${c.notCreatedText})` : ''}; the OCR rule`,
     `   holds ${c.heldBy.get('ocr-damaged') ?? 0} whose incipit it damaged (${c.heldEntries('ocr-damaged').map((e) => `\`${e.incipit ?? e.description.split('. - ')[0]}\``).join(', ')}), each for a curated reading,`,
-    `   and ${c.heldBy.get('curated') ?? 0} curated rows (\`ACTA_HOLDS\`) hold the entries whose incipit the OCR misspells into a well-formed word the body`,
+    `   and ${misspelt} curated rows (\`ACTA_HOLDS\`) hold the entries whose incipit the OCR misspells into a well-formed word the body`,
     `   contradicts -- the fuzzy rule found their pages, and the body line the sidecar quotes is the evidence: *Una cum ofíiciosis*`,
     `   (AAS 5 (1913) 30: *officiosis*), *Incumbentes Nobis* (AAS 13 (1921) 186: *Incumbentis*), *Placet oculog* (AAS 13 (1921) 194:`,
     `   *oculos*), *Eapallensi in civitate* (AAS 17 (1925) 301: *Rapallensi*), *Pretioso purpúrala* (AAS 17 (1925) 302: *purpurata*) --`,
-    `   as *Begnum Dei* (1959) is held. The page rule holds ${c.pageShared} (§9, *page-shared*), ${bxvShared.length} of them Benedict XV's *Epistulae*,`,
+    `   as *Begnum Dei* (1959) is held${signatures.length ? `; ${signatures.length === 1 ? 'one more holds' : `${signatures.length} more hold`} the fascicle signature at the foot of an index page, read as an Epistula (${signatures.map((e) => `${citeRef(e)}, \`${e.raw.trim().replace(/\s{2,}.*$/, '')}\``).join('; ')}: the owner's ruling of 2026-12-26)` : ''}. The page rule holds ${c.pageShared} (§9, *page-shared*), ${bxvShared.length} of them Benedict XV's *Epistulae*,`,
     `   created since #72, on ${new Set(bxvShared.map((e) => citeRef(e))).size} pages another entry also cites, none read yet. Two AAS-only ids move: \`mag:pius-xi/supremi-apostolatus-1925\` (AAS 18 (1926)`,
     `   86, 14 July 1925) becomes \`supremi-apostolatus-1925-07-14\` beside AAS 17 (1925)'s *Supremi apostolatus* of 12 May 1925, and`,
     `   \`mag:benedictus-xv/constat-apprime-1921\` (AAS 13 (1921) 298, 16 April 1921) becomes \`constat-apprime-1921-04-16\` beside the two`,
@@ -1283,6 +1289,8 @@ const resultAll = matchActa(allEntries, docs, { successor: pinSuccessor(indexPin
 // The curated references, as the harvest applies them (join.ts): a match a row supersedes leaves `matches` before the creator runs.
 applyCuratedReferences(resultAll, docs);
 const creationAll = createFromActa(resultAll, docs);
+/** The records the run writes, by candidateKey: a hold's candidate outside them is another entry of the run, held (PR #79). */
+const written = new Set([...docs, ...creationAll.created.map((c) => c.record)].map(candidateKey));
 const inSample = (e: { series?: string; volume?: number; year: number; part?: 'I' | 'II' }): boolean => sampleKeys.includes(sourceKeyOf(e));
 const entries = allEntries.filter(inSample);
 const result = {
@@ -1333,7 +1341,7 @@ const popesOf = (k: string) => [...new Set(entriesOf(k).map((e) => e.pope))];
 const out: string[] = [];
 const p = (s = '') => out.push(s);
 
-const candidateList = (cs: ActaCandidate[]): string => cs.map((c) => `\`${c.id}\`${c.incipit ? ` (*${md(c.incipit)}*)` : ''}`).join(', ');
+const candidateList = (cs: ActaCandidate[]): string => cs.map((c) => `\`${c.id}\`${c.incipit ? ` (*${md(c.incipit)}*)` : ''}${heldCandidate(c, written) ? ` ${HELD_NOT_MINTED_MARK}` : ''}`).join(', ');
 
 /** The heuristic belief for an unmatched entry, in the vocabulary of the phase-1 report. */
 function belief(u: ActaUnmatched): string {

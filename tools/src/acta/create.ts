@@ -32,7 +32,8 @@ import { mintId, mintProvisionalId, parseId } from '../ids.js';
 import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
 import {
-  ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS, curationKey, overrideKey, type AssDistinctRow,
+  ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS, curationKey, overrideKey,
+  type ActaDistinctRow, type AssDistinctRow,
 } from './curation.js';
 import { assIncipit } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
@@ -263,18 +264,39 @@ const LEGACY_NOT_CREATED: ReadonlySet<string> = new Set(['Epistulae Apostolicae'
 export interface ActaCreateOptions {
   /** Restore the shelf gate #72 removed, for tools/aas-ungated-report.ts's comparison. */
   legacyGate?: boolean;
+  /** The distinct-acts rows the in-run guard reads (ACTA_DISTINCT by default; a test passes its own). */
+  actaDistinct?: Readonly<Record<string, ActaDistinctRow>>;
 }
+
+/**
+ * The key a candidate is known by among the records a run writes: its id, date and title (two
+ * candidates of one year-form id differ by date, two provisional ones of one date by title).
+ */
+export const candidateKey = (c: { id: string; date: string; title: string }): string => `${c.id}|${c.date}|${c.title}`;
+/**
+ * A hold's candidate that is neither a shelf record nor a created one, given the keys
+ * (candidateKey) of the records the run writes: another entry of the run, held, whose id is
+ * never minted. The reports mark it HELD_NOT_MINTED_MARK (PR #79): one definition for all of them.
+ */
+export const heldCandidate = (c: ActaCandidate, written: { has(key: string): boolean }): boolean => !written.has(candidateKey(c));
+export const HELD_NOT_MINTED_MARK = '(held, not minted)';
+
+/** A provisional id without its ordinal: genre slug and date (`mag:pius-xi/letter-1930-05-01-2` -> `mag:pius-xi/letter-1930-05-01`). */
+const provisionalStem = (id: string): string => id.replace(/(-\d{4}-\d{2}-\d{2})-\d+$/, '$1');
 
 /**
  * Whether the record the creator would make for the entry is the act its reference is
  * pinned as: a minted pin on the reference carries the record's id, or its full-date form;
- * or the record is provisional and the reference carries a provisional pin (whose ordinal
- * the final passes assign). Never throws: a shared page with two minted pins the record
+ * or the record is provisional and the reference carries a provisional pin of the record's
+ * genre and date, its ordinal (which the final passes assign) set aside -- a provisional pin
+ * protects its reference's ordinal, not whatever act the reference comes to carry (PR #79). Never throws: a shared page with two minted pins the record
  * fits neither of is simply not pinned for it.
  */
 export const isPinnedCandidate = (entry: ActaEntry, record: DocumentRecord, pins: Map<string, ActaPin[]>): boolean => {
   const onRef = pins.get(pinKey(entry)) ?? [];
-  if (record.idStatus === 'provisional') return onRef.some((p) => p.idStatus === 'provisional');
+  if (record.idStatus === 'provisional') {
+    return onRef.some((p) => p.idStatus === 'provisional' && provisionalStem(p.id) === provisionalStem(record.id));
+  }
   const own = new Set([record.id, ...(record.incipit !== undefined ? [mintId(record.issuerId, record.incipit, record.date, { fullDate: true })] : [])]);
   return onRef.some((p) => p.idStatus === 'minted' && own.has(p.id));
 };
@@ -753,6 +775,7 @@ export function createFromActa(
     // `BaMasensis`), is the OCR's too.
     const headDamaged = (t: string) => fromVolume && (!/^[\p{Lu}«]/u.test(t) || /\p{Ll}\p{Lu}/u.test(t));
     const damaged = ass ? undefined : [entry.incipit, entry.toponym, head].find((t) => t !== null
+      && !(t === entry.incipit && entry.incipitCurated)   // a curated split's incipit is read from the act (ACTA_INDEX_SPLITS)
       && (ocrDamaged(t) || (fromVolume && t === entry.incipit && incipitDamaged(t)) || (t !== entry.incipit && headDamaged(t))));
     if (damaged !== undefined) {
       hold(entry, 'ocr-damaged', `the extracted ${damaged === entry.incipit ? 'incipit' : damaged === entry.toponym ? 'toponym' : 'head of the entry'} '${damaged}' carries a character the index does not print; needs a curated reading, never a guess`);
@@ -898,6 +921,15 @@ export function createFromActa(
     const note = `${who} cite${(byMatch ? 1 : 0) + others.length === 1 ? 's' : ''} the same page (${key}); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page`;
     const shelf = result.matches.filter((m) => pageKey(m.entry) === key).map((m) => docs.find((d) => d.id === m.documentId)).filter((d): d is DocumentRecord => d !== undefined);
     const p = soleP([c, ...others]);
+    // A pinned record on a page a matched shelf document cites (PR #79): kept, both would be
+    // written and fail invariant 25 after the harvest. One act or two is a ruling, asked for
+    // here, before anything is written, as applyPins asks for its own.
+    if (p === c && byMatch) {
+      throw new Error(
+        `${key}: the matched shelf document ${shelf.map((d) => d.id).join(', ')} and the pinned record ${c.record.id} (${citeRef(c.entry)}) cite the same page, which ACTA_SHARED_PAGES does not quote. `
+        + 'Rule on the identity (an ACTA_MATCH_OVERRIDES row, or the pin) or on the page (an ACTA_SHARED_PAGES row quoting it) before the harvest writes both.',
+      );
+    }
     // The pinned record of the page: the page may print two acts, or the new entry be the pinned act's twin.
     if (p === c) {
       flagPinned(c, 'possible-identity', `${note}; kept, its id being permanent, and the new entries of the page held`, [...shelf, ...others.map((o) => o.record)]);
@@ -966,16 +998,41 @@ export function createFromActa(
     const k = `${parsed.issuer}|${parsed.slug}|${parsed.year}`;
     pinsByKey.set(k, [...(pinsByKey.get(k) ?? []), p]);
   }
+  // Two references a curated row rules distinct acts (ACTA_DISTINCT), in either direction.
+  const distinctPairs = new Set(Object.entries(options.actaDistinct ?? ACTA_DISTINCT)
+    .flatMap(([k, row]) => row.distinctFrom.flatMap((o) => [`${k}|${o}`, `${o}|${k}`])));
+  const distinct = (a: string, b: string) => distinctPairs.has(`${a}|${b}`);
+  // The minted pins by issuer and incipit, any year (PR #79): a pinned record absent from the run
+  // (its entry held, or gone) is compared by incipit as a present one is, not by slug and year alone.
+  const pinsBySlug = new Map<string, ActaPin[]>();
+  for (const p of [...pins.values()].flat()) {
+    const parsed = p.idStatus === 'minted' && p.incipit !== undefined ? parseId(p.id) : null;
+    if (parsed === null) continue;
+    const k = `${parsed.issuer}|${incipitSlug(p.incipit!)}`;
+    pinsBySlug.set(k, [...(pinsBySlug.get(k) ?? []), p]);
+  }
+  // A survivor answers to its pin in either form: the collision pass gives a year-form id its full date later.
+  const present = new Set([...docs.map((d) => d.id), ...survivors.flatMap((c) => [c.record.id,
+    ...(c.record.incipit !== undefined ? [mintId(c.record.issuerId, c.record.incipit, c.record.date, { fullDate: true })] : [])])]);
   const ref = (c: ActaCreated) => `${citeRef(c.entry)}, ${c.record.genre}, ${c.record.date}`;
+  const named = (ps: ActaPin[]) => ps.map((p) => `${p.id} (pinned on ${citeRef(p.acta)})`).join(', ');
   const inRunHeld = new Set<ActaCreated>();
   for (const c of survivors) {
     if (isPinned.has(c) || c.record.idStatus !== 'minted') continue;
     const taken = (pinsByKey.get(collisionKey(c.record)) ?? []).filter((p) => pinKey(p.acta) !== pinKey(c.entry));
-    if (!taken.length) continue;
+    if (!taken.length) {
+      const own = parseId(c.record.id);
+      const absent = own === null ? [] : (pinsBySlug.get(`${own.issuer}|${incipitSlug(c.record.incipit!)}`) ?? [])
+        .filter((p) => pinKey(p.acta) !== pinKey(c.entry) && !present.has(p.id) && !distinct(pinKey(c.entry), pinKey(p.acta)));
+      if (absent.length) {
+        inRunHeld.add(c);
+        hold(c.entry, 'same-incipit-elsewhere', `the pinned record ${named(absent)} carries the incipit *${c.record.incipit}* and is not of this run; two acts can share an incipit, but the index can print one act twice, and a human decides`);
+      }
+      continue;
+    }
     inRunHeld.add(c);
     // A pin of the year form would be re-minted to the full date by the collision pass; a pin
     // already of the full-date form is left alone by that pass, so the concern is identity.
-    const named = (ps: ActaPin[]) => ps.map((p) => `${p.id} (pinned on ${citeRef(p.acta)})`).join(', ');
     const yearForm = taken.filter((p) => !/-\d{4}-\d{2}-\d{2}$/.test(p.id));
     const fullDate = taken.filter((p) => /-\d{4}-\d{2}-\d{2}$/.test(p.id));
     hold(c.entry, 'id-collision', [
@@ -998,7 +1055,7 @@ export function createFromActa(
   const rules: { reason: 'same-incipit-elsewhere' | 'possible-identity'; others: (c: ActaCreated) => ActaCreated[]; note: (others: ActaCreated[]) => string }[] = [
     {
       reason: 'same-incipit-elsewhere',
-      others: (c) => (bySlug.get(slugKey(c) ?? '') ?? []).filter((o) => pinKey(o.entry) !== pinKey(c.entry)),
+      others: (c) => (bySlug.get(slugKey(c) ?? '') ?? []).filter((o) => pinKey(o.entry) !== pinKey(c.entry) && !distinct(pinKey(c.entry), pinKey(o.entry))),
       note: (others) => `another entry of the run carries the same incipit (${others.map(ref).join('; ')}); two acts can share an incipit, but the index can print one act twice, in two volumes or under two headings, and a human decides`,
     },
     {

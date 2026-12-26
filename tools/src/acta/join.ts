@@ -7,8 +7,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { parseActaIndex, type ActaEntry, type ActaParseResult } from './index.js';
 import { matchActa, type ActaMatchResult, type MatchOptions } from './match.js';
-import { ACTA_CURATED_REFERENCES, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS, overrideKey, type AssReading, type CuratedReference } from './curation.js';
-import { applyPageCorrections, applyPageRows, sidecarPath, type PagesSidecar } from './recover.js';
+import { ACTA_CURATED_REFERENCES, ACTA_INDEX_SPLITS, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS, overrideKey, type AssReading, type CuratedReference } from './curation.js';
+import { applyIndexSplits, applyPageCorrections, applyPageRows, sidecarPath, type PagesSidecar } from './recover.js';
 import { categoryForHeading } from './categories.js';
 import { subscriptionOfEvidence, type AssEntry, type AssScan } from './ass.js';
 import type { DocumentRecord } from '../types.js';
@@ -416,6 +416,10 @@ export function loadActaIndexes(sources: readonly ActaSource[] = ACTA_SOURCES): 
       const read = new Set(readings.map((x) => x.key));
       applyPageRows(r, sc.rows.filter((row) => !read.has(row.key)).map((row) => ({ key: row.key, page: row.page, source: 'recovered' as const })), sidecar);
     }
+    // Two entries the OCR ran together (the second's date column lost), divided by a curated row
+    // once the pages stand, so the merged entry's key is the one its sidecar row names.
+    applyIndexSplits(r, Object.entries(ACTA_INDEX_SPLITS).filter(([k]) => k.startsWith(`${s.key}|`))
+      .map(([k, v]) => ({ key: k.slice(s.key.length + 1), at: v.at, entry: v.entry })), 'ACTA_INDEX_SPLITS');
     parsed.set(s.key, r);
   }
   return { parsed, missing };

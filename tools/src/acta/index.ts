@@ -191,6 +191,12 @@ export interface ActaEntry {
    */
   printedPage?: number;
   /**
+   * Set on the second entry of a curated split (ACTA_INDEX_SPLITS), whose incipit the row reads
+   * from the act itself: no OCR reading the creator's damage guard is for (`Il 27 aprile`, the
+   * date its incipit opens with being the text's).
+   */
+  incipitCurated?: true;
+  /**
    * An ASS entry's first eight words after the salutation line (ass volumes spec §3): the
    * scanner cannot know how many words the shelf's incipit has, so `incipit` is null and
    * the matcher reads a candidate's incipit slug as a word-boundary prefix of this (match.ts).

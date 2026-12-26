@@ -21,7 +21,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_YEARS, applyCuratedReferences, loadActaIndexes } from './src/acta/join.js';
 import { matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
-import { createFromActa, CREATED_CATEGORIES, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason } from './src/acta/create.js';
+import {
+  candidateKey, createFromActa, CREATED_CATEGORIES, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason,
+} from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
 import type { ActaEntry } from './src/acta/index.js';
@@ -43,6 +45,8 @@ const allEntries = [...parsedAll.values()].flatMap((p) => p.entries);
 const resultAll = matchActa(allEntries, docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
 applyCuratedReferences(resultAll, docs);   // as the harvest applies them (join.ts); none touches 2015-2024
 const creationAll = createFromActa(resultAll, docs);
+/** The records the run writes, by candidateKey: a hold's candidate outside them is another entry of the run, held (PR #79). */
+const written = new Set([...docs, ...creationAll.created.map((c) => c.record)].map(candidateKey));
 // This report's scope: the ten index PDFs of 2015-2024.
 const years = ACTA_YEARS.map(String).filter((y) => parsedAll.has(y));
 const parsed = new Map(years.map((y) => [y, parsedAll.get(y)!]));
@@ -166,10 +170,10 @@ function belief(u: ActaUnmatched): string {
 /** `a-1, a-2, … a-7` collapses to `a-1…7` when every candidate differs only by its ordinal. */
 function candidateList(cs: ActaCandidate[]): string {
   const m = cs.map((c) => c.id.match(/^(.*-\d{4}-\d{2}-\d{2})-(\d+)$/));
-  if (cs.length > 3 && m.every((x) => x !== null) && new Set(m.map((x) => x![1])).size === 1) {
+  if (cs.length > 3 && m.every((x) => x !== null) && new Set(m.map((x) => x![1])).size === 1 && !cs.some((c) => heldCandidate(c, written))) {
     return `the ${cs.length} provisional records \`${m[0]![1]}-${m[0]![2]}…${m[cs.length - 1]![2]}\``;
   }
-  return cs.map((c) => `\`${c.id}\`${c.incipit ? ` (*${md(c.incipit)}*)` : ''}`).join(', ');
+  return cs.map((c) => `\`${c.id}\`${c.incipit ? ` (*${md(c.incipit)}*)` : ''}${heldCandidate(c, written) ? ` ${HELD_NOT_MINTED_MARK}` : ''}`).join(', ');
 }
 
 /** The annual series an entry's description names outright, by its *Dies Mundialis* (or *Quadragesima*, or *Urbi et Orbi*). */
