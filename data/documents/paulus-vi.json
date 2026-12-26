@@ -1,5 +1,47 @@
 [
   {
+    "id": "mag:paulus-vi/discourse-address-1963-06-24-1",
+    "title": "Ad Excellentissimis Viros e Legatorum apud Apostolicam Sedem Coetu eorumque Adiutores, quos benigne Beatissimus Pater admisit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-06-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 645
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1963-06-24-2",
+    "title": "Ad Emum P. D. Card. vicaria potestate Urbis Antistitem; ad Einum P. D. Card. Pro-Vicarium Generalem; ad Excfiium sacras in Urbe vices gerentem, Excmos Episcopos Auxiliares, Revmos Officiales Vicariatus, Urbis curiones eorumque adiutores, qui Beatissimo Patri nuper electo obsequium significarunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-06-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 671
+    }
+  },
+  {
     "id": "mag:paulus-vi/quinquagesimum-1963",
     "title": "Quinquagesimum. Ad Emum P. D. Alfonsum tit. S. Calixti S. R. E. Presbyterum Cardinalem Castaldo, Archiepiscopum Neapolitanum et Episcopum Puteolanum, decem ab inito Sacerdotio implentem lustra",
     "idStatus": "minted",
@@ -170,6 +212,69 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1963-06-29-1",
+    "title": "Ad Excellentissimum Virum Ioannem Goulart, Foederatarum Brasiliae Civitatum Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-06-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 647
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1963-06-29-2",
+    "title": "Diurnariis scriptoribus e variis nationibus, ab Augusto Pontifice recens electo comiter admissis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-06-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 675
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1963-07-01",
+    "title": "Coronationis missos, quos in Sacello Sixtino Summus Pontifex comiter excepit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 641
+    }
+  },
+  {
     "id": "mag:paulus-vi/hospes-eram-1963",
     "title": "Hospes eram",
     "idStatus": "minted",
@@ -245,6 +350,27 @@
       "volume": 55,
       "year": 1963,
       "page": 665
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1963-07-02",
+    "title": "Ad Excellentissimum Virum Ioannem F. Kennedy, Foederatarum Americae Septemtrionalis Civitatum Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 649
     }
   },
   {
@@ -419,6 +545,69 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1963-07-08",
+    "title": "Ad honoratum Romanae Civitatis Moderatorem virosque e Municipii Administratorum Coetu, qui electo Summo Pontifici honoris ac observantiae officium praestiterunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 678
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1963-07-09",
+    "title": "Emo Patri Card. Carolo Confalonieri, Pontificii Consilii pro America Latina Praesidi, ceterisque eiusdem Consilii et Consilii Episcoporum Latini-Americam Excmis Praesulibus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 680
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1963-07-10",
+    "title": "Ad Excellentissimum Virum Yong-Sik Kim, ab exteris negotiis in Republica Coreana Administrum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 686
+    }
+  },
+  {
     "id": "mag:paulus-vi/hermosillensis-1963",
     "title": "Hermosillensis",
     "idStatus": "minted",
@@ -569,6 +758,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1963-07-24",
+    "title": "Ad Excellentissimum Virum Antonium Segni, Reipublicae Italicae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 654
+    }
+  },
+  {
     "id": "mag:paulus-vi/quamvis-prorsus-1963",
     "title": "Quamvis prorsus. Ad Emum P. D. Franciscum S. R. E. Cardinalem Roberti, Supremi Tribunalis Signaturae Apostolicae Praefectum, decem lustra implentem ex quo Sacerdotio est auctus",
     "idStatus": "minted",
@@ -610,6 +820,27 @@
       "volume": 55,
       "year": 1963,
       "page": 670
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1963-07-30",
+    "title": "Iis qui interfuerunt Coetui Romae habito a Praesidibus Consiliorum dioecesanorum Actionis Catholicae Societati moderandae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 689
     }
   },
   {
@@ -14495,6 +14726,48 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1966-06-16",
+    "title": "Ad Excellentissimum Virum Mohamad Nazir Isa Datuk Basa Nan Balimo, Reipublicae Indonesiae cum auctoritate Legatum, qui Summo Pontifici Litteras concrediti muneris fidem facientes tradidit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-06-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 512
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1966-06-20",
+    "title": "Ad Excellentissimum Virum Ioannem Schwarzenberg, Reipublicae Foederatarum Austriae Civitatum cum auctoritate Legatum, Summo Pontifici Litteras demandati muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-06-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 512
+    }
+  },
+  {
     "id": "mag:paulus-vi/oceaniae-meridionalis-1966",
     "title": "Oceaniae meridionalis",
     "idStatus": "minted",
@@ -14945,6 +15218,27 @@
       "volume": 59,
       "year": 1967,
       "page": 205
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1966-07-11",
+    "title": "Iis qui interfuerunt Coetui v. d. « Simposio » a theologis doctisque viris habito de originali peccato",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-07-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 649
     }
   },
   {
@@ -15670,6 +15964,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1966-10-06",
+    "title": "Ad Excellentissimum Virum Nyemba Wales Mbekeani, Summo Pontifici demandati muneris testes tradentem Litteras, quibus primum apud Sedem Apostolicam Reipublicae Malaviensis liberis cum mandatis Legatus constituitur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-10-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 902
+    }
+  },
+  {
     "id": "mag:paulus-vi/s-philippi-in-venetiola-1966",
     "title": "S. Philippi in Venetiola",
     "idStatus": "minted",
@@ -15695,6 +16010,27 @@
       "volume": 59,
       "year": 1967,
       "page": 210
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1966-10-08",
+    "title": "Iis qui interfuerunt Coetui sexto Romae habito a Sodalitate Internationali Biologiae Clinicae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-10-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 902
     }
   },
   {
@@ -17043,7 +17379,49 @@
     }
   },
   {
-    "id": "mag:paulus-vi/discourse-address-1967-02-06",
+    "id": "mag:paulus-vi/discourse-address-1967-01-30",
+    "title": "Ad Excellentissimum Virum II Yung Chung, Coreanae Reipublicae liberis cum mandatis Legatum, Summo Pontifici Litteras commissi muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-01-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 151
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1967-02-06-1",
+    "title": "Ad Excellentissimum Virum Ioannem Baptistam Fritz, Haitianae Reipublicae cum auctoritate Legatum, Summo Pontifici Litteras demandati muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-02-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 151
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1967-02-06-2",
     "title": "In Aede Sixtina habita Romano Clero et quadragenarii temporis in Urbe oratoribus",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -18589,6 +18967,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1967-05-13",
+    "title": "Ad Excellentissimum Virum Americum Thomaz, Lusitanae Reipublicae Praesidem, in aëroportu «Monte Real» habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 597
+    }
+  },
+  {
     "id": "mag:paulus-vi/signum-magnum-1967",
     "title": "Signum Magnum",
     "idStatus": "minted",
@@ -19833,6 +20232,90 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1967-07-25-1",
+    "title": "In aëroportu v. d. « Yesilkoy » ad Turcarum Nationis Praesidem Constantinopoli prolata",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-07-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 833
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1967-07-25-2",
+    "title": "Clero et Christifidelibus, adunatis in ecclesia cathedrali Spiritui Sancto Constantinopoli dicata",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-07-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 834
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1967-07-26",
+    "title": "Excellentissimis Viris Turcarum Reipublicae Praesidi, Supremi Consilii publicae rei administrandae Praesidi aliisque publicae rei Moderatoribus, qui Beatissimum Patrem in aëronavium portu salutarunt, antequam Smyrnam petens Constantinopoli discederet",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-07-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 846
+    }
+  },
+  {
+    "id": "mag:paulus-vi/homily-1967-07-26",
+    "title": "Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Christifidelibus in urbe Istanbul commorantibus, qui Sacro interfuerunt a Beatissimo Patre peracto",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-07-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 844
+    }
+  },
+  {
     "id": "mag:paulus-vi/quantum-utilitatis-1967-07-27",
     "title": "Quantum utilitatis",
     "idStatus": "minted",
@@ -20216,6 +20699,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1967-09-22",
+    "title": "Ad Sodales Congregationis Sanctissimi Redemptoris, qui Romam convenerunt, ut Generali religiosae suae communitatis Consilio interessent",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-09-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 960
+    }
+  },
+  {
     "id": "mag:paulus-vi/dorumaensis-1967",
     "title": "Dorumaënsis",
     "idStatus": "minted",
@@ -20583,6 +21087,27 @@
     },
     "incipit": "Consuevit Deus",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:paulus-vi/homily-1967-10-29",
+    "title": "Homilia in sollemni canonizatione Beati Benildi, ex Instituto Fratrum Scholarum Christianarum",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-10-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 1018
+    }
   },
   {
     "id": "mag:paulus-vi/quantum-utilitatis-1967-10-31",
@@ -22455,6 +22980,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1968-05-30",
+    "title": "Ad Excellentissimum Virum Iosephum Dudley Lawrence, Liberianae Reipublicae primum apud Sedem Apostolicam cum auctoritate Legatum, Summo Pontifici Litteras concrediti muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-05-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 344
+    }
+  },
+  {
     "id": "mag:paulus-vi/optimum-quidem-1968",
     "title": "Optimum quidem. Ad Revmum P. Bernardum Navarro Allende, Ordinis B. Mariae Virginis de Mercede redimendis captivis Magistrum Generalem, septingentésimo et quinquagesimo volvente anno, ex quo ille Ordo originem duxit",
     "idStatus": "minted",
@@ -22502,6 +23048,27 @@
       "volume": 60,
       "year": 1968,
       "page": 399
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1968-06-03",
+    "title": "Ad Excellentissimum Virum Iosephum Desideratum Mobutu, Congolensis Reipublicae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-06-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 344
     }
   },
   {
@@ -23278,6 +23845,27 @@
       "volume": 60,
       "year": 1968,
       "page": 563
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1968-08-23",
+    "title": "Ad Excellentissimum Virum Carolum Lleras Restrepo, Columbianae Reipublicae Praesidem, quem Beatissimus Pater invisit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-08-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 618
     }
   },
   {
@@ -25691,6 +26279,48 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1969-04-16-1",
+    "title": "Christifidelibus coram admissis, post habitum sermonem, Beatissimus Pater nuntiat Se proximo mense iunio Genavam iturum, ut sollemnitatibus intersit, quinquagesimo anno volvente a constituta v. d. « Organizzazione Internazionale del Lavoro »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-04-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 309
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1969-04-16-2",
+    "title": "Iis qui interfuerunt Coetui Internationali Societatum Biblicarum Catholicarum, Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-04-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 309
+    }
+  },
+  {
     "id": "mag:paulus-vi/discourse-address-1969-04-18",
     "title": "Iis habita, qui e « Certamine Vaticano », a Commentariis qui « Latinitas » inscribuntur duodecimum proposito, victores abierunt",
     "idStatus": "provisional",
@@ -27220,6 +27850,48 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1969-07-28",
+    "title": "Ad Excellentissimum Virum Georgium M. Kamba, primum apud Sedem Apostolicam Reipublicae Ugandensis cum auctoritate Legatum, Summo Pontifici Litteras concrediti muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-07-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 568
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1969-07-30",
+    "title": "Christifidelibus coram admissis habita a Beatissimo Patre, pridie quam in Ugandam iter faceret",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-07-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 568
+    }
+  },
+  {
     "id": "mag:paulus-vi/discourse-address-1969-07-31-1",
     "title": "In aëronavium portu v. « Entebbe » habita, ad Excellentissimum Virum Milton Obote, Ugandensis Reipublicae Praesidem, ad ceterasque Auctoritates, qui Beatissimum Patrem in Africam advenientem comiter exceperunt ac salutarunt",
     "idStatus": "provisional",
@@ -28509,6 +29181,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/homily-1970-01-25",
+    "title": "Homilia in sollemni canonizatione Beatae Mariae a Solitudine Torres Acosta, Virginis",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-01-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 82
+    }
+  },
+  {
     "id": "mag:paulus-vi/quae-paulus-1970",
     "title": "Quae Paulus, Lettera Decretale",
     "idStatus": "minted",
@@ -29403,7 +30096,49 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1970-04-23",
+    "title": "Ad Excellentissimum Virum Ioannem Everett Robbins, Canadensis Nationis primum cum auctoritate Legatum, Summo Pontifici Litteras concrediti muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-04-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 293
+    }
+  },
+  {
     "id": "mag:paulus-vi/discourse-address-1970-04-24-1",
+    "title": "In Calaritano aëronavium portu habita ad honorabilem Virum Lucium Abis, Regionis Sardae Praesidem, qui Beatissimum Patrem in Sardiniam advenientem, universae Sardorum gentis nomine, salutaverat",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-04-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 293
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1970-04-24-2",
     "title": "Ingenti Christifidelium multitudini habita, in sacra Aede B. Mariae Virgini v. « Nostra Signora di Bonaria » Calari dicata, Beatissimo Patre Sacrum peragente",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -29424,7 +30159,7 @@
     }
   },
   {
-    "id": "mag:paulus-vi/discourse-address-1970-04-24-2",
+    "id": "mag:paulus-vi/discourse-address-1970-04-24-3",
     "title": "Calaritanis ceterisque Sardiniae rei publicae ac rei militaris Moderatoribus",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -29445,7 +30180,7 @@
     }
   },
   {
-    "id": "mag:paulus-vi/discourse-address-1970-04-24-3",
+    "id": "mag:paulus-vi/discourse-address-1970-04-24-4",
     "title": "Clero et sacrorum alumnis e Sardinia insula",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -29502,6 +30237,27 @@
     },
     "incipit": "Christi custos",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:paulus-vi/homily-1970-05-03",
+    "title": "Homilia in sollemni canonizatione Beati Leonardi Murialdo, Confessoris",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-05-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 386
+    }
   },
   {
     "id": "mag:paulus-vi/discourse-address-1970-05-04-1",
@@ -29607,6 +30363,27 @@
       "volume": 62,
       "year": 1970,
       "page": 439
+    }
+  },
+  {
+    "id": "mag:paulus-vi/homily-1970-05-10",
+    "title": "Homilia in sollemni canonizatione Beatae Mariae Victoriae Teresiae Couderc, Virginis",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-05-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 395
     }
   },
   {
@@ -29827,6 +30604,27 @@
     },
     "incipit": "Christi verba",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:paulus-vi/homily-1970-05-31",
+    "title": "Homilia in sollemni canonizatione Beati Ioannis de Avila, Presbyteri, Confessoris",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-05-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 482
+    }
   },
   {
     "id": "mag:paulus-vi/ad-suetum-apostolicae-1970",
@@ -30080,6 +30878,27 @@
     },
     "incipit": "Divini magistri",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:paulus-vi/homily-1970-06-21",
+    "title": "Homilia in sollemni canonizatione Beati Nicolai Tavelić et sociorum martyrum ex ordine Fratrum Minorum",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-06-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 489
+    }
   },
   {
     "id": "mag:paulus-vi/discourse-address-1970-06-23",
@@ -30876,6 +31695,27 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:paulus-vi/homily-1970-10-25",
+    "title": "Homilia in sollemni canonizatione Beatorum Quadraginta Martyrum Angliae et Cambriae",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-10-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 746
+    }
+  },
+  {
     "id": "mag:paulus-vi/discourse-address-1970-10-29",
     "title": "Ad sacrarum virginum Maiores Antistitas, quae ex omnibus nationibus interfuerunt Conventui Romae habito",
     "idStatus": "provisional",
@@ -31287,6 +32127,174 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1970-11-28",
+    "title": "E.mis Patribus Cardinalibus et Exc.mis Praesulibus, qui « Episcoporum Symposio » ex universa Asia orientali, in urbe Manila habito, interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-11-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 21
+    }
+  },
+  {
+    "id": "mag:paulus-vi/homily-1970-11-29",
+    "title": "Christifidelibus quam plurimis, praesertim iuvenibus, qui Sacrificio Eucharistico adfuerunt a Summo Pontifice celebrato in foro v.d; «Quezon Circle»",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-11-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 32
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1970-11-30",
+    "title": "In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, Reipublicae Moderatorem, Ioannem Gorton, Primum Administrum, ceterasque civiles et ecclesiasticas Auctoritates",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-11-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 50
+    }
+  },
+  {
+    "id": "mag:paulus-vi/homily-1970-11-30",
+    "title": "Clero et Christifidelibus habita in ecclesia cathedrali, B. Mariae Virgini dicata, Beatissimo Patre Sacrum ibidem peragente",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-11-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 52
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1970-12-01-1",
+    "title": "Ad Exc.mos Praesules ex universae Oceaniae regionibus, qui Episcoporum Coetui interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-12-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 53
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1970-12-01-2",
+    "title": "Universo clero in cathedrali ecclesia coadunato",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-12-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 57
+    }
+  },
+  {
+    "id": "mag:paulus-vi/homily-1970-12-02",
+    "title": "Ingenti iuvenum multitudini qui Sacro interfuerunt peracto a Beatissimo Patre",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-12-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 63
+    }
+  },
+  {
+    "id": "mag:paulus-vi/homily-1970-12-04",
+    "title": "Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-12-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 81
+    }
+  },
+  {
     "id": "mag:paulus-vi/quinque-iam-anni-1970",
     "title": "Quinque iam anni",
     "idStatus": "minted",
@@ -31311,6 +32319,27 @@
       "volume": 63,
       "year": 1971,
       "page": 97
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1970-12-14",
+    "title": "Ad Excellentissimum Virum Venantium. Flores, Uruquarianae Nationis liberis cum mandatis Legatum, qui Summo Pontifici Litteras concrediti muneris fidem facientes tradidit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-12-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 115
     }
   },
   {
@@ -31387,6 +32416,48 @@
       "volume": 63,
       "year": 1971,
       "page": 721
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1970-12-22",
+    "title": "Ad E.mos Patres Cardinales, ad Romanae Curiae Pontificalisque Domus Praelatos, per E.mum Sacri Collegii Decanum Summo Pontifici felicia ac fausta ominatos, Nativitatis Domini nostri Iesu Christi festo recurrente",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-12-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 83
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1970-12-25",
+    "title": "In Aede Sixtina habita ad Exeellentissimos Viros e Legatorum Coetu apud Sedem Apostolicam, qui nocte Nativitatis Domini Iesu Christi Sacro interfuerunt a Beatissimo Patre peracto",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-12-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 116
     }
   },
   {
@@ -31467,6 +32538,132 @@
       "volume": 63,
       "year": 1971,
       "page": 724
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1970-12-28",
+    "title": "Romanae Civitatis Magistro et Administratorum Coetui, novo ineunte anno Beatissimo Patri fausta ominantibus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-12-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 120
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-01-06",
+    "title": "In Aula Clementina habita, eum «Praemium Pacis a Ioanne XXIII» sollemni caerimonia Theresiae Boyaxhiu, Congregationis sacrarum virginum v. d. «Missionarie della Carità» conditrici, traderetur, E.mis Patribus purpuratis, Exc.mis Praesulibus ac Viris e Legatorum Coetu ceterisque adstantibus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-01-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 122
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-01-07",
+    "title": "Ad Excellentissimum Virum Khosrow Hedayat, Iraniani Imperii apud Sedem Apostolicam cum auctoritate Legatum, Summo Pontifici Litteras concrediti muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-01-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 126
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-01-09",
+    "title": "Ad Exeellentissimos Viros e Legatorum Coetu apud Sedem Apostolicam novo ineunte anno Beatissimo Patri felicia ac fausta ominatos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-01-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 127
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-01-14",
+    "title": "Ad Excellentissimum Virum Hamani Dior i, Reipublicae v. d. «Niger» Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-01-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 132
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-01-15",
+    "title": "E.mis Patribus et Exc.mis Praesulibus e Consilio Secretariae Generalis Synodi Episcoporum, qui coetui Romae habito interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-01-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 133
     }
   },
   {
@@ -31576,6 +32773,111 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-01-28",
+    "title": "Ad Praelatos Auditores, Officiales et Advocatos Tribunalis Sacrae Romanae Rotae, novo litibus iudicandis ineunte anno coram admissos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-01-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 135
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-01-30",
+    "title": "Iis qui interfuerunt Coetui XXXVII Romae habito a v.d. «N.A.T.O. Defence College»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-01-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 142
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-02-01",
+    "title": "Ad Excellentissimum Virum Urho Kekkonen, Finnicae Reipublicae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-02-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 143
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-02-02",
+    "title": "In festo Purificationis Beatae Mariae Virginis habita, cum cerei more antiquitus tradito Beatissimo Patri oblati sunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-02-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 145
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-02-04",
+    "title": "Ad Excellentissimum Virum Carmelum I. Mallia, Melitensis Civitatis liberis cum mandatis Legatum, Summo Pontifici Litteras concrediti muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-02-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 216
+    }
+  },
+  {
     "id": "mag:paulus-vi/iliganensis-1971",
     "title": "Iliganensis",
     "idStatus": "minted",
@@ -31608,6 +32910,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-02-18",
+    "title": "Ad Excellentissimum Virum Chatichai Choonhavah, Thailandiae apud Sedem Apostolicam primum cum auctoritate Legatum, Summo Pontifici Litteras commissi muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-02-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 217
+    }
+  },
+  {
     "id": "mag:paulus-vi/quandoquidem-homines-1971",
     "title": "Quandoquidem homines",
     "idStatus": "minted",
@@ -31630,6 +32953,27 @@
       "volume": 63,
       "year": 1971,
       "page": 738
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-02-20",
+    "title": "Clero, curionibus, sacrorum alumnis Romanae Dioecesis, in aede sacra Seminarii Romani Maioris ad Lateranum, die festo Beatae Mariae Virgini a Fiducia dicato",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-02-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 218
     }
   },
   {
@@ -31661,6 +33005,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-02-25",
+    "title": "Ad Excellentissimum Virum Georgium Rawiri, Gabonensis Reipublicae liberis cum mandatis Legatum, qui Summo Pontifici Litteras concrediti muneris fidem facientes tradidit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-02-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 224
+    }
+  },
+  {
     "id": "mag:paulus-vi/qui-divino-1971",
     "title": "Qui, divino",
     "idStatus": "minted",
@@ -31683,6 +33048,27 @@
       "volume": 63,
       "year": 1971,
       "page": 739
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-02-27",
+    "title": "Moderatoribus atque administris Radiophonicae Stationis Vaticanae quadragesimo exacto anno ex quo ipsa Statio constituta est",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-02-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 225
     }
   },
   {
@@ -31770,6 +33156,111 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-03-15",
+    "title": "Iis qui interfuerunt annuo plenario Coetui habito a Pontificio Consilio Instrumentis Communicationis Socialis praeposito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-03-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 278
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-03-18",
+    "title": "Moderatoribus, Membris et Consultoribus .Secretariatus pro non credentibus, coacto Romae plenario Coetu",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-03-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 282
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-03-20",
+    "title": "Iis qui interfuerunt Symposio, Romae habito, auctore Consilio de Laicis, proposito argumento : « Il dialogo all'interno della Chiesa»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-03-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 286
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-03-22",
+    "title": "Ad Excellentissimum Virum Renatum Rojas Galdames, Chilensis Reipublicae cum auctoritate Legatum, qui Summo Pontifici Litteras tradidit concrediti muneris testes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-03-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 291
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-03-25",
+    "title": "E.mis Patribus et Exc.mis Praesulibus ex universis Europae Episcopalibus Coetibus qui generali Conventui Romae interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-03-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 292
+    }
+  },
+  {
     "id": "mag:paulus-vi/in-sollicitudinibus-1971",
     "title": "In sollicitudinibus",
     "idStatus": "minted",
@@ -31850,6 +33341,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-03-27",
+    "title": "Participibus consultationum ac deliberationum quas Institutum Internationale Studiorum Iuridicialium apparaverat de aquis aëreque per orbem contaminatis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-03-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 294
+    }
+  },
+  {
     "id": "mag:paulus-vi/siamo-lieti-1971",
     "title": "Siamo lieti. Ad Excellentissimum Virum Iosephum Lazzati, Catholicae Studiorum Universitatis e S. Corde Iesu praeclarum Rectorem, quinquagesimo volvente anno ex quo Athenaeum conditum est",
     "idStatus": "minted",
@@ -31903,6 +33415,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-03-29",
+    "title": "Ad Excellentissimum Virum Iosephum Broz Tito, Foederatarum Reipublicae Iugoslaviae Civitatum Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-03-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 297
+    }
+  },
+  {
     "id": "mag:paulus-vi/homily-1971-04-08",
     "title": "Habita in patriarchali Archibasilica Lateranensi, feria quinta « in Cena Domini », Beatissimo Patre Sacrum pontificali ritu per agente",
     "idStatus": "provisional",
@@ -31948,6 +33481,48 @@
     "sourceGenreLabel": "messages/urbi_et_orbi"
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-04-15",
+    "title": "Virginibus sacris habita, liturgici cantus moderatrieibus, quae Coetui generali Romae interfuerunt, favente Italica Sanctae Caeciliae Sodalitate",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-04-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 365
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-04-17",
+    "title": "Membris e Consilio Consociationis vulgo «Union Mondiale des Enseignants Catholiques»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-04-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 367
+    }
+  },
+  {
     "id": "mag:paulus-vi/optimam-partem-1971",
     "title": "Optimam partem. Ad Rev.mum Patrem Andream Poisson, Ordinis Cartusiensis Ministrum Generalem, ob universae religiosae communitatis Coetum habendum",
     "idStatus": "minted",
@@ -31987,6 +33562,27 @@
     },
     "incipit": "Martyrum sanguinem",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-04-22",
+    "title": "Ad Excellentissimum Virum Amock Israel Phiri, Zambiae cum auctoritate Legatum, qui Summo Pontifici Litteras concrediti muneris fidem facientes tradidit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-04-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 369
+    }
   },
   {
     "id": "mag:paulus-vi/manoensis-1971",
@@ -32098,6 +33694,69 @@
     "sourceGenreLabel": "messages/vocations"
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-05-03",
+    "title": "Ad Excellentissimum Virum Salah EI Din Mohamed Wasfy, Reipublicae Arabicae Unitae cum auctoritate Legatum, Summo Pontifici Litteras concrediti muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 370
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-05-06",
+    "title": "E.mo P. D. Gabrieli Mariae S. R. E. Cardinali Garrone, S. Congregationis pro Institutione Catholica Praefecto, delegatisque qui Coetui interfuerunt Romae habito a Consociatione Catholicarum Studiorum Universitatum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 459
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-05-07",
+    "title": "Iis habita, qui e «Certamine Vaticano», quartum et decimum proposito, victores abierunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 461
+    }
+  },
+  {
     "id": "mag:paulus-vi/in-haec-tempora-1971",
     "title": "In haec tempora. Rev.mo Patri Gebardo Koberger* Confoederationis Canonicorum Regularium S. Augustini Abbati Primati, quinto expleto saeculo ab excessu Thomae a Kempis, eiusdem religiosae familiae sodalis",
     "idStatus": "minted",
@@ -32139,6 +33798,69 @@
       "volume": 63,
       "year": 1971,
       "page": 450
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-05-13-1",
+    "title": "Moderatoribus e singulis nationibus et membris summorum Consiliorum Pont. Operum Missionalium, Romae annuum Coetum habentibus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 462
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-05-13-2",
+    "title": "Nationalibus Moderatoribus Operum ad ecclesiasticas vocationes spectantium, qui interfuerunt Coetui quarto Romae habito, auspice .S. Congregatione Seminariis studiorumque Universitatibus praeposita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 464
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-05-14",
+    "title": "Ad Excellentissimum Virum Iosephum Amichia, Summo Pontifici crediti muneris testes tradentem Litteras, quibus a Reipublicae Eburnei Litoris Praeside apud Sedem Apostolicam primus cum auctoritate Legatus constituitur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 467
     }
   },
   {
@@ -32190,6 +33912,48 @@
       "volume": 63,
       "year": 1971,
       "page": 456
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-05-19",
+    "title": "Sodalibus e Tertio Ordine Saeculari Sancti Francisci e variis gentibus in Urbem peregrinantibus, ut septingentesimus quinquagesimus eoncelebraretur annus regulae Tertii Ordinis a Sancto Asisinate traditae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 543
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-05-24",
+    "title": "Ad Excellentissimum Virum Arjan Singh, Indicae Reipublicae liberis cum mandatis Legatum, qui Summo Pontifici Litteras commissi muneris fidem facientes tradidit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 547
     }
   },
   {
@@ -32247,6 +34011,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-06-04",
+    "title": "Ad Excellentissimum Virum Iosephum Carolum Ferreyros Balta, Peruvianae Reipublicae cum auctoritate Legatum, Summo Pontifici Litteras commissi muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-06-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 548
+    }
+  },
+  {
     "id": "mag:paulus-vi/daltonganiensis-1971",
     "title": "Daltonganiensis",
     "idStatus": "minted",
@@ -32279,6 +34064,69 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-06-07",
+    "title": "Ad Excellentissimum Virum Antonium Balthazar Nyakyi, Tanzanianae Reipublicae primum apud Sedem Apostolicam cum auctoritate Legatum, Summo Pontifici Litteras conerediti muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-06-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 550
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-06-14",
+    "title": "Ad Excellentissimum Virum Ioannem Patricium Barigye, Reipublicae Ugandensis cum auctoritate Legatum, Summo Pontifici Litteras concrediti muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-06-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 551
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-06-19",
+    "title": "E.mis Patribus Cardinalibus et Exc.mis Praesulibus ex Italico Episcopali Coetu, qui generali Conventui Romae interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-06-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 552
+    }
+  },
+  {
     "id": "mag:paulus-vi/qui-secreto-1971",
     "title": "Qui secreto",
     "idStatus": "minted",
@@ -32301,6 +34149,27 @@
       "volume": 64,
       "year": 1972,
       "page": 14
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-06-24",
+    "title": "Eminentissimis Sacri Collegii Cardinalium Patribus, Summo Pontifici die Eius nominali felicia ac fausta ominantibus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-06-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 558
     }
   },
   {
@@ -32330,6 +34199,27 @@
       "volume": 63,
       "year": 1971,
       "page": 570
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-06-26",
+    "title": "Sodalibus habita Primarii Consilii Italicae Actionis Catholicae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-06-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 564
     }
   },
   {
@@ -32480,6 +34370,48 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-07-05",
+    "title": "Ad Excellentissimum Virum Bridger W. Eatenga, Malawianae Reipublicae apud Sedem Apostolicam cum auctoritate Legatum, qui Summo Pontifici Litteras concrediti muneris fidem facientes tradidit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-07-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 567
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-07-12",
+    "title": "Ad Excellentissimum Virum Moon Bong Kang, Coreanae Reipublicae liberis cum mandatis Legatum, Summo Pontifici Litteras commissi muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-07-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 686
+    }
+  },
+  {
     "id": "mag:paulus-vi/amoris-officio-1971",
     "title": "Amoris Officio: Lettera Pontificia per l'istituzione del Pontificio Consiglio \"Cor Unum\" per la promozione umana e cristiana",
     "idStatus": "minted",
@@ -32550,6 +34482,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-07-21",
+    "title": "Sodalibus Instituti «Pax Romana» appellati, Friburgi, in Helvetia, ex universo terrarum orbe, Conventum habentibus, quinquagesimo volvente anno ab illa associatione condita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-07-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 687
+    }
+  },
+  {
     "id": "mag:paulus-vi/diligentiae-plenas-1971",
     "title": "Diligentiae plenas. Ad E.mum P. D. Normannum Thomam S. R. E. Cardinalem GilrOy, Archiepiscopum Sydneyensem, moderatione illius archidioecesis se abdicantem",
     "idStatus": "minted",
@@ -32597,6 +34550,48 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-08-05",
+    "title": "Ad Excellentissimum Virum Nach' At Al-Husseini, Reipublicae Arabae Syriacae cum auctoritate Legatum, Summo Pontifici Litteras concrediti muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-08-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 691
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-08-12",
+    "title": "Ad Excellentissimum Virum Hassan Mustafa Al-Nakib, Iraquianae Reipublicae liberis cum mandatis Legatum, Summo Pontifici Litteras commissi muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-08-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 692
+    }
+  },
+  {
     "id": "mag:paulus-vi/divinae-consortium-naturae-1971",
     "title": "Divinae Consortium Naturae",
     "idStatus": "minted",
@@ -32619,6 +34614,27 @@
       "apostolic-constitution"
     ],
     "sourceGenreLabel": "apost_constitutions"
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-08-30",
+    "title": "Ad Excellentissimum Virum Michaelem T. Romero, liberis cum mandatis Legatum a Paraquariana Natione ad Sedem Apostolicam missum, qui Summo Pontifici Litteras tradidit legationis fidem facientes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-08-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 694
+    }
   },
   {
     "id": "mag:paulus-vi/breiensis-1971",
@@ -32685,6 +34701,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-09-16",
+    "title": "Agrorum cultui provehendo Administris nationum quae Europaeam Oeconomicam Communitatem (CE.E.) constituunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-09-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 748
+    }
+  },
+  {
     "id": "mag:paulus-vi/quantum-utilitatis-1971",
     "title": "Quantum utilitatis",
     "idStatus": "minted",
@@ -32707,6 +34744,216 @@
       "volume": 64,
       "year": 1972,
       "page": 17
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-09-20",
+    "title": "Sodalibus ex Ordine Fratrum Sancti Augustini, qui generali Coetui religiosae suae communitatis interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-09-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 751
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-09-22",
+    "title": "Magistris principum civitatum Nationum quae Europaeam Oeconomicam Communitatem constituunt, Romae, tertium decimum coetum eiusdem consociationis (U.C.C.E.) celebrantibus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-09-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 755
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-09-24",
+    "title": "E.mo P. D. Francisco S. R. E. Cardinali Marty, Parisiensi Archiepiscopo, eiusdemque archidioecesis Praesulibus Coadiutoribus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-09-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 756
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-09-25",
+    "title": "Iis qui internationali Conventui de Christianae Doctrinae institutione interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-09-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 758
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-09-27-1",
+    "title": "Ad Excellentissimum Virum R. Alfonsum Quiñonez Meza, a Salvatoriana Republica missum ad Apostolicam Sedem liberis cum mandatis Legatum, qui Summo Pontifici Litteras tradidit concrediti muneris testes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-09-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 764
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-09-27-2",
+    "title": "Membris habita Pont. Commissionis Studiosorum a Iustitia et Pace sextum coetum habentibus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-09-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 765
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-09-29",
+    "title": "Iis qui interfuerunt Coetui, Romae habito a v. d. «International Catholic Migration Commission», vigesimo exacto anno ex quo eadem Commissio constituta est atque primo volvente saeculo a condita Associatione v. «St. Raphael-Verein»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-09-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 768
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-09-30-1",
+    "title": "In Aede Sixtina habita, Beatissimo Patre Sacrum celebrante, secundo ineunte ordinario Coetu Episcoporum Synodi",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-09-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 770
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-09-30-2",
+    "title": "E.mis Patribus Cardinalibus et Exc.mis Praesulibus eum prima haberetur congregatio secundi ordinarii Coetus Synodi Episcoporum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-09-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 775
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-10-06",
+    "title": "In Vaticana Basilica Christifidelibus coram admissis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-10-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 815
     }
   },
   {
@@ -32764,6 +35011,27 @@
       "volume": 64,
       "year": 1972,
       "page": 270
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-10-17",
+    "title": "In Basilica Vaticana habita, a Beatissimo Patre Sacrum celebrante, iis qui sollemni Beatificationi Ven. Servi Dei Maximiliani Mariae Kolbe, Sacerdotis professi Ordinis Minorum Conventualium, interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-10-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 818
     }
   },
   {
@@ -32842,6 +35110,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-10-24",
+    "title": "Christifidelibus in Vaticana Basilica, Beatissimo Patre Sacrum peragente, coram Synodalibus Patribus, ob diem celebrandum per totum catholicum orbem rei missionali provehendae dicatum \" '",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-10-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 824
+    }
+  },
+  {
     "id": "mag:paulus-vi/bononia-urbs-1971",
     "title": "Bononia, urbs. Ad E.mum P. D. Arturum S. R. E. Cardinalem Tabera Araoz, quem Legatum deligit ut celebritatibus praesideat ob octavum expletum saeculum ab ortu Sancti Dominici, Ordinis Fratrum Praedicatorum Conditoris, Bononiae peractis",
     "idStatus": "minted",
@@ -32861,6 +35150,48 @@
       "volume": 63,
       "year": 1971,
       "page": 869
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-10-25",
+    "title": "In sacra aede v. d. «Cappella Matilde» habita, ad Sanctitatem Suam Mar Ignatium Iacobum III, Patriarcham seiunctae Ecclesiae Antiochiae Syrorum, quem comiter Beatissimus Pater excepit, pias cum eo fundens preces",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-10-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 828
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-10-27",
+    "title": "Habita cum Sanctitas Sua Mar Ignatius Iacobus III, Roma discessurus, Beatissimum Patrem salutavit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-10-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 830
     }
   },
   {
@@ -32889,6 +35220,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-11-06",
+    "title": "E.mis Patribus Cardinalibus et Exc.mis Praesulibus e Synodo Episcoporum, cum secundus ordinarius Coetus exitum haberet",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-11-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 831
+    }
+  },
+  {
     "id": "mag:paulus-vi/carolinanae-1971",
     "title": "Carolinanae",
     "idStatus": "minted",
@@ -32914,6 +35266,27 @@
       "volume": 64,
       "year": 1972,
       "page": 271
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-11-12",
+    "title": "Delegatis et Observatoribus qui interfuerunt Coetui XVI Romae habito a Consilio v. d. «Food and Agriculture Organization» (F.A.O.)",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-11-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 875
     }
   },
   {
@@ -32949,6 +35322,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1971-11-18",
+    "title": "Ad Excellentissimum Virum Franciscum Jonas, Reipublicae Austriacae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-11-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 879
+    }
+  },
+  {
     "id": "mag:paulus-vi/iucunda-inter-1971",
     "title": "Iucunda inter. Ad Exc.mum P. D. Franciscum Xaverium Nguyen Van Thuan, Nhatrangensem Episcopum, trecentesimo expleto anno ex quo primus Cocinèinae Vicarius Apostolicus in urbem Nha-Trang advenit",
     "idStatus": "minted",
@@ -32968,6 +35362,90 @@
       "volume": 63,
       "year": 1971,
       "page": 870
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-11-20",
+    "title": "Ad bello reduces bellique calamitatibus adflictos, qui ex Europae regionibus Romae Coetui interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-11-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 881
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-11-22",
+    "title": "Ad Excellentissimi Virum Carolum López Contreras, Honduriensis Reipublicae cum auctoritate Legatum, qui Summo Pontifici Litteras demandati muneris fidem facientes tradidit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-11-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 884
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-11-25-1",
+    "title": "Ad Excellentissimum Virum Ibra Kabo, Reipublicae vulgo «Niger» appellatae cum auctoritate Legatum, Summo Pontifici Litteras concrediti muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-11-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 885
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-11-25-2",
+    "title": "Ad Excellentissimum Virum Valtherum Behrendt, Europaei legumlatorum Coetus Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-11-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 887
     }
   },
   {
@@ -33015,6 +35493,27 @@
       "volume": 64,
       "year": 1972,
       "page": 280
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-11-29",
+    "title": "Ad Excellentissimum Virum Alexandrum Böker, Reipublicae Foederatae Germaniae liberis cum mandatis Legatum, Summo Pontifici Litteras commissi muneris testes tradentem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-11-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 888
     }
   },
   {
@@ -33127,6 +35626,69 @@
       "volume": 64,
       "year": 1972,
       "page": 413
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-12-02-1",
+    "title": "Ad Excellentissimum Virum Alfredum Flores Suárez, Bolivianae Reipublicae liberis cum mandatis Legatum, qui Summo Pontifici Litteras concrediti muneris fidem facientes tradidit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-12-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 890
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-12-02-2",
+    "title": "Moderatoribus ac Membris e « Consilio de Laicis » qui decimo plenario Coetui, Romae habito, interfuerunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-12-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 892
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1971-12-03",
+    "title": "Membris e Consilio Internationalis Consociationis v. d. «Laïcat et Communauté Chrétienne»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-12-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 895
     }
   },
   {
@@ -40294,6 +42856,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1974-02-01",
+    "title": "Iis qui interfuerunt legumlatorum Coetui « Euro-Africano » Romae celebrato",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-02-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 192
+    }
+  },
+  {
     "id": "mag:paulus-vi/discourse-address-1974-02-02",
     "title": "In festo Praesentationis Domini, cum cerei, more antiquitus tradito, Beatissimo Patri oblati sunt",
     "idStatus": "provisional",
@@ -46360,6 +48943,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1975-12-20",
+    "title": "Romanae Civitatis magistro et administrorum coetui, Anno Sacri Iubilaei ad finem vertente",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-12-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 126
+    }
+  },
+  {
     "id": "mag:paulus-vi/homily-1975-12-25",
     "title": "In foro Petriano, exeunte Anno Sacro",
     "idStatus": "provisional",
@@ -47740,6 +50344,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1976-06-11",
+    "title": "Flandrensibus Viris a Secretis operariorum Consociationum Belgicae nationis, Romae studii causa degentibus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-06-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 458
+    }
+  },
+  {
     "id": "mag:paulus-vi/episcoporum-votis-1976",
     "title": "Cotabatensis. Episcoporum votis. Praelatura Cotabatensis in Insulis Philippinis, ad gradum dioecesis attollitur",
     "idStatus": "minted",
@@ -47987,6 +50612,27 @@
       "volume": 68,
       "year": 1976,
       "page": 474
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1976-07-10",
+    "title": "Ad Moderatorem et administros Officinae Librariae, cui est vulgo appellatio « Libreria Editrice Vaticana », quinquaginta exactis annis ab eius constitutione",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-07-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 498
     }
   },
   {
@@ -48560,6 +51206,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1976-10-16",
+    "title": "Ad Patriarchatus Russiae peregrinos, coram admissos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-10-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 661
+    }
+  },
+  {
     "id": "mag:paulus-vi/homily-1976-10-17",
     "title": "In Basilica Vaticana habita, in die canonizationis beati Ioannis Ogilvie S.J., martyris",
     "idStatus": "provisional",
@@ -48606,7 +51273,28 @@
     }
   },
   {
-    "id": "mag:paulus-vi/discourse-address-1976-10-21",
+    "id": "mag:paulus-vi/discourse-address-1976-10-21-1",
+    "title": "Ad Exc.mum Virum Liberium Ndabakwaje, Burundiae apud Sedem Apostolicae Legatum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-10-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 661
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1976-10-21-2",
     "title": "Earum nationum legatis, quae partem habuerunt « Philatelicae Universali Expositioni », Mediolani in Italia apparatae",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -51253,6 +53941,48 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1977-05-05",
+    "title": "Ad sacros Praesules Galliae ecclesiasticarum circumscriptionum Mediterraneam Provinciam spectantium, occasione visitationis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-05-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 523
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1977-05-06",
+    "title": "Ad Madagascariae sacros Praesules, occasione visitationis «Ad",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 528
+    }
+  },
+  {
     "id": "mag:paulus-vi/homily-1977-05-08",
     "title": "Die beatificationis Ven. Dei famulae Mariae Rosae Molas y Vallvé",
     "idStatus": "provisional",
@@ -51601,7 +54331,7 @@
     }
   },
   {
-    "id": "mag:paulus-vi/discourse-address-1977-06-04",
+    "id": "mag:paulus-vi/discourse-address-1977-06-04-1",
     "title": "Ad Villelmum R. Tolbert, Reipublicae Liberianae Praesidem",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -51619,6 +54349,27 @@
       "volume": 69,
       "year": 1977,
       "page": 421
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1977-06-04-2",
+    "title": "Ad sacros Praesules ineridianae Gallicae regionis, occasione visi-",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-06-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 575
     }
   },
   {
@@ -53230,6 +55981,48 @@
       "volume": 70,
       "year": 1978,
       "page": 107
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1977-12-03-1",
+    "title": "Ad Nicolaum Parsberg Sigurdsson, Islandiae apud Sedem Apostolicam Legatum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-12-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 111
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1977-12-03-2",
+    "title": "Ad Salah Omar Al-Ali, Reipublicae Iraquianae apud Sedem Apostolicam Legatum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-12-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 112
     }
   },
   {

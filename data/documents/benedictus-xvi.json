@@ -4286,6 +4286,174 @@
     }
   },
   {
+    "id": "mag:benedictus-xvi/homily-2006-09-10-1",
+    "title": "Homilia in celebratione eucharistica Monachii habita apud « Neuen Messe »",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-09-10",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 707
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/homily-2006-09-10-2",
+    "title": "Vesperarum celebratione in cathedrali templo Monacensi",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-09-10",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 712
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/homily-2006-09-11-1",
+    "title": "Eucharistica celebratio in area Sanctuarii Ottingae Veteris",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-09-11",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 715
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/homily-2006-09-11-2",
+    "title": "Homilia ad Mariales Vesperas apud Basilicam Sanctae Annae in urbe Ottinga Vetere",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-09-11",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 719
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/discourse-address-2006-09-12-1",
+    "title": "Summus Pontifex convenit legatos Scientiarum, apud Studiorum Universitatem Ratisbonensem disserens de: « Glaube, Vernunft und Universita¨ t. Erinnerungen und Reflexionen »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-09-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 728
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/discourse-address-2006-09-12-2",
+    "title": "Sermo habitus in oecumenica Vesperarum celebratione apud cathedrale templum Ratisbonense",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-09-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 739
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/homily-2006-09-12",
+    "title": "Homilia in eucharistica celebratione Ratisbonae habita apud « Islinger Feld »",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-09-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 723
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/discourse-address-2006-09-14",
+    "title": "Summus Pontifex convenit presbyteros et diaconos permanentes in cathedrali templo Frisingensi",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-09-14",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 743
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/discourse-address-2006-09-16",
     "title": "Ad Congressum Internationalem a Pontificia Academia pro Vita paratum",
     "idStatus": "provisional",
@@ -5124,6 +5292,111 @@
       "apostolic-constitution"
     ],
     "sourceGenreLabel": "apost_constitutions"
+  },
+  {
+    "id": "mag:benedictus-xvi/discourse-address-2006-11-28-1",
+    "title": "Summus Pontifex convenit Praesidem a Religiosis Negotiis apud « Diyanet » Ancyrana in urbe",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-11-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 902
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/discourse-address-2006-11-28-2",
+    "title": "Benedictus XVI Ancyrae convenit Corpus Legatorum apud Sedem Nuntiaturae Apostolicae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-11-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 905
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/homily-2006-11-29",
+    "title": "Eucharistica celebratio apud Ephesinum Sanctuarium vulgo « Meryem Ana Evı`»",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-11-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 909
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/discourse-address-2006-11-30-1",
+    "title": "Sermo Summi Pontificis Constantinopoli habitus in Ecclesia Patriarchali Sancti Georgii Patriarchatus Oecumenici",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-11-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 913
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/discourse-address-2006-11-30-2",
+    "title": "Ad Suam Beatitudinem, Patriarcham Mesrob II, apud Apostolicam Cathedralem Armenam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-11-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 917
+    }
   },
   {
     "id": "mag:benedictus-xvi/tabernaculum-mobile-2006",

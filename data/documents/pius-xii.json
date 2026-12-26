@@ -1955,6 +1955,27 @@
     "sourceGenreLabel": "letters"
   },
   {
+    "id": "mag:pius-xii/homily-1940-03-24",
+    "title": "A Sanctissimo D. N. Pio Pp. XII, in Basilica Vaticana habita, inter sacra Paschatis sollemnia",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1940-03-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-32-1940-ocr.pdf",
+      "shelf": "aas/1940",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 32,
+      "year": 1940,
+      "page": 146
+    }
+  },
+  {
     "id": "mag:pius-xii/papal-bull-1940-04-09-1",
     "title": "De Kiamusze. Missio sui iuris de Kiamusze in Manciuria in Praefecturam Apostolicam erigitur",
     "idStatus": "provisional",
@@ -11464,6 +11485,27 @@
     }
   },
   {
+    "id": "mag:pius-xii/homily-1947-07-06",
+    "title": "Homilia in sollemni canonizatione Beati Michaelis Garicoïts, Confessoris, et Beatae Ioannae Elisabethae Bichier des Ages, Virginis",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1947-07-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-39-1947-ocr.pdf",
+      "shelf": "aas/1947",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 39,
+      "year": 1947,
+      "page": 282
+    }
+  },
+  {
     "id": "mag:pius-xii/providentissima-1947",
     "title": "Providentissima. B. Michaeli Garicoïts, Confessori, Sanctorum honores decernuntur",
     "idStatus": "minted",
@@ -13119,6 +13161,27 @@
       "volume": 40,
       "year": 1948,
       "page": 143
+    }
+  },
+  {
+    "id": "mag:pius-xii/discourse-address-1948-04-05",
+    "title": "Ad christifideles Romae coadunatos ad beatificationem Fratris Benildi celebrandam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1948-04-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-40-1948-ocr.pdf",
+      "shelf": "aas/1948",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sermones",
+    "acta": {
+      "series": "AAS",
+      "volume": 40,
+      "year": 1948,
+      "page": 144
     }
   },
   {
@@ -15331,6 +15394,48 @@
       "volume": 41,
       "year": 1949,
       "page": 483
+    }
+  },
+  {
+    "id": "mag:pius-xii/discourse-address-1949-05-06",
+    "title": "Ad novum Legatum Reipublicae Panamensis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1949-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-41-1949-ocr.pdf",
+      "shelf": "aas/1949",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 41,
+      "year": 1949,
+      "page": 218
+    }
+  },
+  {
+    "id": "mag:pius-xii/discourse-address-1949-05-07",
+    "title": "Ad Delegatos Sodalitatis, cui nomen « Union Internationale des Associations Patronales Catholiques », ob nonum Conventum internationalem Romae coadunatos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1949-05-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-41-1949-ocr.pdf",
+      "shelf": "aas/1949",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 41,
+      "year": 1949,
+      "page": 283
     }
   },
   {
@@ -17871,6 +17976,27 @@
     }
   },
   {
+    "id": "mag:pius-xii/homily-1950-05-07",
+    "title": "Homilia in sollemni canonizatione Beati Antonii Mariae Claret, Archiepiscopi",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1950-05-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-42-1950-ocr.pdf",
+      "shelf": "aas/1950",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 42,
+      "year": 1950,
+      "page": 370
+    }
+  },
+  {
     "id": "mag:pius-xii/quos-spiritus-sanctus-1950",
     "title": "Quos Spiritus Sanctus. Beato Antonio Mariae Claret, Confessori Pontifici, sanctorum honores decernuntur",
     "idStatus": "minted",
@@ -18587,6 +18713,27 @@
       "volume": 43,
       "year": 1951,
       "page": 63
+    }
+  },
+  {
+    "id": "mag:pius-xii/homily-1950-06-25",
+    "title": "Homilia in sollemni canonizatione Beatae Mariae Goretti, Virginis et Martyris",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1950-06-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-42-1950-ocr.pdf",
+      "shelf": "aas/1950",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Sollemnes canonizationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 42,
+      "year": 1950,
+      "page": 580
     }
   },
   {
@@ -33206,6 +33353,27 @@
     }
   },
   {
+    "id": "mag:pius-xii/discourse-address-1955-07-26",
+    "title": "Dirigentibus ac Sociis Sodalitatis ab Actione Catholica Belgicae, « Jeunesse Indépendante Catholique Féminine » nuncupatae, XXV annos ab eadem Sodalitate instituta celebrantibus, Romae peregrinationis causa coadunatis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1955-07-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-47-1955-ocr.pdf",
+      "shelf": "aas/1955",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 47,
+      "year": 1955,
+      "page": 551
+    }
+  },
+  {
     "id": "mag:pius-xii/magna-cum-iucunditate-1955",
     "title": "Magna cum iucunditate. - Per il V centenario del transito di S. Ignazio di Loyola",
     "idStatus": "minted",
@@ -33376,6 +33544,27 @@
       "volume": 47,
       "year": 1955,
       "page": 670
+    }
+  },
+  {
+    "id": "mag:pius-xii/discourse-address-1955-08-26",
+    "title": "Iis quae interfuerunt Conventui internationali e Dirigentibus catholicis puellarum, quae « guides » vulgo appellantur, Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1955-08-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-47-1955-ocr.pdf",
+      "shelf": "aas/1955",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 47,
+      "year": 1955,
+      "page": 601
     }
   },
   {
@@ -33617,6 +33806,27 @@
     },
     "incipit": "Christianae fidei",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:pius-xii/discourse-address-1955-10-21",
+    "title": "Iis qui interfuerunt Conventui totius Unionis Europaeae de Radiodiffusione, Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1955-10-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-47-1955-ocr.pdf",
+      "shelf": "aas/1955",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 47,
+      "year": 1955,
+      "page": 775
+    }
   },
   {
     "id": "mag:pius-xii/discourse-address-1955-10-24",
@@ -41930,6 +42140,27 @@
       "volume": 50,
       "year": 1958,
       "page": 260
+    }
+  },
+  {
+    "id": "mag:pius-xii/discourse-address-1958-04-11",
+    "title": "Iis qui interfuerunt Conventui studiorum de Monachatu virorum Orientalium, Romae habito",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1958-04-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-50-1958-ocr.pdf",
+      "shelf": "aas/1958",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 50,
+      "year": 1958,
+      "page": 282
     }
   },
   {

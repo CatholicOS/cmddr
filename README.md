@@ -387,7 +387,14 @@ record carrying the entry's incipit or toponym under another class (the shelf an
 decretals on `apost_letters` without one; the Tarragona letters of [#31](https://github.com/CatholicOS/cmddr/issues/31)), a
 same-incipit record a day off or anywhere in the pontificate, and two entries of one date with one incipit, which no form of the
 id tells apart. An AAS homily or address is held as a possible identity only against a same-date record of its own genre, and two
-entries of those categories on different pages are distinct acts (the owner's ruling of 2026-12-26). Measured on 2026-09-13, with the 2012 index joined: **265** AAS-only documents created from the ten annual
+entries of those categories on different pages are distinct acts (the owner's ruling of 2026-12-26). The lines of the apostolic
+journeys (*Itinera Apostolica*) are created only where the line's own words name the act (the deferred addresses, ruling 4,
+`itineraClass` in `tools/src/acta/address.ts`): a homily word makes a homily, *Allocutio*, *Sermo*, *Occursus* or a named
+addressee an address; a line that names only the rite (a beatification Mass, an ordination, a dedication, a eucharistic congress)
+is held `itinera-rule` unless a curated `ACTA_CREATE_AS` row, quoting the store page and vatican.va, creates it as the homily it
+is (the owner's ruling of 2026-12-26: "If they are homilies yes"), and a line an entry of the address categories lists at the
+same date and page is held `listed-twice`, the act being indexed twice. A journey's dated line with no words but its page sets
+the date its dittos inherit (`tools/src/acta/index.ts`). Measured on 2026-09-13, with the 2012 index joined: **265** AAS-only documents created from the ten annual
 indexes (260 of Francis, 5 of Benedict XVI; 150 apostolic letters, 76 constitutions, 39 bulls) — one fewer than on
 2026-09-12, since Benedict XVI's *Ibi vacabimus* is printed in both the 2012 and the 2020 volumes and the id-collision rule
 now holds both — and **460** entries held with a reason: 267 in categories that wait for their shelf, 81 *Epistulae* whose

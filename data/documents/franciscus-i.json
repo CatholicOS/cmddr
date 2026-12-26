@@ -3096,6 +3096,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/homily-2014-01-12",
+    "title": "In Die Festo Baptismatis Domini, dum S.P. Eucharistiam celebrat atque nonnullos pueros Sacro Fonte lustrat",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-01-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 68
+    }
+  },
+  {
     "id": "mag:franciscus-i/discourse-address-2014-01-13",
     "title": "Ad Corpus Legatorum apud Apostolicam Sedem",
     "idStatus": "provisional",
@@ -3270,6 +3291,27 @@
       "volume": 109,
       "year": 2017,
       "page": 339
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2014-01-25",
+    "title": "Exeunte Hebdomada Precationis pro Unitate Christianorum",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-01-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 69
     }
   },
   {
@@ -17657,6 +17699,48 @@
     }
   },
   {
+    "id": "mag:franciscus-i/homily-2017-05-12",
+    "title": "Fatima, Benedictio candelarum in sacello Apparitionum",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-05-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 605
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2017-05-13",
+    "title": "Fatima, Sancta Missa et Canonizatio beatorum Francisci et Hyacinthae Marto",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-05-13",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 607
+    }
+  },
+  {
     "id": "mag:franciscus-i/resplendebat-cutis-2017",
     "title": "« Resplendebat cutis ». Quibus beatis Francisco et Hyacinthae Marto Sanctorum honores decernuntur",
     "idStatus": "minted",
@@ -19035,6 +19119,111 @@
       "volume": 110,
       "year": 2018,
       "page": 691
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2017-10-01-1",
+    "title": "Occursus cum Clero, Consecratis Viris Mulieribusque, Laicis Consiliorum Pastoralium, Sodalibus Curiae et Delegatis Paroeciarum Caesenae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-10-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1094
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2017-10-01-2",
+    "title": "Occursus cum Migrantibus hospitibus et cum Sodalibus v. Hub Regionalis Bononiae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-10-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1099
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2017-10-01-3",
+    "title": "Occursus cum Sacerdotibus, Religiosis, tironibus Seminarii Regionalis et Diaconis Permanentibus Bononiae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-10-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1105
+    }
+  },
+  {
+    "id": "mag:franciscus-i/discourse-address-2017-10-01-4",
+    "title": "Occursus cum Universitatum studentibus et Mundo Academico Bononiae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-10-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1114
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2017-10-01",
+    "title": "Sancta Missa in Stadio « Renato Dall’Ara » dicato Bononiae",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-10-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1118
     }
   },
   {
@@ -21129,7 +21318,28 @@
     }
   },
   {
-    "id": "mag:franciscus-i/homily-2018-01-20",
+    "id": "mag:franciscus-i/homily-2018-01-20-1",
+    "title": "In Sancta Missa in planitie urbis Huanchacensis",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2018-01-20",
+    "source": {
+      "url": null,
+      "shelf": "aas/2018",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 110,
+      "year": 2018,
+      "page": 315
+    }
+  },
+  {
+    "id": "mag:franciscus-i/homily-2018-01-20-2",
     "title": "In celebratione in honorem Beatae Mariae Virginis in Area Armarum Turgalii Peruviae",
     "idStatus": "provisional",
     "genre": "homily",

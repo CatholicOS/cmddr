@@ -696,6 +696,28 @@
     }
   },
   {
+    "id": "mag:leo-xiii/si-fuit-1880",
+    "title": "HABITA DIE XIII DECEMBRIS MDCCCLXXX AD S. R. E. CARDINALES IN AEDIBUS VATICANIS",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1880-12-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-13-1880-ocr.pdf",
+      "shelf": "ass/1880",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Si fuit",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 13,
+      "year": 1880,
+      "page": 198
+    }
+  },
+  {
     "id": "mag:leo-xiii/pro-religione-et-pro-ecclesia-1881",
     "title": "Pro religione et pro Ecclesia",
     "idStatus": "minted",
@@ -872,6 +894,28 @@
     },
     "incipit": "Licet Multa",
     "sourceGenreLabel": "encyclicals"
+  },
+  {
+    "id": "mag:leo-xiii/convocare-ad-nos-1881",
+    "title": "HABITA DIE IV AUGUSTI MDCCCLXXXI AD S. R. E. CARDINALES IN AEDIBUS VATICANIS",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1881-08-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-14-1881-ocr.pdf",
+      "shelf": "ass/1881",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Convocare ad Nos",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 14,
+      "year": 1881,
+      "page": 49
+    }
   },
   {
     "id": "mag:leo-xiii/cognita-nobis-1882",
@@ -1267,6 +1311,28 @@
     }
   },
   {
+    "id": "mag:leo-xiii/post-excitatus-1884",
+    "title": "SSmi D. N. Leonis Papae XTIt; qua iterum damnatur et improbatur quidquid Romae actum est et agitur cum iniuria Apo­ stolicae Sedis.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1884-03-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-16-1883-84-1-576+supplemento-17-96-ocr.pdf",
+      "shelf": "ass/1883",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Post excitatus",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 16,
+      "year": 1883,
+      "page": 353
+    }
+  },
+  {
     "id": "mag:leo-xiii/humanum-genus-1884",
     "title": "Humanum Genus",
     "idStatus": "minted",
@@ -1484,6 +1550,28 @@
     }
   },
   {
+    "id": "mag:leo-xiii/ex-quo-1885",
+    "title": "Sanctissimi D. N. LEONIS. XIII.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1885-07-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-18-1885-ocr.pdf",
+      "shelf": "ass/1885",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Ex quo",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 18,
+      "year": 1885,
+      "page": 49
+    }
+  },
+  {
     "id": "mag:leo-xiii/immortale-dei-1885",
     "title": "Immortale Dei",
     "idStatus": "minted",
@@ -1675,6 +1763,28 @@
       "volume": 18,
       "year": 1885,
       "page": 387
+    }
+  },
+  {
+    "id": "mag:leo-xiii/etsi-res-1886",
+    "title": "SS. D. N. Leonis Papae XIII.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1886-01-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-18-1885-ocr.pdf",
+      "shelf": "ass/1885",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Etsi res",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 18,
+      "year": 1885,
+      "page": 309
     }
   },
   {
@@ -2214,6 +2324,28 @@
       "In plurimis maximisque"
     ],
     "sourceGenreLabel": "encyclicals"
+  },
+  {
+    "id": "mag:leo-xiii/mirandum-sane-1888",
+    "title": "SANCTISSIMI DOMINI NOSTRI LEONIS DIVINA PROVIDENTIA PAPAE XIII HABITA IN CONSISTORIO KAL. IUNII AN. 1888.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1888-06-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-20-1887-ocr.pdf",
+      "shelf": "ass/1887",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Mirandum sane",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 20,
+      "year": 1887,
+      "page": 614
+    }
   },
   {
     "id": "mag:leo-xiii/libertas-1888",
@@ -6257,6 +6389,28 @@
     }
   },
   {
+    "id": "mag:leo-xiii/priusquam-referamus-1898",
+    "title": "SSmi D. N. Leonis XIII.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1898-11-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-31-1898-99-ocr.pdf",
+      "shelf": "ass/1898",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Priusquam referamus",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 31,
+      "year": 1898,
+      "page": 267
+    }
+  },
+  {
     "id": "mag:leo-xiii/quum-diuturnum-1898",
     "title": "Quum Diuturnum",
     "idStatus": "minted",
@@ -6854,6 +7008,28 @@
     }
   },
   {
+    "id": "mag:leo-xiii/prope-iam-1900",
+    "title": "SS.mi 0. N. Leonis PP. XIII",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1900-12-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-33-1900-1-ocr.pdf",
+      "shelf": "ass/1900",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Prope iam",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 33,
+      "year": 1900,
+      "page": 396
+    }
+  },
+  {
     "id": "mag:leo-xiii/alias-iam-1900",
     "title": "Alias iam",
     "idStatus": "minted",
@@ -7333,6 +7509,28 @@
       "volume": 35,
       "year": 1902,
       "page": 38
+    }
+  },
+  {
+    "id": "mag:leo-xiii/afferre-iucundiora-1901",
+    "title": "SSmi D. N. Leonis Papae XIII.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:leo-xiii",
+    "issuerType": "pope",
+    "date": "1901-12-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-34-1901-2-ocr.pdf",
+      "shelf": "ass/1901",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Afferre iucundiora",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 34,
+      "year": 1901,
+      "page": 260
     }
   },
   {
