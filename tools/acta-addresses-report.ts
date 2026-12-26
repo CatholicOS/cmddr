@@ -198,7 +198,15 @@ function pendingState(committed: readonly PendingRecord[], run: readonly Pending
     if (to.length === 0) throw new Error(`pending check: the committed ${d.id} has no new id to take on its act (${d.act}); the act is committed twice`);
     // A record the corrections re-date (ACTA_INDEX_CORRECTIONS, the ditto-chain confirmation) takes the
     // stem of its new date: listed apart, the stem check reading every other record.
-    if (redated.has(d.id)) { moved.push({ from: d.id, to }); continue; }
+    // The new id is the old one's stem with the act's new date in place of the printed one.
+    if (redated.has(d.id)) {
+      const date = d.act.split('|').slice(-2, -1)[0]!;
+      const stem = bareProvisionalId(d.id).replace(/\d{4}-\d{2}-\d{2}$/, date);
+      const off = to.filter((id) => bareProvisionalId(id) !== stem);
+      if (off.length) throw new Error(`pending check: the re-dated ${d.id} would take another stem than ${stem} (${off.join(', ')})`);
+      moved.push({ from: d.id, to });
+      continue;
+    }
     const off = to.filter((id) => bareProvisionalId(id) !== bareProvisionalId(d.id));
     if (off.length) throw new Error(`pending check: the committed ${d.id} would be renumbered to another stem (${off.join(', ')})`);
     renumbered.push({ from: d.id, to });
@@ -275,11 +283,44 @@ const referenceCorrected = remapped.moved.filter((m) => actRef(m.from).page !== 
 }
 // The check's self-test: each way a botched harvest can look pending fails, on the run's own records.
 {
-  const throws = (label: string, committed: PendingRecord[], run: PendingRecord[], expect: 'throw' | 'null') => {
+  const throws = (label: string, committed: PendingRecord[], run: PendingRecord[], expect: 'throw' | 'null' | 'pending', redated?: ReadonlySet<string>) => {
     let got: 'throw' | 'null' | 'pending';
-    try { got = pendingState(committed, run) === null ? 'null' : 'pending'; } catch { got = 'throw'; }
+    try { got = pendingState(committed, run, redated) === null ? 'null' : 'pending'; } catch { got = 'throw'; }
     if (got !== expect) throw new Error(`pending check self-test (${label}): expected ${expect}, got ${got}`);
   };
+  const stateOf = (committed: PendingRecord[], redated?: ReadonlySet<string>) => pendingState(committed, runPending, redated)!;
+  const dateOf = (r: PendingRecord) => r.act.split('|').slice(-2, -1)[0]!;
+  // A record of the run, dated, whose id carries its date (a provisional stem), and another record to leave
+  // uncommitted, so the state is pending (something to add).
+  const dated = runPending.find((r) => r.idStatus === 'provisional' && bareProvisionalId(r.id).endsWith(dateOf(r)))!;
+  const spare = runPending.find((r) => r !== dated && r.act !== dated.act)!;
+  const less = runPending.filter((r) => r !== spare);
+  // (a) A re-dated record (committed under the printed date, which the corrections change) is listed apart,
+  // its new id on the stem of the new date; one that would land on another stem throws.
+  {
+    const was = `${bareProvisionalId(dated.id).slice(0, -dateOf(dated).length)}1000-01-01`;
+    const committed = less.map((r) => (r === dated ? { ...r, id: was } : r));
+    const st = stateOf(committed, new Set([was]));
+    if (st.redated.length !== 1 || st.redated[0]!.from !== was || st.redated[0]!.to.join() !== dated.id || st.renumbered.some((x) => x.from === was)) {
+      throw new Error('pending check self-test (re-dated): the re-dated record is not listed apart on its new date\'s stem');
+    }
+    const elsewhere = `mag:self-test/other-stem-1000-01-01`;
+    throws('re-dated onto another stem', less.map((r) => (r === dated ? { ...r, id: elsewhere } : r)), runPending, 'throw', new Set([elsewhere]));
+    // (b) A cross-stem id the corrections did not re-date still throws, whatever else is re-dated.
+    throws('cross-stem, not re-dated', committed, runPending, 'throw', new Set(['mag:self-test/another-record']));
+  }
+  // (c) Two records of one stem whose ids the run swaps between their acts: each id is kept by the other
+  // act, and both are listed as renumbered, not passed as kept.
+  {
+    const pair = runPending.filter((r) => r.idStatus === 'provisional' && r !== spare);
+    const byStem = new Map<string, PendingRecord[]>();
+    for (const r of pair) byStem.set(bareProvisionalId(r.id), [...(byStem.get(bareProvisionalId(r.id)) ?? []), r]);
+    const [x, y] = [...byStem.values()].find((g) => g.length >= 2 && g[0]!.act !== g[1]!.act)!;
+    const swapped = less.map((r) => (r === x ? { ...r, id: y!.id } : r === y ? { ...r, id: x!.id } : r));
+    const st = stateOf(swapped);
+    const listed = new Map(st.renumbered.map((z) => [z.from, z.to.join()]));
+    if (listed.get(x!.id) !== y!.id || listed.get(y!.id) !== x!.id) throw new Error('pending check self-test (cross-act swap): the swapped ids are not listed as renumbered');
+  }
   const prov = runPending.find((r) => r.idStatus === 'provisional')!;
   // A harvest that wrote every record: nothing to add, so no pending state (the plain state's check then applies).
   throws('nothing added', runPending, runPending, 'null');
