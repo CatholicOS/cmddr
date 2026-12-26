@@ -314,7 +314,8 @@ const carriedRefs = new Set(eligible.filter((d) => d.acta !== undefined).map((d)
 const untaken = new Map<string, number>();
 for (const e of entries) {
   const r = reading(e);
-  if (r === undefined || r === 'two-places' || resolveReading(g, r, e).kind !== 'place') continue;
+  // A two-places reading counts where resolveReading collapses it to one place (§7.1).
+  if (r === undefined || resolveReading(g, r, e).kind !== 'place') continue;
   const refs = [e.page, ...(e.alsoPages ?? [])].map((pg) => `${e.series}:${e.volume}${e.part ? `-${e.part}` : ''}:${pg}`);
   const reprint = ACTA_REPRINTS[overrideKey(e)];
   if (reprint !== undefined) refs.push(reprint.citationOf);
