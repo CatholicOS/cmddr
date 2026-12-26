@@ -1762,7 +1762,6 @@ p('## 9. Held');
 p();
 const HOLD_LABELS: Record<HoldReason, string> = {
   'not-created-category': 'Category not created from the Acta',
-  'shelf-not-harvested': 'Shelf not harvested for the pope',
   'pope-not-harvested': 'Pope not harvested',
   'date-before-pontificate': 'Date before the pontificate',
   'ambiguous': 'Ambiguous (§5)',

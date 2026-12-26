@@ -8,9 +8,10 @@
  *
  * An entry becomes a document when all of §2 holds:
  *  1. its category is one the registry creates from the *Acta* (CREATED_CATEGORIES: the
- *     category maps to one genre class whose vatican.va shelf is harvested);
- *  2. that shelf is harvested for the entry's pope (pontiffs.ts), and the date falls in
- *     his pontificate;
+ *     category maps to one genre class);
+ *  2. the pope is one the registry harvests (pontiffs.ts) and the date falls in his
+ *     pontificate -- the shelf is accessory and gates nothing (#72): the taxonomy gives
+ *     the class, and the duplicate guard below answers whether the act is registered;
  *  3. the join found no match and the entry is not ambiguous, nor one of two claiming a
  *     document;
  *  4. the duplicate guard (§3) finds nothing;
@@ -49,12 +50,13 @@ import { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, i
 export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 
 /** The Brevia row's measurement (ASS-born documents, Task 9, 2026-12-23, over the 41 ASS volumes). */
+const PLACEHOLDER_NOTE = 'created without a shelf gate (#72); counts in the ungated report';
 const BRIEFS_NOTE = '127 ASS entries 1865-1908: 13 matched to a shelf record, 94 created, 20 held by the guards; no AAS index prints the heading';
 
 /**
  * The categories created from the *Acta*, each with the vatican.va shelf(s) that harvest
- * its class -- a category is created only for a pope whose shelf list (pontiffs.ts)
- * carries one of them (spec §2.1-2.2) -- and the measurement behind the decision. A
+ * its class -- informational only, since no shelf gates creation (#72) -- and the
+ * measurement behind the decision. A
  * harvested category absent from this table is held as `not-created-category`, with the
  * reason in NOT_CREATED.
  */
@@ -91,22 +93,24 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
     note: '6 entries 2015-2024: the two bulls of indiction matched; the four cardinalatial titles of 28 Nov 2020 are on no shelf',
   },
   'Bullae': { shelves: ['bulls'], note: 'anticipated by the phase-1 spec; printed in no index 2015-2024' },
-  // Ordinary correspondence (*Epistulae* / *Epistolae*): the letters shelf, harvested for
-  // Pius X, Pius XI, Pius XII and John Paul I among the popes of the AAS (pontiffs.ts;
-  // Leo XIII precedes the AAS) and out of scope for the others, so the per-pope shelf
-  // rule below creates for those four and holds the rest (Francis's 81 entries of
-  // 2015-2024 among them, where before phase 2b the category was not attempted at all).
-  // Measured on the 2b-i sample (acta volumes spec §5): 1917 (Benedict XV, held), 1931
-  // (Pius XI), 1958 (Pius XII), 1978 (Paul VI and John Paul II held, John Paul I created);
+  // Ordinary correspondence (*Epistulae* / *Epistolae*): the letters shelf is harvested
+  // for Pius X, Pius XI, Pius XII and John Paul I only, but no shelf gates creation (#72),
+  // so every pope's letters are created and the guard decides.
+  // Measured on the 2b-i sample (acta volumes spec §5): 1917 (Benedict XV), 1931
+  // (Pius XI), 1958 (Pius XII), 1978 (Paul VI, John Paul II and John Paul I);
   // the volumes of 1932-1957 (phase 2b-ii-a) create 437 letters of Pius XI and Pius XII,
   // whose letters shelves carry 32 and 95 records.
   'Epistulae': {
     shelves: ['letters'],
-    note: 'the letters shelf is harvested for Pius X, Pius XI, Pius XII and John Paul I (pontiffs.ts); held for every other pope',
+    note: 'the letters shelf is harvested for Pius X, Pius XI, Pius XII and John Paul I (pontiffs.ts); no shelf gates creation (#72), so the letters of every other pope are created too',
   },
+  // The three categories the shelf gate held (#72): created for every pope, the duplicate
+  // guard deciding. The notes are placeholders until the ungated report measures them.
+  'Epistulae Apostolicae': { shelves: ['letters', 'apost_letters'], note: PLACEHOLDER_NOTE },
+  'Litterae pastorales': { shelves: ['letters'], note: PLACEHOLDER_NOTE },
+  'Nuntii televisifici': { shelves: ['pont-messages'], note: PLACEHOLDER_NOTE },
   // The briefs of the ASS (ASS-born documents spec §6.1): printed by the ASS only, whose
-  // entries pass no shelf gate (§6.1.1), so `shelves` is read for an AAS entry alone, and no
-  // AAS index prints the heading. Measured on 2026-12-23 (BRIEFS_NOTE).
+  // entries pass no shelf gate (§6.1.1), and no AAS index prints the heading. Measured on 2026-12-23 (BRIEFS_NOTE).
   'Brevia': {
     shelves: ['briefs'],
     note: BRIEFS_NOTE,
@@ -119,26 +123,10 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
  * a URL and a vernacular title (spec §1, the owner's ordering decision).
  */
 export const NOT_CREATED: Readonly<Record<string, string>> = {
-  // 19 entries 2015-2024: the 7 matched are on apost_letters (Patris corde, Admirabile
-  // signum ...); the 12 unmatched were each looked up on vatican.va on 2026-09-12 and are
-  // on the year-partitioned `letters` shelf (…/letters/{year}/documents/papa-francesco_
-  // 20141221_lettera-cristiani-medio-oriente, _20150302_lettera-vescovi-nigeria,
-  // _20160905_regione-pastorale-buenos-aires (the letter and its *Additum*),
-  // _20170202_lettera-delegato-ordine-malta, _20170416_santuario-spogliazione-assisi,
-  // _20170508_lettera-plenaria-celam, _20170914_lettera-vescovi-giappone,
-  // _20171017_lettera-800anni-custodiafrancescana-terrasanta, _20171123_lettera-turkson-
-  // encicliche, _20180125_lettera-mons-paglia, _20190106_lettera-accademia-vita), which is
-  // not harvested for Francis. Created from the *Acta* they would meet their shelf twins
-  // under another class the day `letters` is harvested -- the situation the guard holds.
-  // Phase 2b-ii-a: Pius XII's *Epistulae Apostolicae* of 1940-1952 (eight entries) match
-  // his apost_letters shelf but for two, held here with the same reason: the class the
-  // index names is one vatican.va files on either shelf.
-  'Epistulae Apostolicae': 'the twelve unmatched of 2015-2024 are on the year-partitioned letters shelf, not harvested for Francis (#4); the two of Pius XII wait with them',
   // The category maps to two classes (message, urbi-et-orbi) that only the description
   // tells apart, and the occasional messages are on the year-partitioned pont-messages
   // shelf, not harvested (#4).
   'Nuntii': 'occasional messages are on the pont-messages shelf, not harvested (#4); the category maps to two classes',
-  'Nuntii televisifici': 'video messages are on the pont-messages shelf, not harvested (#4)',
   // The radio messages of 1931-1978 (categories.ts): the Christmas and Easter Urbi et Orbi
   // among them match the harvested urbi shelves; the rest are occasional messages on no
   // harvested shelf, and the category maps to two classes. The count is #27's evidence.
@@ -153,9 +141,6 @@ export const NOT_CREATED: Readonly<Record<string, string>> = {
   // One heading for one act (AAS 60 (1968) 836): the Credo of the People of God, which
   // vatican.va files on the motu_proprio shelf and the matcher cites there.
   'Sollemnis professio fidei': 'one heading for one act, the Credo of the People of God (30 June 1968), which the motu_proprio shelf carries and the matcher cites; nothing is minted from the heading',
-  // One heading for one act (the 2010 index): Benedict XVI's pastoral letter to the
-  // Catholics of Ireland, on the year-partitioned letters shelf, not harvested for him.
-  'Litterae pastorales': 'one heading for one act, the pastoral letter to the Catholics of Ireland (19 March 2010), which vatican.va files on the year-partitioned letters shelf, not harvested for Benedict XVI (#4)',
   // The two dogmatic constitutions of Vatican I (categories.ts, Task 3b): both are ASS
   // entries, held before this table is read (`series-not-created`), and no AAS index prints
   // the heading. A conciliar act is never minted from a gazette in any case -- it is the
@@ -176,8 +161,6 @@ export const PONTIFICATE_BEGAN: Readonly<Record<string, string>> =
 export type HoldReason =
   /** §2.1: a harvested category the registry does not create from the *Acta* (NOT_CREATED). */
   | 'not-created-category'
-  /** §2.2: the class's shelf is not harvested for this pope. */
-  | 'shelf-not-harvested'
   /** §2.2: the pope heading maps to no harvested issuer. */
   | 'pope-not-harvested'
   /** §2.2: the entry's date precedes the pope's election -- an earlier pontificate's act. */
@@ -645,13 +628,9 @@ export function createFromActa(
       hold(entry, 'pope-not-harvested', `no harvested issuer for the pope heading '${entry.pope}'`);
       continue;
     }
-    // The shelf gate (§2.2) stays for the AAS; an ASS entry passes none (ASS-born documents
-    // spec §6.1.1): the class is the taxonomy's, and the widened guard below answers whether
-    // the act is already registered.
-    if (!ass && !row.shelves.some((s) => pope.shelves.includes(s))) {
-      hold(entry, 'shelf-not-harvested', `the ${row.shelves.join('/')} shelf is not harvested for ${issuerId}`);
-      continue;
-    }
+    // No shelf gate (#72), for the AAS as for the ASS (ASS-born documents spec §6.1.1): the
+    // class is the taxonomy's, the shelves are accessory, and the widened guard below
+    // answers whether the act is already registered.
     if (entry.date < began) {
       hold(entry, 'date-before-pontificate', `${entry.date} precedes the election of ${issuerId} (${began}): an earlier pontificate's act printed in this volume`);
       continue;

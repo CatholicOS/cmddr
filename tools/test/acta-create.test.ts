@@ -125,19 +125,30 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
   });
 
   it('holds a harvested category the registry does not create from the Acta, with the curated reason', () => {
-    const r = run([entry({ category: 'EPISTULAE APOSTOLICAE', incipit: 'While we walk', description: 'Ad Episcopos Nigeriae', date: '2015-03-02' })], []);
-    expect(reasons(r)).toEqual([['not-created-category', []]]);
-    expect(r.held[0]!.note).toBe(NOT_CREATED['Epistulae Apostolicae']);
+    // *Epistulae Apostolicae* is created now (#72): only the occasional *Nuntii* is held.
+    const e = run([entry({ category: 'EPISTULAE APOSTOLICAE', incipit: 'While we walk', description: 'Ad Episcopos Nigeriae', date: '2015-03-02' })], []);
+    expect(e.held).toEqual([]);
+    expect(e.created.map((c) => c.record.id)).toEqual(['mag:franciscus-i/while-we-walk-2015']);
     const n = run([entry({ category: 'NUNTII', incipit: null, description: 'Pro LVI Die Mundiali Pacis' })], []);
     expect(reasons(n)).toEqual([['not-created-category', []]]);
+    expect(n.held[0]!.note).toBe(NOT_CREATED['Nuntii']);
   });
 
-  it('holds a pope whose shelf for the class is not harvested, and an unknown pope', () => {
-    // Benedict XVI's page lists no bulls shelf, so a decretal of his is held.
+  it('creates a decretal of Benedict XVI, whose bulls shelf is not harvested: no shelf gate (#72)', () => {
     const r = run([entry({ pope: 'Benedictus XVI', category: 'LITTERAE DECRETALES', incipit: 'Ego autem', date: '2010-05-30' })], []);
-    expect(reasons(r)).toEqual([['shelf-not-harvested', []]]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:benedictus-xvi/ego-autem-2010']);
     const u = run([entry({ pope: 'Leo XIV', date: '2025-05-09' })], []);
     expect(reasons(u)).toEqual([['pope-not-harvested', []]]);
+  });
+
+  it('creates a Litterae pastorales and a Nuntius televisificus entry as letter and message', () => {
+    const r = run([
+      entry({ pope: 'Benedictus XVI', category: 'LITTERAE PASTORALES', incipit: null, description: 'Ad Catholicos Hiberniae', date: '2010-03-19', year: 2010, volume: 102, page: 209 }),
+      entry({ pope: 'Benedictus XVI', category: 'NUNTII TELEVISIFICI', incipit: null, description: 'Ad participes conventus', date: '2010-05-01', year: 2010, volume: 102, page: 300 }),
+    ], []);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.genre)).toEqual(['letter', 'message']);
   });
 
   it('holds an entry dated before the pope\'s election: an earlier pontificate\'s act in brackets with no pope named', () => {
@@ -346,14 +357,15 @@ describe('createFromActa on the volumes (acta volumes spec §5)', () => {
     expect(idx.created[0]!.record.source).toEqual({ url: null, shelf: 'aas/2012', retrieved: '2026-09-12' });
   });
 
-  it('creates an Epistula only for a pope whose letters shelf is harvested', () => {
-    const letter = (pope: string, date: string) => entry({
-      pope, category: 'EPISTOLAE', date, year: 1931, volume: 23, incipit: 'Quoniam annus', description: 'Ad R. P. D. Iulium Zichy', page: 49,
+  it('creates an Epistula for any pope (#72)', () => {
+    const letter = (pope: string, date: string, page = 49) => entry({
+      pope, category: 'EPISTOLAE', date, year: 1931, volume: 23, incipit: 'Quoniam annus', description: 'Ad R. P. D. Iulium Zichy', page,
     });
     const created = run([letter('Pius XI', '1930-12-13')], []);
     expect(created.created.map((c) => [c.record.id, c.record.genre, c.record.sourceGenreLabel])).toEqual([['mag:pius-xi/quoniam-annus-1930', 'letter', 'Epistulae']]);
-    const held = run([letter('Benedictus XV', '1917-12-13'), letter('Franciscus', '2023-12-13')], []);
-    expect(held.held.map((h) => h.reason)).toEqual(['shelf-not-harvested', 'shelf-not-harvested']);
+    const other = run([letter('Benedictus XV', '1917-12-13'), letter('Franciscus', '2023-12-13', 50)], []);
+    expect(other.held).toEqual([]);
+    expect(other.created.map((c) => c.record.id.split('/')[1])).toEqual(['quoniam-annus-1917', 'quoniam-annus-2023']);
   });
 
   it('holds an entry whose page a matched document or another entry already cites, the note agreeing in number', () => {
@@ -485,14 +497,14 @@ describe('createFromActa on the volumes of 1979-2002 and the index PDFs of 2010-
     expect(r.held.map((h) => h.reason)).toEqual(['same-incipit-elsewhere']);
   });
 
-  it('holds an Epistula and a decretal of Benedict XVI (no letters or bulls shelf), and creates a decretal of John Paul II (bulls harvested)', () => {
+  it('creates an Epistula and a decretal of Benedict XVI and a decretal of John Paul II, whatever the shelves (#72)', () => {
     const r = run([
       jp2({ year: 2011, volume: 103, part: undefined, page: 168, category: 'LITTERAE DECRETALES', date: '2009-04-26', incipit: 'Accipite armaturam', quoted: true, toponym: null, description: 'Quibus beato Nonio Sanctorum honores decernuntur', pope: 'Benedictus XVI' }),
       jp2({ year: 1994, volume: 86, part: undefined, page: 305, category: 'LITTERAE DECRETALES', date: '1992-05-31', incipit: 'Notum feci vobis', quoted: true, toponym: null, description: 'Beatus Claudius La Colombière Sanctus renuntiatur' }),
       jp2({ year: 1980, volume: 72, part: undefined, page: 5, category: 'EPISTULAE', date: '1980-01-02', incipit: null, toponym: null, description: 'Ad Patriarchas' }),
     ], []);
-    expect(r.created.map((c) => c.record.id)).toEqual(['mag:ioannes-paulus-ii/notum-feci-vobis-1992']);
-    expect(r.held.map((h) => [h.entry.page, h.reason])).toEqual([[168, 'shelf-not-harvested'], [5, 'shelf-not-harvested']]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:benedictus-xvi/accipite-armaturam-2009', 'mag:ioannes-paulus-ii/notum-feci-vobis-1992', expect.stringMatching(/^mag:ioannes-paulus-ii\/letter-1980/)]);
   });
 });
 

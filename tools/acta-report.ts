@@ -586,7 +586,6 @@ p('entries of one date with one incipit). A hold is released by a curated row, n
 p();
 const HOLD_LABELS: Record<HoldReason, string> = {
   'not-created-category': 'Category not created from the Acta (the shelf that carries the class is not harvested)',
-  'shelf-not-harvested': 'Shelf not harvested for the pope',
   'pope-not-harvested': 'Pope not harvested',
   'date-before-pontificate': 'Date before the pontificate',
   'ambiguous': 'Ambiguous (§4)',
