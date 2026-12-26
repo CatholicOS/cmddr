@@ -115,7 +115,7 @@ export function resolveReading(
   const text = entryText(entry);
   const { forms, sameCity } = readPlaceForms(text);
   const override = PLACE_OVERRIDES.find((o) => o.key === overrideKeyOf(entry));
-  if (override !== undefined && reading !== 'two-places' && reading.printed === override.printed) {
+  if (override !== undefined && override.printed !== null && reading !== 'two-places' && reading.printed === override.printed) {
     return { kind: 'place', id: override.place, printed: reading.printed, ...(reading.venue ? { venue: reading.venue } : {}), ...(reading.carried ? { carried: true } : {}), override: override.key };
   }
   if (reading !== 'two-places') {
@@ -141,4 +141,17 @@ export function resolveReading(
   if (fb.apud && !fa.apud) return pick(fa, a);
   if (fa.apud && !fb.apud) return pick(fb, b);
   return { kind: 'two-places', printed };
+}
+
+/**
+ * The place of an entry the reader reads none for, where a curated override gives one (`printed: null`): the
+ * place of the line before, as that line prints it (`from`), marked carried. `null` for any other entry.
+ */
+export function resolveUnread(
+  g: Map<string, GazetteerEntry>,
+  entry: Pick<ActaEntry, 'year' | 'page'>,
+): Extract<Resolved, { kind: 'place' }> | null {
+  const o = PLACE_OVERRIDES.find((x) => x.key === overrideKeyOf(entry) && x.printed === null);
+  if (o === undefined || !g.has(o.place)) return null;
+  return { kind: 'place', id: o.place, printed: o.from!, ...(o.venue ? { venue: o.venue } : {}), carried: true, override: o.key };
 }

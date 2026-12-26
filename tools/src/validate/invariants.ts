@@ -2,7 +2,7 @@ import { slugify } from '../slug.js';
 import { MINTED_ID_RE, PROVISIONAL_ID_RE, parseId, issuerLocalPart } from '../ids.js';
 import { KNOWN_PONTIFF_IDS, KNOWN_COUNCIL_IDS } from '../mappings/index.js';
 import { ACTA_SHARED_PAGES } from '../acta/curation.js';
-import type { DocumentRecord } from '../types.js';
+import { PLACE_GENRES, type DocumentRecord } from '../types.js';
 
 export interface Violation { rule: number; id: string; message: string }
 
@@ -36,9 +36,6 @@ export function expectedOrdinal(row: SeriesLike, year: number): number {
   return year - row.firstYear! + 1
     + (row.renumberings ?? []).filter((r) => r.fromYear <= year).reduce((sum, r) => sum + r.offset, 0);
 }
-
-/** The genres a `place` may stand on (places and journeys spec §2; invariant 26). */
-export const PLACE_GENRES: ReadonlySet<string> = new Set(['homily', 'discourse-address']);
 
 /**
  * Invariants 8-13, 15-26 of the design specs. (14 lives in the assessment checker.) `places`,

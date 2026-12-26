@@ -20,7 +20,7 @@ import { citeRef, loadActaIndexes } from './src/acta/join.js';
 import { addressRuled } from './src/acta/address.js';
 import { categoryForHeading } from './src/acta/categories.js';
 import { entryText, lineWords, placeKey, placesForEntries, readPlaceForms, type PlaceReading } from './src/places/read.js';
-import { formStatus, loadGazetteer, resolveReading, REVIEW_PATH, type ReviewItem } from './src/places/gazetteer.js';
+import { formStatus, loadGazetteer, resolveReading, resolveUnread, REVIEW_PATH, type ReviewItem } from './src/places/gazetteer.js';
 import { PLACE_OVERRIDES, PLACE_ROWS } from './src/places/curation.js';
 import { readFileSync, readdirSync } from 'node:fs';
 import { applyPlaces } from './src/places/apply.js';
@@ -217,6 +217,12 @@ for (const e of entries) {
   if (x.collapsed) collapsed.push(`- ${sample(e)}: ${x.collapsed.map(code).join(' and ')} give ${code(x.id)}`);
   if (x.override) overridden.push(`- ${sample(e)}: ${code(x.printed)} set aside for ${code(x.id)} (PLACE_OVERRIDES ${code(x.override)})`);
 }
+// The overrides of lines the reader reads no place for (`printed: null`): the place of the line before.
+for (const e of entries) {
+  if (reading(e) !== undefined) continue;
+  const x = resolveUnread(g, e);
+  if (x !== null) overridden.push(`- ${sample(e)}: no place read; ${code(x.id)} given, as ${code(x.printed)}${x.venue ? `, ${code(x.venue)}` : ''} (PLACE_OVERRIDES ${code(x.override!)})`);
+}
 const status = { auto: 0, reviewed: 0, unresolved: 0 };
 for (const e of g.values()) status[e.status]++;
 p('');
@@ -270,11 +276,11 @@ const eligible = docs.filter((d) => d.genre === 'homily' || d.genre === 'discour
 p();
 p('## 8. The records');
 p();
-p('The `place` field the harvest writes (`tools/src/places/apply.ts`, places phase 1 plan, Task 3), read from `data/documents/`: on homilies and addresses only, matched to the index entries each record cites by its `acta` reference (the page\'s own entries, an entry citing it among its further pages, a later printing `ACTA_REPRINTS` ties to it), and resolved as §7. A record whose entries read different places, or a place beside a reading that does not resolve, is **conflicting** (plan, Review Focus 4); a reading unresolved, ambiguous or naming two places gives no place. The withheld are recomputed here on a copy of the records with their places taken off; a record whose recomputed place differs from the one written is listed as drift (expected none).');
+p('The `place` field the harvest writes (`tools/src/places/apply.ts`, places phase 1 plan, Task 3), read from `data/documents/`: on homilies and addresses only, matched to the index entries each record cites by its `acta` reference (the page\'s own entries, an entry citing it among its further pages, a later printing `ACTA_REPRINTS` ties to it), and resolved as §7. A record whose entries read different places, or a place beside a reading that does not resolve, is **conflicting** (plan, Review Focus 4); a record on a page `ACTA_SHARED_PAGES` curates as opening two acts, whose own entry of the day its title does not tell apart, takes neither act\'s place (two entries of one page and day elsewhere are one act the index lists twice, and both are read); a reading unresolved, ambiguous or naming two places gives no place. The withheld are recomputed here on a copy of the records with their places taken off; a record whose recomputed place differs from the one written is listed as drift (expected none).');
 p();
 p(`- Homilies and addresses: ${eligible.length}; with an \`acta\` reference: ${eligible.filter((d) => d.acta !== undefined).length}.`);
 p(`- **Placed:** ${placedDocs.length} (${[...placedBy].sort((a, b) => cmp(a[0], b[0])).map(([k, n]) => `${k} ${n}`).join(', ')}); carried: ${placedDocs.filter((d) => d.place!.carried).length}; near (*apud*): ${placedDocs.filter((d) => d.place!.near).length}; with a venue: ${placedDocs.filter((d) => d.place!.venue !== undefined).length}.`);
-p(`- **Withheld:** unresolved ${applied.unresolved.length}, ambiguous ${applied.ambiguous.length}, two places ${applied.twoPlaces.length}, conflicting ${applied.conflicting.length}.`);
+p(`- **Withheld:** unresolved ${applied.unresolved.length}, ambiguous ${applied.ambiguous.length}, two places ${applied.twoPlaces.length}, conflicting ${applied.conflicting.length}, on a page another act of the day shares ${applied.sharedPage.length}.`);
 p(`- Drift between the written places and applyPlaces: ${drift.length === 0 ? 'none' : drift.join(', ')}.`);
 p();
 p('### 8.1 The withheld records');
@@ -284,6 +290,7 @@ const withheld = [
   ...applied.ambiguous.map((x) => `- ${code(x.id)}: ambiguous ${code(x.printed)}`),
   ...applied.twoPlaces.map((x) => `- ${code(x.id)}: two places ${x.printed.map(code).join(', ')}`),
   ...applied.conflicting.map((id) => `- ${code(id)}: conflicting`),
+  ...applied.sharedPage.map((id) => `- ${code(id)}: on a page another act of the day shares`),
 ].sort(cmp);
 if (withheld.length === 0) p('None.');
 for (const l of withheld) p(l);

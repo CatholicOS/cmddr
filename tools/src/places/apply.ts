@@ -7,7 +7,12 @@
  * - A record is matched to its index entries by its `acta` reference (`AAS:71:100`, as actaRefOf
  *   spells it): the entries citing that page, the entries citing it as one of their further pages
  *   (`alsoPages`), and the later printings ACTA_REPRINTS ties to it (`citationOf`). Where two entries
- *   cite the page itself, those of the record's date are kept (two short acts on one page).
+ *   cite the page itself, those of the record's date are kept. Two that remain are one act the index lists
+ *   twice (its category and *Itinera Apostolica*), save on a page ACTA_SHARED_PAGES curates as opening two
+ *   acts: there only the entry whose title (actaTitle) is the record's speaks for it, and failing one, no
+ *   place is given and the record is listed in `sharedPage`, since one act must not take the other's place.
+ * - An entry the reader reads no place for takes the place a curated override gives it (`printed: null`,
+ *   resolveUnread: the line before's, AAS 63 (1971) 81 at Colombo's airport).
  * - One place per act. Its entries naming one place (or one place and a place it lies within, spec §7a:
  *   Fatima against Ourém is no conflict) give it; entries naming two different places, or a place beside a
  *   reading that does not resolve, give none and the record is listed in `conflicting` (plan, Review Focus 4).
@@ -19,13 +24,12 @@
  * Purely additive (plan, Global Constraints): `place` is set and no other field of any record is touched.
  * Reads the gazetteer it is given; never the network.
  */
-import { ACTA_REPRINTS, overrideKey } from '../acta/curation.js';
+import { ACTA_REPRINTS, ACTA_SHARED_PAGES, overrideKey } from '../acta/curation.js';
 import type { ActaEntry } from '../acta/index.js';
-import type { DocumentPlace, DocumentRecord } from '../types.js';
-import { liesWithin, resolveReading, type GazetteerEntry, type Resolved } from './gazetteer.js';
+import { actaTitle } from '../acta/create.js';
+import { PLACE_GENRES, type DocumentPlace, type DocumentRecord } from '../types.js';
+import { liesWithin, resolveReading, resolveUnread, type GazetteerEntry, type Resolved } from './gazetteer.js';
 import { placeKey, placesForEntries } from './read.js';
-import { PLACE_GENRES } from '../validate/invariants.js';
-
 
 /** The reference a record or an entry is matched by: `AAS:71:100`, `AAS:9-I:417`. */
 const refOf = (a: { series: string; volume: number; part?: string; page: number }, page = a.page): string =>
@@ -45,6 +49,8 @@ export interface PlacesApplied {
   twoPlaces: Array<{ id: string; printed: string[] }>;
   /** Records whose entries read different places, or a place beside a reading that does not resolve (Review Focus 4). */
   conflicting: string[];
+  /** Records whose page opens another act of the same day, which no title tells apart. */
+  sharedPage: string[];
 }
 
 /** The entries each record cites, by its reference: the page's own entries, and those that cite it as a further page or reprint it. */
@@ -86,17 +92,32 @@ function decide(g: Map<string, GazetteerEntry>, resolved: readonly Resolved[]):
 export function applyPlaces(docs: DocumentRecord[], entries: readonly ActaEntry[], gazetteer: Map<string, GazetteerEntry>): PlacesApplied {
   const readings = placesForEntries(entries);
   const { own, further } = entriesByRef(entries);
-  const out: PlacesApplied = { placed: 0, carried: 0, near: 0, unresolved: [], ambiguous: [], twoPlaces: [], conflicting: [] };
+  const out: PlacesApplied = { placed: 0, carried: 0, near: 0, unresolved: [], ambiguous: [], twoPlaces: [], conflicting: [], sharedPage: [] };
   for (const d of docs) {
     if (d.acta === undefined || d.genre === null || !PLACE_GENRES.has(d.genre)) continue;
     const ref = refOf(d.acta);
+    const placeOf = (e: ActaEntry): Resolved | null => {
+      const r = readings.get(placeKey(e));
+      return r !== undefined ? resolveReading(gazetteer, r, e) : resolveUnread(gazetteer, e);
+    };
     let primary = own.get(ref) ?? [];
     if (primary.length > 1 && primary.some((e) => e.date === d.date)) primary = primary.filter((e) => e.date === d.date);
+    if (primary.length > 1 && ACTA_SHARED_PAGES[ref] !== undefined) {
+      // Two acts of one day on one page (curated): only the record's own entry speaks for it. Elsewhere two
+      // entries of one page and day are one act the index lists twice (under its category and under
+      // *Itinera Apostolica, Visitationes pastorales*, 2015-2024), and both speak for it.
+      const titled = primary.filter((e) => actaTitle(e) === d.title);
+      if (titled.length === 1) primary = titled;
+      else {
+        if (primary.some((e) => placeOf(e) !== null)) out.sharedPage.push(d.id);
+        continue;
+      }
+    }
     const cited = [...new Set([...primary, ...(further.get(ref) ?? [])])];
     const resolved: Resolved[] = [];
     for (const e of cited) {
-      const r = readings.get(placeKey(e));
-      if (r !== undefined) resolved.push(resolveReading(gazetteer, r, e));
+      const r = placeOf(e);
+      if (r !== null) resolved.push(r);
     }
     const decision = decide(gazetteer, resolved);
     if (decision.kind === 'none') continue;

@@ -198,9 +198,16 @@ describe('the curated rows (liveness)', () => {
 
   it('override only lines that still read the form they set aside, to a place the gazetteer has', () => {
     for (const o of PLACE_OVERRIDES) {
-      const e = entryAt(/^(\S+ [\dI-]+ \(\d{4}\) \d+):/u.exec(o.quote)![1]!);
+      const ref = /^(\S+ [\dI-]+ \(\d{4}\) \d+):/u.exec(o.quote)![1]!;
+      const e = o.printed !== null ? entryAt(ref) : (() => {
+        const es = (byRef.get(ref) ?? []).filter((x) => entryText(x) === o.quote.slice(ref.length + 2));
+        expect(es, ref).toHaveLength(1);
+        return es[0]!;
+      })();
       expect(overrideKeyOf(e), o.key).toBe(o.key);
-      expect(formsOf(e), o.key).toEqual([o.printed]);
+      expect(formsOf(e), o.key).toEqual(o.printed === null ? [] : [o.printed]);
+      // A line reading no place: the row says what it gives, from the line before.
+      if (o.printed === null) expect(o.from, o.key).toBeDefined();
       expect(g.has(o.place), o.place).toBe(true);
     }
   });

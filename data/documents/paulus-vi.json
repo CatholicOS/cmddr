@@ -32313,6 +32313,13 @@
       "volume": 63,
       "year": 1971,
       "page": 81
+    },
+    "place": {
+      "id": "colombo",
+      "printed": "Colombo",
+      "source": "aas-index",
+      "venue": "in aëroportu",
+      "carried": true
     }
   },
   {

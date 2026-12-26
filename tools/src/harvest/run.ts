@@ -483,7 +483,7 @@ assertOverrideSubjectsKept(overrideSubjects, pinJoins);
   const p = applyPlaces(allDocs, acta.entries, loadGazetteer());
   console.log(
     `Places: ${p.placed} homilies and addresses placed (${p.carried} carried, ${p.near} near); withheld: `
-    + `${p.unresolved.length} unresolved, ${p.ambiguous.length} ambiguous, ${p.twoPlaces.length} two places, ${p.conflicting.length} conflicting`,
+    + `${p.unresolved.length} unresolved, ${p.ambiguous.length} ambiguous, ${p.twoPlaces.length} two places, ${p.conflicting.length} conflicting, ${p.sharedPage.length} on a shared page`,
   );
 }
 

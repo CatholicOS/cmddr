@@ -81,6 +81,9 @@ export interface DocumentRecord {
   };
 }
 
+/** The genres a `place` may stand on (places and journeys spec §2; invariant 26). */
+export const PLACE_GENRES: ReadonlySet<string> = new Set(['homily', 'discourse-address']);
+
 /** The place of an act (places and journeys spec §5.2, §7a). */
 export interface DocumentPlace {
   /** A data/gazetteer.json place id. */

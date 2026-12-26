@@ -1463,12 +1463,20 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
   },
 ];
 
-/** The place of one entry, where its line prints a form that names another place than the act's. */
+/**
+ * The place of one entry, where its line prints a form that names another place than the act's, or
+ * reads it after *apud* where it is the site itself (no `near`), or prints no place where the line
+ * before gives the act's (`printed: null`, the place then given as `from` prints it, and `carried`).
+ */
 export interface PlaceOverride {
   /** `year:page` (overrideKeyOf). */
   key: string;
-  /** The form the line reads, which this row sets aside. */
-  printed: string;
+  /** The form the line reads, which this row sets aside; `null` where the line reads none. */
+  printed: string | null;
+  /** Where the line reads none: the form of the line the place is taken from, as it prints it. */
+  from?: string;
+  /** Where the line reads none: the building it names, as printed. */
+  venue?: string;
   /** The place id given instead. */
   place: string;
   /** The line. */
@@ -1481,6 +1489,20 @@ export const PLACE_OVERRIDES: readonly PlaceOverride[] = [
     key: '2019:693', printed: 'Romae', place: 'velletri',
     quote: 'AAS 111 (2019) 693: In Sancta Missa « in Cena Domini » apud Domum Detentionis Velitrarum (Romae)',
     note: 'The prison of Velletri (*Domum Detentionis Velitrarum*), outside Rome: the index prints *(Romae)*, as for the diocese (the coordinator\'s ruling, Task 1 review).',
+  },
+  {
+    key: '1971:81', printed: null, from: 'Colombo', venue: 'in aëroportu', place: 'colombo',
+    quote: 'AAS 63 (1971) 81: Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro',
+    note: 'The line before, under the same journey heading (SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM) and of the same day, '
+      + "4 December 1970, is AAS 63 (1971) 80: 'In aëroportu urbis Colombo, insulae Ceylon Capitis, itinere parumper intermisso'. "
+      + 'That line is a single act, which leads no dittos (read.ts GROUP_LEAD), so the reader carries nothing; the airport of the Mass is '
+      + "Colombo's (the coordinator's ruling, Task 3 review).",
+  },
+  {
+    key: '1991:652', printed: 'Luceriam Alfaternam', place: 'pagani',
+    quote: "AAS 83 (1991) 652: Apud Luceriam Alfaternam, ad sepulcrum S. Alfonsi M. de' Liguori",
+    note: '*Ad sepulcrum S. Alfonsi*: the tomb of St Alphonsus is at Pagani itself, the place the form resolves to, so the act was given '
+      + 'in it, not near it: no `near` (the coordinator\'s ruling, Task 3 review).',
   },
   {
     key: '2013:697', printed: 'Sumaré', place: 'rio-de-janeiro',
