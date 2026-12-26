@@ -22,7 +22,7 @@ import { ACTA_YEARS, applyCuratedReferences, loadActaIndexes } from './src/acta/
 import { matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
-  candidateKey, createFromActa, CREATED_CATEGORIES, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason,
+  ADDRESS_CATEGORIES, candidateKey, createFromActa, CREATED_CATEGORIES, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason,
 } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
@@ -74,6 +74,8 @@ const bornInData = bornInDataAll.filter((d) => inScope({ year: d.acta!.year, par
 
 const cat = (e: ActaEntry): ActaCategory | null => categoryForHeading(e.category);
 const catId = (e: ActaEntry) => cat(e)?.id ?? e.category;
+/** An entry of the address categories the homilies and addresses spec creates (create.ts ADDRESS_CATEGORIES); the readings below predate it. */
+const isAddressEntry = (e: ActaEntry) => ADDRESS_CATEGORIES.has(catId(e));
 // An unregistered heading is 'unknown', never silently 'no': matchActa skips such an entry,
 // and the report must say so rather than count it among the categories not harvested.
 const harvestedness = (e: ActaEntry): 'yes' | 'partly' | 'no' | 'unknown' => cat(e)?.harvested ?? 'unknown';
@@ -257,9 +259,12 @@ p('### The reading');
 p();
 p(`1. **Where the join fires it is evidenced.** ${result.matches.length} matches: ${byHow.unique} the only candidate of the class on the`);
 p(`   date, ${byHow.incipit} told apart by the incipit slug, ${byHow.toponym} by the toponym (no two constitutions of one date needed it), and`);
+// The curated joins of the address categories (the owner's ruling E, homilies and addresses spec §5.7), by the shelf series they join.
+const curatedAddress = result.matches.filter((m) => m.by === 'curated' && isAddressEntry(m.entry));
+const curatedSeries = [...new Set(curatedAddress.map((m) => docs.find((d) => d.id === m.documentId)?.series?.id ?? m.documentId))].sort();
 p(`   ${byHow.curated} by a curated override (\`curation.ts\`: *Finis et modus*, AAS 116 (2024) 189, which the class rule had sent to the`);
 p('   decree of the same date because the letter it names is on apost_letters alone — a measured harm of the discussion #30');
-p('   question). Every one rests on an index line quoted in §12,');
+p(`   question${curatedAddress.length ? `; and ${curatedAddress.length} entries of the address categories, joined to their shelf records (${curatedSeries.map((x) => `\`${x}\``).join(', ')}) by the owner's ruling E of the homilies and addresses spec` : ''}). Every one rests on an index line quoted in §12,`);
 p('   and every Francis encyclical and exhortation of the ten volumes is among them. Nothing was written that the rules could not');
 p('   evidence: the 40 ambiguous entries (§4) and the 12 documents two entries claim (§5) stay without a reference.');
 p(`2. **The Francis shelves are selections, and the index is the record.** The index names ${constitutionsInIndex()} apostolic constitutions and ${lettersInIndex()}`);
@@ -271,7 +276,13 @@ const sec6MonthOnly = result.unmatched.filter((u) => harvestedness(u.entry) === 
 p('   **shelf gap** of this kind, or since #72 a letter or message of a shelf not harvested, and every one prints a page and'
   + (sec6MonthOnly.length === 0 ? ' a date:'
     : ` all but ${sec6MonthOnly.length} a full date (${sec6MonthOnly.map((u) => `${label(u.entry)}, ${cite(u.entry)}, the month only`).join('; ')}):`));
-p('   the creator made ' + creation.created.length + ' of them documents (§8) and held ' + creation.held.length + ' with a reason (§9).');
+{
+  // The address categories are not §6's (the join classes none of their entries), but the creator reads them: counted apart.
+  const addrCreated = creation.created.filter((c) => isAddressEntry(c.entry)).length;
+  const addrHeld = creation.held.filter((h) => isAddressEntry(h.entry)).length;
+  p('   the creator made ' + (creation.created.length - addrCreated) + ' of them documents (§8) and held ' + (creation.held.length - addrHeld) + ' with a reason (§9)'
+    + (addrCreated + addrHeld > 0 ? `; of the address categories, which the homilies and addresses spec brings to the creator unmatched, it made ${addrCreated} and held ${addrHeld}.` : '.'));
+}
 p('3. **The index\'s chronology is not reliable at the ditto mark — and once it was the parser.** Two acts the shelf holds are');
 p('   entered under the wrong month (*Vultum Dei quaerere* reads 29 July for 29 June; *De concordia inter Codices* 31 March for');
 p('   31 May) and are matched by the curated corrections of `curation.ts`, each quoting the act\'s own dating formula. The third');
@@ -316,7 +327,7 @@ p('   (a page split `76 4`, ditto marks read `? ?`, a page glued to a footnote d
   const guard = creation.held.filter((h) => ['class-mismatch', 'possible-identity', 'near-miss', 'same-incipit-elsewhere'].includes(h.reason)).length;
   const collisions = creation.held.filter((h) => h.reason === 'id-collision').length;
   p(`8. **The shelves\' gaps are now documents, and the guard held ${guard}** (the four guard reasons of §9; ${collisions} more by the id-collision rule)**.** ${born.length} AAS-only documents (§8): `
-    + [...byClass].sort().map(([k, n]) => `${n} ${k}`).join(', ') + `; ${provisional} provisional (an act the index names without an incipit:`);
+    + [...byClass].sort().map(([k, n]) => `${n} ${k}`).join(', ') + `; ${provisional} provisional (an act the index names without an incipit${born.some((c) => isAddressEntry(c.entry) && c.record.idStatus === 'provisional') ? ', or a homily or address whose head no `ACTA_ADDRESS_INCIPITS` row names an incipit, the owner\'s ruling 1' : ''}:`);
   p(`   ${[...provisionalByClass].sort().map(([k, n]) => `${n} ${k}`).join(', ')}),`);
   p('   and the rest minted from the index\'s incipit exactly as a shelf incipit mints. None carries `incipitLang`:');
   p(`   the index wraps the beatification letters\' Latin incipits in guillemets as it does vernacular ones (${quoted} of the ${minted} minted`);

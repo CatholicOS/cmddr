@@ -70,20 +70,20 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    all five (spec §4's second question, answered yes *for the sample*; the series holds one genuine offset these five do
    not, ASS 7 (1872) pp. 496-547 — finding 15(d)).
 5. **65 references written, 62 by the unique rule and 2 by the opening rule, with 0 ambiguities and 0 conflicts.** Of the 99 entries,
-   90 fall in a category the registry harvests, and **65 of those 90 matched** (72.2 %): ASS 1 1, ASS 12 5, ASS 23 9,
+   98 fall in a category the registry harvests or, since the homilies and addresses spec, creates from the *Acta* (8 allocutions), and **65 of those 98 matched** (66.3 %): ASS 1 1, ASS 12 5, ASS 23 9,
    ASS 33 21, ASS 41 29 (§3). The rate climbs with the volume and with the shelf behind it, from nothing in 1865 to
-   72.5 % in 1908. **The opening rule is what the ASS needed and the AAS did not.** An ASS entry carries no incipit —
+   65.9 % in 1908. **The opening rule is what the ASS needed and the AAS did not.** An ASS entry carries no incipit —
    the volumes print no index, so the scanner reads the act's first eight words after the salutation (`incipit: null`,
    `opening`), and the join matches an opening against the shelf's incipit as a prefix. 2 of the 65 matches rest on it
    (§3.1): *Singulari curare* (41 p. 34), *In domibus* (41 p. 35). The other 62 are `unique` — one shelf record of the pope, the class and the day. No
-   toponym match, no curated override, and **no ambiguity in the whole sample**: the era's shelf is thin enough that a
+   toponym match, 1 curated override (ASS 1 p. 193 to `mag:pius-ix/multiplices-inter-1865`, the owner's ruling E of the homilies and addresses spec), and **no ambiguity in the whole sample**: the era's shelf is thin enough that a
    pope, a class and a date name one act, where the 2003–2009 indexes produced 60 ambiguities in 1 118 entries (that era's report, §2).
    The 2 pages that two acts each share are curated in `ACTA_SHARED_PAGES` — ASS 33 p. 3 (*I luttuosi avvenimenti* and *Quas Tu*); ASS 33 p. 641 (*De ingenii* and *Le nostre ferme speranze*) —
    so both of each pair are written rather than both withheld by invariant 25.
 6. **The 32 unmatched divide three ways, and none of them is the join's doing.** 32 have **no shelf record at all on their
    date** (§3.3's "Same date" column is empty for every one), and they are ASS 1 pp. 578, 744; ASS 12 pp. 13, 273, 275, 481, 486, 588, 636; ASS 23 pp. 427, 513, 522; ASS 33 pp. 212, 213, 396, 401, 404; ASS 41 pp. 21, 31, 37, 65, 130, 134, 300, 301, 580, 581, 622, 623, 748, 757, 766
    — ASS 1's two apostolic letters of 1866, three acts of ASS 12 and three of ASS 23 the letters shelf does not hold,
-   the Lourdes letter of ASS 41 p. 65, and 16 of class `BREVE`: the 2 the volumes head with the class word
+   the Lourdes letter of ASS 41 p. 65, the 7 allocutions the homilies and addresses spec brings to the join (ASS 12 pp. 13, 486; ASS 33 p. 396; ASS 41 pp. 21, 31, 130, 622), and 16 of class `BREVE`: the 2 the volumes head with the class word
    (ASS 12 p. 588; ASS 33 p. 401), the 12 phase 2c-ii-a read from the ring and the 2 curated readings of phase 2c-iii
    (ASS 12 p. 636; ASS 33 p. 404), not one of which the briefs shelves
    hold. These are the registry's gap, not the scanner's: the act is printed, read, dated and
@@ -157,16 +157,12 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    volume of 672–810 pages yields between 3 entries here (ASS 1, all three read by hand) and 44 (ASS 41). For the era as a whole the registry holds
    496 shelf documents dated 1865–1908 and **300 of them now carry a reference** (§7), of which **65** are these five
    volumes' yield, phase 2c-ii-b's five of Pius X carrying the rest. That is the number 2c-ii moves, with 0 volumes left.
-13. **The allocutions are the one category the sample cannot decide, and the count that would decide it is 0.** 1 entries
-   are skipped as a category the registry does not harvest (§3.4): 0 allocutions and the chirograph of ASS 33 p. 714.
-   0 of the 0 allocutions carry no date the scanner could read (`????-??-??`): the ASS prints an allocution under its
-   consistorial heading with the date in the heading, not in a dateline, and the scanner reads datelines. Of the
-   1 skipped entries that are dated (two allocutions and the chirograph), **0 has a shelf record of the day on the**
-   **addresses shelf** — *Multiplices inter*, ASS 1 p. 193,
-   `mag:pius-ix/multiplices-inter-1865`. On that evidence the `harvested` flag for `ALLOCUTIO` cannot be decided here:
-   one match in 1 is no measurement. 2c-ii should read the allocution's heading for its date first, then count again
-   over the series' 41 volumes; the consistorial allocutions of Pius IX and Leo XIII are a shelf of their own, and whether the
-   registry wants them is a separate question from whether the join can find them.
+13. **The allocutions were the one category the sample could not decide, and the homilies and addresses spec decided it.** Since
+   that spec (the owner's rulings of 2026-12-26) the registry creates them from the *Acta* (`Allocutiones` is `createOnly`, categories.ts),
+   so the join reads the sample's 8: 1 matched (ASS 1 p. 193 to `mag:pius-ix/multiplices-inter-1865`, by a curated override, the owner's ruling E), 1 created (`mag:pius-x/ringraziamo-vivamente-1908`, ASS 41 p. 130)
+   and 6 held (6 `unresolvable-date`): 6 of the 8 carry no date the scanner could
+   read (`????-??-??`), the ASS printing an allocution under its consistorial heading with the date in the heading, not in a dateline.
+   1 entry is skipped as a category the registry does not harvest (§3.4): the chirograph of ASS 33 p. 714.
 14. **9 provisional records sit in the era, and the sample cites 1 of them.** §6 lists each with what the ASS prints
    at its date: 8 have no ASS entry on their date in these five volumes, and one — `mag:pius-x/letter-1905-06-23` —
    matched ASS 41 p. 19 (*La benevolenza, che nutriamo verso il Pontificio Seminario*, 23 June 1905, printed three

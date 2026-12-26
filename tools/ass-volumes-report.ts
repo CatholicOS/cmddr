@@ -49,6 +49,7 @@ const creation = createFromActa(result, docs);
 
 const out: string[] = [];
 const p = (s = '') => out.push(s);
+const nOf = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 const md = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' / ').replace(/\s+/g, ' ');
 /**
  * The date this report was last generated, as `ERA.generatedOn` is in the AAS sibling:
@@ -120,7 +121,10 @@ const answeredByScan = replacingReadings.filter((key) => {
 });
 /** Every genuine page offset the survey found (`ASS_PAGE_OFFSETS`, curation.ts), cited by volume and range: read from the table, not typed, so a second entry cannot leave a report sentence stale. */
 const offsetRanges = Object.entries(ASS_PAGE_OFFSETS).flatMap(([vol, ranges]) => ranges.map((r) => `ASS ${vol} pp. ${r.from}-${r.to}`)).join(', ');
-const harvested = sum((k) => of(k).filter((e) => (categoryForHeading(e.category)?.harvested ?? 'no') !== 'no').length);
+/** A category the join reads: harvested, or created from the *Acta* since the homilies and addresses spec (categories.ts `createOnly`: the allocutions). */
+const joined = (e: AssEntry) => (categoryForHeading(e.category)?.harvested ?? 'no') !== 'no' || categoryForHeading(e.category)?.createOnly === true;
+const harvested = sum((k) => of(k).filter(joined).length);
+const createOnlyN = sum((k) => of(k).filter((e) => categoryForHeading(e.category)?.createOnly === true).length);
 const byRule = (b: string) => result.matches.filter((m) => m.by === b).length;
 /**
  * The acts the opening rule carries, named from the matches themselves. Listed by hand until
@@ -157,6 +161,8 @@ const umNoBrevia = umNoCandidate.filter((u) => u.entry.category === 'BREVE').len
  * read (CodeRabbit on PR #70).
  */
 const umBrevia = umNoCandidate.filter((u) => u.entry.category === 'BREVE');
+/** The allocutions among them, which the join reads since the homilies and addresses spec (categories.ts `createOnly`). */
+const umAllocutions = umNoCandidate.filter((u) => u.entry.category === 'ALLOCUTIO');
 const umBreviaRead = umBrevia.filter((u) => u.entry.anchor === 'reading');
 const umBreviaHeaded = umBrevia.filter((u) => u.entry.anchor !== 'reading' && /^BREVE\b/.test(u.entry.evidence.heading));
 const umBreviaRing = umBrevia.length - umBreviaRead.length - umBreviaHeaded.length;
@@ -174,6 +180,11 @@ const byVolumeAndPage = (es: readonly { volume: number; page: number }[]): strin
 const standing = entries.filter((e) => e.anchor !== 'reading').length;
 const skipped = result.skipped as AssEntry[];
 const allocutions = skipped.filter((e) => e.category === 'ALLOCUTIO');
+/** The sample's allocutions, wherever the join puts them, and what became of them (finding 13). */
+const sampleAllocutions = entries.filter((e) => e.category === 'ALLOCUTIO');
+const allocMatched = result.matches.filter((m) => m.entry.category === 'ALLOCUTIO');
+const allocCreated = creation.created.filter((c) => c.entry.category === 'ALLOCUTIO');
+const allocHeld = creation.held.filter((h) => h.entry.category === 'ALLOCUTIO');
 const allocutionsUndated = allocutions.filter((e) => e.date.includes('?'));
 const skippedDated = skipped.filter((e) => !e.date.includes('?'));
 const skippedAddressed = skippedDated.filter((e) => docs.some((d) => d.issuerId === POPE_ISSUERS[e.pope] && d.date === e.date && d.genre === 'discourse-address'));
@@ -278,20 +289,20 @@ p(`   every header-mismatch of the sample is the OCR's reading of the right numb
 p(`   all five (spec §4's second question, answered yes *for the sample*; the series holds one genuine offset these five do`);
 p(`   not, ASS 7 (1872) pp. 496-547 — finding 15(d)).`);
 p(`5. **${result.matches.length} references written, ${byRule('unique')} by the unique rule and ${byRule('opening')} by the opening rule, with ${result.ambiguous.length} ambiguities and ${result.conflicts.length} conflicts.** Of the ${entries.length} entries,`);
-p(`   ${harvested} fall in a category the registry harvests, and **${result.matches.length} of those ${harvested} matched** (${pct(result.matches.length, harvested)}): ASS 1 ${result.matches.filter((m) => m.entry.volume === 1).length}, ASS 12 ${result.matches.filter((m) => m.entry.volume === 12).length}, ASS 23 ${result.matches.filter((m) => m.entry.volume === 23).length},`);
+p(`   ${harvested} fall in a category the registry harvests${createOnlyN ? ` or, since the homilies and addresses spec, creates from the *Acta* (${createOnlyN} allocutions)` : ''}, and **${result.matches.length} of those ${harvested} matched** (${pct(result.matches.length, harvested)}): ASS 1 ${result.matches.filter((m) => m.entry.volume === 1).length}, ASS 12 ${result.matches.filter((m) => m.entry.volume === 12).length}, ASS 23 ${result.matches.filter((m) => m.entry.volume === 23).length},`);
 p(`   ASS 33 ${result.matches.filter((m) => m.entry.volume === 33).length}, ASS 41 ${result.matches.filter((m) => m.entry.volume === 41).length} (§3). The rate climbs with the volume and with the shelf behind it, from nothing in 1865 to`);
-p(`   ${pct(result.matches.filter((m) => m.entry.volume === 41).length, of('ass-41').filter((e) => (categoryForHeading(e.category)?.harvested ?? 'no') !== 'no').length)} in 1908. **The opening rule is what the ASS needed and the AAS did not.** An ASS entry carries no incipit —`);
+p(`   ${pct(result.matches.filter((m) => m.entry.volume === 41).length, of('ass-41').filter(joined).length)} in 1908. **The opening rule is what the ASS needed and the AAS did not.** An ASS entry carries no incipit —`);
 p(`   the volumes print no index, so the scanner reads the act's first eight words after the salutation (\`incipit: null\`,`);
 p(`   \`opening\`), and the join matches an opening against the shelf's incipit as a prefix. ${byRule('opening')} of the ${result.matches.length} matches rest on it`);
 p(`   (§3.1): ${openingActs}. The other ${byRule('unique')} are \`unique\` — one shelf record of the pope, the class and the day. No`);
-p(`   toponym match, no curated override, and **no ambiguity in the whole sample**: the era's shelf is thin enough that a`);
+p(`   toponym match, ${byRule('curated') === 0 ? 'no curated override' : `${nOf(byRule('curated'), 'curated override', 'curated overrides')} (${result.matches.filter((m) => m.by === 'curated').map((m) => `ASS ${m.entry.volume} p. ${m.entry.page} to \`${m.documentId}\``).join(', ')}, the owner's ruling E of the homilies and addresses spec)`}, and **no ambiguity in the whole sample**: the era's shelf is thin enough that a`);
 p(`   pope, a class and a date name one act, where the 2003–2009 indexes produced 60 ambiguities in 1 118 entries (that era's report, §2).`);
 p(`   ${assShared.length === 1 ? 'The one page two acts share is' : `The ${assShared.length} pages that two acts each share are`} curated in \`ACTA_SHARED_PAGES\` — ${sharedNamed} —`);
 p(`   so both of each pair are written rather than both withheld by invariant 25.`);
 p(`6. **The ${um.length} unmatched divide three ways, and ${umClassHold.length + umBrevis.length === 0 ? 'none of them is' : `only ${umClassHold.length + umBrevis.length} of them are`} the join's doing.** ${umNoCandidate.length} have **no shelf record at all on their`);
 p(`   date** (§3.3's "Same date" column is empty for every one), and they are ${byVolumeAndPage(umNoCandidate.map((u) => u.entry))}`);
 p(`   — ASS 1's two apostolic letters of 1866, three acts of ASS 12 and three of ASS 23 the letters shelf does not hold,`);
-p(`   the Lourdes letter of ASS 41 p. 65, and ${umNoBrevia} of class \`BREVE\`: the ${umBreviaHeaded.length} the volumes head with the class word`);
+p(`   the Lourdes letter of ASS 41 p. 65, ${umAllocutions.length ? `the ${nOf(umAllocutions.length, 'allocution', 'allocutions')} the homilies and addresses spec brings to the join (${byVolumeAndPage(umAllocutions.map((u) => u.entry))}), ` : ''}and ${umNoBrevia} of class \`BREVE\`: the ${umBreviaHeaded.length} the volumes head with the class word`);
 p(`   (${byVolumeAndPage(umBreviaHeaded.map((u) => u.entry))}), the ${umBreviaRing} phase 2c-ii-a read from the ring and the ${umBreviaRead.length} curated readings of phase 2c-iii`);
 p(`   (${byVolumeAndPage(umBreviaRead.map((u) => u.entry))}), not one of which the briefs shelves`);
 p(`   hold. These are the registry's gap, not the scanner's: the act is printed, read, dated and`);
@@ -368,16 +379,29 @@ p(`   five volumes do not print, not acts the scanner missed: the ASS published 
 p(`   volume of ${Math.min(...sources.map((s) => scans.get(s.key)!.pages))}–${Math.max(...sources.map((s) => scans.get(s.key)!.pages))} pages yields between ${Math.min(...sources.map((s) => of(s.key).length))} entries here (ASS 1, all three read by hand) and ${Math.max(...sources.map((s) => of(s.key).length))} (ASS 41). For the era as a whole the registry holds`);
 p(`   ${eraDocs.length} shelf documents dated 1865–1908 and **${eraDocs.filter((d) => d.acta).length} of them now carry a reference** (§7), of which **${assCited.length}** are these five`);
 p(`   volumes' yield, phase 2c-ii-b's five of Pius X carrying the rest. That is the number 2c-ii moves, with ${volumesLeft} volumes left.`);
-p(`13. **The allocutions are the one category the sample cannot decide, and the count that would decide it is ${skippedAddressed.length}.** ${skipped.length} entries`);
-p(`   are skipped as a category the registry does not harvest (§3.4): ${allocutions.length} allocutions and the chirograph of ASS 33 p. 714.`);
-p(`   ${allocutionsUndated.length} of the ${allocutions.length} allocutions carry no date the scanner could read (\`????-??-??\`): the ASS prints an allocution under its`);
-p(`   consistorial heading with the date in the heading, not in a dateline, and the scanner reads datelines. Of the`);
-p(`   ${skippedDated.length} skipped entries that are dated (two allocutions and the chirograph), **${skippedAddressed.length} has a shelf record of the day on the**`);
-p(`   **addresses shelf** — *Multiplices inter*, ASS 1 p. 193,`);
-p(`   \`mag:pius-ix/multiplices-inter-1865\`. On that evidence the \`harvested\` flag for \`ALLOCUTIO\` cannot be decided here:`);
-p(`   one match in ${skipped.length} is no measurement. 2c-ii should read the allocution's heading for its date first, then count again`);
-p(`   over the series' ${ASS_VOLUMES} volumes; the consistorial allocutions of Pius IX and Leo XIII are a shelf of their own, and whether the`);
-p(`   registry wants them is a separate question from whether the join can find them.`);
+if (allocutions.length === 0 && sampleAllocutions.length > 0) {
+  // Since the homilies and addresses spec the join reads the allocutions (categories.ts `createOnly`): the finding is
+  // what became of them, not what could not be decided.
+  const reasons = new Map<string, number>();
+  for (const h of allocHeld) reasons.set(h.reason, (reasons.get(h.reason) ?? 0) + 1);
+  p(`13. **The allocutions were the one category the sample could not decide, and the homilies and addresses spec decided it.** Since`);
+  p(`   that spec (the owner's rulings of 2026-12-26) the registry creates them from the *Acta* (\`Allocutiones\` is \`createOnly\`, categories.ts),`);
+  p(`   so the join reads the sample's ${sampleAllocutions.length}: ${allocMatched.length} matched${allocMatched.length ? ` (${allocMatched.map((m) => `ASS ${m.entry.volume} p. ${m.entry.page} to \`${m.documentId}\`, by ${m.by === 'curated' ? 'a curated override, the owner\'s ruling E' : `the ${m.by} rule`}`).join('; ')})` : ''}, ${allocCreated.length} created${allocCreated.length ? ` (${allocCreated.map((c) => `\`${c.record.id}\`, ASS ${c.entry.volume} p. ${c.entry.page}`).join('; ')})` : ''}`);
+  p(`   and ${new Set(allocHeld.map((h) => h.entry)).size} held (${[...reasons].sort().map(([k, n]) => `${n} \`${k}\``).join(', ')}): ${sampleAllocutions.filter((e) => e.date.includes('?')).length} of the ${sampleAllocutions.length} carry no date the scanner could`);
+  p(`   read (\`????-??-??\`), the ASS printing an allocution under its consistorial heading with the date in the heading, not in a dateline.`);
+  p(`   ${nOf(skipped.length, 'entry is', 'entries are')} skipped as a category the registry does not harvest (§3.4): ${skipped.map((e) => `${e.category === 'CHIROGRAPHUM' ? 'the chirograph' : `\`${e.category}\``} of ASS ${e.volume} p. ${e.page}`).join(', ')}.`);
+} else {
+  p(`13. **The allocutions are the one category the sample cannot decide, and the count that would decide it is ${skippedAddressed.length}.** ${skipped.length} entries`);
+  p(`   are skipped as a category the registry does not harvest (§3.4): ${allocutions.length} allocutions and the chirograph of ASS 33 p. 714.`);
+  p(`   ${allocutionsUndated.length} of the ${allocutions.length} allocutions carry no date the scanner could read (\`????-??-??\`): the ASS prints an allocution under its`);
+  p(`   consistorial heading with the date in the heading, not in a dateline, and the scanner reads datelines. Of the`);
+  p(`   ${skippedDated.length} skipped entries that are dated (two allocutions and the chirograph), **${skippedAddressed.length} has a shelf record of the day on the**`);
+  p(`   **addresses shelf** — *Multiplices inter*, ASS 1 p. 193,`);
+  p(`   \`mag:pius-ix/multiplices-inter-1865\`. On that evidence the \`harvested\` flag for \`ALLOCUTIO\` cannot be decided here:`);
+  p(`   one match in ${skipped.length} is no measurement. 2c-ii should read the allocution's heading for its date first, then count again`);
+  p(`   over the series' ${ASS_VOLUMES} volumes; the consistorial allocutions of Pius IX and Leo XIII are a shelf of their own, and whether the`);
+  p(`   registry wants them is a separate question from whether the join can find them.`);
+}
 p(`14. **${provisional.length} provisional records sit in the era, and the sample cites ${provisionalCited.length} of them.** §6 lists each with what the ASS prints`);
 p(`   at its date: ${provisional.length - provisionalWithEntry.length} have no ASS entry on their date in these five volumes, and one — \`mag:pius-x/letter-1905-06-23\` —`);
 p(`   matched ASS 41 p. 19 (*La benevolenza, che nutriamo verso il Pontificio Seminario*, 23 June 1905, printed three`);

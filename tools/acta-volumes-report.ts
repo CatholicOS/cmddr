@@ -37,11 +37,11 @@ import { ACTA_SOURCES, actaSource, applyCuratedReferences, citeKey, citeRef, loa
 import { matchActa, correctedEntry, POPE_ISSUERS, isMonthOnly, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
-  candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
+  ADDRESS_CATEGORIES, candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
 } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { ACTA_POPES } from './src/acta/popes.js';
-import { ACTA_CURATED_REFERENCES, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES } from './src/acta/curation.js';
+import { ACTA_CREATE_AS, ACTA_CURATED_REFERENCES, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey } from './src/acta/curation.js';
 import { pagelessKey, sidecarPath, type PagesSidecar } from './src/acta/recover.js';
 import { parseRate, harvestedParseRate, normalisePopeHeading, NESTED_TOC_HEADINGS, type ActaEntry, type ActaParseResult } from './src/acta/index.js';
 import { POPES } from './src/mappings/pontiffs.js';
@@ -51,6 +51,22 @@ import type { DocumentRecord } from './src/types.js';
 
 /** `n` and the noun in the number it takes: `1 created entry`, `2 created entries`. */
 const nOf = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
+/**
+ * An entry the homilies and addresses spec creates (the owner's rulings of 2026-12-26): one of the five address
+ * categories (create.ts ADDRESS_CATEGORIES), or a *Hortationes* entry an ACTA_CREATE_AS row names. The era readings
+ * were written before that spec and enumerate the other categories; what they say of these entries is generated.
+ */
+const isAddressEntry = (e: ActaEntry): boolean => ADDRESS_CATEGORIES.has(catId(e)) || (e.series !== 'ASS' && ACTA_CREATE_AS[curationKey(e)] !== undefined);
+interface CreatedAddress { entry: ActaEntry; provisional: boolean; title: string }
+/** `9 homilies, sermons and allocutions (*Allocutiones* 7, *Sermones* 2)`: the created address entries by category. */
+const addressText = (xs: readonly CreatedAddress[]): string => {
+  const by = new Map<string, number>();
+  for (const x of xs) by.set(catId(x.entry), (by.get(catId(x.entry)) ?? 0) + 1);
+  return `${nOf(xs.length, 'homily, sermon or allocution', 'homilies, sermons and allocutions')} (${[...by].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, n]) => `*${k}* ${n}`).join(', ')})`;
+};
+/** The sentence closing an era's finding on its creations, for the address entries; '' where the era has none. */
+const addressesSentence = (xs: readonly CreatedAddress[]): string => xs.length === 0 ? ''
+  : ` Since the homilies and addresses spec (the owner's rulings of 2026-12-26) the creator also makes the era's ${addressText(xs)}, ${xs.filter((x) => x.provisional).length} of them provisional: an address takes the provisional id unless \`ACTA_ADDRESS_INCIPITS\` names its incipit (the owner's ruling 1).`;
 
 // The ASS have their own report (tools/ass-volumes-report.ts); this one reads the AAS.
 const AAS_SOURCES: readonly ActaSource[] = ACTA_SOURCES.filter((s) => s.kind !== 'ass');
@@ -77,6 +93,8 @@ interface Era {
   reading2: (ctx: { matched: number; byHow: string; curated: number; references: number; created: number; byIssuer: string; byGenre: Map<string, number>; held: number; heldBy: Map<string, number>; guard: number; otherRules: number; otherRulesText: string; toponymIncipit: number; pageShared: number; provisional: number; epistulae: number; withoutEntry: number;
     /** The created entries (§8) whose page a curated reading supplied (`page read: ACTA_PAGE_READINGS`), in creation order. */
     createdPageRead: ActaEntry[];
+    /** The created entries of the homilies and addresses spec (isAddressEntry), in creation order. */
+    createdAddresses: CreatedAddress[];
     /** Created in the era of the category (its ACTA_CATEGORIES id), of one issuer if given. */
     createdIn: (category: string, issuerId?: string) => number;
     /** Held in the era of the category, for one reason and of one issuer if given. */
@@ -168,8 +186,8 @@ const ERAS: Record<string, Era> = {
       `   record names keeps the match and the others are released to the creator instead of all three being withheld.`,
       `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
       `   duplicate guard and ${c.otherRulesText}. ${c.toponymIncipit} constitutions print toponym and incipit both (§1.5), so almost no provisional id is minted from the`,
-      `   volumes; the *Epistulae* are created for every pope, the letters shelf gating nothing since #72 (${c.createdIn('Epistulae')} created,`,
-      `   ${c.heldIn('Epistulae')} held by the guard and the rules, §9).`,
+      `   volumes${c.createdAddresses.some((x) => x.provisional) ? ' but for the addresses below' : ''}; the *Epistulae* are created for every pope, the letters shelf gating nothing since #72 (${c.createdIn('Epistulae')} created,`,
+      `   ${c.heldIn('Epistulae')} held by the guard and the rules, §9).${addressesSentence(c.createdAddresses)}`,
       `3. **A volume can reprint an act another volume already published, and a page can open two acts.** The 2020 index lists`,
       `   Benedict XVI's *Ibi vacabimus* (3 July 2011) at AAS 112 (2020) 479, and the 2012 index the same letter at AAS 104 (2012)`,
       `   482: two references to one act. On this PR's first run neither was created -- the id-collision rule held both -- and`,
@@ -300,7 +318,7 @@ const ERAS: Record<string, Era> = {
     reading2: (c) => [
       `1. **${c.matched} references written, every one from a quoted index line (§12):** ${c.byHow}. The shelves of Pius XI`,
       `   and Pius XII are thin -- 18 and 227 of their shelf records are dated in the era, against the ${c.matched + c.created + c.held} entries the twenty-six`,
-      `   volumes print in harvested categories -- so most of what the index names is unmatched, and the *unique* rule carries the join; the *toponym* and`,
+      `   volumes print in harvested categories${c.createdAddresses.length ? ' and the address categories' : ''} -- so most of what the index names is unmatched, and the *unique* rule carries the join; the *toponym* and`,
       `   *incipit* matches include the claims the evidence rule resolved (\`match.ts\`), two the curated overrides settle (the`,
       `   Latin texts of *Dilectissima Nobis* and *Firmissimam constantiam*, §4), and the acts whose year the index does not print`,
       `   and a curated row supplies -- among them the registry's dogmatic-definition bull *Munificentissimus Deus* and *Humani generis*`,
@@ -312,7 +330,7 @@ const ERAS: Record<string, Era> = {
       `   which the parser reads as toponyms, so they mint provisionally with the see in the title (§8). The *Epistulae* are`,
       `   created for both popes, as for every pope: their letters shelves are harvested, but no shelf gates creation (#72). An incipit the OCR has damaged -- a mark or digit no`,
       `   incipit carries, a full stop inside it, a lower-case initial (*ut Pater*, which drops the sample's 1978 count by one) --`,
-      `   is held rather than minted into an id the page does not print (§9, *OCR-damaged*).`,
+      `   is held rather than minted into an id the page does not print (§9, *OCR-damaged*).${addressesSentence(c.createdAddresses)}`,
       `3. **The volumes print two short letters on one page as a matter of course, and the OCR misdraws a page number onto`,
       `   another act's.** Four pages of the era open two acts each -- AAS 24 (1932) 39, AAS 26 (1934) 19, AAS 28 (1936) 102, AAS 45`,
       `   (1953) 91 -- each read in the volume and curated in \`ACTA_SHARED_PAGES\` with the page quoted, so invariant 25 admits`,
@@ -474,18 +492,18 @@ ERAS['1959-1977'] = {
     `   heading *Sollemnis professio fidei*, against the other motu proprio of the day), *Populorum progressio* and *Sacrae laudis*`,
     `   (§1.2).`,
     `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
-    `   duplicate guard and ${c.otherRulesText}. The creations fall where the shelves stop: of the constitutions and apostolic`,
+    `   duplicate guard and ${c.otherRulesText}. ${c.createdAddresses.length ? 'The homilies and allocutions aside (below), the' : 'The'} creations fall where the shelves stop: of the constitutions and apostolic`,
     `   letters, ${quiet === 0 ? 'none' : quiet} from 1967–1970 and 1972, where Paul VI's shelves hold what the index prints, and`,
     `   ${Math.min(...late)}–${Math.max(...late)} a year from 1973, where vatican.va's apost_constitutions`,
     `   shelf carries no act of 1973, 1974 or 1976 and two of 1975 against the 40, 15, 2, 18 and 34 the index prints, and its`,
     `   apost_letters shelf one or two a year against 22–30; John XXIII's from 1959–1963, where his year-partitioned shelves`,
     `   carry roughly half of what the index prints. ${c.toponymIncipit} entries print toponym and incipit both, so the provisional ids of the`,
-    `   era are ${c.provisional} (the sees the index names without an incipit). The *Epistulae* (${c.epistulae} entries) and *Litterae*`,
+    `   era are ${c.provisional} (${c.createdAddresses.some((x) => x.provisional) ? `${c.provisional - c.createdAddresses.filter((x) => x.provisional).length} ` : ''}the sees the index names without an incipit${c.createdAddresses.some((x) => x.provisional) ? `, and ${c.createdAddresses.filter((x) => x.provisional).length} homilies and allocutions, below` : ''}). The *Epistulae* (${c.epistulae} entries) and *Litterae*`,
     `   *Decretales* of both popes, whose letters and bulls shelves are not harvested, are created all the same, no shelf gating`,
     `   creation since #72: ${c.createdIn('Epistulae', 'rp:ioannes-xxiii') + c.createdIn('Epistulae', 'rp:paulus-vi')} letters and ${c.createdIn('Litterae Decretales', 'rp:ioannes-xxiii') + c.createdIn('Litterae Decretales', 'rp:paulus-vi')} decretals of theirs, the rest held by the guard and the`,
     `   rules (§9). Pius XII's last thirty-four acts (AAS 51 and 52) are created for him. One curated hold (§9): the`,
     `   index's *Begnum Dei* for the Maturín constitution, which the act opens *Regnum Dei* (AAS 51 (1959) 101) -- an OCR`,
-    `   misspelling that makes a well-formed word the damage rule cannot see, held rather than minted under it.`,
+    `   misspelling that makes a well-formed word the damage rule cannot see, held rather than minted under it.${addressesSentence(c.createdAddresses)}`,
     `3. **Two acts to a page, and one page misdrawn.** Seven pages of the era open two acts each, every one read in the volume`,
     `   and curated in \`ACTA_SHARED_PAGES\`: AAS 60 (1968) 10 and AAS 64 (1972) 471, whose pairs are both on the apost_letters shelf`,
     `   (the first case of two *matched* records on one page, which invariant 25 admits only through the table), and AAS 65 (1973)`,
@@ -629,17 +647,17 @@ ERAS['1979-2014'] = {
     `   uniquely and none doubly -- the description-to-title rule phase 2b-ii-b declined for the *Urbis* titles, left here to the owner`,
     `   with the count.`,
     `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
-    `   duplicate guard and ${c.otherRulesText}. The creations fall where the shelves stop or`,
+    `   duplicate guard and ${c.otherRulesText}. ${c.createdAddresses.length ? 'The homilies and allocutions aside (below), the' : 'The'} creations fall where the shelves stop or`,
     `   never reached: John Paul II's constitutions of 1982–1983 and 1989 (AAS 75 and 81, eighteen and nine, where his`,
     `   apost_constitutions shelf is thin), ${c.createdIn('Litterae Decretales', 'rp:ioannes-paulus-ii')} of his canonisation decretals (*Litterae Decretales* are created for every pope, no shelf`,
     `   gating creation since #72 -- but the guard holds ${c.heldIn('Litterae Decretales', 'class-mismatch', 'rp:ioannes-paulus-ii')} of his as class mismatches, since vatican.va files the decretals on`,
     `   apost_letters as *Lettera Decretale*, the discussion #30 shape), Benedict XVI's beatification letters of 2007–2012 that the 2010–2014`,
     `   indexes print and his apost_letters shelf lacks, and, from the 2013 index, Francis's *Lumen fidei* (matched by a curated row`,
     `   correcting the index's \`Iun. 28\`). ${c.toponymIncipit} constitutions print toponym and incipit both; the provisional ids of the era are`,
-    `   ${c.provisional}. The *Epistulae* (${c.epistulae} entries) are created for every pope of the era although no letters shelf of theirs`,
+    `   ${c.provisional}${c.createdAddresses.some((x) => x.provisional) ? ` (${c.createdAddresses.filter((x) => x.provisional).length} of them homilies and allocutions, below)` : ''}. The *Epistulae* (${c.epistulae} entries) are created for every pope of the era although no letters shelf of theirs`,
     `   is harvested, no shelf gating creation since #72: ${c.createdIn('Epistulae')} created, ${c.heldIn('Epistulae')} held by the guard and the rules (§9); and Benedict`,
     `   XVI's decretals with them, his bulls shelf not harvested (${c.createdIn('Litterae Decretales', 'rp:benedictus-xvi')} created, ${c.heldIn('Litterae Decretales', undefined, 'rp:benedictus-xvi')} held). The *Nuntii televisifici*, a category`,
-    `   created from the *Acta* since #72, give ${c.createdIn('Nuntii televisifici')} messages (${c.heldIn('Nuntii televisifici')} held by the guard and the rules, §9).`,
+    `   created from the *Acta* since #72, give ${c.createdIn('Nuntii televisifici')} messages (${c.heldIn('Nuntii televisifici')} held by the guard and the rules, §9).${addressesSentence(c.createdAddresses)}`,
     `3. **The volumes set two apostolic letters to a page as a matter of course, and the index gives two matched acts one page`,
     `   twenty times.** Eighteen of those pages were read in the volumes and print two acts each (a nunciature erected and a basilica`,
     `   raised, a patroness confirmed and a beatification): curated in \`ACTA_SHARED_PAGES\` with both headings and incipits quoted,`,
@@ -779,8 +797,8 @@ ERAS['1926-1930'] = {
     `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
     `   duplicate guard and ${c.otherRulesText}. The creations are the era: ${c.createdIn('Litterae Apostolicae')} apostolic letters (basilicas, patronages, the`,
     `   circumscriptions of the missions), ${c.createdIn('Epistulae')} letters (created for every pope, no shelf gating creation since #72), ${c.createdIn('Constitutiones Apostolicae')} constitutions,`,
-    `   ${c.createdIn('Litterae Decretales')} canonisation decretals and ${c.createdIn('Litterae Apostolicae Motu proprio datae')} motu proprio. ${c.toponymIncipit} constitutions`,
-    `   print toponym and incipit both; the provisional ids of the era are ${c.provisional}. The guard's *same incipit elsewhere* holds`,
+    `   ${c.createdIn('Litterae Decretales')} canonisation decretals${c.createdAddresses.length ? ',' : ' and'} ${c.createdIn('Litterae Apostolicae Motu proprio datae')} motu proprio${c.createdAddresses.length ? ` and, since the homilies and addresses spec (the owner's rulings of 2026-12-26), ${addressText(c.createdAddresses)}` : ''}. ${c.toponymIncipit} constitutions`,
+    `   print toponym and incipit both; the provisional ids of the era are ${c.provisional}${c.createdAddresses.some((x) => x.provisional) ? ` (${c.createdAddresses.filter((x) => x.provisional).length} of them addresses, which take the provisional id unless \`ACTA_ADDRESS_INCIPITS\` names an incipit)` : ''}. The guard's *same incipit elsewhere* holds`,
     `   21 -- *Venerabilis frater* and *Quae catholico* five times each, formulae the letters of the 1920s open with as often as the`,
     `   1930s do, beside a shelf record of 1923 -- for the release mechanism of [#39](https://github.com/CatholicOS/cmddr/issues/39).`,
     `   The two *Tanquam sublimi* of 10 March 1926 (AAS 18 pp. 372 and 374) are two acts with one incipit and one date, held as the two`,
@@ -940,7 +958,16 @@ ERAS['1909-1925'] = {
     // The fascicle signature an index page prints at its foot (`Acta, vol. X, n. 12. - 5-12-918.`), held by its own
     // curated row (PR #79, the owner's ruling of 2026-12-26), not among the misspelt incipits.
     const signatures = c.heldEntries('curated').filter((e) => /^Acta, vol/.test(e.incipit ?? ''));
-    const misspelt = (c.heldBy.get('curated') ?? 0) - signatures.length;
+    // The entries of the address categories the owner ruled no address (ruling C of the homilies and addresses spec, §5.7:
+    // the three acts of the consistory of 16 December 1920), held by curated rows, not among the misspelt incipits either.
+    const noAddress = c.heldEntries('curated').filter(isAddressEntry);
+    const misspelt = (c.heldBy.get('curated') ?? 0) - signatures.length - noAddress.length;
+    // The provisional ids the sentence below names by hand are the seven of the categories created before the homilies
+    // and addresses spec; the addresses' are generated, and a change to the seven stops the report.
+    const addressProvisional = c.createdAddresses.filter((x) => x.provisional);
+    if (c.provisional - addressProvisional.length !== 7) {
+      throw new Error(`1909-1925 reading: ${c.provisional - addressProvisional.length} provisional ids outside the address categories, where the sentence names seven`);
+    }
     // The created entries at a page read by hand, which the sentence below names one by one: its
     // count is §8's \`page read\` rows, and a row the sentence does not name (or names in vain) stops the report.
     const pageRead = c.createdPageRead.map((e) => citeRef(e));
@@ -980,7 +1007,7 @@ ERAS['1909-1925'] = {
     `2. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
     `   duplicate guard and ${c.otherRulesText}. The creations are the era: ${c.byGenre.get('Epistulae') ?? 0} letters (${c.createdIn('Epistulae', 'rp:pius-x')} of Pius X, ${c.createdIn('Epistulae', 'rp:benedictus-xv')} of Benedict XV,`,
     `   ${c.createdIn('Epistulae', 'rp:pius-xi')} of Pius XI: no shelf gates them), ${c.byGenre.get('Litterae Apostolicae') ?? 0} apostolic letters, ${c.byGenre.get('Constitutiones Apostolicae') ?? 0} constitutions, ${c.byGenre.get('Litterae Apostolicae Motu proprio datae') ?? 0} motu proprio, ${c.byGenre.get('Epistulae Apostolicae') ? `${nOf(c.byGenre.get('Epistulae Apostolicae')!, '*Epistula Apostolica*', '*Epistulae Apostolicae*')}, ` : ''}${c.byGenre.get('Litterae Apostolicae sub plumbo datae') ?? 0} *sub plumbo* letters and`,
-    `   ${c.byGenre.get('Litterae Decretales') ?? 0} decretal letters -- ${pageRead.length} of them at a page read by hand (Task 9, §8 \`page read\`): *Tribus abhinc annis* (AAS 10 (1918)`,
+    `   ${c.byGenre.get('Litterae Decretales') ?? 0} decretal letters${c.createdAddresses.length ? ` and, since the homilies and addresses spec (the owner's rulings of 2026-12-26), ${addressText(c.createdAddresses)}` : ''} -- ${pageRead.length} of them at a page read by hand (Task 9, §8 \`page read\`): *Tribus abhinc annis* (AAS 10 (1918)`,
     `   305, 1 July 1918 by its formula), the constitutions *Coenobium Sublacense* (AAS 7 (1915) 197) and *Archidioecesis*`,
     `   *Olindensis-Recifensis* (AAS 13 (1921) 463, 2 August 1918), *Praedecessorum nostrorum* (AAS 13 (1921) 252), *Eximia Benedictini*`,
     `   *Ordinis* (AAS 13 (1921) 290), the two *Apostolica Sedes* (AAS 15 (1923) 141 and 258; the first dated 16 July 1922 by its`,
@@ -992,7 +1019,7 @@ ERAS['1909-1925'] = {
     `   index describes the act and prints no incipit in guillemets, one of 1920 whose toponym the OCR broke (\`J Guineae Gallicae\`),`,
     `   two of 1916 whose opening words the parser does not read as an incipit for the abbreviation in them (*Rector Ecclesiae*`,
     `   *B. M. V.*, *Basilica B. M. V.*), and the two constitutions read by hand whose opening words the parser reads as a toponym`,
-    `   (*Coenobium Sublacense*, *Archidioecesis Olindensis-Recifensis*). ${c.held - c.guard - c.otherRules} are held by the rules that precede the guard:`,
+    `   (*Coenobium Sublacense*, *Archidioecesis Olindensis-Recifensis*)${addressProvisional.length ? `, and ${nOf(addressProvisional.length, 'address', 'addresses')} the index enters by ${addressProvisional.length === 1 ? 'its' : 'their'} occasion (${addressProvisional.map((x) => `*${x.title}*, ${citeRef(x.entry)}`).join('; ')}), an address taking the provisional id unless \`ACTA_ADDRESS_INCIPITS\` names an incipit` : ''}. ${c.held - c.guard - c.otherRules} are held by the rules that precede the guard:`,
     `   ${c.heldBy.get('unresolvable-date') ?? 0} dated to the month, ${c.heldBy.get('ambiguous') ?? 0} ambiguous and ${c.heldBy.get('claimed-twice') ?? 0} claimed twice (§5: *Delectarunt* and *Studium quo tenemur* of 3 May 1910`,
     `   against two shelf letters of the day under other incipits; three letters of 14 May 1923 against \`perlibenti-sane-1923\`,`,
     `   whose incipit the index prints as *Perlibenti* alone)${(c.heldBy.get('not-created-category') ?? 0) > 0 ? ` and ${c.heldBy.get('not-created-category')} in categories not created from the *Acta* (${c.notCreatedText})` : ''}; the OCR rule`,
@@ -1001,7 +1028,7 @@ ERAS['1909-1925'] = {
     `   contradicts -- the fuzzy rule found their pages, and the body line the sidecar quotes is the evidence: *Una cum ofíiciosis*`,
     `   (AAS 5 (1913) 30: *officiosis*), *Incumbentes Nobis* (AAS 13 (1921) 186: *Incumbentis*), *Placet oculog* (AAS 13 (1921) 194:`,
     `   *oculos*), *Eapallensi in civitate* (AAS 17 (1925) 301: *Rapallensi*), *Pretioso purpúrala* (AAS 17 (1925) 302: *purpurata*) --`,
-    `   as *Begnum Dei* (1959) is held${signatures.length ? `; ${signatures.length === 1 ? 'one more holds' : `${signatures.length} more hold`} the fascicle signature at the foot of an index page, read as an Epistula (${signatures.map((e) => `${citeRef(e)}, \`${e.raw.trim().replace(/\s{2,}.*$/, '')}\``).join('; ')}: the owner's ruling of 2026-12-26)` : ''}. The page rule holds ${c.pageShared} (§9, *page-shared*), ${bxvShared.length} of them Benedict XV's *Epistulae*,`,
+    `   as *Begnum Dei* (1959) is held${signatures.length ? `; ${signatures.length === 1 ? 'one more holds' : `${signatures.length} more hold`} the fascicle signature at the foot of an index page, read as an Epistula (${signatures.map((e) => `${citeRef(e)}, \`${e.raw.trim().replace(/\s{2,}.*$/, '')}\``).join('; ')}: the owner's ruling of 2026-12-26)` : ''}${noAddress.length ? `; ${noAddress.length === 1 ? 'one more holds an entry' : `${noAddress.length} more hold entries`} of the address categories that ${noAddress.length === 1 ? 'is' : 'are'} no address (${noAddress.map((e) => `${citeRef(e)}, *${e.incipit ?? e.toponym ?? e.description}*`).join('; ')}: the owner's ruling C of the homilies and addresses spec)` : ''}. The page rule holds ${c.pageShared} (§9, *page-shared*), ${bxvShared.length} of them Benedict XV's *Epistulae*,`,
     `   created since #72, on ${new Set(bxvShared.map((e) => citeRef(e))).size} pages another entry also cites, none read yet. Two AAS-only ids move: \`mag:pius-xi/supremi-apostolatus-1925\` (AAS 18 (1926)`,
     `   86, 14 July 1925) becomes \`supremi-apostolatus-1925-07-14\` beside AAS 17 (1925)'s *Supremi apostolatus* of 12 May 1925, and`,
     `   \`mag:benedictus-xv/constat-apprime-1921\` (AAS 13 (1921) 298, 16 April 1921) becomes \`constat-apprime-1921-04-16\` beside the two`,
@@ -1210,7 +1237,7 @@ ERAS['2003-2009'] = {
     later[1]! < later[0]!
       ? `   The rise is not monotonic -- 2007 falls back to ${later[1]}, its index the era's shortest at 63 harvested page lines -- but the direction is the one phase`
       : `   The direction is the one phase`,
-    `   2b-ii-c found on the far side of the same pontificate. What is created is ${2 * beatification > c.created ? 'mostly' : 'in its largest part'} one genre: ${beatification} apostolic letters of the`,
+    `   2b-ii-c found on the far side of the same pontificate. ${c.createdAddresses.length ? 'The homilies and allocutions aside (finding 3), what' : 'What'} is created is ${2 * beatification > c.created - c.createdAddresses.length ? 'mostly' : 'in its largest part'} one genre: ${beatification} apostolic letters of the`,
     `   \`Litterae Apostolicae\` beatification series, against ${c.byGenre.get('Constitutiones Apostolicae') ?? 0} constitutions, ${c.byGenre.get('Litterae Decretales') ?? 0} decretal letters, ${c.byGenre.get('Litterae Apostolicae Motu proprio datae') ?? 0} motu proprio`,
     `   and, since #72, ${c.byGenre.get('Epistulae') ?? 0} letters, ${c.byGenre.get('Epistulae Apostolicae') ? `${nOf(c.byGenre.get('Epistulae Apostolicae')!, '*Epistula Apostolica*', '*Epistulae Apostolicae*')}, ` : ''}${c.byGenre.get('Nuntii televisifici') ?? 0} messages and ${c.byGenre.get('Litterae Apostolicae sub plumbo datae') ?? 0} *sub plumbo* letter${c.byGenre.get('Litterae Apostolicae sub plumbo datae') === 1 ? '' : 's'} (§8).`,
     `3. **${c.created} documents created** (§8) -- ${c.byIssuer} -- and ${c.held} entries held (§9), ${c.guard} of them by the`,
@@ -1222,7 +1249,7 @@ ERAS['2003-2009'] = {
     `   provisional id, for want of an incipit the parser reads (§8): among them the`,
     `   two *Opera del Pane dei Poveri* motu proprio of 1 November 2008, entered in Italian (AAS 101 (2009) 7 and 9), the letter to`,
     `   the priests of the Church of 16 June 2009, entered by its addressee (569), and the letters and messages the index enters by`,
-    `   their addressee or occasion. No shelf id was re-minted (§8).`,
+    `   their addressee or occasion${c.createdAddresses.some((x) => x.provisional) ? `, and ${c.createdAddresses.filter((x) => x.provisional).length} homilies and allocutions` : ''}. No shelf id was re-minted (§8).${addressesSentence(c.createdAddresses)}`,
     `4. **The era's ambiguity is one shape, and it is the index and the shelf naming the same act differently.** ${c.heldBy.get('ambiguous') ?? 0} entries are held`,
     `   \`ambiguous\` (§5) and 45 of them are circumscription constitutions of a single day: the index prints the act's Latin incipit`,
     `   (*Ad aptius*, *Dilecta in Indiae*) and vatican.va files the record under the see (\`gandhinagarensis-2002\`,`,
@@ -1534,6 +1561,7 @@ p();
     epistulae: entries.filter((e) => cat(e)?.id === 'Epistulae').length,
     withoutEntry: totals.without,
     createdPageRead: created.filter((c) => c.entry.pageSource === 'reading').map((c) => c.entry),
+    createdAddresses: created.filter((c) => isAddressEntry(c.entry)).map((c) => ({ entry: c.entry, provisional: c.record.idStatus === 'provisional', title: c.record.title })),
     createdIn: (category, issuerId) => created.filter((c) => catId(c.entry) === category && (issuerId === undefined || c.record.issuerId === issuerId)).length,
     heldIn: (category, reason, issuerId) => creation.held.filter((h) => catId(h.entry) === category && (reason === undefined || h.reason === reason)
       && (issuerId === undefined || POPE_ISSUERS[h.entry.pope] === issuerId)).length,

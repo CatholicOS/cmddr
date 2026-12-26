@@ -124,8 +124,8 @@ shelf documents of the source's popes dated in the volume year that carry no `ac
    record names keeps the match and the others are released to the creator instead of all three being withheld.
 2. **385 documents created** (§8) -- `rp:benedictus-xv` 55, `rp:benedictus-xvi` 90, `rp:ioannes-paulus-i` 8, `rp:ioannes-paulus-ii` 7, `rp:paulus-vi` 90, `rp:pius-x` 2, `rp:pius-xi` 61, `rp:pius-xii` 72 -- and 111 entries held (§9), 20 of them by the
    duplicate guard and 4 by the OCR rule, 8 by the page rule, 3 by the reprint rule. 61 constitutions print toponym and incipit both (§1.5), so almost no provisional id is minted from the
-   volumes; the *Epistulae* are created for every pope, the letters shelf gating nothing since #72 (44 created,
-   21 held by the guard and the rules, §9).
+   volumes but for the addresses below; the *Epistulae* are created for every pope, the letters shelf gating nothing since #72 (44 created,
+   21 held by the guard and the rules, §9). Since the homilies and addresses spec (the owner's rulings of 2026-12-26) the creator also makes the era's 187 homilies, sermons and allocutions (*Allocutiones* 141, *Homiliae* 44, *Sermones* 2), 186 of them provisional: an address takes the provisional id unless `ACTA_ADDRESS_INCIPITS` names its incipit (the owner's ruling 1).
 3. **A volume can reprint an act another volume already published, and a page can open two acts.** The 2020 index lists
    Benedict XVI's *Ibi vacabimus* (3 July 2011) at AAS 112 (2020) 479, and the 2012 index the same letter at AAS 104 (2012)
    482: two references to one act. On this PR's first run neither was created -- the id-collision rule held both -- and
