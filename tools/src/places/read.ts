@@ -399,7 +399,8 @@ export function placesForEntries(entries: readonly ActaEntry[]): Map<string, Pla
   let lead: Lead | null = null;
   let before: Lead | null = null;
   for (const e of entries) {
-    if (!addressRuled(e)) continue;
+    // An entry the address rule does not cover is still a line of the index: its heading stops the carry and *eadem in urbe*.
+    if (!addressRuled(e)) { lead = null; before = null; continue; }
     const source = `${e.series}|${e.volume}|${e.part ?? ''}`;
     const t = entryText(e);
     const line = lineWords(e.raw);
@@ -424,8 +425,10 @@ export function placesForEntries(entries: readonly ActaEntry[]): Map<string, Pla
     const venue = venueAt(t);
     if (SAME_CITY.test(t) && same(prior)) {
       out.set(placeKey(e), { printed: prior.printed, ...(venue ? { venue } : {}), carried: true, line });
-      lead = { ...prior, date: e.date };
-      before = lead;
+      const here = { ...prior, date: e.date };
+      // As an explicit lead: one that also travels (`Eadem in urbe …; discessus`) leads no dittos.
+      lead = TRAVEL.test(t) ? null : here;
+      before = here;
       continue;
     }
     if (same(lead) && !PLACE_HINT.test(t) && lead.date === e.date) {

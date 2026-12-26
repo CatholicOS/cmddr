@@ -147,6 +147,31 @@ describe('placesForEntries over AAS 71 (1979), Itinera Apostolica (Review Focus 
     expect(placesForEntries([lead, journey]).get(placeKey(journey))).toBeUndefined();
   });
 
+  it('stops the carry, and *eadem in urbe*, at an entry of a category the address rule does not cover', () => {
+    // A new category heading stops the carry, though the reader reads none of that category's lines.
+    const lead = at(171);
+    const letter = { ...at(1590), page: 9001, date: lead.date, category: 'EPISTULAE' };
+    expect(addressRuled(letter)).toBe(false);
+    const ditto = { ...at(1592), date: lead.date };
+    expect(placesForEntries([lead, ditto]).get(placeKey(ditto))).toMatchObject({ printed: 'Mexicopoli', carried: true });
+    expect(placesForEntries([lead, letter, ditto]).get(placeKey(ditto))).toBeUndefined();
+    const same = { ...ditto, description: 'Eadem in urbe habita homilia' };
+    expect(placesForEntries([lead, same]).get(placeKey(same))).toMatchObject({ printed: 'Mexicopoli', carried: true });
+    expect(placesForEntries([lead, letter, same]).get(placeKey(same))).toBeUndefined();
+  });
+
+  it('gives *eadem in urbe …; discessus* the line before\'s place, but carries it no further', () => {
+    const before = at(1235);
+    const leaving = { ...at(1251), description: 'Eadem in urbe habita homilia; discessus', page: 9002 };
+    const ditto = { ...at(1592), category: before.category, date: leaving.date };
+    const m = placesForEntries([before, leaving, ditto]);
+    expect(m.get(placeKey(leaving))).toMatchObject({ printed: 'Vasintoniae', carried: true });
+    expect(m.get(placeKey(ditto))).toBeUndefined();
+    // Without the travel the same line leads its dittos.
+    const staying = { ...leaving, description: 'Eadem in urbe habita homilia' };
+    expect(placesForEntries([before, staying, ditto]).get(placeKey(ditto))).toMatchObject({ printed: 'Vasintoniae', carried: true });
+  });
+
   it('keys every reading by pagelessKey and page, uniquely', () => {
     const keys = entries.map(placeKey);
     expect(new Set(keys).size).toBe(keys.length);
