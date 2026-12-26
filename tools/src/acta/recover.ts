@@ -97,14 +97,14 @@ export function applyPageCorrections(result: ActaParseResult, rows: readonly { k
  * (ACTA_INDEX_SPLITS): the row names the merged entry by its key, the text of its description
  * at which the second entry begins (`at`), and the second entry's incipit, description, date
  * and page. The merged description is cut before `at`; the second entry, inserted after it,
- * takes the merged entry's pope, category and part, and the raw lines from the one printing its
+ * takes the merged entry's pope, category (unless the row names the heading it stands under) and part, and the raw lines from the one printing its
  * incipit's last word. A key no entry answers to, or a description that no longer carries `at`
  * followed by exactly the second entry's text, is a stale row and a hard error. Returns the
  * number of entries split.
  */
 export function applyIndexSplits(
   result: ActaParseResult,
-  rows: readonly { key: string; at: string; entry: { incipit: string; description: string; date: string; page: number } }[],
+  rows: readonly { key: string; at: string; entry: { incipit: string; description: string; date: string; page: number; category?: string } }[],
   label: string,
 ): number {
   let n = 0;
@@ -120,6 +120,7 @@ export function applyIndexSplits(
     const from = lines.findIndex((l, i) => i > 0 && l.includes(`${tail}.`));
     const second: ActaEntry = {
       ...e, incipit: row.entry.incipit, quoted: false, toponym: null, description: row.entry.description,
+      ...(row.entry.category !== undefined ? { category: row.entry.category } : {}),
       date: row.entry.date, page: row.entry.page, raw: from > 0 ? lines.slice(from).join('\n') : e.raw, incipitCurated: true, pageSource: 'split',
     };
     delete second.printedPage; delete second.dateNote; delete second.dateNoteRef; delete second.alsoPages;

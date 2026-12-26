@@ -12,7 +12,7 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 
 ## 1. Totals
 
-- Created by the plain run: 10257 — 4485 re-created (created by both runs), **5772 new** (32 minted, 5740 provisional). Of the new, 5772 are entries of the five address categories or ACTA_CREATE_AS, 0 other entries.
+- Created by the plain run: 10258 — 4485 re-created (created by both runs), **5773 new** (33 minted, 5740 provisional). Of the new, 5773 are entries of the five address categories or ACTA_CREATE_AS, 0 other entries.
 - Records the comparison run creates and the plain run does not: 0.
 - Held by the plain run: 2998 rows on 2998 entries; of these, 357 rows on 357 entries of the five address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2644 rows.
 - Flags on pinned records: 779 by the plain run (52 §4.1, 727 §4.2 of the ungated report's split), 775 by the comparison run; new flags: 4 (§1.4).
@@ -25,7 +25,7 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 | `rp:pius-ix` | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 3 |
 | `rp:leo-xiii` | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
 | `rp:pius-x` | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 9 |
-| `rp:benedictus-xv` | 3 | 0 | 0 | 0 | 2 | 0 | 4 | 1 | 5 |
+| `rp:benedictus-xv` | 3 | 0 | 0 | 0 | 3 | 0 | 5 | 1 | 6 |
 | `rp:pius-xi` | 2 | 0 | 5 | 0 | 6 | 0 | 7 | 6 | 13 |
 | `rp:pius-xii` | 380 | 0 | 5 | 3 | 18 | 13 | 8 | 411 | 419 |
 | `rp:ioannes-xxiii` | 189 | 0 | 7 | 0 | 0 | 4 | 0 | 200 | 200 |
@@ -34,9 +34,9 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 | `rp:ioannes-paulus-ii` | 1783 | 0 | 297 | 0 | 0 | 0 | 0 | 2080 | 2080 |
 | `rp:benedictus-xvi` | 399 | 0 | 274 | 0 | 0 | 0 | 0 | 673 | 673 |
 | `rp:franciscus-i` | 917 | 0 | 424 | 0 | 0 | 0 | 0 | 1341 | 1341 |
-| **Total** | 4658 | 2 | 1065 | 3 | 26 | 18 | 32 | 5740 | 5772 |
+| **Total** | 4658 | 2 | 1065 | 3 | 27 | 18 | 33 | 5740 | 5773 |
 
-The per-pope rows total 5772, the new count (the generator throws where they differ).
+The per-pope rows total 5773, the new count (the generator throws where they differ).
 
 ### 1.2 Every entry of the five address categories, by outcome
 
@@ -69,10 +69,10 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | Homiliae | Pius XI | 7 | 0 | 5 | 0 | 2 |
 | Homiliae | Pius XII | 6 | 0 | 5 | 0 | 1 |
 | **Homiliae** | **all** | 1121 | 10 | 1065 | 0 | 46 |
-| Sermones | Benedictus XV | 4 | 0 | 2 | 0 | 2 |
+| Sermones | Benedictus XV | 5 | 0 | 3 | 0 | 2 |
 | Sermones | Pius XI | 6 | 0 | 6 | 0 | 0 |
 | Sermones | Pius XII | 19 | 0 | 18 | 0 | 1 |
-| **Sermones** | **all** | 29 | 0 | 26 | 0 | 3 |
+| **Sermones** | **all** | 30 | 0 | 27 | 0 | 3 |
 | Sollemnes canonizationes | Ioannes XXIII | 6 | 0 | 4 | 0 | 2 |
 | Sollemnes canonizationes | Paulus VI | 9 | 0 | 1 | 0 | 8 |
 | Sollemnes canonizationes | Pius XII | 19 | 0 | 13 | 0 | 6 |
@@ -124,7 +124,7 @@ By the flagged record's genre:
 | AAS 51 (1959) 190 | `mag:ioannes-xxiii/octogesimum-natalem-1959` | possible-identity | §4.1 | `mag:ioannes-xxiii/discourse-address-1959-02-10` (held, not minted) | 1 other entry of the index cites the same page (AAS:51:190); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page; kept, its id being permanent, and the new entries of the page held |
 | AAS 68 (1976) 489 | `mag:paulus-vi/ut-de-latere-1975` | possible-identity | §4.1 | `mag:paulus-vi/discourse-address-1976-07-10` (held, not minted) | 1 other entry of the index cites the same page (AAS:68:489); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page; kept, its id being permanent, and the new entries of the page held |
 
-### 1.5 New minted records (32)
+### 1.5 New minted records (33)
 
 Ruling 1 gives an AAS entry of the five address categories a provisional id; a minted new record is an ASS entry, whose incipit is the scanner's (assIncipit), or an AAS one an ACTA_ADDRESS_INCIPITS row names.
 
@@ -146,7 +146,8 @@ Ruling 1 gives an AAS entry of the five address categories a provisional id; a m
 | AAS 9-I (1917) 108 | `mag:benedictus-xv/ai-dilettissimi-nostri-figli-1917` | Sermones | `1917 Febr. 11 Ai dilettissimi nostri figli. - Ad sacros quadragesi- 108` |
 | AAS 10 (1918) 92 | `mag:benedictus-xv/negli-anni-scorsi-1918` | Sermones | `Febr.. 11 Negli anni scorsi. - Habitus ad parochos et ad qua- dragesimales in Urbe concionatores .....` |
 | AAS 11 (1919) 97 | `mag:benedictus-xv/antequam-ordinem-1919` | Allocutiones | `i » Martii 10 Antequam Ordinem. - Allocutio SS. D. N. Benedi­ 3 3 cti PP. XV, habita in Consistorio diei 10 martii 1919 98 j` |
-| AAS 11 (1919) 257 | `mag:benedictus-xv/nobis-quidem-1919` | Allocutiones | `Iulii 3 Nobis quidem. - Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. 1. I » Mart. co Ai dilettissimi figli. - Ad parochos et ad quadragesi-` |
+| AAS 11 (1919) 111 | `mag:benedictus-xv/ai-dilettissimi-figli-1919` | Sermones | `co Ai dilettissimi figli. - Ad parochos et ad quadragesi-` |
+| AAS 11 (1919) 257 | `mag:benedictus-xv/nobis-quidem-1919` | Allocutiones | `Iulii 3 Nobis quidem. - Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. 1. I » Mart.` |
 | AAS 18 (1926) 432 | `mag:pius-xi/iam-finis-1926` | Homiliae | `1926 oct. 28 Iam finis. - Ad novensiles Episcopos e clero indigena Si­ nensi, habita inter Missarum solemnia consecrationis eorumdem in festo SS. App. Simonis et Iudae die xxviii octobris MDCCCCXXVI in Basilica Vaticana . . . 432` |
 | AAS 21 (1929) 103 | `mag:pius-xi/il-nostro-benvenuto-1929` | Sermones | `1929 Febr. 11 II Nostro benvenuto. - Ad Parochos Urbis et concionato­ res sacri temporis quadragesimalis 103` |
 | AAS 21 (1929) 110 | `mag:pius-xi/vogliamo-anzitutto-1929` | Sermones | `» » 13 Vogliamo anzitutto. - Ad antecessores et alumnos Mediola­ nensis catholicae Universitatis a Ssmo Corde Iesu . . 110` |
@@ -516,7 +517,7 @@ Listed by group in §7.
 
 ## 3. Heads to sort (ruling 1)
 
-Every distinct head the parser reads as an incipit (`entry.incipit`) under the five address categories: **177 heads on 264 entries**, by count, then head. By ruling 1 none is an incipit until a curated ACTA_ADDRESS_INCIPITS row names it one: the owner sorts them into true incipits (the opening words of the text) and the rest (occasions, addressees, journeys). One index line each, the first by reference.
+Every distinct head the parser reads as an incipit (`entry.incipit`) under the five address categories: **178 heads on 265 entries**, by count, then head. By ruling 1 none is an incipit until a curated ACTA_ADDRESS_INCIPITS row names it one: the owner sorts them into true incipits (the opening words of the text) and the rest (occasions, addressees, journeys). One index line each, the first by reference.
 
 | Head | Entries | References | Index line |
 |---|---:|---|---|
@@ -598,6 +599,7 @@ Every distinct head the parser reads as an incipit (`entry.incipit`) under the f
 | *Ad sodales O.F.M* | 1 | AAS 70 (1978) 416 | `» » 29 Ad sodales O.F.M. Conventualium, post actum in Italica urbe Asisio CXC Capitulum Generale 416` |
 | *Ad sodales consociationis docentium, U.C.I.I.M* | 1 | AAS 78 (1986) 1213 | `» » » Ad sodales consociationis docentium, U.C.I.I.M. nuncupatae . . 1213` |
 | *Ad tirones studii Poenitentiariae Apostolicae* | 1 | AAS 89 (1997) 575 | `» » 17 Ad tirones studii Poenitentiariae Apostolicae: de educatio­ ne conscientiae 575` |
+| *Ai dilettissimi figli* | 1 | AAS 11 (1919) 111 | `co Ai dilettissimi figli. - Ad parochos et ad quadragesi-` |
 | *Ai dilettissimi nostri figli* | 1 | AAS 9-I (1917) 108 | `1917 Febr. 11 Ai dilettissimi nostri figli. - Ad sacros quadragesi- 108` |
 | *Al vescovo* | 1 | AAS 8 (1916) 95 | `1916 Mart. Al vescovo. - Ad divini verbi per Quadragesimam in Urbe praecones.` |
 | *Antequam Ordinem* | 1 | AAS 11 (1919) 97 | `i » Martii 10 Antequam Ordinem. - Allocutio SS. D. N. Benedi­ 3 3 cti PP. XV, habita in Consistorio diei 10 martii 1919 98 j` |
@@ -663,7 +665,7 @@ Every distinct head the parser reads as an incipit (`entry.incipit`) under the f
 | *Moderatoribus ac alumnis Pont. Coli* | 1 | AAS 44 (1952) 826 | `» Oct. 9 Moderatoribus ac alumnis Pont. Coli. Germanici-Hungarici, quar­ tum impletum saeculum ab eiusdem Collegii ortu celebrantibus . 826` |
 | *Negli anni scorsi* | 1 | AAS 10 (1918) 92 | `Febr.. 11 Negli anni scorsi. - Habitus ad parochos et ad qua- dragesimales in Urbe concionatores .....` |
 | *Negli ultimi sei anni* | 1 | AAS 38 (1946) 15 | `1945 Dec. 24 Negli ultimi sei anni. - A Ssmo D. N. Pio Pp. XII habitus, in pervigilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis . .. 15` |
-| *Nobis quidem* | 1 | AAS 11 (1919) 257 | `Iulii 3 Nobis quidem. - Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. 1. I » Mart. co Ai dilettissimi figli. - Ad parochos et ad quadragesi-` |
+| *Nobis quidem* | 1 | AAS 11 (1919) 257 | `Iulii 3 Nobis quidem. - Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. 1. I » Mart.` |
 | *Nocte Nativitatis D.N.I.Ch* | 1 | AAS 71 (1979) 1513 | `» » 25 Nocte Nativitatis D.N.I.Ch. in Basilica Vaticana 1513` |
 | *Nocte Resurrectionis Dominicae in Basilica Petriana habita* | 1 | AAS 72 (1980) 283 | `» » 6 Nocte Resurrectionis Dominicae in Basilica Petriana habita: in vinculo Baptismatis congregati, resurrectionem nostram exspectamus 283` |
 | *Nostis profecto* | 1 | AAS 7 (1915) 509 | `Dec. Nostis profecto. - Habita in Consistorio . . . . . 509` |

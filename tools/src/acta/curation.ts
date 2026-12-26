@@ -1473,7 +1473,8 @@ export interface IndexSplit {
   /** The text of the merged entry's description at which the second entry begins (cut off, with what follows). */
   at: string;
   /** The second entry, as its index lines print it and its own text dates and pages it. */
-  entry: { incipit: string; description: string; date: string; page: number };
+  /** `category`: the heading the second entry stands under, when the merged entry runs over into the next heading (the merged entry's otherwise). */
+  entry: { incipit: string; description: string; date: string; page: number; category?: string };
   /** The page the second entry opens, its dating formula, and the first entry's close, quoted with where they were read. */
   evidence: string;
 }
@@ -1485,7 +1486,7 @@ export interface IndexSplit {
  * second entry with its incipit, date and page. Applied after the pages (join.ts, applyIndexSplits),
  * so the merged entry's key is the one its sidecar row names; a row whose entry the parser no longer
  * reads, or whose description no longer carries `at` followed by the second entry's text, is a hard
- * error. One row (PR #79, CodeRabbit; the owner's ruling of 2026-12-26).
+ * error. Two rows (PR #79, CodeRabbit; the owner's rulings of 2026-12-26).
  */
 export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
   // AAS 9-I (1917): the day column of the *Il 27 aprile* letter (5 May 1917) is lost and its `Il`
@@ -1511,6 +1512,28 @@ export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
       + "IMPETRANDA. / Signor Cardinale, / Il 27 aprile i915, con la Lettera diretta al rev. P. Crawley-Boevey' (ll. 9074-9078, the "
       + "OCR's 'i915'), and closes 'Dal Vaticano, 5 maggio 1917. / BENEDICTUS PP. XV' (l. 9151). A letter of its own, incipit "
       + "*Il 27 aprile*, 5 May 1917, at p. 265; the index files it under the Epistulae, after *Habet hoc virtus*.",
+  },
+  // AAS 11 (1919): the day and page columns of the Lenten sermon of 3 March 1919 are lost, so the
+  // parser ran its heading (`VII. - SERMO.`) and line on as the continuation of *Nobis quidem* (3 July 1919).
+  '1919|1919-07-03|ALLOCUTIONES|Nobis quidem|Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. ': {
+    indexLines: 'Iulii 3 Nobis quidem. - Allocutio SS. D. N. Benedicti PP. XV, / 257 i / i VII. - SERMO. 1. / I » Mart. / '
+      + 'co Ai dilettissimi figli. - Ad parochos et ad quadragesi- (aas-11-1919.txt ll. 282-286)',
+    at: 'i i VII. - SERMO. 1. I » Mart. co Ai dilettissimi figli. - ',
+    entry: {
+      incipit: 'Ai dilettissimi figli',
+      description: 'Ad parochos et ad quadragesi-',
+      date: '1919-03-03',
+      page: 111,
+      category: 'SERMO',
+    },
+    evidence: "AAS 11 (1919), the store text ~/development/sources/AAS/txt/aas-11-1919.txt (read 2026-12-26): p. 111 ('Acta Benedicti PP. XV "
+      + "111', PDF page 111 of AAS-11-1919-ocr.pdf), in Num. 4 (12 Martii 1919), prints after a brief dated 23 January 1919 'SERMO / "
+      + "AD PAROCHOS ET AD QUADRAG-ESIMALES IN URBE CONCIONATORES / (ni martii MCMXIX) / Ai dilettissimi figli convenuti in quest'alma "
+      + "Città per annunziarvi la divina parola nell'imminente quaresima' (ll. 3744-3747); the analytical index cites it at 'III' (the "
+      + "OCR's 111). The dateline's day, OCR'd 'ni', is the small capitals 'iii': 3 March 1919, as vatican.va dates the sermon "
+      + "(hf_ben-xv_spe_19190303_dilettissimi-figli, https://www.vatican.va/content/benedict-xv/it/speeches/documents/"
+      + "hf_ben-xv_spe_19190303_dilettissimi-figli.html). A sermon of its own, incipit *Ai dilettissimi figli*, 3 March 1919, at p. 111, "
+      + "under the index's SERMO heading; *Nobis quidem* (p. 257) keeps its own entry (owner, 2026-12-26).",
   },
 };
 
@@ -2313,6 +2336,11 @@ export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> 
     incipit: "La vostra presenza",
     evidence: "AAS 28 (1936) 373, aas-28-1936.txt ll. 336-339: the index sets the act's opening words before its description, as it cites a letter (`La vostra presenza. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
   },
+  '1919:111': {
+    indexLine: "co Ai dilettissimi figli. - Ad parochos et ad quadragesi-",
+    incipit: "Ai dilettissimi figli",
+    evidence: "AAS 11 (1919) 111, aas-11-1919.txt l. 286, the entry ACTA_INDEX_SPLITS divides from *Nobis quidem*: the index sets the act's opening words before its description (`Ai dilettissimi figli. - …`), and p. 111 opens 'Ai dilettissimi figli convenuti in quest'alma Città' (the store text, l. 3747). An act distinct from *Ai dilettissimi nostri figli* (AAS 9-I (1917) 108). Confirmed an incipit (owner, 2026-12-26).",
+  },
   '1917:108': {
     indexLine: "1917 Febr. 11 Ai dilettissimi nostri figli. - Ad sacros quadragesi- 108",
     incipit: "Ai dilettissimi nostri figli",
@@ -2399,9 +2427,9 @@ export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> 
     evidence: "AAS 38 (1946) 15, aas-38-1946.txt ll. 244-247: the index sets the act's opening words before its description, as it cites a letter (`Negli ultimi sei anni. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
   },
   '1919:257': {
-    indexLine: "Iulii 3 Nobis quidem. - Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. 1. I » Mart. co Ai dilettissimi figli. - Ad parochos et ad quadragesi-",
+    indexLine: "Iulii 3 Nobis quidem. - Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. 1. I » Mart.",
     incipit: "Nobis quidem",
-    evidence: "AAS 11 (1919) 257, aas-11-1919.txt ll. 282-286: the index sets the act's opening words before its description, as it cites a letter (`Nobis quidem. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
+    evidence: "AAS 11 (1919) 257, aas-11-1919.txt ll. 282-285 (l. 286, the 1919 Lenten sermon's, is split off: ACTA_INDEX_SPLITS): the index sets the act's opening words before its description, as it cites a letter (`Nobis quidem. - …`). Confirmed an incipit from the draft list of the addresses report §3 heads (owner, 2026-12-26 (spec §5.7, second rulings)).",
   },
   '1915:509': {
     indexLine: "Dec. Nostis profecto. - Habita in Consistorio . . . . . 509",

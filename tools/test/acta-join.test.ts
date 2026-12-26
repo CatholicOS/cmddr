@@ -60,16 +60,19 @@ describe('loadActaIndexes with the sidecars (spec §10.3)', () => {
   });
   it('applies every curated index split: the merged entry ends at the cut, and the second entry stands with the row\'s incipit, date and page', () => {
     const { parsed } = loadActaIndexes();
-    expect(Object.keys(ACTA_INDEX_SPLITS).length).toBe(1);
+    expect(Object.keys(ACTA_INDEX_SPLITS).length).toBe(2);
     for (const [key, row] of Object.entries(ACTA_INDEX_SPLITS)) {
       const [source] = key.split('|');
       expect(actaSource(source!), key).toBeDefined();
       const entries = parsed.get(source!)!.entries;
-      const first = entries.find((e) => `${source}|${pagelessKey(e)}` === key);
-      expect(first, key).toBeDefined();
-      expect(first!.description.includes(row.at.trim()), key).toBe(false);
-      const second = entries[entries.indexOf(first!) + 1]!;
-      expect([second.incipit, second.date, second.page, second.description], key).toEqual([row.entry.incipit, row.entry.date, row.entry.page, row.entry.description]);
+      // The merged entry's key names its uncut description: the cut entry is the one before the split-off entry.
+      const second = entries.find((e) => e.pageSource === 'split' && e.incipit === row.entry.incipit && e.date === row.entry.date);
+      expect(second, key).toBeDefined();
+      const first = entries[entries.indexOf(second!) - 1]!;
+      expect(`${source}|${pagelessKey({ ...first, description: `${first.description} ${row.at}${row.entry.description}` })}`, key).toBe(key);
+      expect(first.description.includes(row.at.trim()), key).toBe(false);
+      expect([second!.incipit, second!.date, second!.page, second!.description], key).toEqual([row.entry.incipit, row.entry.date, row.entry.page, row.entry.description]);
+      expect(second!.category, key).toBe(row.entry.category ?? first.category);
     }
   });
   it('applies every curated page correction: the entry carries the volume\'s page, the printed one beside it, and no other entry of the source cites the corrected page', () => {
