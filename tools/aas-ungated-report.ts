@@ -14,7 +14,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { applyActa, citeRef } from './src/acta/join.js';
 import { ACTA_PINS_PATH, indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
-  createFromActa, isAasShelf, isActaShelf, isAssShelf, PONTIFICATE_BEGAN,
+  createFromActa, isAasShelf, isActaShelf, isAssShelf, isReviewFirstFlag, PONTIFICATE_BEGAN,
   type ActaCreated, type ActaFlag, type ActaHoldRow,
 } from './src/acta/create.js';
 import { categoryForHeading } from './src/acta/categories.js';
@@ -226,8 +226,8 @@ p();
 // §4's two subsections (the owner's ruling of 2026-12-26, option (c)): a flag with any
 // candidate that is a shelf record or a held new entry of the run is §4.1; a flag whose
 // candidates are all other pinned records of the run is §4.2 (ActaFlag.pinnedOnly).
-const reviewFirst = now.flagged.filter((f) => !f.pinnedOnly);
-const audit = now.flagged.filter((f) => f.pinnedOnly);
+const reviewFirst = now.flagged.filter(isReviewFirstFlag);
+const audit = now.flagged.filter((f) => !isReviewFirstFlag(f));
 const flagByReason = count(now.flagged, (f) => f.reason);
 const reviewByReason = count(reviewFirst, (f) => f.reason);
 const auditByReason = count(audit, (f) => f.reason);
@@ -286,7 +286,9 @@ p();
 const flagTable = (fs: ActaFlag[]) => {
   p('| Reference | Id | Check | With the gate | Candidates | Note |');
   p('|---|---|---|---|---|---|');
-  for (const f of [...fs].sort((a, b) => refOrder(a.entry, b.entry) || (a.reason < b.reason ? -1 : 1))) {
+  // A total order: the reference, then the reason, the citation and the id (two flags of one entry differ by reason).
+  const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
+  for (const f of [...fs].sort((a, b) => refOrder(a.entry, b.entry) || cmp(a.reason, b.reason) || cmp(citeRef(a.entry), citeRef(b.entry)) || cmp(a.record.id, b.record.id))) {
     p(`| ${citeRef(f.entry)} | ${code(f.record.id)} | ${f.reason} | ${flaggedBefore(f) ? 'flagged' : 'new flag'} | ${cands(f.candidates)} | ${md(f.note)} |`);
   }
   p();

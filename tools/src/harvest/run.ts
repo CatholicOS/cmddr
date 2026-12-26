@@ -16,7 +16,7 @@ import { issuerLocalPart, mintId } from '../ids.js';
 import { slugify } from '../slug.js';
 import { applyActa, citeKey, citeRef } from '../acta/join.js';
 import { categoryForHeading } from '../acta/categories.js';
-import { createFromActa } from '../acta/create.js';
+import { createFromActa, isReviewFirstFlag } from '../acta/create.js';
 import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, assertOverrideSubjectsKept, checkPins, pinKey, pinSuccessor } from '../acta/pins.js';
 import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
@@ -443,8 +443,14 @@ assertOverrideSubjectsKept(overrideSubjects, pinJoins);
   const finalIds = new Map<string, string[]>();
   for (const [doc, before] of idsBeforeCollisions) finalIds.set(finalKey(before, doc), [...(finalIds.get(finalKey(before, doc)) ?? []), doc.id]);
   const finalId = (c: { id: string; date: string; title: string }) => (finalIds.get(finalKey(c.id, c)) ?? [c.id]).join(' or ');
-  for (const f of creation.flagged) {
-    console.warn(`Flagged pinned record${f.pinnedOnly ? ' (pinned records only)' : ''} ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map(finalId).join(', ')}`);
+  // One by one, the flags to review first (a pinned record against a shelf record or a held new
+  // entry); the audit of pinned records against one another as one count, for the report to list.
+  const audit = creation.flagged.filter((f) => !isReviewFirstFlag(f));
+  for (const f of creation.flagged.filter(isReviewFirstFlag)) {
+    console.warn(`Flagged pinned record ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map(finalId).join(', ')}`);
+  }
+  if (audit.length) {
+    console.warn(`Flagged pinned records against other pinned records only: ${audit.length} (listed in docs/superpowers/reports/2026-12-24-aas-ungated.md §4.2)`);
   }
 }
 {

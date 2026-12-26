@@ -243,6 +243,12 @@ export interface ActaFlag {
   pinnedOnly: boolean;
 }
 export interface ActaCreation { created: ActaCreated[]; held: ActaHoldRow[]; flagged: ActaFlag[] }
+/**
+ * The ungated report's §4.1 (the owner's ruling of 2026-12-26): a flag with any candidate that
+ * is a shelf record or a held new entry of the run, reviewed first; the rest, against other
+ * pinned records only, are §4.2's audit. Shared by the report and the harvest's warnings.
+ */
+export const isReviewFirstFlag = (f: ActaFlag): boolean => !f.pinnedOnly;
 
 /**
  * For comparison only (`legacyGate`, the ungated report its only caller): the note that opens

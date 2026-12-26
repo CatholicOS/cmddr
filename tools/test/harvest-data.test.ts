@@ -3376,8 +3376,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // Paul II record: every 1978 entry of theirs matched or is held. The volumes of
     // 1959-1977 add John XXIII's 294, Paul VI's 327 and Pius XII's 34 last acts (AAS 51-52).
     // The volumes of 1979-2002 add John Paul II's 43, the index PDFs of 2010-2014 Benedict XVI's 51 (and one
-    // more from 2012, *Ibi vacabimus*); no Francis record is created from the 2013 and 2014 indexes (his
-    // unmatched entries there are held by the guard: the decretals and titles vatican.va files without an incipit).
+    // more from 2012, *Ibi vacabimus*); from the 2013 and 2014 indexes Francis has, since #72, two letters and nine
+    // *Nuntii televisifici*, the rest of his unmatched entries there held by the guard (the decretals and titles
+    // vatican.va files without an incipit).
     // The volumes of 1926-1930 add Pius XI's 276 net (277 created, one of them the 1931 record's reprint).
     // ACTA_PAGE_CORRECTIONS (2026-09-21) adds nine of Pius XI: seven in 1927 and 1930, two in 1925 (the era tests name each).
     // Phase 2b-iii-b's fifteen fixtures of 1910-1925 and the re-extracted 1909 / 1917-I joined
@@ -3656,7 +3657,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     expect(era).toHaveLength(201);
     // Every AAS-born record of a volume cites the whole-volume PDF (1983's part I by the name the index page gives
     // it), every one of an index PDF cites null; every 1983 reference carries part I; the popes are John Paul II and
-    // Benedict XVI (Francis's 2013-2014 entries are matched or held).
+    // Benedict XVI, and Francis since #72 (two letters and nine *Nuntii televisifici* of the 2013 and 2014 indexes;
+    // his other entries there are matched or held).
     for (const d of era) {
       expect(d.acta!.volume, d.id).toBe(d.acta!.year - 1908);
       expect(d.source!.shelf, d.id).toBe(`aas/${d.acta!.year}`);
@@ -3946,13 +3948,15 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       'mag:benedictus-xvi/omnium-in-mentem-2009', 'mag:benedictus-xvi/ubicumque-et-semper-2010',
       'mag:ioannes-xxiii/maiora-in-dies-1959', 'mag:ioannes-xxiii/superno-dei-1960',
     ];
-    // Ruled a distinct act, admitted by name (owner 2026-12-26, AAS 100 (2008) 483): Benedict XVI's video message to the young people of the Quebec Eucharistic Congress, dated 21 June 2008 like *Antiqua ordinatione*.
-    const ruledDistinct = new Set(['mag:benedictus-xvi/message-2008-06-21']);
+    // Ruled a distinct act (owner 2026-12-26, AAS 100 (2008) 483): Benedict XVI's video message to the young people of the
+    // Quebec Eucharistic Congress, dated 21 June 2008 like *Antiqua ordinatione*. Admitted by its reference, the record's
+    // \`acta\`, not by its id: the id is provisional, and its ordinal can shift.
+    const ruledDistinct = (b: DocumentRecord) => b.acta?.series === 'AAS' && b.acta.volume === 100 && b.acta.year === 2008 && b.acta.page === 483;
     const byId = new Map(shelf.map((d) => [d.id, d]));
     for (const id of thirty) {
       const d = byId.get(id);
       expect(d, id).toBeDefined();
-      const twins = born.filter((b) => b.issuerId === d!.issuerId && b.date === d!.date && !ruledDistinct.has(b.id)
+      const twins = born.filter((b) => b.issuerId === d!.issuerId && b.date === d!.date && !ruledDistinct(b)
         && (b.incipit === undefined || d!.incipit === undefined || slugify(b.incipit) === slugify(d!.incipit)));
       expect(twins.map((t) => t.id), id).toEqual([]);
     }
