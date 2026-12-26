@@ -12,6 +12,7 @@ import { readOrdinal, readOccasionYear } from '../src/harvest/seriesTitle.js';
 import { easterSunday } from '../src/dates.js';
 import { slugify } from '../src/slug.js';
 import { isActaShelf, isAasShelf, isAssShelf, createFromActa, ADDRESS_CATEGORIES, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
+import { ITINERA, itineraClass } from '../src/acta/address.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import { incipitSlug, matchActa } from '../src/acta/match.js';
 import { parseActaIndex } from '../src/acta/index.js';
@@ -3226,9 +3227,13 @@ describe('the AAS reference (acta reference spec)', () => {
       expect(flat(at[0]!.raw), key).toContain(flat(row.indexLine));
     }
     // An ACTA_CREATE_AS entry is one its heading's class would not create; an ACTA_ADDRESS_INCIPITS entry is of the address rule.
-    for (const key of Object.keys(ACTA_CREATE_AS)) {
+    for (const [key, row] of Object.entries(ACTA_CREATE_AS)) {
       const e = entries.find((x) => actaCurationKey(x) === key)!;
-      expect(categoryForHeading(e.category)!.id in CREATED_CATEGORIES, key).toBe(false);
+      // A journeys line: the class rule reads its own words, and the row names the class they do not (1971:52, the Sydney cathedral homily).
+      if (categoryForHeading(e.category)!.id === ITINERA) {
+        const read = itineraClass(e);
+        expect('genre' in read ? read.genre : read.unread, key).not.toBe(row.genre);
+      } else expect(categoryForHeading(e.category)!.id in CREATED_CATEGORIES, key).toBe(false);
     }
     for (const key of Object.keys(ACTA_ADDRESS_INCIPITS)) {
       const e = entries.find((x) => actaCurationKey(x) === key && (!(key in ACTA_CURATED_ENTRIES) || x.pageSource === 'curated'))!;

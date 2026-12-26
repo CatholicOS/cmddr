@@ -861,14 +861,22 @@ p();
    * The pages a *Sollemnes canonizationes* line prints (ruling D: the homily at the homily's page): the parser
    * reads the line's last number. `homily page` where a `Homilia` page follows another (`Proclamatio 211
    * Homilia 212`), `shared page` where the two are one (`Proclamatio 290 II. Homilia 290`), `Proclamatio
-   * only` where no `Homilia` is printed, and `one page for the rite` where the line prints neither word.
+   * only` where no `Homilia` is printed, `Proclamatio; Homilia on the next line, dropped` where the index prints
+   * it on a line the parser drops (a curated entry quotes it), and `one page for the rite` where the line prints neither word.
    */
   const pagesPrinted = (e: ActaEntry): string => {
     // A homily the index gives no page of its own, curated at its page (ACTA_CURATED_ENTRIES).
     if (e.pageSource === 'curated') return 'homily page (curated entry)';
     const raw = e.raw.replace(/\s+/g, ' ');
     const at = raw.search(/Homilia/);
-    if (at < 0) return /Proclamatio/.test(raw) ? 'Proclamatio only' : 'one page for the rite';
+    if (at < 0) {
+      if (!/Proclamatio/.test(raw)) return 'one page for the rite';
+      // The index prints `Homilia N` on the next line, which the parser drops (1947:281, 1950:369, 1950:579): a
+      // curated entry quotes the rite's lines and that one.
+      const lines = e.raw.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter((l) => l !== '').join(' / ');
+      const next = Object.values(ACTA_CURATED_ENTRIES).some((c) => c.indexLine.startsWith(`${lines} / Homilia`));
+      return next ? 'Proclamatio; Homilia on the next line, dropped' : 'Proclamatio only';
+    }
     const before = [...raw.slice(0, at).matchAll(/(?:Proclamatio|formula)[^\d]*(\d+)/g)].map((m) => Number(m[1]));
     return before.length && before[before.length - 1] === e.page ? 'shared page' : 'homily page';
   };
@@ -891,10 +899,10 @@ p();
     p();
     // Whether the line itself prints the homily's page; a curated entry takes it from the volume (ACTA_CURATED_ENTRIES).
     const KINDS: readonly [string, 'line' | 'curated' | 'none'][] = [
-      ['homily page', 'line'], ['homily page (curated entry)', 'curated'], ['shared page', 'line'], ['Proclamatio only', 'none'], ['one page for the rite', 'none'],
+      ['homily page', 'line'], ['homily page (curated entry)', 'curated'], ['shared page', 'line'], ['Proclamatio; Homilia on the next line, dropped', 'none'], ['Proclamatio only', 'none'], ['one page for the rite', 'none'],
     ];
     const list = (w: 'line' | 'curated' | 'none') => KINDS.filter(([, x]) => x === w).map(([k]) => `*${k}*`).join(' and ');
-    p(`Ruling D creates the canonisation homily at the homily's page. The line prints that page for ${list('line')}; for ${list('curated')} the homily's page is given by a curated entry (ACTA_CURATED_ENTRIES), read from the volume where the line prints only the rite's, or from the index's next line, which the parser drops; for ${list('none')} the page the line prints is the proclamation's or the rite's, and the entry is the decree of canonisation, held (the owner's second rulings, spec §5.7).`);
+    p(`Ruling D creates the canonisation homily at the homily's page. The line prints that page for ${list('line')}; for ${list('curated')} the homily's page is given by a curated entry (ACTA_CURATED_ENTRIES), read from the volume where the line prints only the rite's, or from the index's next line, which the parser drops; for ${list('none')} the page the parser reads is the proclamation's or the rite's, and the entry is the decree of canonisation, held (the owner's second rulings, spec §5.7).`);
     p();
     p('| Pages printed | Entries |');
     p('|---|---:|');
@@ -1006,15 +1014,15 @@ p();
 
 p('## 10. The Lenten addresses under *Hortationes*');
 p();
-p(`The ACTA_CREATE_AS rows (curation.ts), which create Pius XII's Lenten address to the parish priests of Rome as \`discourse-address\` (owner 2026-12-26), and what the plain run does with each:`);
+p(`The ACTA_CREATE_AS rows (curation.ts), which create Pius XII's Lenten address to the parish priests of Rome as \`discourse-address\` (owner 2026-12-26), and the one journeys line whose words name the setting of the homily the store prints (the Sydney cathedral, 1970; the deferred addresses, Task 4 review), and what the plain run does with each:`);
 p();
-p('| Key | Index line (the row\'s) | Plain run | Candidates | Note |');
-p('|---|---|---|---|---|');
+p('| Key | Index line (the row\'s) | Genre | Plain run | Candidates | Note |');
+p('|---|---|---|---|---|---|');
 for (const [key, row] of Object.entries(ACTA_CREATE_AS).sort((a, b) => cmp(a[0], b[0]))) {
   const e = now.acta.entries.map(corrected).find((x) => x.series !== 'ASS' && curationKey(x) === key);
   if (e === undefined) throw new Error(`ACTA_CREATE_AS ${key} names no parsed entry`);
   const hs = nowHeldBy.get(runKey(e)) ?? [];
-  p(`| ${code(key)} | ${code(row.indexLine)} | ${outcome(e)} | ${hs.length ? hs.map((h) => cands(now, h.candidates)).join('; ') : '—'} | ${hs.length ? hs.map((h) => md(h.note)).join('; ') : '—'} |`);
+  p(`| ${code(key)} | ${code(row.indexLine)} | \`${row.genre}\` | ${outcome(e)} | ${hs.length ? hs.map((h) => cands(now, h.candidates)).join('; ') : '—'} | ${hs.length ? hs.map((h) => md(h.note)).join('; ') : '—'} |`);
 }
 p();
 {

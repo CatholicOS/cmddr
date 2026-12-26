@@ -1944,7 +1944,7 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
   // the addresses report §8.2).
   '1940:169': {
     indexLine: "1940 Maii 2 Sanctarum Mariae a S. Euphrasia Pelletier et Gem- mae Galgani, Vv 169",
-    reason: "AAS 32 (1940) 169, aas-32-1940.txt ll. 340-341 under l. 339 'VII - SOLLEMNIA CANONIZATIONUM': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1940-05-02, not the homily. The homily of the day is the *Homiliae* entry at AAS 32 (1940) 171 (owner). The rite's homily is the *Homiliae* entry at AAS 32 (1940) 171. Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
+    reason: "AAS 32 (1940) 169, aas-32-1940.txt ll. 340-341 under l. 339 'VII - SOLLEMNIA CANONIZATIONUM': the line prints one page for the rite, with neither *Proclamatio* nor *Homilia*, so it is the decree (act) of canonisation of 1940-05-02, not the homily. The homily of the day is the *Homiliae* entry at AAS 32 (1940) 171 (owner). Held for good: the formula pronounced in the rite is not a document of its own, the decretal letter (`papal-bull`) being the instrument (owner, 2026-12-26, the deferred addresses' ruling 5).",
   },
   '1947:281': {
     indexLine: "» Iulii 6 Beati Michaelis Garicoïts, Confessoris, et beatae Elisabethae Bichier des Ages, Virginis, in Vaticana Basilica peracta. Proclamatio . 281",
@@ -2366,8 +2366,9 @@ export interface IndexSplit {
  * second entry with its incipit, date and page. Applied after the pages (join.ts, applyIndexSplits),
  * so the merged entry's key is the one its sidecar row names; a row whose entry the parser no longer
  * reads, or whose description no longer carries `at` followed by the second entry's text, is a hard
- * error. Two rows (PR #79, CodeRabbit; the owner's rulings of 2026-12-26), and fifteen on ten entries
- * held as fused-entry (the deferred addresses' ruling 6).
+ * error. Two rows (PR #79, CodeRabbit; the owner's rulings of 2026-12-26), and eighteen on twelve entries
+ * the parser fused (the deferred addresses' ruling 6; two of them, 1968:636 and 1971:81, held by the
+ * journeys' class rule before the fused-entry check could see them).
  */
 export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
   // AAS 9-I (1917): the day column of the *Il 27 aprile* letter (5 May 1917) is lost and its `Il`
@@ -2529,6 +2530,28 @@ export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
     firstPage: 1042,
     entry: { incipit: null, description: "Camerini, ad academicas auctoritates, docentes alumnosque Universitatis", date: '1991-03-19', page: 1047 },
     evidence: "AAS 83 (1991), PDF pages 1042 and 1047 of AAS-83-1991-ocr.pdf (pdftotext, read 2026-12-26): p. 1042 l. 33 'Ad quosdam Italiae episcopos in visitatione Apostolorum liminum.*', note l. 49 '* Die 16 m. Martii a. 1991.'; p. 1047 l. 20 'Camerini, in Italia, ad academicas Auctoritates docentes alumnosque', note l. 64 '* Die 19 m. Martii a. 1991.'. Two acts: 16 March at 1042, 19 March at 1047.",
+  },
+  // AAS 60 (1968): two acts of 24 August 1968 in Bogotá (635, 636) run together; masked until now by the journeys' crowd hold (Task 4 review).
+  "1968|1968-08-24|SUMMI PONTIFICIS PEREGRINANTE ITER IN COLUMBIAM||Infirmis habita in paroeciali ecclesia S. Caeeiliae, Beatiss": {
+    indexLines: "1968 Aug. 24 Infirmis habita in paroeciali ecclesia S. Caeeiliae, Beatissimo / Patre Sacrum ibidem peragente 635 / Christifidelibus paroeciae S. Caeeiliae, praesertim pueris atque / puellis ad sacram Sinaxim primum accedentibus .... 636 (aas-60-1968.txt ll. 352-355)",
+    at: "635 ",
+    firstPage: 635,
+    entry: { incipit: null, description: "Christifidelibus paroeciae S. Caeeiliae, praesertim pueris atque puellis ad sacram Sinaxim primum accedentibus", date: '1968-08-24', page: 636 },
+    evidence: "AAS 60 (1968), PDF pages 635-636 of AAS-60-1968-ocr.pdf (pdftotext, read 2026-12-26): p. 635 l. 16 'Infirmis habita, in paroeciali ecclesia S. Caeciliae, Beatissimo Patre Sacrum ibidem peragente. *', note l. 32 '* Die 24 mensis augusti a. 1968.'; p. 636 l. 5 'Christifidelibus paroeciae S. Caeciliae, praesertim pueris atque puellis', note l. 36 '* Die 24 mensis augusti a. 196S.' (the OCR's 'S'). Two acts of 24 August 1968, at 635 and 636.",
+  },
+  // AAS 63 (1971): the three acts of 4 December 1970 (Hong Kong 78, Colombo 80 and 81) run together; masked until now by the journeys' crowd hold (Task 4 review). Two rows cut them in turn.
+  "1971|1970-12-04|SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM||In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacr": {
+    indexLines: "» » 4 In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacro / a Summo Pontifice peracto intererant 78 / In aëroportu urbis Colombo, insulae Ceylon Capitis, itinere / parumper intermisso 80 / Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro 81 (aas-63-1971.txt ll. 449-453)",
+    at: "78 ",
+    firstPage: 78,
+    entry: { incipit: null, description: "In aëroportu urbis Colombo, insulae Ceylon Capitis, itinere parumper intermisso 80 Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro", date: '1970-12-04', page: 80 },
+    evidence: "AAS 63 (1971), PDF pages 78-81 of AAS-63-1971-ocr.pdf (pdftotext, read 2026-12-26): p. 78 l. 47 'Die iv mensis decembris, Beatissimus Pater terram attigit in urbe Hong'; p. 80 l. 49 'In aëroportu urbis Colombo, insulae Ceylon capitis, itinere parumper intermisso, Summus Pontifex Reipublicae Moderatori ceterisque Auctoritatibus qui'; p. 81 l. 18 'Christifideles quam plurimos, qui in aëroportu intererant Sacro, Beatissimus Pater ita alloquitur:'. The volume dates the first; the index dates all three 4 December, as vatican.va dates the Colombo acts ('Cerimonia di benvenuto all'Aeroporto di Colombo, Ceylon (4 dicembre 1970)', hf_p-vi_spe_19701204_arrivo-ceylon; 'Santa Messa all'Aeroporto di Colombo, capitale di Ceylon', 4 dicembre 1970, hf_p-vi_hom_19701204_colombo; https://www.vatican.va/content/paul-vi/it/speeches/1970.index.html and …/homilies/1970.index.html, read 2026-12-26).",
+  },
+  "1971|1970-12-04|SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM||In aëroportu urbis Colombo, insulae Ceylon Capitis, itinere ": {
+    indexLines: "» » 4 In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacro / a Summo Pontifice peracto intererant 78 / In aëroportu urbis Colombo, insulae Ceylon Capitis, itinere / parumper intermisso 80 / Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro 81 (aas-63-1971.txt ll. 449-453)",
+    at: "80 ",
+    entry: { incipit: null, description: "Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro", date: '1970-12-04', page: 81 },
+    evidence: "As the row before: AAS 63 (1971), PDF pages 78-81 of AAS-63-1971-ocr.pdf (pdftotext, read 2026-12-26). The cut at 80.",
   },
 };
 
@@ -3650,7 +3673,7 @@ export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> 
 export interface CreateAsRow {
   /** The index line, quoted as extracted (whitespace run together). */
   indexLine: string;
-  genre: 'discourse-address';
+  genre: 'discourse-address' | 'homily';
   /** Why the entry is of the class, quoted. */
   evidence: string;
 }
@@ -3663,7 +3686,9 @@ export interface CreateAsRow {
  * addressIncipit) applies to these entries as to the address categories. The parser reads no
  * entry at the spec's other two (the 1945 line prints no date, the 1949 line no head): both are
  * curated entries (ACTA_CURATED_ENTRIES), the 1945 one, AAS 37 (1945) 33 (`IUSTRUCTIO PASTORALIS`),
- * dated from vatican.va, the act printing no date (owner, 2026-12-26).
+ * dated from vatican.va, the act printing no date (owner, 2026-12-26). And one *Itinera Apostolica* line
+ * whose words name the setting, not the act (the Sydney cathedral, 1970), created as the homily the
+ * store prints (the deferred addresses, Task 4 review): the row outranks the journeys' class rule.
  */
 export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
   // The owner's ruling of 2026-12-26 (PR #80): the curated entry, dated from vatican.va (ACTA_CURATED_ENTRIES '1945:33').
@@ -3687,6 +3712,20 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
     indexLine: '1949 Martii 23 182',
     genre: 'discourse-address',
     evidence: "aas-41-1949.txt l. 475 'XII - HORTATIO', l. 477, the curated entry ACTA_CURATED_ENTRIES '1949:182' (owner, 2026-12-26 (spec §5.7, second rulings)). " + LENTEN_EVIDENCE,
+  },
+  // The deferred addresses (Task 4 review, 2026-12-26): the Mass in St Mary's Cathedral, Sydney, a line the split
+  // AAS 63 (1971) 50/51/52 opens (ACTA_INDEX_SPLITS); the "Sacrum … peragente" synonym stays dropped (Task 1 review).
+  '1971:52': {
+    indexLine: 'Clero et Christifidelibus habita in ecclesia cathedrali, B. Ma\u00ad riae Virgini dicata, Beatissimo Patre Sacrum ibidem per- agente . 52',
+    genre: 'homily',
+    evidence: "aas-63-1971.txt ll. 424-426 under the journey's heading 'SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM', the third act of "
+      + "the line split by ACTA_INDEX_SPLITS (30 November 1970): its words name the addressees and the setting ('Beatissimo Patre Sacrum ibidem "
+      + "peragente'), so the journeys' class rule reads it as an address. The store (PDF page 52 of AAS-63-1971-ocr.pdf, pdftotext, read "
+      + "2026-12-26) prints ll. 44-45 'Clero et Christifidelibus habita in ecclesia cathedrali, B. Mariae Virgini / dicata, Beatissimo Patre "
+      + "Sacrum ibidem peragente.' and opens l. 46 '\" Grace to you and peace from God the Father and the Lord Jesus', the Mass's greeting: "
+      + "the text preached at the Mass. vatican.va files it among the homilies: 'Santa Messa nella Cattedrale di Santa Maria a Sydney, in "
+      + "Australia', 30 novembre 1970 (hf_p-vi_hom_19701130_australia, https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/"
+      + "hf_p-vi_hom_19701130_australia.html). A homily (controller's ruling, Task 4 review, 2026-12-26).",
   },
 };
 
