@@ -57,13 +57,13 @@ interface Run {
 }
 
 /** One run: the join, the pin transfer and the creator as run.ts runs them, then the final passes. */
-const run = (comparison: boolean): Run => {
+const run = (comparison: boolean, extra: { withoutRuleA?: boolean } = {}): Run => {
   const docs = loadAll().filter((d) => !isActaShelf(d.source?.shelf));
   const committedId = new Map(docs.map((d) => [d, d.id]));
   const pinIndex = indexPins(pins);
   const acta = applyActa(docs, { successor: pinSuccessor(pinIndex), noCreateOnly: comparison });
   applyPins(acta.result.matches, docs, pinIndex);
-  const creation = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { withoutAddresses: comparison });
+  const creation = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { withoutAddresses: comparison, ...extra });
   const merged = [...docs, ...creation.created.map((c) => c.record)];
   const idsBefore = new Map(merged.map((d) => [d, d.id]));
   const byCandidateKey = new Map(merged.map((d) => [candidateKey(d), d]));
@@ -81,6 +81,8 @@ const run = (comparison: boolean): Run => {
 
 const before = run(true);
 const now = run(false);
+/** The plain run with the possible-identity rules as before the owner's rule A (spec §5.7): what the rule releases (§1.7). */
+const noRuleA = run(false, { withoutRuleA: true });
 const committedBorn = loadAll().filter((d) => isActaShelf(d.source?.shelf));
 
 const md = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' / ');
@@ -340,6 +342,35 @@ if (otherNewlyHeld.length) {
   p();
 }
 
+{
+  // §1.7 -- what rule A releases: the plain run against the same run with the possible-identity rules as before the rule.
+  const keysOf = (r: Run) => new Set(r.creation.created.map((c) => runKey(c.entry)));
+  const withA = keysOf(now), withoutA = keysOf(noRuleA);
+  const released = now.creation.created.filter((c) => !withoutA.has(runKey(c.entry))).sort((a, b) => refOrder(a.entry, b.entry));
+  const lost = noRuleA.creation.created.filter((c) => !withA.has(runKey(c.entry))).sort((a, b) => refOrder(a.entry, b.entry));
+  const releasedOther = released.filter((c) => !isAddressEntry(c.entry));
+  const heldBy = new Map<string, ActaHoldRow[]>();
+  for (const h of noRuleA.creation.held) heldBy.set(runKey(h.entry), [...(heldBy.get(runKey(h.entry)) ?? []), h]);
+  const flagKeys = (r: Run) => new Set(r.creation.flagged.map((f) => `${runKey(f.entry)}|${f.reason}`));
+  const flagsWithA = flagKeys(now);
+  const unflagged = noRuleA.creation.flagged.filter((f) => !flagsWithA.has(`${runKey(f.entry)}|${f.reason}`));
+  p(`### 1.7 What rule A releases (${released.length})`);
+  p();
+  p(`The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; \`withoutRuleA\`, for this measure only). Entries the rule releases: ${released.length}, of which ${released.length - releasedOther.length} of ${CATS} or ACTA_CREATE_AS and **${releasedOther.length} of other categories**. Entries the run without the rule creates and the plain run does not: ${lost.length}. Flags the rule removes from pinned records: ${unflagged.length}.`);
+  p();
+  if (releasedOther.length) {
+    p('The released entries of other categories, with the holds the run without the rule made:');
+    p();
+    p('| Reference | Category | Id | Index line | Held without rule A | Candidates |');
+    p('|---|---|---|---|---|---|');
+    for (const c of releasedOther) {
+      const hs = heldBy.get(runKey(c.entry)) ?? [];
+      p(`| ${citeRef(c.entry)} | ${md(catId(c.entry))} | ${code(c.record.id)} | ${line(c.entry)} | ${[...new Set(hs.map((h) => h.reason))].join(', ') || '—'} | ${hs.map((h) => cands(noRuleA, h.candidates)).join('; ') || '—'} |`);
+    }
+    p();
+  }
+}
+
 p('## 2. Held, by reason');
 p();
 p(`The plain run's ${addressHeld.length} holds of ${CATS} and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.`);
@@ -503,6 +534,33 @@ p();
   p();
 }
 
+{
+  // §5.2 -- the cross-volume case rule A lets through: one pope, one date, one category, created in more than one volume or part.
+  const vol = (e: ActaEntry) => `${e.series} ${e.volume}${e.part ? `-${e.part}` : ''}`;
+  const groups = new Map<string, ActaCreated[]>();
+  for (const c of now.creation.created.filter((x) => isAddressEntry(x.entry))) {
+    const k = `${c.record.issuerId}|${c.record.date}|${catId(c.entry)}`;
+    groups.set(k, [...(groups.get(k) ?? []), c]);
+  }
+  const across = [...groups.values()].filter((g) => new Set(g.map((c) => vol(c.entry))).size > 1)
+    .map((g) => [...g].sort((a, b) => refOrder(a.entry, b.entry)))
+    .sort((a, b) => refOrder(a[0]!.entry, b[0]!.entry));
+  p(`### 5.2 One pope, date and category created in more than one volume or part (${across.length} groups, ${across.reduce((n, g) => n + g.length, 0)} records)`);
+  p();
+  p('Rule A holds no two address entries of one date against each other where they begin on different pages, and pages of different volumes are different pages: an act a later volume prints again under the same date and heading is created twice unless an ACTA_REPRINTS row names it. Every such group of the plain run, each member with its index line:');
+  p();
+  if (across.length) {
+    p('| Pope | Date | Category | Reference | Id | Index line |');
+    p('|---|---|---|---|---|---|');
+    for (const g of across) {
+      for (const [i, c] of g.entries()) {
+        p(`| ${i === 0 ? code(c.record.issuerId) : ''} | ${i === 0 ? c.record.date : ''} | ${i === 0 ? md(catId(c.entry)) : ''} | ${citeRef(c.entry)} | ${code(c.record.id)} | ${line(c.entry)} |`);
+      }
+    }
+  } else p('None.');
+  p();
+}
+
 p('## 6. Candidate joins (ruling 5)');
 p();
 {
@@ -586,19 +644,67 @@ p();
     p(`| **${md(h)}** | **all** | | ${es.length} | ${es.filter((e) => counterpart(e) === 'page').length} | ${es.filter((e) => counterpart(e) === 'date').length} | ${es.filter((e) => counterpart(e) === 'none').length} |`);
   }
   p();
+  /**
+   * The pages a *Sollemnes canonizationes* line prints (ruling D: the homily at the homily's page): the parser
+   * reads the line's last number. `homily page` where a `Homilia` page follows another (`Proclamatio 211
+   * Homilia 212`), `shared page` where the two are one (`Proclamatio 290 II. Homilia 290`), `Proclamatio
+   * only` where no `Homilia` is printed, and `one page for the rite` where the line prints neither word.
+   */
+  const pagesPrinted = (e: ActaEntry): string => {
+    const raw = e.raw.replace(/\s+/g, ' ');
+    const at = raw.search(/Homilia/);
+    if (at < 0) return /Proclamatio/.test(raw) ? 'Proclamatio only' : 'one page for the rite';
+    const before = [...raw.slice(0, at).matchAll(/(?:Proclamatio|formula)[^\d]*(\d+)/g)].map((m) => Number(m[1]));
+    return before.length && before[before.length - 1] === e.page ? 'shared page' : 'homily page';
+  };
+  const canon = now.acta.entries.filter((x) => catId(x) === 'Sollemnes canonizationes').map(corrected).sort(refOrder);
   p('### 8.1 Every entry of *Concilium Vaticanum II (ritus)* and *Sollemnes canonizationes*');
   p();
-  p('| Heading | Reference | Date | Pope | Index line | Counterpart | Plain run |');
-  p('|---|---|---|---|---|---|---|');
+  p('*Pages printed*, for a canonisation line (§8.2): the page the parser reads is the line\'s last number.');
+  p();
+  p('| Heading | Reference | Date | Pope | Index line | Pages printed | Counterpart | Plain run |');
+  p('|---|---|---|---|---|---|---|---|');
   for (const h of SIBLINGS.slice(0, 2)) {
     for (const e of now.acta.entries.filter((x) => catId(x) === h).map(corrected).sort(refOrder)) {
-      p(`| ${md(h)} | ${citeRef(e)} | ${e.date} | ${md(e.pope)} | ${line(e)} | ${counterpart(e)} | ${outcome(e)} |`);
+      p(`| ${md(h)} | ${citeRef(e)} | ${e.date} | ${md(e.pope)} | ${line(e)} | ${h === 'Sollemnes canonizationes' ? pagesPrinted(e) : '—'} | ${counterpart(e)} | ${outcome(e)} |`);
     }
   }
   p();
+  {
+    const split = count(canon, pagesPrinted);
+    p(`### 8.2 The pages a canonisation line prints (${canon.length} entries)`);
+    p();
+    p('Ruling D creates the canonisation homily at the homily\'s page. Only the first two kinds below print that page; for the others the page the record cites is the proclamation\'s or the rite\'s, read from the line, not from the volume.');
+    p();
+    p('| Pages printed | Entries |');
+    p('|---|---:|');
+    for (const k of ['homily page', 'shared page', 'Proclamatio only', 'one page for the rite']) p(`| ${k} | ${split.get(k) ?? 0} |`);
+    p(`| **Total** | ${canon.length} |`);
+    p();
+    // Every canonisation entry beside a same-date entry of the core categories: one act indexed twice, or two acts.
+    const core = now.acta.entries.filter((x) => CORE.includes(catId(x))).map(corrected);
+    const pairs = canon.flatMap((e) => core.filter((o) => o.pope === e.pope && o.date === e.date).sort(refOrder).map((o) => [e, o] as const));
+    const state = (e: ActaEntry, o: ActaEntry) => {
+      const n = [e, o].filter((x) => nowCreatedBy.has(runKey(x))).length;
+      return n === 2 ? 'created both' : n === 1 ? 'one held' : 'both held';
+    };
+    const states = count(pairs, ([e, o]) => state(e, o));
+    p(`### 8.3 Canonisation entries beside a same-date entry of ${CORE.map((c) => `*${c}*`).join(', ')} (${pairs.length} pairs)`);
+    p();
+    p(`The same homily indexed under two headings, or two acts of the day: only the texts can say, and rule A creates both where they begin on different pages. By outcome: ${['created both', 'one held', 'both held'].map((k) => `${k} ${states.get(k) ?? 0}`).join(', ')}.`);
+    p();
+    if (pairs.length) {
+      p('| Date | Canonisation entry | Index line | Plain run | Other entry | Category | Index line | Plain run | Pair |');
+      p('|---|---|---|---|---|---|---|---|---|');
+      for (const [e, o] of pairs) {
+        p(`| ${e.date} | ${citeRef(e)} | ${line(e)} | ${outcome(e)} | ${citeRef(o)} | ${md(catId(o))} | ${line(o)} | ${outcome(o)} | ${state(e, o)} |`);
+      }
+      p();
+    }
+  }
   const lone = itinera.filter((e) => e.year >= 1979 && e.year <= 1996 && counterpart(e) === 'none').sort(refOrder);
   const byYear = count(lone, (e) => String(e.year));
-  p(`### 8.2 *Itinera Apostolica* entries of 1979–1996 with no counterpart (${lone.length})`);
+  p(`### 8.4 *Itinera Apostolica* entries of 1979–1996 with no counterpart (${lone.length})`);
   p();
   p(`No entry of ${CORE.map((c) => `*${c}*`).join(', ')} shares the pope and the date: the acts the index lists only under the journeys. By year: ${[...byYear.keys()].sort().map((y) => `${y} ${byYear.get(y)}`).join(', ') || 'none'}.`);
   p();

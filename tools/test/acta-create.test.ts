@@ -1311,6 +1311,12 @@ describe('createFromActa: the owner\'s rulings A and D on the address measuremen
     expect(r.created.map((c) => c.record.genre).sort()).toEqual(['discourse-address', 'letter']);
   });
 
+  it('still holds two address entries on one page, with no ACTA_SHARED_PAGES row, as page-shared (ruling F)', () => {
+    const r = create([pius({}), pius({ category: 'HOMILIAE', date: '1948-01-09', description: 'In festo', raw: '1948 Ian. 9 In festo 25' })]);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => [h.entry.page, h.reason])).toEqual([[25, 'page-shared'], [25, 'page-shared']]);
+  });
+
   // Rule D: the sibling headings come in as create-only categories.
   it('creates a Concilium Vaticanum II (ritus) entry as discourse-address', () => {
     const rite = entry({

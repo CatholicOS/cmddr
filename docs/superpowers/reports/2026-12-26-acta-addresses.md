@@ -141,6 +141,10 @@ Ruling 1 gives an AAS entry of the five address categories a provisional id; a m
 | ASS 40 (1907) 669 | `mag:pius-x/lamento-ne-1907` | Allocutiones | `ALLOCUTIO / Quam Pius PP. X die 28 Octobris 1907 habuit ad Comita­ / tum centralem directivum Societatis nationalis patrum- / familias nuper Romae constitutae pro moralitatis tuitione.` |
 | ASS 41 (1908) 130 | `mag:pius-x/ringraziamo-vivamente-1908` | Allocutiones | `ALLOCUTIO / Quam die 13 Februarii 1908 Pius X habuit ad Orientales.` |
 
+### 1.7 What rule A releases (1993)
+
+The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 1993, of which 1993 of the five address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 467.
+
 ## 2. Held, by reason
 
 The plain run's 341 holds of the five address categories and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.
@@ -780,6 +784,23 @@ An existing record is a shelf record or one both runs create; it is pushed where
 
 None.
 
+### 5.2 One pope, date and category created in more than one volume or part (5 groups, 10 records)
+
+Rule A holds no two address entries of one date against each other where they begin on different pages, and pages of different volumes are different pages: an act a later volume prints again under the same date and heading is created twice unless an ACTA_REPRINTS row names it. Every such group of the plain run, each member with its index line:
+
+| Pope | Date | Category | Reference | Id | Index line |
+|---|---|---|---|---|---|
+| `rp:paulus-vi` | 1965-12-04 | Allocutiones | AAS 57 (1965) 997 | `mag:paulus-vi/discourse-address-1965-12-04-1` | `» Dec. 4 Ad Excellentissimum Virum Filibertum Tsiranana, Reipublicae Ma­ dagascariae Praesidem 997` |
+|  |  |  | AAS 58 (1966) 60 | `mag:paulus-vi/discourse-address-1965-12-04-2` | `1965 Dec. 4 In Patriarchali Basilica Ostiensi habita ad Revmos Observatores Delegatos Oecumenicae Synodi, missos ab Ecclesiis ab Aposto­ lica Sede seiunctis, qui ad beati Pauli Apostoli sepulcrum con­ venerunt, ut preces ad Deum cum Concili…` |
+| `rp:paulus-vi` | 1976-12-20 | Allocutiones | AAS 68 (1976) 124 | `mag:paulus-vi/discourse-address-1976-12-20-1` | `» 20 Ad Exc.mum Virum Vitum Mooki Molapo, Nationis vulgo « Le­ sotho» cum auctoritate Legatum, Summo Pontifici litteras commissi muneris testes tradentem 124` |
+|  |  |  | AAS 69 (1977) 37 | `mag:paulus-vi/discourse-address-1976-12-20-2` | `» » 20 Ad Patres Cardinales Romanaeque Curiae Praelatos, felicia ac fausta S. P. ominatos, instante sollemnitate Nativitatis D.N.I.Ch 37` |
+| `rp:paulus-vi` | 1977-11-17 | Allocutiones | AAS 69 (1977) 725 | `mag:paulus-vi/discourse-address-1977-11-17-1` | `» » 17 Ad Milos Minie, alterum a Praeside Reipublicae Iugoslavicae 725` |
+|  |  |  | AAS 70 (1978) 28 | `mag:paulus-vi/discourse-address-1977-11-17-2` | `» » 17 Ad Nederlandiae sacros Praesules, eorum visitationis «Ad limi­ na » oblata occasione 28` |
+| `rp:ioannes-paulus-ii` | 1986-06-19 | Allocutiones | AAS 78 (1986) 1313 | `mag:ioannes-paulus-ii/discourse-address-1986-06-19-1` | `» » 19 Ad quosdam sodales Tertii Ordinis Saecularis S. Francisci . . 1313` |
+|  |  |  | AAS 79 (1987) 18 | `mag:ioannes-paulus-ii/discourse-address-1986-06-19-2` | `1986 Iun. 19 Iis qui conventui Romae habito, anno LX expleto a fundatione ephemeridis vulgo' « Znak » cognominatae interfuerunt . 18` |
+| `rp:franciscus-i` | 2015-12-03 | Allocutiones | AAS 107 (2015) 1325 | `mag:franciscus-i/discourse-address-2015-12-03-1` | `» Dec. 3 Ad participes sessionis plenariae Congregationis pro Gentium Evangelizatione . . . . . . . . . . . . . . . 1325` |
+|  |  |  | AAS 108 (2016) 25 | `mag:franciscus-i/discourse-address-2015-12-03-2` | `2015 Dec. 3 Ad participes Plenariae Sessionis Congregationis pro Gen - tium Evangelizatione. . . . . . . . . . . . . . . 25` |
+
 ## 6. Candidate joins (ruling 5)
 
 Each hold of the five address categories or ACTA_CREATE_AS whose candidate is a shelf record of the genre `homily` or `discourse-address`, or a member of the `world-day-for-consecrated-life` series: 14 rows on 14 entries. The evidence an ACTA_MATCH_OVERRIDES row would quote: the override key, the index line, and the candidate's date, genre, shelf and title. A row already in ACTA_MATCH_OVERRIDES is marked.
@@ -983,46 +1004,72 @@ Created by the owner's ruling D (spec §5.7), and counted among the five address
 
 ### 8.1 Every entry of *Concilium Vaticanum II (ritus)* and *Sollemnes canonizationes*
 
-| Heading | Reference | Date | Pope | Index line | Counterpart | Plain run |
-|---|---|---|---|---|---|---|
-| Concilium Vaticanum II (ritus) | AAS 54 (1962) 786 | 1962-10-11 | Ioannes XXIII | `1962 Oct. 11 Summi Pontificis Allocutio • 786` | none | held: ocr-damaged |
-| Concilium Vaticanum II (ritus) | AAS 58 (1966) 5 | 1965-12-08 | Paulus VI | `1965 Dec. 8 Summi Pontificis Allocutio post lectum Evangelium in Missa . 5` | none | created `mag:paulus-vi/discourse-address-1965-12-08-1` |
-| Concilium Vaticanum II (ritus) | AAS 58 (1966) 8 | 1965-12-08 | Paulus VI | `» » » Summi Pontificis verba, Eucharistico Sacrificio peracto ... 8` | none | created `mag:paulus-vi/discourse-address-1965-12-08-2` |
-| Sollemnes canonizationes | AAS 32 (1940) 169 | 1940-05-02 | Pius XII | `1940 Maii 2 Sanctarum Mariae a S. Euphrasia Pelletier et Gem- mae Galgani, Vv 169` | date | created `mag:pius-xii/homily-1940-05-02-1` |
-| Sollemnes canonizationes | AAS 39 (1947) 210 | 1947-05-15 | Pius XII | `1947 Maii 15 Beati Nicolai de Flüe, Confessoris, in Basilica Vaticana peracta. Proclamatio 209 Homilia 210` | none | created `mag:pius-xii/homily-1947-05-15` |
-| Sollemnes canonizationes | AAS 39 (1947) 250 | 1947-06-22 | Pius XII | `» Iunii 22 Beatorum Ioannis de Britto, Martyris, Bernardini Realino et Iosephi Cafasso, Confessorum, in Vaticana Basilica peracta. Proclamatio. 249 Homilia 250` | none | created `mag:pius-xii/homily-1947-06-22` |
-| Sollemnes canonizationes | AAS 39 (1947) 281 | 1947-07-06 | Pius XII | `» Iulii 6 Beati Michaelis Garicoïts, Confessoris, et beatae Elisabethae Bichier des Ages, Virginis, in Vaticana Basilica peracta. Proclamatio . 281` | none | created `mag:pius-xii/homily-1947-07-06` |
-| Sollemnes canonizationes | AAS 39 (1947) 330 | 1947-07-20 | Pius XII | `» » 20 B. Ludovici M. Grignion de Montfort, Confessoris, in Basilica Vati­ cana peracta. Proclamatio 329 Homilia 330` | none | created `mag:pius-xii/homily-1947-07-20` |
-| Sollemnes canonizationes | AAS 39 (1947) 378 | 1947-07-27 | Pius XII | `» » 27' B. Catharinae Labouré, Virginis, in Basilica Vaticana peracta. Proclamatio . . . ... , 377 Homilia .378` | none | created `mag:pius-xii/homily-1947-07-27` |
-| Sollemnes canonizationes | AAS 41 (1949) 212 | 1949-05-15 | Pius XII | `Maii 15 B. Ioannae de Lestonnac, Viduae, Proclamatio 211 Homilia 212` | none | created `mag:pius-xii/homily-1949-05-15` |
-| Sollemnes canonizationes | AAS 41 (1949) 306 | 1949-06-12 | Pius XII | `Iunii .12 B. Mariae Iosephae Rossello, Virginis. Proclamatio 305 Homilia .... 306` | none | created `mag:pius-xii/homily-1949-06-12` |
-| Sollemnes canonizationes | AAS 42 (1950) 322 | 1950-04-23 | Pius XII | `1950 Apr. 23 Beatae Mariae Gulielmae Aemiliae de Rodat, Proclamatio . '¿21 Homilia 322` | none | created `mag:pius-xii/homily-1950-04-23` |
-| Sollemnes canonizationes | AAS 42 (1950) 369 | 1950-05-07 | Pius XII | `» Maii 7 Beati Antonii Mariae Claret, Archiepiscopi, Proclamatio . . 369` | none | created `mag:pius-xii/homily-1950-05-07` |
-| Sollemnes canonizationes | AAS 42 (1950) 418 | 1950-05-18 | Pius XII | `» » 18 Beatarum Virginum Bartholomaeae Mariae Capitanio et Catharinae Vincentiae Gerosa, Proclamatio 417 Homilia 418` | none | created `mag:pius-xii/homily-1950-05-18` |
-| Sollemnes canonizationes | AAS 42 (1950) 466 | 1950-05-28 | Pius XII | `» » 28 Beatae Ioannae Valesiae, Galliae Reginae, Proclamatio 465 Homilia 466` | none | created `mag:pius-xii/homily-1950-05-28` |
-| Sollemnes canonizationes | AAS 42 (1950) 518 | 1950-06-11 | Pius XII | `» Iun. 11 Beati Vincentii Mariae Strambi, Episcopi, Proclamatio 517 Homilia . . . . . . . . . 518` | none | created `mag:pius-xii/homily-1950-06-11` |
-| Sollemnes canonizationes | AAS 42 (1950) 579 | 1950-06-24 | Pius XII | `» » 24 Beatae Mariae Goretti, V. M., Proclamatio .... 579` | date | created `mag:pius-xii/homily-1950-06-24` |
-| Sollemnes canonizationes | AAS 42 (1950) 610 | 1950-07-09 | Pius XII | `» Iul. 9 Beatae Mariae Annae a Iesu De Paredes, Virginis, Proclamatio 609 Homilia 610` | none | created `mag:pius-xii/homily-1950-07-09` |
-| Sollemnes canonizationes | AAS 43 (1951) 530 | 1951-06-24 | Pius XII | `1951 Iunii 24 Bb. Aemiliae de Vialar et Mariae Mazzarello, virginum. Proclamatio 529 Homilia 530` | none | created `mag:pius-xii/homily-1951-06-24` |
-| Sollemnes canonizationes | AAS 43 (1951) 754 | 1951-10-21 | Pius XII | `» Oct 21 Bb. Antonii M. Oianelli, Francisci Xaverii M. Bianchi et Ignatii a Laconi. Proclamatio 753 Homilia 754` | none | created `mag:pius-xii/homily-1951-10-21` |
-| Sollemnes canonizationes | AAS 46 (1954) 306 | 1954-05-29 | Pius XII | `1954 Maii 29 Beati Pii Papae X, in platea S. Petri ad valvas Basilicae Va­ ticanae peracta 306` | date | created `mag:pius-xii/homily-1954-05-29` |
-| Sollemnes canonizationes | AAS 46 (1954) 357 | 1954-06-12 | Pius XII | `» Iunii 12 Beatorum Petri Aloisii Chanel, Martyris, Gasparis Del Bufalo, Iosephi Pignatelli, Dominici Savio, Confessorum, et Beatae Mariae Crucifixae Di Rosa, Virginis, in platea S. Petri ad valvas Basilicae Vaticanae peracta 357` | date | created `mag:pius-xii/homily-1954-06-12` |
-| Sollemnes canonizationes | AAS 51 (1959) 290 | 1959-04-12 | Ioannes XXIII | `1959 April. 12 BEATI CAROLI A SETIA ET BEATAE IOACHIMAE DE VEDRUNA VID. DE MAS I. Proclamatio 290 II. Homilia 290` | none | created `mag:ioannes-xxiii/homily-1959-04-12` |
-| Sollemnes canonizationes | AAS 52 (1960) 497 | 1960-06-12 | Ioannes XXIII | `1960 Iun. 12 Beati Ioannis de Ribera, Confessoris, in Basilica Vaticana, in festo SSmae Trinitatis, peracta . . 497` | date | created `mag:ioannes-xxiii/homily-1960-06-12` |
-| Sollemnes canonizationes | AAS 53 (1961) 289 | 1961-05-11 | Ioannes XXIII | `1961 Maii 11 Beatae Mariae Bertillae Boscardin, Virginis, ex Instituto Soro­ rum Magistrarum a S. Dorothea Filiarum Sacrorum Cor­ dium, in Basilica Vaticana, in festo Ascensionis D. N. I. Ch., peracta 289` | none | created `mag:ioannes-xxiii/homily-1961-05-11` |
-| Sollemnes canonizationes | AAS 54 (1962) 306 | 1962-05-06 | Ioannes XXIII | `1962 Maii 6 Beati Martini de Porres, Confessoris, laici professi ex Ordine Prae­ dicatorum 305 Canonizationis formula 306 Homilia 306` | none | created `mag:ioannes-xxiii/homily-1962-05-06` |
-| Sollemnes canonizationes | AAS 55 (1963) 7 | 1962-12-09 | Ioannes XXIII | `1962 Dec. 9 Beatorum : Petri Iuliani Eymard, Confessoris, conditoris Congrega­tionis Presbyterorum et Societatis Ancillarum a Sanctissimo Sacramento; Antonii Mariae Pucci, Confessoris, sacerdotis ex Ordine Servorum Beatae Mariae Virginis; F…` | none | created `mag:ioannes-xxiii/homily-1962-12-09` |
-| Sollemnes canonizationes | AAS 55 (1963) 67 | 1963-01-20 | Ioannes XXIII | `1963 Ian. 20 Beati "Vincentii Pallotti, Confessoris, conditoris Societatis Aposto­ latus Catholici 65 Canonizationis formula 66 Summi Pontificis Homilia 67` | none | created `mag:ioannes-xxiii/homily-1963-01-20` |
-| Sollemnes canonizationes | AAS 56 (1964) 901 | 1964-10-18 | Paulus VI | `1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium, die xvin mensis Octobris a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati­ cana peracta ...... .... 901` | none | created `mag:paulus-vi/homily-1964-10-18` |
-| Sollemnes canonizationes | AAS 59 (1967) 1017 | 1967-10-29 | Paulus VI | `1967 Oct. 29 Beati Benildi, ex Instituto Fratrum Scholarum Christianarum, in Patriarchali Basilica Vaticana, in festo Domini nostri Iesu Christi Regis, peracta 1017` | none | created `mag:paulus-vi/homily-1967-10-29` |
-| Sollemnes canonizationes | AAS 62 (1970) 81 | 1970-01-25 | Paulus VI | `1970 Ian. 25 Beatae Mariae a Solitudine Torres Acosta, virginis, funda­ tricis Instituti Servarum Infirmis Ministrantium, die XXV mensis ianuarii a. MCMLXX, dominica tertia per annum, in Basilica Vaticana peracta 81` | none | created `mag:paulus-vi/homily-1970-01-25` |
-| Sollemnes canonizationes | AAS 62 (1970) 385 | 1970-05-03 | Paulus VI | `» Maii 3 Beati Leonardi Murialdi, Confessoris, conditoris Piae So­ cietatis Taurinensis a S. Ioseph, die III mensis maii a. MCMLXX, dominica sexta Paschae, in Basilica Vaticana peracta 385` | none | created `mag:paulus-vi/homily-1970-05-03` |
-| Sollemnes canonizationes | AAS 62 (1970) 394 | 1970-05-10 | Paulus VI | `» » 10 Beatae Mariae Victoriae Teresiae Couderc, virginis, funda­ tricis Societatis Dominae Nostrae a Recessu Cenaculi, die x mensis maii a. MCMLXX, dominica septima Paschae, in Basilica Vaticana peracta 394` | none | created `mag:paulus-vi/homily-1970-05-10` |
-| Sollemnes canonizationes | AAS 62 (1970) 481 | 1970-05-31 | Paulus VI | `» » 31 Beati Ioannis de Avila, Presbyteris Confessoris, die xxxi mensis maii a. MCMLXX, dominica secunda post Pente­ costem in Basilica Vaticana peracta 481` | none | created `mag:paulus-vi/homily-1970-05-31` |
-| Sollemnes canonizationes | AAS 62 (1970) 488 | 1970-06-21 | Paulus VI | `» Iun. 21 Beati Nicolai Tavelié et sociorum martyrum ex ordine Fra­ trum Minorum, die xxi mensis iunii a. MCMLXX, domi­ nica quinta post Pentecosten, in Basilica Vaticana pe­ racta 488` | none | created `mag:paulus-vi/homily-1970-06-21` |
-| Sollemnes canonizationes | AAS 62 (1970) 745 | 1970-10-25 | Paulus VI | `» Oct. 25 Beatorum Quadraginta Martyrum Angliae et Cambriae, die XXV mensis octobris a. MCMLXX, in Basilica Vaticana peracta 745` | none | created `mag:paulus-vi/homily-1970-10-25` |
+*Pages printed*, for a canonisation line (§8.2): the page the parser reads is the line's last number.
 
-### 8.2 *Itinera Apostolica* entries of 1979–1996 with no counterpart (390)
+| Heading | Reference | Date | Pope | Index line | Pages printed | Counterpart | Plain run |
+|---|---|---|---|---|---|---|---|
+| Concilium Vaticanum II (ritus) | AAS 54 (1962) 786 | 1962-10-11 | Ioannes XXIII | `1962 Oct. 11 Summi Pontificis Allocutio • 786` | — | none | held: ocr-damaged |
+| Concilium Vaticanum II (ritus) | AAS 58 (1966) 5 | 1965-12-08 | Paulus VI | `1965 Dec. 8 Summi Pontificis Allocutio post lectum Evangelium in Missa . 5` | — | none | created `mag:paulus-vi/discourse-address-1965-12-08-1` |
+| Concilium Vaticanum II (ritus) | AAS 58 (1966) 8 | 1965-12-08 | Paulus VI | `» » » Summi Pontificis verba, Eucharistico Sacrificio peracto ... 8` | — | none | created `mag:paulus-vi/discourse-address-1965-12-08-2` |
+| Sollemnes canonizationes | AAS 32 (1940) 169 | 1940-05-02 | Pius XII | `1940 Maii 2 Sanctarum Mariae a S. Euphrasia Pelletier et Gem- mae Galgani, Vv 169` | one page for the rite | date | created `mag:pius-xii/homily-1940-05-02-1` |
+| Sollemnes canonizationes | AAS 39 (1947) 210 | 1947-05-15 | Pius XII | `1947 Maii 15 Beati Nicolai de Flüe, Confessoris, in Basilica Vaticana peracta. Proclamatio 209 Homilia 210` | homily page | none | created `mag:pius-xii/homily-1947-05-15` |
+| Sollemnes canonizationes | AAS 39 (1947) 250 | 1947-06-22 | Pius XII | `» Iunii 22 Beatorum Ioannis de Britto, Martyris, Bernardini Realino et Iosephi Cafasso, Confessorum, in Vaticana Basilica peracta. Proclamatio. 249 Homilia 250` | homily page | none | created `mag:pius-xii/homily-1947-06-22` |
+| Sollemnes canonizationes | AAS 39 (1947) 281 | 1947-07-06 | Pius XII | `» Iulii 6 Beati Michaelis Garicoïts, Confessoris, et beatae Elisabethae Bichier des Ages, Virginis, in Vaticana Basilica peracta. Proclamatio . 281` | Proclamatio only | none | created `mag:pius-xii/homily-1947-07-06` |
+| Sollemnes canonizationes | AAS 39 (1947) 330 | 1947-07-20 | Pius XII | `» » 20 B. Ludovici M. Grignion de Montfort, Confessoris, in Basilica Vati­ cana peracta. Proclamatio 329 Homilia 330` | homily page | none | created `mag:pius-xii/homily-1947-07-20` |
+| Sollemnes canonizationes | AAS 39 (1947) 378 | 1947-07-27 | Pius XII | `» » 27' B. Catharinae Labouré, Virginis, in Basilica Vaticana peracta. Proclamatio . . . ... , 377 Homilia .378` | homily page | none | created `mag:pius-xii/homily-1947-07-27` |
+| Sollemnes canonizationes | AAS 41 (1949) 212 | 1949-05-15 | Pius XII | `Maii 15 B. Ioannae de Lestonnac, Viduae, Proclamatio 211 Homilia 212` | homily page | none | created `mag:pius-xii/homily-1949-05-15` |
+| Sollemnes canonizationes | AAS 41 (1949) 306 | 1949-06-12 | Pius XII | `Iunii .12 B. Mariae Iosephae Rossello, Virginis. Proclamatio 305 Homilia .... 306` | homily page | none | created `mag:pius-xii/homily-1949-06-12` |
+| Sollemnes canonizationes | AAS 42 (1950) 322 | 1950-04-23 | Pius XII | `1950 Apr. 23 Beatae Mariae Gulielmae Aemiliae de Rodat, Proclamatio . '¿21 Homilia 322` | homily page | none | created `mag:pius-xii/homily-1950-04-23` |
+| Sollemnes canonizationes | AAS 42 (1950) 369 | 1950-05-07 | Pius XII | `» Maii 7 Beati Antonii Mariae Claret, Archiepiscopi, Proclamatio . . 369` | Proclamatio only | none | created `mag:pius-xii/homily-1950-05-07` |
+| Sollemnes canonizationes | AAS 42 (1950) 418 | 1950-05-18 | Pius XII | `» » 18 Beatarum Virginum Bartholomaeae Mariae Capitanio et Catharinae Vincentiae Gerosa, Proclamatio 417 Homilia 418` | homily page | none | created `mag:pius-xii/homily-1950-05-18` |
+| Sollemnes canonizationes | AAS 42 (1950) 466 | 1950-05-28 | Pius XII | `» » 28 Beatae Ioannae Valesiae, Galliae Reginae, Proclamatio 465 Homilia 466` | homily page | none | created `mag:pius-xii/homily-1950-05-28` |
+| Sollemnes canonizationes | AAS 42 (1950) 518 | 1950-06-11 | Pius XII | `» Iun. 11 Beati Vincentii Mariae Strambi, Episcopi, Proclamatio 517 Homilia . . . . . . . . . 518` | homily page | none | created `mag:pius-xii/homily-1950-06-11` |
+| Sollemnes canonizationes | AAS 42 (1950) 579 | 1950-06-24 | Pius XII | `» » 24 Beatae Mariae Goretti, V. M., Proclamatio .... 579` | Proclamatio only | date | created `mag:pius-xii/homily-1950-06-24` |
+| Sollemnes canonizationes | AAS 42 (1950) 610 | 1950-07-09 | Pius XII | `» Iul. 9 Beatae Mariae Annae a Iesu De Paredes, Virginis, Proclamatio 609 Homilia 610` | homily page | none | created `mag:pius-xii/homily-1950-07-09` |
+| Sollemnes canonizationes | AAS 43 (1951) 530 | 1951-06-24 | Pius XII | `1951 Iunii 24 Bb. Aemiliae de Vialar et Mariae Mazzarello, virginum. Proclamatio 529 Homilia 530` | homily page | none | created `mag:pius-xii/homily-1951-06-24` |
+| Sollemnes canonizationes | AAS 43 (1951) 754 | 1951-10-21 | Pius XII | `» Oct 21 Bb. Antonii M. Oianelli, Francisci Xaverii M. Bianchi et Ignatii a Laconi. Proclamatio 753 Homilia 754` | homily page | none | created `mag:pius-xii/homily-1951-10-21` |
+| Sollemnes canonizationes | AAS 46 (1954) 306 | 1954-05-29 | Pius XII | `1954 Maii 29 Beati Pii Papae X, in platea S. Petri ad valvas Basilicae Va­ ticanae peracta 306` | one page for the rite | date | created `mag:pius-xii/homily-1954-05-29` |
+| Sollemnes canonizationes | AAS 46 (1954) 357 | 1954-06-12 | Pius XII | `» Iunii 12 Beatorum Petri Aloisii Chanel, Martyris, Gasparis Del Bufalo, Iosephi Pignatelli, Dominici Savio, Confessorum, et Beatae Mariae Crucifixae Di Rosa, Virginis, in platea S. Petri ad valvas Basilicae Vaticanae peracta 357` | one page for the rite | date | created `mag:pius-xii/homily-1954-06-12` |
+| Sollemnes canonizationes | AAS 51 (1959) 290 | 1959-04-12 | Ioannes XXIII | `1959 April. 12 BEATI CAROLI A SETIA ET BEATAE IOACHIMAE DE VEDRUNA VID. DE MAS I. Proclamatio 290 II. Homilia 290` | shared page | none | created `mag:ioannes-xxiii/homily-1959-04-12` |
+| Sollemnes canonizationes | AAS 52 (1960) 497 | 1960-06-12 | Ioannes XXIII | `1960 Iun. 12 Beati Ioannis de Ribera, Confessoris, in Basilica Vaticana, in festo SSmae Trinitatis, peracta . . 497` | one page for the rite | date | created `mag:ioannes-xxiii/homily-1960-06-12` |
+| Sollemnes canonizationes | AAS 53 (1961) 289 | 1961-05-11 | Ioannes XXIII | `1961 Maii 11 Beatae Mariae Bertillae Boscardin, Virginis, ex Instituto Soro­ rum Magistrarum a S. Dorothea Filiarum Sacrorum Cor­ dium, in Basilica Vaticana, in festo Ascensionis D. N. I. Ch., peracta 289` | one page for the rite | none | created `mag:ioannes-xxiii/homily-1961-05-11` |
+| Sollemnes canonizationes | AAS 54 (1962) 306 | 1962-05-06 | Ioannes XXIII | `1962 Maii 6 Beati Martini de Porres, Confessoris, laici professi ex Ordine Prae­ dicatorum 305 Canonizationis formula 306 Homilia 306` | shared page | none | created `mag:ioannes-xxiii/homily-1962-05-06` |
+| Sollemnes canonizationes | AAS 55 (1963) 7 | 1962-12-09 | Ioannes XXIII | `1962 Dec. 9 Beatorum : Petri Iuliani Eymard, Confessoris, conditoris Congrega­tionis Presbyterorum et Societatis Ancillarum a Sanctissimo Sacramento; Antonii Mariae Pucci, Confessoris, sacerdotis ex Ordine Servorum Beatae Mariae Virginis; F…` | homily page | none | created `mag:ioannes-xxiii/homily-1962-12-09` |
+| Sollemnes canonizationes | AAS 55 (1963) 67 | 1963-01-20 | Ioannes XXIII | `1963 Ian. 20 Beati "Vincentii Pallotti, Confessoris, conditoris Societatis Aposto­ latus Catholici 65 Canonizationis formula 66 Summi Pontificis Homilia 67` | homily page | none | created `mag:ioannes-xxiii/homily-1963-01-20` |
+| Sollemnes canonizationes | AAS 56 (1964) 901 | 1964-10-18 | Paulus VI | `1964 Oct. 18 Beatorum Caroli Lwanga, Matthiae Mulumba Kalemba et viginti sociorum Martyrum Ugandensium, die xvin mensis Octobris a. MCMLXIV, dominica xxii post Pentecosten, in Basilica Vati­ cana peracta ...... .... 901` | one page for the rite | none | created `mag:paulus-vi/homily-1964-10-18` |
+| Sollemnes canonizationes | AAS 59 (1967) 1017 | 1967-10-29 | Paulus VI | `1967 Oct. 29 Beati Benildi, ex Instituto Fratrum Scholarum Christianarum, in Patriarchali Basilica Vaticana, in festo Domini nostri Iesu Christi Regis, peracta 1017` | one page for the rite | none | created `mag:paulus-vi/homily-1967-10-29` |
+| Sollemnes canonizationes | AAS 62 (1970) 81 | 1970-01-25 | Paulus VI | `1970 Ian. 25 Beatae Mariae a Solitudine Torres Acosta, virginis, funda­ tricis Instituti Servarum Infirmis Ministrantium, die XXV mensis ianuarii a. MCMLXX, dominica tertia per annum, in Basilica Vaticana peracta 81` | one page for the rite | none | created `mag:paulus-vi/homily-1970-01-25` |
+| Sollemnes canonizationes | AAS 62 (1970) 385 | 1970-05-03 | Paulus VI | `» Maii 3 Beati Leonardi Murialdi, Confessoris, conditoris Piae So­ cietatis Taurinensis a S. Ioseph, die III mensis maii a. MCMLXX, dominica sexta Paschae, in Basilica Vaticana peracta 385` | one page for the rite | none | created `mag:paulus-vi/homily-1970-05-03` |
+| Sollemnes canonizationes | AAS 62 (1970) 394 | 1970-05-10 | Paulus VI | `» » 10 Beatae Mariae Victoriae Teresiae Couderc, virginis, funda­ tricis Societatis Dominae Nostrae a Recessu Cenaculi, die x mensis maii a. MCMLXX, dominica septima Paschae, in Basilica Vaticana peracta 394` | one page for the rite | none | created `mag:paulus-vi/homily-1970-05-10` |
+| Sollemnes canonizationes | AAS 62 (1970) 481 | 1970-05-31 | Paulus VI | `» » 31 Beati Ioannis de Avila, Presbyteris Confessoris, die xxxi mensis maii a. MCMLXX, dominica secunda post Pente­ costem in Basilica Vaticana peracta 481` | one page for the rite | none | created `mag:paulus-vi/homily-1970-05-31` |
+| Sollemnes canonizationes | AAS 62 (1970) 488 | 1970-06-21 | Paulus VI | `» Iun. 21 Beati Nicolai Tavelié et sociorum martyrum ex ordine Fra­ trum Minorum, die xxi mensis iunii a. MCMLXX, domi­ nica quinta post Pentecosten, in Basilica Vaticana pe­ racta 488` | one page for the rite | none | created `mag:paulus-vi/homily-1970-06-21` |
+| Sollemnes canonizationes | AAS 62 (1970) 745 | 1970-10-25 | Paulus VI | `» Oct. 25 Beatorum Quadraginta Martyrum Angliae et Cambriae, die XXV mensis octobris a. MCMLXX, in Basilica Vaticana peracta 745` | one page for the rite | none | created `mag:paulus-vi/homily-1970-10-25` |
+
+### 8.2 The pages a canonisation line prints (33 entries)
+
+Ruling D creates the canonisation homily at the homily's page. Only the first two kinds below print that page; for the others the page the record cites is the proclamation's or the rite's, read from the line, not from the volume.
+
+| Pages printed | Entries |
+|---|---:|
+| homily page | 15 |
+| shared page | 2 |
+| Proclamatio only | 3 |
+| one page for the rite | 13 |
+| **Total** | 33 |
+
+### 8.3 Canonisation entries beside a same-date entry of *Allocutiones*, *Homiliae*, *Sermones* (5 pairs)
+
+The same homily indexed under two headings, or two acts of the day: only the texts can say, and rule A creates both where they begin on different pages. By outcome: created both 5, one held 0, both held 0.
+
+| Date | Canonisation entry | Index line | Plain run | Other entry | Category | Index line | Plain run | Pair |
+|---|---|---|---|---|---|---|---|---|
+| 1940-05-02 | AAS 32 (1940) 169 | `1940 Maii 2 Sanctarum Mariae a S. Euphrasia Pelletier et Gem- mae Galgani, Vv 169` | created `mag:pius-xii/homily-1940-05-02-1` | AAS 32 (1940) 171 | Homiliae | `» Maii 2 In sollemni Canonizatione Beatae Mariae a S. Euphra­ sia Pelletier, Monialis professae Ordinis Dominae Nostrae a Caritate ac Fundatricis Instituti Soro­ rum a Bono Pastore, itemque Beatae Gemmae Gal­ gani, Virginis Lucensis, in Bas…` | created `mag:pius-xii/homily-1940-05-02-2` | created both |
+| 1950-06-24 | AAS 42 (1950) 579 | `» » 24 Beatae Mariae Goretti, V. M., Proclamatio .... 579` | created `mag:pius-xii/homily-1950-06-24` | AAS 42 (1950) 597 | Allocutiones | `» » 24 Ad christifideles post canonizationem S. Mariae Goretti, V. M. . 597` | created `mag:pius-xii/discourse-address-1950-06-24` | created both |
+| 1954-05-29 | AAS 46 (1954) 306 | `1954 Maii 29 Beati Pii Papae X, in platea S. Petri ad valvas Basilicae Va­ ticanae peracta 306` | created `mag:pius-xii/homily-1954-05-29` | AAS 46 (1954) 307 | Allocutiones | `» » 29 Post peractam Canonizationem Sancti Pii Pp. X, in Petriano foro, coram multitudine fidelium Veneratissimo Patri accla­ mante 307` | created `mag:pius-xii/discourse-address-1954-05-29` | created both |
+| 1954-06-12 | AAS 46 (1954) 357 | `» Iunii 12 Beatorum Petri Aloisii Chanel, Martyris, Gasparis Del Bufalo, Iosephi Pignatelli, Dominici Savio, Confessorum, et Beatae Mariae Crucifixae Di Rosa, Virginis, in platea S. Petri ad valvas Basilicae Vaticanae peracta 357` | created `mag:pius-xii/homily-1954-06-12` | AAS 46 (1954) 358 | Allocutiones | `» Iunii 12 A Summo Pontifice, post peractam Canonizationem Sanctorum Petri Aloisii Chanel, Martyris, Oasparis Del Bufalo, Iosephi Pignatelli, Dominici Savio, Confessorum, et Beatae Mariae Crucifixae Di Rosa, Virginis, in Petriano foro, cora…` | created `mag:pius-xii/discourse-address-1954-06-12` | created both |
+| 1960-06-12 | AAS 52 (1960) 497 | `1960 Iun. 12 Beati Ioannis de Ribera, Confessoris, in Basilica Vaticana, in festo SSmae Trinitatis, peracta . . 497` | created `mag:ioannes-xxiii/homily-1960-06-12` | AAS 52 (1960) 527 | Allocutiones | `1960 Iun. 12 Christifidelibus, qui e variis Hispaniae dioecesibus Romam con­ venerant, ut sollemni canonizationi Beati Ioannis de Ribera, Archiepiscopi Valentini, interessent . 527` | created `mag:ioannes-xxiii/discourse-address-1960-06-12` | created both |
+
+### 8.4 *Itinera Apostolica* entries of 1979–1996 with no counterpart (390)
 
 No entry of *Allocutiones*, *Homiliae*, *Sermones* shares the pope and the date: the acts the index lists only under the journeys. By year: 1979 49, 1981 37, 1982 27, 1983 41, 1984 13, 1985 28, 1986 29, 1987 26, 1988 47, 1989 28, 1990 16, 1991 5, 1992 18, 1993 22, 1994 4.
 

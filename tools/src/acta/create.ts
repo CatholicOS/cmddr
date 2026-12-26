@@ -338,6 +338,8 @@ export interface ActaCreateOptions {
   withoutAddresses?: boolean;
   /** The curated address incipits addressIncipit reads (ACTA_ADDRESS_INCIPITS by default; a test passes its own). */
   addressIncipits?: Readonly<Record<string, AddressIncipitRow>>;
+  /** Read the possible-identity rules as before the owner's rule A (spec §5.7), for tools/acta-addresses-report.ts's measure of what the rule releases. */
+  withoutRuleA?: boolean;
 }
 
 /**
@@ -924,7 +926,7 @@ export function createFromActa(
     // 2026-12-26, spec §5.7: "a homily against a homily, an address against an address. A letter,
     // bull or message of the same date no longer holds it").
     const possibleIdentity = sameDate.filter((d) => (d.incipit === undefined
-      || (incipit === null && entry.toponym === null && ofGenre(d, cls))) && (!ruled || ofGenre(d, cls)));
+      || (incipit === null && entry.toponym === null && ofGenre(d, cls))) && (!ruled || options.withoutRuleA === true || ofGenre(d, cls)));
     if (possibleIdentity.length) {
       hold(entry, 'possible-identity', incipit === null && entry.toponym === null && possibleIdentity.some((d) => d.incipit !== undefined)
         ? `the entry prints no incipit and a same-date record of the genre stands (${possibleIdentity.map((d) => d.id).join(', ')}); only the documents' own text can say whether it is this act (#31)`
@@ -1157,6 +1159,7 @@ export function createFromActa(
   // way round, so a letter, bull or message of the date neither holds an address entry nor is flagged
   // or held against one. (A page both cite is the page-shared check's, above.)
   const addressPair = (c: ActaCreated, o: ActaCreated) => {
+    if (options.withoutRuleA) return false;
     const a = addressRuled(c.entry), b = addressRuled(o.entry);
     return (a && b) || ((a || b) && c.record.genre !== o.record.genre);
   };
