@@ -986,7 +986,8 @@ minus principalem dioecesis Lafayettensis eliguntur ... 144 `, 'II - ACTA IOANNI
 
   it('reads a heading whose closing full stop the OCR follows with a short tail (`VI. - ALLOCUTIONES. i\'`, AAS 11 (1919))', () => {
     // PR #79 (CodeRabbit): the tail kept the heading from being read, and its allocutions were filed under the
-    // Epistulae above. The 1919 index's next heading prints a tail of the same shape (`VII. - SERMO. 1.`).
+    // Epistulae above. The synthetic SERMO heading below tests the same tail; the fixture's own line (`i VII. - SERMO. 1.`) also
+    // opens with OCR noise, which this rule does not read, so that heading stays unread there.
     const r = parseActaIndex(volume(`                                      V. - EPISTOLAE
 1919 Febr. 11 Ad universos. - Ad Archiepiscopos 58
                                       VI. - ALLOCUTIONES. i'

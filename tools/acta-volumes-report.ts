@@ -1331,6 +1331,7 @@ for (const s of AAS_SOURCES) {
 const pageSuffix = (e: ActaEntry): string => {
   if (e.pageSource === undefined) return '';
   if (e.pageSource === 'reading') return ' (page read: ACTA_PAGE_READINGS)';
+  if (e.pageSource === 'split') return ' (page read: ACTA_INDEX_SPLITS)';
   if (e.pageSource === 'corrected') return ` (page corrected: the index prints ${e.printedPage})`;
   const rule = sidecars.get(sourceKeyOf(e))?.rows.find((row) => row.key === pagelessKey(e))?.rule ?? 'sidecar';
   return ` (page recovered: ${rule})`;

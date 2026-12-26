@@ -180,9 +180,10 @@ export interface ActaEntry {
   /**
    * Where the page came from when the index did not print it (phase 2b-iii-b, spec §10.3):
    * `recovered` from the volume body by the sidecar, `reading` from a curated row
-   * (ACTA_PAGE_READINGS). Absent for a page read from the index line.
+   * (ACTA_PAGE_READINGS), `split` from a curated split's store reading (ACTA_INDEX_SPLITS).
+   * Absent for a page read from the index line.
    */
-  pageSource?: 'recovered' | 'reading' | 'corrected';
+  pageSource?: 'recovered' | 'reading' | 'corrected' | 'split';
   /**
    * The page the index line prints where a curated correction (ACTA_PAGE_CORRECTIONS)
    * replaced it with the page the volume opens the act at -- the OCR's `530` for *Casti

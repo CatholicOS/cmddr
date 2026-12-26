@@ -461,8 +461,9 @@ describe('applyIndexSplits', () => {
     ]);
     // The raw lines are divided at the second entry's line, and the second keeps the first's category and pope.
     expect(r.entries[0]!.raw).not.toContain('Gasparri');
-    expect(r.entries[1]).toMatchObject({ raw: expect.stringContaining('aprile. - Ad Petrum'), category: 'EPISTOLAE', pope: 'Benedictus XV', part: 'I', incipitCurated: true });
+    expect(r.entries[1]).toMatchObject({ raw: expect.stringContaining('aprile. - Ad Petrum'), category: 'EPISTOLAE', pope: 'Benedictus XV', part: 'I', incipitCurated: true, pageSource: 'split' });
     expect(r.entries[0]!.incipitCurated).toBeUndefined();
+    expect(r.entries[0]!.pageSource).toBeUndefined();
   });
   it('refuses a row whose entry the parser no longer reads, or whose cut and second entry the description no longer carries', () => {
     expect(() => applyIndexSplits(parse(), [row('1917-04-30|EPISTOLAE|Habet hoc virtus|Something else')], 'ACTA_INDEX_SPLITS')).toThrow(/stale index split .* ACTA_INDEX_SPLITS/);

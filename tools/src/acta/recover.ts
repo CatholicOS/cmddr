@@ -120,9 +120,9 @@ export function applyIndexSplits(
     const from = lines.findIndex((l, i) => i > 0 && l.includes(`${tail}.`));
     const second: ActaEntry = {
       ...e, incipit: row.entry.incipit, quoted: false, toponym: null, description: row.entry.description,
-      date: row.entry.date, page: row.entry.page, raw: from > 0 ? lines.slice(from).join('\n') : e.raw, incipitCurated: true,
+      date: row.entry.date, page: row.entry.page, raw: from > 0 ? lines.slice(from).join('\n') : e.raw, incipitCurated: true, pageSource: 'split',
     };
-    delete second.pageSource; delete second.printedPage; delete second.dateNote; delete second.dateNoteRef; delete second.alsoPages;
+    delete second.printedPage; delete second.dateNote; delete second.dateNoteRef; delete second.alsoPages;
     e.description = e.description.slice(0, at).trim();
     if (from > 0) e.raw = lines.slice(0, from).join('\n');
     result.entries.splice(result.entries.indexOf(e) + 1, 0, second);
