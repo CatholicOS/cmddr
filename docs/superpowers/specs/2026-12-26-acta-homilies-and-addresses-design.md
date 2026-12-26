@@ -64,12 +64,14 @@ The work has two phases (the owner's decision, 2026-12-26):
   
   The report lists every such head. The owner rules kind by kind: create, or hold with a curated reason. No such entry is created before the ruling.
 - **Pius XII's Lenten addresses under *Hortationes*** (owner, 2026-12-26). The heading `Hortationes` maps to the exhortation class: its one exhortation, *Ad clerum indigenam*, AAS 40 (1948) 374, matched vatican.va's *In auspicando super*. Its other entries are the yearly address *Ad Parochos Urbis et concionatores sacri temporis quadragesimalis*:
-  - AAS 37 (1945) 33, heading `IUSTRUCTIO PASTORALIS`;
+  - AAS 37 (1945) 33, heading `IUSTRUCTIO PASTORALIS` (the parser reads no entry here: the line prints no date);
   - AAS 38 (1946) 182;
   - AAS 40 (1948) 315;
-  - AAS 41 (1949), the 23 March entry, at its page.
+  - AAS 41 (1949), the 23 March entry (the parser reads no entry here: the line prints a date and a page but no head).
   
-  Curated rows name these entries by reference, quoting the index line, and create them as `discourse-address`. That is the class of the same address of 1954 (AAS 46 (1954) 99), which the index files under *Allocutiones*. The heading's mapping does not change. A liveness test keeps each row on a parsed entry.
+  The 1945 and 1949 addresses need a curated entry; they go to the owner with the measurement (Task 3).
+  
+  Curated rows name these entries by reference, quoting the index line, and create them as `discourse-address`. That is the class of the same address in 1943 (AAS 35 (1943) 105) and 1955 (AAS 47 (1955) 212), which the index files under *Allocutiones*. The 1954 one, AAS 46 (1954) 99, it files under *Nuntii radiophonici* (Task 2 report, 2026-12-26). The heading's mapping does not change. A liveness test keeps each row on a parsed entry.
 - **Ordinals by page** (ruling 3). Several allocutions a day are common, so among the *Acta*-born records of one provisional stem the ordinal follows the *Acta* reference: series, volume, part, page. Shelf records of the same stem come after them, ordered as today.
   - Title order would let any later addition renumber pinned siblings: a released hold, an OCR title fix, or a phase-2 vatican.va record with no *Acta* match.
   - The change must renumber **no existing pinned id**. The report lists any existing stem whose ordinals would move, and if any would, the owner rules before it lands.
