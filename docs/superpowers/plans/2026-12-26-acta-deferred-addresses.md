@@ -100,4 +100,4 @@ Each task measures its effect in the addresses report before the final harvest.
 - [ ] **Step 2:** Re-pin: one pin per *Acta*-born record, with the pre-#80 rows byte-identical.
 - [ ] **Step 3:** Run `npm run reports -- --skip-store`. Generate any hand-typed number that became false, and list every changed sentence.
 - [ ] **Step 4:** Run `npm run check`. Update count tests only where the rulings change them, listing old → new.
-- [ ] **Step 5:** Check determinism by running the harvest, render and reports again: `git status` must show only `node_modules`. Commit.
+- [ ] **Step 5:** Commit the first generation. Then check determinism by running the harvest, render and reports again: against that commit, `git status` must show only `node_modules`.
