@@ -2131,6 +2131,7 @@ export interface PageCorrection {
  * 2b-iii-a and 2b-iii-b named for this table (PR #37, #40, #41); every page was read in
  * the volume text on 2026-09-21. The nineteen after them are the deferred addresses' (ruling 2): sixteen
  * from the shared pages, three from the shifted page column of AAS 80 (1988); read on 2026-12-26.
+ * The last is the journeys' Mass at Mount Hagen, AAS 76 (1984) 1007 (Task 4b review, 2026-12-26).
  */
 export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
   // AAS 17 (1925): the index gives *Ex Apostolico officio* (Valença, 27 March 1925) the page
@@ -2339,6 +2340,13 @@ export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
     page: 336,
     indexLine: "» » 19 Christifidelibus, e Bergomensi dioecesi quam plurimis, qui in Pe­ / triana Basilica interfuerunt sollemnibus beatificationis Venera-\" / bilis Servi Dei Aloisii Mariae Palazzolo 330",
     evidence: "AAS 55 (1963) p. 336 (PDF page 336 of AAS-55-1963-ocr.pdf, read 2026-12-26, pdftotext ll. 12-20) prints, after the close of the address of 17 March to the Cardinals (p. 332 ll. 6-, its footnote p. 332 l. 59 '* Die 17 Martii mensis a. 1963.'), 'III / Christifidelibus, e Bergomensi dioecesi quam plurimis, qui in Petriana / Basilica interfuerunt sollemnibus / beatificationis / Venerabilis Servi Dei / Aloisii Mariae Palazzolo. *', its footnote l. 45 '* Die 19 Martii mensis a. 1963.'. P. 330 (ll. 5-22) is the Italian text of the homily for Elizabeth Seton, which opens at 328 and runs to 332. The line is aas-55-1963.txt l. 488.",
+  },
+  // AAS 76 (1984): the index's `1022` for the Mass at Mount Hagen (8 May 1984), which opens at 1007; p. 1022 opens the address to the faithful of Bangkok (10 May), the next index line's own act (Task 4b review).
+  "1984|1984-05-08|EX HABITIS DUM SUMMUS PONTIFEX ASIAM ET OCEANIAM PERAGRAT DELECTAE ALLOCUTIONES||In Monte Haganone, occasione oblata Missae ad Fidem catho-": {
+    printed: 1022,
+    page: 1007,
+    indexLine: "» » 8 In Monte Haganone, occasione oblata Missae ad Fidem catho- / 1022",
+    evidence: "AAS 76 (1984) p. 1007 (PDF page 1007 of AAS-76-1984-ocr.pdf, read 2026-12-26, pdftotext) prints, after the close of the address at Port Moresby ('Trinity: Father, Son and Holy Spirit. Amen.', l. 22; '* * *', l. 27), l. 28 'In Monte Haganone, occasione oblata Missae ad Fidem catholicam propagandam habita.*', l. 32 'I greet you, people of the Highlands and Citizens of Papua New', and the footnote l. 50 '* Die 8 m. Maii a. 1984.' -- the Mass of 8 May 1984 at Mount Hagen. P. 1022 (same reading) closes the address to the King of Thailand (l. 18 'TJpon Your Majesty and Her Majesty the Queen'), then l. 21 'Bancokii, ad Christifideles congregatos habita.*', l. 23 'Dear brothers and sisters in Christ,', l. 40 '* Die 10 m. Maii a. 1984.': the act of the index's next line, `» » » Bancokii, ad Christifideles congregatos habita 1022` (aas-76-1984.txt l. 549), which keeps its page. No record of the data cites AAS 76 (1984) 1007, and no index line but this one is read there.",
   },
 };
 
@@ -3838,7 +3846,7 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
   '1988:206': {
     indexLine: "» » 10 Bonaëropoli, in collatione Presbyteratus Ordinis 206",
     genre: 'homily',
-    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 206 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints l. 32 'Bonaeropoli, in collatione sacri Ordinis presbyteratus habita.*' and the text, ll. 34-36 '« Familias de los pueblos, aclamad al Señor, … » / 1. La liturgia que estamos celebrando hoy, amadísimos en el Señor'; l. 58 '* Die 10 m. Aprilis a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Messa per i consacrati e gli operatori della pastorale a Buenos Aires (Argentina), 10 aprile 1987: the same text (its epigraph 'Familias de los pueblos, aclamad al Señor' and opening 'La liturgia que estamos celebrando hoy, amadísimos en el Señor'; 'Somos totalmente suyos por la ordenación sacerdotal'), read 2026-12-26 on the Spanish page', hf_jp-ii_hom_19870410_messa-buenos-aires (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870410_messa-buenos-aires.html): the same text, its epigraph 'Familias de los pueblos, aclamad al Señor' and its opening 'La liturgia que estamos celebrando hoy, amadísimos en el Señor' (the Spanish page, read 2026-12-26; vatican.va titles it a Mass for the consecrated and pastoral workers, the store an ordination of priests). A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+    evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 206 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints l. 32 'Bonaeropoli, in collatione sacri Ordinis presbyteratus habita.*' and the text, ll. 34-36 '« Familias de los pueblos, aclamad al Señor, … » / 1. La liturgia que estamos celebrando hoy, amadísimos en el Señor'; l. 58 '* Die 10 m. Aprilis a. 1987.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Messa per i consacrati e gli operatori della pastorale a Buenos Aires (Argentina)', 10 aprile 1987, hf_jp-ii_hom_19870410_messa-buenos-aires (https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870410_messa-buenos-aires.html): the same text, its epigraph 'Familias de los pueblos, aclamad al Señor', its opening 'La liturgia que estamos celebrando hoy, amadísimos en el Señor' and 'Somos totalmente suyos por la ordenación sacerdotal' (the Spanish page, read 2026-12-26), where the store heads it an ordination of priests. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
   },
   '1988:297': {
     indexLine: "» Mai. 1 Coloniae Agrippinae, ob decretos Editae Stein Beatorum ho­ nores 297",

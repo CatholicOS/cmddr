@@ -943,14 +943,14 @@ interface DateLine {
 
 type DateToken = { kind: 'ditto' } | { kind: 'year'; n: number | null } | { kind: 'month'; n: number | null } | { kind: 'day'; n: number | null };
 
+/** A dated line of nothing but its date tokens and a page (see the main loop's `wordless`). */
+const WORDLESS_DATED_RE = /^\s*(?:\d{4}|»)\s+(?:[A-Z][a-z]{2,5}\.?|»)\s+(?:\d{1,2}|»)\s+\d{1,4}\s*$/;
+
 /**
  * Read the date tokens at the head of a line, tolerant of the layout mode's spacing and
  * of stray punctuation between them; null when the line opens no entry. `volumeYear`
  * bounds the OCR-year repair below.
  */
-/** A dated line of nothing but its date tokens and a page (see the main loop's `wordless`). */
-const WORDLESS_DATED_RE = /^\s*(?:\d{4}|»)\s+(?:[A-Z][a-z]{2,5}\.?|»)\s+(?:\d{1,2}|»)\s+\d{1,4}\s*$/;
-
 function readDateLine(line: string, prev: DateState | null, columnar: boolean, volumeYear?: number): DateLine | null {
   const tokens = line.trim().split(/\s+/);
   // OCR punctuation stuck to the first token (`.1978 Sept. 3`); an `i` or `l` for the

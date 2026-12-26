@@ -1832,15 +1832,31 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     // rite-only journeys lines, owner 2026-12-26), a discourse-address under *Hortationes*.
     const entries = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries).filter((e) => e.series === 'AAS');
     const keyOf = (e: ActaEntry) => `${e.year}:${e.page}`;
-    for (const [key, row] of Object.entries(ACTA_CREATE_AS)) {
+    // Each row's genre, pinned as a literal (the Task 4b review): a row whose genre changes, or two
+    // rows whose genres are swapped, fails here and not only in the created record.
+    const PINNED: Readonly<Record<string, 'discourse-address' | 'homily'>> = {
+      '1945:33': 'discourse-address', '1946:182': 'discourse-address', '1948:315': 'discourse-address',
+      '1949:182': 'discourse-address', '1967:844': 'homily', '1971:32': 'homily', '1971:52': 'homily',
+      '1971:63': 'homily', '1971:81': 'homily', '1981:340': 'homily', '1983:300': 'homily', '1983:320': 'homily',
+      '1983:765': 'homily', '1983:953': 'homily', '1983:959': 'homily', '1983:984': 'homily', '1983:992': 'homily',
+      '1984:976': 'homily', '1984:990': 'homily', '1985:397': 'homily', '1986:37': 'homily', '1986:71': 'homily',
+      '1986:83': 'homily', '1987:80': 'homily', '1987:301': 'homily', '1988:163': 'homily', '1988:206': 'homily',
+      '1988:297': 'homily', '1988:319': 'homily', '1988:405': 'homily', '1988:412': 'homily', '1988:482': 'homily',
+      '1988:1603': 'homily', '1989:339': 'homily', '1989:1238': 'homily', '1990:157': 'homily',
+      '1990:1401': 'homily', '1992:356': 'homily', '1992:360': 'homily', '1992:376': 'homily',
+      '1992:609': 'homily', '1992:629': 'homily', '1992:873': 'homily', '1993:171': 'homily', '1993:795': 'homily',
+      '1994:265': 'homily', '1994:281': 'homily', '2006:712': 'homily',
+    };
+    expect(Object.fromEntries(Object.entries(ACTA_CREATE_AS).map(([k, r]) => [k, r.genre]))).toEqual(PINNED);
+    for (const [key] of Object.entries(ACTA_CREATE_AS)) {
       const at = entries.filter((e) => keyOf(e) === key && (!(key in ACTA_CURATED_ENTRIES) || e.pageSource === 'curated'));
       expect(at, key).toHaveLength(1);
       const r = create(at);
       expect(r.held.map((h) => h.reason), key).toEqual([]);
       expect(r.created.map((c) => [c.record.genre, c.record.acta?.page, c.record.date]), key)
-        .toEqual([[row.genre, at[0]!.page, correctedEntry(at[0]!).date]]);
+        .toEqual([[PINNED[key], at[0]!.page, correctedEntry(at[0]!).date]]);
     }
-    expect(Object.values(ACTA_CREATE_AS).filter((r) => r.genre === 'homily')).toHaveLength(44);
+    expect(Object.values(PINNED).filter((g) => g === 'homily')).toHaveLength(44);
   });
 
   it('holds the journeys as before the spec under withoutAddresses, the comparison run', () => {
