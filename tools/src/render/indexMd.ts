@@ -161,14 +161,15 @@ ${genreRows.join('\n')}
 ${keywordSection}${placeSection}
 ## Coverage
 
-This registry covers the **formal document shelves** of vatican.va and the acts the *Acta* print. Deliberately absent:
+This registry covers the **formal document shelves** of vatican.va and the acts the *Acta* print wherever the creator
+can evidence them. Deliberately absent:
 
 - **Occasional acts on vatican.va's own shelves** — speeches (after Leo XIII, whose are genuine Latin allocutions),
   homilies, general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly 99% of the
   archive by volume, and those shelves are not harvested.${occasional.length === 0 ? '' : ` The homilies and addresses the *Acta* print
-  are in the registry nonetheless: ${occasional.length} ${occasional.length === 1 ? 'is' : 'are'} created from ${occasionalSources}, ${range(occasional)}, a heading
+  are in the registry nonetheless, wherever the creator can evidence them: ${occasional.length} ${occasional.length === 1 ? 'is' : 'are'} created from ${occasionalSources}, ${range(occasional)}, a heading
   that prints no incipit taking a provisional genre-and-date id${placed.length === 0 ? '' : `; ${placed.length} ${placed.length === 1 ? 'homily or address carries' : 'homilies and addresses carry'} the \`place\` ${placed.length === 1 ? 'its' : 'their'}
-  index line prints (By country above)`}. The acts of those shelves the *Acta* do not print remain absent.`}
+  index line prints (By country above)`}; an entry the creator holds is listed in the join reports. The acts of those shelves the *Acta* do not print remain absent.`}
 - **Occasional messages** — the year-partitioned \`pont-messages\` / \`pont_messages\` shelf under
   *Messaggi*, and John Paul I's three messages, which sit directly on his *Messaggi* landing page.
   The annual series sub-shelves (World Day of Peace, Lent, …) and the Urbi et Orbi sub-shelf are

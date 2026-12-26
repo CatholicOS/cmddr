@@ -228,6 +228,9 @@ describe('renderIndexMd', () => {
     expect(md).toMatch(/index \(1979–1979\)/);
     expect(md).toContain('1 `homily`');
     expect(md).not.toMatch(/2015–2024|waits for that harvest/);
+    expect(md).toMatch(/the \*Acta\* print\s+are in the registry nonetheless, wherever the creator can evidence them: 1 is created/);
+    expect(md).toMatch(/an entry the creator holds is listed in the join reports\. The acts/);
+    expect(md).toMatch(/the acts the \*Acta\* print wherever the creator\s+can evidence them\. Deliberately absent/);
     expect(renderIndexMd(docs)).not.toMatch(/the \*Acta\* print\s+are in the registry/);
   });
 
