@@ -61,6 +61,114 @@ A keyword is a descriptive subject tag and carries no claim about authority.
 | [`circumscription-erection`](documents/by-keyword/circumscription-erection.md) | 629 |
 | [`circumscription-union`](documents/by-keyword/circumscription-union.md) | 9 |
 
+## By country
+
+The homilies and addresses whose line in the AAS index prints where they were given: 829 documents,
+each with a `place` mapped to `data/gazetteer.json`. A country's page lists its places, each linking to the
+page of the place, and the acts at a site appear under the country of the place it lies within (St Peter's
+Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). Jerusalem lies in no single country and is counted under each of `IL` and `PS`.
+
+| Country | Documents | Places |
+| --- | --- | --- |
+| [Albania](places/by-country/AL.md) (`AL`) | 2 | 2 |
+| [Angola](places/by-country/AO.md) (`AO`) | 3 | 1 |
+| [Argentina](places/by-country/AR.md) (`AR`) | 4 | 2 |
+| [Armenia](places/by-country/AM.md) (`AM`) | 3 | 2 |
+| [Australia](places/by-country/AU.md) (`AU`) | 7 | 2 |
+| [Austria](places/by-country/AT.md) (`AT`) | 6 | 2 |
+| [Azerbaijan](places/by-country/AZ.md) (`AZ`) | 3 | 1 |
+| [Bahamas](places/by-country/BS.md) (`BS`) | 1 | 1 |
+| [Bangladesh](places/by-country/BD.md) (`BD`) | 1 | 1 |
+| [Belgium](places/by-country/BE.md) (`BE`) | 3 | 2 |
+| [Benin](places/by-country/BJ.md) (`BJ`) | 3 | 1 |
+| [Brazil](places/by-country/BR.md) (`BR`) | 5 | 3 |
+| [Bulgaria](places/by-country/BG.md) (`BG`) | 4 | 1 |
+| [Burkina Faso](places/by-country/BF.md) (`BF`) | 1 | 1 |
+| [Burundi](places/by-country/BI.md) (`BI`) | 1 | 1 |
+| [Cameroon](places/by-country/CM.md) (`CM`) | 2 | 1 |
+| [Canada](places/by-country/CA.md) (`CA`) | 7 | 5 |
+| [Chad](places/by-country/TD.md) (`TD`) | 1 | 1 |
+| [Chile](places/by-country/CL.md) (`CL`) | 3 | 2 |
+| [Colombia](places/by-country/CO.md) (`CO`) | 15 | 4 |
+| [Costa Rica](places/by-country/CR.md) (`CR`) | 1 | 1 |
+| [Croatia](places/by-country/HR.md) (`HR`) | 1 | 1 |
+| [Cuba](places/by-country/CU.md) (`CU`) | 1 | 1 |
+| [Cyprus](places/by-country/CY.md) (`CY`) | 1 | 1 |
+| [Czech Republic](places/by-country/CZ.md) (`CZ`) | 4 | 3 |
+| [Democratic Republic of the Congo](places/by-country/CD.md) (`CD`) | 1 | 1 |
+| [Denmark](places/by-country/DK.md) (`DK`) | 2 | 2 |
+| [Dominican Republic](places/by-country/DO.md) (`DO`) | 2 | 1 |
+| [Equatorial Guinea](places/by-country/GQ.md) (`GQ`) | 1 | 1 |
+| [Fiji](places/by-country/FJ.md) (`FJ`) | 1 | 1 |
+| [France](places/by-country/FR.md) (`FR`) | 8 | 4 |
+| [Gabon](places/by-country/GA.md) (`GA`) | 1 | 1 |
+| [Gambia](places/by-country/GM.md) (`GM`) | 1 | 1 |
+| [Germany](places/by-country/DE.md) (`DE`) | 15 | 9 |
+| [Greece](places/by-country/GR.md) (`GR`) | 1 | 1 |
+| [Guam](places/by-country/GU.md) (`GU`) | 1 | 1 |
+| [Guatemala](places/by-country/GT.md) (`GT`) | 1 | 1 |
+| [Guinea](places/by-country/GN.md) (`GN`) | 1 | 1 |
+| [Haiti](places/by-country/HT.md) (`HT`) | 2 | 1 |
+| [Hungary](places/by-country/HU.md) (`HU`) | 4 | 1 |
+| [India](places/by-country/IN.md) (`IN`) | 1 | 1 |
+| [Indonesia](places/by-country/ID.md) (`ID`) | 2 | 1 |
+| [Israel](places/by-country/IL.md) (`IL`) | 1 | 1 |
+| [Italy](places/by-country/IT.md) (`IT`) | 171 | 69 |
+| [Ivory Coast](places/by-country/CI.md) (`CI`) | 1 | 1 |
+| [Japan](places/by-country/JP.md) (`JP`) | 3 | 1 |
+| [Jordan](places/by-country/JO.md) (`JO`) | 2 | 2 |
+| [Kenya](places/by-country/KE.md) (`KE`) | 1 | 1 |
+| [Latvia](places/by-country/LV.md) (`LV`) | 1 | 1 |
+| [Lebanon](places/by-country/LB.md) (`LB`) | 1 | 1 |
+| [Lesotho](places/by-country/LS.md) (`LS`) | 1 | 1 |
+| [Liechtenstein](places/by-country/LI.md) (`LI`) | 1 | 1 |
+| [Lithuania](places/by-country/LT.md) (`LT`) | 2 | 1 |
+| [Madagascar](places/by-country/MG.md) (`MG`) | 7 | 1 |
+| [Malawi](places/by-country/MW.md) (`MW`) | 1 | 1 |
+| [Malta](places/by-country/MT.md) (`MT`) | 3 | 3 |
+| [Mauritius](places/by-country/MU.md) (`MU`) | 2 | 1 |
+| [Mexico](places/by-country/MX.md) (`MX`) | 6 | 4 |
+| [Mongolia](places/by-country/MN.md) (`MN`) | 1 | 1 |
+| [Morocco](places/by-country/MA.md) (`MA`) | 1 | 1 |
+| [Mozambique](places/by-country/MZ.md) (`MZ`) | 4 | 1 |
+| [Netherlands](places/by-country/NL.md) (`NL`) | 1 | 1 |
+| [New Zealand](places/by-country/NZ.md) (`NZ`) | 1 | 1 |
+| [Nigeria](places/by-country/NG.md) (`NG`) | 3 | 2 |
+| [North Macedonia](places/by-country/MK.md) (`MK`) | 3 | 1 |
+| [Norway](places/by-country/NO.md) (`NO`) | 1 | 1 |
+| [Palestine](places/by-country/PS.md) (`PS`) | 1 | 1 |
+| [Panama](places/by-country/PA.md) (`PA`) | 1 | 1 |
+| [Papua New Guinea](places/by-country/PG.md) (`PG`) | 3 | 2 |
+| [Paraguay](places/by-country/PY.md) (`PY`) | 2 | 2 |
+| [Peru](places/by-country/PE.md) (`PE`) | 1 | 1 |
+| [Philippines](places/by-country/PH.md) (`PH`) | 8 | 3 |
+| [Poland](places/by-country/PL.md) (`PL`) | 26 | 12 |
+| [Portugal](places/by-country/PT.md) (`PT`) | 17 | 3 |
+| [Réunion](places/by-country/RE.md) (`RE`) | 1 | 1 |
+| [Romania](places/by-country/RO.md) (`RO`) | 5 | 2 |
+| [Rwanda](places/by-country/RW.md) (`RW`) | 1 | 1 |
+| [Senegal](places/by-country/SN.md) (`SN`) | 2 | 2 |
+| [Slovakia](places/by-country/SK.md) (`SK`) | 4 | 3 |
+| [Slovenia](places/by-country/SI.md) (`SI`) | 1 | 1 |
+| [South Korea](places/by-country/KR.md) (`KR`) | 3 | 2 |
+| [South Sudan](places/by-country/SS.md) (`SS`) | 1 | 1 |
+| [Spain](places/by-country/ES.md) (`ES`) | 13 | 6 |
+| [Sri Lanka](places/by-country/LK.md) (`LK`) | 3 | 1 |
+| [Sudan](places/by-country/SD.md) (`SD`) | 1 | 1 |
+| [Sweden](places/by-country/SE.md) (`SE`) | 1 | 1 |
+| [Switzerland](places/by-country/CH.md) (`CH`) | 6 | 2 |
+| [Tanzania](places/by-country/TZ.md) (`TZ`) | 1 | 1 |
+| [Thailand](places/by-country/TH.md) (`TH`) | 5 | 1 |
+| [Timor-Leste](places/by-country/TL.md) (`TL`) | 1 | 1 |
+| [Tunisia](places/by-country/TN.md) (`TN`) | 1 | 1 |
+| [Turkey](places/by-country/TR.md) (`TR`) | 4 | 4 |
+| [Uganda](places/by-country/UG.md) (`UG`) | 2 | 1 |
+| [United Kingdom](places/by-country/GB.md) (`GB`) | 8 | 5 |
+| [United States](places/by-country/US.md) (`US`) | 3 | 2 |
+| [Vatican City](places/by-country/VA.md) (`VA`) | 355 | 6 |
+| [Zambia](places/by-country/ZM.md) (`ZM`) | 1 | 1 |
+| [Zimbabwe](places/by-country/ZW.md) (`ZW`) | 1 | 1 |
+
 ## Coverage
 
 This registry covers the **formal document shelves** of vatican.va. Deliberately absent:
