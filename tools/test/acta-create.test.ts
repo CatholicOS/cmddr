@@ -152,10 +152,16 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
     expect(g.created).toEqual([]);
     expect(reasons(g)).toEqual([['not-created-category', []]]);
     expect(g.held[0]!.note).toBe(`${LEGACY_GATE_NOTE}: the bulls shelf is not harvested for rp:benedictus-xvi`);
+    // The gate's holds are marked on the row, for the report to tell them from the guards' (ruling 6d).
+    expect(g.held.map((h) => h.legacyGate)).toEqual([true]);
     // The three categories #72 began creating were not created at all, for any pope.
     const ep = legacy([entry({ category: 'EPISTULAE APOSTOLICAE', incipit: 'While we walk', description: 'Ad Episcopos Nigeriae', date: '2015-03-02' })]);
     expect(ep.created).toEqual([]);
     expect(ep.held[0]!.note).toBe(`${LEGACY_GATE_NOTE}: Epistulae Apostolicae was not created from the Acta`);
+    expect(ep.held.map((h) => h.legacyGate)).toEqual([true]);
+    // A guard's hold in the same run carries no mark.
+    const n = legacy([entry({ category: 'NUNTII', incipit: null, description: 'Pro LVI Die Mundiali Pacis' })]);
+    expect(n.held.map((h) => [h.reason, h.legacyGate])).toEqual([['not-created-category', undefined]]);
     // A category whose shelf the pope's file carries passes the gate as before.
     expect(legacy([entry({ page: 263 })]).created.map((c) => c.record.id)).toEqual(['mag:franciscus-i/ius-nativum-2023']);
   });
@@ -287,6 +293,8 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       expect(r.flagged.map((f) => [f.record.id, f.reason, f.candidates.map((c) => c.id)]))
         .toEqual([['mag:pius-xi/quas-primas-1930', 'same-incipit-elsewhere', ['mag:pius-xi/quas-primas-1925']]]);
       expect(r.flagged[0]!.entry).toBe(letter);
+      // Against a shelf record: not an audit of the pinned records alone (§4.1 of the ungated report).
+      expect(r.flagged[0]!.pinnedOnly).toBe(false);
       // A pin of another act on the reference is not this entry's: held, as a new entry is.
       const other = create([letter], [quasPrimas], pinOn(letter, 'mag:pius-xi/aliud-1930'));
       expect(reasons(other)).toEqual([['same-incipit-elsewhere', ['mag:pius-xi/quas-primas-1925']]]);
@@ -353,6 +361,8 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       expect(r.flagged.map((f) => [f.record.id, f.reason, f.candidates.map((c) => c.id)]))
         .toEqual([['mag:pius-xi/cum-proxime-1930', 'same-incipit-elsewhere', ['mag:pius-xi/cum-proxime-1931']]]);
       expect(r.flagged[0]!.note).toContain('AAS 23 (1931) 202');
+      // Against a held new entry of the run: §4.1.
+      expect(r.flagged[0]!.pinnedOnly).toBe(false);
       // Two pinned acts of one incipit are both kept, each flagged: a pin is never held.
       const both = indexPins([...pinned(first, 'mag:pius-xi/cum-proxime-1930').values(), ...pinned(second, 'mag:pius-xi/cum-proxime-1931').values()].flat());
       const kept = run([first, second], [], both);
@@ -360,6 +370,15 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       expect(kept.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930', 'mag:pius-xi/cum-proxime-1931']);
       expect(kept.flagged.map((f) => [f.record.id, f.reason])).toEqual([
         ['mag:pius-xi/cum-proxime-1930', 'same-incipit-elsewhere'], ['mag:pius-xi/cum-proxime-1931', 'same-incipit-elsewhere'],
+      ]);
+      // Each against the other pinned record only: an audit of the Acta-born records (§4.2).
+      expect(kept.flagged.map((f) => f.pinnedOnly)).toEqual([true, true]);
+      // A third, new entry of the incipit joins the candidates: the flags are no longer pinned-only.
+      const third = { ...first, volume: 24, year: 1932, page: 404, date: '1932-01-06', raw: '6 Ian. 1932 Cum proxime. Ad Episcopos .... 404' };
+      const mixed = run([first, second, third], [], both);
+      expect(mixed.held.map((h) => h.entry)).toEqual([third]);
+      expect(mixed.flagged.map((f) => [f.record.id, f.pinnedOnly])).toEqual([
+        ['mag:pius-xi/cum-proxime-1930', false], ['mag:pius-xi/cum-proxime-1931', false],
       ]);
     });
 

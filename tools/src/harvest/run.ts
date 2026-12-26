@@ -444,7 +444,7 @@ assertOverrideSubjectsKept(overrideSubjects, pinJoins);
   for (const [doc, before] of idsBeforeCollisions) finalIds.set(finalKey(before, doc), [...(finalIds.get(finalKey(before, doc)) ?? []), doc.id]);
   const finalId = (c: { id: string; date: string; title: string }) => (finalIds.get(finalKey(c.id, c)) ?? [c.id]).join(' or ');
   for (const f of creation.flagged) {
-    console.warn(`Flagged pinned record ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map(finalId).join(', ')}`);
+    console.warn(`Flagged pinned record${f.pinnedOnly ? ' (pinned records only)' : ''} ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map(finalId).join(', ')}`);
   }
 }
 {

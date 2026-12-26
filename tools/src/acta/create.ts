@@ -214,6 +214,8 @@ export interface ActaHoldRow {
   /** The shelf records (or, for an id collision, the other entries' references) the hold rests on. */
   candidates: ActaCandidate[];
   note: string;
+  /** Set on the holds of the restored shelf gate alone (`legacyGate`), for the ungated report to tell them from the guards'. */
+  legacyGate?: true;
 }
 export interface ActaCreated {
   entry: ActaEntry;
@@ -232,13 +234,20 @@ export interface ActaFlag {
   reason: 'same-incipit-elsewhere' | 'possible-identity';
   note: string;
   candidates: ActaCandidate[];
+  /**
+   * Every candidate is another pinned record of the run: an audit of the existing *Acta*-born
+   * records (two acts may share a stock incipit), not a flag the ungating raised. False where
+   * any candidate is a shelf record or a held new entry of the run (the owner's ruling of
+   * 2026-12-26: those are reviewed first).
+   */
+  pinnedOnly: boolean;
 }
 export interface ActaCreation { created: ActaCreated[]; held: ActaHoldRow[]; flagged: ActaFlag[] }
 
 /**
  * For comparison only (`legacyGate`, the ungated report its only caller): the note that opens
- * every hold the pre-#72 shelf gate makes, so the report can tell the gate's holds from the
- * guards'. The gate held an AAS entry whose category's shelves (CREATED_CATEGORIES) none of
+ * every hold the pre-#72 shelf gate makes (each also marked `legacyGate` on the row, which is
+ * what the report reads). The gate held an AAS entry whose category's shelves (CREATED_CATEGORIES) none of
  * the pope's harvested shelves carries, and the three categories #72 began creating were
  * NOT_CREATED rows; both are restored, as `not-created-category` holds under this note.
  */
@@ -627,11 +636,11 @@ export function createFromActa(
   const held: ActaHoldRow[] = [];
   const created: ActaCreated[] = [];
   const flagged: ActaFlag[] = [];
-  const hold = (entry: ActaEntry, reason: HoldReason, note: string, candidates: DocumentRecord[] | ActaCandidate[] = []) =>
-    held.push({
-      entry, reason, note,
-      candidates: candidates.map((c) => ('issuerId' in c ? candidateOf(c) : c)),
-    });
+  const hold = (entry: ActaEntry, reason: HoldReason, note: string, candidates: DocumentRecord[] | ActaCandidate[] = []): ActaHoldRow => {
+    const row: ActaHoldRow = { entry, reason, note, candidates: candidates.map((c) => ('issuerId' in c ? candidateOf(c) : c)) };
+    held.push(row);
+    return row;
+  };
 
   // §2.3: what the join could not evidence stays with the join's report.
   for (const a of result.ambiguous) {
@@ -673,7 +682,7 @@ export function createFromActa(
       ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
       : headingClass;
     if (options.legacyGate && LEGACY_NOT_CREATED.has(category.id)) {
-      hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: ${category.id} was not created from the Acta`, u.sameDate);
+      hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: ${category.id} was not created from the Acta`, u.sameDate).legacyGate = true;
       continue;
     }
     if (row === undefined || cls === null) {
@@ -692,7 +701,7 @@ export function createFromActa(
     // class is the taxonomy's, the shelves are accessory, and the widened guard below
     // answers whether the act is already registered.
     if (options.legacyGate && !ass && !row.shelves.some((s) => pope.shelves.includes(s))) {
-      hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: the ${row.shelves.join('/')} shelf is not harvested for ${issuerId}`);
+      hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: the ${row.shelves.join('/')} shelf is not harvested for ${issuerId}`).legacyGate = true;
       continue;
     }
     if (entry.date < began) {
@@ -822,7 +831,7 @@ export function createFromActa(
         hold(entry, 'same-incipit-elsewhere', note, anyGenre);
         continue;
       }
-      flagged.push({ entry, record, reason: 'same-incipit-elsewhere', note, candidates: anyGenre.map(candidateOf) });
+      flagged.push({ entry, record, reason: 'same-incipit-elsewhere', note, candidates: anyGenre.map(candidateOf), pinnedOnly: false });
     }
     const notes: string[] = [];
     // Reported, never a hold: an incipit-less shelf record of the genre a day off is the
@@ -966,9 +975,11 @@ export function createFromActa(
       }
       // A pinned member is flagged once per reason: beside a flag the widened guard raised,
       // the run's candidates join it.
+      // Pinned-only while every candidate, of the shelf or of the run, is a pinned record of the run.
+      const pinnedOnly = others.every((o) => isPinned.has(o));
       const prior = flagged.find((f) => f.record === c.record && f.reason === rule.reason);
-      if (prior === undefined) flagged.push({ entry: c.entry, record: c.record, reason: rule.reason, note, candidates });
-      else { prior.note += `; ${note}`; prior.candidates.push(...candidates); }
+      if (prior === undefined) flagged.push({ entry: c.entry, record: c.record, reason: rule.reason, note, candidates, pinnedOnly });
+      else { prior.note += `; ${note}`; prior.candidates.push(...candidates); prior.pinnedOnly &&= pinnedOnly; }
     }
   }
   for (const c of inRunHeld) collided.add(c);
