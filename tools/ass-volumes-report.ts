@@ -318,7 +318,7 @@ const bornN = assBorn(allDocs, (v) => SAMPLE_VOLUMES.includes(v)).length;
  * references its hold rests on. Computed only when the two counts differ.
  */
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const longDate = (iso: string): string => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTH_NAMES[m - 1]} ${y}`; };
+const longDate = (iso: string): string => { const [y, m, d] = iso.split('-').map(Number) as [number, number, number]; return `${d} ${MONTH_NAMES[m - 1]} ${y}`; };
 const sampleOnlyHolds = (): string => {
   const bornKeys = new Set(assBorn(allDocs, (v) => SAMPLE_VOLUMES.includes(v)).map((d) => overrideKey(d.acta!)));
   const only = creation.created.filter((c) => !bornKeys.has(overrideKey(c.entry)));
