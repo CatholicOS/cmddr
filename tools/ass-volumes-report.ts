@@ -494,13 +494,13 @@ for (const [k, r] of readings) p(`| ${k} | ${r.pope} | ${md(r.category)} | ${r.d
 p();
 p('## 3. The join (spec §5)');
 p();
-p('| Source | Entries | In a harvested category | Matched | unique | opening | toponym | curated | Ambiguous | Unmatched | Skipped (category not harvested) | Claimed twice | Shared pages |');
+p('| Source | Entries | In a harvested or create-only category | Matched | unique | opening | toponym | curated | Ambiguous | Unmatched | Skipped (category not harvested) | Claimed twice | Shared pages |');
 p('|---|---|---|---|---|---|---|---|---|---|---|---|---|');
 for (const s of sources) {
   const es = of(s.key);
   const ms = result.matches.filter((m) => `ass-${m.entry.volume}` === s.key);
   const by = (b: string) => ms.filter((m) => m.by === b).length;
-  p(`| ${s.key} | ${es.length} | ${es.filter((e) => (categoryForHeading(e.category)?.harvested ?? 'no') !== 'no').length} | ${ms.length} | ${by('unique')} | ${by('opening')} | ${by('toponym')} | ${by('curated')} | ${result.ambiguous.filter((a) => `ass-${a.entry.volume}` === s.key).length} | ${result.unmatched.filter((u) => `ass-${u.entry.volume}` === s.key).length} | ${result.skipped.filter((e) => `ass-${e.volume}` === s.key).length} | ${result.conflicts.filter((c) => c.entries.some((e) => `ass-${e.volume}` === s.key)).length} | ${result.sharedPages.filter((sp) => sp.matches.some((m) => `ass-${m.entry.volume}` === s.key)).length} |`);
+  p(`| ${s.key} | ${es.length} | ${es.filter(joined).length} | ${ms.length} | ${by('unique')} | ${by('opening')} | ${by('toponym')} | ${by('curated')} | ${result.ambiguous.filter((a) => `ass-${a.entry.volume}` === s.key).length} | ${result.unmatched.filter((u) => `ass-${u.entry.volume}` === s.key).length} | ${result.skipped.filter((e) => `ass-${e.volume}` === s.key).length} | ${result.conflicts.filter((c) => c.entries.some((e) => `ass-${e.volume}` === s.key)).length} | ${result.sharedPages.filter((sp) => sp.matches.some((m) => `ass-${m.entry.volume}` === s.key)).length} |`);
 }
 p();
 p('### 3.1 Matches');
@@ -532,7 +532,7 @@ for (const u of result.unmatched as (ActaUnmatched & { entry: AssEntry })[]) {
   p(`| ${cite(u.entry)} | ${md(u.entry.category)} | ${u.entry.date} | *${md(u.entry.opening)}* | ${md(u.entry.description)} | ${undated ? unresolved(u.entry) : candidateList(u.sameDate)} | ${undated ? 'unresolved' : candidateList(u.nearMisses)} |`);
 }
 p();
-p('### 3.4 Skipped: categories the registry does not harvest (the allocutions), with the shelf\'s same-date address');
+p('### 3.4 Skipped: categories the join does not attempt (neither harvested nor create-only), with the shelf\'s same-date address');
 p();
 p('| Reference | Category | Date | Opening | Shelf address on the date |');
 p('|---|---|---|---|---|');

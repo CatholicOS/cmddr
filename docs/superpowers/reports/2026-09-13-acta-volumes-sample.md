@@ -17,7 +17,7 @@ reading in the prose is the author's.
 ## 1. Parse rate per source
 
 Entries parsed over the lines of the pope parts that end in a page number (spec §4), with the lines consumed without an
-entry; the same over the harvested categories alone (what the join acts on); *opened without a page* counts the entries a
+entry; the same over the harvested categories alone (the shelf-harvested ones, the create-only address categories outside it); *opened without a page* counts the entries a
 date line opened that never reached a page number, *month-only* the entries the index dates to the month (a printed
 month, a blank day: kept, matched by incipit within the month, never created). A source under 95 % is explained below,
 not used silently.
@@ -98,18 +98,23 @@ is listed under §9, *Page not recovered*.
 
 ## 2. Headline per source
 
-| Source | Popes | Entries | In harvested categories | Matched | Ambiguous | Claimed twice | Unmatched | Created | Held | Non-harvested (counted) | Dated > 1 year before the volume | Documents of the popes without an entry |
+| Source | Popes | Entries | In harvested or create-only categories | Matched | Ambiguous | Claimed twice | Unmatched | Created | Held | Non-harvested (counted) | Dated > 1 year before the volume | Documents of the popes without an entry |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1909 | Pius X | 5 | 5 | 1 | 0 | 0 | 2 | 2 | 2 | 0 | 0 | 13 |
-| 1917-I | Benedictus XV | 94 | 92 | 6 | 0 | 0 | 87 | 55 | 32 | 2 | 16 | 2 |
-| 1931 | Pius XI | 76 | 73 | 4 | 0 | 0 | 69 | 61 | 9 | 3 | 6 | 2 |
-| 1958 | Pius XII, Ioannes XXIII | 179 | 132 | 73 | 7 | 0 | 90 | 73 | 24 | 47 | 1 | 7 |
-| 1978 | Paulus VI, Ioannes Paulus I, Ioannes Paulus II | 162 | 72 | 29 | 0 | 0 | 124 | 105 | 19 | 90 | 0 | 7 |
-| 2012 | Benedictus XVI | 151 | 61 | 24 | 2 | 0 | 112 | 90 | 24 | 90 | 17 | 15 |
-| **Total** | | **667** | **435** | **137** | **9** | **0** | **484** | **386** | **110** | **232** | **40** | **46** |
+| 1917-I | Benedictus XV | 94 | 93 | 6 | 0 | 0 | 87 | 55 | 32 | 1 | 16 | 2 |
+| 1931 | Pius XI | 76 | 74 | 4 | 0 | 0 | 69 | 61 | 9 | 2 | 6 | 2 |
+| 1958 | Pius XII, Ioannes XXIII | 179 | 170 | 73 | 7 | 0 | 90 | 73 | 24 | 9 | 1 | 7 |
+| 1978 | Paulus VI, Ioannes Paulus I, Ioannes Paulus II | 162 | 153 | 29 | 0 | 0 | 124 | 105 | 19 | 9 | 0 | 7 |
+| 2012 | Benedictus XVI | 151 | 138 | 24 | 2 | 0 | 112 | 90 | 24 | 13 | 17 | 15 |
+| **Total** | | **667** | **633** | **137** | **9** | **0** | **484** | **386** | **110** | **34** | **40** | **46** |
 
 *Claimed twice* counts the documents two entries both match (§5), as the 2015–2024 report does; a document claimed from
-two sources counts in each. *Unmatched* counts the entries of a harvested or partly harvested category the join left without a document (each is
+two sources counts in each. *In harvested or create-only categories* counts the entries the join attempts: those of a harvested or
+partly harvested category, and those of a create-only one -- the address categories of the homilies and addresses spec (§4,
+*Harvested* `no (create-only)`), whose shelves are not harvested and which no class rule joins: a curated `ACTA_MATCH_OVERRIDES` row
+alone matches one, and the rest pass to the creator as unmatched. *Non-harvested (counted)* is every other entry (§13, whose
+table also lists the create-only categories, marked). *Unmatched*
+counts the attempted entries the join left without a document (each is
 listed in §6 with a belief); *Created* and *Held* partition them, with the ambiguous and doubly-claimed entries, by the
 creator's rules (§8, §9). *Dated > 1 year before the volume* counts the acts a volume publishes late (spec §2: an entry can be
 dated years earlier; 1917 prints letters of 1910 and 1915). *Documents of the popes without an entry* counts the harvested
@@ -142,7 +147,8 @@ shelf documents of the source's popes dated in the volume year that carry no `ac
 ## 3. Per source and per category, and the parser defects
 
 Parsed / matched / ambiguous / unmatched for every category the era prints, with the mapping decided for each heading
-(§4); a category of the *no* row is counted only.
+(§4); a category of the *no* row is counted only, unless it is `no (create-only)`: an address category of the homilies and
+addresses spec, whose shelf is not harvested but whose entries the join attempts, by a curated row alone (§2).
 
 | Category | Harvested | 1909 | 1917-I | 1931 | 1958 | 1978 | 2012 |
 |---|---|---|---|---|---|---|---|
@@ -155,9 +161,9 @@ Parsed / matched / ambiguous / unmatched for every category the era prints, with
 | Litterae Decretales | partly |  |  |  |  | 2 / 0 / 0 / 2 | 9 / 0 / 0 / 9 |
 | Epistulae | partly |  | 41 / 0 / 0 / 41 | 15 / 0 / 0 / 15 | 19 / 13 / 5 / 1 | 6 / 3 / 0 / 3 |  |
 | Chirographa | no |  |  | 2 |  |  |  |
-| Homiliae | no |  |  |  |  | 11 | 34 |
-| Allocutiones | no |  |  |  | 38 | 70 | 43 |
-| Sermones | no |  | 1 | 1 |  |  |  |
+| Homiliae | no (create-only) |  |  |  |  | 11 / 0 / 0 / 11 | 34 / 0 / 0 / 34 |
+| Allocutiones | no (create-only) |  |  |  | 38 / 0 / 0 / 38 | 70 / 0 / 0 / 70 | 43 / 0 / 0 / 43 |
+| Sermones | no (create-only) |  | 1 / 0 / 0 / 1 | 1 / 0 / 0 / 1 |  |  |  |
 | Nuntii | partly |  |  |  | 3 / 0 / 0 / 3 | 7 / 3 / 0 / 4 | 23 / 11 / 0 / 12 |
 | Nuntii televisifici | partly |  |  |  |  |  | 1 / 0 / 0 / 1 |
 | Nuntii radiophonici | partly |  |  | 1 / 0 / 0 / 1 | 12 / 1 / 0 / 11 | 3 / 2 / 0 / 1 |  |
@@ -472,7 +478,7 @@ the fixture prints it. No heading was left `unknown` (§1).
 | ACTA SACRI CONSISTORII | 1917-I | Consistoria | — | no | no (not harvested) |
 | ADHORTATIO AD POPULORUM BELLIOERANTIUM MODERATORES | 1917-I | Adhortationes Apostolicae | `apostolic-exhortation` | yes | yes (every pope: the apost_exhortations shelf gates nothing, #72) |
 | ADHORTATIONES APOSTOLICAE POSTSYNODALES | 2012 | Adhortationes Apostolicae | `apostolic-exhortation` | yes | yes (every pope: the apost_exhortations shelf gates nothing, #72) |
-| ALLOCUTIONES | 1958, 1978, 2012 | Allocutiones | `discourse-address` | no | yes (every pope: the speeches shelf gates nothing, #72) |
+| ALLOCUTIONES | 1958, 1978, 2012 | Allocutiones | `discourse-address` | no (create-only) | yes (every pope, create-only: the homilies and addresses spec; a curated row alone matches one) |
 | CHIROGRAPHE | 1931 | Chirographa | — | no | no (not harvested) |
 | CONSTITUTIONES APOSTOLICAE | 1909, 1931, 1958, 1978, 2012 | Constitutiones Apostolicae | `papal-bull`+apostolic-constitution | yes | yes (every pope: the apost_constitutions/apost-constitutions shelf gates nothing, #72) |
 | CONVENTIO | 1958, 1978 | Conventiones | — | no | no (not harvested) |
@@ -481,7 +487,7 @@ the fixture prints it. No heading was left `unknown` (§1).
 | EPISTOLAE | 1917-I, 1931 | Epistulae | `letter` | partly | yes (every pope: the letters shelf gates nothing, #72) |
 | EPISTULA ENCYCLICA | 1958 | Litterae Encyclicae | `encyclical` | yes | yes (every pope: the encyclicals shelf gates nothing, #72) |
 | EPISTULAE | 1958, 1978 | Epistulae | `letter` | partly | yes (every pope: the letters shelf gates nothing, #72) |
-| HOMILIAE | 1978, 2012 | Homiliae | `homily` | no | yes (every pope: the homilies shelf gates nothing, #72) |
+| HOMILIAE | 1978, 2012 | Homiliae | `homily` | no (create-only) | yes (every pope, create-only: the homilies and addresses spec; a curated row alone matches one) |
 | LITTERAE APOSTOLICAE MOTU PROPRIO DATAE | 1978 | Litterae Apostolicae Motu proprio datae | `apostolic-letter`+motu-proprio | yes | yes (every pope: the motu_proprio shelf gates nothing, #72) |
 | LITTERAE APOSTOLICAE «MOTU PROPRIO» DATAE | 2012 | Litterae Apostolicae Motu proprio datae | `apostolic-letter`+motu-proprio | yes | yes (every pope: the motu_proprio shelf gates nothing, #72) |
 | LITTERAE APOSTOLICAE | 1909, 1917-I, 1931, 1958, 1978, 2012 | Litterae Apostolicae | `apostolic-letter` (not motu-proprio,in-forma-brevis) | yes | yes (every pope: the apost_letters shelf gates nothing, #72) |
@@ -499,7 +505,7 @@ the fixture prints it. No heading was left `unknown` (§1).
 | NUNTIUS TELEVISIFICUS | 2012 | Nuntii televisifici | `message` | partly | yes (every pope: the pont-messages shelf gates nothing, #72) |
 | SACRA CONSISTORIA | 1958 | Consistoria | — | no | no (not harvested) |
 | SECRETARIA STATUS | 2012 | Secretaria Status | — | no | no (not harvested) |
-| SERMO | 1917-I, 1931 | Sermones | `discourse-address` | no | yes (every pope: the speeches shelf gates nothing, #72) |
+| SERMO | 1917-I, 1931 | Sermones | `discourse-address` | no (create-only) | yes (every pope, create-only: the homilies and addresses spec; a curated row alone matches one) |
 
 Decisions the spec left open, taken here with the evidence beside each row of `categories.ts`: *Epistula encyclica* (1958,
 *Ad Apostolorum Principis*) maps to the encyclicals row, since vatican.va's encyclicals shelf carries the act; the two-line
@@ -511,7 +517,7 @@ for every pope, no shelf gating creation (#72); *Nuntii scripto dati* (1958, 197
 harvested annual series; *Nuntii radiophonici* / *Nuncium radiophonicum* / *Nuntii radiotelevisifici* to a new row mapping to
 `message` and `urbi-et-orbi` as `partly` -- the Christmas and Easter *Urbi et Orbi* among them are on the harvested urbi
 shelves and match (§12) -- created from never, and counted for #27 (`medium`) rather than applied; *Sermo*/*Sermones* to a
-new row of the speeches class, not harvested; *Nuntii gratulatorii* and *Nuntii telegraphici* to rows of their own, not
+new row of the speeches class, not harvested (created since the homilies and addresses spec, §4); *Nuntii gratulatorii* and *Nuntii telegraphici* to rows of their own, not
 harvested; *Acta Sacri Consistorii* and *Sacra Consistoria* to *Consistoria* (the parser no longer takes the former for a
 part heading); *Chirographe* (OCR) to *Chirographa*; *Homilia*, *Conventio*, *Nuntius televisificus*, the plural
 *Adhortationes apostolicae postsynodales* and the 2012 *Litterae Apostolicae «Motu proprio» datae* to their rows. (Since
@@ -584,7 +590,7 @@ A row of `ACTA_PAGE_CORRECTIONS` (curation.ts) replaces the page an index line p
 with the page the volume opens the act at, both read; the entry is matched, created and checked for a shared page at the act's page.
 None among the era's sources.
 
-## 6. Unmatched entries in harvested and partly harvested categories
+## 6. Unmatched entries in harvested, partly harvested and create-only categories
 
 <details><summary><b>1909 · Litterae Apostolicae</b> — 2 unmatched</summary>
 
@@ -2136,8 +2142,8 @@ The registry total also counts the 177 documents created from the *Acta Sanctae 
 
 Harvested shelf documents of each source's popes dated in the volume year that carry no `acta`, per genre class; the
 formal genres are listed. A December act belongs to the next volume; an act whose index line the OCR damaged is in §3;
-a class the index files under a category the registry does not attempt (*Epistulae* for a pope whose letters shelf is
-not harvested, homilies, allocutions) is counted in §3.
+a class the index files under a category the join does not attempt is counted in §3 and §13; one the index files under a
+create-only category (homilies, sermons, allocutions) the join matches by a curated row alone, and the creator's guards decide (§8, §9).
 
 <details><summary><b>1909</b> — 13 without an entry (letter 9; apostolic-letter 4); 4 of the formal genres listed</summary>
 
@@ -2191,15 +2197,15 @@ not harvested, homilies, allocutions) is counted in §3.
 | `mag:benedictus-xvi/robensis-2012` | 2012-02-11 | papal-bull+apostolic-constitution | Constitutiones Apostolicae (AAS 104 (2012) 400: *Ad expeditius*); Constitutiones Apostolicae (AAS 104 (2012) 401: *Ad aptius provehendam*) | ambiguous (§5) |
 | `mag:benedictus-xvi/tenkodogoensis-2012` | 2012-02-11 | papal-bull+apostolic-constitution | Constitutiones Apostolicae (AAS 104 (2012) 400: *Ad expeditius*); Constitutiones Apostolicae (AAS 104 (2012) 401: *Ad aptius provehendam*) | ambiguous (§5) |
 | `mag:benedictus-xvi/segheneitensis-2012` | 2012-02-13 | papal-bull+apostolic-constitution | — | no index entry on this date |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-07-1` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-07-2` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-1` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-2` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-3` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-4` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-5` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-6` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
-| `mag:benedictus-xvi/apostolic-letter-2012-10-21-7` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, not harvested |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-07-1` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-07-2` | 2012-10-07 | apostolic-letter | Homiliae (AAS 104 (2012) 874: Ad Episcoporum Synodum aperiendam Ecclesiaeque doctores S. Ioannem a A) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-1` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-2` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-3` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-4` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-5` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-6` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
+| `mag:benedictus-xvi/apostolic-letter-2012-10-21-7` | 2012-10-21 | apostolic-letter | Homiliae (AAS 104 (2012) 883: In Canonizatione beatorum Iacobi Berthieu, Petri Calungsod, Ioannis Ba) | the index files the act of this date under Homiliae, a create-only category the class rule never joins (§8, §9) |
 | `mag:benedictus-xvi/gbokensis-2012` | 2012-12-29 | papal-bull+apostolic-constitution | — | December: the next volume |
 | `mag:benedictus-xvi/katsinensis-alensis-2012` | 2012-12-29 | papal-bull+apostolic-constitution | — | December: the next volume |
 
@@ -2391,9 +2397,9 @@ not harvested, homilies, allocutions) is counted in §3.
 | Category | Registry | 1909 | 1917-I | 1931 | 1958 | 1978 | 2012 | Total |
 |---|---|---|---|---|---|---|---|---|
 | Chirographa | — | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
-| Homiliae | `homily` | 0 | 0 | 0 | 0 | 11 | 34 | 45 |
-| Allocutiones | `discourse-address` | 0 | 0 | 0 | 38 | 70 | 43 | 151 |
-| Sermones | `discourse-address` | 0 | 1 | 1 | 0 | 0 | 0 | 2 |
+| Homiliae (create-only: attempted, §2; created, §8) | `homily` | 0 | 0 | 0 | 0 | 11 | 34 | 45 |
+| Allocutiones (create-only: attempted, §2; created, §8) | `discourse-address` | 0 | 0 | 0 | 38 | 70 | 43 | 151 |
+| Sermones (create-only: attempted, §2; created, §8) | `discourse-address` | 0 | 1 | 1 | 0 | 0 | 0 | 2 |
 | Nuntii radiophonici | `message`, `urbi-et-orbi` | 0 | 0 | 1 | 12 | 3 | 0 | 16 |
 | Nuntii gratulatorii | `message` | 0 | 0 | 0 | 0 | 8 | 0 | 8 |
 | Nuntii telegraphici | — | 0 | 0 | 0 | 2 | 0 | 0 | 2 |

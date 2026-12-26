@@ -79,6 +79,12 @@ const isAddressEntry = (e: ActaEntry) => ADDRESS_CATEGORIES.has(catId(e));
 // An unregistered heading is 'unknown', never silently 'no': matchActa skips such an entry,
 // and the report must say so rather than count it among the categories not harvested.
 const harvestedness = (e: ActaEntry): 'yes' | 'partly' | 'no' | 'unknown' => cat(e)?.harvested ?? 'unknown';
+/**
+ * A create-only category (categories.ts `createOnly`: the address categories of the homilies and addresses spec):
+ * no shelf harvested, yet the join attempts its entries -- by a curated ACTA_MATCH_OVERRIDES row alone, no class
+ * rule -- and passes the rest to the creator as unmatched.
+ */
+const isCreateOnly = (e: ActaEntry): boolean => cat(e)?.createOnly === true;
 const unseenHeadings = new Map<string, number>();
 for (const e of entries) if (cat(e) === null) unseenHeadings.set(e.category, (unseenHeadings.get(e.category) ?? 0) + 1);
 const cite = (e: ActaEntry) => `AAS ${e.volume} (${e.year}) ${e.page}`;
@@ -221,32 +227,37 @@ if (missing.length) p(`\n**Missing fixtures:** ${missing.join(', ')}.`);
 p();
 p('## 1. Headline');
 p();
-p('| Volume year | Parsed | In harvested categories | Matched | Ambiguous | Claimed twice | Unmatched (harvested) | Unmatched (partly harvested) | Created | Held | Non-harvested (counted) | Francis documents without an entry |');
-p('|---|---|---|---|---|---|---|---|---|---|---|---|');
-const totals = { parsed: 0, attempted: 0, matched: 0, ambiguous: 0, conflicts: 0, unY: 0, unP: 0, created: 0, held: 0, non: 0, without: 0 };
+p('| Volume year | Parsed | In harvested or create-only categories | Matched | Ambiguous | Claimed twice | Unmatched (harvested) | Unmatched (partly harvested) | Unmatched (create-only) | Created | Held | Non-harvested (counted) | Francis documents without an entry |');
+p('|---|---|---|---|---|---|---|---|---|---|---|---|---|');
+const totals = { parsed: 0, attempted: 0, matched: 0, ambiguous: 0, conflicts: 0, unY: 0, unP: 0, unC: 0, created: 0, held: 0, non: 0, without: 0 };
 for (const y of years) {
   const es = parsed.get(y)!.entries;
-  const attempted = es.filter((e) => harvestedness(e) === 'yes' || harvestedness(e) === 'partly');
+  const attempted = es.filter((e) => harvestedness(e) === 'yes' || harvestedness(e) === 'partly' || isCreateOnly(e));
   const matched = result.matches.filter((m) => String(m.entry.year) === y).length;
   const ambiguous = result.ambiguous.filter((a) => String(a.entry.year) === y).length;
   const conflicts = result.conflicts.filter((c) => c.entries.some((e) => String(e.year) === y)).length;
   const unY = result.unmatched.filter((u) => String(u.entry.year) === y && harvestedness(u.entry) === 'yes').length;
   const unP = result.unmatched.filter((u) => String(u.entry.year) === y && harvestedness(u.entry) === 'partly').length;
+  const unC = result.unmatched.filter((u) => String(u.entry.year) === y && isCreateOnly(u.entry)).length;
   const created = creation.created.filter((c) => String(c.entry.year) === y).length;
   const held = creation.held.filter((h) => String(h.entry.year) === y).length;
   const non = es.length - attempted.length;
   const without = francis.filter((d) => d.date.startsWith(y) && !d.acta).length;
-  p(`| ${y} | ${es.length} | ${attempted.length} | ${matched} | ${ambiguous} | ${conflicts} | ${unY} | ${unP} | ${created} | ${held} | ${non} | ${without} |`);
+  p(`| ${y} | ${es.length} | ${attempted.length} | ${matched} | ${ambiguous} | ${conflicts} | ${unY} | ${unP} | ${unC} | ${created} | ${held} | ${non} | ${without} |`);
   totals.parsed += es.length; totals.attempted += attempted.length; totals.matched += matched; totals.ambiguous += ambiguous;
-  totals.conflicts += conflicts; totals.unY += unY; totals.unP += unP; totals.created += created; totals.held += held;
+  totals.conflicts += conflicts; totals.unY += unY; totals.unP += unP; totals.unC += unC; totals.created += created; totals.held += held;
   totals.non += non; totals.without += without;
 }
-p(`| **Total** | **${totals.parsed}** | **${totals.attempted}** | **${totals.matched}** | **${totals.ambiguous}** | **${result.conflicts.length}** | **${totals.unY}** | **${totals.unP}** | **${totals.created}** | **${totals.held}** | **${totals.non}** | **${totals.without}** |`);
+p(`| **Total** | **${totals.parsed}** | **${totals.attempted}** | **${totals.matched}** | **${totals.ambiguous}** | **${result.conflicts.length}** | **${totals.unY}** | **${totals.unP}** | **${totals.unC}** | **${totals.created}** | **${totals.held}** | **${totals.non}** | **${totals.without}** |`);
 p();
 p('*Claimed twice* counts documents two entries of the year both match (neither is written; §5; one pair spans 2021 and 2022,');
 p('so the years sum to one more than the total). *Created* counts the AAS-only documents made from the year\'s entries (§8) and');
-p('*Held* the entries in a harvested category that were neither matched nor created, with the reason (§9); the two sum, with');
-p('*Matched*, to *In harvested categories* (a document claimed twice holds both its entries). *Francis documents without an');
+p('*Held* the attempted entries that were neither matched nor created, with the reason (§9); the two sum, with');
+p('*Matched*, to *In harvested or create-only categories* (a document claimed twice holds both its entries). That column counts the');
+p('entries the join attempts: of a harvested or partly harvested category, and of a create-only one -- the address categories of');
+p('the homilies and addresses spec, whose shelves are not harvested and which no class rule joins: a curated `ACTA_MATCH_OVERRIDES`');
+p('row alone matches one, and the rest pass to the creator as *Unmatched (create-only)*. *Non-harvested (counted)* is every other');
+p('entry (§10, whose table also lists the create-only categories, marked). *Francis documents without an');
 p('entry* counts the harvested shelf documents dated in the volume year that carry no `acta` (§11); the December ones belong to the next');
 p('volume, and 2024\'s December acts to the 2025 index, which does not exist yet.');
 p();
@@ -346,7 +357,8 @@ p('## 2. Per year and per category');
 p();
 p('Parsed / matched / ambiguous / unmatched, for every category the index prints; an entry withheld because its document is');
 p('claimed twice (§5) is in none of the last three. A category of the *no* row is not attempted (its count is the material');
-p('for a future harvest); *partly* marks a class only part of which is on a harvested shelf.');
+p('for a future harvest) unless it is `no (create-only)`: an address category of the homilies and addresses spec, whose shelf is');
+p('not harvested but whose entries the join attempts, by a curated row alone; *partly* marks a class only part of which is on a harvested shelf.');
 p();
 p(`| Category | Harvested | ${years.map((y) => `${y}`).join(' | ')} |`);
 p(`|---|---|${years.map(() => '---').join('|')}|`);
@@ -354,14 +366,14 @@ for (const c of ACTA_CATEGORIES) {
   const cellsFor = years.map((y) => {
     const es = parsed.get(y)!.entries.filter((e) => cat(e)?.id === c.id);
     if (es.length === 0) return '';
-    if (c.harvested === 'no') return `${es.length}`;
+    if (c.harvested === 'no' && c.createOnly !== true) return `${es.length}`;
     const m = result.matches.filter((x) => String(x.entry.year) === y && cat(x.entry)?.id === c.id).length;
     const a = result.ambiguous.filter((x) => String(x.entry.year) === y && cat(x.entry)?.id === c.id).length;
     const u = result.unmatched.filter((x) => String(x.entry.year) === y && cat(x.entry)?.id === c.id).length;
     return `${es.length} / ${m} / ${a} / ${u}`;
   });
   if (cellsFor.every((x) => x === '')) continue;
-  p(`| ${c.id} | ${c.harvested} | ${cellsFor.join(' | ')} |`);
+  p(`| ${c.id} | ${c.harvested}${c.createOnly === true ? ' (create-only)' : ''} | ${cellsFor.join(' | ')} |`);
 }
 p();
 if (unseenHeadings.size === 0) {
@@ -604,7 +616,7 @@ p();
 // Held (AAS-only documents spec §3, §6)
 p('## 9. Held');
 p();
-p('Every entry of a harvested category that was neither matched nor created, per reason. The four guard reasons of spec §3 —');
+p('Every entry of a harvested or create-only category that was neither matched nor created, per reason. The four guard reasons of spec §3 —');
 p('*class mismatch*, *possible identity*, *near-miss*, *same incipit elsewhere* — carry the candidate ids; the rest are the');
 p('creation conditions of §2 (a category not created from the *Acta*, an act of an earlier pontificate, an ambiguous entry, a');
 p('document two entries claim; no shelf gates creation since #72, the guard deciding whether the pope\'s harvested records hold');
@@ -675,14 +687,16 @@ const HOLD_LABELS: Record<HoldReason, string> = {
 // Non-harvested
 p('## 10. Non-harvested categories');
 p();
-p('Counted per category and year: the material for the *letters*, *speeches*, *homilies* and *pont-messages* harvests.');
+p('Counted per category and year: the material for the *letters*, *speeches*, *homilies* and *pont-messages* harvests. A');
+p('create-only category (the address categories of the homilies and addresses spec) is counted here, its shelf not harvested,');
+p('though the join attempts its entries and the creator makes them (§1, §8).');
 p();
 p(`| Category | Registry | ${years.join(' | ')} | Total |`);
 p(`|---|---|${years.map(() => '---').join('|')}|---|`);
 for (const c of ACTA_CATEGORIES.filter((c) => c.harvested === 'no')) {
   const ns = years.map((y) => parsed.get(y)!.entries.filter((e) => cat(e)?.id === c.id).length);
   if (ns.every((n) => n === 0)) continue;
-  p(`| ${c.id} | ${c.classes.length ? c.classes.map((k) => `\`${k.genre}\``).join(", ") : "—"} | ${ns.join(' | ')} | ${ns.reduce((a, b) => a + b, 0)} |`);
+  p(`| ${c.id}${c.createOnly === true ? ' (create-only)' : ''} | ${c.classes.length ? c.classes.map((k) => `\`${k.genre}\``).join(", ") : "—"} | ${ns.join(' | ')} | ${ns.reduce((a, b) => a + b, 0)} |`);
 }
 p();
 
@@ -721,7 +735,8 @@ for (const d of window.filter((d) => FORMAL.has(d.genre ?? '')).sort((a, b) => a
   if (d.date.slice(5, 7) === '12' && d.date.slice(0, 4) === '2024') reading = 'December 2024: the 2025 volume';
   else if (same.some((e) => result.ambiguous.some((a) => a.entry === e && a.candidates.some((c) => c.id === d.id)))) reading = 'ambiguous (§4)';
   else if (same.some((e) => result.conflicts.some((c) => c.documentId === d.id))) reading = 'claimed twice (§5)';
-  else if (same.some((e) => harvestedness(e) === 'no')) reading = `the index files the act of this date under ${same.filter((e) => harvestedness(e) === 'no').map(catId).join(', ')}, not harvested`;
+  else if (same.some((e) => harvestedness(e) === 'no' && !isCreateOnly(e))) reading = `the index files the act of this date under ${same.filter((e) => harvestedness(e) === 'no' && !isCreateOnly(e)).map(catId).join(', ')}, not harvested`;
+  else if (same.some(isCreateOnly)) reading = `the index files the act of this date under ${[...new Set(same.filter(isCreateOnly).map(catId))].join(', ')}, a create-only category the class rule never joins (§8, §9)`;
   else if (same.some((e) => harvestedness(e) === 'yes' || harvestedness(e) === 'partly')) reading = 'class mismatch or another act of the date (§6)';
   else reading = 'no index entry on this date: not in AAS 2015–2024 under any category';
   p(`| \`${d.id}\` | ${d.date} | ${k} | ${md(sameTxt)} | ${md(reading)} |`);

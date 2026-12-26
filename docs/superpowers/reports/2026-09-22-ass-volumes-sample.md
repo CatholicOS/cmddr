@@ -463,13 +463,13 @@ reading with a narrower correction. That is a curation decision for the era that
 
 ## 3. The join (spec §5)
 
-| Source | Entries | In a harvested category | Matched | unique | opening | toponym | curated | Ambiguous | Unmatched | Skipped (category not harvested) | Claimed twice | Shared pages |
+| Source | Entries | In a harvested or create-only category | Matched | unique | opening | toponym | curated | Ambiguous | Unmatched | Skipped (category not harvested) | Claimed twice | Shared pages |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ass-1 | 3 | 2 | 1 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
-| ass-12 | 12 | 10 | 5 | 5 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 |
+| ass-1 | 3 | 3 | 1 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
+| ass-12 | 12 | 12 | 5 | 5 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 |
 | ass-23 | 13 | 13 | 9 | 9 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
-| ass-33 | 27 | 25 | 21 | 21 | 0 | 0 | 0 | 0 | 5 | 1 | 0 | 0 |
-| ass-41 | 44 | 40 | 29 | 27 | 2 | 0 | 0 | 0 | 15 | 0 | 0 | 0 |
+| ass-33 | 27 | 26 | 21 | 21 | 0 | 0 | 0 | 0 | 5 | 1 | 0 | 0 |
+| ass-41 | 44 | 44 | 29 | 27 | 2 | 0 | 0 | 0 | 15 | 0 | 0 | 0 |
 
 ### 3.1 Matches
 
@@ -585,7 +585,7 @@ An entry the scanner dates `????-??-??` is *unresolved*: with no date to compare
 | ASS 41 (1908) 757 | BREVE | 1908-01-11 | *Inexhausta Deus charitate non desinit in Ecclesia sua* | Breve beatificationis Ven. Servae Dei Magdalenae Sophiae Barat, institutricis Societatis sororum a S. Corde Iesu. | — | — |
 | ASS 41 (1908) 766 | BREVE | 1908-05-03 | *Mirabilis in Sanctis suis Deus, omni tempore Ecclesiae* | Breve beatificationis Ven. Servi Dei Gabrielis a dolorosa Vir­ gine, clerici professi congregationis Clericorum regula­ rium excalceatorum SS. Crucis et Passionis D. N. I. C. | — | — |
 
-### 3.4 Skipped: categories the registry does not harvest (the allocutions), with the shelf's same-date address
+### 3.4 Skipped: categories the join does not attempt (neither harvested nor create-only), with the shelf's same-date address
 
 | Reference | Category | Date | Opening | Shelf address on the date |
 |---|---|---|---|---|
