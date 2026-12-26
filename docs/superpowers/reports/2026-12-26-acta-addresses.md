@@ -6,15 +6,15 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 
 ## 0. The committed data is reproduced
 
-- *Acta*-born records in the committed `data/documents/`: 10791. Created by the comparison run: 4485; by the plain run: 10791.
+- *Acta*-born records in the committed `data/documents/`: 10794. Created by the comparison run: 4485; by the plain run: 10794.
 - **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned. Every id the comparison run creates is committed, and the committed ids it does not create are exactly the plain run's new records (the generator throws where neither run reproduces them, or where either of these fails).
-- Shelf records read: 4975. Pins: 10791.
+- Shelf records read: 4975. Pins: 10794.
 
 ## 1. Totals
 
-- Created by the plain run: 10791 — 4485 re-created (created by both runs), **6306 new** (63 minted, 6243 provisional). Of the new, 6306 are entries of the six address categories or ACTA_CREATE_AS, 0 other entries.
+- Created by the plain run: 10794 — 4485 re-created (created by both runs), **6309 new** (63 minted, 6246 provisional). Of the new, 6309 are entries of the six address categories or ACTA_CREATE_AS, 0 other entries.
 - Records the comparison run creates and the plain run does not: 0.
-- Held by the plain run: 3061 rows on 3061 entries; of these, 420 rows on 420 entries of the six address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2645 rows.
+- Held by the plain run: 3058 rows on 3058 entries; of these, 417 rows on 417 entries of the six address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2645 rows.
 - Flags on pinned records: 776 by the plain run (49 §4.1, 727 §4.2 of the ungated report's split), 775 by the comparison run; new flags: 1 (§1.4).
 - ACTA_CREATE_AS rows: 49; created by the plain run: 49 (§10).
 
@@ -29,14 +29,14 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 | `rp:pius-xi` | 2 | 0 | 5 | 0 | 0 | 6 | 0 | 7 | 6 | 13 |
 | `rp:pius-xii` | 399 | 0 | 6 | 4 | 0 | 8 | 16 | 8 | 425 | 433 |
 | `rp:ioannes-xxiii` | 210 | 0 | 7 | 0 | 0 | 0 | 6 | 0 | 223 | 223 |
-| `rp:paulus-vi` | 1075 | 2 | 51 | 0 | 14 | 0 | 8 | 0 | 1150 | 1150 |
+| `rp:paulus-vi` | 1075 | 2 | 51 | 0 | 16 | 0 | 8 | 0 | 1152 | 1152 |
 | `rp:ioannes-paulus-i` | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | 8 |
-| `rp:ioannes-paulus-ii` | 1898 | 0 | 226 | 0 | 191 | 0 | 0 | 0 | 2315 | 2315 |
+| `rp:ioannes-paulus-ii` | 1898 | 0 | 226 | 0 | 192 | 0 | 0 | 0 | 2316 | 2316 |
 | `rp:benedictus-xvi` | 399 | 0 | 274 | 0 | 14 | 0 | 0 | 0 | 687 | 687 |
 | `rp:franciscus-i` | 977 | 0 | 446 | 0 | 5 | 0 | 0 | 0 | 1428 | 1428 |
-| **Total** | 5012 | 2 | 1015 | 4 | 224 | 19 | 30 | 63 | 6243 | 6306 |
+| **Total** | 5012 | 2 | 1015 | 4 | 227 | 19 | 30 | 63 | 6246 | 6309 |
 
-The per-pope rows total 6306, the new count (the generator throws where they differ).
+The per-pope rows total 6309, the new count (the generator throws where they differ).
 
 ### 1.2 Every entry of the six address categories, by outcome
 
@@ -71,9 +71,9 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | **Homiliae** | **all** | 1039 | 10 | 1015 | 0 | 14 |
 | Itinera Apostolica | Benedictus XVI | 17 | 0 | 14 | 0 | 3 |
 | Itinera Apostolica | Franciscus | 45 | 0 | 5 | 0 | 40 |
-| Itinera Apostolica | Ioannes Paulus II | 412 | 0 | 191 | 0 | 221 |
-| Itinera Apostolica | Paulus VI | 31 | 0 | 14 | 0 | 17 |
-| **Itinera Apostolica** | **all** | 505 | 0 | 224 | 0 | 281 |
+| Itinera Apostolica | Ioannes Paulus II | 412 | 0 | 192 | 0 | 220 |
+| Itinera Apostolica | Paulus VI | 31 | 0 | 16 | 0 | 15 |
+| **Itinera Apostolica** | **all** | 505 | 0 | 227 | 0 | 278 |
 | Sermones | Benedictus XV | 5 | 0 | 5 | 0 | 0 |
 | Sermones | Pius XI | 6 | 0 | 6 | 0 | 0 |
 | Sermones | Pius XII | 8 | 0 | 8 | 0 | 0 |
@@ -98,7 +98,7 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | fused-entry | 6 | 0 | 6 |
 | id-collision | 17 | 17 | 0 |
 | incipit-suspect | 8 | 2 | 6 |
-| itinera-rule | 241 | 0 | 241 |
+| itinera-rule | 238 | 0 | 238 |
 | listed-twice | 37 | 0 | 37 |
 | near-miss | 4 | 4 | 0 |
 | not-created-category | 879 | 883 | 0 |
@@ -108,7 +108,7 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | reprint | 8 | 7 | 1 |
 | same-incipit-elsewhere | 170 | 164 | 6 |
 | unresolvable-date | 484 | 481 | 3 |
-| **Total** | 3061 | 2645 | 420 |
+| **Total** | 3058 | 2645 | 417 |
 
 | Flag reason | Plain §4.1 | Plain §4.2 | Comparison §4.1 | Comparison §4.2 |
 |---|---:|---:|---:|---:|
@@ -197,13 +197,13 @@ Ruling 1 gives an AAS entry of the six address categories a provisional id; a mi
 | AAS 38 (1946) 15 | `mag:pius-xii/negli-ultimi-sei-anni-1945` | Sermones | `1945 Dec. 24 Negli ultimi sei anni. - A Ssmo D. N. Pio Pp. XII habitus, in pervigilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis . .. 15` |
 | AAS 45 (1953) 181 | `mag:pius-xii/vous-savez-1953` | Allocutiones | `1953 Mart. 15 Vous savez. - Ad Docentes et Alumnos Collegii Brugensis, vulgo « Collège d'Europe » nuncupati 181` |
 
-### 1.7 What rule A releases (2237)
+### 1.7 What rule A releases (2239)
 
-The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2237, of which 2237 of the six address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 494.
+The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2239, of which 2239 of the six address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 494.
 
 ## 2. Held, by reason
 
-The plain run's 420 holds of the six address categories and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.
+The plain run's 417 holds of the six address categories and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.
 
 ### 2.1 *possible-identity* (1), by candidate genre and shelf
 
@@ -312,13 +312,12 @@ Up to 5 examples per candidate genre, by reference:
 | ASS 37 (1904) 768 | 1905-04-24 | Allocutiones | `ASS 37 (1904) 768, ass-37-1904.txt (form-feed page 768), read 2026-12-26: l. 35 '(i) Die 24 Aprilis 1905 Sanctitas Sua in privata Audientia excepit iuvenes' -- 24 April 1905, in the volume of 1904-05; vatican.va agrees ('Maximae sint', 24 a…` | — | the incipit *i Die* cut from the opening '(i) Die 24 Aprilis 1905 Sanctitas Sua in' fails the sanity guard (a one-letter word other than the prepositions a and e); a reading of the store must settle the text, never a guess |
 | ASS 39 (1906) 28 | 1906-01-18 | Allocutiones | `ASS 39 (1906) 28, ass-39-1906.txt (form-feed page 28), read 2026-12-26: l. 36 '(i) In Audientia diei 18 Ianuarii 1906 Summus Pontifex respondit sermoni' -- 18 January 1906. Why the row stands: the scan reads the act at this page from its he…` | — | the incipit *I sentimenti* cut from the opening 'I sentimenti, che Voi, Venerabile Fratello, mi avete' fails the sanity guard (a one-letter word other than the prepositions a and e); a reading of the store must settle the text, never a guess |
 
-#### itinera-rule (241)
+#### itinera-rule (238)
 
 | Reference | Date | Category | Index line | Candidates | Note |
 |---|---|---|---|---|---|
 | AAS 56 (1964) 158 | 1964-05-04 | Itinera Apostolica | `» » 4 Preces in basilica Sancti Sepulcri et christifideles, Civitatum Rectores ac cives . . . . 158` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names an act of another kind (a prayer, a message or telegram, a declaration, a blessing) (other-kind) |
 | AAS 59 (1967) 593 | 1967-05-13 | Itinera Apostolica | `1967 Maii 13 In Convalle Iriensi habita, cum Sacrum Beatissimus Pater perageret 593` | `mag:paulus-vi/signum-magnum-1967` | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
-| AAS 59 (1967) 847 | 1967-07-26 | Itinera Apostolica | `Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives, qui laeti receperunt advenientem Summum Pontificem indeque progredientem, autoraeda vectum, ad antiquam urbem Ephe- sum, ut sacra loci illius monumenta inviseret 847` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names a crowd as its only addressee, as often the congregation of a Mass (crowd) |
 | AAS 59 (1967) 848 | 1967-07-26 | Itinera Apostolica | `Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedrali S. Ioannis 848` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names a crowd as its only addressee, as often the congregation of a Mass (crowd) |
 | AAS 59 (1967) 849 | 1967-07-26 | Itinera Apostolica | `Smyrnae in aëroportu habita, antequam^Beatissimus^ Pater veli- volum conscenderet, in Italiam rediturus 849` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
 | AAS 60 (1968) 619 | 1968-08-23 | Itinera Apostolica | `Ad quamplurimos Columbianos agri cultores v. d. « campesi­ nos», undique in Campo v. d. «S. José de Mosquera» coadu­ natos 619` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
@@ -328,7 +327,6 @@ Up to 5 examples per candidate genre, by reference:
 | AAS 60 (1968) 654 | 1968-08-25 | Itinera Apostolica | `» » 25 Beatissimi Patris reditus in Italiam 654` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
 | AAS 63 (1971) 14 | 1970-11-27 | Itinera Apostolica | `» » 27 In Insulis Philippinis, in Manilensi aëronavium portu ... 14` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
 | AAS 63 (1971) 19 | 1970-11-28 | Itinera Apostolica | `» » 28 In aede Studiorum Universitatis S. Thomae dicatae, ad iuve­ nes Athenea frequentantes 19` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names a crowd as its only addressee, as often the congregation of a Mass (crowd) |
-| AAS 63 (1971) 51 | 1970-11-30 | Itinera Apostolica | `Sydneyensis urbis Magistro 51` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
 | AAS 63 (1971) 71 | 1970-12-03 | Itinera Apostolica | `» » 3 In ecclesia cathedrali, cum primum e Nova Guinaea sacerdos episcopali dignitate a Beatissimo Patre auctus est . 71` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
 | AAS 63 (1971) 78 | 1970-12-04 | Itinera Apostolica | `» » 4 In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacro a Summo Pontifice peracto intererant 78` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
 | AAS 63 (1971) 80 | 1970-12-04 | Itinera Apostolica | `In aëroportu urbis Colombo, insulae Ceylon Capitis, itinere parumper intermisso 80` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
@@ -508,7 +506,6 @@ Up to 5 examples per candidate genre, by reference:
 | AAS 81 (1989) 350 | 1988-09-18 | Itinera Apostolica | `» » 18 Ad christifideles 350` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names a crowd as its only addressee, as often the congregation of a Mass (crowd) |
 | AAS 81 (1989) 675 | 1988-10-08 | Itinera Apostolica | `1988 Oct. 8 Argentorati, ad plenarium coetum supremi Consilii rebus Euro­ paeis procurandis 675` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
 | AAS 81 (1989) 683 | 1988-10-08 | Itinera Apostolica | `» » » Ad cognitores iudiciorum quae, secundum normas Europeae con­ ventionis, de hominum iuribus tuendis sunt habenda . . .* 683` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
-| AAS 81 (1989) 686 | 1988-10-09 | Itinera Apostolica | `» » 9 Ad magistrum et cives, XX expleto saeculo ab urbe Argentora­ tensi condita 686` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names a crowd as its only addressee, as often the congregation of a Mass (crowd) |
 | AAS 81 (1989) 689 | 1988-10-10 | Itinera Apostolica | `» » 10 Nanceii, iis qui ad synodum dioecesanam celebrandam sunt vocati 689` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
 | AAS 81 (1989) 694 | 1988-10-11 | Itinera Apostolica | `» » 11 Sodalibus publici legumlatorum coetus ex quibusdam Europae civitatibus Argentorati congregatis 694` | — | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
 | AAS 81 (1989) 1231 | 1989-04-30 | Itinera Apostolica | `» » 30 Ob decretos Victoriae Rosoamanarivo Beatorum honores . . 1231` | `mag:ioannes-paulus-ii/novissimam-suis-1989` | the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): the line names neither a homily nor an address, nor an addressee of the rule's list (no-act) |
@@ -940,9 +937,9 @@ A report filter, not a rule: an entry of the six address categories is listed un
 
 ## 5. Ordinals (ruling 3)
 
-Same-day groups of the six address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 881 groups, 2035 entries, the largest of 10. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1793 are created and 242 held (0 of them `possible-identity` by the in-run guard). Of the groups, 729 are created whole, 30 held whole, and 122 created in part. Page-ordered ordinals number the members of a stem that are created.
+Same-day groups of the six address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 881 groups, 2035 entries, the largest of 10. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1795 are created and 240 held (0 of them `possible-identity` by the in-run guard). Of the groups, 730 are created whole, 30 held whole, and 121 created in part. Page-ordered ordinals number the members of a stem that are created.
 
-Provisional stems (genre and date) with more than one record and at least one new: 635. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
+Provisional stems (genre and date) with more than one record and at least one new: 637. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
 
 | Stem | Records | Id | Reference | Title |
 |---|---:|---|---|---|
@@ -1670,22 +1667,22 @@ No entry of *Allocutiones*, *Homiliae*, *Sermones* shares the pope and the date:
 
 **The heading read as printed.** `XÍII - ALLOCUTIONES` (categories.ts `printedHeadingLines`; AAS 63 (1971), the OCR's accented numeral) moves 75 entries: 75 Itinera Apostolica → Allocutiones. Read line by line, not by widening the numeral: over every fixture an accented numeral opens one other line, AAS 12 (1920) 602 `ÍV. - PONTIFICIA COMMISSIO`, outside a pope's part.
 
-**The rule** (address.ts `itineraClass`): a line is created only where its own words name the act -- `homily` for a homily word, `discourse-address` for an address word or a named addressee; a line of the journey list, a summary, a line naming an act of another kind or both kinds, a rite without its act, or a crowd alone is held (`itinera-rule`), and so is a line an address category lists at its date and page (`listed-twice`). The words, tested in this order (summary, other kind, homily and address, rite, crowd): *homily* `\b[Hh]omili\w*|\bHom\b|\bMiss(?:a|ae|am|arum)\b|[Cc]elebratione euc?h?aristica|[Ee]uc?h?aristica celebratio\w*|\bsacris\b[^.;]{0,60}?\blitant\w*`; *address* `\b[Aa]llocuti\w*|\b[Ss]ermo(?:nem)?\b|\b[Oo]ccurs\w*|\b[Vv]aledicti\w*|\b[Ss]alutati\w*|\bsalutat\b|\balloqu\w*`; *addressee* `\b(?:episcop(?:os|is|um|o)|praesul(?:es|ibus|em|i)|cardinal(?:es|ibus)|legat(?:os|is|um|o)|corpus legatorum|cler(?:um|o|icis|icos)|sacerdot(?:es|ibus)|presbyter(?:os|is)|diacon(?:os|is)|religios(?:os|as|is)|auctoritat(?:es|ibus)|praesid(?:em|i)|regem|regi|imperatorem|academic(?:os|is)|professor(?:es|ibus)|iudae(?:os|is)|patriarch(?:am|ae)|lutheran(?:os|is)|(?:fratr|christian)\w*\b[^,;]{0,60}?\b(?:seiunct|separat)\w*|(?:nationum|gentium) oratores|oratores (?:gentium|nationum))\b`; *summary* `\b(?:[Aa]llocutiones|[Hh]omiliae|[Ss]ermones|Delectae)\b`; *otherKind* `\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ll]itter\w*|[Ee]pistul\w*)\b|(?<![-\w])[Nn]unti(?:us|um|i)\b`; *rite* `ob decretos|[Bb]eatific\w*|[Cc]anoniz\w*|[Oo]rdin(?:is|um|ationis|atione)\b|[Pp]resbyter(?:alis|atus)\b|[Dd]edicati\w*|[Cc]oronati\w*|[Vv]esper\w*|[Ee]ucharistic\w* (?:ab omnibus|ex universa|conventu|coetu)|[Cc]onventu [Ee]ucharistic\w*|Sacro inter\w*|Sacrificio Eucharistic\w*`; *crowd* `\b(?:[Cc]hristifidel\w*|[Ff]idel\w*|[Ii]uven\w*|[Pp]opul\w*|[Cc]ives|[Cc]ivibus|[Mm]ultitudin\w*|[Ff]amili\w*|[Ii]ncol\w*|[Pp]eregrin\w*|catholicis)\b`.
+**The rule** (address.ts `itineraClass`): a line is created only where its own words name the act -- `homily` for a homily word, `discourse-address` for an address word or a named addressee; a line of the journey list, a summary, a line naming an act of another kind or both kinds, a rite without its act, or a crowd alone is held (`itinera-rule`), and so is a line an address category lists at its date and page (`listed-twice`). The words, tested in this order (summary, other kind, homily and address, rite, crowd): *homily* `\b[Hh]omili\w*|\bHom\b|\bMiss(?:a|ae|am|arum)\b|[Cc]elebratione euc?h?aristica|[Ee]uc?h?aristica celebratio\w*|\bsacris\b[^.;]{0,60}?\blitant\w*`; *address* `\b[Aa]llocuti\w*|\b[Ss]ermo(?:nem)?\b|\b[Oo]ccurs\w*|\b[Vv]aledicti\w*|\b[Ss]alutati\w*|\bsalutat\b|\balloqu\w*`; *addressee* `\b(?:episcop(?:os|is|um|o)|praesul(?:es|ibus|em|i)|cardinal(?:es|ibus)|legat(?:os|is|um|o)|corpus legatorum|cler(?:um|o|icis|icos)|sacerdot(?:es|ibus)|presbyter(?:os|is)|diacon(?:os|is)|religios(?:os|as|is)|auctoritat(?:es|ibus)|praesid(?:em|i)|regem|regi|imperatorem|praefect(?:um|o|os|is)|rector(?:es|ibus|em|i)|magistr(?:um|o)|academic(?:os|is)|professor(?:es|ibus)|iudae(?:os|is)|patriarch(?:am|ae)|lutheran(?:os|is)|(?:fratr|christian)\w*\b[^,;]{0,60}?\b(?:seiunct|separat)\w*|(?:nationum|gentium) oratores|oratores (?:gentium|nationum))\b`; *summary* `\b(?:[Aa]llocutiones|[Hh]omiliae|[Ss]ermones|Delectae)\b`; *otherKind* `\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ll]itter\w*|[Ee]pistul\w*)\b|(?<![-\w])[Nn]unti(?:us|um|i)\b`; *rite* `ob decretos|[Bb]eatific\w*|[Cc]anoniz\w*|[Oo]rdin(?:is|um|ationis|atione)\b|[Pp]resbyter(?:alis|atus)\b|[Dd]edicati\w*|[Cc]oronati\w*|[Vv]esper\w*|[Ee]ucharistic\w* (?:ab omnibus|ex universa|conventu|coetu)|[Cc]onventu [Ee]ucharistic\w*|Sacro inter\w*|Sacrificio Eucharistic\w*`; *crowd* `\b(?:[Cc]hristifidel\w*|[Ff]idel\w*|[Ii]uven\w*|[Pp]opul\w*|[Cc]ives|[Cc]ivibus|[Mm]ultitudin\w*|[Ff]amili\w*|[Ii]ncol\w*|[Pp]eregrin\w*|catholicis)\b`.
 
 By the line's class and the plain run's outcome (a line the rule creates can still be held by the guards, or as listed twice):
 
 | Class | created | held: curated | held: fused-entry | held: itinera-rule | held: listed-twice | Entries |
 |---|---:|---:|---:|---:|---:|---:|
 | homily | 27 | 1 | 0 | 0 | 8 | 36 |
-| discourse-address | 154 | 1 | 1 | 0 | 19 | 175 |
+| discourse-address | 157 | 1 | 1 | 0 | 19 | 178 |
 | journey-list: a line of the list of the year's journeys (`SUMMUS PONTIFEX HAS NATIONES INVISIT`), not an act | 0 | 0 | 0 | 5 | 0 | 5 |
 | summary: a line summing up several acts | 0 | 0 | 0 | 16 | 0 | 16 |
 | other-kind: the line names an act of another kind (a prayer, a message or telegram, a declaration, a blessing) | 0 | 0 | 0 | 15 | 3 | 18 |
 | both-kinds: the line names both a homily and an address | 0 | 0 | 0 | 1 | 2 | 3 |
 | rite-only: the line names the rite (a beatification, an ordination, a dedication, a eucharistic congress, a Mass attended), not the act | 42 | 0 | 0 | 1 | 0 | 43 |
-| crowd: the line names a crowd as its only addressee, as often the congregation of a Mass | 1 | 0 | 0 | 66 | 1 | 68 |
-| no-act: the line names neither a homily nor an address, nor an addressee of the rule's list | 0 | 0 | 0 | 137 | 4 | 141 |
-| **Total** | 224 | 2 | 1 | 241 | 37 | 505 |
+| crowd: the line names a crowd as its only addressee, as often the congregation of a Mass | 1 | 0 | 0 | 64 | 1 | 66 |
+| no-act: the line names neither a homily nor an address, nor an addressee of the rule's list | 0 | 0 | 0 | 136 | 4 | 140 |
+| **Total** | 227 | 2 | 1 | 238 | 37 | 505 |
 
 Every entry, with its class and outcome:
 
@@ -1697,8 +1694,8 @@ Every entry, with its class and outcome:
 | AAS 59 (1967) 833 | 1967-07-25 | Paulus VI | discourse-address | `1967 Iul. 25 In aëroportu v. d. « Yesilkoy » ad Turcarum Nationis Praesidem Constantinopoli prolata 833` | created `mag:paulus-vi/discourse-address-1967-07-25-1` |
 | AAS 59 (1967) 834 | 1967-07-25 | Paulus VI | discourse-address | `Clero et Christifidelibus, adunatis in ecclesia cathedrali Spiritui Sancto Constantinopoli dicata . . 834` | created `mag:paulus-vi/discourse-address-1967-07-25-2` |
 | AAS 59 (1967) 844 | 1967-07-26 | Paulus VI | rite-only | `» » 26 Habita in paroeciali ecclesia S. Antonii Patavini, catholicis Chri­ stifidelibus in urbe Istanbul commorantibus, qui Sacro inter­ fuerunt a Beatissimo Patre peracto 844` | created `mag:paulus-vi/homily-1967-07-26` |
-| AAS 59 (1967) 846 | 1967-07-26 | Paulus VI | discourse-address | `Excellentissimis Viris Turcarum Reipublicae Praesidi, Supremi Consilii publicae rei administrandae Praesidi aliisque publicae rei Moderatoribus, qui Beatissimum Patrem in aëronavium por­ tu salutarunt, antequam Smyrnam petens Constantinopol…` | created `mag:paulus-vi/discourse-address-1967-07-26` |
-| AAS 59 (1967) 847 | 1967-07-26 | Paulus VI | crowd | `Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives, qui laeti receperunt advenientem Summum Pontificem indeque progredientem, autoraeda vectum, ad antiquam urbem Ephe- sum, ut sacra loci illius monumenta inviseret 847` | held: itinera-rule |
+| AAS 59 (1967) 846 | 1967-07-26 | Paulus VI | discourse-address | `Excellentissimis Viris Turcarum Reipublicae Praesidi, Supremi Consilii publicae rei administrandae Praesidi aliisque publicae rei Moderatoribus, qui Beatissimum Patrem in aëronavium por­ tu salutarunt, antequam Smyrnam petens Constantinopol…` | created `mag:paulus-vi/discourse-address-1967-07-26-1` |
+| AAS 59 (1967) 847 | 1967-07-26 | Paulus VI | discourse-address | `Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives, qui laeti receperunt advenientem Summum Pontificem indeque progredientem, autoraeda vectum, ad antiquam urbem Ephe- sum, ut sacra loci illius monumenta inviseret 847` | created `mag:paulus-vi/discourse-address-1967-07-26-2` |
 | AAS 59 (1967) 848 | 1967-07-26 | Paulus VI | crowd | `Ad Smyrnaeos catholicos Christifideles, in ecclesia cathedrali S. Ioannis 848` | held: itinera-rule |
 | AAS 59 (1967) 849 | 1967-07-26 | Paulus VI | no-act | `Smyrnae in aëroportu habita, antequam^Beatissimus^ Pater veli- volum conscenderet, in Italiam rediturus 849` | held: itinera-rule |
 | AAS 60 (1968) 618 | 1968-08-23 | Paulus VI | discourse-address | `» » 23 Ad Excellentissimum Virum Carolum Lleras Restrepo, Colum- bianae Reipublicae Praesidem, quem Beatissimus Pater invisit 618` | created `mag:paulus-vi/discourse-address-1968-08-23` |
@@ -1712,8 +1709,8 @@ Every entry, with its class and outcome:
 | AAS 63 (1971) 19 | 1970-11-28 | Paulus VI | crowd | `» » 28 In aede Studiorum Universitatis S. Thomae dicatae, ad iuve­ nes Athenea frequentantes 19` | held: itinera-rule |
 | AAS 63 (1971) 21 | 1970-11-28 | Paulus VI | discourse-address | `E.mis Patribus Cardinalibus et Exc.mis Praesulibus, qui « Epi­ scoporum Symposio » ex universa Asia orientali, in urbe Manila habito, interfuerunt . . . 21` | created `mag:paulus-vi/discourse-address-1970-11-28` |
 | AAS 63 (1971) 32 | 1970-11-29 | Paulus VI | rite-only | `» » 29 Christifidelibus quam plurimis, praesertim iuvenibus, qui Sacri­ ficio Eucharistico adfuerunt a Summo Pontifice celebrato in foro v.d; «Quezon Circle» .......... 32` | created `mag:paulus-vi/homily-1970-11-29` |
-| AAS 63 (1971) 50 | 1970-11-30 | Paulus VI | discourse-address | `1970 Nov. 30 In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, Reipublicae Moderatorem, Ioannem Gorton, Primum Ad­ ministrum, ceterasque civiles et ecclesiasticas Auctoritates 50` | created `mag:paulus-vi/discourse-address-1970-11-30` |
-| AAS 63 (1971) 51 | 1970-11-30 | Paulus VI | no-act | `Sydneyensis urbis Magistro 51` | held: itinera-rule |
+| AAS 63 (1971) 50 | 1970-11-30 | Paulus VI | discourse-address | `1970 Nov. 30 In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, Reipublicae Moderatorem, Ioannem Gorton, Primum Ad­ ministrum, ceterasque civiles et ecclesiasticas Auctoritates 50` | created `mag:paulus-vi/discourse-address-1970-11-30-1` |
+| AAS 63 (1971) 51 | 1970-11-30 | Paulus VI | discourse-address | `Sydneyensis urbis Magistro 51` | created `mag:paulus-vi/discourse-address-1970-11-30-2` |
 | AAS 63 (1971) 52 | 1970-11-30 | Paulus VI | discourse-address | `Clero et Christifidelibus habita in ecclesia cathedrali, B. Ma­ riae Virgini dicata, Beatissimo Patre Sacrum ibidem per- agente . 52` | created `mag:paulus-vi/homily-1970-11-30` |
 | AAS 63 (1971) 53 | 1970-12-01 | Paulus VI | discourse-address | `» Dec. 1 Ad Exc.mos Praesules ex universae Oceaniae regionibus, qui Episcoporum Coetui interfuerunt 53` | created `mag:paulus-vi/discourse-address-1970-12-01-1` |
 | AAS 63 (1971) 57 | 1970-12-01 | Paulus VI | discourse-address | `Universo clero in cathedrali ecclesia coadunato ... .57` | created `mag:paulus-vi/discourse-address-1970-12-01-2` |
@@ -2048,7 +2045,7 @@ Every entry, with its class and outcome:
 | AAS 81 (1989) 359 | 1988-09-18 | Ioannes Paulus II | discourse-address | `» » » Ad Mozambici episcopos 359` | created `mag:ioannes-paulus-ii/discourse-address-1988-09-18` |
 | AAS 81 (1989) 675 | 1988-10-08 | Ioannes Paulus II | no-act | `1988 Oct. 8 Argentorati, ad plenarium coetum supremi Consilii rebus Euro­ paeis procurandis 675` | held: itinera-rule |
 | AAS 81 (1989) 683 | 1988-10-08 | Ioannes Paulus II | no-act | `» » » Ad cognitores iudiciorum quae, secundum normas Europeae con­ ventionis, de hominum iuribus tuendis sunt habenda . . .* 683` | held: itinera-rule |
-| AAS 81 (1989) 686 | 1988-10-09 | Ioannes Paulus II | crowd | `» » 9 Ad magistrum et cives, XX expleto saeculo ab urbe Argentora­ tensi condita 686` | held: itinera-rule |
+| AAS 81 (1989) 686 | 1988-10-09 | Ioannes Paulus II | discourse-address | `» » 9 Ad magistrum et cives, XX expleto saeculo ab urbe Argentora­ tensi condita 686` | created `mag:ioannes-paulus-ii/discourse-address-1988-10-09` |
 | AAS 81 (1989) 689 | 1988-10-10 | Ioannes Paulus II | no-act | `» » 10 Nanceii, iis qui ad synodum dioecesanam celebrandam sunt vocati 689` | held: itinera-rule |
 | AAS 81 (1989) 694 | 1988-10-11 | Ioannes Paulus II | no-act | `» » 11 Sodalibus publici legumlatorum coetus ex quibusdam Europae civitatibus Argentorati congregatis 694` | held: itinera-rule |
 | AAS 81 (1989) 1226 | 1989-04-29 | Ioannes Paulus II | discourse-address | `1989 Apr. 29 Tananarivi, ad Nationum legatos 1226` | created `mag:ioannes-paulus-ii/discourse-address-1989-04-29` |
@@ -2199,7 +2196,7 @@ Every entry, with its class and outcome:
 
 ## 9. A sample of 30 provisional ids
 
-Every 208th of the 6243 new provisional records, by id, from the first.
+Every 208th of the 6246 new provisional records, by id, from the first.
 
 | Id | Reference | Index line |
 |---|---|---|
@@ -2219,20 +2216,20 @@ Every 208th of the 6243 new provisional records, by id, from the first.
 | `mag:ioannes-paulus-ii/discourse-address-1985-02-15` | AAS 77 (1985) 814 | `» Febr. 15 Ad quosdam episcopos Brasiliae 814` |
 | `mag:ioannes-paulus-ii/discourse-address-1986-11-06` | AAS 79 (1987) 885 | `» Nov. 6 Iis qui dialogum Catholicos inter et Iudaeos fovent .... 885` |
 | `mag:ioannes-paulus-ii/discourse-address-1988-09-04` | AAS 81 (1989) 84 | `» » 4 Augustae Taurinorum, primo expleto saeculo ab obitu S. Ioan­ nis Bosco 84` |
-| `mag:ioannes-paulus-ii/discourse-address-1990-06-11` | AAS 83 (1991) 85 | `» » 11 Ad rei publicae Dominicianae Legatum 85` |
-| `mag:ioannes-paulus-ii/discourse-address-1992-05-09-1` | AAS 85 (1993) 495 | `» Maii 9 Ad eos qui plenario coetui Pontificii Consilii « Cor Unum » in­ terfuerunt coram admissos 495` |
-| `mag:ioannes-paulus-ii/discourse-address-1996-07-01` | AAS 89 (1997) 42 | `» Iul. 1 Ad episcopos Malaesiae, Singapurae et Bruneii .... 42` |
-| `mag:ioannes-paulus-ii/discourse-address-2001-01-13` | AAS 93 (2001) 315 | `» » 13 Ad oratores nationum 315` |
-| `mag:ioannes-paulus-ii/homily-1978-12-31` | AAS 71 (1979) 91 | `» » 31 Habita in Romano templo SS.mo Nomini Iesu dicato, ad finem vergente anno 1978 91` |
-| `mag:ioannes-paulus-ii/homily-1995-01-29` | AAS 87 (1995) 834 | `1995 Ian. 29 Occasione oblata beatificationis servorum Dei Raphaelis Guízar Valencia, Modestini a Iesu et Maria, Genove- fae Torres Morales, Grimoaldi a Purificatione . . 834` |
-| `mag:ioannes-xxiii/discourse-address-1961-12-13` | AAS 53 (1961) 817 | `» » 13 Ad Praelatos Auditores ceterosque Officiales, Advocatos et Procuratores Tribunalis Sacrae Romanae Rotae 817` |
-| `mag:paulus-vi/discourse-address-1965-04-22` | AAS 57 (1965) 506 | `» » 22 Iis qui Romae interfuerunt Conventui primo Internationali v. d. « de psychologie du sport » 506` |
-| `mag:paulus-vi/discourse-address-1968-01-10` | AAS 60 (1968) 96 | `» » 10 Ad Excellentissimum Virum Mika Spiljak, supremi Consilii pu­ blicae rei administrandae in Iugoslavia Praesidem .... 96` |
-| `mag:paulus-vi/discourse-address-1970-11-16` | AAS 62 (1970) 830 | `» » 16 A Beatissimo Patre, Romae habita, in aede Consilii v. d. « Food and Agriculture Organization » (F.A.O.), vige­ simo quinto volvente anno ab illo Instituto condito. . 830` |
-| `mag:paulus-vi/discourse-address-1973-10-20-2` | AAS 65 (1973) 595 | `» » » Iis qui interfuerunt annuo plenario Coetui habito a Pontificio Consilio instrumentis Communicationis Socialis praeposito . 595` |
-| `mag:paulus-vi/discourse-address-1976-12-22` | AAS 68 (1976) 128 | `» 22 Ad E.mos Patres S. R. E. Cardinales atque Romanae Curiae Pontificalisque Domus praelatos, S. P. felicia ac fausta omi­ natos, Nativitatis D. N. I. Ch. festo instante 128` |
-| `mag:pius-xii/discourse-address-1939-12-21` | AAS 31 (1939) 708 | `» » 21 Ad Maiestates Suas Victorium Emmanuelem III Re­ gem Italiae et Albaniae Imperatoremque Aethio­ piae ac Reginam Imperatricem necnon ad áulicos eorum comites 708` |
-| `mag:pius-xii/discourse-address-1953-03-19` | AAS 45 (1953) 230 | `» » 19 Docentibus atque Alumnis popularium scholarum ob Conven­ tum de adultorum institutione ex Italia Romae coadunatis 230` |
+| `mag:ioannes-paulus-ii/discourse-address-1990-06-09` | AAS 83 (1991) 80 | `» » 9 Ad quosdam Brasiliae episcopos 80` |
+| `mag:ioannes-paulus-ii/discourse-address-1992-04-30-3` | AAS 85 (1993) 490 | `» » » In vetusto et perinsigni olim patriarchali templo Dei Genetrici dicato quod nunc Basilica Aquileiae cognominatur ad Chri­ stifideles ibi congregatos habita 490` |
+| `mag:ioannes-paulus-ii/discourse-address-1996-06-15` | AAS 89 (1997) 38 | `» » 15 Ad quosdam Columbiae sacros praesules 38` |
+| `mag:ioannes-paulus-ii/discourse-address-2001-01-06` | AAS 93 (2001) 310 | `2001 Ian. 6 In foro Sancti Petri Magno Iubilaeo exeunte .... 310` |
+| `mag:ioannes-paulus-ii/homily-1978-12-24` | AAS 71 (1979) 17 | `» » 24 In Basilica Sancti Petri, nocte Nativitatis D.N.I.Ch 17` |
+| `mag:ioannes-paulus-ii/homily-1994-11-20` | AAS 87 (1995) 61 | `» » 20 Occasione oblata sollemnis liturgiae beatificationis Hyacin- thi Cormier et aliorum Servorum Dei 61` |
+| `mag:ioannes-xxiii/discourse-address-1961-12-07` | AAS 53 (1961) 815 | `» Dec. 7 Iis qui interfuerunt Coetui primo ex omnibus fere nationibus Romae habito de Radiophonia ac Televisione scholis iuvandis 815` |
+| `mag:paulus-vi/discourse-address-1965-04-08` | AAS 57 (1965) 395 | `» » 8 Iis qui colloquiis adfuerunt Romae habitis a Coetu Virorum v. d. « Groupe de Travail pour les rapports avec les Parlements natio­ naux et l'opinion publique de l'Assemblée Consultive du Conseil de l'Europe » 395` |
+| `mag:paulus-vi/discourse-address-1968-01-01` | AAS 60 (1968) 36 | `1968 Ian. 1 Habita in Petriana Basilica, calendis ianuariis, die per totum terrarum orbem fovendae paci inter gentes, Beatissimi Pa­ tris consilio et opera, dicato 36` |
+| `mag:paulus-vi/discourse-address-1970-11-13` | AAS 62 (1970) 775 | `» » 13 Ad Excellentissimum Virum Vjekoslav Cvrlje, liberis cum mandatis Foederatarum Reipublicae Jugoslaviae Civi­ tatum Legatum, qui Summo Pontifici Litteras commissi muneris fidem facientes tradidit 775` |
+| `mag:paulus-vi/discourse-address-1973-10-11` | AAS 65 (1973) 555 | `» » 11 Membris Commissionis Theologicae Internationalis quintum ple­ narium Coetum habentibus 555` |
+| `mag:paulus-vi/discourse-address-1976-12-18` | AAS 68 (1976) 123 | `» 18 Ad Exc.mum Virum Ioannem Levieres Argafía, liberis cum mandatis Legatum a Paraquariana Natione ad Sedem Apo­ stolicam missum, qui Summo Pontifici litteras tradidit, lega­ tionis fidem facientes . 123` |
+| `mag:pius-xii/discourse-address-1939-11-10` | AAS 31 (1939) 674 | `» Nov. 10 Ad Legatum Haitianae Nationis ......... 674` |
+| `mag:pius-xii/discourse-address-1952-10-12` | AAS 44 (1952) 830 | `» » 12 Viris, ab Actione Catholica ex tota Italia Romae in foro Sancti Pe­ tri coadunatis, tricesimum revolutum annum ab eorum unione condita celebrantibus 830` |
 
 ## 10. The entries ACTA_CREATE_AS creates under another class
 

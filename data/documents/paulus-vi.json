@@ -20253,7 +20253,7 @@
     }
   },
   {
-    "id": "mag:paulus-vi/discourse-address-1967-07-26",
+    "id": "mag:paulus-vi/discourse-address-1967-07-26-1",
     "title": "Excellentissimis Viris Turcarum Reipublicae Praesidi, Supremi Consilii publicae rei administrandae Praesidi aliisque publicae rei Moderatoribus, qui Beatissimum Patrem in aëronavium portu salutarunt, antequam Smyrnam petens Constantinopoli discederet",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -20271,6 +20271,27 @@
       "volume": 59,
       "year": 1967,
       "page": 846
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1967-07-26-2",
+    "title": "Ad urbis Smyrnae Praefectum, Civitatis Rectores plurimosque cives, qui laeti receperunt advenientem Summum Pontificem indeque progredientem, autoraeda vectum, ad antiquam urbem Ephesum, ut sacra loci illius monumenta inviseret",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-07-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 847
     }
   },
   {
@@ -32148,7 +32169,7 @@
     }
   },
   {
-    "id": "mag:paulus-vi/discourse-address-1970-11-30",
+    "id": "mag:paulus-vi/discourse-address-1970-11-30-1",
     "title": "In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, Reipublicae Moderatorem, Ioannem Gorton, Primum Administrum, ceterasque civiles et ecclesiasticas Auctoritates",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -32166,6 +32187,27 @@
       "volume": 63,
       "year": 1971,
       "page": 50
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1970-11-30-2",
+    "title": "Sydneyensis urbis Magistro",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-11-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 51
     }
   },
   {

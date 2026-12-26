@@ -590,6 +590,7 @@ None among the era's sources.
 
 A row of `ACTA_PAGE_CORRECTIONS` (curation.ts) replaces the page an index line prints -- the OCR's digit, or the index's own slip --
 with the page the volume opens the act at, both read; the entry is matched, created and checked for a shared page at the act's page.
+The date is the one the entry is matched and created at, an `ACTA_INDEX_CORRECTIONS` row's where one re-dates the line.
 
 | Reference | Printed | Pope | Date | Category | Entry |
 |---|---|---|---|---|---|
@@ -2134,13 +2135,13 @@ era and in total; the AAS-only records of every other era are in the *after* col
 | `rp:pius-xi` | 158 | 1016 | 61 | 1174 |
 | `rp:pius-xii` | 260 | 1663 | 74 | 1923 |
 | `rp:ioannes-xxiii` | 193 | 617 | 0 | 810 |
-| `rp:paulus-vi` | 777 | 1705 | 92 | 2482 |
+| `rp:paulus-vi` | 777 | 1707 | 92 | 2484 |
 | `rp:ioannes-paulus-i` | 7 | 8 | 8 | 15 |
-| `rp:ioannes-paulus-ii` | 2105 | 2463 | 9 | 4568 |
+| `rp:ioannes-paulus-ii` | 2105 | 2464 | 9 | 4569 |
 | `rp:benedictus-xvi` | 301 | 855 | 90 | 1156 |
 | `rp:franciscus-i` | 366 | 1822 | 0 | 2188 |
-| **Popes of the AAS** | **4536** | **10590** | **391** | **15126** |
-| **Registry** | **4975** | **10590** | **391** | **15766** |
+| **Popes of the AAS** | **4536** | **10593** | **391** | **15129** |
+| **Registry** | **4975** | **10593** | **391** | **15769** |
 
 The registry total also counts the 201 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
 

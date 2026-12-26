@@ -40661,6 +40661,16 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1988-10-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 81,
+   "year": 1989,
+   "page": 686
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-ii/discourse-address-1988-10-17",
   "idStatus": "provisional",
   "acta": {
@@ -67291,13 +67301,23 @@
   }
  },
  {
-  "id": "mag:paulus-vi/discourse-address-1967-07-26",
+  "id": "mag:paulus-vi/discourse-address-1967-07-26-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 59,
    "year": 1967,
    "page": 846
+  }
+ },
+ {
+  "id": "mag:paulus-vi/discourse-address-1967-07-26-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 847
   }
  },
  {
@@ -69551,13 +69571,23 @@
   }
  },
  {
-  "id": "mag:paulus-vi/discourse-address-1970-11-30",
+  "id": "mag:paulus-vi/discourse-address-1970-11-30-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 63,
    "year": 1971,
    "page": 50
+  }
+ },
+ {
+  "id": "mag:paulus-vi/discourse-address-1970-11-30-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 51
   }
  },
  {

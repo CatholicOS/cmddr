@@ -46701,6 +46701,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-10-09",
+    "title": "Ad magistrum et cives, XX expleto saeculo ab urbe Argentoratensi condita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-10-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 686
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/memoria-persaepe-1988",
     "title": "Memoria persaepe",
     "idStatus": "minted",
