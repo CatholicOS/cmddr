@@ -1,0 +1,3363 @@
+{
+  "abidjan": {
+    "wikidata": "Q1515",
+    "label": "Abidjan",
+    "country": "CI",
+    "forms": [
+      "Abidiani"
+    ],
+    "status": "reviewed"
+  },
+  "adelaide": {
+    "wikidata": "Q5112",
+    "label": "Adelaide",
+    "country": "AU",
+    "forms": [
+      "Adelaidopoli"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Adelaidopoli* (Wikidata: capital city of South Australia)"
+  },
+  "alice-springs": {
+    "wikidata": "Q17872",
+    "label": "Alice Springs",
+    "country": "AU",
+    "forms": [
+      "Alexiae"
+    ],
+    "status": "reviewed",
+    "note": "*Alexiae, autochthonibus* (AAS 79 (1987) 973): the address to the Aboriginal peoples at Alice Springs (1986)."
+  },
+  "altotting": {
+    "wikidata": "Q256669",
+    "label": "Altötting",
+    "country": "DE",
+    "forms": [
+      "Ottinga Vetere",
+      "Ottingae"
+    ],
+    "status": "reviewed"
+  },
+  "amersfoort": {
+    "wikidata": "Q992",
+    "label": "Amersfoort",
+    "country": "NL",
+    "forms": [
+      "Amersfordiae"
+    ],
+    "status": "reviewed"
+  },
+  "amman": {
+    "wikidata": "Q3805",
+    "label": "Amman",
+    "country": "JO",
+    "forms": [
+      "Ammana"
+    ],
+    "status": "reviewed"
+  },
+  "ancona": {
+    "wikidata": "Q3415",
+    "label": "Ancona",
+    "country": "IT",
+    "forms": [
+      "Anconae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Anconae* (Wikidata: Italian city in the Marches region)"
+  },
+  "ankara": {
+    "wikidata": "Q3640",
+    "label": "Ankara",
+    "country": "TR",
+    "forms": [
+      "Ancyrana"
+    ],
+    "status": "reviewed"
+  },
+  "antananarivo": {
+    "wikidata": "Q3915",
+    "label": "Antananarivo",
+    "country": "MG",
+    "forms": [
+      "Antananarivi",
+      "Tananarivi"
+    ],
+    "status": "reviewed",
+    "note": "*Tananarivi* by the evidence bar (Latin name)"
+  },
+  "aosta": {
+    "wikidata": "Q3367",
+    "label": "Aosta",
+    "country": "IT",
+    "forms": [
+      "Augustae Praetoriae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Augustae Praetoriae* (Wikidata: comune in Aosta Valley, Italy)"
+  },
+  "aosta-valley": {
+    "wikidata": "Q1222",
+    "label": "Aosta Valley",
+    "country": "IT",
+    "forms": [
+      "Vallis Augustanae"
+    ],
+    "status": "reviewed",
+    "level": "region"
+  },
+  "apostolic-palace": {
+    "wikidata": "Q145093",
+    "label": "Apostolic Palace",
+    "country": "VA",
+    "within": "vatican-city",
+    "forms": [
+      "Aedes Vaticanas",
+      "Aedibus Vaticanis",
+      "Aula Clementina",
+      "Aula Regia",
+      "Palatio Apostolico",
+      "aedibus Vaticanis"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2). The Clementine Hall and the Sala Regia are rooms of the palace: the palace is the place, the room below it."
+  },
+  "aquileia": {
+    "wikidata": "Q53216",
+    "label": "Aquileia",
+    "country": "IT",
+    "forms": [
+      "Aquileiae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Aquileiae* (Wikidata: Italian comune based on the ancient Roman city in Italy, at the head of the Adriatic at the edge of the lagoons)"
+  },
+  "ars-sur-formans": {
+    "wikidata": "Q206665",
+    "label": "Ars-sur-Formans",
+    "country": "FR",
+    "forms": [
+      "Ars"
+    ],
+    "status": "reviewed",
+    "note": "The evidence bar gave a namesake in Catalonia: the line (*ad clerum Gallicum*) is on the French journey of 1986."
+  },
+  "assisi": {
+    "wikidata": "Q20103",
+    "label": "Assisi",
+    "country": "IT",
+    "forms": [
+      "Asisii",
+      "Assisii"
+    ],
+    "status": "reviewed"
+  },
+  "asti": {
+    "wikidata": "Q6122",
+    "label": "Asti",
+    "country": "IT",
+    "forms": [
+      "Hastae"
+    ],
+    "status": "reviewed"
+  },
+  "asuncion": {
+    "wikidata": "Q2933",
+    "label": "Asunción",
+    "country": "PY",
+    "forms": [
+      "Assumptionopoli"
+    ],
+    "status": "reviewed"
+  },
+  "aversa": {
+    "wikidata": "Q19279",
+    "label": "Aversa",
+    "country": "IT",
+    "forms": [
+      "Aversae"
+    ],
+    "status": "reviewed"
+  },
+  "avila": {
+    "wikidata": "Q15688",
+    "label": "Ávila",
+    "country": "ES",
+    "forms": [
+      "Abulae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Abulae* (Wikidata: municipality in Castile and León, Spain)"
+  },
+  "ayacucho": {
+    "wikidata": "Q504215",
+    "label": "Ayacucho",
+    "country": "PE",
+    "forms": [
+      "Aiacutzi"
+    ],
+    "status": "reviewed"
+  },
+  "bacolod": {
+    "wikidata": "Q5217",
+    "label": "Bacolod",
+    "country": "PH",
+    "forms": [
+      "Bacolod"
+    ],
+    "status": "reviewed"
+  },
+  "baguio": {
+    "wikidata": "Q1822",
+    "label": "Baguio",
+    "country": "PH",
+    "forms": [
+      "Baguio"
+    ],
+    "status": "reviewed"
+  },
+  "baku": {
+    "wikidata": "Q9248",
+    "label": "Baku",
+    "country": "AZ",
+    "forms": [
+      "Bacuënsi"
+    ],
+    "status": "reviewed"
+  },
+  "bamako": {
+    "wikidata": "Q3703",
+    "label": "Bamako",
+    "country": "ML",
+    "forms": [
+      "Bamaci, in Malia"
+    ],
+    "status": "reviewed"
+  },
+  "bangkok": {
+    "wikidata": "Q1861",
+    "label": "Bangkok",
+    "country": "TH",
+    "forms": [
+      "Bancokii"
+    ],
+    "status": "reviewed"
+  },
+  "bangui": {
+    "wikidata": "Q3832",
+    "label": "Bangui",
+    "country": "CF",
+    "forms": [
+      "Banguiae"
+    ],
+    "status": "reviewed"
+  },
+  "banjul": {
+    "wikidata": "Q3726",
+    "label": "Banjul",
+    "country": "GM",
+    "forms": [
+      "Baniulae"
+    ],
+    "status": "reviewed"
+  },
+  "barcelona": {
+    "wikidata": "Q1492",
+    "label": "Barcelona",
+    "country": "ES",
+    "forms": [
+      "Barcinonae"
+    ],
+    "status": "reviewed"
+  },
+  "bari": {
+    "wikidata": "Q3519",
+    "label": "Bari",
+    "country": "IT",
+    "forms": [
+      "Barii"
+    ],
+    "status": "reviewed",
+    "note": "The evidence bar gave Bar (Ukraine), whose Latin name *Barium* is also Bari's: a namesake."
+  },
+  "barranquilla": {
+    "wikidata": "Q62823",
+    "label": "Barranquilla",
+    "country": "CO",
+    "forms": [
+      "Barranquillae"
+    ],
+    "status": "reviewed"
+  },
+  "beirut": {
+    "wikidata": "Q3820",
+    "label": "Beirut",
+    "country": "LB",
+    "forms": [
+      "Beryti"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Beryti* (Wikidata: capital and largest city of Lebanon)"
+  },
+  "belize-city": {
+    "wikidata": "Q108223",
+    "label": "Belize City",
+    "country": "BZ",
+    "forms": [
+      "Belizensi"
+    ],
+    "status": "reviewed"
+  },
+  "belluno": {
+    "wikidata": "Q6558",
+    "label": "Belluno",
+    "country": "IT",
+    "forms": [
+      "Bellunensi"
+    ],
+    "status": "reviewed"
+  },
+  "benevento": {
+    "wikidata": "Q13437",
+    "label": "Benevento",
+    "country": "IT",
+    "forms": [
+      "Beneventi"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Beneventi* (Wikidata: Italian comune)"
+  },
+  "benguela": {
+    "wikidata": "Q214248",
+    "label": "Benguela",
+    "country": "AO",
+    "forms": [
+      "Benguelae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Benguelae* (Wikidata: city in Angola)"
+  },
+  "berlin": {
+    "wikidata": "Q64",
+    "label": "Berlin",
+    "country": "DE",
+    "forms": [
+      "Berolini"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Berolini* (Wikidata: federated state, capital and largest city of Germany)"
+  },
+  "bern": {
+    "wikidata": "Q70",
+    "label": "Bern",
+    "country": "CH",
+    "forms": [
+      "Bernam"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Bernam* (Wikidata: city in Switzerland, capital of the canton of Bern and de facto capital of Switzerland)"
+  },
+  "blantyre": {
+    "wikidata": "Q188693",
+    "label": "Blantyre",
+    "country": "MW",
+    "forms": [
+      "Blantiriae"
+    ],
+    "status": "reviewed"
+  },
+  "bogota": {
+    "wikidata": "Q2841",
+    "label": "Bogotá",
+    "country": "CO",
+    "forms": [
+      "Bogotae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Bogotae* (Wikidata: capital city of Colombia)"
+  },
+  "bologna": {
+    "wikidata": "Q1891",
+    "label": "Bologna",
+    "country": "IT",
+    "forms": [
+      "Bononiae",
+      "Bononiae, in Italia"
+    ],
+    "status": "reviewed"
+  },
+  "bratislava": {
+    "wikidata": "Q1780",
+    "label": "Bratislava",
+    "country": "SK",
+    "forms": [
+      "Posonii in Slovakia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Posonii in Slovakia* (Wikidata: capital city of Slovakia)"
+  },
+  "brescia": {
+    "wikidata": "Q6221",
+    "label": "Brescia",
+    "country": "IT",
+    "forms": [
+      "Brixiae",
+      "Brixiam"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Brixiae* (Wikidata: Italian city in Lombardy); *Brixiam* by the evidence bar (Latin name)"
+  },
+  "brussels": {
+    "wikidata": "Q239",
+    "label": "Brussels",
+    "country": "BE",
+    "forms": [
+      "Bruxellis"
+    ],
+    "status": "reviewed"
+  },
+  "bucharest": {
+    "wikidata": "Q19660",
+    "label": "Bucharest",
+    "country": "RO",
+    "forms": [
+      "Bucarestiis"
+    ],
+    "status": "reviewed"
+  },
+  "budapest": {
+    "wikidata": "Q1781",
+    "label": "Budapest",
+    "country": "HU",
+    "forms": [
+      "Budapestini"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Budapestini* (Wikidata: capital and largest city of Hungary)"
+  },
+  "buenos-aires": {
+    "wikidata": "Q1486",
+    "label": "Buenos Aires",
+    "country": "AR",
+    "forms": [
+      "Bonaerensi",
+      "Bonaëropoli"
+    ],
+    "status": "reviewed",
+    "note": "*Bonaëropoli* by the evidence bar (Latin name)"
+  },
+  "bujumbura": {
+    "wikidata": "Q3854",
+    "label": "Bujumbura",
+    "country": "BI",
+    "forms": [
+      "Buiumburae"
+    ],
+    "status": "reviewed"
+  },
+  "caacupe": {
+    "wikidata": "Q135959",
+    "label": "Caacupé",
+    "country": "PY",
+    "forms": [
+      "Caacupé"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose English name is that of *Caacupé* (Wikidata: City & District in Cordillera, Paraguay)"
+  },
+  "cagliari": {
+    "wikidata": "Q1897",
+    "label": "Cagliari",
+    "country": "IT",
+    "forms": [
+      "Calari"
+    ],
+    "status": "reviewed"
+  },
+  "camerino": {
+    "wikidata": "Q73489",
+    "label": "Camerino",
+    "country": "IT",
+    "forms": [
+      "Camerini"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Camerini* (Wikidata: town in Italy)"
+  },
+  "canberra": {
+    "wikidata": "Q3114",
+    "label": "Canberra",
+    "country": "AU",
+    "forms": [
+      "Camberrae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Camberrae* (Wikidata: capital city of Australia)"
+  },
+  "canterbury": {
+    "wikidata": "Q29303",
+    "label": "Canterbury",
+    "country": "GB",
+    "forms": [
+      "Cantuariensi"
+    ],
+    "status": "reviewed"
+  },
+  "caracas": {
+    "wikidata": "Q1533",
+    "label": "Caracas",
+    "country": "VE",
+    "forms": [
+      "Caracis"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Caracis* (Wikidata: capital and largest city of Venezuela, situated along the Guaire River in the Capital District and Miranda State, with approximately 3.2 million inhabitants)"
+  },
+  "cardiff": {
+    "wikidata": "Q10690",
+    "label": "Cardiff",
+    "country": "GB",
+    "forms": [
+      "Cardiffae",
+      "Cardiffam"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Cardiffae* (Wikidata: capital city of Wales, United Kingdom); *Cardiffam* by the evidence bar (Latin name)"
+  },
+  "carpi": {
+    "wikidata": "Q100041",
+    "label": "Carpi",
+    "country": "IT",
+    "forms": [
+      "Carpii"
+    ],
+    "status": "reviewed"
+  },
+  "cartagena": {
+    "wikidata": "Q657461",
+    "label": "Cartagena",
+    "country": "CO",
+    "forms": [
+      "Carthagenae",
+      "Carthagine Columbiae",
+      "Carthagini Columbiae"
+    ],
+    "status": "reviewed"
+  },
+  "castel-gandolfo": {
+    "wikidata": "Q242105",
+    "label": "Castel Gandolfo",
+    "country": "IT",
+    "forms": [
+      "Arce Gandulfi",
+      "Arcem Gandulfi"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2): its own place, not a site of Rome."
+  },
+  "castelnuovo-di-porto": {
+    "wikidata": "Q242126",
+    "label": "Castelnuovo di Porto",
+    "country": "IT",
+    "forms": [
+      "Castelnuovo di Porto"
+    ],
+    "status": "reviewed"
+  },
+  "catania": {
+    "wikidata": "Q1903",
+    "label": "Catania",
+    "country": "IT",
+    "forms": [
+      "Catanae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Catanae* (Wikidata: city in Sicily, Italy)"
+  },
+  "cebu-city": {
+    "wikidata": "Q1467",
+    "label": "Cebu City",
+    "country": "PH",
+    "forms": [
+      "Caebuae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Caebuae* (Wikidata: city of the Philippines and capital of the province of Cebu)"
+  },
+  "cesena": {
+    "wikidata": "Q6662",
+    "label": "Cesena",
+    "country": "IT",
+    "forms": [
+      "Cesenae"
+    ],
+    "status": "reviewed"
+  },
+  "chennai": {
+    "wikidata": "Q1352",
+    "label": "Chennai",
+    "country": "IN",
+    "forms": [
+      "Madrasae"
+    ],
+    "status": "reviewed"
+  },
+  "chicago": {
+    "wikidata": "Q1297",
+    "label": "Chicago",
+    "country": "US",
+    "forms": [
+      "Chicagia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Chicagia* (Wikidata: city and county seat of Cook County, and largest city in State of Illinois, United States of America)"
+  },
+  "chihuahua": {
+    "wikidata": "Q61302",
+    "label": "Chihuahua City",
+    "country": "MX",
+    "forms": [
+      "Chihuahuae"
+    ],
+    "status": "reviewed"
+  },
+  "chiquinquira": {
+    "wikidata": "Q951897",
+    "label": "Chiquinquirá",
+    "country": "CO",
+    "forms": [
+      "Chiquinquirae"
+    ],
+    "status": "reviewed"
+  },
+  "chittagong": {
+    "wikidata": "Q376749",
+    "label": "Chittagong",
+    "country": "BD",
+    "forms": [
+      "Chittagongensi"
+    ],
+    "status": "reviewed"
+  },
+  "ciudad-juarez": {
+    "wikidata": "Q26590",
+    "label": "Ciudad Juárez",
+    "country": "MX",
+    "forms": [
+      "Ciudad Juárez"
+    ],
+    "status": "reviewed"
+  },
+  "civitavecchia": {
+    "wikidata": "Q242533",
+    "label": "Civitavecchia",
+    "country": "IT",
+    "forms": [
+      "Centumcellis"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Centumcellis* (Wikidata: Italian comune)"
+  },
+  "cologne": {
+    "wikidata": "Q365",
+    "label": "Cologne",
+    "country": "DE",
+    "forms": [
+      "Coloniae Agrippinae",
+      "Coloniensi"
+    ],
+    "status": "reviewed",
+    "note": "*Coloniae Agrippinae* by the evidence bar (Latin name)"
+  },
+  "colombo": {
+    "wikidata": "Q35381",
+    "label": "Colombo",
+    "country": "LK",
+    "forms": [
+      "Colombo",
+      "Columbi",
+      "Columbopoli in Taprobane"
+    ],
+    "status": "reviewed",
+    "note": "*Columbi* (AAS 107 (2015) 169) is Colombo on the journey to Sri Lanka, not the Ohio city the evidence bar gave."
+  },
+  "conakry": {
+    "wikidata": "Q3733",
+    "label": "Conakry",
+    "country": "GN",
+    "forms": [
+      "Konakriae"
+    ],
+    "status": "reviewed"
+  },
+  "concesio": {
+    "wikidata": "Q104074",
+    "label": "Concesio",
+    "country": "IT",
+    "forms": [
+      "Concesii"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Concesii* (Wikidata: Italian comune)"
+  },
+  "copenhagen": {
+    "wikidata": "Q1748",
+    "label": "Copenhagen",
+    "country": "DK",
+    "forms": [
+      "Havniae, in Dania"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Havniae, in Dania* (Wikidata: capital and largest city of Denmark)"
+  },
+  "cotonou": {
+    "wikidata": "Q43595",
+    "label": "Cotonou",
+    "country": "BJ",
+    "forms": [
+      "Cotonuae"
+    ],
+    "status": "reviewed"
+  },
+  "cova-da-iria": {
+    "wikidata": "Q3696292",
+    "label": "Cova da Iria",
+    "country": "PT",
+    "within": "fatima",
+    "forms": [
+      "Convalle Iriensi"
+    ],
+    "status": "reviewed",
+    "note": "The site of the apparitions at Fátima."
+  },
+  "coventry": {
+    "wikidata": "Q6225",
+    "label": "Coventry",
+    "country": "GB",
+    "forms": [
+      "Coventriam"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Coventriam* (Wikidata: city in the West Midlands in England, UK)"
+  },
+  "cuiaba": {
+    "wikidata": "Q170762",
+    "label": "Cuiabá",
+    "country": "BR",
+    "forms": [
+      "Cuiabae"
+    ],
+    "status": "reviewed"
+  },
+  "cusco": {
+    "wikidata": "Q5582862",
+    "label": "Cusco",
+    "country": "PE",
+    "forms": [
+      "Cusci"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Cusci* (Wikidata: historic city of Peru, capital of the Department of Cusco)"
+  },
+  "czestochowa": {
+    "wikidata": "Q103217",
+    "label": "Częstochowa",
+    "country": "PL",
+    "forms": [
+      "Cestochoviae"
+    ],
+    "status": "reviewed"
+  },
+  "daegu": {
+    "wikidata": "Q20927",
+    "label": "Daegu",
+    "country": "KR",
+    "forms": [
+      "Taeguae"
+    ],
+    "status": "reviewed"
+  },
+  "dakar": {
+    "wikidata": "Q3718",
+    "label": "Dakar",
+    "country": "SN",
+    "forms": [
+      "Dacariae",
+      "Dacariam"
+    ],
+    "status": "reviewed"
+  },
+  "dar-es-salaam": {
+    "wikidata": "Q1960",
+    "label": "Dar es Salaam",
+    "country": "TZ",
+    "forms": [
+      "Irenopoli Tanzaniae"
+    ],
+    "status": "reviewed"
+  },
+  "davao-city": {
+    "wikidata": "Q1473",
+    "label": "Davao City",
+    "country": "PH",
+    "forms": [
+      "Davao"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Davao* (Wikidata: city of the Philippines)"
+  },
+  "delhi": {
+    "wikidata": "Q1353",
+    "label": "Delhi",
+    "country": "IN",
+    "forms": [
+      "Delii"
+    ],
+    "status": "reviewed",
+    "note": "The evidence bar gave Delia (Sicily): the line (*prope monumentum Gandhi*) is in Delhi."
+  },
+  "denver": {
+    "wikidata": "Q16554",
+    "label": "Denver",
+    "country": "US",
+    "forms": [
+      "Denverii"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Denverii* (Wikidata: consolidated city-county and capital of the U.S. state of Colorado)"
+  },
+  "des-moines": {
+    "wikidata": "Q39709",
+    "label": "Des Moines",
+    "country": "US",
+    "forms": [
+      "Monachopoli"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Monachopoli* (Wikidata: capital city of the U.S. state of Iowa and seat of Polk County)"
+  },
+  "detroit": {
+    "wikidata": "Q12439",
+    "label": "Detroit",
+    "country": "US",
+    "forms": [
+      "Detroiti"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Detroiti* (Wikidata: city in and county seat of Wayne County, and largest city in State of Michigan, United States)"
+  },
+  "dhaka": {
+    "wikidata": "Q1354",
+    "label": "Dhaka",
+    "country": "BD",
+    "forms": [
+      "Dacca"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Dacca* (Wikidata: capital and largest city of Bangladesh)"
+  },
+  "dili": {
+    "wikidata": "Q9310",
+    "label": "Dili",
+    "country": "TL",
+    "forms": [
+      "Dilii"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Dilii* (Wikidata: capital of East Timor)"
+  },
+  "dublin": {
+    "wikidata": "Q1761",
+    "label": "Dublin",
+    "country": "IE",
+    "forms": [
+      "Dublino"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Dublino* (Wikidata: capital and largest city of Ireland)"
+  },
+  "dubrovnik": {
+    "wikidata": "Q1722",
+    "label": "Dubrovnik",
+    "country": "HR",
+    "forms": [
+      "Ragusii"
+    ],
+    "status": "reviewed"
+  },
+  "durango": {
+    "wikidata": "Q112813",
+    "label": "Durango",
+    "country": "MX",
+    "forms": [
+      "Durangi"
+    ],
+    "status": "reviewed",
+    "note": "On the Mexican journey of 1990, not the Spanish town the evidence bar gave."
+  },
+  "ecatepec-de-morelos": {
+    "wikidata": "Q8972",
+    "label": "Ecatepec de Morelos",
+    "country": "MX",
+    "forms": [
+      "Ecatepec"
+    ],
+    "status": "reviewed"
+  },
+  "edinburgh": {
+    "wikidata": "Q23436",
+    "label": "Edinburgh",
+    "country": "GB",
+    "forms": [
+      "Edimburgi"
+    ],
+    "status": "reviewed"
+  },
+  "edmonton": {
+    "wikidata": "Q2096",
+    "label": "Edmonton",
+    "country": "CA",
+    "forms": [
+      "Edmundopoli"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Edmundopoli* (Wikidata: capital city of the province of Alberta, Canada)"
+  },
+  "einsiedeln": {
+    "wikidata": "Q68950",
+    "label": "Einsiedeln",
+    "country": "CH",
+    "forms": [
+      "Eremo S. Mariae"
+    ],
+    "status": "reviewed",
+    "note": "*In Eremo S. Mariae*: the abbey of Our Lady of the Hermits, Einsiedeln, on the Swiss journey of June 1984 (AAS 77 (1985), between Fribourg and Kehrsatz)."
+  },
+  "ephesus": {
+    "wikidata": "Q47611",
+    "label": "Ephesus",
+    "country": "TR",
+    "forms": [
+      "Ephesi"
+    ],
+    "status": "reviewed",
+    "note": "The House of the Virgin Mary, near Ephesus (*ad domum B.M.V.*)."
+  },
+  "essen": {
+    "wikidata": "Q2066",
+    "label": "Essen",
+    "country": "DE",
+    "forms": [
+      "Essendiam"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Essendiam* (Wikidata: city in Ruhr Region, Düsseldorf Government Region, North Rhine-Westphalia, Germany)"
+  },
+  "esztergom": {
+    "wikidata": "Q171353",
+    "label": "Esztergom",
+    "country": "HU",
+    "forms": [
+      "Strigoniae"
+    ],
+    "status": "reviewed"
+  },
+  "fano": {
+    "wikidata": "Q13142",
+    "label": "Fano",
+    "country": "IT",
+    "forms": [
+      "Fani, in Italia"
+    ],
+    "status": "reviewed"
+  },
+  "fatima": {
+    "wikidata": "Q191133",
+    "label": "Fátima",
+    "country": "PT",
+    "forms": [
+      "Fatima",
+      "Fatimae"
+    ],
+    "status": "reviewed"
+  },
+  "ferrara": {
+    "wikidata": "Q13362",
+    "label": "Ferrara",
+    "country": "IT",
+    "forms": [
+      "Ferrariae"
+    ],
+    "status": "reviewed"
+  },
+  "florence": {
+    "wikidata": "Q2044",
+    "label": "Florence",
+    "country": "IT",
+    "forms": [
+      "Florentiae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Florentiae* (Wikidata: Italian city and commune, located in Tuscany)"
+  },
+  "floriana": {
+    "wikidata": "Q832807",
+    "label": "Floriana",
+    "country": "MT",
+    "forms": [
+      "Florianae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Florianae* (Wikidata: town in Malta)"
+  },
+  "florianopolis": {
+    "wikidata": "Q132997",
+    "label": "Florianópolis",
+    "country": "BR",
+    "forms": [
+      "Florianopoli"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Florianopoli* (Wikidata: municipality of Santa Catarina state, Brazil)"
+  },
+  "freiburg-im-breisgau": {
+    "wikidata": "Q2833",
+    "label": "Freiburg im Breisgau",
+    "country": "DE",
+    "forms": [
+      "Friburgo Brisgavorum"
+    ],
+    "status": "reviewed"
+  },
+  "freising": {
+    "wikidata": "Q6998",
+    "label": "Freising",
+    "country": "DE",
+    "forms": [
+      "Frisingensi"
+    ],
+    "status": "reviewed"
+  },
+  "fribourg": {
+    "wikidata": "Q36378",
+    "label": "Fribourg",
+    "country": "CH",
+    "forms": [
+      "Friburgi"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Friburgi* (Wikidata: capital of the canton of Fribourg, Switzerland)"
+  },
+  "fulda": {
+    "wikidata": "Q3963",
+    "label": "Fulda",
+    "country": "DE",
+    "forms": [
+      "Fuldae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Fuldae* (Wikidata: seat of Landkreis Fulda and city in Hesse, Germany)"
+  },
+  "gdansk": {
+    "wikidata": "Q1792",
+    "label": "Gdańsk",
+    "country": "PL",
+    "forms": [
+      "Gedani"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Gedani* (Wikidata: city and capital of the Pomeranian Voivodeship on the Baltic coast of northern Poland)"
+  },
+  "geneva": {
+    "wikidata": "Q71",
+    "label": "Geneva",
+    "country": "CH",
+    "forms": [
+      "Genavae",
+      "Palexpo Genevae"
+    ],
+    "status": "reviewed",
+    "note": "*Genavae* by the evidence bar (Latin name)"
+  },
+  "genoa": {
+    "wikidata": "Q1449",
+    "label": "Genoa",
+    "country": "IT",
+    "forms": [
+      "Genuae",
+      "Ianuae",
+      "Ianuae, in Italia"
+    ],
+    "status": "reviewed",
+    "note": "*Genuae* by the evidence bar (Latin name)"
+  },
+  "glasgow": {
+    "wikidata": "Q4093",
+    "label": "Glasgow",
+    "country": "GB",
+    "forms": [
+      "Glasguam"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Glasguam* (Wikidata: city in Scotland, United Kingdom)"
+  },
+  "guadalajara": {
+    "wikidata": "Q9022",
+    "label": "Guadalajara",
+    "country": "MX",
+    "forms": [
+      "Guadalaiarensi"
+    ],
+    "status": "reviewed"
+  },
+  "guam": {
+    "wikidata": "Q16635",
+    "label": "Guam",
+    "country": "GU",
+    "forms": [
+      "Guam"
+    ],
+    "status": "reviewed",
+    "note": "The island and territory (its own ISO code), not the Missouri community the evidence bar gave."
+  },
+  "guatemala-city": {
+    "wikidata": "Q1555",
+    "label": "Guatemala City",
+    "country": "GT",
+    "forms": [
+      "Guatimalopoli"
+    ],
+    "status": "reviewed"
+  },
+  "guayaquil": {
+    "wikidata": "Q43509",
+    "label": "Guayaquil",
+    "country": "EC",
+    "forms": [
+      "Guayaquilli"
+    ],
+    "status": "reviewed"
+  },
+  "gwangju": {
+    "wikidata": "Q41283",
+    "label": "Gwangju",
+    "country": "KR",
+    "forms": [
+      "Cuanginae"
+    ],
+    "status": "reviewed"
+  },
+  "harare": {
+    "wikidata": "Q3921",
+    "label": "Harare",
+    "country": "ZW",
+    "forms": [
+      "Hararae, in Zimbabua"
+    ],
+    "status": "reviewed"
+  },
+  "havana": {
+    "wikidata": "Q1563",
+    "label": "Havana",
+    "country": "CU",
+    "forms": [
+      "S. Christophori de Habana"
+    ],
+    "status": "reviewed"
+  },
+  "helsinki": {
+    "wikidata": "Q1757",
+    "label": "Helsinki",
+    "country": "FI",
+    "forms": [
+      "Helsinkii"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Helsinkii* (Wikidata: capital and most populous city of Finland)"
+  },
+  "hiroshima": {
+    "wikidata": "Q34664",
+    "label": "Hiroshima",
+    "country": "JP",
+    "forms": [
+      "Hirosimae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Hirosimae* (Wikidata: capital city of Hiroshima Prefecture, Japan)"
+  },
+  "hong-kong": {
+    "wikidata": "Q8646",
+    "label": "Hong Kong",
+    "country": "HK",
+    "forms": [
+      "Hong Kong"
+    ],
+    "status": "auto",
+    "level": "country",
+    "note": "the evidence bar: the one settlement or country whose English name is that of *Hong Kong* (Wikidata: city and special administrative region of China)"
+  },
+  "honiara": {
+    "wikidata": "Q40921",
+    "label": "Honiara",
+    "country": "SB",
+    "forms": [
+      "Honiarae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Honiarae* (Wikidata: capital of Solomon Islands, on the tropical island Guadalcanal)"
+  },
+  "huelva": {
+    "wikidata": "Q12246",
+    "label": "Huelva",
+    "country": "ES",
+    "forms": [
+      "Onobae"
+    ],
+    "status": "reviewed"
+  },
+  "iasi": {
+    "wikidata": "Q46852",
+    "label": "Iași",
+    "country": "RO",
+    "forms": [
+      "Iasensi"
+    ],
+    "status": "reviewed"
+  },
+  "iloilo-city": {
+    "wikidata": "Q459787",
+    "label": "Iloilo City",
+    "country": "PH",
+    "forms": [
+      "Iloilo"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose English name is that of *Iloilo* (Wikidata: city of the Philippines and capital of the province of Iloilo)"
+  },
+  "imola": {
+    "wikidata": "Q50195",
+    "label": "Imola",
+    "country": "IT",
+    "forms": [
+      "Imolae"
+    ],
+    "status": "reviewed"
+  },
+  "iqaluit": {
+    "wikidata": "Q2030",
+    "label": "Iqaluit",
+    "country": "CA",
+    "forms": [
+      "Iqaluit"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Iqaluit* (Wikidata: capital of the territory of Nunavut, Canada)"
+  },
+  "iquique": {
+    "wikidata": "Q14440",
+    "label": "Iquique",
+    "country": "CL",
+    "forms": [
+      "Iquiquensi"
+    ],
+    "status": "reviewed"
+  },
+  "iquitos": {
+    "wikidata": "Q193289",
+    "label": "Iquitos",
+    "country": "PE",
+    "forms": [
+      "Iquiti"
+    ],
+    "status": "reviewed"
+  },
+  "istanbul": {
+    "wikidata": "Q406",
+    "label": "Istanbul",
+    "country": "TR",
+    "forms": [
+      "Constantinopoli"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Constantinopoli* (Wikidata: largest city in Turkey)"
+  },
+  "ivory-coast": {
+    "wikidata": "Q1008",
+    "label": "Ivory Coast",
+    "country": "CI",
+    "forms": [
+      "Litore Eburneo"
+    ],
+    "status": "reviewed",
+    "level": "country"
+  },
+  "ivrea": {
+    "wikidata": "Q9409",
+    "label": "Ivrea",
+    "country": "IT",
+    "forms": [
+      "Eporediae, in Italia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Eporediae, in Italia* (Wikidata: Italian comune)"
+  },
+  "izmir": {
+    "wikidata": "Q35997",
+    "label": "İzmir",
+    "country": "TR",
+    "forms": [
+      "Smyrnae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Smyrnae* (Wikidata: city in İzmir Province, Turkey)"
+  },
+  "jakarta": {
+    "wikidata": "Q3630",
+    "label": "Jakarta",
+    "country": "ID",
+    "forms": [
+      "Iacartae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Iacartae* (Wikidata: capital and largest city of Indonesia)"
+  },
+  "jerusalem": {
+    "wikidata": "Q1218",
+    "label": "Jerusalem",
+    "country": null,
+    "countries": [
+      "IL",
+      "PS"
+    ],
+    "forms": [
+      "Hierosolymae"
+    ],
+    "status": "reviewed",
+    "note": "spec §7a: a place in no single country, as crmedr gives it."
+  },
+  "juba": {
+    "wikidata": "Q1947",
+    "label": "Juba",
+    "country": "SS",
+    "forms": [
+      "Iubae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Iubae* (Wikidata: capital of the Republic of South Sudan)"
+  },
+  "kampala": {
+    "wikidata": "Q3894",
+    "label": "Kampala",
+    "country": "UG",
+    "forms": [
+      "Kampala",
+      "Kampalae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Kampala* (Wikidata: capital and the largest city of Uganda); *Kampalae* by the evidence bar (Latin name)"
+  },
+  "katowice": {
+    "wikidata": "Q588",
+    "label": "Katowice",
+    "country": "PL",
+    "forms": [
+      "Catovieiae"
+    ],
+    "status": "reviewed"
+  },
+  "kehrsatz": {
+    "wikidata": "Q22369922",
+    "label": "Kehrsatz",
+    "country": "CH",
+    "forms": [
+      "Kehrsatz"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose English name is that of *Kehrsatz* (Wikidata: Settlement within the Swiss municipality of the same name)"
+  },
+  "khartoum": {
+    "wikidata": "Q1963",
+    "label": "Khartoum",
+    "country": "SD",
+    "forms": [
+      "Khartumiae"
+    ],
+    "status": "reviewed"
+  },
+  "kigali": {
+    "wikidata": "Q3859",
+    "label": "Kigali",
+    "country": "RW",
+    "forms": [
+      "Kigaliae"
+    ],
+    "status": "reviewed"
+  },
+  "kinshasa": {
+    "wikidata": "Q3838",
+    "label": "Kinshasa",
+    "country": "CD",
+    "forms": [
+      "Kinsasae"
+    ],
+    "status": "reviewed"
+  },
+  "kolkata": {
+    "wikidata": "Q1348",
+    "label": "Kolkata",
+    "country": "IN",
+    "forms": [
+      "Calcuttae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Calcuttae* (Wikidata: capital city of West Bengal, India)"
+  },
+  "kosice": {
+    "wikidata": "Q25409",
+    "label": "Košice",
+    "country": "SK",
+    "forms": [
+      "Cassoviae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Cassoviae* (Wikidata: city in Slovakia)"
+  },
+  "krakow": {
+    "wikidata": "Q31487",
+    "label": "Kraków",
+    "country": "PL",
+    "forms": [
+      "Cracoviae",
+      "Cracoviensi"
+    ],
+    "status": "reviewed",
+    "note": "*Cracoviae* by the evidence bar (Latin name)"
+  },
+  "krosno": {
+    "wikidata": "Q826068",
+    "label": "Krosno",
+    "country": "PL",
+    "forms": [
+      "Krosno"
+    ],
+    "status": "reviewed"
+  },
+  "lagos": {
+    "wikidata": "Q8673",
+    "label": "Lagos",
+    "country": "NG",
+    "forms": [
+      "Lacupoli"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Lacupoli* (Wikidata: largest city and former capital of Nigeria)"
+  },
+  "lamezia-terme": {
+    "wikidata": "Q53643",
+    "label": "Lamezia Terme",
+    "country": "IT",
+    "forms": [
+      "Neocastri"
+    ],
+    "status": "reviewed",
+    "note": "*Neocastri* (AAS 103 (2011) 738): Nicastro, now Lamezia Terme, where Benedict XVI said Mass on 9 October 2011."
+  },
+  "laquila": {
+    "wikidata": "Q3476",
+    "label": "L'Aquila",
+    "country": "IT",
+    "forms": [
+      "Aquilae in Italia"
+    ],
+    "status": "reviewed",
+    "note": "Not the contrada of Siena the evidence bar gave."
+  },
+  "latacunga": {
+    "wikidata": "Q379338",
+    "label": "Latacunga",
+    "country": "EC",
+    "forms": [
+      "Latacungae in Aequatoria"
+    ],
+    "status": "reviewed"
+  },
+  "lateran-basilica": {
+    "wikidata": "Q84090",
+    "label": "Archbasilica of Saint John Lateran",
+    "country": "IT",
+    "within": "rome",
+    "forms": [
+      "Archibasilica Lateranensi",
+      "Lateranensi Archibasiliea",
+      "Lateranensi Basilica",
+      "Lateranum",
+      "Papali Archibasilica S. Ioannis in Laterano",
+      "Papali Basilica Sanctissimi Salvatoris",
+      "Patriarchali Archibasilica Lateranensi",
+      "Patriarchali Archibasilicae Lateranensi",
+      "Patriarchali Arehibasiliea Lateranensi",
+      "patriarchali Archibasilica Lateranensi",
+      "patriarchali Arehibasilica SS.mi Salvatoris"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2). *Apud Lateranum* names the Lateran, which the ruling names: its basilica is given."
+  },
+  "legazpi": {
+    "wikidata": "Q1696",
+    "label": "Legazpi",
+    "country": "PH",
+    "forms": [
+      "Legaspiae"
+    ],
+    "status": "reviewed"
+  },
+  "leon": {
+    "wikidata": "Q208151",
+    "label": "León",
+    "country": "NI",
+    "forms": [
+      "Leone in Nicaragua"
+    ],
+    "status": "reviewed"
+  },
+  "lesbos": {
+    "wikidata": "Q128087",
+    "label": "Lesbos",
+    "country": "GR",
+    "forms": [
+      "Lesbo"
+    ],
+    "status": "reviewed",
+    "level": "region"
+  },
+  "leuven": {
+    "wikidata": "Q118958",
+    "label": "Leuven",
+    "country": "BE",
+    "forms": [
+      "Lovanii"
+    ],
+    "status": "reviewed"
+  },
+  "libreville": {
+    "wikidata": "Q3825",
+    "label": "Libreville",
+    "country": "GA",
+    "forms": [
+      "Liberopoli"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Liberopoli* (Wikidata: capital city of Gabon)"
+  },
+  "liechtenstein": {
+    "wikidata": "Q347",
+    "label": "Liechtenstein",
+    "country": "LI",
+    "forms": [
+      "Lichtensteni"
+    ],
+    "status": "auto",
+    "level": "country",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Lichtensteni* (Wikidata: country in Central Europe)"
+  },
+  "lima": {
+    "wikidata": "Q2868",
+    "label": "Lima",
+    "country": "PE",
+    "forms": [
+      "Limae"
+    ],
+    "status": "reviewed"
+  },
+  "lisbon": {
+    "wikidata": "Q597",
+    "label": "Lisbon",
+    "country": "PT",
+    "forms": [
+      "Olisipone",
+      "Olisiponensi"
+    ],
+    "status": "reviewed",
+    "note": "*Olisipone* by the evidence bar (Latin name)"
+  },
+  "lodz": {
+    "wikidata": "Q580",
+    "label": "Łódź",
+    "country": "PL",
+    "forms": [
+      "Lodzae"
+    ],
+    "status": "reviewed"
+  },
+  "lome": {
+    "wikidata": "Q3792",
+    "label": "Lomé",
+    "country": "TG",
+    "forms": [
+      "Lomensi"
+    ],
+    "status": "reviewed"
+  },
+  "london": {
+    "wikidata": "Q84",
+    "label": "London",
+    "country": "GB",
+    "forms": [
+      "Londinii",
+      "Vestmonasteriensi"
+    ],
+    "status": "reviewed",
+    "note": "*In Cathedrali Templo Vestmonasteriensi*: Westminster Cathedral, in London.; *Londinii* by the evidence bar (Latin name)"
+  },
+  "loreto": {
+    "wikidata": "Q124110",
+    "label": "Loreto",
+    "country": "IT",
+    "forms": [
+      "Laureti",
+      "Laureti in Piceno"
+    ],
+    "status": "reviewed"
+  },
+  "los-angeles": {
+    "wikidata": "Q65",
+    "label": "Los Angeles",
+    "country": "US",
+    "forms": [
+      "Angelopoli"
+    ],
+    "status": "reviewed"
+  },
+  "lourdes": {
+    "wikidata": "Q3327",
+    "label": "Lourdes",
+    "country": "FR",
+    "forms": [
+      "Lapurdi",
+      "Lapurdi, in Gallia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Lapurdi* (Wikidata: commune in Hautes-Pyrénées, France); *Lapurdi, in Gallia* by the evidence bar (Latin name)"
+  },
+  "luanda": {
+    "wikidata": "Q3897",
+    "label": "Luanda",
+    "country": "AO",
+    "forms": [
+      "Luanda",
+      "Luandae",
+      "Luandensi"
+    ],
+    "status": "reviewed",
+    "note": "*Luanda* by the evidence bar (Latin name); *Luandae* by the evidence bar (Latin name)"
+  },
+  "lublin": {
+    "wikidata": "Q37333",
+    "label": "Lublin",
+    "country": "PL",
+    "forms": [
+      "Lublini"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Lublini* (Wikidata: capital of Lublin Voivodeship in eastern Poland)"
+  },
+  "lugano": {
+    "wikidata": "Q7024",
+    "label": "Lugano",
+    "country": "CH",
+    "forms": [
+      "Lucani"
+    ],
+    "status": "reviewed",
+    "note": "*Lucani* (AAS 77 (1985) 16) opens the Swiss journey of June 1984: Lugano, not the Serbian town the evidence bar gave."
+  },
+  "lusaka": {
+    "wikidata": "Q3881",
+    "label": "Lusaka",
+    "country": "ZM",
+    "forms": [
+      "Lusacae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Lusacae* (Wikidata: capital of Zambia)"
+  },
+  "luxembourg": {
+    "wikidata": "Q1842",
+    "label": "Luxembourg",
+    "country": "LU",
+    "forms": [
+      "Luxemburgi"
+    ],
+    "status": "reviewed",
+    "note": "The city, where the European institutions the line names have their seats."
+  },
+  "lyon": {
+    "wikidata": "Q456",
+    "label": "Lyon",
+    "country": "FR",
+    "forms": [
+      "Lugduni"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Lugduni* (Wikidata: city of France)"
+  },
+  "madaba": {
+    "wikidata": "Q1683958",
+    "label": "Madaba",
+    "country": "JO",
+    "forms": [
+      "Madaba"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose English name is that of *Madaba* (Wikidata: city in Madaba Governorate, Jordan)"
+  },
+  "madrid": {
+    "wikidata": "Q2807",
+    "label": "Madrid",
+    "country": "ES",
+    "forms": [
+      "Matriti"
+    ],
+    "status": "reviewed"
+  },
+  "mainz": {
+    "wikidata": "Q1720",
+    "label": "Mainz",
+    "country": "DE",
+    "forms": [
+      "Mogontiaci"
+    ],
+    "status": "reviewed"
+  },
+  "malabo": {
+    "wikidata": "Q3818",
+    "label": "Malabo",
+    "country": "GQ",
+    "forms": [
+      "Malabensi"
+    ],
+    "status": "reviewed"
+  },
+  "malta": {
+    "wikidata": "Q233",
+    "label": "Malta",
+    "country": "MT",
+    "forms": [
+      "Melitae"
+    ],
+    "status": "auto",
+    "level": "country",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Melitae* (Wikidata: country in Southern Europe situated on an archipelago in the Mediterranean Sea)"
+  },
+  "managua": {
+    "wikidata": "Q3274",
+    "label": "Managua",
+    "country": "NI",
+    "forms": [
+      "Managuae"
+    ],
+    "status": "reviewed"
+  },
+  "manila": {
+    "wikidata": "Q1461",
+    "label": "Manila",
+    "country": "PH",
+    "forms": [
+      "Manilae",
+      "Manilensi"
+    ],
+    "status": "reviewed",
+    "note": "*Manilae* by the evidence bar (Latin name)"
+  },
+  "mantua": {
+    "wikidata": "Q6247",
+    "label": "Mantua",
+    "country": "IT",
+    "forms": [
+      "Mantuam"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Mantuam* (Wikidata: Italian comune and city)"
+  },
+  "maputo": {
+    "wikidata": "Q3889",
+    "label": "Maputo",
+    "country": "MZ",
+    "forms": [
+      "Maputi"
+    ],
+    "status": "reviewed",
+    "note": "Not the Philippine place the evidence bar gave: the line names Mozambique's president."
+  },
+  "maribor": {
+    "wikidata": "Q1010",
+    "label": "Maribor",
+    "country": "SI",
+    "forms": [
+      "Lavantiae"
+    ],
+    "status": "reviewed",
+    "note": "*Lavantiae, in beatificatione Antonii Martini Slomsek* (AAS 92 (2000) 48): Maribor, see of the diocese of Lavant, where Slomšek was beatified in 1999."
+  },
+  "marseille": {
+    "wikidata": "Q23482",
+    "label": "Marseille",
+    "country": "FR",
+    "forms": [
+      "Massiliae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Massiliae* (Wikidata: French city and commune)"
+  },
+  "maseru": {
+    "wikidata": "Q3909",
+    "label": "Maseru",
+    "country": "LS",
+    "forms": [
+      "Maseri"
+    ],
+    "status": "reviewed",
+    "note": "*Maseri, ob decretos Iosepho Gérard Beatorum caelitum honores* (AAS 81 (1989) 339): Maseru, Lesotho, where Joseph Gérard was beatified in 1988, not the Italian Maser the evidence bar gave."
+  },
+  "maskwacis": {
+    "wikidata": "Q5874810",
+    "label": "Maskwacis",
+    "country": "CA",
+    "forms": [
+      "Maskwacis"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose English name is that of *Maskwacis* (Wikidata: first nations community in Alberta, Canada)"
+  },
+  "matelica": {
+    "wikidata": "Q83056",
+    "label": "Matelica",
+    "country": "IT",
+    "forms": [
+      "Matilicae"
+    ],
+    "status": "reviewed"
+  },
+  "medellin": {
+    "wikidata": "Q48278",
+    "label": "Medellín",
+    "country": "CO",
+    "forms": [
+      "Medellii",
+      "Metellini"
+    ],
+    "status": "reviewed",
+    "note": "*Medellii* by the evidence bar (Latin name)"
+  },
+  "melbourne": {
+    "wikidata": "Q3141",
+    "label": "Melbourne",
+    "country": "AU",
+    "forms": [
+      "Melburni"
+    ],
+    "status": "reviewed"
+  },
+  "messina": {
+    "wikidata": "Q13666",
+    "label": "Messina",
+    "country": "IT",
+    "forms": [
+      "Messanae, in Italia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Messanae, in Italia* (Wikidata: Italian comune in Sicily)"
+  },
+  "mexico-city": {
+    "wikidata": "Q1489",
+    "label": "Mexico City",
+    "country": "MX",
+    "forms": [
+      "Mexicana",
+      "Mexicopoli",
+      "Mexicopolitana"
+    ],
+    "status": "reviewed",
+    "note": "*Mexicopoli* by the evidence bar (Latin name)"
+  },
+  "miami": {
+    "wikidata": "Q8652",
+    "label": "Miami",
+    "country": "US",
+    "forms": [
+      "Miamiae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Miamiae* (Wikidata: city in Miami-Dade County, Florida, United States)"
+  },
+  "milan": {
+    "wikidata": "Q490",
+    "label": "Milan",
+    "country": "IT",
+    "forms": [
+      "Mediolani"
+    ],
+    "status": "reviewed"
+  },
+  "monterrey": {
+    "wikidata": "Q81033",
+    "label": "Monterrey",
+    "country": "MX",
+    "forms": [
+      "Monterreyensi"
+    ],
+    "status": "reviewed"
+  },
+  "montevideo": {
+    "wikidata": "Q1335",
+    "label": "Montevideo",
+    "country": "UY",
+    "forms": [
+      "Montisvidei"
+    ],
+    "status": "reviewed"
+  },
+  "montreal": {
+    "wikidata": "Q340",
+    "label": "Montreal",
+    "country": "CA",
+    "forms": [
+      "Marianopoli"
+    ],
+    "status": "reviewed",
+    "note": "*Marianopoli* (AAS 77 (1985) 389, 397): Montreal (Ville-Marie), on the Canadian journey of 1984, not the Sicilian town the evidence bar gave."
+  },
+  "mount-hagen": {
+    "wikidata": "Q1017362",
+    "label": "Mount Hagen",
+    "country": "PG",
+    "forms": [
+      "Monte Haganone"
+    ],
+    "status": "reviewed"
+  },
+  "mumbai": {
+    "wikidata": "Q1156",
+    "label": "Mumbai",
+    "country": "IN",
+    "forms": [
+      "Bombaiae"
+    ],
+    "status": "reviewed"
+  },
+  "munich": {
+    "wikidata": "Q1726",
+    "label": "Munich",
+    "country": "DE",
+    "forms": [
+      "Monacensi",
+      "Monachii"
+    ],
+    "status": "reviewed"
+  },
+  "munster": {
+    "wikidata": "Q2742",
+    "label": "Münster",
+    "country": "DE",
+    "forms": [
+      "Monasterii"
+    ],
+    "status": "reviewed"
+  },
+  "nairobi": {
+    "wikidata": "Q3870",
+    "label": "Nairobi",
+    "country": "KE",
+    "forms": [
+      "Nairobiae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Nairobiae* (Wikidata: capital and largest city of Kenya)"
+  },
+  "nancy": {
+    "wikidata": "Q40898",
+    "label": "Nancy",
+    "country": "FR",
+    "forms": [
+      "Nanceii"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Nanceii* (Wikidata: city and commune in Meurthe-et-Moselle, Grand Est, France)"
+  },
+  "naples": {
+    "wikidata": "Q2634",
+    "label": "Naples",
+    "country": "IT",
+    "forms": [
+      "Neapoli"
+    ],
+    "status": "reviewed"
+  },
+  "nassau": {
+    "wikidata": "Q2467",
+    "label": "Nassau",
+    "country": "BS",
+    "forms": [
+      "Nassaviensi"
+    ],
+    "status": "reviewed"
+  },
+  "natal": {
+    "wikidata": "Q131620",
+    "label": "Natal",
+    "country": "BR",
+    "forms": [
+      "Natali in Brasilia"
+    ],
+    "status": "reviewed"
+  },
+  "ndjamena": {
+    "wikidata": "Q3659",
+    "label": "N'Djamena",
+    "country": "TD",
+    "forms": [
+      "Nediamenae, in Tzadia"
+    ],
+    "status": "reviewed"
+  },
+  "new-orleans": {
+    "wikidata": "Q34404",
+    "label": "New Orleans",
+    "country": "US",
+    "forms": [
+      "Novae Aureliae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Novae Aureliae* (Wikidata: largest city of the state of Louisiana, United States)"
+  },
+  "newfoundland": {
+    "wikidata": "Q48335",
+    "label": "Newfoundland",
+    "country": "CA",
+    "forms": [
+      "Terrae Novae"
+    ],
+    "status": "reviewed",
+    "level": "region",
+    "note": "*Terrae Novae, in templo sanctuario S. Ioannis Baptistae* (AAS 77 (1985) 405): the island, its basilica at St. John's."
+  },
+  "nicosia": {
+    "wikidata": "Q3856",
+    "label": "Nicosia",
+    "country": "CY",
+    "forms": [
+      "Nicosiae"
+    ],
+    "status": "reviewed"
+  },
+  "niepokalanow": {
+    "wikidata": "Q1283855",
+    "label": "Niepokalanów",
+    "country": "PL",
+    "forms": [
+      "Immaculatae Conceptionis"
+    ],
+    "status": "reviewed"
+  },
+  "norcia": {
+    "wikidata": "Q20494",
+    "label": "Norcia",
+    "country": "IT",
+    "forms": [
+      "Nursiae in Umbria"
+    ],
+    "status": "reviewed"
+  },
+  "oaxaca-city": {
+    "wikidata": "Q131429",
+    "label": "Oaxaca City",
+    "country": "MX",
+    "forms": [
+      "Oaxacae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Oaxacae* (Wikidata: capital of the Mexican state of Oaxaca)"
+  },
+  "olomouc": {
+    "wikidata": "Q81137",
+    "label": "Olomouc",
+    "country": "CZ",
+    "forms": [
+      "Olomucii"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Olomucii* (Wikidata: city in Czechia)"
+  },
+  "onitsha": {
+    "wikidata": "Q852238",
+    "label": "Onitsha",
+    "country": "NG",
+    "forms": [
+      "Onitshae"
+    ],
+    "status": "reviewed"
+  },
+  "opole": {
+    "wikidata": "Q92212",
+    "label": "Opole",
+    "country": "PL",
+    "forms": [
+      "Opolium"
+    ],
+    "status": "reviewed",
+    "note": "*In templo Sanctuario S. Annae apud Opolium*: the sanctuary of St Anne's Mountain, near Opole."
+  },
+  "oruro": {
+    "wikidata": "Q35246",
+    "label": "Oruro",
+    "country": "BO",
+    "forms": [
+      "Oruri"
+    ],
+    "status": "reviewed",
+    "note": "On the Bolivian journey of 1988, not the Ugandan locality the evidence bar gave."
+  },
+  "oslo": {
+    "wikidata": "Q585",
+    "label": "Oslo",
+    "country": "NO",
+    "forms": [
+      "Osloae"
+    ],
+    "status": "reviewed"
+  },
+  "osnabruck": {
+    "wikidata": "Q2916",
+    "label": "Osnabrück",
+    "country": "DE",
+    "forms": [
+      "Osnabrugae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Osnabrugae* (Wikidata: independent city of Germany, Lower Saxony, capital of the Osnabrück District)"
+  },
+  "otranto": {
+    "wikidata": "Q52174",
+    "label": "Otranto",
+    "country": "IT",
+    "forms": [
+      "Hidrunti in Italia"
+    ],
+    "status": "reviewed"
+  },
+  "ottawa": {
+    "wikidata": "Q1930",
+    "label": "Ottawa",
+    "country": "CA",
+    "forms": [
+      "Ottavae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Ottavae* (Wikidata: capital city of Canada)"
+  },
+  "ouagadougou": {
+    "wikidata": "Q3777",
+    "label": "Ouagadougou",
+    "country": "BF",
+    "forms": [
+      "Uagadugi"
+    ],
+    "status": "reviewed"
+  },
+  "padua": {
+    "wikidata": "Q617",
+    "label": "Padua",
+    "country": "IT",
+    "forms": [
+      "Patavii"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Patavii* (Wikidata: commune and capital city of the Province of Padua, Veneto, Italy)"
+  },
+  "palermo": {
+    "wikidata": "Q2656",
+    "label": "Palermo",
+    "country": "IT",
+    "forms": [
+      "Panormi"
+    ],
+    "status": "reviewed"
+  },
+  "panama": {
+    "wikidata": "Q804",
+    "label": "Panama",
+    "country": "PA",
+    "forms": [
+      "Panama",
+      "Panamae"
+    ],
+    "status": "auto",
+    "level": "country",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Panama* (Wikidata: sovereign state in Central America); *Panamae* by the evidence bar (Latin name)"
+  },
+  "parana": {
+    "wikidata": "Q44213",
+    "label": "Paraná",
+    "country": "AR",
+    "forms": [
+      "Paranae"
+    ],
+    "status": "reviewed"
+  },
+  "paray-le-monial": {
+    "wikidata": "Q654255",
+    "label": "Paray-le-Monial",
+    "country": "FR",
+    "forms": [
+      "Paray-le-Monial"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Paray-le-Monial* (Wikidata: commune in Saône-et-Loire, France)"
+  },
+  "pavia": {
+    "wikidata": "Q6259",
+    "label": "Pavia",
+    "country": "IT",
+    "forms": [
+      "Papiae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Papiae* (Wikidata: Italian comune)"
+  },
+  "perugia": {
+    "wikidata": "Q3437",
+    "label": "Perugia",
+    "country": "IT",
+    "forms": [
+      "Perusiae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Perusiae* (Wikidata: Italian comune)"
+  },
+  "philadelphia": {
+    "wikidata": "Q1345",
+    "label": "Philadelphia",
+    "country": "US",
+    "forms": [
+      "Philadelphiam"
+    ],
+    "status": "reviewed"
+  },
+  "philippines": {
+    "wikidata": "Q928",
+    "label": "Philippines",
+    "country": "PH",
+    "forms": [
+      "Insulis Philippinis"
+    ],
+    "status": "reviewed",
+    "level": "country"
+  },
+  "pisa": {
+    "wikidata": "Q13375",
+    "label": "Pisa",
+    "country": "IT",
+    "forms": [
+      "Pisae"
+    ],
+    "status": "reviewed"
+  },
+  "pompei": {
+    "wikidata": "Q36471",
+    "label": "Pompei",
+    "country": "IT",
+    "forms": [
+      "Pompeii"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Pompeii* (Wikidata: city in Campania, southern Italy)"
+  },
+  "popenguine": {
+    "wikidata": "Q7148115",
+    "label": "Popenguine",
+    "country": "SN",
+    "forms": [
+      "Poponguine"
+    ],
+    "status": "reviewed"
+  },
+  "port-au-prince": {
+    "wikidata": "Q34261",
+    "label": "Port-au-Prince",
+    "country": "HT",
+    "forms": [
+      "Portu Principis"
+    ],
+    "status": "reviewed"
+  },
+  "port-louis": {
+    "wikidata": "Q3929",
+    "label": "Port Louis",
+    "country": "MU",
+    "forms": [
+      "Ludoviciano Portu",
+      "Portus Aloisii"
+    ],
+    "status": "reviewed"
+  },
+  "port-moresby": {
+    "wikidata": "Q36526",
+    "label": "Port Moresby",
+    "country": "PG",
+    "forms": [
+      "Portu Moresbiensi"
+    ],
+    "status": "reviewed"
+  },
+  "porto": {
+    "wikidata": "Q36433",
+    "label": "Porto",
+    "country": "PT",
+    "forms": [
+      "Portu Cale"
+    ],
+    "status": "reviewed"
+  },
+  "potenza": {
+    "wikidata": "Q3543",
+    "label": "Potenza",
+    "country": "IT",
+    "forms": [
+      "Potentiae, in Italia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Potentiae, in Italia* (Wikidata: Italian comune)"
+  },
+  "poznan": {
+    "wikidata": "Q268",
+    "label": "Poznań",
+    "country": "PL",
+    "forms": [
+      "Posnaniae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Posnaniae* (Wikidata: capital of the Greater Poland Voivodeship in west-central Poland)"
+  },
+  "prague": {
+    "wikidata": "Q1085",
+    "label": "Prague",
+    "country": "CZ",
+    "forms": [
+      "Pragae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Pragae* (Wikidata: capital city of the Czech Republic)"
+  },
+  "praia": {
+    "wikidata": "Q3751",
+    "label": "Praia",
+    "country": "CV",
+    "forms": [
+      "Praiae, in Fortunatis Insulis"
+    ],
+    "status": "reviewed",
+    "note": "The line's *in Fortunatis Insulis* (the classical Canaries) stands for Cape Verde: the journey of 1990."
+  },
+  "presov": {
+    "wikidata": "Q26119",
+    "label": "Prešov",
+    "country": "SK",
+    "forms": [
+      "Presoviae"
+    ],
+    "status": "reviewed"
+  },
+  "puebla": {
+    "wikidata": "Q125293",
+    "label": "Puebla",
+    "country": "MX",
+    "forms": [
+      "Puebla"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Puebla* (Wikidata: capital of the State of Puebla, Mexico)"
+  },
+  "quebec-city": {
+    "wikidata": "Q2145",
+    "label": "Quebec City",
+    "country": "CA",
+    "forms": [
+      "Quebeci"
+    ],
+    "status": "reviewed"
+  },
+  "quetzaltenango": {
+    "wikidata": "Q334577",
+    "label": "Quetzaltenango",
+    "country": "GT",
+    "forms": [
+      "Quezaltenangum"
+    ],
+    "status": "reviewed"
+  },
+  "quito": {
+    "wikidata": "Q2900",
+    "label": "Quito",
+    "country": "EC",
+    "forms": [
+      "Quiti"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Quiti* (Wikidata: capital of Ecuador)"
+  },
+  "rabat-malta": {
+    "wikidata": "Q44381",
+    "label": "Rabat",
+    "country": "MT",
+    "forms": [
+      "Rabat"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Rabat* (Wikidata: town near Mdina, Malta)"
+  },
+  "rabat-morocco": {
+    "wikidata": "Q3551",
+    "label": "Rabat",
+    "country": "MA",
+    "forms": [
+      "Rabati"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Rabati* (Wikidata: capital city of Morocco)"
+  },
+  "regensburg": {
+    "wikidata": "Q2978",
+    "label": "Regensburg",
+    "country": "DE",
+    "forms": [
+      "Ratisbonae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Ratisbonae* (Wikidata: city in Bavaria, Germany)"
+  },
+  "reggio-calabria": {
+    "wikidata": "Q8471",
+    "label": "Reggio Calabria",
+    "country": "IT",
+    "forms": [
+      "Regii Iulii"
+    ],
+    "status": "reviewed"
+  },
+  "riesi": {
+    "wikidata": "Q477653",
+    "label": "Riesi",
+    "country": "IT",
+    "forms": [
+      "Riesii, in Italia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Riesii, in Italia* (Wikidata: Italian comune)"
+  },
+  "riga": {
+    "wikidata": "Q1773",
+    "label": "Riga",
+    "country": "LV",
+    "forms": [
+      "Rigae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Rigae* (Wikidata: capital and largest city of Latvia)"
+  },
+  "rimini": {
+    "wikidata": "Q13369",
+    "label": "Rimini",
+    "country": "IT",
+    "forms": [
+      "Arimini, in Italia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Arimini, in Italia* (Wikidata: Italian comune)"
+  },
+  "rio-de-janeiro": {
+    "wikidata": "Q8678",
+    "label": "Rio de Janeiro",
+    "country": "BR",
+    "forms": [
+      "Flumenianuariensi"
+    ],
+    "status": "reviewed"
+  },
+  "rome": {
+    "wikidata": "Q220",
+    "label": "Rome",
+    "country": "IT",
+    "forms": [
+      "Romae",
+      "Romano"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2). *In Romano aëronavium portu*, Rome's airport, is given Rome as printed, though Fiumicino and Ciampino lie outside the comune."
+  },
+  "rosario": {
+    "wikidata": "Q52535",
+    "label": "Rosario",
+    "country": "AR",
+    "forms": [
+      "Rosarii"
+    ],
+    "status": "reviewed"
+  },
+  "roskilde": {
+    "wikidata": "Q26563",
+    "label": "Roskilde",
+    "country": "DK",
+    "forms": [
+      "Roskilde"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Roskilde* (Wikidata: city in Denmark)"
+  },
+  "saint-denis": {
+    "wikidata": "Q47045",
+    "label": "Saint-Denis",
+    "country": "RE",
+    "forms": [
+      "Dionysiopoli Henoseos"
+    ],
+    "status": "reviewed"
+  },
+  "salamanca": {
+    "wikidata": "Q15695",
+    "label": "Salamanca",
+    "country": "ES",
+    "forms": [
+      "Salmanticae"
+    ],
+    "status": "reviewed"
+  },
+  "salta": {
+    "wikidata": "Q36307",
+    "label": "Salta",
+    "country": "AR",
+    "forms": [
+      "Saltae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Saltae* (Wikidata: city located in the Lerma Valley, Argentina)"
+  },
+  "salvador": {
+    "wikidata": "Q36947",
+    "label": "Salvador",
+    "country": "BR",
+    "forms": [
+      "Salvatore in Brasilia"
+    ],
+    "status": "reviewed"
+  },
+  "salzburg": {
+    "wikidata": "Q34713",
+    "label": "Salzburg",
+    "country": "AT",
+    "forms": [
+      "Salisburgi"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Salisburgi* (Wikidata: city in Austria, eponymous capital city of the federal state of Salzburg)"
+  },
+  "san-antonio": {
+    "wikidata": "Q975",
+    "label": "San Antonio",
+    "country": "US",
+    "forms": [
+      "Antoniopoli"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Antoniopoli* (Wikidata: city in Texas, United States)"
+  },
+  "san-giovanni-rotondo": {
+    "wikidata": "Q51951",
+    "label": "San Giovanni Rotondo",
+    "country": "IT",
+    "forms": [
+      "Sancti Ioannis Rotundi"
+    ],
+    "status": "reviewed"
+  },
+  "san-jose": {
+    "wikidata": "Q3070",
+    "label": "San José",
+    "country": "CR",
+    "forms": [
+      "Iosephopoli",
+      "Iosephopoli in Ora Divite"
+    ],
+    "status": "reviewed",
+    "note": "*Iosephopoli* (AAS 75-I (1983) 707), on the Central American journey of 1983 after *Iosephopoli in Ora Divite*, is San José, Costa Rica, not the Californian city the evidence bar gave."
+  },
+  "san-juan-de-los-lagos": {
+    "wikidata": "Q1709669",
+    "label": "San Juan de los Lagos",
+    "country": "MX",
+    "forms": [
+      "Ioannopoli a Lacubus"
+    ],
+    "status": "reviewed"
+  },
+  "san-pedro-sula": {
+    "wikidata": "Q274584",
+    "label": "San Pedro Sula",
+    "country": "HN",
+    "forms": [
+      "Petropoli Sulensi"
+    ],
+    "status": "reviewed"
+  },
+  "san-salvador": {
+    "wikidata": "Q3110",
+    "label": "San Salvador",
+    "country": "SV",
+    "forms": [
+      "Salvatoriae"
+    ],
+    "status": "reviewed",
+    "note": "*Salvatoriae, ad Christifideles in « Metro Centro » congregatos*: the city of San Salvador, not the country the evidence bar gave."
+  },
+  "santa-cruz-de-la-sierra": {
+    "wikidata": "Q170688",
+    "label": "Santa Cruz de la Sierra",
+    "country": "BO",
+    "forms": [
+      "Stauropoli in Bolivia"
+    ],
+    "status": "reviewed"
+  },
+  "santiago-chile": {
+    "wikidata": "Q2887",
+    "label": "Santiago",
+    "country": "CL",
+    "forms": [
+      "Iacabapoli",
+      "Iacobopoli",
+      "Iacobopoli Chiliae"
+    ],
+    "status": "reviewed",
+    "note": "*Iacobopoli* (AAS 80 (1988) 147, 157, 163) is Santiago de Chile: the Chilean journey of 1987, *Iacobopoli Chiliae* its first line and Teresa of the Andes beatified there; *Iacabapoli* (172) is a misprint of it."
+  },
+  "santiago-de-compostela": {
+    "wikidata": "Q14314",
+    "label": "Santiago de Compostela",
+    "country": "ES",
+    "forms": [
+      "Compostelae"
+    ],
+    "status": "reviewed"
+  },
+  "santo-domingo": {
+    "wikidata": "Q34820",
+    "label": "Santo Domingo",
+    "country": "DO",
+    "forms": [
+      "Dominicopoli",
+      "Sancti Dominici"
+    ],
+    "status": "reviewed",
+    "note": "*Sancti Dominici* (AAS 85 (1993)): Santo Domingo, the IV General Conference of the Latin American bishops (1992).; *Dominicopoli* by the evidence bar (Latin name)"
+  },
+  "sao-luis": {
+    "wikidata": "Q28441",
+    "label": "São Luís",
+    "country": "BR",
+    "forms": [
+      "Sancti Ludovici in Maragnano"
+    ],
+    "status": "reviewed"
+  },
+  "sao-paulo": {
+    "wikidata": "Q174",
+    "label": "São Paulo",
+    "country": "BR",
+    "forms": [
+      "Paulopoli"
+    ],
+    "status": "reviewed"
+  },
+  "sao-tome-and-principe": {
+    "wikidata": "Q1039",
+    "label": "São Tomé and Príncipe",
+    "country": "ST",
+    "forms": [
+      "Insula S. Thomae et Principis"
+    ],
+    "status": "reviewed",
+    "level": "country"
+  },
+  "savona": {
+    "wikidata": "Q13320",
+    "label": "Savona",
+    "country": "IT",
+    "forms": [
+      "Savonensi"
+    ],
+    "status": "reviewed"
+  },
+  "seoul": {
+    "wikidata": "Q8684",
+    "label": "Seoul",
+    "country": "KR",
+    "forms": [
+      "Seuil",
+      "Seuli"
+    ],
+    "status": "reviewed",
+    "note": "*Seuil* (AAS 76 (1984) 988), on the Korean journey between *Seuli* lines, is the index's misprint of *Seuli*."
+  },
+  "seville": {
+    "wikidata": "Q8717",
+    "label": "Seville",
+    "country": "ES",
+    "forms": [
+      "Hispali"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Hispali* (Wikidata: municipality of Andalusia, Spain)"
+  },
+  "seychelles": {
+    "wikidata": "Q1042",
+    "label": "Seychelles",
+    "country": "SC",
+    "forms": [
+      "Insulis Seisellensibus"
+    ],
+    "status": "auto",
+    "level": "country",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Insulis Seisellensibus* (Wikidata: island sovereign state off the eastern coast of Africa)"
+  },
+  "shkoder": {
+    "wikidata": "Q131638",
+    "label": "Shkodër",
+    "country": "AL",
+    "forms": [
+      "Scodrae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Scodrae* (Wikidata: city in northwestern Albania)"
+  },
+  "siena": {
+    "wikidata": "Q2751",
+    "label": "Siena",
+    "country": "IT",
+    "forms": [
+      "Senae in Italia"
+    ],
+    "status": "reviewed"
+  },
+  "singapore": {
+    "wikidata": "Q334",
+    "label": "Singapore",
+    "country": "SG",
+    "forms": [
+      "Singapurae"
+    ],
+    "status": "auto",
+    "level": "country",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Singapurae* (Wikidata: sovereign island country and city-state in maritime Southeast Asia)"
+  },
+  "sistine-chapel": {
+    "wikidata": "Q2943",
+    "label": "Sistine Chapel",
+    "country": "VA",
+    "within": "apostolic-palace",
+    "forms": [
+      "Aede Sixtina",
+      "Aula Sixtina",
+      "Sacello Sixtino",
+      "Sacellum Sixtinum",
+      "Sixtina Aede",
+      "Sixtina sacra Aede"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2): within the Apostolic Palace, where the chapel lies (Wikidata: \"chapel in the Apostolic Palace\"), and so within Vatican City (the implementer's call)."
+  },
+  "skopje": {
+    "wikidata": "Q384",
+    "label": "Skopje",
+    "country": "MK",
+    "forms": [
+      "Scopiae"
+    ],
+    "status": "reviewed"
+  },
+  "sofia": {
+    "wikidata": "Q472",
+    "label": "Sofia",
+    "country": "BG",
+    "forms": [
+      "Sophiae"
+    ],
+    "status": "reviewed"
+  },
+  "st-mary-major": {
+    "wikidata": "Q186282",
+    "label": "Santa Maria Maggiore",
+    "country": "IT",
+    "within": "rome",
+    "forms": [
+      "Basilica Liberiana",
+      "Basilica Sanctae Mariae Maioris",
+      "Papali Basilica S. Mariae Maioris",
+      "Patriarchali Basilica Liberiana",
+      "basilica Liberiana"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2)"
+  },
+  "st-pauls-outside-the-walls": {
+    "wikidata": "Q231699",
+    "label": "St. Paul's Outside the Walls",
+    "country": "IT",
+    "within": "rome",
+    "forms": [
+      "Basilica Ostiensi",
+      "Basilica Patriarchali S. Pauli",
+      "Basilica S. Pauli",
+      "Basilica Sancti Pauli",
+      "Patriarchali Basilica Ostiensi",
+      "basilica Ostiensi"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2)"
+  },
+  "st-peters-basilica": {
+    "wikidata": "Q12512",
+    "label": "St. Peter's Basilica",
+    "country": "VA",
+    "within": "vatican-city",
+    "forms": [
+      "Basilica Petriana",
+      "Basilica Sancti Petri",
+      "Basilica Vaticana",
+      "Basilicam Petrianam",
+      "Patriarchali Basilica Vaticana",
+      "Petriana Basilica",
+      "Petriana basilica",
+      "Petriano templo",
+      "Vaticana Basilica",
+      "Vaticana basilica",
+      "basilica Petriana",
+      "basilica Sancti Petri",
+      "basilica Vaticana",
+      "patriarchali Basilica Vaticana"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2)"
+  },
+  "st-peters-square": {
+    "wikidata": "Q83425",
+    "label": "St. Peter's Square",
+    "country": "VA",
+    "within": "vatican-city",
+    "forms": [
+      "Foro Sancti Petri",
+      "Petriano foro",
+      "foro Petriano",
+      "foro S. Petri",
+      "foro Sancti Petri"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2): a site of Vatican City, as the basilica is (the implementer's call: the square is a named site with its own item, not a venue)."
+  },
+  "strasbourg": {
+    "wikidata": "Q6602",
+    "label": "Strasbourg",
+    "country": "FR",
+    "forms": [
+      "Argentorati"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Argentorati* (Wikidata: capital and largest city of Grand Est, located in the historical region of Alsace)"
+  },
+  "susa": {
+    "wikidata": "Q10311",
+    "label": "Susa",
+    "country": "IT",
+    "forms": [
+      "Segusii, in Italia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Segusii, in Italia* (Wikidata: Italian town)"
+  },
+  "suva": {
+    "wikidata": "Q38807",
+    "label": "Suva",
+    "country": "FJ",
+    "forms": [
+      "Suvae, in Insulis Fisiensibus"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Suvae, in Insulis Fisiensibus* (Wikidata: capital city of Fiji)"
+  },
+  "sydney": {
+    "wikidata": "Q3130",
+    "label": "Sydney",
+    "country": "AU",
+    "forms": [
+      "Sydneii",
+      "Sydneyensi"
+    ],
+    "status": "reviewed",
+    "note": "*Sydneii* by the evidence bar (Latin name)"
+  },
+  "szczecin": {
+    "wikidata": "Q393",
+    "label": "Szczecin",
+    "country": "PL",
+    "forms": [
+      "Stettini"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Stettini* (Wikidata: capital city of the West Pomeranian Voivodeship, Poland)"
+  },
+  "taranto": {
+    "wikidata": "Q13498",
+    "label": "Taranto",
+    "country": "IT",
+    "forms": [
+      "Tarenti",
+      "Tarenti, in Italia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Tarenti* (Wikidata: Italian comune); *Tarenti, in Italia* by the evidence bar (Latin name)"
+  },
+  "tarnow": {
+    "wikidata": "Q106281",
+    "label": "Tarnów",
+    "country": "PL",
+    "forms": [
+      "Tarnoviae"
+    ],
+    "status": "reviewed"
+  },
+  "tegucigalpa": {
+    "wikidata": "Q3238",
+    "label": "Tegucigalpa",
+    "country": "HN",
+    "forms": [
+      "Tegucigalpae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Tegucigalpae* (Wikidata: capital and largest city of Honduras)"
+  },
+  "tehran": {
+    "wikidata": "Q3616",
+    "label": "Tehran",
+    "country": "IR",
+    "forms": [
+      "Teheraniensi"
+    ],
+    "status": "reviewed"
+  },
+  "temuco": {
+    "wikidata": "Q82128",
+    "label": "Temuco",
+    "country": "CL",
+    "forms": [
+      "Temuci, in Chilia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Temuci, in Chilia* (Wikidata: city in Chile)"
+  },
+  "teramo": {
+    "wikidata": "Q13137",
+    "label": "Teramo",
+    "country": "IT",
+    "forms": [
+      "Terami, in Italia"
+    ],
+    "status": "reviewed"
+  },
+  "terni": {
+    "wikidata": "Q8621",
+    "label": "Terni",
+    "country": "IT",
+    "forms": [
+      "Interamnae, in Italia"
+    ],
+    "status": "reviewed",
+    "note": "*Interamnae, in Italia, habita in sollemnitate Sancti Ioseph* (AAS 73 (1981) 266): Terni, the visit of 19 March 1981."
+  },
+  "tirana": {
+    "wikidata": "Q19689",
+    "label": "Tirana",
+    "country": "AL",
+    "forms": [
+      "Tiranae"
+    ],
+    "status": "reviewed"
+  },
+  "tokyo": {
+    "wikidata": "Q1490",
+    "label": "Tokyo",
+    "country": "JP",
+    "forms": [
+      "Tokii"
+    ],
+    "status": "reviewed"
+  },
+  "toronto": {
+    "wikidata": "Q172",
+    "label": "Toronto",
+    "country": "CA",
+    "forms": [
+      "Toronti"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Toronti* (Wikidata: capital and largest city of the province of Ontario, Canada)"
+  },
+  "torun": {
+    "wikidata": "Q47554",
+    "label": "Toruń",
+    "country": "PL",
+    "forms": [
+      "Toruni"
+    ],
+    "status": "reviewed"
+  },
+  "trento": {
+    "wikidata": "Q3376",
+    "label": "Trento",
+    "country": "IT",
+    "forms": [
+      "Tridenti"
+    ],
+    "status": "reviewed"
+  },
+  "trieste": {
+    "wikidata": "Q546",
+    "label": "Trieste",
+    "country": "IT",
+    "forms": [
+      "Tergesti"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Tergesti* (Wikidata: city and seaport in northeastern Italy)"
+  },
+  "tunis": {
+    "wikidata": "Q3572",
+    "label": "Tunis",
+    "country": "TN",
+    "forms": [
+      "Tuneti"
+    ],
+    "status": "reviewed"
+  },
+  "tuxtla-gutierrez": {
+    "wikidata": "Q207429",
+    "label": "Tuxtla Gutiérrez",
+    "country": "MX",
+    "forms": [
+      "Tuxtla Gutiérrez",
+      "Tuxtlae"
+    ],
+    "status": "reviewed"
+  },
+  "udine": {
+    "wikidata": "Q2790",
+    "label": "Udine",
+    "country": "IT",
+    "forms": [
+      "Utini"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Utini* (Wikidata: Italian comune)"
+  },
+  "ulaanbaatar": {
+    "wikidata": "Q23430",
+    "label": "Ulaanbaatar",
+    "country": "MN",
+    "forms": [
+      "Ulanbatoriae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Ulanbatoriae* (Wikidata: capital and largest city of Mongolia)"
+  },
+  "uppsala": {
+    "wikidata": "Q25286",
+    "label": "Uppsala",
+    "country": "SE",
+    "forms": [
+      "Upsalae"
+    ],
+    "status": "reviewed"
+  },
+  "utrecht": {
+    "wikidata": "Q803",
+    "label": "Utrecht",
+    "country": "NL",
+    "forms": [
+      "Ultraiecti"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Ultraiecti* (Wikidata: municipality in the Netherlands and capital city of the province of Utrecht)"
+  },
+  "vagharshapat": {
+    "wikidata": "Q183394",
+    "label": "Vagharshapat",
+    "country": "AM",
+    "forms": [
+      "Etchmiadzin"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose English name is that of *Etchmiadzin* (Wikidata: city in Armenia)"
+  },
+  "valencia": {
+    "wikidata": "Q8818",
+    "label": "Valencia",
+    "country": "ES",
+    "forms": [
+      "Valentiae"
+    ],
+    "status": "reviewed",
+    "note": "*Valentiae* (AAS 75-I (1983) 320) is on the Spanish journey of 1982, not the Venezuelan city the evidence bar gave."
+  },
+  "vatican-city": {
+    "wikidata": "Q237",
+    "label": "Vatican City",
+    "country": "VA",
+    "forms": [
+      "Aula Paulina",
+      "Civitate Vaticana",
+      "Sanctum Petrum"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2). *Apud Sanctum Petrum* names St Peter's, the basilica or its square, and is given the city. *Aula Paulina* is a hall of the Vatican, the Pauline Chapel of the Apostolic Palace or the Paul VI Hall: the city, which holds both."
+  },
+  "vatican-gardens": {
+    "wikidata": "Q42003",
+    "label": "Vatican Gardens",
+    "country": "VA",
+    "within": "vatican-city",
+    "forms": [
+      "Hortis Vaticanis",
+      "Vaticanos hortos"
+    ],
+    "status": "reviewed",
+    "note": "ruling 2 (spec §7.2): a site of Vatican City."
+  },
+  "velehrad": {
+    "wikidata": "Q1004655",
+    "label": "Velehrad",
+    "country": "CZ",
+    "forms": [
+      "Veleradii, in Moravia"
+    ],
+    "status": "reviewed"
+  },
+  "velletri": {
+    "wikidata": "Q189236",
+    "label": "Velletri",
+    "country": "IT",
+    "forms": [],
+    "status": "reviewed",
+    "note": "The place of AAS 111 (2019) 693 (PLACE_OVERRIDES), whose line prints *Domum Detentionis Velitrarum (Romae)*."
+  },
+  "venice": {
+    "wikidata": "Q641",
+    "label": "Venice",
+    "country": "IT",
+    "forms": [
+      "Venetiis"
+    ],
+    "status": "reviewed"
+  },
+  "veracruz": {
+    "wikidata": "Q173270",
+    "label": "Veracruz",
+    "country": "MX",
+    "forms": [
+      "Vera Cruce"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Vera Cruce* (Wikidata: town in Veracruz Municipality, State of Veracruz, Mexico)"
+  },
+  "vercelli": {
+    "wikidata": "Q5990",
+    "label": "Vercelli",
+    "country": "IT",
+    "forms": [
+      "Vercellis"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Vercellis* (Wikidata: Italian comune)"
+  },
+  "verona": {
+    "wikidata": "Q2028",
+    "label": "Verona",
+    "country": "IT",
+    "forms": [
+      "Veronae",
+      "Veronae, in Italia"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Veronae* (Wikidata: city in Veneto, northern Italy); *Veronae, in Italia* by the evidence bar (Latin name)"
+  },
+  "viedma": {
+    "wikidata": "Q44240",
+    "label": "Viedma",
+    "country": "AR",
+    "forms": [
+      "Viedmae, in Argentina"
+    ],
+    "status": "reviewed"
+  },
+  "vienna": {
+    "wikidata": "Q1741",
+    "label": "Vienna",
+    "country": "AT",
+    "forms": [
+      "Vindobonae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Vindobonae* (Wikidata: capital of and state in Austria)"
+  },
+  "vigevano": {
+    "wikidata": "Q40832",
+    "label": "Vigevano",
+    "country": "IT",
+    "forms": [
+      "Vigevani"
+    ],
+    "status": "reviewed"
+  },
+  "villavicencio": {
+    "wikidata": "Q749224",
+    "label": "Villavicencio",
+    "country": "CO",
+    "forms": [
+      "Vincentiopoli"
+    ],
+    "status": "reviewed",
+    "note": "*Vincentiopoli* (AAS 109 (2017) 1060): Villavicencio, the beatification of the martyrs of Armero and Jaramillo on the Colombian journey of 2017."
+  },
+  "vilnius": {
+    "wikidata": "Q216",
+    "label": "Vilnius",
+    "country": "LT",
+    "forms": [
+      "Vilnae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Vilnae* (Wikidata: capital and largest city of Lithuania)"
+  },
+  "viterbo": {
+    "wikidata": "Q13395",
+    "label": "Viterbo",
+    "country": "IT",
+    "forms": [
+      "Viterbii"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Viterbii* (Wikidata: Italian commune (comune) in Lazio)"
+  },
+  "warsaw": {
+    "wikidata": "Q270",
+    "label": "Warsaw",
+    "country": "PL",
+    "forms": [
+      "Varsaviae",
+      "Varsaviani",
+      "Varsaviensi"
+    ],
+    "status": "reviewed"
+  },
+  "washington-dc": {
+    "wikidata": "Q61",
+    "label": "Washington, D.C.",
+    "country": "US",
+    "forms": [
+      "Vasintoniae"
+    ],
+    "status": "reviewed"
+  },
+  "wellington": {
+    "wikidata": "Q23661",
+    "label": "Wellington",
+    "country": "NZ",
+    "forms": [
+      "Vellingtonii, in Nova Zelandia"
+    ],
+    "status": "reviewed"
+  },
+  "wroclaw": {
+    "wikidata": "Q1799",
+    "label": "Wrocław",
+    "country": "PL",
+    "forms": [
+      "Vratislaviae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Vratislaviae* (Wikidata: city in the Lower Silesian Voivodeship, southwestern Poland, and historical capital of Silesia)"
+  },
+  "yaounde": {
+    "wikidata": "Q3808",
+    "label": "Yaoundé",
+    "country": "CM",
+    "forms": [
+      "Iaundensi",
+      "Yaundensi"
+    ],
+    "status": "reviewed"
+  },
+  "yerevan": {
+    "wikidata": "Q1953",
+    "label": "Yerevan",
+    "country": "AM",
+    "forms": [
+      "Yerevan"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose English name is that of *Yerevan* (Wikidata: capital and largest city of Armenia)"
+  },
+  "yogyakarta": {
+    "wikidata": "Q7568",
+    "label": "Yogyakarta",
+    "country": "ID",
+    "forms": [
+      "Iogiacartae"
+    ],
+    "status": "reviewed"
+  },
+  "ypres": {
+    "wikidata": "Q102728",
+    "label": "Ypres",
+    "country": "BE",
+    "forms": [
+      "Iprae"
+    ],
+    "status": "reviewed"
+  },
+  "zagreb": {
+    "wikidata": "Q1435",
+    "label": "Zagreb",
+    "country": "HR",
+    "forms": [
+      "Zagabria"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose English name is that of *Zagabria* (Wikidata: capital city of Croatia)"
+  },
+  "zakopane": {
+    "wikidata": "Q144786",
+    "label": "Zakopane",
+    "country": "PL",
+    "forms": [
+      "Zakopane"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose English name is that of *Zakopane* (Wikidata: city and urban gmina of Lesser Poland Voivodeship, Poland)"
+  },
+  "zaragoza": {
+    "wikidata": "Q10305",
+    "label": "Zaragoza",
+    "country": "ES",
+    "forms": [
+      "Caesaraugustae"
+    ],
+    "status": "reviewed"
+  }
+}
