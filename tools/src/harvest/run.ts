@@ -407,14 +407,19 @@ for (const j of pinJoins) {
 // pope's file; the collision and ordinal passes then run again over the merged set, and
 // any shelf id that changes as a result is a finding, printed here and listed in the
 // join report -- expected none.
-const creation = createFromActa(acta.result, allDocs);
+const creation = createFromActa(acta.result, allDocs, undefined, undefined, pinIndex);
 {
   const byReason = new Map<string, number>();
   for (const h of creation.held) byReason.set(h.reason, (byReason.get(h.reason) ?? 0) + 1);
   console.log(
     `Acta-born documents: ${creation.created.length} created (${creation.created.filter((c) => c.entry.series === 'ASS').length} from the ASS), ${creation.held.length} held (`
-    + [...byReason].sort().map(([r, n]) => `${r} ${n}`).join(', ') + ')',
+    + [...byReason].sort().map(([r, n]) => `${r} ${n}`).join(', ') + `), ${creation.flagged.length} flagged`,
   );
+  // A pinned entry the widened guard (#72) would have held is created, its id being permanent,
+  // and named here for the owner's ruling: loud, never silent.
+  for (const f of creation.flagged) {
+    console.warn(`Flagged pinned record ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map((c) => c.id).join(', ')}`);
+  }
   for (const c of creation.created.filter((c) => c.record.idStatus === 'provisional')) {
     console.warn(`Provisional id (no incipit in the Acta index) ${c.record.issuerId} ${c.record.source?.shelf} ${c.record.date}: '${c.record.title}'`);
   }

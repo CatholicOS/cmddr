@@ -45,12 +45,14 @@ import {
 import { ACTA_POPES } from './popes.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
+import { indexPins, loadActaPins, pinKey, type ActaPin } from './pins.js';
 
 import { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 
-/** The Brevia row's measurement (ASS-born documents, Task 9, 2026-12-23, over the 41 ASS volumes). */
+/** The note of the three categories the shelf gate held (#72), until the ungated report measures them. */
 const PLACEHOLDER_NOTE = 'created without a shelf gate (#72); counts in the ungated report';
+/** The Brevia row's measurement (ASS-born documents, Task 9, 2026-12-23, over the 41 ASS volumes). */
 const BRIEFS_NOTE = '127 ASS entries 1865-1908: 13 matched to a shelf record, 94 created, 20 held by the guards; no AAS index prints the heading';
 
 /**
@@ -209,7 +211,33 @@ export interface ActaCreated {
   /** Findings that did not hold the entry but that a reader should see beside it. */
   notes: string[];
 }
-export interface ActaCreation { created: ActaCreated[]; held: ActaHoldRow[] }
+/**
+ * A pinned entry the widened guard (#72) would have held: created all the same, because an
+ * existing id is permanent, and listed for the owner. A flagged act that proves to be a
+ * duplicate is resolved by a curated ruling, never by the guard on its own.
+ */
+export interface ActaFlag {
+  entry: ActaEntry;
+  record: DocumentRecord;
+  reason: 'same-incipit-elsewhere' | 'possible-identity';
+  note: string;
+  candidates: ActaCandidate[];
+}
+export interface ActaCreation { created: ActaCreated[]; held: ActaHoldRow[]; flagged: ActaFlag[] }
+
+/**
+ * Whether the record the creator would make for the entry is the act its reference is
+ * pinned as: a minted pin on the reference carries the record's id, or its full-date form;
+ * or the record is provisional and the reference carries a provisional pin (whose ordinal
+ * the final passes assign). Never throws: a shared page with two minted pins the record
+ * fits neither of is simply not pinned for it.
+ */
+export const isPinnedCandidate = (entry: ActaEntry, record: DocumentRecord, pins: Map<string, ActaPin[]>): boolean => {
+  const onRef = pins.get(pinKey(entry)) ?? [];
+  if (record.idStatus === 'provisional') return onRef.some((p) => p.idStatus === 'provisional');
+  const own = new Set([record.id, ...(record.incipit !== undefined ? [mintId(record.issuerId, record.incipit, record.date, { fullDate: true })] : [])]);
+  return onRef.some((p) => p.idStatus === 'minted' && own.has(p.id));
+};
 
 /**
  * A small-caps toponym as the index prints it: the text layer renders small capitals in
@@ -478,6 +506,7 @@ export function toActaDocument(entry: ActaEntry, issuerId: string, cls: GenreCla
 export function createFromActa(
   result: ActaMatchResult, docs: DocumentRecord[], retrieved?: string,
   assDistinct: Readonly<Record<string, AssDistinctRow>> = ASS_DISTINCT,
+  pins: Map<string, ActaPin[]> = indexPins(loadActaPins()),
 ): ActaCreation {
   const byIssuerDate = new Map<string, DocumentRecord[]>();
   const byIssuerSlug = new Map<string, DocumentRecord[]>();
@@ -571,6 +600,7 @@ export function createFromActa(
 
   const held: ActaHoldRow[] = [];
   const created: ActaCreated[] = [];
+  const flagged: ActaFlag[] = [];
   const hold = (entry: ActaEntry, reason: HoldReason, note: string, candidates: DocumentRecord[] | ActaCandidate[] = []) =>
     held.push({
       entry, reason, note,
@@ -742,6 +772,23 @@ export function createFromActa(
     }
 
     const record = toActaDocument(entry, issuerId, cls, category, retrieved);
+    // The widened guard (#72, to the ASS guard's reach): with no shelf gate, an act the shelf
+    // files under another genre in another year -- or the index under two headings -- must not
+    // become a second record. Same incipit: any record of the pope, of any genre and any year,
+    // whose incipit slug equals the entry's (the index's own incipit: equality, not the ASS
+    // prefix rule). Possible identity needs no widening: the check above already reads every
+    // same-date record without an incipit, of any genre, series records among them. A new
+    // entry the widened check fires on is held; a pinned one is created, its id being
+    // permanent, and flagged for the owner.
+    const anyGenre = slug === null ? [] : byIssuerSlug.get(`${issuerId}|${slug}`) ?? [];
+    if (anyGenre.length) {
+      const note = `a record of the pope in another genre and another year carries the same incipit (${anyGenre.map((d) => `${d.id}, ${d.genre}, ${d.date}`).join('; ')}); two acts can share an incipit, but the shelf and the Acta are known to disagree about the class, and a human decides`;
+      if (!isPinnedCandidate(entry, record, pins)) {
+        hold(entry, 'same-incipit-elsewhere', note, anyGenre);
+        continue;
+      }
+      flagged.push({ entry, record, reason: 'same-incipit-elsewhere', note, candidates: anyGenre.map(candidateOf) });
+    }
     const notes: string[] = [];
     // Reported, never a hold: an incipit-less shelf record of the genre a day off is the
     // ordinary run of a beatification weekend as often as a date discrepancy.
@@ -812,5 +859,7 @@ export function createFromActa(
         `${group.length} entries of ${c.entry.date} print the incipit *${c.record.incipit}*; the identifier scheme cannot tell them apart beyond the full date (${c.entry.series} ${group.map((g) => `${g.entry.volume} (${g.entry.year}) ${g.entry.page}`).join(', ')})`);
     }
   }
-  return { created: created.filter((c) => !collided.has(c)), held };
+  const kept = created.filter((c) => !collided.has(c));
+  const keptRecords = new Set(kept.map((c) => c.record));
+  return { created: kept, held, flagged: flagged.filter((f) => keptRecords.has(f.record)) };
 }
