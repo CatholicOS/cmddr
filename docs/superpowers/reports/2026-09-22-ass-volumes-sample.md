@@ -548,15 +548,17 @@ reading with a narrower correction. That is a curation decision for the era that
 
 ### 3.3 Unmatched, with what the pope has on the date and a day off
 
+An entry the scanner dates `????-??-??` is *unresolved*: with no date to compare, the columns cannot say whether the shelf has a record of its day, and a date its description prints is quoted for the reading that settles it.
+
 | Reference | Category | Date | Opening | Description | Same date (any class) | Near-misses (±1 day, the class) |
 |---|---|---|---|---|---|---|
 | ASS 1 (1865) 578 | LITTERAE APOSTOLICAE | 1866-02-12 | *Gravissimum supremi Nostri Apostolici ministerii munus omnino postulat,* | Litterae Apostolicae in forma Brevis quibus Romanae ephemeridi cui titulus La Civiltà Cattolica perennitati et perpetuitati consulitur (the editor's preface, p. 577). | — | — |
 | ASS 1 (1865) 744 | LITTERAE APOSTOLICAE | 1866-04-13 | *Quamvis Urbs Roma Beatissimos Apostolorum Principes tamquam praecipuos* | Litterae Apostolicae in forma Brevis quibus S. Catharina Senensis inter secundarios Almae Urbis coelestes Patronos recensetur (the editor's preface, p. 744). | — | — |
-| ASS 12 (1879) 13 | ALLOCUTIO | ????-??-?? | *Ingenti sane laetitia suavique animi iucunditate hodie perfundimur* | SANCTISSIMI DOMINI NOSTRI LEONIS XIII | — | — |
+| ASS 12 (1879) 13 | ALLOCUTIO | ????-??-?? | *Ingenti sane laetitia suavique animi iucunditate hodie perfundimur* | SANCTISSIMI DOMINI NOSTRI LEONIS XIII | unresolved: the date is unknown | unresolved |
 | ASS 12 (1879) 273 | LITTERAE | 1879-08-28 | *Licet universum iam orbem pervaserint, non sine amplissimo* | SSMI D. N. LEONIS XIII QUOAD OPERA DOCTORIS | — | — |
 | ASS 12 (1879) 275 | LITTERAE | 1879-09-11 | *Gratulationes et officia Cleri tui, venerabilis Frater, qui* | SS. D. N. LEONIS XIII. AD EPISCOPUM VIGLEBANI | — | — |
 | ASS 12 (1879) 481 | LITTERAE | 1880-02-24 | *Libenti prorsus animo perlegimus commentarium a Te nuper* | SSmi. D. N. Leonis XIII ad Archiepiscopum Coloniensem; quibus declarat se passurum, concordiae tnaturandae gratia, ut nomina animarum pastorum Borussico Gubernio exhibeantur, ante cano­ nicam institutionem. | — | — |
-| ASS 12 (1879) 486 | ALLOCUTIO | ????-??-?? | *Pergratus Nobis perque iucundus est conspectus vester, dilecti* | Qua SSmus Pater Leo XIII respondit catholicis scientiarum cultori­ bus, magna affici laetitia de obsequio sibi ab illis praestito ; eis­ demque adpromittit Angelicum Doctorem omnium domiciliorum scientiarum, et bonarum artium patronum caelestem. | — | — |
+| ASS 12 (1879) 486 | ALLOCUTIO | ????-??-?? | *Pergratus Nobis perque iucundus est conspectus vester, dilecti* | Qua SSmus Pater Leo XIII respondit catholicis scientiarum cultori­ bus, magna affici laetitia de obsequio sibi ab illis praestito ; eis­ demque adpromittit Angelicum Doctorem omnium domiciliorum scientiarum, et bonarum artium patronum caelestem. | unresolved: the date is unknown | unresolved |
 | ASS 12 (1879) 588 | BREVE | 1880-03-23 | *Benedicente Domino, variis iam in orbis regionibus Institutum* | quo Sodalitates ab adoratione perpetua SSmi Sacramenti eto. nuncupatae, plenaria ditantur Indulgentia, v?riis anni diebus lu- erandâ. | — | — |
 | ASS 12 (1879) 636 | BREVE | 1879-08-13 | *Ex debito Pastoralis officii humilitati Nostrae Divinitus commendati,* | Litterae in forma Brevis, quibus Vicariatus Apostolicus Hu-nam dividitur in duas partes, septentrionalem et meridionalem. Pars autem septentrionalis in Vicariatum distinctum erigitur et Fratribus Augustinianis Provinciae Insularum Philippinarum concreditur. | — | — |
 | ASS 23 (1890) 427 | LITTERAE APOSTOLICAE | 1890-11-12 | *Religiosus Ordo Benedicti Patris de rationibus Ecclesiae reique* | Sanctissimi D. N. Leonis XIII de regimine et disciplina Congregationis Anglo-Benedictinae novanda. | — | — |
@@ -564,11 +566,11 @@ reading with a narrower correction. That is a curation decision for the era that
 | ASS 23 (1890) 522 | MOTU PROPRIO | 1891-03-14 | *Ut mysticam Sponsam Christi, qui lux vera est,* | Sanctissimi D. N. Leonis XIII; de vaticana specula astronomica restituenda et amplificanda. | — | — |
 | ASS 33 (1900) 212 | BREVE | 1893-05-01 | *Cum, sicuti accepimus, pia Christifidelium Confraternitas sub titulo* | CONFRATERNITAS quotidianae et universalis adorationis, rite Taurini erecta, in­ dulgentiis honestatur. | — | — |
 | ASS 33 (1900) 213 | BREVE | 1894-08-21 | *Romanorum Pontificum praedecessorum Nostrorum vestigiis inhaerentes, pias fidelium* | CONFRATERNITAS eadem erigitur in primariam, aliisque dotatur indulgentiis | — | — |
-| ASS 33 (1900) 396 | ALLOCUTIO | ????-??-?? | *Prope iam exegimus piacularis anni urbana solemnia spatiumque* | SS.mi 0. N. Leonis PP. XIII | — | — |
+| ASS 33 (1900) 396 | ALLOCUTIO | ????-??-?? | *Prope iam exegimus piacularis anni urbana solemnia spatiumque* | SS.mi 0. N. Leonis PP. XIII | unresolved: the date is unknown | unresolved |
 | ASS 33 (1900) 401 | BREVE | 1899-12-18 | *Quum, sicuti Nobis relatum est, a quodam Sacerdote* | , quo indulgentia centum dierum conceditur, quolibet die lucranda, recitan­ tibus submissam orationem pro conversione hebraeorum et turcarum. | — | — |
 | ASS 33 (1900) 404 | BREVE | 1900-03-10 | *Oblatis Nobis precibus a dilecto filio Caesare Cagliero* | Breve, quo indulgentia tercentum dierum conceditur recitantibus subiectam in calce orationem Mariae Auxiliatrici dicatam. | — | — |
-| ASS 41 (1908) 21 | ALLOCUTIO | ????-??-?? | *Relicturus Ecclesiam, quam sanguine suo acquisiverat, ac transiturus* | Quam Pius X habuit in Consistorio secreto diei 16 Dec. 1907, de mandaci ac insolenti modernistarum superbia. | — | — |
-| ASS 41 (1908) 31 | ALLOCUTIO | ????-??-?? | *Vi ringrazio, Signor Cardinale, dei sentimenti di devozione* | Pii PP. X die 18 Dec. 1907 habita ad novos Cardinales. | — | — |
+| ASS 41 (1908) 21 | ALLOCUTIO | ????-??-?? | *Relicturus Ecclesiam, quam sanguine suo acquisiverat, ac transiturus* | Quam Pius X habuit in Consistorio secreto diei 16 Dec. 1907, de mandaci ac insolenti modernistarum superbia. | unresolved: the date is unknown | unresolved |
+| ASS 41 (1908) 31 | ALLOCUTIO | ????-??-?? | *Vi ringrazio, Signor Cardinale, dei sentimenti di devozione* | Pii PP. X die 18 Dec. 1907 habita ad novos Cardinales. | unresolved: the date is unknown (the description prints *die 18 Dec. 1907*) | unresolved |
 | ASS 41 (1908) 37 | BREVE | 1907-07-19 | *In hac Beati Petri Principis Apostolorum Cathedra, nullis* | Pontifex laudat Collegium Americanum Lovanii in Belgio oc­ casione quinquagesimi anni ab erectione. | — | — |
 | ASS 41 (1908) 65 | EPISTOLA | 1907-12-24 | *Solemnia sacra, quae in mensem Februarium proximum apparantur* | «Qua Pontifex mittit Legatum Apostolicum ad quinquagesima solemnia in honorem B. M. V. de Lourdes. | — | — |
 | ASS 41 (1908) 130 | ALLOCUTIO | 1908-02-13 | *Ringraziamo vivamente Lei, Signor Cardinale e con Lei* | Quam die 13 Februarii 1908 Pius X habuit ad Orientales. | — | — |
@@ -577,7 +579,7 @@ reading with a narrower correction. That is a curation decision for the era that
 | ASS 41 (1908) 301 | BREVE | 1908-02-01 | *Cum Nobis Apostolorum Principis Cathedram obtinentibus antiquius nihil* | Breve SS. D. N. Pii div. prov. PP. X quo sacerdotibus qui operam suam impendent pio Operi Propagationis Fidei facultas benedicendi Rosaria eisque adnectendi indulgen- tias a Patribus Crucigeris appellatas conceditur. | — | — |
 | ASS 41 (1908) 580 | BREVE | 1908-03-09 | *Retulit ad nos Quebecensis Archiepiscopus proximo Iunio mense,* | Indulgentia plenaria favore archidioecesis Quebecensis. | — | — |
 | ASS 41 (1908) 581 | BREVE | 1908-05-25 | *Cum sicuti ad Nos retulit hodiernus rector Diaconiae* | Indulgentia plenaria adnectitur piae exercitationi Septem Sab- batorum in honorem B. M. V. a Mercede. | — | — |
-| ASS 41 (1908) 622 | ALLOCUTIO | ????-??-?? | *L'emozione che, voi Monsignore Arcivescovo, provate con i* | A Pio X die 7 Sept. 1908 habita ad peregrinos Galliae. | — | — |
+| ASS 41 (1908) 622 | ALLOCUTIO | ????-??-?? | *L'emozione che, voi Monsignore Arcivescovo, provate con i* | A Pio X die 7 Sept. 1908 habita ad peregrinos Galliae. | unresolved: the date is unknown (the description prints *die 7 Sept. 1908*) | unresolved |
 | ASS 41 (1908) 623 | BREVE | 1908-04-14 | *Romani Pontifices qui universa in Ecclesiam sibi divinitus* | Praefectura Marochiensis erigitur in Vicariatum Apostolicum. | — | — |
 | ASS 41 (1908) 748 | BREVE | 1908-01-22 | *Christiani nominis dum nullo quidem tempore acerrimi desunt* | Breve beatificationis Ven. Servae Dei Mariae Magdalenae Postel, institutricis Sororum scholarum christianarum a Misericordia. | — | — |
 | ASS 41 (1908) 757 | BREVE | 1908-01-11 | *Inexhausta Deus charitate non desinit in Ecclesia sua* | Breve beatificationis Ven. Servae Dei Magdalenae Sophiae Barat, institutricis Societatis sororum a S. Corde Iesu. | — | — |
@@ -732,4 +734,4 @@ By genre: apostolic-letter 19, discourse-address 1, letter 3.
 
 ## 7. Corpus
 
-Documents: 15313; with an ASS reference: 480 (303 shelf records, the rest ASS-born; 65 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 300.
+Documents: 15307; with an ASS reference: 480 (303 shelf records, the rest ASS-born; 65 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 300.

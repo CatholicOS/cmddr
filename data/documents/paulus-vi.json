@@ -46938,27 +46938,6 @@
     }
   },
   {
-    "id": "mag:paulus-vi/homily-1976-03-15",
-    "title": "In Patriarchali Archibasilica Lateranensi, feria V in Cena 7 In Basilica\" Vaticana, i expleto saeculo ab obitu Pii XII P. M",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:paulus-vi",
-    "issuerType": "pope",
-    "date": "1976-03-15",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
-      "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 68,
-      "year": 1976,
-      "page": 216
-    }
-  },
-  {
     "id": "mag:paulus-vi/australiam-terram-1976",
     "title": "Australiam terram. Circumscriptiones ecclesiasticae Australiae a iure missionali ad ius commune deducuntur",
     "idStatus": "minted",

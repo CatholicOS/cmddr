@@ -7284,6 +7284,27 @@
     }
   },
   {
+    "id": "mag:pius-xii/discourse-address-1945-02-17",
+    "title": "Ad Parochos Urbis et concionatores sacri temporis quadragesimalis: de Sacramentis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1945-02-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-37-1945-ocr.pdf",
+      "shelf": "aas/1945",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Hortationes",
+    "acta": {
+      "series": "AAS",
+      "volume": 37,
+      "year": 1945,
+      "page": 33
+    }
+  },
+  {
     "id": "mag:pius-xii/papal-bull-1945-03-10",
     "title": "Kilmoren. Canonicorum Capitulum in Cathedrali Ecclesia Kilmorensi erigitur seu restituitur",
     "idStatus": "provisional",

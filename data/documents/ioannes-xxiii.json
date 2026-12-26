@@ -16191,27 +16191,6 @@
     }
   },
   {
-    "id": "mag:ioannes-xxiii/discourse-address-1962-10-04",
-    "title": "Ad sodales Pontificii Sophorum Collegii ceterosque qui interfuerunt Senegalensis Praesidem 731 per hebdomadam Coetui, proposito argumento : « le problème du rayonnement cosmique dans l'espace interplanétaire»",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-xxiii",
-    "issuerType": "pope",
-    "date": "1962-10-04",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
-      "shelf": "aas/1962",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 54,
-      "year": 1962,
-      "page": 778
-    }
-  },
-  {
     "id": "mag:ioannes-xxiii/omnis-maculae-1962",
     "title": "Omnis maculae. Beata Maria Virgo Immaculata de «Lourdes» et S. Raphael Archangelus principales Patroni, atque S. Ioseph, eiusdem Deiparae Sponsus, secundarius Patronus universae dioecesis Fororaphaëllensis eliguntur",
     "idStatus": "minted",

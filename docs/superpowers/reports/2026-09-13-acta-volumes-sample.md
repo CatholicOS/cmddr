@@ -2120,15 +2120,15 @@ era and in total; the AAS-only records of every other era are in the *after* col
 | `rp:pius-x` | 306 | 164 | 2 | 470 |
 | `rp:benedictus-xv` | 63 | 271 | 55 | 334 |
 | `rp:pius-xi` | 158 | 1016 | 61 | 1174 |
-| `rp:pius-xii` | 260 | 1651 | 73 | 1911 |
-| `rp:ioannes-xxiii` | 193 | 595 | 0 | 788 |
-| `rp:paulus-vi` | 777 | 1575 | 90 | 2352 |
+| `rp:pius-xii` | 260 | 1652 | 73 | 1912 |
+| `rp:ioannes-xxiii` | 193 | 594 | 0 | 787 |
+| `rp:paulus-vi` | 777 | 1574 | 90 | 2351 |
 | `rp:ioannes-paulus-i` | 7 | 8 | 8 | 15 |
-| `rp:ioannes-paulus-ii` | 2105 | 2228 | 7 | 4333 |
+| `rp:ioannes-paulus-ii` | 2105 | 2223 | 7 | 4328 |
 | `rp:benedictus-xvi` | 301 | 841 | 90 | 1142 |
 | `rp:franciscus-i` | 366 | 1812 | 0 | 2178 |
-| **Popes of the AAS** | **4536** | **10161** | **386** | **14697** |
-| **Registry** | **4975** | **10161** | **386** | **15313** |
+| **Popes of the AAS** | **4536** | **10155** | **386** | **14691** |
+| **Registry** | **4975** | **10155** | **386** | **15307** |
 
 The registry total also counts the 177 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
 

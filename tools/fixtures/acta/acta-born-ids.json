@@ -38563,16 +38563,6 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1988-02-29",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 80,
-   "year": 1988,
-   "page": 1296
-  }
- },
- {
   "id": "mag:ioannes-paulus-ii/discourse-address-1988-04-09-1",
   "idStatus": "provisional",
   "acta": {
@@ -41653,23 +41643,13 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1991-03-16-1",
+  "id": "mag:ioannes-paulus-ii/discourse-address-1991-03-16",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 83,
    "year": 1991,
    "page": 1039
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1991-03-16-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 83,
-   "year": 1991,
-   "page": 1047
   }
  },
  {
@@ -49636,26 +49616,6 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-18",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 130
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1992-01-23",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 135
-  }
- },
- {
   "id": "mag:ioannes-paulus-ii/homily-1992-01-25",
   "idStatus": "provisional",
   "acta": {
@@ -50383,16 +50343,6 @@
    "volume": 85,
    "year": 1993,
    "page": 745
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/homily-1993-03-21",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 85,
-   "year": 1993,
-   "page": 888
   }
  },
  {
@@ -55446,16 +55396,6 @@
    "volume": 54,
    "year": 1962,
    "page": 721
-  }
- },
- {
-  "id": "mag:ioannes-xxiii/discourse-address-1962-10-04",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 54,
-   "year": 1962,
-   "page": 778
   }
  },
  {
@@ -71502,16 +71442,6 @@
    "volume": 68,
    "year": 1976,
    "page": 212
-  }
- },
- {
-  "id": "mag:paulus-vi/homily-1976-03-15",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 68,
-   "year": 1976,
-   "page": 216
   }
  },
  {
@@ -92939,6 +92869,16 @@
    "volume": 36,
    "year": 1944,
    "page": 332
+  }
+ },
+ {
+  "id": "mag:pius-xii/discourse-address-1945-02-17",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 37,
+   "year": 1945,
+   "page": 33
   }
  },
  {

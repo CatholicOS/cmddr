@@ -39941,27 +39941,6 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1988-02-29",
-    "title": "Ad quosdam Angliae episcopos 1226 4 Mart. 3 Ad eos qui plenario coetui Pont. Consilii instrumentis communicationis socialis praepositi interfuerunt",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1988-02-29",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
-      "shelf": "aas/1988",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 80,
-      "year": 1988,
-      "page": 1296
-    }
-  },
-  {
     "id": "mag:ioannes-paulus-ii/croton-urbs-1988",
     "title": "Croton urbs",
     "idStatus": "minted",
@@ -54314,7 +54293,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1991-03-16-1",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1991-03-16",
     "title": "Iis qui plenario coetui Pont. Consilii pro dialogo cum non credentibus interfuerunt",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -54332,27 +54311,6 @@
       "volume": 83,
       "year": 1991,
       "page": 1039
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1991-03-16-2",
-    "title": "Ad quosdam Italiae episcopos 1042 » 2 19 Camerini, ad academicas auctoritates, docentes alumnosque Universitatis",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1991-03-16",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-83-1991-ocr.pdf",
-      "shelf": "aas/1991",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 83,
-      "year": 1991,
-      "page": 1047
     }
   },
   {
@@ -57729,48 +57687,6 @@
       "volume": 85,
       "year": 1993,
       "page": 73
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-18",
-    "title": "Ad quosdam Galliae sacros praesules Apostolorum limina visi tante» » 16 Ad quosdam Italiae episcopos sacra limina visitantes",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1992-01-18",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
-      "shelf": "aas/1993",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 85,
-      "year": 1993,
-      "page": 130
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/homily-1992-01-23",
-    "title": "Ad Romanae Rotae Iudices coram admissos 140 s",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1992-01-23",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
-      "shelf": "aas/1993",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 85,
-      "year": 1993,
-      "page": 135
     }
   },
   {
@@ -61763,27 +61679,6 @@
       "volume": 85,
       "year": 1993,
       "page": 745
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/homily-1993-03-21",
-    "title": "Ob decretos beatis Claudinae Thévenet Theresiaeque «de los Beatorum caelitum honores 884 Andes » Sanctorum caelitum honores",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1993-03-21",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
-      "shelf": "aas/1993",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 85,
-      "year": 1993,
-      "page": 888
     }
   },
   {
