@@ -433,6 +433,17 @@ if (reproducedBy === 'pending') {
       .sort((a, b) => a.entry.year - b.entry.year || a.entry.page - b.entry.page);
     p(`- **Added by ACTA_CREATE_AS** (§10): ${byRow.length} of the added records, each an entry a row creates under another class than its heading's: ${byRow.map((c) => `${code(curationKey(c.entry))} → ${code(c.record.id)} (\`${createAsRow(c.entry)!.genre}\`, ${c.entry.date})`).join('; ') || 'none'}.`);
   }
+  {
+    // The entries the parser dates through a journey's dated line with no words (index.ts
+    // `wordless`, the deferred addresses, Task 4b fix round): before it, their dittos inherited
+    // the date of the entries before the journey's heading. Each is listed with what the plain
+    // run does with it, and whether its record is committed (a committed id that moves is listed).
+    const born = new Set(bornIds);
+    const through = now.acta.entries.filter((e) => e.series === 'AAS' && e.dateFromWordless !== undefined)
+      .sort((a, b) => a.year - b.year || a.page - b.page);
+    const committedHere = through.filter((e) => { const c = nowCreatedBy.get(runKey(e)); return c !== undefined && born.has(c.record.id); });
+    p(`- **Dated through a journey's wordless line** (index.ts: a dated line with no words but its page, under *Itinera Apostolica*, sets the date its dittos inherit): ${through.length} entries, of which ${committedHere.length} carry a committed id${committedHere.length ? ` (${committedHere.map((e) => code(nowCreatedBy.get(runKey(e))!.record.id)).join(', ')})` : ''}: ${through.map((e) => `${citeRef(e)} ${corrected(e).date} (through \`${e.dateFromWordless}\`) ${outcome(e)}`).join('; ')}.`);
+  }
   p(`- **Re-dated** (ACTA_INDEX_CORRECTIONS, the ditto-chain confirmation; ids are draft): ${pending!.redated.length} committed record${pending!.redated.length === 1 ? ' carries' : 's carry'} the date the index prints where the volume dates the act otherwise; the next harvest writes the volume's date and the id takes its stem: ${pending!.redated.map((r) => `${code(r.from)} → ${r.to.map(code).join(' or ')}`).join('; ') || 'none'}.`);
   p(`- **Reference corrected** (ACTA_PAGE_CORRECTIONS): ${referenceCorrected.length} committed record${referenceCorrected.length === 1 ? ' cites' : 's cite'} the page the index prints where the volume opens the act at another; the next harvest writes the corrected reference and the re-pin moves the pin: ${referenceCorrected.map((r) => `${code(r.id)} ${r.from.series} ${r.from.volume} (${r.from.year}) ${r.from.page} → ${r.to.page}`).join('; ') || 'none'}.`);
 }

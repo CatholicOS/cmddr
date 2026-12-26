@@ -286,6 +286,37 @@ ${body}
 `;
 const columnar = { columnar: true };
 
+describe('parseActaIndex: a journey\'s dated line with no words (the deferred addresses, Task 4b fix round)', () => {
+  it('sets the date the dittos after it inherit, under *Itinera Apostolica* only, and marks the entries so dated', () => {
+    const body = (heading: string) => `                                      I - ALLOCUTIONES
+1983       Sept.       10     Vindobonae, ad Christifideles congregatos . . 139
+${heading}
+1984       Mai.         3                                                                                                                    963
+  »           »         4     Cuanginae, ad catechumenos et ad Christifideles congregatos .                                                  967`;
+    const journey = parseActaIndex(volume(body('                                              XVII - ITINERA APOSTOLICA'), 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(journey.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [967, '1984-05-04', '1984 Mai. 3 963'],
+    ]);
+    // Elsewhere the line is reported and read as before: its measurement moved acts created before the spec.
+    const other = parseActaIndex(volume(body('                                              II - NUNTII'), 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(other.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [967, '1983-09-04', null],
+    ]);
+  });
+
+  it('dates the 1984 Asia and the 1988 journeys from the fixtures as the volumes do', () => {
+    const at = (file: string, year: number, vol: number) => parseActaIndex(readFileSync(`tools/fixtures/acta/${file}`, 'utf8'), { year, volume: vol, columnar: true })
+      .entries.filter((e) => e.dateFromWordless !== undefined).map((e) => e.date);
+    const y84 = at('aas-76-1984.txt', 1984, 76);
+    const y88 = at('aas-80-1988.txt', 1988, 80);
+    // The act's own date note (pdftotext of the volume, read 2026-12-26): AAS 76 (1984) 976 '* Die 5 m. Maii a. 1984.', 1021 '* Die 10 m. Maii a. 1984.'; AAS 80 (1988) 820 '* Die 19 m. Septembris a. 1987.', 1603 '* Die 16 m. Maii a. 1988.'.
+    expect(y84.filter((d) => d.startsWith('1984-05'))).toHaveLength(12);
+    expect(y88.filter((d) => d.startsWith('1988-05'))).toHaveLength(4);
+    expect(y88.filter((d) => d.startsWith('1987-09'))).toHaveLength(5);
+    expect(y84.length + y88.length).toBe(25);
+  });
+});
+
 describe('parseActaIndex on the volumes (acta volumes spec §4)', () => {
   it('takes the volume and part from the caller when the fixture prints no title page', () => {
     const r = parseActaIndex(volume(`                                      I. - LITTERAE ENCYCLICAE
