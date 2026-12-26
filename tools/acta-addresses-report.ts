@@ -284,11 +284,17 @@ const referenceCorrected = remapped.moved.filter((m) => actRef(m.from).page !== 
 }
 // The check's self-test: each way a botched harvest can look pending fails, on the run's own records.
 {
-  const throws = (label: string, committed: PendingRecord[], run: PendingRecord[], expect: 'throw' | 'null' | 'pending', redated?: ReadonlySet<string>) => {
+  // A case expected to throw names the message it must throw (the check's own reason), so a throw for
+  // another reason -- a bug on the way to the one tested -- fails the self-test too.
+  const throws = (label: string, committed: PendingRecord[], run: PendingRecord[], expect: 'null' | 'pending' | RegExp, redated?: ReadonlySet<string>) => {
     let got: 'throw' | 'null' | 'pending';
-    try { got = pendingState(committed, run, redated) === null ? 'null' : 'pending'; } catch { got = 'throw'; }
-    if (got !== expect) throw new Error(`pending check self-test (${label}): expected ${expect}, got ${got}`);
+    let message = '';
+    try { got = pendingState(committed, run, redated) === null ? 'null' : 'pending'; } catch (e) { got = 'throw'; message = (e as Error).message; }
+    const want = expect instanceof RegExp ? 'throw' : expect;
+    if (got !== want) throw new Error(`pending check self-test (${label}): expected ${want}, got ${got}${message ? ` (${message})` : ''}`);
+    if (expect instanceof RegExp && !expect.test(message)) throw new Error(`pending check self-test (${label}): threw for another reason: ${message}`);
   };
+  const otherStem = /^pending check: the committed \S+ would be renumbered to another stem /;
   const stateOf = (committed: PendingRecord[], redated?: ReadonlySet<string>) => pendingState(committed, runPending, redated)!;
   const dateOf = (r: PendingRecord) => r.act.split('|').slice(-2, -1)[0]!;
   // A record of the run, dated, whose id carries its date (a provisional stem), and another record to leave
@@ -306,9 +312,9 @@ const referenceCorrected = remapped.moved.filter((m) => actRef(m.from).page !== 
       throw new Error('pending check self-test (re-dated): the re-dated record is not listed apart on its new date\'s stem');
     }
     const elsewhere = `mag:self-test/other-stem-1000-01-01`;
-    throws('re-dated onto another stem', less.map((r) => (r === dated ? { ...r, id: elsewhere } : r)), runPending, 'throw', new Set([elsewhere]));
+    throws('re-dated onto another stem', less.map((r) => (r === dated ? { ...r, id: elsewhere } : r)), runPending, /^pending check: the re-dated \S+ would take another stem than /, new Set([elsewhere]));
     // (b) A cross-stem id the corrections did not re-date still throws, whatever else is re-dated.
-    throws('cross-stem, not re-dated', committed, runPending, 'throw', new Set(['mag:self-test/another-record']));
+    throws('cross-stem, not re-dated', committed, runPending, otherStem, new Set(['mag:self-test/another-record']));
   }
   // (c) Two records of one stem whose ids the run swaps between their acts: each id is kept by the other
   // act, and both are listed as renumbered, not passed as kept.
@@ -326,9 +332,13 @@ const referenceCorrected = remapped.moved.filter((m) => actRef(m.from).page !== 
   // A harvest that wrote every record: nothing to add, so no pending state (the plain state's check then applies).
   throws('nothing added', runPending, runPending, 'null');
   // A committed provisional id on another stem than the run gives its act.
-  throws('wrong stem', runPending.map((r) => (r === prov ? { ...r, id: `${prov.id}x-1` } : r)), runPending, 'throw');
+  throws('wrong stem', runPending.map((r) => (r === prov ? { ...r, id: `${prov.id}x-1` } : r)), runPending, otherStem);
   // One act committed twice: the second record has no new id to take.
-  throws('duplicate', [...runPending, { ...prov, id: `${bareProvisionalId(prov.id)}-99` }], runPending, 'throw');
+  throws('duplicate', [...runPending, { ...prov, id: `${bareProvisionalId(prov.id)}-99` }], runPending, /^pending check: the committed \S+ has no new id to take on its act /);
+  // One record committed twice under its own id (a harvest that wrote it twice): each copy keeps the id, so
+  // only the count of the act's records tells them apart -- more committed than the run creates.
+  const once = less.find((r) => runPending.filter((x) => x.act === r.act).length === 1)!;
+  throws('more committed than created', [...less, once], runPending, /^pending check: 2 committed records of the act .*, and the run creates 1$/);
   // A harvest that wrote the new records but skipped a renumbering (a bare id where the run gives `-1`): nothing to add, so not pending.
   const suffixed = runPending.find((r) => r.idStatus === 'provisional' && r.id.endsWith('-1'))!;
   throws('skipped renumbering', runPending.map((r) => (r === suffixed ? { ...r, id: bareProvisionalId(r.id) } : r)), runPending, 'null');
@@ -416,7 +426,7 @@ const inRunKind = (h: ActaHoldRow): 'address' | 'other-held' | 'pinned' =>
 
 p('# The *Acta*\'s homilies, sermons and allocutions, measured before they are applied');
 p();
-p(`Generated by \`tools/acta-addresses-report.ts\` from the index fixtures, the pins (\`${ACTA_PINS_PATH}\`) and the shelf records of the committed \`data/documents/\` (the *Acta*-born records set aside: the harvest builds them afresh). It measures what creating the index's ${ADDRESS_LIST.map((c) => `*${c}*`).join(', ')}, and the ${Object.keys(ACTA_CREATE_AS).length} entries ACTA_CREATE_AS creates under another class than their heading's (§10: the Lenten addresses under *Hortationes*, the journeys' homilies under *Itinera Apostolica*), would do (homilies and addresses spec §5.3), for the owner's rulings of §5.6. ${reproducedBy === 'comparison' ? 'Nothing here is committed to `data/`.' : 'The owner ruled (spec §5.7) and the harvest applied the rulings; the report reads the same before and after that harvest but for §0, a *new* record being defined against the comparison run, not against the pins.'}`);
+p(`Generated by \`tools/acta-addresses-report.ts\` from the index fixtures, the pins (\`${ACTA_PINS_PATH}\`) and the shelf records of the committed \`data/documents/\` (the *Acta*-born records set aside: the harvest builds them afresh). It measures what creating the index's ${ADDRESS_LIST.map((c) => `*${c}*`).join(', ')}, and the ${Object.keys(ACTA_CREATE_AS).length} entries ACTA_CREATE_AS creates under another class than their heading's (§10: the Lenten addresses under *Hortationes*, the journeys' homilies under *Itinera Apostolica*), would do (homilies and addresses spec §5.3), for the owner's rulings of §5.6. ${reproducedBy === 'comparison' ? 'Nothing here is committed to `data/`.' : reproducedBy === 'pending' ? 'The owner ruled (spec §5.7) and a harvest applied the rulings; the code has moved on since (§0 lists what the next harvest writes), and the report reads the plain run as that harvest will write it, a *new* record being defined against the comparison run, not against the pins.' : 'The owner ruled (spec §5.7) and the harvest applied the rulings; the report reads the same before and after that harvest but for §0, a *new* record being defined against the comparison run, not against the pins.'}`);
 p();
 p(`The **plain run** is the next harvest: the join (which runs no class rule for ${CATS}, so their entries reach the creator unmatched unless an ACTA_MATCH_OVERRIDES row joins them), the pin transfer, the creator and the collision and ordinal passes. The **comparison run** is the harvest as it stood before the spec: the join skips ${CATS} as not harvested (\`noCreateOnly\`) and the creator holds the ACTA_CREATE_AS entries (\`withoutAddresses\`, note *${ADDRESSES_OFF_NOTE}*). A **new** record is one the plain run creates and the comparison run does not; the ids are the ones the harvest would write, after the collision and ordinal passes. ${HELD_NOT_MINTED[0]!.toUpperCase()}${HELD_NOT_MINTED.slice(1)}.`);
 p();
