@@ -26,7 +26,7 @@ import {
   type ActaCreated, type ActaCreation, type ActaFlag, type ActaHoldRow,
 } from './src/acta/create.js';
 import { categoryForHeading } from './src/acta/categories.js';
-import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ACTA_UNREAD_LINES_HELD, curationKey, overrideKey } from './src/acta/curation.js';
+import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey, overrideKey } from './src/acta/curation.js';
 import { correctedEntry } from './src/acta/match.js';
 import { resolveIncipitCollisions } from './src/harvest/collisions.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
@@ -789,12 +789,8 @@ p();
     const onPage = now.acta.entries.filter((e) => e.series === 'AAS' && e.volume === volume && e.page === page);
     const parsed = onPage.filter((e) => e.pageSource !== 'curated');
     const curated = onPage.filter((e) => e.pageSource === 'curated');
-    const key = `${year}:${page}`;
-    const held = ACTA_UNREAD_LINES_HELD[key];
-    if (curated.length && held) throw new Error(`${key}: both a curated entry and a held unread line`);
     const fate = curated.length ? ` Curated entry (ACTA_CURATED_ENTRIES): ${curated.map((e) => `${catId(e)}: ${line(e)}, ${outcome(e)}`).join('; ')}.`
-      : held ? ` **Held** by the owner's ruling (ACTA_UNREAD_LINES_HELD \`${key}\`): ${md(held.reason)}`
-      : ' Curated entry (ACTA_CURATED_ENTRIES): none; no ruling holds it.';
+      : ' Curated entry (ACTA_CURATED_ENTRIES): none.';
     return `${file} ${rows.join('; ')}. Entries the parser reads at ${citeRef({ series: 'AAS', volume, year, page })}, of any category: ${parsed.length}${parsed.length ? ` (${parsed.map((e) => `${catId(e)}: ${line(e)}`).join('; ')})` : ''}.${fate}`;
   };
   const unread = [
@@ -803,11 +799,10 @@ p();
   ];
   const lines = unread.map((u) => quote(u.file, u.heading, u.year, u.page));
   const nCurated = unread.filter((u) => `${u.year}:${u.page}` in ACTA_CURATED_ENTRIES).length;
-  const nHeld = unread.filter((u) => `${u.year}:${u.page}` in ACTA_UNREAD_LINES_HELD).length;
   const WORDS = ['no', 'one', 'two', 'three', 'four', 'five'];
   const word = (n: number) => WORDS[n] ?? String(n);
   const cap = (t: string) => t[0]!.toUpperCase() + t.slice(1);
-  p(`${cap(word(unread.length))} more addresses of the series the parser reads no entry for: ${word(nCurated)} by a curated entry (ACTA_CURATED_ENTRIES, the owner's second rulings, spec §5.7 G), which an ACTA_CREATE_AS row then names, ${word(nHeld)} held by the owner's ruling (ACTA_UNREAD_LINES_HELD)${unread.length - nCurated - nHeld ? `, and ${word(unread.length - nCurated - nHeld)} with neither` : ''}. The fixture lines, quoted, and what the join reads at each:`);
+  p(`${cap(word(unread.length))} more addresses of the series the parser reads no entry for: ${word(nCurated)} by a curated entry (ACTA_CURATED_ENTRIES, the owner's second rulings, spec §5.7 G), which an ACTA_CREATE_AS row then names (the 1945 one dated from vatican.va, the act printing no date: the owner's ruling of 2026-12-26)${unread.length - nCurated ? `, and ${word(unread.length - nCurated)} with none` : ''}. The fixture lines, quoted, and what the join reads at each:`);
   p();
   unread.forEach((u, i) => p(`- ${u.label}: ${lines[i]}`));
 }

@@ -1577,13 +1577,37 @@ export interface CuratedEntry {
  * its source's parsed index after the splits (join.ts, applyCuratedEntries), marked `pageSource:
  * 'curated'`, so the matcher, the creator and the reports see an ordinary entry; the join throws
  * if the parser comes to read an entry at the key itself. The data test holds every row's lines to
- * its fixture and the parser to reading no entry there. Two rows: the Lenten address of 1949, whose
- * line prints no head, and the homily of the 1964 canonisation of the Uganda martyrs, which the
- * index gives no page of its own. AAS 37 (1945) 33, the other Lenten address the parser cannot
- * read, is not here: the act prints no date, and the owner holds it until one is found
- * (ACTA_UNREAD_LINES_HELD).
+ * its fixture and the parser to reading no entry there. Four rows: the Lenten addresses of 1945,
+ * whose line prints no date (dated from vatican.va, the act printing none), and of 1949, whose line
+ * prints no head; the homily of the 1964 canonisation of the Uganda martyrs, which the index gives no
+ * page of its own; and the allocution of the 1920 consistory, which the index names by its heading
+ * alone.
  */
 export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
+  // The owner's ruling of 2026-12-26 (PR #80): the Lenten address of 1945, dated from vatican.va.
+  '1945:33': {
+    file: 'tools/fixtures/acta/aas-37-1945.txt',
+    lines: [278, 281],
+    indexLine: 'IX - IUSTRUCTIO PASTORALIS / PAG. / Ad Parochos Urbis et concionatores sacri temporis qua\u00ad / dragesimalis : de Sacramentis . 33',
+    category: 'IUSTRUCTIO PASTORALIS',
+    pope: 'Pius XII',
+    date: '1945-02-17',
+    page: 33,
+    description: 'Ad Parochos Urbis et concionatores sacri temporis quadragesimalis: de Sacramentis',
+    evidence: "aas-37-1945.txt l. 278 'IX - IUSTRUCTIO PASTORALIS' (the OCR's *Instructio*), ll. 280-281 'Ad Parochos Urbis et "
+      + "concionatores sacri temporis qua- / dragesimalis : de Sacramentis . 33': a head and a page, but no date, so the parser opens "
+      + "no entry. The act prints none either: the volume (~/development/sources/AAS/pdf/AAS-37-1945-ocr.pdf, pp. 33-43, read with "
+      + "pdftotext on 2026-12-26) opens p. 33 'INSTRUCTIO PASTORALIS / Ad Parochos Urbis et concionatores sacri temporis quadragesimalis: / "
+      + "de Sacramentis.' and closes p. 43 '… la Nostra paterna / Apostolica Benedizione.' with no dateline and no dating note; the only "
+      + "date is the fascicle's, '28 Februarii 1945' (Num. 2). vatican.va dates it 'Sabato, 17 febbraio 1945', 'Ai Parroci e ai "
+      + "Quaresimalisti di Roma (17 febbraio 1945)', opening 'In meno di un anno, dall'ultima volta cioè che avemmo la consolazione di "
+      + "trovarCi in mezzo a voi, diletti figli' (hf_p-xii_spe_19450217_quaresimalisti, https://www.vatican.va/content/pius-xii/it/"
+      + "speeches/1945/documents/hf_p-xii_spe_19450217_quaresimalisti.html, and the PDF of the same name, read 2026-12-26), with the "
+      + "note that the audience, put off to Monday the 19th, 'a causa di una indisposizione influenzale di Sua Santità, viene sospesa', "
+      + "and that L'Osservatore Romano printed the text on 17 February 1945. Pius XII's Lenten address to the parish priests and "
+      + "Lenten preachers of Rome, on the Sacraments, dated 17 February 1945 as vatican.va dates it (owner, 2026-12-26); created as "
+      + "discourse-address by its ACTA_CREATE_AS row.",
+  },
   '1949:182': {
     file: 'tools/fixtures/acta/aas-41-1949.txt',
     lines: [475, 477],
@@ -1647,37 +1671,6 @@ export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
       + "… 'Kalemba et viginti socios Martyres Sanctos esse decernimus'; and at p. 903 'HOMILIA / Venerabiles Fratres ac dilecti filii,'. "
       + "The homily of the rite, at its own page, created as a homily as the other canonisation homilies are (owner, 2026-12-26: "
       + "'create the homily at p. 903').",
-  },
-};
-
-/** An index line the parser reads no entry from, which the owner holds rather than curating into an entry. */
-export interface UnreadLineHeld {
-  /** The fixture the lines are quoted from, and their 1-based line numbers, first and last. */
-  file: string;
-  lines: readonly [number, number];
-  /** The lines as extracted, each trimmed, joined by ` / ` (empty lines dropped). */
-  indexLine: string;
-  /** Why it is held, with the evidence read. */
-  reason: string;
-}
-
-/**
- * Index lines the parser reads no entry from and the owner holds (homilies and addresses spec §5.7),
- * keyed by curationKey: the counterpart of ACTA_HOLDS for a line with no entry to hold. Nothing is
- * created from them; the addresses report (§10) states each, and the data test holds every row's
- * lines to its fixture and the parser to reading no entry there.
- */
-export const ACTA_UNREAD_LINES_HELD: Readonly<Record<string, UnreadLineHeld>> = {
-  '1945:33': {
-    file: 'tools/fixtures/acta/aas-37-1945.txt',
-    lines: [278, 281],
-    indexLine: 'IX - IUSTRUCTIO PASTORALIS / PAG. / Ad Parochos Urbis et concionatores sacri temporis qua\u00ad / dragesimalis : de Sacramentis . 33',
-    reason: "Pius XII's Lenten address to the parish priests and Lenten preachers of Rome, on the Sacraments, which the index prints "
-      + "with no date. The act prints none either: the volume (~/development/sources/AAS/pdf/AAS-37-1945-ocr.pdf, pp. 33-43, read with "
-      + "pdftotext on 2026-12-26) opens p. 33 'INSTRUCTIO PASTORALIS / Ad Parochos Urbis et concionatores sacri temporis quadragesimalis: / "
-      + "de Sacramentis.' and closes p. 43 '… la Nostra paterna / Apostolica Benedizione.' with no dateline and no dating note; the only "
-      + "date is the fascicle's, '28 Februarii 1945' (Num. 2; the sheet signature 'ACTA, vol. XII, n. 2. — 28-2-945.'). Held until a "
-      + "date is found (owner, 2026-12-26).",
   },
 };
 
@@ -2550,11 +2543,17 @@ export interface CreateAsRow {
  * of Rome under *Hortationes*, whose mapping (the exhortation class, for *Ad clerum indigenam*)
  * does not change. A held entry of the heading stays held. The address rule (create.ts
  * addressIncipit) applies to these entries as to the address categories. The parser reads no
- * entry at the spec's other two (the 1945 line prints no date, the 1949 line no head): the 1949
- * address is a curated entry (ACTA_CURATED_ENTRIES), and the 1945 one, AAS 37 (1945) 33
- * (`IUSTRUCTIO PASTORALIS`), waits for a date, the act printing none.
+ * entry at the spec's other two (the 1945 line prints no date, the 1949 line no head): both are
+ * curated entries (ACTA_CURATED_ENTRIES), the 1945 one, AAS 37 (1945) 33 (`IUSTRUCTIO PASTORALIS`),
+ * dated from vatican.va, the act printing no date (owner, 2026-12-26).
  */
 export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
+  // The owner's ruling of 2026-12-26 (PR #80): the curated entry, dated from vatican.va (ACTA_CURATED_ENTRIES '1945:33').
+  '1945:33': {
+    indexLine: 'Ad Parochos Urbis et concionatores sacri temporis qua\u00ad dragesimalis : de Sacramentis . 33',
+    genre: 'discourse-address',
+    evidence: "aas-37-1945.txt l. 278 'IX - IUSTRUCTIO PASTORALIS', ll. 280-281, the curated entry ACTA_CURATED_ENTRIES '1945:33' (owner, 2026-12-26). " + LENTEN_EVIDENCE,
+  },
   '1946:182': {
     indexLine: '1946 Martii 16 Ad Parochos Urbis et concionatores sacri temporis quadragesimalis . . . . 182',
     genre: 'discourse-address',
