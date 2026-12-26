@@ -525,7 +525,16 @@ const CONSISTORY_CATEGORY_RE = /^ACTA\s+(?:SACRI\s+)?CONSISTORII/;
 // words decide the category, and normaliseHeading drops the numeral the same way.
 // AAS 90 (1998) 1052 and 91 (1999) 1204 number a heading with a full stop and no dash
 // (`I. LITTERAE APOSTOLICAE MOTU PROPRIO DATAE`, `I. LITTERAE ENCYCLICAE`).
-const HEADING_RE = /^\s*[IVXLJYivxl1]+(?:[.-]?\s*[r•?]?\s*[–—-]\s*|\.\s+)[A-Z][A-ZÀ-Ý .,'’():«»-]*(?: [\[|\\])?$/;
+// AAS 11 (1919): the OCR leaves a short tail of noise after the heading's closing full stop
+// (`VI. - ALLOCUTIONES. i'`), which kept the heading from being read and filed its two
+// allocutions under the Epistulae above them (PR #79, CodeRabbit). One or two characters
+// whose first is not a capital are dropped (HEADING_OCR_TAIL_RE; capitals there were read as
+// the heading's own words before, and still are); measured over every fixture, the 1919
+// heading is the only one it reads, and its two allocutions the only entries it moves.
+const HEADING_OCR_TAIL_RE = /\.\s+[^\sA-Z]\S?\s*$/;
+const HEADING_RE = /^\s*[IVXLJYivxl1]+(?:[.-]?\s*[r•?]?\s*[–—-]\s*|\.\s+)[A-Z][A-ZÀ-Ý .,'’():«»-]*(?: [\[|\\]|(?<=\.)\s+[^\sA-Z]\S?\s*)?$/;
+/** A heading line without the OCR's tail after its full stop (HEADING_OCR_TAIL_RE). */
+const headingText = (l: string): string => (HEADING_RE.test(l) ? l.replace(HEADING_OCR_TAIL_RE, '.') : l);
 /**
  * The OCR of AAS 46 (1954) 801 sets one heading in mixed case (`XIV - Sacra Consistoria`),
  * and AAS 59 (1967) prints its headings unnumbered, several in mixed case (`Litterae
@@ -1536,8 +1545,8 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
 
     if (isHeading(line)) {
       flushDefect();
-      headingLines = [line];
-      category = normaliseHeading(line);
+      headingLines = [headingText(line)];
+      category = normaliseHeading(headingText(line));
       lastCategoryNumeral = numeralOf(line) ?? lastCategoryNumeral;
       headingOpen = true;
       continue;

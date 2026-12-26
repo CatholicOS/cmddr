@@ -34,17 +34,6 @@
   }
  },
  {
-  "id": "mag:benedictus-xv/acta-vol-1918",
-  "idStatus": "minted",
-  "incipit": "Acta, vol",
-  "acta": {
-   "series": "AAS",
-   "volume": 10,
-   "year": 1918,
-   "page": 35
-  }
- },
- {
   "id": "mag:benedictus-xv/ad-augendam-fidelium-religionem-1917",
   "idStatus": "minted",
   "incipit": "Ad augendam fidelium religionem",
@@ -187,17 +176,6 @@
    "volume": 10,
    "year": 1918,
    "page": 58
-  }
- },
- {
-  "id": "mag:benedictus-xv/antequam-ordinem-1919",
-  "idStatus": "minted",
-  "incipit": "Antequam Ordinem",
-  "acta": {
-   "series": "AAS",
-   "volume": 11,
-   "year": 1919,
-   "page": 97
   }
  },
  {
@@ -1281,6 +1259,18 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/il-27-aprile-1917",
+  "idStatus": "minted",
+  "incipit": "Il 27 aprile",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 265
+  }
+ },
+ {
   "id": "mag:benedictus-xv/il-dolore-che-noi-provammo-1921",
   "idStatus": "minted",
   "incipit": "Il dolore che Noi provammo",
@@ -1810,17 +1800,6 @@
    "volume": 13,
    "year": 1921,
    "page": 419
-  }
- },
- {
-  "id": "mag:benedictus-xv/nobis-quidem-1919",
-  "idStatus": "minted",
-  "incipit": "Nobis quidem",
-  "acta": {
-   "series": "AAS",
-   "volume": 11,
-   "year": 1919,
-   "page": 257
   }
  },
  {
@@ -13086,6 +13065,28 @@
    "volume": 54,
    "year": 1962,
    "page": 372
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/octogesimum-mox-1959",
+  "idStatus": "minted",
+  "incipit": "Octogesimum mox",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 43
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/octogesimum-mox-1963",
+  "idStatus": "minted",
+  "incipit": "Octogesimum mox",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 164
   }
  },
  {

@@ -12,8 +12,8 @@ import { readOrdinal, readOccasionYear } from '../src/harvest/seriesTitle.js';
 import { easterSunday } from '../src/dates.js';
 import { slugify } from '../src/slug.js';
 import { isActaShelf, isAasShelf, isAssShelf, createFromActa, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
-import { matchActa } from '../src/acta/match.js';
-import { ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
+import { incipitSlug, matchActa } from '../src/acta/match.js';
+import { ACTA_DISTINCT, ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
 import { applyActa, citeRef, loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
@@ -2994,9 +2994,10 @@ describe('the AAS reference (acta reference spec)', () => {
       else expect(d.acta!.part, d.id).toBeUndefined();
     }
     // AAS 9-I (1917): 6 matched and 28 created since the page recovery of phase 2b-iii-b (the era report §2), 53
-    // since the ungated creator of #72 (Benedict XV's letters); AAS 9-II: the one curated reference. AAS 75-I
+    // since the ungated creator of #72 (Benedict XV's letters), 54 since the curated split of *Il 27 aprile* from *Habet hoc
+    // virtus* (ACTA_INDEX_SPLITS, PR #79); AAS 9-II: the one curated reference. AAS 75-I
     // (1983): 35 matched and 19 created, 25 since #72 (the 1979-2014 report §2).
-    expect(everything.filter((d) => d.acta?.year === 1917)).toHaveLength(6 + 53 + 1);
+    expect(everything.filter((d) => d.acta?.year === 1917)).toHaveLength(6 + 54 + 1);
     expect(everything.filter((d) => d.acta?.year === 1983)).toHaveLength(35 + 25);
     // The examples the sample report names.
     const by = Object.fromEntries(cited.map((d) => [d.id, d.acta!]));
@@ -3179,6 +3180,21 @@ describe('the AAS reference (acta reference spec)', () => {
     }
   });
 
+  it('keeps every ACTA_DISTINCT row live: its references are entries of one pope and one incipit, each created on its reference', () => {
+    const entries = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries);
+    const at = (ref: string) => entries.filter((e) => pinKey(e) === ref);
+    expect(Object.keys(ACTA_DISTINCT).length).toBe(1);
+    for (const [key, row] of Object.entries(ACTA_DISTINCT)) {
+      for (const ref of [key, ...row.distinctFrom]) {
+        expect(at(ref), ref).toHaveLength(1);
+        const e = at(ref)[0]!;
+        expect([e.pope, incipitSlug(e.incipit ?? '')], ref).toEqual([at(key)[0]!.pope, incipitSlug(at(key)[0]!.incipit ?? '')]);
+        // Created on its reference: the row is what let it through the in-run guard (PR #79).
+        expect(everything.some((d) => isAasShelf(d.source?.shelf) && d.acta !== undefined && pinKey(d.acta) === ref), ref).toBe(true);
+      }
+    }
+  });
+
   it('writes a reference only on a document of a pope the popes table names, in the AAS, with the volume the year implies', () => {
     const issuers = new Set(ACTA_POPES.map((p) => p.issuerId));
     const years = new Set(ACTA_SOURCES.map((s) => s.year));
@@ -3304,18 +3320,20 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // tools/aas-ungated-report.ts) adds the *Epistulae*, *Litterae Decretales*, *sub plumbo*
     // letters, *Epistulae Apostolicae*, *Litterae pastorales* and *Nuntii televisifici* the
     // shelf gate held: 1966-1972 and 1979-2002 gain years of their own, Benedict XV's volumes
-    // most of all (1914-1921), and every year from 2003 rises.
+    // most of all (1914-1921), and every year from 2003 rises. PR #79 (the owner's rulings of 2026-12-26): +1 in 1917-I
+    // (*Il 27 aprile*, ACTA_INDEX_SPLITS), -1 in 1918 (the fascicle signature, ACTA_HOLDS), -2 in 1919 (the allocutions,
+    // under the heading the parser now reads), +1 in 1960 and in 1963 (the two *Octogesimum mox*, ACTA_DISTINCT).
     const bySource = new Map<string, number>();
     for (const d of born) bySource.set(sourceOf(d), (bySource.get(sourceOf(d)) ?? 0) + 1);
     expect(Object.fromEntries([...bySource].sort())).toEqual({
-      '1909': 2, '1910': 26, '1911': 59, '1912': 42, '1913': 30, '1914': 11, '1915': 29, '1916': 15, '1917-I': 53,
-      '1918': 47, '1919': 35, '1920': 21, '1921': 52, '1922': 39, '1923': 58, '1924': 54, '1925': 45,
+      '1909': 2, '1910': 26, '1911': 59, '1912': 42, '1913': 30, '1914': 11, '1915': 29, '1916': 15, '1917-I': 54,
+      '1918': 46, '1919': 33, '1920': 21, '1921': 52, '1922': 39, '1923': 58, '1924': 54, '1925': 45,
       '1926': 60, '1927': 94, '1928': 49, '1929': 20, '1930': 61, '1931': 60,
       '1932': 83, '1933': 61, '1934': 39, '1935': 80, '1936': 67, '1937': 57, '1938': 69, '1939': 49, '1940': 57, '1941': 28, '1942': 35,
       '1943': 17, '1944': 23, '1945': 38, '1946': 26, '1947': 49, '1948': 55, '1949': 75, '1950': 79, '1951': 94, '1952': 119, '1953': 86,
       '1954': 77, '1955': 95, '1956': 91, '1957': 80,
       '1958': 36,
-      '1959': 61, '1960': 53, '1961': 74, '1962': 97, '1963': 129, '1964': 56, '1965': 44, '1966': 24, '1967': 14, '1968': 20,
+      '1959': 61, '1960': 54, '1961': 74, '1962': 97, '1963': 130, '1964': 56, '1965': 44, '1966': 24, '1967': 14, '1968': 20,
       '1969': 8, '1970': 4, '1971': 24, '1972': 8,
       '1973': 79, '1974': 58, '1975': 61, '1976': 72, '1977': 64,
       '1978': 31,
@@ -3391,9 +3409,11 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // Phase 2b' (spec §11) adds Benedict XVI's 65 and John Paul II's 14 from the index PDFs
     // of 2003-2009; no other pope moves. The ungated creator (#72) adds the ungated report's
     // per-pope new records: Pius X 2, Benedict XV 155, Pius XI 3, Pius XII 1, John XXIII 98,
-    // Paul VI 206, John Paul II 91, Benedict XVI 34, Francis 134.
+    // Paul VI 206, John Paul II 91, Benedict XVI 34, Francis 134; PR #79's rulings (2026-12-26) take Benedict XV's to 265
+    // (-3: the 1918 fascicle signature and the two 1919 allocutions; +1: *Il 27 aprile*) and John XXIII's to 394 (+2: the
+    // two *Octogesimum mox*), all letters.
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 267, 'rp:benedictus-xvi': 168, 'rp:franciscus-i': 394, 'rp:ioannes-paulus-ii': 148, 'rp:ioannes-xxiii': 392, 'rp:paulus-vi': 555, 'rp:pius-x': 161, 'rp:pius-xi': 1003, 'rp:pius-xii': 1230,
+      'rp:benedictus-xv': 265, 'rp:benedictus-xvi': 168, 'rp:franciscus-i': 394, 'rp:ioannes-paulus-ii': 148, 'rp:ioannes-xxiii': 394, 'rp:paulus-vi': 555, 'rp:pius-x': 161, 'rp:pius-xi': 1003, 'rp:pius-xii': 1230,
     });
     expect(born.every((d) => d.issuerId in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.issuerId]!)).toBe(true);
     // The *Epistulae* were created only where the letters shelf is harvested (Pius X, Pius XI,
@@ -3402,7 +3422,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     const letters = new Map<string, number>();
     for (const d of born.filter((x) => x.genre === 'letter')) letters.set(d.issuerId, (letters.get(d.issuerId) ?? 0) + 1);
     expect(Object.fromEntries([...letters].sort())).toEqual({
-      'rp:benedictus-xv': 155, 'rp:benedictus-xvi': 11, 'rp:franciscus-i': 60, 'rp:ioannes-paulus-ii': 70, 'rp:ioannes-xxiii': 90,
+      'rp:benedictus-xv': 153, 'rp:benedictus-xvi': 11, 'rp:franciscus-i': 60, 'rp:ioannes-paulus-ii': 70, 'rp:ioannes-xxiii': 92,
       'rp:paulus-vi': 199, 'rp:pius-x': 95, 'rp:pius-xi': 305, 'rp:pius-xii': 332,
     });
   });
@@ -3596,8 +3616,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     const era = born.filter((d) => d.acta!.year >= 1959 && d.acta!.year <= 1977);
     // 655 on PR #35; -6 since phase 2b-ii-c's OCR-damage rule holds the incipits the OCR set in capitals or fused with
     // the see (`QUO gravius`, `EX quo Dei`, `URBIS Augescentibus in dies`, `PEREIRENSIS DE EÇA. Quoniam apprime` …);
-    // +301 since the ungated creator (#72) creates the two popes' *Epistulae* and *Litterae Decretales* (the era report §8).
-    expect(era).toHaveLength(950);
+    // +301 since the ungated creator (#72) creates the two popes' *Epistulae* and *Litterae Decretales* (the era report §8);
+    // +2 since the two *Octogesimum mox* of John XXIII are ruled distinct acts (ACTA_DISTINCT, PR #79).
+    expect(era).toHaveLength(952);
     expect(era.find((d) => d.id === 'mag:paulus-vi/quo-gravius-1975')).toBeUndefined();
     // Every AAS-born record of the era cites the whole-volume PDF of its volume, whose
     // number the year implies, and belongs to Pius XII (his last acts, AAS 51-52), John XXIII or Paul VI.
@@ -3611,9 +3632,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
     }
     // The *Epistulae* and *Litterae Decretales* were held for John XXIII and Paul VI, whose letters and bulls
-    // shelves are not harvested (pontiffs.ts), until the shelf gate fell (#72): the era report §8's 286 letters
+    // shelves are not harvested (pontiffs.ts), until the shelf gate fell (#72): the era report §8's 288 letters
     // and 15 decretals of theirs are created now, the rest held by the guard and the rules.
-    expect(era.filter((d) => d.genre === 'letter')).toHaveLength(286);
+    expect(era.filter((d) => d.genre === 'letter')).toHaveLength(288);
     expect(era.filter((d) => d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toHaveLength(15);
     const by = Object.fromEntries(everything.map((d) => [d.id, d]));
     // Pius XII's last constitutions, at the head of AAS 51 under `19Ö8 Apr. 19`: the year supplied by curated
@@ -3833,8 +3854,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     const era = born.filter((d) => d.acta!.year >= 1909 && d.acta!.year <= 1925);
     // 458 on PR #41; +2 with ACTA_PAGE_CORRECTIONS (2026-09-21): *Ex Apostolico officio* at its page 516 and *Inter
     // praecipuas* at 289, no longer held for the OCR's `289` on both. 618 since the ungated creator (#72): Benedict XV's
-    // 155 *Epistulae*, two *sub plumbo* letters of Pius X and one *Epistula Apostolica* (the era report §8).
-    expect(era).toHaveLength(618);
+    // 155 *Epistulae*, two *sub plumbo* letters of Pius X and one *Epistula Apostolica* (the era report §8). 616 since
+    // PR #79 (the owner's rulings of 2026-12-26): -1 the fascicle signature of 1918 (ACTA_HOLDS), -2 the allocutions of
+    // 1919 (under their heading), +1 *Il 27 aprile* (1917, ACTA_INDEX_SPLITS): Benedict XV's 153 *Epistulae*.
+    expect(era).toHaveLength(616);
     // Every AAS-born record of the era cites the whole-volume PDF of its volume (part I for 1917, whose part II is the Code)
     // and is Pius X's, Benedict XV's or Pius XI's; Pius X's and Pius XI's letters shelves are harvested, Benedict XV's is not.
     for (const d of era) {
@@ -3845,8 +3868,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(['rp:pius-x', 'rp:benedictus-xv', 'rp:pius-xi'].includes(d.issuerId), d.id).toBe(true);
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
     }
-    // Benedict XV's letters shelf is not harvested, which gates nothing since #72: his 155 *Epistulae* (the era report §8).
-    expect(era.filter((d) => d.genre === 'letter' && d.issuerId === 'rp:benedictus-xv')).toHaveLength(155);
+    // Benedict XV's letters shelf is not harvested, which gates nothing since #72: his 153 *Epistulae* (the era report §8).
+    expect(era.filter((d) => d.genre === 'letter' && d.issuerId === 'rp:benedictus-xv')).toHaveLength(153);
     const by = Object.fromEntries(everything.map((d) => [d.id, d]));
     // Three pages recovered from the body of AAS 13 (1921), one by each rule (the era report §1b; the sidecar
     // aas-13-1921.pages.json quotes the body line each rests on): *Christi Domini* (10 December 1920) by the only hit in

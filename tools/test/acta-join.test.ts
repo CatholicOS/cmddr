@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { loadActaIndexes, actaSource, applyCuratedReferences, applyAssReadings, emptyScan, ACTA_SOURCES } from '../src/acta/join.js';
-import { ACTA_CURATED_REFERENCES, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS } from '../src/acta/curation.js';
+import { ACTA_CURATED_REFERENCES, ACTA_INDEX_SPLITS, ACTA_PAGE_CORRECTIONS, ACTA_PAGE_READINGS, ASS_READINGS } from '../src/acta/curation.js';
 import { conciliarPartLines } from '../src/acta/conciliar.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import { pagelessKey, sidecarPath, type PagesSidecar } from '../src/acta/recover.js';
@@ -56,6 +56,20 @@ describe('loadActaIndexes with the sidecars (spec §10.3)', () => {
       expect(entry, key).toBeDefined();
       expect(entry!.pageSource, key).toBe('reading');
       expect(entry!.page, key).toBe(row.page);
+    }
+  });
+  it('applies every curated index split: the merged entry ends at the cut, and the second entry stands with the row\'s incipit, date and page', () => {
+    const { parsed } = loadActaIndexes();
+    expect(Object.keys(ACTA_INDEX_SPLITS).length).toBe(1);
+    for (const [key, row] of Object.entries(ACTA_INDEX_SPLITS)) {
+      const [source] = key.split('|');
+      expect(actaSource(source!), key).toBeDefined();
+      const entries = parsed.get(source!)!.entries;
+      const first = entries.find((e) => `${source}|${pagelessKey(e)}` === key);
+      expect(first, key).toBeDefined();
+      expect(first!.description.includes(row.at.trim()), key).toBe(false);
+      const second = entries[entries.indexOf(first!) + 1]!;
+      expect([second.incipit, second.date, second.page, second.description], key).toEqual([row.entry.incipit, row.entry.date, row.entry.page, row.entry.description]);
     }
   });
   it('applies every curated page correction: the entry carries the volume\'s page, the printed one beside it, and no other entry of the source cites the corrected page', () => {

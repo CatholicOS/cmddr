@@ -2432,7 +2432,7 @@
   },
   {
     "id": "mag:benedictus-xv/habet-hoc-virtus-1917",
-    "title": "Habet hoc virtus. Ad R. P. D. Ioannem Cavanaugh, e Congregatione Sanctae Crucis, moderatorem studiorum Universitatis a Nostra Domina nuncupatae, exeunte anno LXXV a condita eadem Universitate aprile. - Ad Petrum S. R. E. card. Gasparri, a Secretis Status Sanctitatis Suae, de pace a Iesu Christo, per intercessionem Sanctissimae Eius Genitricis Mariae, crebris supplicationibus impetranda",
+    "title": "Habet hoc virtus. Ad R. P. D. Ioannem Cavanaugh, e Congregatione Sanctae Crucis, moderatorem studiorum Universitatis a Nostra Domina nuncupatae, exeunte anno LXXV a condita eadem Universitate",
     "idStatus": "minted",
     "genre": "letter",
     "issuerId": "rp:benedictus-xv",
@@ -2481,6 +2481,29 @@
       "year": 1917,
       "part": "I",
       "page": 529
+    }
+  },
+  {
+    "id": "mag:benedictus-xv/il-27-aprile-1917",
+    "title": "Il 27 aprile. Ad Petrum S. R. E. card. Gasparri, a Secretis Status Sanctitatis Suae, de pace a Iesu Christo, per intercessionem Sanctissimae Eius Genitricis Mariae, crebris supplicationibus impetranda",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1917-05-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-09-I-1917-ocr.pdf",
+      "shelf": "aas/1917",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Il 27 aprile",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 9,
+      "year": 1917,
+      "part": "I",
+      "page": 265
     }
   },
   {
@@ -3605,28 +3628,6 @@
     }
   },
   {
-    "id": "mag:benedictus-xv/acta-vol-1918",
-    "title": "Acta, vol. X, n. 12. - 5-12-918.",
-    "idStatus": "minted",
-    "genre": "letter",
-    "issuerId": "rp:benedictus-xv",
-    "issuerType": "pope",
-    "date": "1918-05-12",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-10-1918-ocr.pdf",
-      "shelf": "aas/1918",
-      "retrieved": "2026-09-20"
-    },
-    "incipit": "Acta, vol",
-    "sourceGenreLabel": "Epistulae",
-    "acta": {
-      "series": "AAS",
-      "volume": 10,
-      "year": 1918,
-      "page": 35
-    }
-  },
-  {
     "id": "mag:benedictus-xv/diem-vertentis-1918",
     "title": "Diem vertentis. Ad R. P. D. Franciscum Iosephum Bonnefoy, archiepiscopum Aquensem, quem LX annos sacerdotii et xxv episcopatus complentem, gratulatione laudibusque persequitur",
     "idStatus": "minted",
@@ -4449,28 +4450,6 @@
     }
   },
   {
-    "id": "mag:benedictus-xv/antequam-ordinem-1919",
-    "title": "Antequam Ordinem. Allocutio SS. D. N. Benedi-3 3 cti PP. XV, habita in Consistorio diei 10 martii 1919 98 j",
-    "idStatus": "minted",
-    "genre": "letter",
-    "issuerId": "rp:benedictus-xv",
-    "issuerType": "pope",
-    "date": "1919-03-10",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
-      "shelf": "aas/1919",
-      "retrieved": "2026-09-20"
-    },
-    "incipit": "Antequam Ordinem",
-    "sourceGenreLabel": "Epistulae",
-    "acta": {
-      "series": "AAS",
-      "volume": 11,
-      "year": 1919,
-      "page": 97
-    }
-  },
-  {
     "id": "mag:benedictus-xv/nuper-1919",
     "title": "Nuper. Ad omnes catholici orbis Episcopos ceterosque locorum Ordinarios de Missionibus catholicis Terrae Sanctae iuvandis",
     "idStatus": "minted",
@@ -4784,28 +4763,6 @@
       "volume": 11,
       "year": 1919,
       "page": 307
-    }
-  },
-  {
-    "id": "mag:benedictus-xv/nobis-quidem-1919",
-    "title": "Nobis quidem. Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. 1. I » Mart. co Ai dilettissimi figli. - Ad parochos et ad quadragesi-",
-    "idStatus": "minted",
-    "genre": "letter",
-    "issuerId": "rp:benedictus-xv",
-    "issuerType": "pope",
-    "date": "1919-07-03",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-11-1919-ocr.pdf",
-      "shelf": "aas/1919",
-      "retrieved": "2026-09-20"
-    },
-    "incipit": "Nobis quidem",
-    "sourceGenreLabel": "Epistulae",
-    "acta": {
-      "series": "AAS",
-      "volume": 11,
-      "year": 1919,
-      "page": 257
     }
   },
   {

@@ -1166,6 +1166,16 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
       + "302 of AAS-17-1925-ocr.pdf, read 2026-09-21) opens 'Ad perpetuam rei memoriam.—Pretioso purpurata martyrum sanguine'. A record "
       + "minted from the index line would carry `purpurala`; held until an incipit correction can be curated.",
   },
+  // PR #79 (CodeRabbit; the owner's ruling of 2026-12-26): the fascicle signature at the foot of an
+  // index page, read as an entry. Not an act: never created.
+  '1918:35': {
+    indexLine: '    Acta, vol. X, n. 12. - 5-12-918.                                                                                           35538                                                 Index documentorum',
+    reason: "the sheet signature of the fascicle, not an act (the owner's ruling of 2026-12-26): 'Acta, vol. X, n. 12. - 5-12-918.' -- "
+      + 'volume X, fascicle 12, printed 5-12-1918 -- at the foot of the index page after the last Epistula (*Diem vertentis*), run '
+      + "into the page number and the running header 'Index documentorum' (aas-10-1918.txt l. 270; the store text "
+      + "~/development/sources/AAS/txt/aas-10-1918.txt reads the same line, 'Acta, vol. X, n. 12. - 5-12-918. 35 538 Index documentorum'). "
+      + 'The parser read it as an Epistula dated 1918-05-12 at p. 35.',
+  },
 };
 
 export interface PageCorrection {
@@ -1275,9 +1285,34 @@ export interface IndexSplit {
  * second entry with its incipit, date and page. Applied after the pages (join.ts, applyIndexSplits),
  * so the merged entry's key is the one its sidecar row names; a row whose entry the parser no longer
  * reads, or whose description no longer carries `at` followed by the second entry's text, is a hard
- * error (PR #79, CodeRabbit).
+ * error. One row (PR #79, CodeRabbit; the owner's ruling of 2026-12-26).
  */
-export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {};
+export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
+  // AAS 9-I (1917): the day column of the *Il 27 aprile* letter (5 May 1917) is lost and its `Il`
+  // OCR'd `H`, so the parser ran it on as the continuation of *Habet hoc virtus* (30 April 1917).
+  '1917-I|1917-04-30|EPISTOLAE|Habet hoc virtus|Ad R. P. D. Ioannem Cavanaugh, e Congregatione Sanctae Cruci': {
+    indexLines: '                          30      Habet hoc virtus. - Ad R. P. D. Ioannem Cavanaugh, / '
+      + 'e Congregatione Sanctae Crucis, moderatorem stu\u00ad / diorum Universitatis a Nostra Domina nuncupatae, / '
+      + 'exeunte anno LXXV a condita eadem Universitate / '
+      + '             Maii                 H 27 aprile. - Ad Petrum S. R. E. card. Gasparri, / '
+      + 'a Secretis Status Sanctitatis Suae, de pace a Iesu / Christo, per intercessionem Sanctissimae Eius Geni\u00ad / '
+      + 'tricis Mariae, crebris supplicationibus impetranda (aas-09-1917-I.txt ll. 321-328)',
+    at: 'aprile. - ',
+    entry: {
+      incipit: 'Il 27 aprile',
+      description: 'Ad Petrum S. R. E. card. Gasparri, a Secretis Status Sanctitatis Suae, de pace a Iesu Christo, per intercessionem Sanctissimae Eius Genitricis Mariae, crebris supplicationibus impetranda',
+      date: '1917-05-05',
+      page: 265,
+    },
+    evidence: "AAS 9-I (1917), the store text ~/development/sources/AAS/txt/aas-09-1917-I.txt (read 2026-12-26): the Cavanaugh letter "
+      + "closes p. 264 'Datum Romae apud S. Petrum, die xxx aprilis MCMXVII, Pontificatus Nostri anno tertio. BENEDICTUS PP. XV' "
+      + "(l. 9070); p. 265 ('Acta Benedicti PP. XV 265', l. 9072) opens 'III / AD PETRUM S. R. E. CARD. GASPARRI, A SECRETIS STATUS "
+      + "SANCTITATIS SUAE, / DE PACE A IESU CHRISTO, PER INTERCESSIONEM SANCTISSIMAE EIUS GENI- / TRICIS MARIAE, CREBRIS SUPPLICATIONIBUS "
+      + "IMPETRANDA. / Signor Cardinale, / Il 27 aprile i915, con la Lettera diretta al rev. P. Crawley-Boevey' (ll. 9074-9078, the "
+      + "OCR's 'i915'), and closes 'Dal Vaticano, 5 maggio 1917. / BENEDICTUS PP. XV' (l. 9151). A letter of its own, incipit "
+      + "*Il 27 aprile*, 5 May 1917, at p. 265; the index files it under the Epistulae, after *Habet hoc virtus*.",
+  },
+};
 
 export interface PageReading {
   /** The act's first page, read in the volume. */
@@ -1928,7 +1963,18 @@ export interface ActaDistinctRow {
  * ways: the entry is not held against the references it names, nor they against it. The data test
  * holds every key and `distinctFrom` reference to an entry of the run with the same issuer and incipit.
  */
-export const ACTA_DISTINCT: Readonly<Record<string, ActaDistinctRow>> = {};
+export const ACTA_DISTINCT: Readonly<Record<string, ActaDistinctRow>> = {
+  // PR #79 (CodeRabbit): John XXIII's two letters for a cardinal's eightieth birthday open alike.
+  'AAS:52:43': {
+    distinctFrom: ['AAS:55:164'],
+    evidence: "The owner's ruling of 2026-12-26: two acts. AAS 52 (1960) 43, to Cardinal Micara, 12 December 1959: "
+      + "'» » 12 Octogesimum mox. - Ad Emum P. D. Clementem S. R. E. Car- / dinalem Micara, Episcopum Veliternum ac vice sacra Urbis / "
+      + "Antistitem, octogesimum aetatis annum implentem . . 43' (aas-52-1960.txt ll. 324-326); AAS 55 (1963) 164, to Cardinal "
+      + "Cicognani, 24 February 1963: '» » 24 Octogesimum mox. - Ad Emum P. D. Hamletum Ioannem tit. Ec- / clesiae suburbicariae "
+      + "Tusculanae S. R. E. Cardinalem Cicognani, / publicis Ecclesiae negotiis praepositum, octogesimum diem na- / talem celebraturum 164' "
+      + '(aas-55-1963.txt ll. 424-427). Two addressees, two dates three years apart, one stock opening.',
+  },
+};
 
 /**
  * #66's rulings on a record a shelf already holds (ASS-born documents spec §4.4; ass-rulings.ts).

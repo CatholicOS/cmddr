@@ -3643,6 +3643,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/octogesimum-mox-1959",
+    "title": "Octogesimum mox. Ad Emum P. D. Clementem S. R. E. Cardinalem Micara, Episcopum Veliternum ac vice sacra Urbis Antistitem, octogesimum aetatis annum implentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-12-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Octogesimum mox",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 43
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/magnopere-nobis-1959",
     "title": "Magnopere Nobis. Ad Emum P. D. Maurilium tit. S. Marcelli S. R. E. Presbyterum Cardinalem Fossati, Archiepiscopum Taurinensem, ob sollemnes illic celebritates indictas in honorem S. Iosephi Cafasso, saeculo exeunte a pientissimo eius obitu",
     "idStatus": "minted",
@@ -13579,6 +13601,28 @@
       "volume": 55,
       "year": 1963,
       "page": 327
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/octogesimum-mox-1963",
+    "title": "Octogesimum mox. Ad Emum P. D. Hamletum Ioannem tit. Ecclesiae suburbicariae Tusculanae S. R. E. Cardinalem Cicognani, publicis Ecclesiae negotiis praepositum, octogesimum diem natalem celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-02-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Octogesimum mox",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 164
     }
   },
   {

@@ -123,7 +123,7 @@ Those four parts hold **18 entries** — AAS 54 1, AAS 56 2, AAS 57 3, AAS 58 12
 | `rp:pius-xi` | 54 | 1,161 |
 | `rp:benedictus-xiv` | 43 | 43 |
 | `rp:leo-xiv` | 40 | 40 |
-| `rp:benedictus-xv` | 28 | 330 |
-| `rp:ioannes-xxiii` | 23 | 585 |
+| `rp:benedictus-xv` | 28 | 328 |
+| `rp:ioannes-xxiii` | 23 | 587 |
 | `rp:ioannes-paulus-i` | 1 | 7 |
 
