@@ -3733,6 +3733,27 @@
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-1979-08-26-2",
+    "title": "In summo monte v. « Marmolada » allocutio, ante recitatas preces « Angelus Domini »",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-08-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 1028
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1979-08-26-3",
     "title": "In Tarvisino aëronavium portu allocutio",
     "idStatus": "provisional",
     "genre": "discourse-address",

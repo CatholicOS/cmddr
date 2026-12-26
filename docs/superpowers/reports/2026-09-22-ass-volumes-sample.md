@@ -90,7 +90,7 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    quoted here, and the shelf has never carried it. None is the `LITTERAE IN FORMA BREVIS` of ASS 23 and 33 (finding 9),
    none is held by the class rule against an encyclical (finding 7), and 0 is the Latin printing whose one candidate the
    Italian printing already claimed (finding 8). The creator makes a document of each the guards let through, and holds the rest (§4):
-   **26 documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2). This sample run alone creates 27: the full run holds 1 of them (ASS 33 p. 404, *Oblatis Nobis* of 10 March 1900, which it also sees printed in ASS 32: an id-collision on both printings), so it is not among the 26 listed.
+   **26 documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2). This sample run alone creates 27: the full run holds one of them (ASS 41 p. 31, *Vi ringrazio* of 18 December 1907, held there as `same-incipit-elsewhere` against `AAS:3:655`), so it is not among the 26 listed.
 7. **The two acts the class rule held are both resolved, and neither needed a match override.**
    *Catholicae Ecclesiae* of 20 November 1890, on the slave trade in Africa, is headed `LITTERAE circulares` at ASS 23
    p. 257 and shelved as an encyclical (`mag:leo-xiii/catholicae-ecclesiae-1890`). The join refused it while *letter* and
@@ -741,4 +741,4 @@ By genre: apostolic-letter 19, discourse-address 4, letter 3.
 
 ## 7. Corpus
 
-Documents: 15769; with an ASS reference: 504 (303 shelf records, the rest ASS-born; 65 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 300.
+Documents: 15774; with an ASS reference: 508 (303 shelf records, the rest ASS-born; 65 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 300.

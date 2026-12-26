@@ -1997,7 +1997,7 @@
     "sourceGenreLabel": "Enciclica"
   },
   {
-    "id": "mag:pius-ix/quod-prae-nuncia-1873",
+    "id": "mag:pius-ix/quod-praenunciavimus-1873",
     "title": "HABITA DIE XXV IULII MDCCCLXXIII AD S. R. ECCLESIAE CARDINALES IN AEDIBUS VATICANIS.",
     "idStatus": "minted",
     "genre": "discourse-address",
@@ -2009,7 +2009,7 @@
       "shelf": "ass/1872",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Quod prae nuncia",
+    "incipit": "Quod praenunciavimus",
     "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "ASS",
@@ -2107,7 +2107,7 @@
     }
   },
   {
-    "id": "mag:pius-ix/conspici-ente-1874",
+    "id": "mag:pius-ix/conspicientes-nos-1874",
     "title": "HABITA DIE XXI. DECEMBRIS MDCCCLXXIV. AD S. R. E. CARDINALES IN AEDIBUS VATICANIS",
     "idStatus": "minted",
     "genre": "discourse-address",
@@ -2119,7 +2119,7 @@
       "shelf": "ass/1874",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Conspici ente",
+    "incipit": "Conspicientes Nos",
     "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "ASS",

@@ -31179,6 +31179,16 @@
    "series": "AAS",
    "volume": 71,
    "year": 1979,
+   "page": 1028
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1979-08-26-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
    "page": 1036
   }
  },
@@ -80306,9 +80316,9 @@
   }
  },
  {
-  "id": "mag:pius-ix/conspici-ente-1874",
+  "id": "mag:pius-ix/conspicientes-nos-1874",
   "idStatus": "minted",
-  "incipit": "Conspici ente",
+  "incipit": "Conspicientes Nos",
   "acta": {
    "series": "ASS",
    "volume": 8,
@@ -80757,9 +80767,9 @@
   }
  },
  {
-  "id": "mag:pius-ix/quod-prae-nuncia-1873",
+  "id": "mag:pius-ix/quod-praenunciavimus-1873",
   "idStatus": "minted",
-  "incipit": "Quod prae nuncia",
+  "incipit": "Quod praenunciavimus",
   "acta": {
    "series": "ASS",
    "volume": 7,
@@ -81448,6 +81458,17 @@
   }
  },
  {
+  "id": "mag:pius-x/dopo-avere-1905",
+  "idStatus": "minted",
+  "incipit": "Dopo avere",
+  "acta": {
+   "series": "ASS",
+   "volume": 37,
+   "year": 1904,
+   "page": 677
+  }
+ },
+ {
   "id": "mag:pius-x/e-litteris-1912",
   "idStatus": "minted",
   "incipit": "E litteris",
@@ -82042,6 +82063,17 @@
   }
  },
  {
+  "id": "mag:pius-x/maximae-sint-1905",
+  "idStatus": "minted",
+  "incipit": "Maximae sint",
+  "acta": {
+   "series": "ASS",
+   "volume": 37,
+   "year": 1904,
+   "page": 768
+  }
+ },
+ {
   "id": "mag:pius-x/medias-inter-acerbitates-1910",
   "idStatus": "minted",
   "incipit": "Medias inter acerbitates",
@@ -82061,6 +82093,17 @@
    "volume": 36,
    "year": 1903,
    "page": 285
+  }
+ },
+ {
+  "id": "mag:pius-x/mi-e-1904",
+  "idStatus": "minted",
+  "incipit": "Mi è",
+  "acta": {
+   "series": "ASS",
+   "volume": 37,
+   "year": 1904,
+   "page": 359
   }
  },
  {
@@ -82768,6 +82811,17 @@
   }
  },
  {
+  "id": "mag:pius-x/reconforte-par-les-nobles-1904",
+  "idStatus": "minted",
+  "incipit": "Réconforté par les nobles",
+  "acta": {
+   "series": "ASS",
+   "volume": 37,
+   "year": 1904,
+   "page": 296
+  }
+ },
+ {
   "id": "mag:pius-x/redditae-sunt-nobis-1910",
   "idStatus": "minted",
   "incipit": "Redditae sunt Nobis",
@@ -82864,17 +82918,6 @@
    "volume": 5,
    "year": 1913,
    "page": 57
-  }
- },
- {
-  "id": "mag:pius-x/sacerdoti-e-chierici-1903",
-  "idStatus": "minted",
-  "incipit": "Sacerdoti e chierici",
-  "acta": {
-   "series": "ASS",
-   "volume": 36,
-   "year": 1903,
-   "page": 268
   }
  },
  {
@@ -83238,6 +83281,17 @@
    "volume": 4,
    "year": 1912,
    "page": 528
+  }
+ },
+ {
+  "id": "mag:pius-x/vi-sono-1903",
+  "idStatus": "minted",
+  "incipit": "Vi sono",
+  "acta": {
+   "series": "ASS",
+   "volume": 36,
+   "year": 1903,
+   "page": 268
   }
  },
  {
