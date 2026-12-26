@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import {
   createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
   assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED, LEGACY_GATE_NOTE,
+  candidateKey, heldCandidate,
 } from '../src/acta/create.js';
 import { matchActa, incipitSlug, POPE_ISSUERS } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
@@ -422,6 +423,29 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       const both = indexPins([...pins.values(), ...pinned(sameYear, 'mag:pius-xi/cum-proxime-1930-11-10').values()].flat());
       const kept = run([first, sameYear], [], both);
       expect(kept.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930', 'mag:pius-xi/cum-proxime-1930']);
+    });
+
+    it('names the restored full-date id in the holds and flags that cite the retained record (PR #79)', () => {
+      const fullFirst = 'mag:pius-xi/cum-proxime-1930-03-02';
+      const fullSecond = 'mag:pius-xi/cum-proxime-1931-05-10';
+      // (1) A new entry of another year held against the pinned record: its candidate is the record's restored id.
+      const one = run([first, second], [], pinned(first, fullFirst));
+      expect(one.created.map((c) => c.record.id)).toEqual([fullFirst]);
+      expect(one.held.map((h) => [h.entry, h.candidates.map((c) => c.id)])).toEqual([[second, [fullFirst]]]);
+      const written = new Set(one.created.map((c) => candidateKey(c.record)));
+      expect(heldCandidate(one.held[0]!.candidates[0]!, written)).toBe(false);
+      // (2) Two pinned records of other years, each restored: each flag's candidate is the other's restored id.
+      const both = indexPins([...pinned(first, fullFirst).values(), ...pinned(second, fullSecond).values()].flat());
+      const two = run([first, second], [], both);
+      expect(two.created.map((c) => c.record.id)).toEqual([fullFirst, fullSecond]);
+      expect(two.flagged.map((f) => [f.record.id, f.candidates.map((c) => c.id)])).toEqual([[fullFirst, [fullSecond]], [fullSecond, [fullFirst]]]);
+      // (3) Two entries of one date with one incipit: the held one's note names the kept record by its restored id.
+      const twin = { ...first, page: 120, raw: '2 Martii 1930 Cum proxime. Ad Episcopos .... 120' };
+      const three = run([first, twin], [], pinned(first, fullFirst));
+      expect(three.created.map((c) => c.record.id)).toEqual([fullFirst]);
+      expect(three.held.map((h) => h.entry)).toEqual([twin]);
+      expect(three.held[0]!.note).toContain(`the pinned record ${fullFirst} is kept`);
+      expect(three.held[0]!.note).not.toMatch(/cum-proxime-1930(?![-\w])/);
     });
 
     it('holds an incipit-less new entry beside a created act of the date on another reference', () => {

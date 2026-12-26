@@ -1096,11 +1096,32 @@ export function createFromActa(
   for (const d of [...docs, ...kept.map((c) => c.record)]) {
     if (d.idStatus === 'minted' && !d.series) peerKeys.set(collisionKey(d), (peerKeys.get(collisionKey(d)) ?? 0) + 1);
   }
+  // Old id to the restored one: a kept record's year-form key is its own (peerKeys), so each old id is one record's.
+  const restored = new Map<string, { date: string; title: string; id: string }>();
   for (const c of kept) {
     const r = c.record;
     if (r.idStatus !== 'minted' || r.series || r.incipit === undefined || peerKeys.get(collisionKey(r))! > 1) continue;
     const fullId = mintId(r.issuerId, r.incipit, r.date, { fullDate: true });
-    if (r.id !== fullId && (pins.get(pinKey(c.entry)) ?? []).some((p) => p.idStatus === 'minted' && p.id === fullId)) r.id = fullId;
+    if (r.id !== fullId && (pins.get(pinKey(c.entry)) ?? []).some((p) => p.idStatus === 'minted' && p.id === fullId)) {
+      restored.set(r.id, { date: r.date, title: r.title, id: fullId });
+      r.id = fullId;
+    }
+  }
+  // The holds and flags above copied the record's id before its restoration (candidates, and
+  // notes such as keptNote): they name it by its restored id. A candidate is matched by id,
+  // date and title, as candidateKey reads it (a held peer of the year form keeps its own); a
+  // note's id as a whole token, so a year-form id is not rewritten inside a full-date one.
+  if (restored.size) {
+    const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const token = new RegExp(`(?<![\\w:/-])(${[...restored.keys()].map(escape).join('|')})(?![\\w-])`, 'g');
+    const renew = (c: ActaCandidate): ActaCandidate => {
+      const to = restored.get(c.id);
+      return to !== undefined && to.date === c.date && to.title === c.title ? { ...c, id: to.id } : c;
+    };
+    for (const row of [...held, ...flagged]) {
+      row.candidates = row.candidates.map(renew);
+      row.note = row.note.replace(token, (m) => restored.get(m)!.id);
+    }
   }
   const keptRecords = new Set(kept.map((c) => c.record));
   return { created: kept, held, flagged: flagged.filter((f) => keptRecords.has(f.record)) };
