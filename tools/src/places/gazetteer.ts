@@ -9,7 +9,7 @@
  * found two or more places for resolves to `'ambiguous'` until a curated row names one (Review Focus 3).
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { readPlaceForms, entryText, type PlaceReading } from './read.js';
+import { readPlaceForms, placeText, type PlaceReading } from './read.js';
 import { PLACE_OVERRIDES, overrideKeyOf } from './curation.js';
 import type { ActaEntry } from '../acta/index.js';
 
@@ -110,9 +110,9 @@ export type Resolved =
 export function resolveReading(
   g: Map<string, GazetteerEntry>,
   reading: PlaceReading | 'two-places',
-  entry: Pick<ActaEntry, 'year' | 'page' | 'incipit' | 'quoted' | 'description'>,
+  entry: Pick<ActaEntry, 'year' | 'page' | 'incipit' | 'quoted' | 'description' | 'category' | 'raw'>,
 ): Resolved {
-  const text = entryText(entry);
+  const text = placeText(entry);
   const { forms, sameCity } = readPlaceForms(text);
   const override = PLACE_OVERRIDES.find((o) => o.key === overrideKeyOf(entry));
   if (override !== undefined && override.printed !== null && reading !== 'two-places' && reading.printed === override.printed) {

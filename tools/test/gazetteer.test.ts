@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { Gazetteer, formStatus, loadGazetteer, resolveForm, resolveReading, liesWithin, REVIEW_PATH, type GazetteerEntry, type ReviewItem } from '../src/places/gazetteer.js';
 import { PLACE_OVERRIDES, PLACE_QUALIFIERS, PLACE_ROWS, overrideKeyOf } from '../src/places/curation.js';
 import { decide, nominatives, type Candidate } from '../src/places/wikidata.js';
-import { entryText, placeKey, placesForEntries, readPlaceForms, type PlaceReading } from '../src/places/read.js';
+import { entryText, placeKey, placesForEntries, placeText, readPlaceForms, type PlaceReading } from '../src/places/read.js';
 import { citeRef, loadActaIndexes } from '../src/acta/join.js';
 import type { ActaEntry } from '../src/acta/index.js';
 
@@ -16,7 +16,7 @@ const readings = placesForEntries(all);
 /** Every form each entry reads: its reading's, or a two-places line's forms. */
 const formsOf = (e: ActaEntry): string[] => {
   const r = readings.get(placeKey(e));
-  return r === undefined ? [] : r === 'two-places' ? readPlaceForms(entryText(e)).forms.map((f) => f.printed) : [r.printed];
+  return r === undefined ? [] : r === 'two-places' ? readPlaceForms(placeText(e)).forms.map((f) => f.printed) : [r.printed];
 };
 const readForms = new Set(all.flatMap(formsOf));
 const byRef = new Map<string, ActaEntry[]>();

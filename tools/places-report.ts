@@ -19,7 +19,7 @@
 import { citeRef, loadActaIndexes } from './src/acta/join.js';
 import { addressRuled } from './src/acta/address.js';
 import { categoryForHeading } from './src/acta/categories.js';
-import { entryText, lineWords, placeKey, placesForEntries, readPlaceForms, type PlaceReading } from './src/places/read.js';
+import { entryText, lineWords, placeKey, placesForEntries, placeText, readPlaceForms, type PlaceReading } from './src/places/read.js';
 import { formStatus, loadGazetteer, resolveForm, resolveReading, resolveUnread, REVIEW_PATH, type ReviewItem } from './src/places/gazetteer.js';
 import { PLACE_OVERRIDES, PLACE_ROWS } from './src/places/curation.js';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -189,7 +189,7 @@ const g = loadGazetteer();
 const queue = (JSON.parse(readFileSync(REVIEW_PATH, 'utf8')) as { forms: ReviewItem[] }).forms;
 const formsOfEntry = (e: ActaEntry): string[] => {
   const r = reading(e);
-  return r === undefined ? [] : r === 'two-places' ? readPlaceForms(entryText(e)).forms.map((f) => f.printed) : [r.printed];
+  return r === undefined ? [] : r === 'two-places' ? readPlaceForms(placeText(e)).forms.map((f) => f.printed) : [r.printed];
 };
 const formReadings = new Map<string, number>();
 for (const e of entries) for (const f of formsOfEntry(e)) formReadings.set(f, (formReadings.get(f) ?? 0) + 1);

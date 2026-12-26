@@ -25,7 +25,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { citeRef, loadActaIndexes } from './src/acta/join.js';
-import { entryText, placeKey, placesForEntries, readPlaceForms } from './src/places/read.js';
+import { entryText, placeKey, placesForEntries, placeText, readPlaceForms } from './src/places/read.js';
 import { PLACE_OVERRIDES, PLACE_QUALIFIERS, PLACE_ROWS } from './src/places/curation.js';
 import { GAZETTEER_PATH, REVIEW_PATH, type GazetteerEntry, type ReviewItem } from './src/places/gazetteer.js';
 import { decide, fold, FORMER_ROOTS, nominatives, SUGGESTION_LANGS, Wikidata, type Candidate } from './src/places/wikidata.js';
@@ -44,7 +44,7 @@ const sampleOf = (e: ActaEntry) => `${citeRef(e)}: ${entryText(e)}`;
 for (const e of all) {
   const r = readings.get(placeKey(e));
   if (r === undefined) continue;
-  const fs = r === 'two-places' ? readPlaceForms(entryText(e)).forms.map((f) => f.printed) : [r.printed];
+  const fs = r === 'two-places' ? readPlaceForms(placeText(e)).forms.map((f) => f.printed) : [r.printed];
   for (const f of fs) {
     const x = forms.get(f) ?? { readings: 0, sample: sampleOf(e) };
     x.readings++;

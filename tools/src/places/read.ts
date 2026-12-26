@@ -366,6 +366,16 @@ export const GROUP_LEAD = /\b(?:(?:habitae|factae)\s+(?:allocutiones|homiliae)|[
 /** Travel words: a line naming its place and a journey's leg leads no dittos. */
 const TRAVEL = /\b(?:[Aa]dventus|[Dd]iscessus|[Pp]rofectio|[Rr]editus|reversurus|rediturus|versus|[Ii]nitium|[Ii]tiner\w*|[Ii]ter)\b/u;
 
+/**
+ * The text an entry's place is read from: its entryText; but a canonisation's homily whose own text reads no
+ * place takes the place its entry's proclamation line prints (the owner's ruling, Task 1 review): `raw` is that
+ * line (AAS 52 (1960) 499). The reader, the gazetteer builder and resolveReading all read this one text.
+ */
+export function placeText(e: Pick<ActaEntry, 'incipit' | 'quoted' | 'description' | 'category' | 'raw'>): string {
+  const t = entryText(e);
+  return categoryForHeading(e.category)?.id === CANONIZATIONES && readPlace(t) === null ? lineWords(e.raw) : t;
+}
+
 /** The key of an entry in placesForEntries' map: pagelessKey and the page. */
 export const placeKey = (e: ActaEntry): string => `${pagelessKey(e)}|${e.page}`;
 
@@ -395,9 +405,8 @@ export function placesForEntries(entries: readonly ActaEntry[]): Map<string, Pla
     const line = lineWords(e.raw);
     const itinera = categoryForHeading(e.category)?.id === ITINERA;
     // A line of the year's list of journeys (`SUMMUS PONTIFEX HAS NATIONES INVISIT`) is no act (itineraClass): it is not read.
-    let own = /HAS NATIONES INVISIT/u.test(e.category) ? null : readPlace(t);
-    // A canonisation's homily takes the place its entry's proclamation line prints (the owner's ruling, Task 1 review): `raw` is that line (AAS 52 (1960) 499).
-    if (own === null && categoryForHeading(e.category)?.id === CANONIZATIONES) own = readPlace(line);
+    // A canonisation's homily reads its proclamation line where its own text reads nothing (placeText).
+    const own = /HAS NATIONES INVISIT/u.test(e.category) ? null : readPlace(placeText(e));
     const prior = before;
     before = null;
     if (own === 'two-places') { out.set(placeKey(e), own); lead = null; continue; }
