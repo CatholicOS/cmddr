@@ -46435,27 +46435,6 @@
     }
   },
   {
-    "id": "mag:paulus-vi/homily-1976-01-02",
-    "title": "In festo Praesentationis Domini, cum cerei Summo Pontifici ad inter populos paci dicato",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:paulus-vi",
-    "issuerType": "pope",
-    "date": "1976-01-02",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
-      "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 68,
-      "year": 1976,
-      "page": 179
-    }
-  },
-  {
     "id": "mag:paulus-vi/vitae-sanctimonia-1976",
     "title": "Vitae sanctimonia. Ad Exc.mum P. D. Telesphorum I. Cioli, Episcopum Arretinum, VII expleto saeculo, ab obitu Beati Gregorii X Pontificis Maximi",
     "idStatus": "minted",

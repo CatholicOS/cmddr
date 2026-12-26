@@ -1279,6 +1279,19 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
     indexLine: "Provisio ecclesiarum 589",
     reason: "AAS 12 (1920) 589, aas-12-1920.txt l. 382: the provision of churches made in the consistory of 16 December 1920. An act of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",
   },
+  // The controller's ruling of 2026-12-26 (CodeRabbit, PR #80, r5060335962): a fused entry the fused-entry
+  // guard cannot see, the pageless line before it dropped by the parser.
+  '1976:179': {
+    indexLine: "2 In festo Praesentationis Domini, cum cerei Summo Pontifici ad inter populos paci dicato 179",
+    reason: "AAS 68 (1976) 179, aas-68-1976.txt ll. 362-364 under 'XIII - HOMILIAE': the index's two columns are interleaved. "
+      + "l. 362 '1976 Ian. 1 In Basilica Vaticana, die per totum orbem terrarum fovendae' (the World Day of Peace, 1 January, "
+      + "printing no page, which the parser drops), l. 363 '2 In festo Praesentationis Domini, cum cerei Summo Pontifici ad inter "
+      + "populos paci dicato 179', l. 364 '» Febr. antiquum morem traditi sunt 201': the 1 January homily runs on as '[fovendae] "
+      + "paci dicato 179', and the Presentation homily (2 February) as 'In festo Praesentationis Domini, cum cerei Summo Pontifici "
+      + "ad antiquum morem traditi sunt 201' (the 201 entry is held month-only). Read as one entry, the record would carry the "
+      + "date 1976-01-02, which is neither act's, and the head of the one with the page of the other. Held, not created, until a "
+      + "curated split repairs both (CodeRabbit, PR #80, r5060335962; the controller's ruling, 2026-12-26; owner follow-up).",
+  },
   '1920:593': {
     indexLine: "Sacri Pallii expostulatio et concessio 593",
     reason: "AAS 12 (1920) 593, aas-12-1920.txt l. 383: the petition for the sacred pallium and its grant in the consistory of 16 December 1920. An act of the consistory of 16 December 1920, not an address. The word filter of the addresses report (§4) listed 22 entries as consistory acts or press conferences; the owner sorted them, holding 12 and releasing 10 as addresses. Held, not created (owner, 2026-12-26 (spec §5.7, second rulings)).",

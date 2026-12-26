@@ -2434,10 +2434,11 @@ describe('the recovered-incipit shelf', () => {
     // address heads the OCR guard no longer misreads as damaged (a parenthesis the 60-character cut opened),
     // -1 the Optio of 1920 held (ruling A), whose allocution is created minted (*Cum multa hoc tempore*). PR #80's
     // review: -7 the address entries the parser fused across two index lines (fused-entry), +1 the Lenten
-    // address of 1945 (AAS 37 (1945) 33, dated from vatican.va).
+    // address of 1945 (AAS 37 (1945) 33, dated from vatican.va), -1 the 1976 Presentation homily the index
+    // interleaved with 1 January (ACTA_HOLDS '1976:179').
     const formal = everything.filter((d) => !isMessagesShelf(d.source?.shelf ?? null) && !isActaShelf(d.source?.shelf));
     expect(formal.filter((d) => d.idStatus === 'provisional')).toHaveLength(299);
-    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 6);
+    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7);
   });
 
   it('keeps the two Leo XIV 2025 letters provisional, which AAS confirms have no incipit', () => {
@@ -3431,7 +3432,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // (docs/superpowers/reports/2026-12-26-acta-addresses.md §1.1). The final review (2026-12-26): +80 address heads the
     // OCR guard released (1956, 1958, 1962, 2014 one each, the rest 2015-2024); 1920 unchanged (the Optio held, the
     // consistory's allocution created). PR #80's review: the 7 fused entries held (1962, 1976, 1988, 1991, 1993
-    // three), the Lenten address of 1945 created.
+    // three; 1976 two, one by ACTA_HOLDS '1976:179'), the Lenten address of 1945 created.
     const bySource = new Map<string, number>();
     for (const d of born) bySource.set(sourceOf(d), (bySource.get(sourceOf(d)) ?? 0) + 1);
     expect(Object.fromEntries([...bySource].sort())).toEqual({
@@ -3443,7 +3444,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       '1958': 73,
       '1959': 111, '1960': 105, '1961': 114, '1962': 148, '1963': 160, '1964': 122, '1965': 116, '1966': 105, '1967': 87, '1968': 82,
       '1969': 87, '1970': 73, '1971': 26, '1972': 91,
-      '1973': 135, '1974': 125, '1975': 133, '1976': 133, '1977': 159,
+      '1973': 135, '1974': 125, '1975': 133, '1976': 132, '1977': 159,
       '1978': 105,
       '1979': 131, '1980': 85, '1981': 45, '1982': 135, '1983-I': 102, '1984': 104, '1985': 77, '1986': 130, '1987': 103, '1988': 135, '1989': 131,
       '1990': 103, '1991': 92, '1992': 75, '1993': 86, '1994': 68, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 50,
@@ -3465,8 +3466,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The sample's 136 are 1931, 1958, 1978 and 2012's; 1909 and 1917-I count with their era (phase 2b-iii-b) since the recovery.
     // The ungated creator (#72) adds 724 across the eras; the homilies and addresses spec 5763, and its final
     // review 80 (address heads the OCR guard released; the Optio of 1920 held and the allocution created).
-    // PR #80's review: -7 fused entries held, +1 the Lenten address of 1945.
-    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 6);
+    // PR #80's review: -7 fused entries held, -1 the interleaved 1976:179 held, +1 the Lenten address of 1945.
+    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7);
     const byClass = new Map<string, number>();
     for (const d of born) byClass.set(cls(d), (byClass.get(cls(d)) ?? 0) + 1);
     expect(Object.fromEntries([...byClass].sort())).toEqual({
@@ -3499,8 +3500,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       // 2 of *Concilium Vaticanum II (ritus)*) and 1083 homilies (1065 *Homiliae*, 18 of *Sollemnes canonizationes*).
       // Its final review (2026-12-26) adds 63 addresses and 17 homilies whose heads the OCR guard no longer misreads
       // (a parenthesis the 60-character cut opened); the Optio of 1920 is held and the consistory's allocution created.
-      // PR #80's review holds 7 fused entries (3 addresses, 4 homilies) and creates the 1945 Lenten address.
-      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2, homily: 1083 + 17 - 4, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
+      // PR #80's review holds 7 fused entries (3 addresses, 4 homilies) and the interleaved homily of 1976:179, and
+      // creates the 1945 Lenten address.
+      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2, homily: 1083 + 17 - 5, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3531,9 +3533,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // John XXIII 200, Paul VI 1020, John Paul I 8, John Paul II 2080, Benedict XVI 673, Francis 1341. Its final review
     // (2026-12-26) releases 80 address heads from the OCR guard: Pius XII 2, John XXIII 1, Francis 77; Benedict XV's
     // count stands (the Optio of 1920 held, the consistory's allocution created). PR #80's review: the fused entries held
-    // (John Paul II 5, John XXIII 1, Paul VI 1), the 1945 Lenten address created (Pius XII 1).
+    // (John Paul II 5, John XXIII 1, Paul VI 2 with 1976:179), the 1945 Lenten address created (Pius XII 1).
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 271, 'rp:benedictus-xvi': 841, 'rp:franciscus-i': 1735 + 77, 'rp:ioannes-paulus-i': 8, 'rp:ioannes-paulus-ii': 2228 - 5, 'rp:ioannes-xxiii': 594 + 1 - 1, 'rp:paulus-vi': 1575 - 1, 'rp:pius-x': 164, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1,
+      'rp:benedictus-xv': 271, 'rp:benedictus-xvi': 841, 'rp:franciscus-i': 1735 + 77, 'rp:ioannes-paulus-i': 8, 'rp:ioannes-paulus-ii': 2228 - 5, 'rp:ioannes-xxiii': 594 + 1 - 1, 'rp:paulus-vi': 1575 - 2, 'rp:pius-x': 164, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1,
     });
     expect(born.every((d) => d.issuerId in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.issuerId]!)).toBe(true);
     // The *Epistulae* were created only where the letters shelf is harvested (Pius X, Pius XI,
@@ -3607,8 +3609,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // addressee or occasion among them (136 letters, 81 messages, 7 apostolic letters, 1 bull).
     // The homilies and addresses spec adds 5740, its provisional records (the owner's ruling 1, spec §5.6); its
     // final review's fix wave 79 (80 address heads released from the OCR guard, the Optio of 1920 held); PR #80's
-    // review -6 (7 fused entries held, the 1945 Lenten address created).
-    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 6);
+    // review -7 (7 fused entries held and the interleaved 1976:179, the 1945 Lenten address created).
+    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7);
   });
 
   it('creates the examples the sample report names (acta volumes spec §5)', () => {
@@ -3757,8 +3759,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // +2 since the two *Octogesimum mox* of John XXIII are ruled distinct acts (ACTA_DISTINCT, PR #79).
     // The homilies and addresses spec (owner, 2026-12-26) adds the era's homilies, sermons and allocutions: +1161.
     // +1 since the OCR guard reads an address head's parenthesis to its close (the final review, 2026-12-26).
-    // -2 the fused entries held (AAS 54 (1962) 778, AAS 68 (1976) 216; CodeRabbit, PR #80).
-    expect(era).toHaveLength(952 + 1161 + 1 - 2);
+    // -3 the fused entries held (AAS 54 (1962) 778, AAS 68 (1976) 216; and 179 by ACTA_HOLDS; CodeRabbit, PR #80).
+    expect(era).toHaveLength(952 + 1161 + 1 - 3);
     expect(era.find((d) => d.id === 'mag:paulus-vi/quo-gravius-1975')).toBeUndefined();
     // Every AAS-born record of the era cites the whole-volume PDF of its volume, whose
     // number the year implies, and belongs to Pius XII (his last acts, AAS 51-52), John XXIII or Paul VI.
@@ -3796,10 +3798,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The shelves of Paul VI stop at 1972: the constitutions and letters of 1973-1977 are created from the Acta
     // (249; 334 since the ungated creator of #72 adds his *Epistulae* and decretals; 686 since the homilies and
     // addresses spec adds his 352 homilies and allocutions of those years). Of 1967-1970 nothing is created but his
-    // *Epistulae* (46), which no shelf of his carries, and since that spec his homilies and allocutions (283). One of the
-    // 352 is held since PR #80's review, the parser having fused it (AAS 68 (1976) 216, fused-entry).
+    // *Epistulae* (46), which no shelf of his carries, and since that spec his homilies and allocutions (283). Two of the
+    // 352 are held since PR #80's review, the parser having fused them (AAS 68 (1976) 216, fused-entry; 179, ACTA_HOLDS).
     const isAddress = (d: DocumentRecord) => ADDRESS_CATEGORIES.has(d.sourceGenreLabel ?? '');
-    expect(era.filter((d) => d.issuerId === 'rp:paulus-vi' && d.acta!.year >= 1973)).toHaveLength(334 + 352 - 1);
+    expect(era.filter((d) => d.issuerId === 'rp:paulus-vi' && d.acta!.year >= 1973)).toHaveLength(334 + 352 - 2);
     expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970 && d.genre !== 'letter' && !isAddress(d))).toEqual([]);
     expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970)).toHaveLength(46 + 283);
     // Three constitutions *Qui divino* of 1977 (Ujjain, Chiquinquirá, Trnava): every id takes the full-date form
