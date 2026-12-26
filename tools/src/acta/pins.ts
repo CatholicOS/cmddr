@@ -88,7 +88,8 @@ export const pinSuccessor = (pins: Map<string, ActaPin[]>) =>
  * The id carry-over (#71): where the Acta join matched a shelf record to an entry whose
  * reference carries a minted pin, the record takes the pinned id and incipit and files the
  * Acta shelf in `alsoShelvedAs`. Title, genre, characteristics, url, shelf and languages
- * stay the shelf's own. Rewrites the records and `m.documentId` in place.
+ * stay the shelf's own; a shelf incipit of another slug than the pin's is kept as
+ * `source.shelfIncipit`. Rewrites the records and `m.documentId` in place.
  */
 export function applyPins(matches: ActaMatch[], docs: DocumentRecord[], pins: Map<string, ActaPin[]>): PinJoin[] {
   const byId = new Map(docs.map((d) => [d.id, d]));
@@ -125,7 +126,12 @@ export function applyPins(matches: ActaMatch[], docs: DocumentRecord[], pins: Ma
     d.id = pin.id;
     d.idStatus = 'minted';
     if (pin.incipit !== undefined) d.incipit = pin.incipit;
-    d.source = { ...src, alsoShelvedAs: [...new Set([...(src.alsoShelvedAs ?? []), filed])].sort() };
+    // The shelf's own incipit, where the pin's replaces one of another slug, stays on the record
+    // as evidence (`source.shelfIncipit`, ruling 6 of 2026-12-26): what vatican.va calls the act.
+    d.source = {
+      ...src, alsoShelvedAs: [...new Set([...(src.alsoShelvedAs ?? []), filed])].sort(),
+      ...(shelfIncipit !== undefined ? { shelfIncipit } : {}),
+    };
     m.documentId = pin.id;
     if (join.shelfId !== pin.id) joins.push(join);
   }

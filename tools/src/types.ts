@@ -69,6 +69,8 @@ export interface DocumentRecord {
    */
   source?: {
     url: string | null; shelf: string | null; alsoShelvedAs?: string[];
+    /** The shelf's own incipit, where the record took a pinned *Acta*-born id and incipit of another slug (pins.ts `applyPins`). */
+    shelfIncipit?: string;
     languages?: string[]; retrieved: string;
   };
 }

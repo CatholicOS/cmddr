@@ -243,6 +243,12 @@ describe('document.schema.json', () => {
     })).toBe(true);
   });
 
+  it("accepts the shelf's own incipit beside a pinned Acta shelf (source.shelfIncipit), as a string only", () => {
+    const src = { url: 'https://www.vatican.va/x.html', shelf: 'letters', alsoShelvedAs: ['aas/1950'], retrieved: '2026-09-07' };
+    expect(validate({ ...baseDoc, source: { ...src, shelfIncipit: 'Inter cetera Nobis' } })).toBe(true);
+    expect(validate({ ...baseDoc, source: { ...src, shelfIncipit: ['Inter cetera Nobis'] } })).toBe(false);
+  });
+
   it('requires url, shelf and retrieved on source, nullable url and shelf included', () => {
     const src = { url: null, shelf: null, retrieved: '2026-09-07' };
     expect(validate({ ...baseDoc, source: src })).toBe(true);

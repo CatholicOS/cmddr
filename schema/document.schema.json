@@ -48,6 +48,8 @@
           "description": "The vatican.va shelf the record was read from ('apost_letters', 'messages/peace'), null for a flat-era page, or 'aas/{volume-year}' for a document created from the annual AAS index because the shelves lack the act (AAS-only documents spec); the acta reference is then the source as well as the citation." },
         "alsoShelvedAs": { "type": "array", "items": { "type": "string" },
           "description": "Other vatican.va shelves the same document is filed under; the shelves are not disjoint." },
+        "shelfIncipit": { "type": "string",
+          "description": "The incipit vatican.va gives the act, kept where the record took a pinned Acta-born id and incipit whose slug differs from it (tools/src/acta/pins.ts, applyPins); absent otherwise." },
         "languages": { "type": "array", "items": { "type": "string" },
           "description": "The languages the vatican.va page offers; omitted for a document created from the AAS index, which evidences none." },
         "retrieved": { "type": "string", "format": "date",
