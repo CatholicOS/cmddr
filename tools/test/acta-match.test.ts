@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { matchActa, citedAt, incipitAgrees, incipitSlug, shiftDate, toponymStems, titleHasToponym, titleHasToponymInner, titleIsToponym } from '../src/acta/match.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { DocumentRecord } from '../src/types.js';
+import { ACTA_CATEGORIES, categoryForHeading } from '../src/acta/categories.js';
 
 const entry = (over: Partial<ActaEntry>): ActaEntry => ({
   series: 'AAS', volume: 115, year: 2023, page: 1, pope: 'Franciscus',
@@ -393,6 +394,20 @@ describe('matchActa: the create-only categories (homilies, sermons and allocutio
     expect(r.skipped).toHaveLength(1);
     expect(r.matches).toEqual([]);
     expect(r.unmatched).toEqual([]);
+  });
+
+  it('attempts the two sibling headings as create-only (owner 2026-12-26, ruling D), and skips them under noCreateOnly', () => {
+    const rite = entry({ pope: 'Paulus VI', volume: 58, year: 1966, page: 5, category: 'IN SOLLEMNI RITU CONCLUDENDI CONCILII OECUMENICI VATICANI II', date: '1965-12-08', incipit: null, description: 'Summi Pontificis Allocutio', raw: 'x 5' });
+    const canonization = entry({ pope: 'Pius XII', volume: 41, year: 1949, page: 212, category: 'SOLLEMNES CANONIZATIONES', date: '1949-05-15', incipit: null, description: 'B. Ioannae de Lestonnac, Viduae, Proclamatio 211 Homilia', raw: 'x 212' });
+    const shelfOf = (id: string, issuerId: string, genre: string, date: string) => doc({ id, idStatus: 'provisional', genre, characteristics: undefined, issuerId, date });
+    const docs = [shelfOf('mag:paulus-vi/discourse-address-1965-12-08', 'rp:paulus-vi', 'discourse-address', '1965-12-08'), shelfOf('mag:pius-xii/homily-1949-05-15', 'rp:pius-xii', 'homily', '1949-05-15')];
+    for (const h of ['Concilium Vaticanum II (ritus)', 'Sollemnes canonizationes']) expect(ACTA_CATEGORIES.find((c) => c.id === h)!.createOnly, h).toBe(true);
+    expect(categoryForHeading('SOLLEMNES CANONIZATIONES')!.classes).toEqual([{ genre: 'homily' }]);
+    const r = matchActa([rite, canonization], docs);
+    expect(r.matches).toEqual([]);
+    expect(r.skipped).toEqual([]);
+    expect(r.unmatched.map((u) => [u.entry.page, u.sameDate.map((c) => c.id)])).toEqual([[5, [docs[0]!.id]], [212, [docs[1]!.id]]]);
+    expect(matchActa([rite, canonization], docs, { noCreateOnly: true }).skipped).toHaveLength(2);
   });
 
   it('still skips a category the registry neither harvests nor creates', () => {

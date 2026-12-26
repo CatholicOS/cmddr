@@ -146,12 +146,30 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
     shelves: ['speeches'],
     note: `created from the Acta, provisional by default (owner 2026-12-26, ruling 1): the speeches shelf is not harvested beyond Leo XIII, and the join matches only by curated row; measured in ${ADDRESSES_REPORT}`,
   },
+  // The two sibling headings the owner ruled in (spec §5.7, ruling D): created as the address
+  // categories are. *Itinera Apostolica* is a follow-up, each of its entries to be ruled first.
+  'Concilium Vaticanum II (ritus)': {
+    shelves: ['speeches'],
+    note: `the addresses of the Council's opening and closing rites, created as discourse-address (owner 2026-12-26, ruling D), provisional by default; measured in ${ADDRESSES_REPORT}`,
+  },
+  'Sollemnes canonizationes': {
+    shelves: ['homilies'],
+    note: `the canonisation homilies, created as homily at the page the index cites (owner 2026-12-26, ruling D), provisional by default; measured in ${ADDRESSES_REPORT}`,
+  },
 };
 
-/** The categories of the address rule (homilies and addresses spec §5.1): their heads are mostly occasions and addressees, not incipits. */
-export const ADDRESS_CATEGORIES: ReadonlySet<string> = new Set(['Homiliae', 'Sermones', 'Allocutiones']);
+/**
+ * The categories of the address rule (homilies and addresses spec §5.1): their heads are mostly
+ * occasions and addressees, not incipits. With the two sibling headings of the owner's ruling D
+ * (spec §5.7).
+ */
+export const ADDRESS_CATEGORIES: ReadonlySet<string> = new Set(['Homiliae', 'Sermones', 'Allocutiones', 'Concilium Vaticanum II (ritus)', 'Sollemnes canonizationes']);
 
-/** Whether the address rule governs the entry: an AAS entry of ADDRESS_CATEGORIES, or one ACTA_CREATE_AS names. */
+/**
+ * Whether the address rule governs the entry: an AAS entry of ADDRESS_CATEGORIES, or one ACTA_CREATE_AS names.
+ * It also decides the owner's rule A (spec §5.7): such an entry is held as a possible identity only
+ * against a record of its own genre, and two such entries of one date on different pages are distinct acts.
+ */
 const addressRuled = (entry: ActaEntry): boolean =>
   entry.series !== 'ASS'
   && (ADDRESS_CATEGORIES.has(categoryForHeading(entry.category)?.id ?? '') || ACTA_CREATE_AS[curationKey(entry)] !== undefined);
@@ -902,8 +920,11 @@ export function createFromActa(
     // the shelf's *Inter munera academiarum* of the day, which vatican.va files on
     // apost_letters without the motu-proprio characteristic): an entry that prints neither
     // incipit nor toponym, beside a same-date record of the genre, cannot be told from it.
-    const possibleIdentity = sameDate.filter((d) => d.incipit === undefined
-      || (incipit === null && entry.toponym === null && ofGenre(d, cls)));
+    // An entry of the address rule only against a record of its own genre (the owner's rule A,
+    // 2026-12-26, spec §5.7: "a homily against a homily, an address against an address. A letter,
+    // bull or message of the same date no longer holds it").
+    const possibleIdentity = sameDate.filter((d) => (d.incipit === undefined
+      || (incipit === null && entry.toponym === null && ofGenre(d, cls))) && (!ruled || ofGenre(d, cls)));
     if (possibleIdentity.length) {
       hold(entry, 'possible-identity', incipit === null && entry.toponym === null && possibleIdentity.some((d) => d.incipit !== undefined)
         ? `the entry prints no incipit and a same-date record of the genre stands (${possibleIdentity.map((d) => d.id).join(', ')}); only the documents' own text can say whether it is this act (#31)`
@@ -1130,6 +1151,15 @@ export function createFromActa(
     }
     return m;
   };
+  // The owner's rule A (2026-12-26, spec §5.7): "Two entries of the address categories that begin on
+  // different pages are distinct acts. The in-run guard does not hold one against the other. An
+  // address entry is held as possible identity only against a record of its own genre". Read either
+  // way round, so a letter, bull or message of the date neither holds an address entry nor is flagged
+  // or held against one. (A page both cite is the page-shared check's, above.)
+  const addressPair = (c: ActaCreated, o: ActaCreated) => {
+    const a = addressRuled(c.entry), b = addressRuled(o.entry);
+    return (a && b) || ((a || b) && c.record.genre !== o.record.genre);
+  };
   const slugKey = (c: ActaCreated) => (c.record.idStatus === 'minted' && c.record.incipit !== undefined ? `${c.record.issuerId}|${incipitSlug(c.record.incipit)}` : null);
   const dateKey = (c: ActaCreated) => `${c.record.issuerId}|${c.record.date}`;
   const bySlug = groupBy(slugKey);
@@ -1143,7 +1173,8 @@ export function createFromActa(
     {
       reason: 'possible-identity',
       others: (c) => (byDate.get(dateKey(c)) ?? [])
-        .filter((o) => pinKey(o.entry) !== pinKey(c.entry) && (c.record.incipit === undefined || o.record.incipit === undefined)),
+        .filter((o) => pinKey(o.entry) !== pinKey(c.entry) && (c.record.incipit === undefined || o.record.incipit === undefined)
+          && !addressPair(c, o)),
       note: (others) => `${IN_RUN_DATE_NOTE} (${others.map(ref).join('; ')}); only the documents' own text can say whether they are one act (#31)`,
     },
   ];

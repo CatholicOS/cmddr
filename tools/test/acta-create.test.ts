@@ -12,6 +12,7 @@ import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
 import { resolveIncipitCollisions } from '../src/harvest/collisions.js';
+import { assignProvisionalOrdinals } from '../src/harvest/ordinals.js';
 import { assertPinnedIdsKept, indexPins, isActaBornIn, loadActaPins, pinKey, type ActaPin } from '../src/acta/pins.js';
 import { mintId } from '../src/ids.js';
 import { slugify } from '../src/slug.js';
@@ -1157,8 +1158,8 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
   const create = (entries: ActaEntry[], docs: DocumentRecord[] = [], options = {}) =>
     createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, new Map(), options);
 
-  it('creates the three categories, and no other new one', () => {
-    expect([...ADDRESS_CATEGORIES].sort()).toEqual(['Allocutiones', 'Homiliae', 'Sermones']);
+  it('creates the three categories and the two sibling headings (owner 2026-12-26, ruling D), and no other new one', () => {
+    expect([...ADDRESS_CATEGORIES].sort()).toEqual(['Allocutiones', 'Concilium Vaticanum II (ritus)', 'Homiliae', 'Sermones', 'Sollemnes canonizationes']);
     expect(CREATED_CATEGORIES['Homiliae']!.shelves).toEqual(['homilies']);
     expect(CREATED_CATEGORIES['Sermones']!.shelves).toEqual(['speeches']);
     expect(CREATED_CATEGORIES['Allocutiones']!.shelves).toEqual(['speeches']);
@@ -1232,13 +1233,14 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
     expect(categoryForHeading('HORTATIONES')!.classes).toEqual([{ genre: 'apostolic-exhortation' }]);
   });
 
-  it('holds the three categories as not-created-category with withoutAddresses', () => {
+  it('holds the address categories as not-created-category with withoutAddresses', () => {
     const entries = [
       pius({}),
       pius({ category: 'HOMILIA', page: 80, date: '1948-02-01' }),
       pius({ category: 'SERMO', page: 81, date: '1948-02-02' }),
       pius({ category: 'HORTATIONES', page: 315, date: '1948-03-10', incipit: null, description: 'Ad parochos Urbis et concionatores sacri temporis quadragesimalis', raw: 'x 315' }),
       pius({ category: 'EPISTULAE', page: 82, date: '1948-02-03', incipit: 'Cum proxime', description: 'Ad Episcopum' }),
+      pius({ category: 'SOLLEMNES CANONIZATIONES', page: 212, date: '1949-05-15', volume: 41, year: 1949, incipit: null, description: 'B. Ioannae de Lestonnac', raw: 'x 212' }),
     ];
     const r = create(entries, [], { withoutAddresses: true });
     expect(r.created.map((c) => c.entry.page)).toEqual([82]);
@@ -1247,6 +1249,91 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
       ['not-created-category', `${ADDRESSES_OFF_NOTE}: Homiliae was not created from the Acta`],
       ['not-created-category', `${ADDRESSES_OFF_NOTE}: Sermones was not created from the Acta`],
       ['not-created-category', `${ADDRESSES_OFF_NOTE}: Hortationes was not created from the Acta`],
+      ['not-created-category', `${ADDRESSES_OFF_NOTE}: Sollemnes canonizationes was not created from the Acta`],
+    ]);
+  });
+});
+
+describe('createFromActa: the owner\'s rulings A and D on the address measurement (homilies and addresses spec §5.7)', () => {
+  const pius = (over: Partial<ActaEntry>) => entry({
+    pope: 'Pius XII', volume: 40, year: 1948, category: 'ALLOCUTIONES', date: '1948-01-08', page: 25,
+    incipit: null, description: 'Ad sodales Consociationis', raw: '1948 Ian. 8 Ad sodales Consociationis 25', ...over,
+  });
+  const piusDoc = (over: Partial<DocumentRecord> & { id: string }) => doc({ issuerId: 'rp:pius-xii', date: '1948-01-08', characteristics: undefined, ...over });
+  const create = (entries: ActaEntry[], docs: DocumentRecord[] = [], pins: Map<string, ActaPin[]> = new Map()) =>
+    createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, pins);
+
+  // Rule A: two entries of the address categories that begin on different pages are distinct acts.
+  it('creates two Allocutiones entries of one pope and one date on two pages, ordinals by page', () => {
+    const r = create([pius({ page: 28, description: 'Ad Legatum', raw: '1948 Ian. 8 Ad Legatum 28' }), pius({})]);
+    expect(r.held).toEqual([]);
+    const records = r.created.map((c) => c.record);
+    assignProvisionalOrdinals(records);
+    expect(records.map((d) => [d.acta!.page, d.id]).sort()).toEqual([
+      [25, 'mag:pius-xii/discourse-address-1948-01-08-1'],
+      [28, 'mag:pius-xii/discourse-address-1948-01-08-2'],
+    ]);
+  });
+
+  it('creates an Allocutiones entry beside a pinned Acta-born letter of the date, and flags neither', () => {
+    const letter = pius({ category: 'EPISTULAE', page: 300, incipit: 'Cum proxime', description: 'Ad Episcopum', raw: '1948 Ian. 8 Cum proxime. Ad Episcopum 300' });
+    const pins = indexPins([{ id: 'mag:pius-xii/cum-proxime-1948', idStatus: 'minted', incipit: 'Cum proxime', acta: { series: 'AAS', volume: 40, year: 1948, page: 300 } }]);
+    const r = create([pius({}), letter], [], pins);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.id).sort()).toEqual(['mag:pius-xii/cum-proxime-1948', 'mag:pius-xii/discourse-address-1948-01-08']);
+    expect(r.flagged).toEqual([]);
+  });
+
+  it('holds a Homiliae entry beside a same-date shelf homily with no incipit as possible-identity', () => {
+    const homily = piusDoc({ id: 'mag:pius-xii/homily-1948-01-08', idStatus: 'provisional', genre: 'homily' });
+    const r = create([pius({ category: 'HOMILIAE' })], [homily]);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => [h.reason, h.candidates.map((c) => c.id)])).toEqual([['possible-identity', ['mag:pius-xii/homily-1948-01-08']]]);
+  });
+
+  it('creates an Allocutiones entry beside a same-date shelf message, or a homily, with no incipit', () => {
+    const message = piusDoc({ id: 'mag:pius-xii/message-1948-01-08', idStatus: 'provisional', genre: 'message' });
+    const homily = piusDoc({ id: 'mag:pius-xii/homily-1948-01-08', idStatus: 'provisional', genre: 'homily' });
+    const r = create([pius({})], [message, homily]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xii/discourse-address-1948-01-08']);
+  });
+
+  it('leaves every other entry under today\'s guards: a letter beside a same-date shelf message with no incipit is held', () => {
+    const message = piusDoc({ id: 'mag:pius-xii/message-1948-01-08', idStatus: 'provisional', genre: 'message' });
+    const letter = pius({ category: 'EPISTULAE', page: 300, incipit: 'Cum proxime', description: 'Ad Episcopum', raw: 'x 300' });
+    expect(create([letter], [message]).held.map((h) => h.reason)).toEqual(['possible-identity']);
+    // Rule A reads the pair, either way round: a new incipit-less letter of the date is not held against an address entry,
+    // which held nothing before the spec, as the address is not held against it.
+    const bare = pius({ category: 'EPISTULAE', page: 301, incipit: null, description: 'Ad Episcopum', raw: 'x 301' });
+    const r = create([pius({}), bare]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.genre).sort()).toEqual(['discourse-address', 'letter']);
+  });
+
+  // Rule D: the sibling headings come in as create-only categories.
+  it('creates a Concilium Vaticanum II (ritus) entry as discourse-address', () => {
+    const rite = entry({
+      pope: 'Paulus VI', volume: 58, year: 1966, page: 5, category: 'IN SOLLEMNI RITU CONCLUDENDI CONCILII OECUMENICI VATICANI II', date: '1965-12-08',
+      incipit: null, description: 'Summi Pontificis Allocutio post lectum Evangelium in Missa', raw: '1965 Dec. 8 Summi Pontificis Allocutio post lectum Evangelium in Missa . 5',
+    });
+    const r = create([rite]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => [c.record.id, c.record.genre, c.record.idStatus, c.record.sourceGenreLabel, c.record.acta?.page])).toEqual([
+      ['mag:paulus-vi/discourse-address-1965-12-08', 'discourse-address', 'provisional', 'Concilium Vaticanum II (ritus)', 5],
+    ]);
+  });
+
+  it('creates a Sollemnes canonizationes entry as a homily at the homily\'s page, the page the parser reads', () => {
+    const { parsed } = loadActaIndexes(ACTA_SOURCES.filter((s) => s.kind !== 'ass' && s.volume === 41));
+    const e = [...parsed.values()].flatMap((p) => p.entries).find((x) => x.date === '1949-05-15' && categoryForHeading(x.category)?.id === 'Sollemnes canonizationes')!;
+    // `Maii 15 B. Ioannae de Lestonnac, Viduae, Proclamatio 211 Homilia 212`: the parser reads the last page, the homily's.
+    expect(e.raw.replace(/\s+/g, ' ')).toContain('Proclamatio 211 Homilia 212');
+    expect([e.page, e.alsoPages]).toEqual([212, undefined]);
+    const r = create([e]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => [c.record.id, c.record.genre, c.record.sourceGenreLabel, c.record.acta?.page])).toEqual([
+      ['mag:pius-xii/homily-1949-05-15', 'homily', 'Sollemnes canonizationes', 212],
     ]);
   });
 });

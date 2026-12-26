@@ -304,14 +304,17 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // Homilia 212`, AAS 41 (1949)): `IN SOLLEMNI CANONIZATIONE` (1938, Andrew Bobola, John
   // Leonardi and Salvator of Horta), `SOLLEMNIA CANONIZATIONUM` (1940), `SOLLEMNES
   // CANONIZATIONIS` (1947), `SOLLEMNES CANONIZATIONES` (1949-1951), `IN SOLLEMNIBUS
-  // CANONIZATIONIBUS` (1954, Pius X). No row; counted.
+  // CANONIZATIONIBUS` (1954, Pius X).
   // AAS 51 (1959) 942 heads John XXIII's first canonisation (Charles of Sezze and Joaquina
   // de Vedruna, 12 April 1959) `IV - SOLLEMNIA CANONIZATIONIS`; AAS 59 (1967) 1141 Paul VI's
   // of Benilde Romançon `SOLLEMNIS CANONIZATIO`.
   { id: 'Sollemnes canonizationes',
     headings: ['IN SOLLEMNI CANONIZATIONE', 'SOLLEMNIA CANONIZATIONUM', 'SOLLEMNES CANONIZATIONIS', 'SOLLEMNES CANONIZATIONES', 'IN SOLLEMNIBUS CANONIZATIONIBUS',
       'SOLLEMNIA CANONIZATIONIS', 'SOLLEMNIS CANONIZATIO'],
-    classes: [], harvested: 'no' },
+    // Created as the homily, at the homily's page (owner 2026-12-26, ruling D, spec §5.7): the parser
+    // reads an entry's last page number, the `Homilia`'s where the line prints both (`Proclamatio 211
+    // Homilia 212` -> 212). A line that prints `Proclamatio` alone, or one page for the rite, gives that page.
+    classes: [{ genre: 'homily' }], harvested: 'no', createOnly: true },
   // The speeches shelf is out of scope. The OCR of AAS 40 (1948) reads `ALIOCUTIONES`. The
   // *Index generalis rerum* of AAS 6 (1914) 729 and AAS 8 (1916) 497 head a single
   // allocution with the singular `ALLOCUTIO` (`ALLOCUTIO, 694.`; `ALLOCUTIO, 465.`).
@@ -495,7 +498,8 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // conciliar document. Addresses of the speeches class, not harvested.
   { id: 'Concilium Vaticanum II (ritus)',
     headings: ['IN SOLLEMNI RITU INEUNDI CONCILII OECU MENICI VATICANI SECUNDI', 'IN SOLLEMNI RITU INEUNDI CONCILII OECUMENICI VATICANI SECUNDI', 'IN SOLLEMNI RITU CONCLUDENDI CONCILII OECUMENICI VATICANI II'],
-    classes: [{ genre: 'discourse-address' }], harvested: 'no' },
+    // Created as addresses (owner 2026-12-26, ruling D, spec §5.7).
+    classes: [{ genre: 'discourse-address' }], harvested: 'no', createOnly: true },
   // AAS 60 (1968) 836: `I - SOLLEMNIS PROFESSIO FIDEI`, the Credo of the People of God
   // pronounced on 30 June 1968 (`A Paulo VI Pont. Max. pronuntiata ante Basilicam Petrianam
   // die XXX mensis Iunii anno MCMLXVIII … 433`), which vatican.va files on the motu_proprio
