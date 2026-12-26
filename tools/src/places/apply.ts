@@ -16,6 +16,8 @@
  * - One place per act. Its entries naming one place (or one place and a place it lies within, spec §7a:
  *   Fatima against Ourém is no conflict) give it; entries naming two different places, or a place beside a
  *   reading that does not resolve, give none and the record is listed in `conflicting` (plan, Review Focus 4).
+ *   Where two entries agree on the place, the one whose line prints it speaks for the act, not one that
+ *   carries it from a lead line (an uncarried reading first; then index order).
  * - A reading that is unresolved, ambiguous (a form two places share) or names two places gives no place,
  *   and is listed (spec §5.2: "If that is unclear, it is held").
  * - `place.source` is `aas-index`; `carried: true` marks a place carried from a group lead (§7a); `near:
@@ -68,8 +70,8 @@ function entriesByRef(entries: readonly ActaEntry[]): { own: Map<string, ActaEnt
   return { own, further };
 }
 
-/** The place a record's resolved readings give, or why none: `conflicting` where they disagree. */
-function decide(g: Map<string, GazetteerEntry>, resolved: readonly Resolved[]):
+/** The place a record's resolved readings give, or why none: `conflicting` where they disagree. Exported for its test. */
+export function decide(g: Map<string, GazetteerEntry>, resolved: readonly Resolved[]):
   | { kind: 'place'; place: Extract<Resolved, { kind: 'place' }> }
   | { kind: 'none' }
   | { kind: 'withheld'; resolved: Exclude<Resolved, { kind: 'place' }> }
@@ -85,7 +87,9 @@ function decide(g: Map<string, GazetteerEntry>, resolved: readonly Resolved[]):
   const ids = [...new Set(places.map((p) => p.id))];
   const inner = ids.find((a) => ids.every((b) => a === b || liesWithin(g, a, b)));
   if (inner === undefined) return { kind: 'conflicting' };
-  return { kind: 'place', place: places.find((p) => p.id === inner)! };
+  // Of the readings naming it, the one its own line prints, not one carried from a lead line; then index order.
+  const at = places.filter((p) => p.id === inner);
+  return { kind: 'place', place: at.find((p) => !p.carried) ?? at[0]! };
 }
 
 /** Write `place` on the homilies and addresses whose index entries print one; see the module comment. */

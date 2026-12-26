@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { applyPlaces } from '../src/places/apply.js';
+import { applyPlaces, decide } from '../src/places/apply.js';
 import { Gazetteer, loadGazetteer, type GazetteerEntry } from '../src/places/gazetteer.js';
 import { ACTA_REPRINTS, ACTA_SHARED_PAGES } from '../src/acta/curation.js';
 import { actaTitle } from '../src/acta/create.js';
@@ -136,6 +136,18 @@ describe('applyPlaces: the withheld paths', () => {
     ], g);
     expect(d.place).toEqual({ id: 'fatima', printed: 'Fatima', source: 'aas-index' });
     expect(r.conflicting).toEqual([]);
+  });
+
+  it('prefers, of two entries agreeing on the place, the uncarried reading, then index order (decide)', () => {
+    const carried = { kind: 'place', id: 'puebla', printed: 'Puebla', carried: true } as const;
+    const own = { kind: 'place', id: 'puebla', printed: 'Pueblae', venue: 'in seminario' } as const;
+    const also = { kind: 'place', id: 'puebla', printed: 'Puebla urbe' } as const;
+    expect(decide(g, [carried, own])).toEqual({ kind: 'place', place: own });
+    expect(decide(g, [carried, own, also])).toEqual({ kind: 'place', place: own });
+    expect(decide(g, [also, own])).toEqual({ kind: 'place', place: also });
+    // Every reading carried: the first in index order.
+    const carried2 = { ...carried, printed: 'Pueblae' };
+    expect(decide(g, [carried, carried2])).toEqual({ kind: 'place', place: carried });
   });
 
   it('takes, of two entries on the record\'s page, the one of its date', () => {
