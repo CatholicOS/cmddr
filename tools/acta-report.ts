@@ -625,6 +625,7 @@ const HOLD_LABELS: Record<HoldReason, string> = {
   'same-incipit-elsewhere': 'Guard: same incipit elsewhere',
   'id-collision': 'Id collision',
   'ocr-damaged': 'OCR-damaged incipit or toponym',
+  'fused-entry': 'An address read across two index entries (a second date or a page inside its text): awaits a curated split',
   'page-shared': 'Page cited by another act (invariant 25)',
   'reprint': 'Printed more than once, or cited at more than one page: the citation of record is the other printing or awaits an ACTA_REPRINTS row',
   'series-not-created': 'A conciliar constitution the Acta Sanctae Sedis print: joined to the council\'s record, never created from the gazette',

@@ -236,6 +236,8 @@ export type HoldReason =
   | 'reprint'
   /** The OCR has damaged the incipit or toponym (a stray character, a digit, an unbalanced bracket): the line is not the line as printed. */
   | 'ocr-damaged'
+  /** An address the parser read across two index entries (fusedEntry): a second date or a page inside the text. */
+  | 'fused-entry'
   /** A conciliar constitution of the ASS (`Constitutiones dogmaticae`): joined to the council's record, never created from a gazette. */
   | 'series-not-created'
   /** An ASS entry whose two-word incipit fails the sanity guard (assIncipitSuspect), or an ASS_INCIPIT_HOLDS row: a reading must settle the text first. */
@@ -403,6 +405,37 @@ export function actaTitle(entry: ActaEntry): string {
     return tail === '' ? `${printed}${sep}` : `${printed}${sep} ${tail}`;
   }
   return tail;
+}
+
+const FUSED_MONTH = '(?:Ian|Febr|Mart|Apr|April|Mai|Maii|Iun|Iul|Aug|Sept|Oct|Nov|Dec)';
+/** A month the index spells out inside a description (`die 25 mensis Ianuarii`, `1 Aprilis`), not a date column. */
+const SPELLED_MONTH = /^(?:Ianuarii|Februarii|Martii|Aprilis|Maii|Iunii|Iulii|Augusti|Septembris|Octobris|Novembris|Decembris|mensis)/u;
+/** The canonisation line's pages (`Proclamatio 209 Homilia 210`, `305 Canonizationis formula 306 Homilia 306`): one act, its parts. */
+const RITE_PART = /^(?:[.\s]*(?:II\.\s*)?(?:Summi Pontificis\s+)?Homilia|[.\s]*Canonizationis formula)/u;
+
+/**
+ * Whether the parser read an address across two index entries (CodeRabbit, PR #80), and the evidence:
+ * a second date column inside the text (`4 Mart. 3 Ad eos`, AAS 80 (1988) 1296), a day number opening a
+ * second head (`feria V in Cena 7 In Basilica`, AAS 68 (1976) 216), or a page number with more text
+ * after it (`Ad quosdam Italiae episcopos 1042 » 2 19 Camerini`, AAS 83 (1991) 1047). The parts of a
+ * canonisation rite the line pages (`Proclamatio 209 Homilia 210`), a year (`anno 1631`) and a month
+ * the text spells out (`die 25 mensis Ianuarii`) are no second entry. Null when none is found.
+ */
+export function fusedEntry(entry: ActaEntry): string | null {
+  const t = [entry.incipit, entry.toponym, entry.description].filter((x): x is string => x !== null && x !== '').join(' ').replace(/\s+/g, ' ').trim();
+  const month = t.match(new RegExp(`(?:^|[\\s»])${FUSED_MONTH}\\.\\s*\\d{1,2}\\b|\\b\\d{1,2}\\s+${FUSED_MONTH}\\.`, 'u'));
+  if (month) return `a second date column, '${month[0].trim()}',`;
+  for (const m of t.matchAll(/(?:^|\s)(\d{1,4})\s+(?=\S)/gu)) {
+    const n = Number(m[1]);
+    const at = m.index! + m[0].length;
+    const before = t.slice(0, m.index!);
+    if (RITE_PART.test(t.slice(at)) || /Proclamatio[.\s,]*$/u.test(before)) continue;
+    if (/\banno$/u.test(before.trimEnd()) || (n >= 1800 && n <= 2030)) continue;
+    if (m[1]!.length >= 3) return `a page number, '${m[1]}', followed by the text`;
+    const word = t.slice(at).match(/^\p{Lu}\p{L}*/u)?.[0];
+    if (word !== undefined && !SPELLED_MONTH.test(word)) return `a day number opening a second head, '${m[1]} ${word}',`;
+  }
+  return null;
 }
 
 /**
@@ -912,6 +945,13 @@ export function createFromActa(
       && (ocrDamaged(t) || (fromVolume && kind === 'incipit' && incipitDamaged(t)) || (kind !== 'incipit' && headDamaged(t))));
     if (damaged !== undefined) {
       hold(entry, 'ocr-damaged', `the extracted ${damaged.kind} '${damaged.text}' carries a character the index does not print; needs a curated reading, never a guess`);
+      continue;
+    }
+    // An address the parser read across two index entries (CodeRabbit, PR #80): the record would
+    // carry the first entry's date and the second's page, one citation lost and two acts mixed.
+    const fused = ruled && entry.pageSource !== 'curated' ? fusedEntry(entry) : null;
+    if (fused !== null) {
+      hold(entry, 'fused-entry', `the entry's text carries ${fused} of another entry (the raw line: '${entry.raw.replace(/\s+/g, ' ').trim()}'); needs a curated split, never a guess`);
       continue;
     }
     // An act the index cites at two pages (`138, 261`): one page is the citation, and only

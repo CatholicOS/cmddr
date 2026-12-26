@@ -1538,7 +1538,7 @@ p();
   for (const c of created) byIssuer.set(c.record.issuerId, (byIssuer.get(c.record.issuerId) ?? 0) + 1);
   const toponymIncipit = entries.filter((e) => e.toponym !== null && e.incipit !== null).length;
   const guard = creation.held.filter((h) => ['class-mismatch', 'possible-identity', 'near-miss', 'same-incipit-elsewhere'].includes(h.reason)).length;
-  const otherRuleNames: Record<string, string> = { 'id-collision': 'the id-collision rule', 'ocr-damaged': 'the OCR rule', 'page-shared': 'the page rule', 'reprint': 'the reprint rule' };
+  const otherRuleNames: Record<string, string> = { 'id-collision': 'the id-collision rule', 'ocr-damaged': 'the OCR rule', 'fused-entry': 'the fused-entry rule', 'page-shared': 'the page rule', 'reprint': 'the reprint rule' };
   const otherRuleCounts = Object.entries(otherRuleNames).map(([k, name]) => [name, creation.held.filter((h) => h.reason === k).length] as const).filter(([, n]) => n > 0);
   const otherRules = otherRuleCounts.reduce((n, [, c]) => n + c, 0);
   // Named per rule so the sentence agrees with the §9 table row by row (CodeRabbit, PR #37).
@@ -1918,6 +1918,7 @@ const HOLD_LABELS: Record<HoldReason, string> = {
   'same-incipit-elsewhere': 'Guard: same incipit elsewhere',
   'id-collision': 'Id collision',
   'ocr-damaged': 'OCR-damaged incipit or toponym',
+  'fused-entry': 'An address read across two index entries (a second date or a page inside its text): awaits a curated split',
   'page-shared': 'Page cited by another act (invariant 25)',
   'reprint': 'Printed more than once, or cited at more than one page: the citation of record is the other printing or awaits an ACTA_REPRINTS row',
   'series-not-created': 'A conciliar constitution the Acta Sanctae Sedis print: joined to the council\'s record, never created from the gazette',

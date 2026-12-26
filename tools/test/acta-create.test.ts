@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import {
   createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
   assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED, LEGACY_GATE_NOTE,
-  candidateKey, heldCandidate, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, addressIncipit, headClosingParentheses,
+  candidateKey, heldCandidate, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, addressIncipit, headClosingParentheses, fusedEntry,
 } from '../src/acta/create.js';
 import { matchActa, incipitSlug, POPE_ISSUERS } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
@@ -1220,6 +1220,23 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
     // Without `printed`, the title keeps the index's head, as a homily's occasion is kept.
     expect(create([lent], [], { addressIncipits: { '1932:65': row } }).created[0]!.record.title).toBe('F piaciuto. Ad Christi fideles universos');
     expect(() => create([{ ...lent, incipit: 'E piaciuto' }], [], { addressIncipits: { '1932:65': { ...row, printed: 'F piaciuto' } } })).toThrow(/stale ACTA_ADDRESS_INCIPITS row 1932:65/);
+  });
+
+  it('holds an address the parser read across two index entries as fused-entry (CodeRabbit, PR #80), and not a canonisation line\'s pages', () => {
+    const at = (description: string, page = 1296) => pius({ volume: 80, year: 1988, page, pope: 'Ioannes Paulus II', date: '1988-02-29', incipit: null, description, raw: `» » 29 ${description} ${page}` });
+    // A second date column, a page with more text after it, a day number opening a second head.
+    expect(fusedEntry(at('Ad quosdam Angliae episcopos 1226 4 Mart. 3 Ad eos qui plenario coetui interfuerunt'))).toMatch(/second date column, '4 Mart\.'/);
+    expect(fusedEntry(at('Ad quosdam Italiae episcopos 1042 » 2 19 Camerini, ad academicas auctoritates'))).toMatch(/page number, '1042'/);
+    expect(fusedEntry(at('In Patriarchali Archibasilica Lateranensi, feria V in Cena 7 In Basilica Vaticana'))).toMatch(/day number opening a second head, '7 In'/);
+    // No second entry: the rite's pages, a year, a month spelled out.
+    expect(fusedEntry(at('Beati Nicolai de Flüe, Confessoris, in Basilica Vaticana peracta. Proclamatio 209 Homilia'))).toBeNull();
+    expect(fusedEntry(at('Beati Martini de Porres, Confessoris 305 Canonizationis formula 306 Homilia'))).toBeNull();
+    expect(fusedEntry(at('ad eos qui interfuerunt Beatificationi Liborii Wagner, in odium fidei anno 1631 interempti'))).toBeNull();
+    expect(fusedEntry(at('in Basilica Vaticana die 25 mensis Ianuarii, 1 Aprilis peracta'))).toBeNull();
+    const r = create([at('Ad quosdam Angliae episcopos 1226 4 Mart. 3 Ad eos qui plenario coetui interfuerunt')]);
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => h.reason)).toEqual(['fused-entry']);
+    expect(r.held[0]!.note).toContain('the raw line: \'» » 29 Ad quosdam Angliae episcopos 1226');
   });
 
   it('holds an Allocutiones entry with a month-only date as unresolvable-date', () => {
