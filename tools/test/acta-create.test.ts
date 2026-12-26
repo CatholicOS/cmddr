@@ -446,6 +446,23 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       expect(three.held.map((h) => h.entry)).toEqual([twin]);
       expect(three.held[0]!.note).toContain(`the pinned record ${fullFirst} is kept`);
       expect(three.held[0]!.note).not.toMatch(/cum-proxime-1930(?![-\w])/);
+      // The flag's candidate is the held twin, not the kept record: it keeps its own year-form id and stays held.
+      const w3 = new Set(three.created.map((c) => candidateKey(c.record)));
+      expect(three.flagged.map((f) => [f.record.id, f.candidates.map((c) => c.id)])).toEqual([[fullFirst, ['mag:pius-xi/cum-proxime-1930']]]);
+      expect(heldCandidate(three.flagged[0]!.candidates[0]!, w3)).toBe(true);
+    });
+
+    it('leaves a pin of another reference by its own id when the kept record of its key is restored (PR #79)', () => {
+      const fullFirst = 'mag:pius-xi/cum-proxime-1930-03-02';
+      const yearPin = 'mag:pius-xi/cum-proxime-1930';
+      // A year-form pin on a reference absent from the run, and the kept record's own full-date pin, share a key.
+      const pins = indexPins([...pinned(first, fullFirst).values(), ...pinned({ ...first, page: 999 }, yearPin).values()].flat());
+      const later = { ...first, page: 300, date: '1930-06-01', raw: '1 Iunii 1930 Cum proxime. Ad Episcopos .... 300' };
+      const r = run([first, later], [], pins);
+      expect(r.created.map((c) => c.record.id)).toEqual([fullFirst]);
+      const h = r.held.find((x) => x.entry === later)!;
+      expect(h.note).toContain(`${yearPin} (pinned on AAS 22 (1930) 999)`);
+      expect(h.note).not.toContain(`${fullFirst} (pinned on AAS 22 (1930) 999)`);
     });
 
     it('holds an incipit-less new entry beside a created act of the date on another reference', () => {

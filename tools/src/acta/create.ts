@@ -664,8 +664,16 @@ export function createFromActa(
   const held: ActaHoldRow[] = [];
   const created: ActaCreated[] = [];
   const flagged: ActaFlag[] = [];
+  // The record each candidate of the run's holds and flags was copied from: a restored id
+  // (below) renames only the candidates of the restored record, not a twin that shares its key.
+  const sourceOf = new Map<ActaCandidate, DocumentRecord>();
+  const candidate = (d: DocumentRecord): ActaCandidate => {
+    const c = candidateOf(d);
+    sourceOf.set(c, d);
+    return c;
+  };
   const hold = (entry: ActaEntry, reason: HoldReason, note: string, candidates: DocumentRecord[] | ActaCandidate[] = []): ActaHoldRow => {
-    const row: ActaHoldRow = { entry, reason, note, candidates: candidates.map((c) => ('issuerId' in c ? candidateOf(c) : c)) };
+    const row: ActaHoldRow = { entry, reason, note, candidates: candidates.map((c) => ('issuerId' in c ? candidate(c) : c)) };
     held.push(row);
     return row;
   };
@@ -860,7 +868,7 @@ export function createFromActa(
         hold(entry, 'same-incipit-elsewhere', note, anyGenre);
         continue;
       }
-      flagged.push({ entry, record, reason: 'same-incipit-elsewhere', note, candidates: anyGenre.map(candidateOf), pinnedOnly: false });
+      flagged.push({ entry, record, reason: 'same-incipit-elsewhere', note, candidates: anyGenre.map(candidate), pinnedOnly: false });
     }
     const notes: string[] = [];
     // Reported, never a hold: an incipit-less shelf record of the genre a day off is the
@@ -897,7 +905,7 @@ export function createFromActa(
   };
   const keptNote = (p: ActaCreated) => `; the pinned record ${p.record.id} is kept (${citeRef(p.entry)}), an existing id being permanent, and flagged`;
   const flagPinned = (p: ActaCreated, reason: ActaFlag['reason'], note: string, against: DocumentRecord[]) => {
-    flagged.push({ entry: p.entry, record: p.record, reason, note, candidates: against.map(candidateOf), pinnedOnly: false });
+    flagged.push({ entry: p.entry, record: p.record, reason, note, candidates: against.map(candidate), pinnedOnly: false });
   };
   // One page opens one act (invariant 25): a created record citing a page another entry
   // cites -- a matched shelf record's, or another created record's -- would fail the
@@ -1070,7 +1078,7 @@ export function createFromActa(
       const others = rule.others(c);
       if (!others.length) continue;
       const note = rule.note(others);
-      const candidates = others.map((o) => candidateOf(o.record));
+      const candidates = others.map((o) => candidate(o.record));
       if (!isPinned.has(c)) {
         if (!inRunHeld.has(c)) hold(c.entry, rule.reason, note, candidates);
         inRunHeld.add(c);
@@ -1097,30 +1105,33 @@ export function createFromActa(
     if (d.idStatus === 'minted' && !d.series) peerKeys.set(collisionKey(d), (peerKeys.get(collisionKey(d)) ?? 0) + 1);
   }
   // Old id to the restored one: a kept record's year-form key is its own (peerKeys), so each old id is one record's.
-  const restored = new Map<string, { date: string; title: string; id: string }>();
+  const restored = new Map<string, string>();
+  const restoredRecords = new Set<DocumentRecord>();
   for (const c of kept) {
     const r = c.record;
     if (r.idStatus !== 'minted' || r.series || r.incipit === undefined || peerKeys.get(collisionKey(r))! > 1) continue;
     const fullId = mintId(r.issuerId, r.incipit, r.date, { fullDate: true });
     if (r.id !== fullId && (pins.get(pinKey(c.entry)) ?? []).some((p) => p.idStatus === 'minted' && p.id === fullId)) {
-      restored.set(r.id, { date: r.date, title: r.title, id: fullId });
+      restored.set(r.id, fullId);
+      restoredRecords.add(r);
       r.id = fullId;
     }
   }
   // The holds and flags above copied the record's id before its restoration (candidates, and
-  // notes such as keptNote): they name it by its restored id. A candidate is matched by id,
-  // date and title, as candidateKey reads it (a held peer of the year form keeps its own); a
-  // note's id as a whole token, so a year-form id is not rewritten inside a full-date one.
+  // notes such as keptNote): they name it by its restored id. A candidate is renewed only if
+  // it was copied from the restored record (sourceOf: a held twin of its id, date and title
+  // keeps its own); a note's id as a whole token, so a year-form id is not rewritten inside a
+  // full-date one, and not where it names a pin of another reference (` (pinned on `: named).
   if (restored.size) {
     const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const token = new RegExp(`(?<![\\w:/-])(${[...restored.keys()].map(escape).join('|')})(?![\\w-])`, 'g');
+    const token = new RegExp(`(?<![\\w:/-])(${[...restored.keys()].map(escape).join('|')})(?![\\w-])(?! \\(pinned on )`, 'g');
     const renew = (c: ActaCandidate): ActaCandidate => {
-      const to = restored.get(c.id);
-      return to !== undefined && to.date === c.date && to.title === c.title ? { ...c, id: to.id } : c;
+      const src = sourceOf.get(c);
+      return src !== undefined && restoredRecords.has(src) ? { ...c, id: src.id } : c;
     };
     for (const row of [...held, ...flagged]) {
       row.candidates = row.candidates.map(renew);
-      row.note = row.note.replace(token, (m) => restored.get(m)!.id);
+      row.note = row.note.replace(token, (m) => restored.get(m)!);
     }
   }
   const keptRecords = new Set(kept.map((c) => c.record));
