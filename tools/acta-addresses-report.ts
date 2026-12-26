@@ -213,7 +213,21 @@ function pendingState(committed: readonly PendingRecord[], run: readonly Pending
   return { renumbered: renumbered.sort((x, y) => cmp(x.from, y.from)), added };
 }
 const asPending = (d: DocumentRecord): PendingRecord => ({ id: d.id, idStatus: d.idStatus, act: actKey(d) });
-const committedPending = committedBorn.map(asPending);
+// A committed record citing the page the index prints, where ACTA_PAGE_CORRECTIONS gives the page the volume
+// opens the act at (the run's entry carries both): its act is the corrected one, and §0 lists it as a reference
+// the next harvest corrects -- its id unchanged but for an ordinal, its pin moved by the re-pin.
+const correctedAct = new Map<string, string>();
+for (const c of now.creation.created) {
+  if (c.entry.pageSource !== 'corrected' || c.entry.printedPage === undefined) continue;
+  correctedAct.set(actKey({ ...c.record, acta: { ...c.record.acta!, page: c.entry.printedPage } }), actKey(c.record));
+}
+const referenceCorrected = committedBorn.filter((d) => correctedAct.has(actKey(d)))
+  .map((d) => ({ id: d.id, from: d.acta!, to: correctedAct.get(actKey(d))! }))
+  .sort((x, y) => cmp(x.id, y.id));
+const committedPending = committedBorn.map((d) => {
+  const r = asPending(d);
+  return { ...r, act: correctedAct.get(r.act) ?? r.act };
+});
 const runPending = now.creation.created.map((c) => asPending(c.record));
 // The check's self-test: each way a botched harvest can look pending fails, on the run's own records.
 {
@@ -322,6 +336,7 @@ p();
 p(`- *Acta*-born records in the committed \`data/documents/\`: ${bornIds.length}. Created by the comparison run: ${beforeIds.length}; by the plain run: ${nowIds.length}.`);
 if (reproducedBy === 'pending') {
   p(`- **Pending the next harvest:** the code has moved on since the data was harvested (the *Acta*'s deferred addresses spec, 2026-12-26). Every committed *Acta*-born record's act (reference, date and genre) is created by the plain run; the plain run adds **${pending!.added.length} records** the next harvest writes, and renumbers ${pending!.renumbered.length} provisional id${pending!.renumbered.length === 1 ? '' : 's'}, a stem having gained a member (the spec's constraints: listed, never silent): ${pending!.renumbered.map((r) => `${code(r.from)} → ${r.to.map(code).join(' or ')}`).join('; ') || 'none'}. The added records, by category: ${[...count(pending!.added, (c) => catId(c.entry))].sort((a, b) => cmp(a[0], b[0])).map(([k, n]) => `${md(k)} ${n}`).join(', ')}.`);
+  p(`- **Reference corrected** (ACTA_PAGE_CORRECTIONS): ${referenceCorrected.length} committed record${referenceCorrected.length === 1 ? ' cites' : 's cite'} the page the index prints where the volume opens the act at another; the next harvest writes the corrected reference and the re-pin moves the pin: ${referenceCorrected.map((r) => `${code(r.id)} ${r.from.series} ${r.from.volume} (${r.from.year}) ${r.from.page} → ${r.to.split('|')[0]!.split(':').pop()}`).join('; ') || 'none'}.`);
 }
 p(reproducedBy === 'pending' ? '- The rest of this report reads the plain run as the next harvest will write it.'
   : reproducedBy === 'comparison'

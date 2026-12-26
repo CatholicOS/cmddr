@@ -77,7 +77,7 @@ describe('loadActaIndexes with the sidecars (spec §10.3)', () => {
   });
   it('applies every curated page correction: the entry carries the volume\'s page, the printed one beside it, and no other entry of the source cites the corrected page', () => {
     const { parsed } = loadActaIndexes();
-    expect(Object.keys(ACTA_PAGE_CORRECTIONS).length).toBe(24);
+    expect(Object.keys(ACTA_PAGE_CORRECTIONS).length).toBe(27);
     for (const [key, row] of Object.entries(ACTA_PAGE_CORRECTIONS)) {
       const [source] = key.split('|');
       expect(actaSource(source!), key).toBeDefined();

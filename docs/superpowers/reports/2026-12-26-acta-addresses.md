@@ -6,16 +6,17 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 
 ## 0. The committed data is reproduced
 
-- *Acta*-born records in the committed `data/documents/`: 10331. Created by the comparison run: 4485; by the plain run: 10621.
-- **Pending the next harvest:** the code has moved on since the data was harvested (the *Acta*'s deferred addresses spec, 2026-12-26). Every committed *Acta*-born record's act (reference, date and genre) is created by the plain run; the plain run adds **290 records** the next harvest writes, and renumbers 7 provisional ids, a stem having gained a member (the spec's constraints: listed, never silent): `mag:franciscus-i/homily-2018-01-20` → `mag:franciscus-i/homily-2018-01-20-2`; `mag:ioannes-paulus-ii/discourse-address-1983-09-09` → `mag:ioannes-paulus-ii/discourse-address-1983-09-09-1`; `mag:ioannes-paulus-ii/discourse-address-1987-10-29` → `mag:ioannes-paulus-ii/discourse-address-1987-10-29-2`; `mag:ioannes-paulus-ii/discourse-address-1988-09-02` → `mag:ioannes-paulus-ii/discourse-address-1988-09-02-1`; `mag:ioannes-paulus-ii/discourse-address-2001-09-21` → `mag:ioannes-paulus-ii/discourse-address-2001-09-21-2`; `mag:paulus-vi/discourse-address-1967-02-06` → `mag:paulus-vi/discourse-address-1967-02-06-2`; `mag:paulus-vi/discourse-address-1976-10-21` → `mag:paulus-vi/discourse-address-1976-10-21-2`. The added records, by category: Allocutiones 112, Homiliae 9, Itinera Apostolica 169.
+- *Acta*-born records in the committed `data/documents/`: 10331. Created by the comparison run: 4485; by the plain run: 10623.
+- **Pending the next harvest:** the code has moved on since the data was harvested (the *Acta*'s deferred addresses spec, 2026-12-26). Every committed *Acta*-born record's act (reference, date and genre) is created by the plain run; the plain run adds **292 records** the next harvest writes, and renumbers 8 provisional ids, a stem having gained a member (the spec's constraints: listed, never silent): `mag:franciscus-i/homily-2018-01-20` → `mag:franciscus-i/homily-2018-01-20-2`; `mag:ioannes-paulus-ii/discourse-address-1983-09-09` → `mag:ioannes-paulus-ii/discourse-address-1983-09-09-1`; `mag:ioannes-paulus-ii/discourse-address-1987-10-29` → `mag:ioannes-paulus-ii/discourse-address-1987-10-29-2`; `mag:ioannes-paulus-ii/discourse-address-1988-05-05` → `mag:ioannes-paulus-ii/discourse-address-1988-05-05-2`; `mag:ioannes-paulus-ii/discourse-address-1988-09-02` → `mag:ioannes-paulus-ii/discourse-address-1988-09-02-1`; `mag:ioannes-paulus-ii/discourse-address-2001-09-21` → `mag:ioannes-paulus-ii/discourse-address-2001-09-21-2`; `mag:paulus-vi/discourse-address-1967-02-06` → `mag:paulus-vi/discourse-address-1967-02-06-2`; `mag:paulus-vi/discourse-address-1976-10-21` → `mag:paulus-vi/discourse-address-1976-10-21-2`. The added records, by category: Allocutiones 114, Homiliae 9, Itinera Apostolica 169.
+- **Reference corrected** (ACTA_PAGE_CORRECTIONS): 2 committed records cite the page the index prints where the volume opens the act at another; the next harvest writes the corrected reference and the re-pin moves the pin: `mag:ioannes-paulus-ii/discourse-address-1988-05-05` AAS 80 (1988) 1532 → 1543; `mag:ioannes-paulus-ii/discourse-address-1988-05-06` AAS 80 (1988) 1543 → 1546.
 - The rest of this report reads the plain run as the next harvest will write it.
 - Shelf records read: 4975. Pins: 10331.
 
 ## 1. Totals
 
-- Created by the plain run: 10621 — 4485 re-created (created by both runs), **6136 new** (34 minted, 6102 provisional). Of the new, 6136 are entries of the six address categories or ACTA_CREATE_AS, 0 other entries.
+- Created by the plain run: 10623 — 4485 re-created (created by both runs), **6138 new** (34 minted, 6104 provisional). Of the new, 6138 are entries of the six address categories or ACTA_CREATE_AS, 0 other entries.
 - Records the comparison run creates and the plain run does not: 0.
-- Held by the plain run: 3201 rows on 3201 entries; of these, 560 rows on 560 entries of the six address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2645 rows.
+- Held by the plain run: 3199 rows on 3199 entries; of these, 558 rows on 558 entries of the six address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2645 rows.
 - Flags on pinned records: 775 by the plain run (48 §4.1, 727 §4.2 of the ungated report's split), 775 by the comparison run; new flags: 0 (§1.4).
 - ACTA_CREATE_AS rows: 4; created by the plain run: 4 (§10).
 
@@ -32,12 +33,12 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 | `rp:ioannes-xxiii` | 191 | 0 | 7 | 0 | 0 | 0 | 4 | 0 | 202 | 202 |
 | `rp:paulus-vi` | 1057 | 2 | 51 | 0 | 0 | 0 | 1 | 0 | 1111 | 1111 |
 | `rp:ioannes-paulus-i` | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | 8 |
-| `rp:ioannes-paulus-ii` | 1797 | 0 | 297 | 0 | 152 | 0 | 0 | 0 | 2246 | 2246 |
+| `rp:ioannes-paulus-ii` | 1799 | 0 | 297 | 0 | 152 | 0 | 0 | 0 | 2248 | 2248 |
 | `rp:benedictus-xvi` | 399 | 0 | 274 | 0 | 12 | 0 | 0 | 0 | 685 | 685 |
 | `rp:franciscus-i` | 977 | 0 | 446 | 0 | 5 | 0 | 0 | 0 | 1428 | 1428 |
-| **Total** | 4830 | 2 | 1086 | 4 | 169 | 27 | 18 | 34 | 6102 | 6136 |
+| **Total** | 4832 | 2 | 1086 | 4 | 169 | 27 | 18 | 34 | 6104 | 6138 |
 
-The per-pope rows total 6136, the new count (the generator throws where they differ).
+The per-pope rows total 6138, the new count (the generator throws where they differ).
 
 ### 1.2 Every entry of the six address categories, by outcome
 
@@ -49,7 +50,7 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | Allocutiones | Benedictus XVI | 411 | 0 | 399 | 0 | 12 |
 | Allocutiones | Franciscus | 997 | 0 | 977 | 0 | 20 |
 | Allocutiones | Ioannes Paulus I | 9 | 0 | 8 | 0 | 1 |
-| Allocutiones | Ioannes Paulus II | 1836 | 0 | 1797 | 0 | 39 |
+| Allocutiones | Ioannes Paulus II | 1836 | 0 | 1799 | 0 | 37 |
 | Allocutiones | Ioannes XXIII | 214 | 0 | 191 | 0 | 23 |
 | Allocutiones | Leo XIII | 18 | 2 | 1 | 0 | 15 |
 | Allocutiones | Paulus VI | 1095 | 0 | 1057 | 0 | 38 |
@@ -57,7 +58,7 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | Allocutiones | Pius X | 29 | 0 | 9 | 0 | 20 |
 | Allocutiones | Pius XI | 2 | 0 | 2 | 0 | 0 |
 | Allocutiones | Pius XII | 391 | 0 | 383 | 0 | 8 |
-| **Allocutiones** | **all** | 5028 | 3 | 4830 | 0 | 195 |
+| **Allocutiones** | **all** | 5028 | 3 | 4832 | 0 | 193 |
 | Concilium Vaticanum II (ritus) | Ioannes XXIII | 1 | 0 | 0 | 0 | 1 |
 | Concilium Vaticanum II (ritus) | Paulus VI | 2 | 0 | 2 | 0 | 0 |
 | **Concilium Vaticanum II (ritus)** | **all** | 3 | 0 | 2 | 0 | 1 |
@@ -104,12 +105,12 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | near-miss | 4 | 4 | 0 |
 | not-created-category | 879 | 883 | 0 |
 | ocr-damaged | 187 | 133 | 54 |
-| page-shared | 55 | 49 | 6 |
+| page-shared | 53 | 49 | 4 |
 | possible-identity | 202 | 202 | 0 |
 | reprint | 8 | 7 | 1 |
 | same-incipit-elsewhere | 166 | 164 | 2 |
 | unresolvable-date | 615 | 481 | 134 |
-| **Total** | 3201 | 2645 | 560 |
+| **Total** | 3199 | 2645 | 558 |
 
 | Flag reason | Plain §4.1 | Plain §4.2 | Comparison §4.1 | Comparison §4.2 |
 |---|---:|---:|---:|---:|
@@ -161,13 +162,13 @@ Ruling 1 gives an AAS entry of the six address categories a provisional id; a mi
 | AAS 38 (1946) 15 | `mag:pius-xii/negli-ultimi-sei-anni-1945` | Sermones | `1945 Dec. 24 Negli ultimi sei anni. - A Ssmo D. N. Pio Pp. XII habitus, in pervigilio Nativitatis D. N. Iesu Christi, adstantibus Emis PP. DD. Cardinalibus et Excmis DD. Episcopis ac Romanae Curiae Praelatis . .. 15` |
 | AAS 45 (1953) 181 | `mag:pius-xii/vous-savez-1953` | Allocutiones | `1953 Mart. 15 Vous savez. - Ad Docentes et Alumnos Collegii Brugensis, vulgo « Collège d'Europe » nuncupati 181` |
 
-### 1.7 What rule A releases (2176)
+### 1.7 What rule A releases (2178)
 
-The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2176, of which 2176 of the six address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 476.
+The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2178, of which 2178 of the six address categories or ACTA_CREATE_AS and **0 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 476.
 
 ## 2. Held, by reason
 
-The plain run's 560 holds of the six address categories and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.
+The plain run's 558 holds of the six address categories and ACTA_CREATE_AS, by reason (§1.3 gives the counts). The *possible-identity* holds are broken down by the candidates' genre and shelf (review focus 1): a same-date record of the pope that prints no incipit, or of the genre, which only the texts can tell from the entry.
 
 ### 2.1 *possible-identity* (0), by candidate genre and shelf
 
@@ -627,7 +628,7 @@ Up to 5 examples per candidate genre, by reference:
 | AAS 113 (2021) 1021 | 2021-09-13 | Allocutiones | `» » » Occursus cum communitate Hebraica (apud forum Rybné ná- mestie, Bratislaviae . . . . . . . . . . . . . . . 1021` | — | the extracted head of the entry 'Occursus cum communitate Hebraica (apud forum Rybné námestie' carries a character the index does not print; needs a curated reading, never a guess |
 | AAS 115 (2023) 765 | 2023-06-10 | Allocutiones | `10 » » Ad participes « Occursus Mundialis de Fraternitate Humana #NotAlone » provecti et praeparati ab Opere fundato Va- ticano Fratelli tutti in consociata opera cum Basilica S. Petri, cum Dicasterio pro Integra Humana Progressione fovenda…` | — | the extracted head of the entry 'Ad participes « Occursus Mundialis de Fraternitate Humana #N' carries a character the index does not print; needs a curated reading, never a guess |
 
-#### page-shared (6)
+#### page-shared (4)
 
 Listed by group in §7.
 
@@ -1031,9 +1032,9 @@ A report filter, not a rule: an entry of the six address categories is listed un
 
 ## 5. Ordinals (ruling 3)
 
-Same-day groups of the six address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 863 groups, 2048 entries, the largest of 18. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1734 are created and 314 held (0 of them `possible-identity` by the in-run guard). Of the groups, 708 are created whole, 49 held whole, and 106 created in part. Page-ordered ordinals number the members of a stem that are created.
+Same-day groups of the six address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 863 groups, 2048 entries, the largest of 18. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1735 are created and 313 held (0 of them `possible-identity` by the in-run guard). Of the groups, 709 are created whole, 49 held whole, and 105 created in part. Page-ordered ordinals number the members of a stem that are created.
 
-Provisional stems (genre and date) with more than one record and at least one new: 621. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
+Provisional stems (genre and date) with more than one record and at least one new: 622. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
 
 | Stem | Records | Id | Reference | Title |
 |---|---:|---|---|---|
@@ -1144,7 +1145,7 @@ Each hold of the six address categories or ACTA_CREATE_AS whose candidate is a s
 
 ## 7. Page-shared groups
 
-Every page the plain run holds `page-shared` (29 pages, 55 holds), with every entry of the run that cites it and what the run does with it. One page opens one act (rule 25) unless an ACTA_SHARED_PAGES row quotes the page: the owner rules each, a curated row where both acts are real, or a hold. *Held before* marks an entry the comparison run held `page-shared` too.
+Every page the plain run holds `page-shared` (28 pages, 53 holds), with every entry of the run that cites it and what the run does with it. One page opens one act (rule 25) unless an ACTA_SHARED_PAGES row quotes the page: the owner rules each, a curated row where both acts are real, or a hold. *Held before* marks an entry the comparison run held `page-shared` too.
 
 | Page | Reference | Date | Category | Index line | Plain run |
 |---|---|---|---|---|---|
@@ -1199,8 +1200,6 @@ Every page the plain run holds `page-shared` (29 pages, 55 holds), with every en
 |  | AAS 58 (1966) 292 | 1966-03-26 | Epistulae | `» » 26 Ordinis Praedicatorum. - Ad Revmum Patrem Anicetum Fernán­ dez, Ordinis Praedicatorum Generalem Magistrum, cui Sum­ mus Pontifex benevolentiae et gratulationis sensus promit, cum antiquum Commissariorum munus apud S. Congregationem c…` | held: page-shared (held before) |
 | `AAS:69:245` | AAS 69 (1977) 245 | 1977-02-26 | Constitutiones Apostolicae | `» » » JAGDALPTJBENSIS. - Nobismet ipsis. Exarchatus apost. Jagdal- purensis in India ad eparchiae gradum 'evehitur .... 245` | held: page-shared (held before) |
 |  | AAS 69 (1977) 245 | 1977-02-26 | Constitutiones Apostolicae | `» » » SAGARENSIS. - Divina verba. In Indiae finibus exarchatus apost. Sagarensis ad dignitatem eparchiae evehitur 245` | held: page-shared (held before) |
-| `AAS:80:1538` | AAS 80 (1988) 1538 | 1988-05-03 | Allocutiones | `» » 3 Ad Italiae episcopos 1538` | held: page-shared |
-|  | AAS 80 (1988) 1538 | 1988-05-05 | Allocutiones | `» » 5 Ad Zambiae episcopos 1538` | held: page-shared |
 | `AAS:84:572` | AAS 84 (1992) 572 | 1992-03-12 | Litterae Apostolicae | `» Mart. 12 Quo plenius confirmentur. - In Regno Suazilandiae Nuntiatura Apostolica conditur 572` | matched `mag:ioannes-paulus-ii/quo-plenius-confirmentur-1992` |
 |  | AAS 84 (1992) 572 | 1992-03-29 | Epistulae | `1992 Mart. 29 Ad universos Ecclesiae sacerdotes adveniente feria V in Cena Domini anno MCMXCII 572` | held: page-shared (held before) |
 | `AAS:96:477` | AAS 96 (2004) 477 | 2004-03-12 | Allocutiones | `2004 Mart. 12 Ad Pontificium Consilium de Communicationibus Socia- libus................... 477` | held: page-shared |
@@ -2243,7 +2242,7 @@ Every entry, with its class and outcome:
 
 ## 9. A sample of 30 provisional ids
 
-Every 203th of the 6102 new provisional records, by id, from the first.
+Every 203th of the 6104 new provisional records, by id, from the first.
 
 | Id | Reference | Index line |
 |---|---|---|
@@ -2263,20 +2262,20 @@ Every 203th of the 6102 new provisional records, by id, from the first.
 | `mag:ioannes-paulus-ii/discourse-address-1984-05-26` | AAS 76 (1984) 794 | `» » 26 Ad Pontificii Consilii pro Familia sodales 794` |
 | `mag:ioannes-paulus-ii/discourse-address-1986-05-23` | AAS 78 (1986) 1262 | `» » 23 Ad Angolae episcopos 1262` |
 | `mag:ioannes-paulus-ii/discourse-address-1988-02-07` | AAS 80 (1988) 1314 | `» » 7 Ad Benini episcopos 1314` |
-| `mag:ioannes-paulus-ii/discourse-address-1989-11-23-2` | AAS 82 (1990) 677 | `» » » Ad quosdam Argentinae episcopos 677` |
-| `mag:ioannes-paulus-ii/discourse-address-1991-11-14-2` | AAS 84 (1992) 978 | `» » » Ad eos qui XXVI generali coetui organismi compendiariis litte­ ris F.A.O. nuncupati interfuerunt 978` |
-| `mag:ioannes-paulus-ii/discourse-address-1996-12-14` | AAS 89 (1997) 453 | `» » 14 Ad Vietnamiae episcopos in visitatione sacrorum liminum . 453` |
-| `mag:ioannes-paulus-ii/discourse-address-2001-02-19` | AAS 93 (2001) 438 | `» » 19 Ad episcopos catholicos Turciae 438` |
-| `mag:ioannes-paulus-ii/homily-1979-04-08` | AAS 71 (1979) 571 | `» » 8 Dominica in Palmis, in foro S. Petri inter Missarum sollemnia 571` |
-| `mag:ioannes-paulus-ii/homily-1992-09-25` | AAS 85 (1993) 713 | `» Sept. 25 Ad Hiberniae episcopos habita 713` |
-| `mag:ioannes-xxiii/discourse-address-1961-02-12` | AAS 53 (1961) 151 | `» Febr. 12 Habita ad celebrandum tricesimum exactum annum, ex quo Radiophonica Statio Vaticana radioëlectricas undas emittere coepit. ..... ... . . . ... . . 151` |
-| `mag:paulus-vi/discourse-address-1965-02-23` | AAS 57 (1965) 318 | `» » 23 Iis qui Coetui adfuerunt habito a Consilio Italico Moderatorum maiorum e variis Religiosis virorum Familiis 318` |
-| `mag:paulus-vi/discourse-address-1967-08-30` | AAS 59 (1967) 864 | `» » 30 Moderatoribus et sociis e Sodalitate v. d. «Apostolato della soffe­ renza», Arce Gandulfi a Beatissimo Patre coram admissis . 864` |
-| `mag:paulus-vi/discourse-address-1970-09-12` | AAS 62 (1970) 602 | `» » 12 Iis qui interfuerunt Internationali Conventui de S. Thomae Aquinatis doctrina, favente Pontificia Academia S. Thomae, Romae habito 602` |
-| `mag:paulus-vi/discourse-address-1973-06-23` | AAS 65 (1973) 391 | `» » 23 In Aede Sixtina habita bonarum artium cultoribus ob inaugu­ randa religiosa Artis opera huius aetatis apud Vaticanum Museum collecta 391` |
-| `mag:paulus-vi/discourse-address-1976-11-06` | AAS 68 (1976) 670 | `» Nov. 6 Ad Consilium Unionis Internationalis Moderatorum et Matrum Generalium apud S. Congregationem pro Religiosis et Insti­ tutis Saecularibus constitutum 670` |
-| `mag:pius-xi/homily-1935-05-19` | AAS 27 (1935) 202 | `1935 Maii 19 Beatorum martyrum Ioannis S. B. E. Card. Fisheri, Epi­ scopi Roffensis, ac Thomae Mori, Magni Angliae Can­ cellarii 202` |
-| `mag:pius-xii/discourse-address-1952-08-06` | AAS 44 (1952) 773 | `» Aug. 6 Ad Sacerdotes spirituali regimini Italorum migrantium in Europa addictos 773` |
+| `mag:ioannes-paulus-ii/discourse-address-1989-11-16` | AAS 82 (1990) 670 | `» » 16 Ad eos qui XXV coetui generali organismi FAO interfuerunt . 670` |
+| `mag:ioannes-paulus-ii/discourse-address-1991-11-11` | AAS 84 (1992) 969 | `» » » Ad quosdam Hispaniae episcopos limina Apostolorum visitantes 969` |
+| `mag:ioannes-paulus-ii/discourse-address-1996-12-07-1` | AAS 89 (1997) 303 | `» Dec. 7 Ad eos qui conventui «de mulieribus» interfuerunt coram admissos 303` |
+| `mag:ioannes-paulus-ii/discourse-address-2001-02-12` | AAS 93 (2001) 372 | `» » 12 Ad Gregorium III patriarcham Graecorum Melkitarum ca­ tholicorum 372` |
+| `mag:ioannes-paulus-ii/homily-1979-02-28` | AAS 71 (1979) 343 | `» » 28 In Romano templo S. Sabinae, die Cinerum 343` |
+| `mag:ioannes-paulus-ii/homily-1992-07-09` | AAS 85 (1993) 700 | `» » 9 Ad Liberiae, Gambiae et Montis Leonini episcopos Romae con­ gregatos . 700` |
+| `mag:ioannes-xxiii/discourse-address-1961-01-14` | AAS 53 (1961) 102 | `1961 Ian. 14 Delectis e multis nationibus viris, qui interfuerunt Coetui decimo v., «.du Service Social», Romae habito 102` |
+| `mag:paulus-vi/discourse-address-1965-02-11` | AAS 57 (1965) 314 | `» » 11 Christifidelium coram admissorum coetui Beatissimus Pater anxi- tudinem ostendit ob periclitantem in orbe terrarum pacem . . 314` |
+| `mag:paulus-vi/discourse-address-1967-08-26` | AAS 59 (1967) 860 | `» Aug. 26 Sodalibus ex Ordine Clericorum Regularium Pauperum Matris Dei Scholarum Piarum, qui Romam convenerunt, ut Generali reli­ giosae communitatis Consilio interessent 860` |
+| `mag:paulus-vi/discourse-address-1970-09-01` | AAS 62 (1970) 598 | `» Sept. 1 Ad Excellentissimum Virum Petrum Wilfred Matoka, Zambiae cum auctoritate Legatum, qui Summo Ponti­ fici Litteras concrediti muneris fidem facientes tradidit 598` |
+| `mag:paulus-vi/discourse-address-1973-06-20` | AAS 65 (1973) 378 | `» » 20 Membris e Consilio Familiae tuendae, Romae primum coetum habentibus 378` |
+| `mag:paulus-vi/discourse-address-1976-10-25-2` | AAS 68 (1976) 668 | `» » » Iis qui conventui inter Nationes interfuerunt, de puerorum surdi- tate agenti 668` |
+| `mag:pius-xi/homily-1930-06-22` | AAS 22 (1930) 289 | `1930 Iunii 22 In solemniis canonizationis Beatarum Catharinae Tho­ mas et Luciae Filippini, Virginum, in Basilica Vati­ cana peracta 289` |
+| `mag:pius-xii/discourse-address-1952-07-11` | AAS 44 (1952) 590 | `» Iul. 11 Ad novum Legatum Reipublicae Dominicianae . . . . 590` |
 
 ## 10. The Lenten addresses under *Hortationes*
 

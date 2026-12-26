@@ -1536,7 +1536,7 @@ export interface PageCorrection {
  * act's page; a row whose entry the parser no longer opens, or whose printed page the
  * index no longer reads, is a hard error. The first eight rows are the cases phases 2b-ii-c,
  * 2b-iii-a and 2b-iii-b named for this table (PR #37, #40, #41); every page was read in
- * the volume text on 2026-09-21. The sixteen after them are the deferred addresses' (ruling 2),
+ * the volume text on 2026-09-21. The nineteen after them are the deferred addresses' (ruling 2),
  * read on 2026-12-26.
  */
 export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
@@ -1718,6 +1718,27 @@ export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
     page: 68,
     indexLine: "» » 12 In Die Festo Baptismatis Domini, dum S.P. Eucharistiam ce- / lebrat atque nonnullos pueros Sacro Fonte lustrat . . . 69",
     evidence: "AAS 106 (2014) p. 68, the fascicle acta-febbraio2014.pdf (PDF page 6, read 2026-12-26, pdftotext ll. 1-6), prints '68 / … / II / In Die Festo Baptismatis Domini, dum Summus Pontifex Eucharistiam celebrat atque nonnullos pueros Sacro Fonte lustrat.*', the footnote '* Die 12 Ianuarii 2014.' (l. 29). P. 69 (PDF page 7, ll. 3-6) opens 'III / Exeunte Hebdomada Precationis pro Unitate Christianorum.*' (footnote l. 33 '* Die 25 Ianuarii 2014.'), cited there by the index's next line (aas-indice-2014.txt l. 221). The entry's line is aas-indice-2014.txt ll. 219-220 under l. 209 'VII – HOMILIAE'.",
+  },
+  // AAS 80 (1988): the index's page column shifted across four addresses of May 1988 (1532/1538/1543/1546,
+  // owner 2026-12-26): three corrections, Zambia's 1538 being right. Two of the entries were created by PR #80
+  // and take their corrected references; the report lists them in §0.
+  "1988|1988-05-03|ALLOCUTIONES||Ad Italiae episcopos": {
+    printed: 1538,
+    page: 1532,
+    indexLine: "  » » 3 Ad Italiae episcopos 1538",
+    evidence: "AAS 80 (1988) p. 1532 (PDF page 1532 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext ll. 38-39) prints, after the end of the address to the workers of Falerii of 1 May (the index's `Faleriis in Italia ad opifices 1527`), 'II / Ad Italiae episcopos habita.* / 1. « Salutatevi l'un l'altro col bacio di carità »', the footnote 'Die 3 m. Maii a. 1988' (l. 68). P. 1538 (ll. 5-6) opens 'III / Ad Zambiae episcopos sacra limina visitantes.*' (footnote l. 47 'Die 5 m. Maii a. 1988'), cited there by the index's next line (l. 495). the index's page column is shifted across four lines here (aas-80-1988.txt ll. 494-501 under l. 327 'XII - ALLOCUTIONES': `3 Ad Italiae episcopos 1538`, `5 Ad Zambiae episcopos 1538`, `» Ad eos qui conventui … slavo-byzantino … 1532`, `6 Ad eos qui conventui Pont. Operum Missionalium … 1543`), against the volume's 1532, 1538, 1543 and 1546.",
+  },
+  "1988|1988-05-05|ALLOCUTIONES||Ad eos qui conventui Romae habito de originibus et progressi": {
+    printed: 1532,
+    page: 1543,
+    indexLine: "  » » » Ad eos qui conventui Romae habito de originibus et progres­ / sione Christianae religionis in Oriente slavo-byzantino in­ / terfuerunt 1532",
+    evidence: "AAS 80 (1988) p. 1543 (PDF page 1543 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext ll. 18-21) prints, after the end of an address in English, 'IV / Ad eos qui conventui Romae habito de originibus et progressione Christianae religionis in Oriente slavo-byzantino interfuerunt coram admissos.* / Mesdames,', the footnote 'Die 5 m. Maii a. 1988' (l. 52). P. 1532 opens the address to the Italian bishops (the row above). the index's page column is shifted across four lines here (aas-80-1988.txt ll. 494-501 under l. 327 'XII - ALLOCUTIONES': `3 Ad Italiae episcopos 1538`, `5 Ad Zambiae episcopos 1538`, `» Ad eos qui conventui … slavo-byzantino … 1532`, `6 Ad eos qui conventui Pont. Operum Missionalium … 1543`), against the volume's 1532, 1538, 1543 and 1546. The record PR #80 created from the line, `mag:ioannes-paulus-ii/discourse-address-1988-05-05`, takes this reference (owner, 2026-12-26, ruling 2: one entry's page is wrong, correct it).",
+  },
+  "1988|1988-05-06|ALLOCUTIONES||Ad eos qui conventui Pont. Operum Missionalium interfuerunt": {
+    printed: 1543,
+    page: 1546,
+    indexLine: " 1988 Mai. 6 Ad eos qui conventui Pont. Operum Missionalium interfuerunt 1543",
+    evidence: "AAS 80 (1988) p. 1546 (PDF page 1546 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext ll. 7-11) prints 'V / Ad eos qui conventui Pontificalium Operum Missionalium interfuerunt coram admissos.* / 1. Ringrazio il Cardinale Prefetto della Congregazione per l'Evangelizzazione dei Popoli', the footnote 'Die 6 m. Maii a. 1988' (l. 51). P. 1543 opens the address to the conference on Slavo-Byzantine Christianity (the row above). the index's page column is shifted across four lines here (aas-80-1988.txt ll. 494-501 under l. 327 'XII - ALLOCUTIONES': `3 Ad Italiae episcopos 1538`, `5 Ad Zambiae episcopos 1538`, `» Ad eos qui conventui … slavo-byzantino … 1532`, `6 Ad eos qui conventui Pont. Operum Missionalium … 1543`), against the volume's 1532, 1538, 1543 and 1546. The record PR #80 created from the line, `mag:ioannes-paulus-ii/discourse-address-1988-05-06`, takes this reference (owner, 2026-12-26, ruling 2).",
   },
 };
 
