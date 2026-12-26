@@ -884,7 +884,15 @@ export function createFromActa(
     const taken = (pinsByKey.get(collisionKey(c.record)) ?? []).filter((p) => pinKey(p.acta) !== pinKey(c.entry));
     if (!taken.length) continue;
     inRunHeld.add(c);
-    hold(c.entry, 'id-collision', `${taken.map((p) => `${p.id} (pinned on ${citeRef(p.acta)})`).join(', ')} already carries the slug of *${c.record.incipit}* in ${c.record.date.slice(0, 4)}; minting beside it would put the pinned id through the collision pass, and a pinned id is permanent`);
+    // A pin of the year form would be re-minted to the full date by the collision pass; a pin
+    // already of the full-date form is left alone by that pass, so the concern is identity.
+    const named = (ps: ActaPin[]) => ps.map((p) => `${p.id} (pinned on ${citeRef(p.acta)})`).join(', ');
+    const yearForm = taken.filter((p) => !/-\d{4}-\d{2}-\d{2}$/.test(p.id));
+    const fullDate = taken.filter((p) => /-\d{4}-\d{2}-\d{2}$/.test(p.id));
+    hold(c.entry, 'id-collision', [
+      ...(yearForm.length ? [`${named(yearForm)} already carries the slug of *${c.record.incipit}* in ${c.record.date.slice(0, 4)}; minting beside it would put the pinned id through the collision pass, and a pinned id is permanent`] : []),
+      ...(fullDate.length ? [`the pinned act ${named(fullDate)} shares the incipit *${c.record.incipit}* and the year ${c.record.date.slice(0, 4)}; a human decides whether the entry is the same act`] : []),
+    ].join('; '));
   }
   const groupBy = (key: (c: ActaCreated) => string | null) => {
     const m = new Map<string, ActaCreated[]>();

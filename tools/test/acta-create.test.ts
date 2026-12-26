@@ -357,6 +357,12 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
       const alone = run([sameYear], [], pins);
       expect(alone.created).toEqual([]);
       expect(alone.held.map((h) => h.reason)).toEqual(['id-collision']);
+      expect(alone.held[0]!.note).toContain('would put the pinned id through the collision pass');
+      // A full-date pin is left alone by the collision pass: the hold stands, as an identity question.
+      const fullDate = run([sameYear], [], pinned(first, 'mag:pius-xi/cum-proxime-1930-03-02'));
+      expect(fullDate.held.map((h) => h.reason)).toEqual(['id-collision']);
+      expect(fullDate.held[0]!.note).toContain('the pinned act mag:pius-xi/cum-proxime-1930-03-02 (pinned on AAS 22 (1930) 101) shares the incipit *Cum proxime* and the year 1930; a human decides whether the entry is the same act');
+      expect(fullDate.held[0]!.note).not.toContain('collision pass');
     });
 
     it('holds an incipit-less new entry beside a created act of the date on another reference', () => {

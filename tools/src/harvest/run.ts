@@ -434,8 +434,18 @@ assertOverrideSubjectsKept(overrideSubjects, pinJoins);
 // A pinned entry the widened or the in-run guard (#72) would have held is created, its id
 // being permanent, and named here for the owner's ruling: loud, never silent. Printed after
 // the collision and ordinal passes, so the id is the record's final one.
-for (const f of creation.flagged) {
-  console.warn(`Flagged pinned record ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map((c) => c.id).join(', ')}`);
+// A candidate's id was captured before the collision pass: printed as the id its record
+// carries now (a created candidate's year form may have been re-minted to the full date).
+{
+  // Keyed by the id, the date and the title: two year-form candidates differ by date, two
+  // provisional ones of one date by title.
+  const finalKey = (id: string, d: { date: string; title: string }) => `${id}|${d.date}|${d.title}`;
+  const finalIds = new Map<string, string[]>();
+  for (const [doc, before] of idsBeforeCollisions) finalIds.set(finalKey(before, doc), [...(finalIds.get(finalKey(before, doc)) ?? []), doc.id]);
+  const finalId = (c: { id: string; date: string; title: string }) => (finalIds.get(finalKey(c.id, c)) ?? [c.id]).join(' or ');
+  for (const f of creation.flagged) {
+    console.warn(`Flagged pinned record ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map(finalId).join(', ')}`);
+  }
 }
 {
   const check = checkPins(allDocs, pins);
