@@ -984,6 +984,22 @@ minus principalem dioecesis Lafayettensis eliguntur ... 144 `, 'II - ACTA IOANNI
     expect(r.unseenHeadings).toEqual([]);
   });
 
+  it('reads a heading whose closing full stop the OCR follows with a short tail (`VI. - ALLOCUTIONES. i\'`, AAS 11 (1919))', () => {
+    // PR #79 (CodeRabbit): the tail kept the heading from being read, and its allocutions were filed under the
+    // Epistulae above. The synthetic SERMO heading below tests the same tail; the fixture's own line (`i VII. - SERMO. 1.`) also
+    // opens with OCR noise, which this rule does not read, so that heading stays unread there.
+    const r = parseActaIndex(volume(`                                      V. - EPISTOLAE
+1919 Febr. 11 Ad universos. - Ad Archiepiscopos 58
+                                      VI. - ALLOCUTIONES. i'
+» Mart. 10 Antequam Ordinem. - Allocutio in Consistorio 98
+                                      VII. - SERMO. 1.
+» » 12 Ai dilettissimi figli. - Ad parochos 99`, 'I. - ACTA BENEDICTI PP. XV'), { year: 1919, volume: 11, ...columnar });
+    expect(r.entries.map((e) => [e.incipit, e.category])).toEqual([
+      ['Ad universos', 'EPISTOLAE'], ['Antequam Ordinem', 'ALLOCUTIONES'], ['Ai dilettissimi figli', 'SERMO'],
+    ]);
+    expect(r.defects).toEqual([]);
+  });
+
   it('reads the era\'s OCR ditto marks and months, and dates a year with its last digit broken `????`', () => {
     // `% » » PORTUS MORESBY` (AAS 52, 1960), `-> » »` (AAS 53, 1961), `Ä » 20` (AAS 58, 1966); `Maü` (AAS 54, 1962),
     // `Dee.` and `Mail` (AAS 66, 1974); `196S Nov. 4 Summi Dei` (AAS 55, 1963).

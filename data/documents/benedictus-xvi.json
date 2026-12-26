@@ -47,6 +47,27 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:benedictus-xvi/letter-2005-05-19",
+    "title": "Ad episcopos Hispaniae occasione nationalis peregrinationis in Sanctuarium Caesaraugustanum Beatae Mariae Virginis de Columna",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2005-05-19",
+    "source": {
+      "url": null,
+      "shelf": "aas/2005",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 97,
+      "year": 2005,
+      "page": 774
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/carthaginensis-2005",
     "title": "Carthaginensis",
     "idStatus": "minted",
@@ -76,6 +97,27 @@
       "volume": 97,
       "year": 2005,
       "page": 772
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/letter-2005-05-24",
+    "title": "Occasione oblata colloqui de argumento « Cultura, Ragione e Liberta` », apud Consilium Nationum Unitarum pro Educatione, Scientia et Cultura (UNESCO)",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2005-05-24",
+    "source": {
+      "url": null,
+      "shelf": "aas/2005",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 97,
+      "year": 2005,
+      "page": 776
     }
   },
   {
@@ -487,6 +529,48 @@
     "sourceGenreLabel": "messages/lent"
   },
   {
+    "id": "mag:benedictus-xvi/letter-2005-09-30",
+    "title": "Ad Exc.mum D.num Brunonem Tommasi, Archiepiscopum Lucensem",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2005-09-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2005",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 97,
+      "year": 2005,
+      "page": 941
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/letter-2005-10-01",
+    "title": "Ad Exc.mum D.num Amadeum Grab, Praesidem Consilii Conferentiarum Episcoporum Europae",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2005-10-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2005",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 97,
+      "year": 2005,
+      "page": 943
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/apostolic-letter-2005-10-09",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all’albo dei Beati il Servo di Dio Clemens August Graf von Galen",
     "idStatus": "provisional",
@@ -616,6 +700,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:benedictus-xvi/est-autem-fides-2005",
+    "title": "« Est autem fides ». Beato Iosepho Bilczewski Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2005-10-23",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Est autem fides",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 641
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/iustus-dominus-2005",
     "title": "Iustus Dominus, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all’albo dei Santi il Servo di Dio Gaetano Catanoso",
     "idStatus": "minted",
@@ -671,6 +777,28 @@
     },
     "incipit": "Qui manet",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xvi/verba-haec-2005",
+    "title": "Verba haec. Beato Felici a Nicosia Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2005-10-23",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Verba haec",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 425
+    }
   },
   {
     "id": "mag:benedictus-xvi/apostolic-letter-2005-10-29",
@@ -1791,6 +1919,27 @@
     }
   },
   {
+    "id": "mag:benedictus-xvi/letter-2006-05-15",
+    "title": "L recurrente anniversario a vulgatis Litteris Encyclicis Haurietis aquas 458",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-05-15",
+    "source": {
+      "url": null,
+      "shelf": "aas/2006",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 98,
+      "year": 2006,
+      "page": 458
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/apostolic-letter-2006-05-28",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all'albo dei Beati la Serva di Dio Rita Amata di Gesù",
     "idStatus": "provisional",
@@ -1964,6 +2113,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:benedictus-xvi/bene-omnia-fecit-2006",
+    "title": "« Bene omnia fecit ». Beato Philippo Smaldone Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-10-15",
+    "source": {
+      "url": null,
+      "shelf": "aas/2007",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Bene omnia fecit",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 99,
+      "year": 2007,
+      "page": 773
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/cum-mortuus-2006",
     "title": "Cum mortuus, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei santi Raffaele Guízar Valencia",
     "idStatus": "minted",
@@ -1981,6 +2152,28 @@
     },
     "incipit": "Cum mortuus",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xvi/cum-mortuus-fuero-2006",
+    "title": "« Cum mortuus fuero ». Beato Raphae¨ li Guı´zar Valencia Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-10-15",
+    "source": {
+      "url": null,
+      "shelf": "aas/2007",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Cum mortuus fuero",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 99,
+      "year": 2007,
+      "page": 401
+    }
   },
   {
     "id": "mag:benedictus-xvi/id-enim-2006",
@@ -2019,6 +2212,28 @@
     },
     "incipit": "Me in",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xvi/me-in-divina-2006",
+    "title": "« Me in Divina ». Beatae Rosae Venerini Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2006-10-15",
+    "source": {
+      "url": null,
+      "shelf": "aas/2007",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Me in Divina",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 99,
+      "year": 2007,
+      "page": 313
+    }
   },
   {
     "id": "mag:benedictus-xvi/world-food-day-2006",
@@ -2805,6 +3020,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:benedictus-xvi/vir-pacis-est-2007",
+    "title": "« Vir pacis est ». Beato Antonio a Sancta Anna Galva˜ode Franc¸a Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2007-05-11",
+    "source": {
+      "url": null,
+      "shelf": "aas/2007",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Vir pacis est",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 99,
+      "year": 2007,
+      "page": 769
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/world-mission-day-2007",
     "title": "Giornata Missionaria Mondiale 2007",
     "idStatus": "minted",
@@ -2920,6 +3157,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:benedictus-xvi/pertransiit-benefaciendo-2007",
+    "title": "« Pertransiit benefaciendo ». Beato Carolo a S. Andrea Houben Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2007-06-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2008",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Pertransiit benefaciendo",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 100,
+      "year": 2008,
+      "page": 209
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/salutis-omnia-2007",
     "title": "Salutis omnia, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi beato Simone da Lipnica",
     "idStatus": "minted",
@@ -2937,6 +3196,28 @@
     },
     "incipit": "Salutis omnia",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xvi/salutis-omnium-2007",
+    "title": "« Salutis omnium ». Beato Simoni de Lipnica, presbytero, Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2007-06-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2008",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Salutis omnium",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 100,
+      "year": 2008,
+      "page": 121
+    }
   },
   {
     "id": "mag:benedictus-xvi/sapientia-2007",
@@ -3125,6 +3406,27 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
+    "id": "mag:benedictus-xvi/letter-2007-06-17",
+    "title": "Ad Ministrum Generalem Ordinis Fratrum Minorum Conventualium",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2007-06-17",
+    "source": {
+      "url": null,
+      "shelf": "aas/2007",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 99,
+      "year": 2007,
+      "page": 651
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/niameyensis-2007",
     "title": "Niameyensis",
     "idStatus": "minted",
@@ -3154,6 +3456,48 @@
       "volume": 99,
       "year": 2007,
       "page": 785
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/papal-bull-2007-06-30",
+    "title": "Sapientia « in se permanens ». – Quibus Mariae Eugeniae a Iesu Sanctorum honores decernuntur",
+    "idStatus": "provisional",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2007-06-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2008",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 100,
+      "year": 2008,
+      "page": 361
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/letter-2007-07-07",
+    "title": "Ad Episcopos Catholicae Ecclesiae Ritus Romani",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2007-07-07",
+    "source": {
+      "url": null,
+      "shelf": "aas/2007",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 99,
+      "year": 2007,
+      "page": 795
     }
   },
   {
@@ -3958,6 +4302,27 @@
     }
   },
   {
+    "id": "mag:benedictus-xvi/letter-2007-11-10",
+    "title": "Responsio missa ad Principem Ghazi Bin Muhammad Bin Talal, Praesidem Aal Al-Bayt Institute For Islamic Thought",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2007-11-10",
+    "source": {
+      "url": null,
+      "shelf": "aas/2007",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 99,
+      "year": 2007,
+      "page": 1042
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/in-ipsa-hora-2007",
     "title": "« In ipsa hora ». Venerabili Servo Dei Zephyrino Namuncura´ caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
@@ -4450,6 +4815,27 @@
     }
   },
   {
+    "id": "mag:benedictus-xvi/letter-2008-03-27",
+    "title": "Novo recurrente millennio christiano in Aethiopia",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2008-03-27",
+    "source": {
+      "url": null,
+      "shelf": "aas/2008",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 100,
+      "year": 2008,
+      "page": 266
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/insulensem-2008",
     "title": "Insulensem",
     "idStatus": "minted",
@@ -4615,6 +5001,28 @@
     },
     "incipit": "Cum pium",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xvi/venerabili-fratri-nostro-tharsicio-s-r-e-2008",
+    "title": "Venerabili Fratri Nostro Tharsicio S.R.E. Cardinali Bertone, a titulo Sanctae Mariae Auxiliatricis in via Tusculana ad titulum suburbicariae Sedis Tusculanae translato, salutem et Apostolicam Benedictionem",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2008-05-10",
+    "source": {
+      "url": null,
+      "shelf": "aas/2008",
+      "retrieved": "2026-09-21"
+    },
+    "incipit": "Venerabili Fratri Nostro Tharsicio S.R.E",
+    "sourceGenreLabel": "Litterae Apostolicae sub plumbo datae",
+    "acta": {
+      "series": "AAS",
+      "volume": 100,
+      "year": 2008,
+      "page": 365
+    }
   },
   {
     "id": "mag:benedictus-xvi/world-mission-day-2008",
@@ -4804,6 +5212,27 @@
     },
     "incipit": "Antiqua ordinatione",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xvi/message-2008-06-21",
+    "title": "Ad iuvenes participes XXXXIX Congressus Eucharistici Internationalis Quebecensi in urbe",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2008-06-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2008",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 100,
+      "year": 2008,
+      "page": 483
+    }
   },
   {
     "id": "mag:benedictus-xvi/ad-totius-dominici-2008",
@@ -5184,6 +5613,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:benedictus-xvi/animadverto-me-oblationem-2008",
+    "title": "« Animadverto me oblationem ». Quibus Beatae Alfonsae ab Immaculata Conceptione, saeculari nomine Anna Muttahupadathu, Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2008-10-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2010",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Animadverto me oblationem",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 102,
+      "year": 2010,
+      "page": 521
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/beata-narcissa-2008",
     "title": "Beata Narcissa, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Narcisa di Gesù Martillo y Moràn",
     "idStatus": "minted",
@@ -5201,6 +5652,28 @@
     },
     "incipit": "Beata Narcissa",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xvi/gaudium-et-spes-2008",
+    "title": "« Gaudium et spes ». Quibus Beatae Narcissae a Iesu Martillo Mora´n Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2008-10-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2010",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Gaudium et spes",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 102,
+      "year": 2010,
+      "page": 868
+    }
   },
   {
     "id": "mag:benedictus-xvi/nihil-aliud-2008",
@@ -5271,6 +5744,27 @@
       "volume": 100,
       "year": 2008,
       "page": 808
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/apostolic-letter-2008-10-18",
+    "title": "DCC annis elapsis ab obitu beati Ioannis Duns Scoti",
+    "idStatus": "provisional",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2008-10-18",
+    "source": {
+      "url": null,
+      "shelf": "aas/2009",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 101,
+      "year": 2009,
+      "page": 3
     }
   },
   {
@@ -5595,6 +6089,27 @@
       "volume": 101,
       "year": 2009,
       "page": 81
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/message-2009-01-18",
+    "title": "Ad participes VI Conventus Internationalis Familiis dicati",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2009-01-18",
+    "source": {
+      "url": null,
+      "shelf": "aas/2009",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 101,
+      "year": 2009,
+      "page": 141
     }
   },
   {
@@ -5936,6 +6451,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:benedictus-xvi/accipitearmaturam-2009",
+    "title": "« Accipitearmaturam ». Quibus beato Nonio a Sancta Maria A´ lvares Pereira, religioso, Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2009-04-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2011",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Accipitearmaturam",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 103,
+      "year": 2011,
+      "page": 168
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/ancillae-operantur-2009",
     "title": "Ancillae operantur, Lettera Decretale con la quale il Sommo Pontefice ha iscritto all'albo dei Santi Caterina Volpicelli",
     "idStatus": "minted",
@@ -5953,6 +6490,28 @@
     },
     "incipit": "Ancillae operantur",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xvi/ancillaeoperantur-2009",
+    "title": "« Ancillaeoperantur ». Quibus beatae Catharinae Volpicelli Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2009-04-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2011",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ancillaeoperantur",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 103,
+      "year": 2011,
+      "page": 721
+    }
   },
   {
     "id": "mag:benedictus-xvi/haec-verba-scripturae-2009",
@@ -6010,6 +6569,50 @@
     },
     "incipit": "Maiorem hac",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xvi/omnia-possumt-2009",
+    "title": "« Omnia possumt ». Quibus Beatae Gertrudi Comensoli Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2009-04-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2010",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Omnia possumt",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 102,
+      "year": 2010,
+      "page": 865
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/suscitabo-mihi-2009",
+    "title": "« Suscitabo mihi ». Quibus Beato Archangelo Tadini Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2009-04-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2010",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Suscitabo mihi",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 102,
+      "year": 2010,
+      "page": 871
+    }
   },
   {
     "id": "mag:benedictus-xvi/mongensis-2009",
@@ -6169,6 +6772,27 @@
     }
   },
   {
+    "id": "mag:benedictus-xvi/letter-2009-07-01",
+    "title": "Ad Praesidem Consilii Administrorum Gubernii Italici",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2009-07-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2009",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 101,
+      "year": 2009,
+      "page": 727
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/ecclesiae-unitatem-2009",
     "title": "Lettera Apostolica in forma di \"Motu Proprio\" Ecclesiae unitatem",
     "idStatus": "minted",
@@ -6232,6 +6856,27 @@
       "retrieved": "2026-09-12"
     },
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:benedictus-xvi/message-2009-09-29",
+    "title": "Ad participes Recessus Sacerdotalis Internationalis in urbe Ars congregatos",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2009-09-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2009",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 101,
+      "year": 2009,
+      "page": 877
+    }
   },
   {
     "id": "mag:benedictus-xvi/et-circumibat-iesus-2009",
@@ -7260,6 +7905,27 @@
       "volume": 102,
       "year": 2010,
       "page": 266
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/letter-2010-03-19",
+    "title": "Litterae Pastorales ad christifideles catholicos in Hibern ia",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2010-03-19",
+    "source": {
+      "url": null,
+      "shelf": "aas/2010",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Litterae pastorales",
+    "acta": {
+      "series": "AAS",
+      "volume": 102,
+      "year": 2010,
+      "page": 209
     }
   },
   {
@@ -10425,6 +11091,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xvi/spiritum-sanctum-2012",
+    "title": "« Spiritum Sanctum ». De peracta Canonizatione aequipollente Hildegardis Bingensis",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2012-05-10",
+    "source": {
+      "url": null,
+      "shelf": "aas/2012",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Spiritum Sanctum",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 104,
+      "year": 2012,
+      "page": 863
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/bafangensis-2012",
     "title": "Bafangensis",
     "idStatus": "minted",
@@ -10643,6 +11331,28 @@
     }
   },
   {
+    "id": "mag:benedictus-xvi/ad-participes-incepti-2012",
+    "title": "Ad participes incepti. «decem plateae decem Mandatis» dedicatae",
+    "idStatus": "minted",
+    "genre": "message",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2012-09-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2012",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ad participes incepti",
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 104,
+      "year": 2012,
+      "page": 833
+    }
+  },
+  {
     "id": "mag:benedictus-xvi/ecclesia-in-medio-oriente-2012",
     "title": "Ecclesia in Medio Oriente: Esortazione Apostolica Postsinodale sulla Chiesa in Medio Oriente, comunione e testimonianza",
     "idStatus": "minted",
@@ -10717,6 +11427,28 @@
       "volume": 106,
       "year": 2014,
       "page": 666
+    }
+  },
+  {
+    "id": "mag:benedictus-xvi/apprehenderem-te-2012",
+    "title": "« Apprehenderem te ». Quibus Beatae Mariae a Monte Carmelo Salles y Barangueras Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xvi",
+    "issuerType": "pope",
+    "date": "2012-10-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2013",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Apprehenderem te",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 105,
+      "year": 2013,
+      "page": 241
     }
   },
   {

@@ -10162,6 +10162,50 @@
     }
   },
   {
+    "id": "mag:pius-x/cum-incolarum-1912",
+    "title": "Cum incolarum. Translatio paroeciae S. Mariae a Rosario et erectio novae paroeciae S. Ioseph ad viam Triumphalem",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1912-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-04-1912-ocr.pdf",
+      "shelf": "aas/1912",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Cum incolarum",
+    "sourceGenreLabel": "Litterae Apostolicae sub plumbo datae",
+    "acta": {
+      "series": "AAS",
+      "volume": 4,
+      "year": 1912,
+      "page": 436
+    }
+  },
+  {
+    "id": "mag:pius-x/quamdiu-per-agri-1912",
+    "title": "Quamdiu per agri. De novis instituendis paroeciis in agro Romano",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1912-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-04-1912-ocr.pdf",
+      "shelf": "aas/1912",
+      "retrieved": "2026-09-20"
+    },
+    "incipit": "Quamdiu per agri",
+    "sourceGenreLabel": "Litterae Apostolicae sub plumbo datae",
+    "acta": {
+      "series": "AAS",
+      "volume": 4,
+      "year": 1912,
+      "page": 437
+    }
+  },
+  {
     "id": "mag:pius-x/lacrimabili-statu-1912",
     "title": "Lacrimabili Statu",
     "idStatus": "minted",

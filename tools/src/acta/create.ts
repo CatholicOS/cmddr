@@ -8,9 +8,10 @@
  *
  * An entry becomes a document when all of §2 holds:
  *  1. its category is one the registry creates from the *Acta* (CREATED_CATEGORIES: the
- *     category maps to one genre class whose vatican.va shelf is harvested);
- *  2. that shelf is harvested for the entry's pope (pontiffs.ts), and the date falls in
- *     his pontificate;
+ *     category maps to one genre class);
+ *  2. the pope is one the registry harvests (pontiffs.ts) and the date falls in his
+ *     pontificate -- the shelf is accessory and gates nothing (#72): the taxonomy gives
+ *     the class, and the duplicate guard below answers whether the act is registered;
  *  3. the join found no match and the entry is not ambiguous, nor one of two claiming a
  *     document;
  *  4. the duplicate guard (§3) finds nothing;
@@ -27,34 +28,38 @@
  * have created twice. A hold is cheap to release by hand; a duplicate is not.
  */
 import { slugify } from '../slug.js';
-import { mintId, mintProvisionalId } from '../ids.js';
+import { mintId, mintProvisionalId, parseId } from '../ids.js';
 import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
 import {
-  ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS, curationKey, overrideKey, type AssDistinctRow,
+  ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS, curationKey, overrideKey,
+  type ActaDistinctRow, type AssDistinctRow,
 } from './curation.js';
 import { assIncipit } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
 import { collisionKey } from '../harvest/collisions.js';
 import type { AssEntry } from './ass.js';
-import { ACTA_FIXTURES_RETRIEVED, citeKey, sourceOfEntry } from './join.js';
+import { ACTA_FIXTURES_RETRIEVED, citeKey, citeRef, sourceOfEntry } from './join.js';
 import {
   POPE_ISSUERS, incipitAgrees, incipitSlug, isMonthOnly, shiftDate, titleHasToponym, type ActaCandidate, type ActaMatchResult,
 } from './match.js';
 import { ACTA_POPES } from './popes.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
+import { indexPins, loadActaPins, pinKey, type ActaPin } from './pins.js';
 
 import { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 
+/** Where the three categories the shelf gate held (#72) are measured: every count is the report's, none is typed here. */
+const UNGATED_REPORT = 'docs/superpowers/reports/2026-12-24-aas-ungated.md';
 /** The Brevia row's measurement (ASS-born documents, Task 9, 2026-12-23, over the 41 ASS volumes). */
 const BRIEFS_NOTE = '127 ASS entries 1865-1908: 13 matched to a shelf record, 94 created, 20 held by the guards; no AAS index prints the heading';
 
 /**
  * The categories created from the *Acta*, each with the vatican.va shelf(s) that harvest
- * its class -- a category is created only for a pope whose shelf list (pontiffs.ts)
- * carries one of them (spec §2.1-2.2) -- and the measurement behind the decision. A
+ * its class -- informational only, since no shelf gates creation (#72) -- and the
+ * measurement behind the decision. A
  * harvested category absent from this table is held as `not-created-category`, with the
  * reason in NOT_CREATED.
  */
@@ -91,22 +96,34 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
     note: '6 entries 2015-2024: the two bulls of indiction matched; the four cardinalatial titles of 28 Nov 2020 are on no shelf',
   },
   'Bullae': { shelves: ['bulls'], note: 'anticipated by the phase-1 spec; printed in no index 2015-2024' },
-  // Ordinary correspondence (*Epistulae* / *Epistolae*): the letters shelf, harvested for
-  // Pius X, Pius XI, Pius XII and John Paul I among the popes of the AAS (pontiffs.ts;
-  // Leo XIII precedes the AAS) and out of scope for the others, so the per-pope shelf
-  // rule below creates for those four and holds the rest (Francis's 81 entries of
-  // 2015-2024 among them, where before phase 2b the category was not attempted at all).
-  // Measured on the 2b-i sample (acta volumes spec §5): 1917 (Benedict XV, held), 1931
-  // (Pius XI), 1958 (Pius XII), 1978 (Paul VI and John Paul II held, John Paul I created);
+  // Ordinary correspondence (*Epistulae* / *Epistolae*): the letters shelf is harvested
+  // for Pius X, Pius XI, Pius XII and John Paul I only, but no shelf gates creation (#72),
+  // so every pope's letters are created and the guard decides.
+  // Measured on the 2b-i sample (acta volumes spec §5): 1917 (Benedict XV), 1931
+  // (Pius XI), 1958 (Pius XII), 1978 (Paul VI, John Paul II and John Paul I);
   // the volumes of 1932-1957 (phase 2b-ii-a) create 437 letters of Pius XI and Pius XII,
   // whose letters shelves carry 32 and 95 records.
   'Epistulae': {
     shelves: ['letters'],
-    note: 'the letters shelf is harvested for Pius X, Pius XI, Pius XII and John Paul I (pontiffs.ts); held for every other pope',
+    note: 'the letters shelf is harvested for Pius X, Pius XI, Pius XII and John Paul I (pontiffs.ts); no shelf gates creation (#72), so the letters of every other pope are created too',
+  },
+  // The three categories the shelf gate held (#72): created for every pope, the duplicate
+  // guard deciding, by the owner's ruling on the measurement (2026-12-26). The counts are
+  // the ungated report's (§1, "The three categories the gate held"), generated from the data.
+  'Epistulae Apostolicae': {
+    shelves: ['letters', 'apost_letters'],
+    note: `created without a shelf gate (#72, owner 2026-12-26): vatican.va files the class on the letters or the apost_letters shelf, and the guard decides; measured in ${UNGATED_REPORT}`,
+  },
+  'Litterae pastorales': {
+    shelves: ['letters'],
+    note: `created without a shelf gate (#72, owner 2026-12-26): the 2010 pastoral letter to the Catholics of Ireland stands on Benedict XVI's year-partitioned letters shelf, not harvested; measured in ${UNGATED_REPORT}`,
+  },
+  'Nuntii televisifici': {
+    shelves: ['pont-messages'],
+    note: `created without a shelf gate (#72, owner 2026-12-26): the video messages stand on the year-partitioned pont-messages shelf, not harvested (#4); measured in ${UNGATED_REPORT}`,
   },
   // The briefs of the ASS (ASS-born documents spec §6.1): printed by the ASS only, whose
-  // entries pass no shelf gate (§6.1.1), so `shelves` is read for an AAS entry alone, and no
-  // AAS index prints the heading. Measured on 2026-12-23 (BRIEFS_NOTE).
+  // entries pass no shelf gate (§6.1.1), and no AAS index prints the heading. Measured on 2026-12-23 (BRIEFS_NOTE).
   'Brevia': {
     shelves: ['briefs'],
     note: BRIEFS_NOTE,
@@ -119,26 +136,10 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
  * a URL and a vernacular title (spec §1, the owner's ordering decision).
  */
 export const NOT_CREATED: Readonly<Record<string, string>> = {
-  // 19 entries 2015-2024: the 7 matched are on apost_letters (Patris corde, Admirabile
-  // signum ...); the 12 unmatched were each looked up on vatican.va on 2026-09-12 and are
-  // on the year-partitioned `letters` shelf (…/letters/{year}/documents/papa-francesco_
-  // 20141221_lettera-cristiani-medio-oriente, _20150302_lettera-vescovi-nigeria,
-  // _20160905_regione-pastorale-buenos-aires (the letter and its *Additum*),
-  // _20170202_lettera-delegato-ordine-malta, _20170416_santuario-spogliazione-assisi,
-  // _20170508_lettera-plenaria-celam, _20170914_lettera-vescovi-giappone,
-  // _20171017_lettera-800anni-custodiafrancescana-terrasanta, _20171123_lettera-turkson-
-  // encicliche, _20180125_lettera-mons-paglia, _20190106_lettera-accademia-vita), which is
-  // not harvested for Francis. Created from the *Acta* they would meet their shelf twins
-  // under another class the day `letters` is harvested -- the situation the guard holds.
-  // Phase 2b-ii-a: Pius XII's *Epistulae Apostolicae* of 1940-1952 (eight entries) match
-  // his apost_letters shelf but for two, held here with the same reason: the class the
-  // index names is one vatican.va files on either shelf.
-  'Epistulae Apostolicae': 'the twelve unmatched of 2015-2024 are on the year-partitioned letters shelf, not harvested for Francis (#4); the two of Pius XII wait with them',
   // The category maps to two classes (message, urbi-et-orbi) that only the description
   // tells apart, and the occasional messages are on the year-partitioned pont-messages
   // shelf, not harvested (#4).
   'Nuntii': 'occasional messages are on the pont-messages shelf, not harvested (#4); the category maps to two classes',
-  'Nuntii televisifici': 'video messages are on the pont-messages shelf, not harvested (#4)',
   // The radio messages of 1931-1978 (categories.ts): the Christmas and Easter Urbi et Orbi
   // among them match the harvested urbi shelves; the rest are occasional messages on no
   // harvested shelf, and the category maps to two classes. The count is #27's evidence.
@@ -153,9 +154,6 @@ export const NOT_CREATED: Readonly<Record<string, string>> = {
   // One heading for one act (AAS 60 (1968) 836): the Credo of the People of God, which
   // vatican.va files on the motu_proprio shelf and the matcher cites there.
   'Sollemnis professio fidei': 'one heading for one act, the Credo of the People of God (30 June 1968), which the motu_proprio shelf carries and the matcher cites; nothing is minted from the heading',
-  // One heading for one act (the 2010 index): Benedict XVI's pastoral letter to the
-  // Catholics of Ireland, on the year-partitioned letters shelf, not harvested for him.
-  'Litterae pastorales': 'one heading for one act, the pastoral letter to the Catholics of Ireland (19 March 2010), which vatican.va files on the year-partitioned letters shelf, not harvested for Benedict XVI (#4)',
   // The two dogmatic constitutions of Vatican I (categories.ts, Task 3b): both are ASS
   // entries, held before this table is read (`series-not-created`), and no AAS index prints
   // the heading. A conciliar act is never minted from a gazette in any case -- it is the
@@ -176,8 +174,6 @@ export const PONTIFICATE_BEGAN: Readonly<Record<string, string>> =
 export type HoldReason =
   /** §2.1: a harvested category the registry does not create from the *Acta* (NOT_CREATED). */
   | 'not-created-category'
-  /** §2.2: the class's shelf is not harvested for this pope. */
-  | 'shelf-not-harvested'
   /** §2.2: the pope heading maps to no harvested issuer. */
   | 'pope-not-harvested'
   /** §2.2: the entry's date precedes the pope's election -- an earlier pontificate's act. */
@@ -219,6 +215,8 @@ export interface ActaHoldRow {
   /** The shelf records (or, for an id collision, the other entries' references) the hold rests on. */
   candidates: ActaCandidate[];
   note: string;
+  /** Set on the holds of the restored shelf gate alone (`legacyGate`), for the ungated report to tell them from the guards'. */
+  legacyGate?: true;
 }
 export interface ActaCreated {
   entry: ActaEntry;
@@ -226,7 +224,82 @@ export interface ActaCreated {
   /** Findings that did not hold the entry but that a reader should see beside it. */
   notes: string[];
 }
-export interface ActaCreation { created: ActaCreated[]; held: ActaHoldRow[] }
+/**
+ * A pinned entry the widened guard (#72) would have held: created all the same, because an
+ * existing id is permanent, and listed for the owner. A flagged act that proves to be a
+ * duplicate is resolved by a curated ruling, never by the guard on its own.
+ */
+export interface ActaFlag {
+  entry: ActaEntry;
+  record: DocumentRecord;
+  reason: 'same-incipit-elsewhere' | 'possible-identity';
+  note: string;
+  candidates: ActaCandidate[];
+  /**
+   * Every candidate is another pinned record of the run: an audit of the existing *Acta*-born
+   * records (two acts may share a stock incipit), not a flag the ungating raised. False where
+   * any candidate is a shelf record or a held new entry of the run (the owner's ruling of
+   * 2026-12-26: those are reviewed first).
+   */
+  pinnedOnly: boolean;
+}
+export interface ActaCreation { created: ActaCreated[]; held: ActaHoldRow[]; flagged: ActaFlag[] }
+/**
+ * The ungated report's §4.1 (the owner's ruling of 2026-12-26): a flag with any candidate that
+ * is a shelf record or a held new entry of the run, reviewed first; the rest, against other
+ * pinned records only, are §4.2's audit. Shared by the report and the harvest's warnings.
+ */
+export const isReviewFirstFlag = (f: ActaFlag): boolean => !f.pinnedOnly;
+
+/**
+ * For comparison only (`legacyGate`, the ungated report its only caller): the note that opens
+ * every hold the pre-#72 shelf gate makes (each also marked `legacyGate` on the row, which is
+ * what the report reads). The gate held an AAS entry whose category's shelves (CREATED_CATEGORIES) none of
+ * the pope's harvested shelves carries, and the three categories #72 began creating were
+ * NOT_CREATED rows; both are restored, as `not-created-category` holds under this note.
+ */
+export const LEGACY_GATE_NOTE = 'the shelf gate before #72';
+const LEGACY_NOT_CREATED: ReadonlySet<string> = new Set(['Epistulae Apostolicae', 'Litterae pastorales', 'Nuntii televisifici']);
+/** The internal options of createFromActa: never passed by the harvest. */
+export interface ActaCreateOptions {
+  /** Restore the shelf gate #72 removed, for tools/aas-ungated-report.ts's comparison. */
+  legacyGate?: boolean;
+  /** The distinct-acts rows the in-run guard reads (ACTA_DISTINCT by default; a test passes its own). */
+  actaDistinct?: Readonly<Record<string, ActaDistinctRow>>;
+}
+
+/**
+ * The key a candidate is known by among the records a run writes: its id, date and title (two
+ * candidates of one year-form id differ by date, two provisional ones of one date by title).
+ */
+export const candidateKey = (c: { id: string; date: string; title: string }): string => `${c.id}|${c.date}|${c.title}`;
+/**
+ * A hold's candidate that is neither a shelf record nor a created one, given the keys
+ * (candidateKey) of the records the run writes: another entry of the run, held, whose id is
+ * never minted. The reports mark it HELD_NOT_MINTED_MARK (PR #79): one definition for all of them.
+ */
+export const heldCandidate = (c: ActaCandidate, written: { has(key: string): boolean }): boolean => !written.has(candidateKey(c));
+export const HELD_NOT_MINTED_MARK = '(held, not minted)';
+
+/** A provisional id without its ordinal: genre slug and date (`mag:pius-xi/letter-1930-05-01-2` -> `mag:pius-xi/letter-1930-05-01`). */
+const provisionalStem = (id: string): string => id.replace(/(-\d{4}-\d{2}-\d{2})-\d+$/, '$1');
+
+/**
+ * Whether the record the creator would make for the entry is the act its reference is
+ * pinned as: a minted pin on the reference carries the record's id, or its full-date form;
+ * or the record is provisional and the reference carries a provisional pin of the record's
+ * genre and date, its ordinal (which the final passes assign) set aside -- a provisional pin
+ * protects its reference's ordinal, not whatever act the reference comes to carry (PR #79). Never throws: a shared page with two minted pins the record
+ * fits neither of is simply not pinned for it.
+ */
+export const isPinnedCandidate = (entry: ActaEntry, record: DocumentRecord, pins: Map<string, ActaPin[]>): boolean => {
+  const onRef = pins.get(pinKey(entry)) ?? [];
+  if (record.idStatus === 'provisional') {
+    return onRef.some((p) => p.idStatus === 'provisional' && provisionalStem(p.id) === provisionalStem(record.id));
+  }
+  const own = new Set([record.id, ...(record.incipit !== undefined ? [mintId(record.issuerId, record.incipit, record.date, { fullDate: true })] : [])]);
+  return onRef.some((p) => p.idStatus === 'minted' && own.has(p.id));
+};
 
 /**
  * A small-caps toponym as the index prints it: the text layer renders small capitals in
@@ -495,6 +568,8 @@ export function toActaDocument(entry: ActaEntry, issuerId: string, cls: GenreCla
 export function createFromActa(
   result: ActaMatchResult, docs: DocumentRecord[], retrieved?: string,
   assDistinct: Readonly<Record<string, AssDistinctRow>> = ASS_DISTINCT,
+  pins: Map<string, ActaPin[]> = indexPins(loadActaPins()),
+  options: ActaCreateOptions = {},
 ): ActaCreation {
   const byIssuerDate = new Map<string, DocumentRecord[]>();
   const byIssuerSlug = new Map<string, DocumentRecord[]>();
@@ -588,11 +663,20 @@ export function createFromActa(
 
   const held: ActaHoldRow[] = [];
   const created: ActaCreated[] = [];
-  const hold = (entry: ActaEntry, reason: HoldReason, note: string, candidates: DocumentRecord[] | ActaCandidate[] = []) =>
-    held.push({
-      entry, reason, note,
-      candidates: candidates.map((c) => ('issuerId' in c ? candidateOf(c) : c)),
-    });
+  const flagged: ActaFlag[] = [];
+  // The record each candidate of the run's holds and flags was copied from: a restored id
+  // (below) renames only the candidates of the restored record, not a twin that shares its key.
+  const sourceOf = new Map<ActaCandidate, DocumentRecord>();
+  const candidate = (d: DocumentRecord): ActaCandidate => {
+    const c = candidateOf(d);
+    sourceOf.set(c, d);
+    return c;
+  };
+  const hold = (entry: ActaEntry, reason: HoldReason, note: string, candidates: DocumentRecord[] | ActaCandidate[] = []): ActaHoldRow => {
+    const row: ActaHoldRow = { entry, reason, note, candidates: candidates.map((c) => ('issuerId' in c ? candidate(c) : c)) };
+    held.push(row);
+    return row;
+  };
 
   // §2.3: what the join could not evidence stays with the join's report.
   for (const a of result.ambiguous) {
@@ -633,6 +717,10 @@ export function createFromActa(
     const cls: GenreClass | null = headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
       ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
       : headingClass;
+    if (options.legacyGate && LEGACY_NOT_CREATED.has(category.id)) {
+      hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: ${category.id} was not created from the Acta`, u.sameDate).legacyGate = true;
+      continue;
+    }
     if (row === undefined || cls === null) {
       hold(entry, 'not-created-category', NOT_CREATED[category.id] ?? `${category.id} is not created from the Acta`, u.sameDate);
       continue;
@@ -645,11 +733,11 @@ export function createFromActa(
       hold(entry, 'pope-not-harvested', `no harvested issuer for the pope heading '${entry.pope}'`);
       continue;
     }
-    // The shelf gate (§2.2) stays for the AAS; an ASS entry passes none (ASS-born documents
-    // spec §6.1.1): the class is the taxonomy's, and the widened guard below answers whether
-    // the act is already registered.
-    if (!ass && !row.shelves.some((s) => pope.shelves.includes(s))) {
-      hold(entry, 'shelf-not-harvested', `the ${row.shelves.join('/')} shelf is not harvested for ${issuerId}`);
+    // No shelf gate (#72), for the AAS as for the ASS (ASS-born documents spec §6.1.1): the
+    // class is the taxonomy's, the shelves are accessory, and the widened guard below
+    // answers whether the act is already registered.
+    if (options.legacyGate && !ass && !row.shelves.some((s) => pope.shelves.includes(s))) {
+      hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: the ${row.shelves.join('/')} shelf is not harvested for ${issuerId}`).legacyGate = true;
       continue;
     }
     if (entry.date < began) {
@@ -695,6 +783,7 @@ export function createFromActa(
     // `BaMasensis`), is the OCR's too.
     const headDamaged = (t: string) => fromVolume && (!/^[\p{Lu}«]/u.test(t) || /\p{Ll}\p{Lu}/u.test(t));
     const damaged = ass ? undefined : [entry.incipit, entry.toponym, head].find((t) => t !== null
+      && !(t === entry.incipit && entry.incipitCurated)   // a curated split's incipit is read from the act (ACTA_INDEX_SPLITS)
       && (ocrDamaged(t) || (fromVolume && t === entry.incipit && incipitDamaged(t)) || (t !== entry.incipit && headDamaged(t))));
     if (damaged !== undefined) {
       hold(entry, 'ocr-damaged', `the extracted ${damaged === entry.incipit ? 'incipit' : damaged === entry.toponym ? 'toponym' : 'head of the entry'} '${damaged}' carries a character the index does not print; needs a curated reading, never a guess`);
@@ -763,6 +852,24 @@ export function createFromActa(
     }
 
     const record = toActaDocument(entry, issuerId, cls, category, retrieved);
+    // The widened guard (#72, to the ASS guard's reach): with no shelf gate, an act the shelf
+    // files under another genre in another year must not become a second record (an act the
+    // index prints twice, under two headings or in two volumes, is the in-run guard's, after
+    // the loop). Same incipit: any record of the pope, of any genre and any year,
+    // whose incipit slug equals the entry's (the index's own incipit: equality, not the ASS
+    // prefix rule). Possible identity needs no widening: the check above already reads every
+    // same-date record without an incipit, of any genre, series records among them. A new
+    // entry the widened check fires on is held; a pinned one is created, its id being
+    // permanent, and flagged for the owner.
+    const anyGenre = slug === null ? [] : byIssuerSlug.get(`${issuerId}|${slug}`) ?? [];
+    if (anyGenre.length) {
+      const note = `a record of the pope in another genre and another year carries the same incipit (${anyGenre.map((d) => `${d.id}, ${d.genre}, ${d.date}`).join('; ')}); two acts can share an incipit, but the shelf and the Acta are known to disagree about the class, and a human decides`;
+      if (!isPinnedCandidate(entry, record, pins)) {
+        hold(entry, 'same-incipit-elsewhere', note, anyGenre);
+        continue;
+      }
+      flagged.push({ entry, record, reason: 'same-incipit-elsewhere', note, candidates: anyGenre.map(candidate), pinnedOnly: false });
+    }
     const notes: string[] = [];
     // Reported, never a hold: an incipit-less shelf record of the genre a day off is the
     // ordinary run of a beatification weekend as often as a date discrepancy.
@@ -777,7 +884,8 @@ export function createFromActa(
   // Two created records of one issuer, one date and one incipit (the two *Vos autem*
   // decretals of 13 October 2019) cannot both be minted: the identifiers spec's collision
   // rule stops at the full date. Both are held, neither is chosen. Two of one *year* are
-  // not a collision -- the orchestrator's collision pass extends both to the full date.
+  // not a collision -- the orchestrator's collision pass extends both to the full date (two
+  // new ones are held all the same, by the in-run guard below; two pinned ones are kept).
   const byId = new Map<string, ActaCreated[]>();
   for (const c of created) {
     if (c.record.idStatus !== 'minted') continue;
@@ -785,6 +893,20 @@ export function createFromActa(
     byId.set(k, [...(byId.get(k) ?? []), c]);
   }
   const collided = new Set<ActaCreated>();
+  // Spec §4.3: a record that already exists is not re-held. Where a group of the three passes
+  // below has exactly one pinned member, only its other (new) members are held, the note
+  // naming the pinned record, and the pinned member is created and flagged (pinnedOnly false:
+  // its candidates are a shelf record or held new entries, §4.1 of the ungated report). A group
+  // of two or more pinned members is held whole, as before: loud, for a human to settle.
+  const pinnedOf = (c: ActaCreated) => isPinnedCandidate(c.entry, c.record, pins);
+  const soleP = (group: ActaCreated[]): ActaCreated | null => {
+    const ps = group.filter(pinnedOf);
+    return ps.length === 1 ? ps[0]! : null;
+  };
+  const keptNote = (p: ActaCreated) => `; the pinned record ${p.record.id} is kept (${citeRef(p.entry)}), an existing id being permanent, and flagged`;
+  const flagPinned = (p: ActaCreated, reason: ActaFlag['reason'], note: string, against: DocumentRecord[]) => {
+    flagged.push({ entry: p.entry, record: p.record, reason, note, candidates: against.map(candidate), pinnedOnly: false });
+  };
   // One page opens one act (invariant 25): a created record citing a page another entry
   // cites -- a matched shelf record's, or another created record's -- would fail the
   // invariant, and the volumes of 1932-1957 print both shapes behind it: two short
@@ -803,10 +925,26 @@ export function createFromActa(
     const others = (citedByCreated.get(key) ?? []).filter((o) => o !== c);
     const byMatch = citedByMatch.has(key);
     if (!byMatch && others.length === 0) continue;
-    collided.add(c);
     const who = [byMatch ? 'a matched shelf document' : '', others.length ? `${others.length} other entr${others.length === 1 ? 'y' : 'ies'} of the index` : ''].filter(Boolean).join(' and ');
-    hold(c.entry, 'page-shared', `${who} cite${(byMatch ? 1 : 0) + others.length === 1 ? 's' : ''} the same page (${key}); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page`,
-      result.matches.filter((m) => pageKey(m.entry) === key).map((m) => docs.find((d) => d.id === m.documentId)).filter((d): d is DocumentRecord => d !== undefined));
+    const note = `${who} cite${(byMatch ? 1 : 0) + others.length === 1 ? 's' : ''} the same page (${key}); one page opens one act (invariant 25) unless ACTA_SHARED_PAGES quotes the page`;
+    const shelf = result.matches.filter((m) => pageKey(m.entry) === key).map((m) => docs.find((d) => d.id === m.documentId)).filter((d): d is DocumentRecord => d !== undefined);
+    const p = soleP([c, ...others]);
+    // A pinned record on a page a matched shelf document cites (PR #79): kept, both would be
+    // written and fail invariant 25 after the harvest. One act or two is a ruling, asked for
+    // here, before anything is written, as applyPins asks for its own.
+    if (p === c && byMatch) {
+      throw new Error(
+        `${key}: the matched shelf document ${shelf.map((d) => d.id).join(', ')} and the pinned record ${c.record.id} (${citeRef(c.entry)}) cite the same page, which ACTA_SHARED_PAGES does not quote. `
+        + 'Rule on the identity (an ACTA_MATCH_OVERRIDES row, or the pin) or on the page (an ACTA_SHARED_PAGES row quoting it) before the harvest writes both.',
+      );
+    }
+    // The pinned record of the page: the page may print two acts, or the new entry be the pinned act's twin.
+    if (p === c) {
+      flagPinned(c, 'possible-identity', `${note}; kept, its id being permanent, and the new entries of the page held`, [...shelf, ...others.map((o) => o.record)]);
+      continue;
+    }
+    collided.add(c);
+    hold(c.entry, 'page-shared', p === null ? note : `${note}${keptNote(p)}`, shelf);
   }
   // An ASS-born and an AAS-born record of one issuer, slug and year created in one run would
   // both be re-minted to the full date by the collision pass: held, as an existing id is.
@@ -817,6 +955,19 @@ export function createFromActa(
   }
   for (const group of byKeyAcross.values()) {
     if (!group.some((c) => c.entry.series === 'ASS') || !group.some((c) => c.entry.series !== 'ASS')) continue;
+    const p = soleP(group);
+    if (p !== null) {
+      // The pinned member stands, of either series; every new member of the slug and year is held.
+      const rest = group.filter((g) => g !== p);
+      for (const c of rest) {
+        collided.add(c);
+        hold(c.entry, 'id-collision', `a pinned record of the run carries the slug of *${c.record.incipit}* in ${c.record.date.slice(0, 4)}; minting beside it would put the pinned id through the collision pass${keptNote(p)}`);
+      }
+      flagPinned(p, rest.every((c) => c.record.date === p.record.date) ? 'possible-identity' : 'same-incipit-elsewhere',
+        `a new entry of the run carries the slug of *${p.record.incipit}* in ${p.record.date.slice(0, 4)} (${rest.map((c) => `${citeRef(c.entry)}, ${c.record.date}`).join('; ')}); held, as minting it would put the pinned id through the collision pass, and a human decides whether it is the same act`,
+        rest.map((c) => c.record));
+      continue;
+    }
     for (const c of group.filter((g) => g.entry.series === 'ASS')) {
       collided.add(c);
       hold(c.entry, 'id-collision', `an AAS-born record of the run carries the slug of *${c.record.incipit}* in ${c.record.date.slice(0, 4)} (${group.filter((g) => g.entry.series !== 'ASS').map((g) => g.record.id).join(', ')}); minting both would re-mint each to the full date`);
@@ -827,11 +978,162 @@ export function createFromActa(
     // record) is out of the same-date group, so the surviving record is not dragged down with it.
     const group = all.filter((c) => !collided.has(c));
     if (group.length < 2) continue;
+    const note = `${group.length} entries of ${group[0]!.entry.date} print the incipit *${group[0]!.record.incipit}*; the identifier scheme cannot tell them apart beyond the full date (${group[0]!.entry.series} ${group.map((g) => `${g.entry.volume} (${g.entry.year}) ${g.entry.page}`).join(', ')})`;
+    const p = soleP(group);
     for (const c of group) {
+      if (c === p) continue;
       collided.add(c);
-      hold(c.entry, 'id-collision',
-        `${group.length} entries of ${c.entry.date} print the incipit *${c.record.incipit}*; the identifier scheme cannot tell them apart beyond the full date (${c.entry.series} ${group.map((g) => `${g.entry.volume} (${g.entry.year}) ${g.entry.page}`).join(', ')})`);
+      hold(c.entry, 'id-collision', p === null ? note : `${note}${keptNote(p)}`);
+    }
+    if (p !== null) {
+      const rest = group.filter((g) => g !== p);
+      flagPinned(p, 'possible-identity', `${note}; the new entr${rest.length === 1 ? 'y' : 'ies'} (${rest.map((c) => citeRef(c.entry)).join('; ')}) held, the pinned record kept, and a human decides whether they are one act`, rest.map((c) => c.record));
     }
   }
-  return { created: created.filter((c) => !collided.has(c)), held };
+  // The in-run guard (#72): the guards above read the shelf, not the run, so an act the index
+  // prints twice -- in two volumes, or under two headings -- would become two records. Over
+  // the surviving candidates of both series, the pins counting as candidates: an entry whose
+  // id a pin of another reference carries (slug and year: the collision pass would re-mint
+  // the pin to the full date) is held, whether or not the pin's record is of the run; and
+  // two candidates of the pope on other references, with one incipit, or on one date where
+  // one prints none, are a group whose pinned members are flagged and other members held.
+  const survivors = created.filter((c) => !collided.has(c));
+  const isPinned = new Set(survivors.filter((c) => isPinnedCandidate(c.entry, c.record, pins)));
+  const pinsByKey = new Map<string, ActaPin[]>();
+  for (const p of [...pins.values()].flat()) {
+    const parsed = p.idStatus === 'minted' ? parseId(p.id) : null;
+    if (parsed === null) continue;
+    const k = `${parsed.issuer}|${parsed.slug}|${parsed.year}`;
+    pinsByKey.set(k, [...(pinsByKey.get(k) ?? []), p]);
+  }
+  // Two references a curated row rules distinct acts (ACTA_DISTINCT), in either direction.
+  const distinctPairs = new Set(Object.entries(options.actaDistinct ?? ACTA_DISTINCT)
+    .flatMap(([k, row]) => row.distinctFrom.flatMap((o) => [`${k}|${o}`, `${o}|${k}`])));
+  const distinct = (a: string, b: string) => distinctPairs.has(`${a}|${b}`);
+  // The minted pins by issuer and incipit, any year (PR #79): a pinned record absent from the run
+  // (its entry held, or gone) is compared by incipit as a present one is, not by slug and year alone.
+  const pinsBySlug = new Map<string, ActaPin[]>();
+  for (const p of [...pins.values()].flat()) {
+    const parsed = p.idStatus === 'minted' && p.incipit !== undefined ? parseId(p.id) : null;
+    if (parsed === null) continue;
+    const k = `${parsed.issuer}|${incipitSlug(p.incipit!)}`;
+    pinsBySlug.set(k, [...(pinsBySlug.get(k) ?? []), p]);
+  }
+  // A survivor answers to its pin in either form: the collision pass gives a year-form id its full date later.
+  const present = new Set([...docs.map((d) => d.id), ...survivors.flatMap((c) => [c.record.id,
+    ...(c.record.incipit !== undefined ? [mintId(c.record.issuerId, c.record.incipit, c.record.date, { fullDate: true })] : [])])]);
+  const ref = (c: ActaCreated) => `${citeRef(c.entry)}, ${c.record.genre}, ${c.record.date}`;
+  const named = (ps: ActaPin[]) => ps.map((p) => `${p.id} (pinned on ${citeRef(p.acta)})`).join(', ');
+  const inRunHeld = new Set<ActaCreated>();
+  for (const c of survivors) {
+    if (isPinned.has(c) || c.record.idStatus !== 'minted') continue;
+    const taken = (pinsByKey.get(collisionKey(c.record)) ?? []).filter((p) => pinKey(p.acta) !== pinKey(c.entry));
+    if (!taken.length) {
+      const own = parseId(c.record.id);
+      const absent = own === null ? [] : (pinsBySlug.get(`${own.issuer}|${incipitSlug(c.record.incipit!)}`) ?? [])
+        .filter((p) => pinKey(p.acta) !== pinKey(c.entry) && !present.has(p.id) && !distinct(pinKey(c.entry), pinKey(p.acta)));
+      if (absent.length) {
+        inRunHeld.add(c);
+        hold(c.entry, 'same-incipit-elsewhere', `the pinned record ${named(absent)} carries the incipit *${c.record.incipit}* and is not of this run; two acts can share an incipit, but the index can print one act twice, and a human decides`);
+      }
+      continue;
+    }
+    inRunHeld.add(c);
+    // A pin of the year form would be re-minted to the full date by the collision pass; a pin
+    // already of the full-date form is left alone by that pass, so the concern is identity.
+    const yearForm = taken.filter((p) => !/-\d{4}-\d{2}-\d{2}$/.test(p.id));
+    const fullDate = taken.filter((p) => /-\d{4}-\d{2}-\d{2}$/.test(p.id));
+    hold(c.entry, 'id-collision', [
+      ...(yearForm.length ? [`${named(yearForm)} already carries the slug of *${c.record.incipit}* in ${c.record.date.slice(0, 4)}; minting beside it would put the pinned id through the collision pass, and a pinned id is permanent`] : []),
+      ...(fullDate.length ? [`the pinned act ${named(fullDate)} shares the incipit *${c.record.incipit}* and the year ${c.record.date.slice(0, 4)}; a human decides whether the entry is the same act`] : []),
+    ].join('; '));
+  }
+  const groupBy = (key: (c: ActaCreated) => string | null) => {
+    const m = new Map<string, ActaCreated[]>();
+    for (const c of survivors) {
+      const k = key(c);
+      if (k !== null) m.set(k, [...(m.get(k) ?? []), c]);
+    }
+    return m;
+  };
+  const slugKey = (c: ActaCreated) => (c.record.idStatus === 'minted' && c.record.incipit !== undefined ? `${c.record.issuerId}|${incipitSlug(c.record.incipit)}` : null);
+  const dateKey = (c: ActaCreated) => `${c.record.issuerId}|${c.record.date}`;
+  const bySlug = groupBy(slugKey);
+  const byDate = groupBy(dateKey);
+  const rules: { reason: 'same-incipit-elsewhere' | 'possible-identity'; others: (c: ActaCreated) => ActaCreated[]; note: (others: ActaCreated[]) => string }[] = [
+    {
+      reason: 'same-incipit-elsewhere',
+      others: (c) => (bySlug.get(slugKey(c) ?? '') ?? []).filter((o) => pinKey(o.entry) !== pinKey(c.entry) && !distinct(pinKey(c.entry), pinKey(o.entry))),
+      note: (others) => `another entry of the run carries the same incipit (${others.map(ref).join('; ')}); two acts can share an incipit, but the index can print one act twice, in two volumes or under two headings, and a human decides`,
+    },
+    {
+      reason: 'possible-identity',
+      others: (c) => (byDate.get(dateKey(c)) ?? [])
+        .filter((o) => pinKey(o.entry) !== pinKey(c.entry) && (c.record.incipit === undefined || o.record.incipit === undefined)),
+      note: (others) => `another entry of the run bears the date on another reference, and one of the two prints no incipit (${others.map(ref).join('; ')}); only the documents' own text can say whether they are one act (#31)`,
+    },
+  ];
+  for (const rule of rules) {
+    for (const c of survivors) {
+      const others = rule.others(c);
+      if (!others.length) continue;
+      const note = rule.note(others);
+      const candidates = others.map((o) => candidate(o.record));
+      if (!isPinned.has(c)) {
+        if (!inRunHeld.has(c)) hold(c.entry, rule.reason, note, candidates);
+        inRunHeld.add(c);
+        continue;
+      }
+      // A pinned member is flagged once per reason: beside a flag the widened guard raised,
+      // the run's candidates join it.
+      // Pinned-only while every candidate, of the shelf or of the run, is a pinned record of the run.
+      const pinnedOnly = others.every((o) => isPinned.has(o));
+      const prior = flagged.find((f) => f.record === c.record && f.reason === rule.reason);
+      if (prior === undefined) flagged.push({ entry: c.entry, record: c.record, reason: rule.reason, note, candidates, pinnedOnly });
+      else { prior.note += `; ${note}`; prior.candidates.push(...candidates); prior.pinnedOnly &&= pinnedOnly; }
+    }
+  }
+  for (const c of inRunHeld) collided.add(c);
+  const kept = created.filter((c) => !collided.has(c));
+  // A pin of the full-date form was minted beside a same-year peer (invariant 11). Where the
+  // guards above held every such peer, nothing is left to lead the collision pass to restore
+  // the full date: the retained record takes its pin's id here, the pin being permanent
+  // (PR #79). Beside a surviving peer -- kept, or a document of the shelf -- the year form
+  // stands, and the collision pass extends both, as before.
+  const peerKeys = new Map<string, number>();
+  for (const d of [...docs, ...kept.map((c) => c.record)]) {
+    if (d.idStatus === 'minted' && !d.series) peerKeys.set(collisionKey(d), (peerKeys.get(collisionKey(d)) ?? 0) + 1);
+  }
+  // Old id to the restored one: a kept record's year-form key is its own (peerKeys), so each old id is one record's.
+  const restored = new Map<string, string>();
+  const restoredRecords = new Set<DocumentRecord>();
+  for (const c of kept) {
+    const r = c.record;
+    if (r.idStatus !== 'minted' || r.series || r.incipit === undefined || peerKeys.get(collisionKey(r))! > 1) continue;
+    const fullId = mintId(r.issuerId, r.incipit, r.date, { fullDate: true });
+    if (r.id !== fullId && (pins.get(pinKey(c.entry)) ?? []).some((p) => p.idStatus === 'minted' && p.id === fullId)) {
+      restored.set(r.id, fullId);
+      restoredRecords.add(r);
+      r.id = fullId;
+    }
+  }
+  // The holds and flags above copied the record's id before its restoration (candidates, and
+  // notes such as keptNote): they name it by its restored id. A candidate is renewed only if
+  // it was copied from the restored record (sourceOf: a held twin of its id, date and title
+  // keeps its own); a note's id as a whole token, so a year-form id is not rewritten inside a
+  // full-date one, and not where it names a pin of another reference (` (pinned on `: named).
+  if (restored.size) {
+    const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const token = new RegExp(`(?<![\\w:/-])(${[...restored.keys()].map(escape).join('|')})(?![\\w-])(?! \\(pinned on )`, 'g');
+    const renew = (c: ActaCandidate): ActaCandidate => {
+      const src = sourceOf.get(c);
+      return src !== undefined && restoredRecords.has(src) ? { ...c, id: src.id } : c;
+    };
+    for (const row of [...held, ...flagged]) {
+      row.candidates = row.candidates.map(renew);
+      row.note = row.note.replace(token, (m) => restored.get(m)!);
+    }
+  }
+  const keptRecords = new Set(kept.map((c) => c.record));
+  return { created: kept, held, flagged: flagged.filter((f) => keptRecords.has(f.record)) };
 }

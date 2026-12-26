@@ -21,7 +21,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_YEARS, applyCuratedReferences, loadActaIndexes } from './src/acta/join.js';
 import { matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
-import { createFromActa, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason } from './src/acta/create.js';
+import {
+  candidateKey, createFromActa, CREATED_CATEGORIES, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason,
+} from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
 import type { ActaEntry } from './src/acta/index.js';
@@ -43,6 +45,8 @@ const allEntries = [...parsedAll.values()].flatMap((p) => p.entries);
 const resultAll = matchActa(allEntries, docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
 applyCuratedReferences(resultAll, docs);   // as the harvest applies them (join.ts); none touches 2015-2024
 const creationAll = createFromActa(resultAll, docs);
+/** The records the run writes, by candidateKey: a hold's candidate outside them is another entry of the run, held (PR #79). */
+const written = new Set([...docs, ...creationAll.created.map((c) => c.record)].map(candidateKey));
 // This report's scope: the ten index PDFs of 2015-2024.
 const years = ACTA_YEARS.map(String).filter((y) => parsedAll.has(y));
 const parsed = new Map(years.map((y) => [y, parsedAll.get(y)!]));
@@ -166,10 +170,10 @@ function belief(u: ActaUnmatched): string {
 /** `a-1, a-2, … a-7` collapses to `a-1…7` when every candidate differs only by its ordinal. */
 function candidateList(cs: ActaCandidate[]): string {
   const m = cs.map((c) => c.id.match(/^(.*-\d{4}-\d{2}-\d{2})-(\d+)$/));
-  if (cs.length > 3 && m.every((x) => x !== null) && new Set(m.map((x) => x![1])).size === 1) {
+  if (cs.length > 3 && m.every((x) => x !== null) && new Set(m.map((x) => x![1])).size === 1 && !cs.some((c) => heldCandidate(c, written))) {
     return `the ${cs.length} provisional records \`${m[0]![1]}-${m[0]![2]}…${m[cs.length - 1]![2]}\``;
   }
-  return cs.map((c) => `\`${c.id}\`${c.incipit ? ` (*${md(c.incipit)}*)` : ''}`).join(', ');
+  return cs.map((c) => `\`${c.id}\`${c.incipit ? ` (*${md(c.incipit)}*)` : ''}${heldCandidate(c, written) ? ` ${HELD_NOT_MINTED_MARK}` : ''}`).join(', ');
 }
 
 /** The annual series an entry's description names outright, by its *Dies Mundialis* (or *Quadragesima*, or *Urbi et Orbi*). */
@@ -261,8 +265,13 @@ p('   evidence: the 40 ambiguous entries (§4) and the 12 documents two entries 
 p(`2. **The Francis shelves are selections, and the index is the record.** The index names ${constitutionsInIndex()} apostolic constitutions and ${lettersInIndex()}`);
 p('   apostolic letters over 2015–2024; vatican.va\'s apost_constitutions and apost_letters shelves carry 49 and 59 (plain) for the');
 p('   same pontificate, and the *bulls* shelf none of the ' + decretals + ' canonisation decretals. Almost every unmatched entry of §6 is a');
-p('   **shelf gap** of this kind, and every one prints an incipit, a date and a page: phase 2a made ' + creation.created.length + ' of them documents (§8)');
-p('   and held ' + creation.held.length + ' with a reason (§9).');
+// §6's entries (harvestedness 'yes', as unmatchedBy reads them below): the index prints a page for
+// every one, and a day for all but the month-only ones, counted here, not typed.
+const sec6MonthOnly = result.unmatched.filter((u) => harvestedness(u.entry) === 'yes' && !/^\d{4}-\d{2}-\d{2}$/.test(u.entry.date));
+p('   **shelf gap** of this kind, or since #72 a letter or message of a shelf not harvested, and every one prints a page and'
+  + (sec6MonthOnly.length === 0 ? ' a date:'
+    : ` all but ${sec6MonthOnly.length} a full date (${sec6MonthOnly.map((u) => `${label(u.entry)}, ${cite(u.entry)}, the month only`).join('; ')}):`));
+p('   the creator made ' + creation.created.length + ' of them documents (§8) and held ' + creation.held.length + ' with a reason (§9).');
 p('3. **The index\'s chronology is not reliable at the ditto mark — and once it was the parser.** Two acts the shelf holds are');
 p('   entered under the wrong month (*Vultum Dei quaerere* reads 29 July for 29 June; *De concordia inter Codices* 31 March for');
 p('   31 May) and are matched by the curated corrections of `curation.ts`, each quoting the act\'s own dating formula. The third');
@@ -297,13 +306,19 @@ p('   (a page split `76 4`, ditto marks read `? ?`, a page glued to a footnote d
     byClass.set(k, (byClass.get(k) ?? 0) + 1);
   }
   const provisional = born.filter((c) => c.record.idStatus === 'provisional').length;
+  const provisionalByClass = new Map<string, number>();
+  for (const c of born.filter((x) => x.record.idStatus === 'provisional')) {
+    const k = `${c.record.genre}${c.record.characteristics?.length ? '+' + c.record.characteristics.join('+') : ''}`;
+    provisionalByClass.set(k, (provisionalByClass.get(k) ?? 0) + 1);
+  }
   const quoted = born.filter((c) => c.entry.quoted).length;
   const minted = born.length - provisional;
   const guard = creation.held.filter((h) => ['class-mismatch', 'possible-identity', 'near-miss', 'same-incipit-elsewhere'].includes(h.reason)).length;
   const collisions = creation.held.filter((h) => h.reason === 'id-collision').length;
   p(`8. **The shelves\' gaps are now documents, and the guard held ${guard}** (the four guard reasons of §9; ${collisions} more by the id-collision rule)**.** ${born.length} AAS-only documents (§8): `
-    + [...byClass].sort().map(([k, n]) => `${n} ${k}`).join(', ') + `; ${provisional} provisional (a constitution the index names`);
-  p('   by toponym only), and the rest minted from the index\'s incipit exactly as a shelf incipit mints. None carries `incipitLang`:');
+    + [...byClass].sort().map(([k, n]) => `${n} ${k}`).join(', ') + `; ${provisional} provisional (an act the index names without an incipit:`);
+  p(`   ${[...provisionalByClass].sort().map(([k, n]) => `${n} ${k}`).join(', ')}),`);
+  p('   and the rest minted from the index\'s incipit exactly as a shelf incipit mints. None carries `incipitLang`:');
   p(`   the index wraps the beatification letters\' Latin incipits in guillemets as it does vernacular ones (${quoted} of the ${minted} minted`);
   p('   records are quoted), so the guillemets mark a quotation, not a language, and the shelf harvest sets the field nowhere (spec §4,');
   p('   corrected in PR #32).');
@@ -450,8 +465,8 @@ for (const [k, us] of unmatchedBy('partly')) {
 p('## 8. Created from the Acta');
 p();
 p('The AAS-only documents (`tools/src/acta/create.ts`): an entry the join left unmatched, in a category the registry creates from');
-p('the *Acta* (encyclicals, exhortations, constitutions, motu proprio, apostolic letters, and the bull class — decretals, *sub plumbo*');
-p('letters — insofar as the pope\'s shelf for the class is harvested), dated within the pontificate, not ambiguous, not claiming a');
+p(`the *Acta* (${Object.keys(CREATED_CATEGORIES).map((k) => `*${k}*`).join(', ')}) for every pope, no shelf gating creation`);
+p('(#72), dated within the pontificate, not ambiguous, not claiming a');
 p('document another entry claims, named by no curated hold, and clear of the duplicate guard (§9). Each becomes a record with the');
 p('id the shelf\'s rule would mint from the index\'s incipit (provisional, `{genre}-{date}`, for a constitution the index names by');
 p('toponym only), the index entry as its title, `source.shelf` `aas/{year}` with `url: null`, and `acta` as its citation and its source.');
@@ -505,7 +520,7 @@ p();
     byClass.set(k, (byClass.get(k) ?? 0) + 1);
   }
   p('By issuer: ' + [...byIssuer].sort().map(([k, n]) => `\`${k}\` ${n}`).join('; ') + '. By class: '
-    + [...byClass].sort().map(([k, n]) => `${k} ${n}`).join('; ') + '. Provisional (toponym only): '
+    + [...byClass].sort().map(([k, n]) => `${k} ${n}`).join('; ') + '. Provisional (no incipit read): '
     + creation.created.filter((c) => c.record.idStatus === 'provisional').length + '.');
   p();
   // The material for a circumscription-keyword PR (spec §4): the index's own verbs.
@@ -580,13 +595,13 @@ p('## 9. Held');
 p();
 p('Every entry of a harvested category that was neither matched nor created, per reason. The four guard reasons of spec §3 —');
 p('*class mismatch*, *possible identity*, *near-miss*, *same incipit elsewhere* — carry the candidate ids; the rest are the');
-p('creation conditions of §2 (a category not created from the *Acta*, a shelf not harvested for the pope, an act of an earlier');
-p('pontificate, an ambiguous entry, a document two entries claim) and the one case the identifier scheme cannot resolve (two');
-p('entries of one date with one incipit). A hold is released by a curated row, never by loosening a rule.');
+p('creation conditions of §2 (a category not created from the *Acta*, an act of an earlier pontificate, an ambiguous entry, a');
+p('document two entries claim; no shelf gates creation since #72, the guard deciding whether the pope\'s harvested records hold');
+p('the act) and the one case the identifier scheme cannot resolve (two entries of one date with one incipit). A hold is released');
+p('by a curated row, never by loosening a rule.');
 p();
 const HOLD_LABELS: Record<HoldReason, string> = {
-  'not-created-category': 'Category not created from the Acta (the shelf that carries the class is not harvested)',
-  'shelf-not-harvested': 'Shelf not harvested for the pope',
+  'not-created-category': 'Category not created from the Acta (NOT_CREATED)',
   'pope-not-harvested': 'Pope not harvested',
   'date-before-pontificate': 'Date before the pontificate',
   'ambiguous': 'Ambiguous (§4)',

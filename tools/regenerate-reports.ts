@@ -59,6 +59,8 @@ const REPORTS: readonly Report[] = [
   { out: '2026-09-22-ass-survey.md', generator: 'tools/survey-ass.ts', args: [], store: true },
   // Phase 2c-iii (PR 1): the briefs the scan misses, measured against the same store.
   { out: '2026-12-23-ass-briefs.md', generator: 'tools/ass-briefs-report.ts', args: [], store: true },
+  // #72 (PR 2): the ungated AAS creator, measured before it is applied; reads the fixtures, data/ and the pins.
+  { out: '2026-12-24-aas-ungated.md', generator: 'tools/aas-ungated-report.ts', args: [] },
 ];
 
 const skipStore = process.argv.includes('--skip-store');

@@ -1,5 +1,27 @@
 [
   {
+    "id": "mag:paulus-vi/quinquagesimum-1963",
+    "title": "Quinquagesimum. Ad Emum P. D. Alfonsum tit. S. Calixti S. R. E. Presbyterum Cardinalem Castaldo, Archiepiscopum Neapolitanum et Episcopum Puteolanum, decem ab inito Sacerdotio implentem lustra",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-06-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quinquagesimum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 668
+    }
+  },
+  {
     "id": "mag:paulus-vi/belemensis-de-para-1963",
     "title": "Belemensis de Parà",
     "idStatus": "minted",
@@ -54,6 +76,28 @@
       "volume": 56,
       "year": 1964,
       "page": 293
+    }
+  },
+  {
+    "id": "mag:paulus-vi/mirabilis-deus-1963",
+    "title": "Mirabilis Deus. Ad Revmum Patrem Basilium M. Heiser, Moderatorem Generalem Ordinis Fratrum Minorum Conventualium, tertio exeunte saeculo ex quo S. Iosephus a Cupertino piissime obdormivit in Domino",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-06-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Mirabilis Deus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 736
     }
   },
   {
@@ -201,6 +245,27 @@
       "volume": 55,
       "year": 1963,
       "page": 665
+    }
+  },
+  {
+    "id": "mag:paulus-vi/letter-1963-07-03",
+    "title": "Ad Emum P. D. Franciscum S. R. E. Cardinalem Bracci, sexaginta ab inito Sacerdotio impletos annos celebraturum",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 859
     }
   },
   {
@@ -450,6 +515,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/sexagesimum-1963",
+    "title": "Sexagesimum. Ad Emum P. D. Iosephum tit. S. Priscae S. R. E. Presb. Cardinalem da Costa Nunes, sexagesimum ab inito Sacerdotio impletum annum celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sexagesimum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 669
+    }
+  },
+  {
     "id": "mag:paulus-vi/nampulensis-1963",
     "title": "Nampulensis",
     "idStatus": "minted",
@@ -479,6 +566,50 @@
       "volume": 56,
       "year": 1964,
       "page": 499
+    }
+  },
+  {
+    "id": "mag:paulus-vi/quamvis-prorsus-1963",
+    "title": "Quamvis prorsus. Ad Emum P. D. Franciscum S. R. E. Cardinalem Roberti, Supremi Tribunalis Signaturae Apostolicae Praefectum, decem lustra implentem ex quo Sacerdotio est auctus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quamvis prorsus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 738
+    }
+  },
+  {
+    "id": "mag:paulus-vi/tibi-mox-1963",
+    "title": "Tibi mox. Ad Emum P. D. Ferdinandum tit. S. Eustaehii S. R. E. Presbyterum Cardinalem Cento, Paenitentiarium Maiorem, octogesimum natalem celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-07-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Tibi mox",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 670
     }
   },
   {
@@ -679,6 +810,50 @@
       "volume": 56,
       "year": 1964,
       "page": 295
+    }
+  },
+  {
+    "id": "mag:paulus-vi/recens-percepimus-1963",
+    "title": "Recens percepimus. Ad Emum P. D. Iosephum S. R. E. Card. Pizzardo, Episcopum Albanensem et S. Congregationis Seminariis et Universitatibus Studiorum praepositae Praefectum, ab inito Sacerdotio sexagesimum annum celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-08-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Recens percepimus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 739
+    }
+  },
+  {
+    "id": "mag:paulus-vi/quod-apostolici-1963",
+    "title": "Quod Apostolici. Ad Emum P. D. Eugenium S. R. E. Card. Tisserant, Episcopum Ostiensem, Portuensem et Sanctae Rufinae, Sacri Cardinalium Collegii Decanum et Collegio Praesidum Concilii Oecumenici Vaticani II antistantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-09-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quod Apostolici",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 740
     }
   },
   {
@@ -1700,6 +1875,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/ad-ecclesiam-1963",
+    "title": "Ad Ecclesiam. Ad Revmum P. Mauritium Quéguiner, Moderatorem Generalem Societatis Parisiensis missionum ad exteras gentes, tertio saecudo volvente ab eadem Societate constituta",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-12-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ad Ecclesiam",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 23
+    }
+  },
+  {
     "id": "mag:paulus-vi/qui-plenus-1963",
     "title": "Qui plenus. Sanctus Stephanus Protomartyr praecipuus municipii Cotiniolae Patronus eligitur",
     "idStatus": "minted",
@@ -1961,6 +2158,28 @@
     },
     "actKind": "liturgical",
     "sourceGenreLabel": "messages/urbi_et_orbi"
+  },
+  {
+    "id": "mag:paulus-vi/perlatum-nobis-1963",
+    "title": "Perlatum Nobis. Ad Emum P. D. Hamletum Ioannem titulo Ecclesiae suburbicariae Tusculanae S. R. E. Card. Cicognani, publicis Ecclesiae negotiis praepositum, quem Legatum deligit ad sollemnia Tarracone agenda ob undevicesimum revolutum saeculum a S. Pauli Apostoli in Hispaniam adventu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1963-12-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Perlatum Nobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 180
+    }
   },
   {
     "id": "mag:paulus-vi/mexicanae-texcocensis-1964",
@@ -2471,6 +2690,28 @@
       "volume": 56,
       "year": 1964,
       "page": 915
+    }
+  },
+  {
+    "id": "mag:paulus-vi/neo-eboraci-1964",
+    "title": "Neo-Eboraci. Ad Emum P. D. Paulum tit. Sancti Andreae Apostoli de Hortis S. R. E. Presb. Cardinalem Marella, quem Legatum deligit, ut auspicalibus ritibus Neo-Eboraci praesideat, quibus bonorum artium ex omnibus nationibus Expositio instaurabitur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-02-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Neo-Eboraci",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 357
     }
   },
   {
@@ -3032,6 +3273,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/ad-te-dilecte-1964",
+    "title": "Ad te, Dilecte. Ad Emum P. D. Iacobum S. R. E. Presb. Cardinalem Lercaro, Archiepiscopum Bononiensem, decem eelebraturum lustra, ex quo est auctus Sacerdotio",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-04-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ad te, Dilecte",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 424
+    }
+  },
+  {
     "id": "mag:paulus-vi/spiritus-paracliti-1964",
     "title": "Spiritus Paracliti",
     "idStatus": "minted",
@@ -3175,6 +3438,50 @@
     "sourceGenreLabel": "motu_proprio"
   },
   {
+    "id": "mag:paulus-vi/lusitania-inclita-1964",
+    "title": "Lusitania, inclita. Ad Emum P. D. Emmanuelem Sanctae Romanae Ecclesiae Presb. Cardinalem Gonçalves Cerejeira, Patriarcham Lisbonensem, quem Legatum eligit, ut sollemnibus praesideat eelebritatibus indictis centesimo exacto anno, ex quo B. Maria Virgo Immaculata excoli coepta 'est in montis « Samerio » sacrario",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-05-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Lusitania, inclita",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 562
+    }
+  },
+  {
+    "id": "mag:paulus-vi/dies-qui-1964",
+    "title": "Dies qui. Ad Einum P. D. Richardum Sanctae Romanae Ecclesiae Presb. Cardinalem Cushing, Archiepiscopum Bostoniensem, quinque exacta lustra ab accepta episcopali consecratione eelebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-05-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Dies qui",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 563
+    }
+  },
+  {
     "id": "mag:paulus-vi/quaeramus-gratiam-1964",
     "title": "Quaeramus gratiam. Beata Maria Virgo a Gratiis constituitur Patrona principalis dioecesis Thelesinae seu Cerretanae, una cum Sancto Antonio de Padua, Confessore et Ecclesiae Doctore",
     "idStatus": "minted",
@@ -3194,6 +3501,50 @@
       "volume": 57,
       "year": 1965,
       "page": 155
+    }
+  },
+  {
+    "id": "mag:paulus-vi/festa-anniversaria-1964",
+    "title": "Festa anniversaria. Ad Excinum P. D. Hermannum Schaufele, Archiepiscopum Friburgensem, quinquaginta et quingentis exactis annis ab inito Constantiensi Concilio",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-05-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Festa anniversaria",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 683
+    }
+  },
+  {
+    "id": "mag:paulus-vi/sacrosancta-ecclesia-1964",
+    "title": "Sacrosancta ecclesia. Ad Emum P. D. Paulum tit. S. Andreae Apostoli de Hortis S. R. E. Presb. Cardinalem Marella, quem Legatum deligit ac renuntiat, ut Parisiensi institutae celebrationi praesideat, octavo saeculo volvente ex quo princeps templum, B. Mariae Virgini receptae sideribus sacrum, exstrui coeptum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-05-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sacrosancta ecclesia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 426
     }
   },
   {
@@ -3266,6 +3617,28 @@
       "volume": 57,
       "year": 1965,
       "page": 156
+    }
+  },
+  {
+    "id": "mag:paulus-vi/perlatum-est-1964",
+    "title": "Perlatum est. Ad Emum P. D. Ioannem S. R. E. Presb. Cardinalem Landázuri Ricketts, Archiepiscopum Limanum, quem Legatum eligit, ut sexto Eucharistico Conventui, ex universa Hispana Natione Legione celebrando, praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-06-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Perlatum est",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 685
     }
   },
   {
@@ -3412,6 +3785,28 @@
       "volume": 57,
       "year": 1965,
       "page": 361
+    }
+  },
+  {
+    "id": "mag:paulus-vi/caritatis-insigne-1964",
+    "title": "Caritatis insigne. Ad Revmum P. Carolum Mansfeld, Ordinis Clericorum Regularium Ministrantium Infirmis Generalem Praefectum, ob celebranda sollemnia a piissimo obitu S. Camilli de Lellis trecentesimo et quinquagesimo revoluto anno",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-07-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Caritatis insigne",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 744
     }
   },
   {
@@ -3676,6 +4071,28 @@
       "volume": 58,
       "year": 1966,
       "page": 42
+    }
+  },
+  {
+    "id": "mag:paulus-vi/anconae-in-vigilia-1964",
+    "title": "Anconae in vigilia. Ad Excmos PP. DD. Marium Castellano, Archiepiscopum Senensem, Antonium Santin, Archiepiscopum-Episcopum Tergestinum et Iustinopolitanum, Carolum Baldini, Episcopum Clusinum et Pientinum : quinto exacto saeculo a Pii Pp. II obitu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-08-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Anconae in vigilia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 933
     }
   },
   {
@@ -4496,6 +4913,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/quartum-hisce-1964",
+    "title": "Quartum hisce. Ad Emum P. D. Iosephum tit. S. Priscae S. R. E. Presb. Cardinalem da Costa Nunes, quem legatum eligit ut Macai sollemnibus praesideat, quarto impleto saeculo a parato in ea urbe Missionalium in Sinas ingressu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-11-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quartum hisce",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 158
+    }
+  },
+  {
+    "id": "mag:paulus-vi/bombayae-in-urbe-1964",
+    "title": "Bombayae in urbe. Emo P. D. Gregorio Petro S. R. E. Cardinali Agagianian, Sacri Consilii Christiano Nomini Propagando Praefecto, quem Legatum a Latere mittit ad Eucharisticum Bombayensem ex omnibus gentibus Conventum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-11-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Bombayae in urbe",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 975
+    }
+  },
+  {
     "id": "mag:paulus-vi/ptolemaidensis-melchitarum-1964",
     "title": "Ptolemaidensis Melchitarum",
     "idStatus": "minted",
@@ -4569,6 +5030,28 @@
       "volume": 57,
       "year": 1965,
       "page": 629
+    }
+  },
+  {
+    "id": "mag:paulus-vi/in-bombayensi-1964",
+    "title": "In Bombayensi. Ad Emum P. D. Gregorium Petrum S. R. E. Cardinalem Agagianian, Sacri Consilii Fidei Propagandae Praefectum, quem, Bombayensi Eucharistico Conventu ex omnibus gentibus coacto, Goam mittit, S. Francisci Xaverii sacras veneraturum exuvias",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-11-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "In Bombayensi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 977
     }
   },
   {
@@ -4731,6 +5214,50 @@
     "sourceGenreLabel": "apost_constitutions"
   },
   {
+    "id": "mag:paulus-vi/in-gongo-1964",
+    "title": "In Gongo. Ad Archiepiscopos, Episcopos ceterosque locorum Ordinarios Congi, ob tristia rerum adiuncta calamitososque eventus, quae illam Africae regionem afflixerunt",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-12-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "In Gongo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 160
+    }
+  },
+  {
+    "id": "mag:paulus-vi/depuis-notre-1964",
+    "title": "Depuis Notre. Ad Exciños Ecclesiarum Orientalium Patriarchas, Sedem habentes in regionibus quas Arabicae gentes incolunt, anno volvente ab itinere a Beatissimo Patre in Palaestinam peracto",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1964-12-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Depuis Notre",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 163
+    }
+  },
+  {
     "id": "mag:paulus-vi/merita-laude-1964",
     "title": "Merita laude",
     "idStatus": "minted",
@@ -4832,6 +5359,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/quod-societas-1965",
+    "title": "Quod Societas. Ad Revmum D. Villelmum Moehler, Societatis Apostolatus Catholici Rectorem Generalem, cum eius Institutum moderationi Operis a Schoenstatt appellati renuntiavit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-01-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quod Societas",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 227
+    }
+  },
+  {
     "id": "mag:paulus-vi/bhagalpurensis-1965",
     "title": "Bhagalpurensis",
     "idStatus": "minted",
@@ -4861,6 +5410,28 @@
       "volume": 58,
       "year": 1966,
       "page": 122
+    }
+  },
+  {
+    "id": "mag:paulus-vi/laudando-probandoque-1965",
+    "title": "Laudando probandoque. Ad Emum P. D. Paulum tit. S. Andreae Apostoli de Hortis S. R. E. Presb. Cardinalem Marella, Secretariatus pro non christianis Praesidem, quem Legatum deligit, ut in Iaponia sacris sollemnibus praesideat, saeculo exacto postquam in illas oras catholici Missionales reversi sunt",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-01-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Laudando probandoque",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 375
     }
   },
   {
@@ -4911,6 +5482,28 @@
       "volume": 57,
       "year": 1965,
       "page": 715
+    }
+  },
+  {
+    "id": "mag:paulus-vi/in-dominiciana-republica-1965",
+    "title": "In Dominiciana Republica. Ad Emum P. D. Rádulfum tit. S. Bernardi ad Thermas S. R. E. Presbyterum Cardinalem Silva Henriquez, Archiepiscopum Sancti Iacobi in Chile, quem Legatum eligit, ut celebritatibus praesideat gemini Mariologici et Marialis ex omnibus nationibus Conventus in Dominiciana Republica cogendi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-02-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "In Dominiciana Republica",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 376
     }
   },
   {
@@ -5387,6 +5980,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/gregorii-mendel-1965",
+    "title": "Gregorii Mendel. Al Revmum Patrem Lucianum Rubio, Ordinis Fratrum S. Augustini Moderatorem Generalem, primo exeunte saeculo, ex quo Gregorius Mendel, religiosus ex eo Ordine sodalis, scriptam relationem protulit «Versuche über Pflanzen Hybriden » a se nuncupatam",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-02-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Gregorii Mendel",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 309
+    }
+  },
+  {
     "id": "mag:paulus-vi/benignissimus-deus-1965",
     "title": "Benignissimus Deus",
     "idStatus": "minted",
@@ -5460,6 +6075,28 @@
       "volume": 57,
       "year": 1965,
       "page": 574
+    }
+  },
+  {
+    "id": "mag:paulus-vi/galviae-in-hibernia-1965",
+    "title": "Galviae in Hibernia. Ad Emum P. D. Richardum Iacobum S. R. E. Cardinalem Cushing, Archiepiscopum Bostoniensem, quem Legatum deligit, ut sacris caerimoniis praesideat consecrationis reaedificatae Cathedralis Aedis Galviensis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-03-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Galviae in Hibernia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 718
     }
   },
   {
@@ -5644,6 +6281,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/aurora-praenuntia-1965",
+    "title": "Aurora, praenuntia. Ad Emum P. D. Hildebrandum tit. S. Sebastiani ad Catacumbas S. R. B. Presb. Cardinalem Antoniutti, Sacri Consilii Religiosis Ordinibus Sodalitatibusque praepositi Praefectum, quem Legatum mittit, ut Caebuae celebritatibus praesideat, quarto saeculo volvente ex quo Evangelium in Insulis Philippinis primum est annuntiatum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-03-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Aurora, praenuntia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 500
+    }
+  },
+  {
     "id": "mag:paulus-vi/amplissimo-in-coetu-1965",
     "title": "Amplissimo in coetu",
     "idStatus": "minted",
@@ -5691,6 +6350,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/la-venue-1965",
+    "title": "La venue. Ad S. S. Athenagoram I, Patriarcham Oecumenicum Constantinopolitanum, consiliis Beatissimo Patri renuntiatis, ' quae in tertio Coetu Ecclesiarum Orientalium ab Apostolica Sede seiunctarum Rhodi habito capta sunt",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-03-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "La venue",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 379
+    }
+  },
+  {
     "id": "mag:paulus-vi/qui-res-africanas-1965",
     "title": "Qui res Africanas. Delegatio Apostolica Africae Centralis seu Taundensis erigitur",
     "idStatus": "minted",
@@ -5710,6 +6391,28 @@
       "volume": 57,
       "year": 1965,
       "page": 578
+    }
+  },
+  {
+    "id": "mag:paulus-vi/la-diletta-1965",
+    "title": "La diletta. Ad Excmum P. D. Carolum Maccari, Archiepiscopum - Episcopum Montis Regalis in Pedemonte, ob celebranda in illa dioecesi sollemnia, quarto saeculo volvente ex quo S. Pius Papa V, qui eam Sacer Praesul rexit, ad Summum Pontificatum est evectus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-04-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "La diletta",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 502
     }
   },
   {
@@ -5865,6 +6568,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/nous-avons-1965",
+    "title": "Nous avons. Ad clarissimum virum Raimundum Manzini, Sodalitatis v. d. « Union Internationale de la Presse Catholique » Praesidem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-05-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nous avons",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 579
+    }
+  },
+  {
     "id": "mag:paulus-vi/aenaria-insula-1965",
     "title": "Aenaria insula",
     "idStatus": "minted",
@@ -5944,6 +6669,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/nobiscum-deus-1965",
+    "title": "« Nobiscum Deus ». Ad Emum P. D. Hermenegildum tit. Reginae Apostolorum S. R. E. Presb. Cardinalem Florit, Archiepiscopum Florentinum, quem Legatum a latere constituit, ut Pisis celebritatibus praesideat decimi septimi Eucharistici Conventus ex universa Italica Natione",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-05-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nobiscum Deus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 581
+    }
+  },
+  {
     "id": "mag:paulus-vi/itabirensis-1965",
     "title": "Itabirensis",
     "idStatus": "minted",
@@ -5976,6 +6723,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/the-inauguration-1965",
+    "title": "The inauguration. Ad Emum P. D. Ioannem Carmelum S. R. E. Cardinalem Heenan, Archiepiscopum Vestmonasteriensem, Magnum Cancellarium Athenaei Heytropensis Studiorum Ecclesiasticorum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-06-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "The inauguration",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 630
+    }
+  },
+  {
     "id": "mag:paulus-vi/lauretanae-et-recinetensis-1965",
     "title": "Lauretanae et Recinetensis",
     "idStatus": "minted",
@@ -6001,6 +6770,28 @@
       "volume": 58,
       "year": 1966,
       "page": 265
+    }
+  },
+  {
+    "id": "mag:paulus-vi/in-urbe-huancayo-1965",
+    "title": "In urbe Huancayo. Ad Emum P. D. Ioannem S. R. E. Cardinalem Landázuri Ricketts, Archiepiscopum Limanum, quem Legatum renuntiat ac deligit, ut celebritatibus et coetibus praesideat septimi ex universa Peruviana Natione Eucharistici Conventus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-06-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "In urbe Huancayo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 719
     }
   },
   {
@@ -6180,6 +6971,28 @@
       "volume": 58,
       "year": 1966,
       "page": 342
+    }
+  },
+  {
+    "id": "mag:paulus-vi/pastoralem-episcoporum-1965",
+    "title": "Pastoralem Episcoporum. Ad Emum P. D. Bernardum Ioannem S. R. E. Cardinalem Alfrink, Archiepiscopum Ultraiectensem, cui gratulatur quod Episcopi Hollandiae in pastorali epistula SS. Eucharistiae mysterium suorum christifidelium considerationi proposuerint",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-07-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Pastoralem Episcoporum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 857
     }
   },
   {
@@ -6953,6 +7766,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/vestigiis-insistens-1965",
+    "title": "Vestigiis insistens. Ad Emum P. D. Iosephum S. R. E. Cardinalem Pizzardo, Episcopum Albanensem, Sacrae Congregationis de Seminariis Studiorumque Universitatibus Praefectum, quinquagesimo anno volvente ex quo idem Sacrum Consilium est Constitutum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-11-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Vestigiis insistens",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 963
+    }
+  },
+  {
     "id": "mag:paulus-vi/postrema-sessio-1965",
     "title": "Postrema Sessio",
     "idStatus": "minted",
@@ -6970,6 +7805,50 @@
     },
     "incipit": "Postrema Sessio",
     "sourceGenreLabel": "apost_exhortations"
+  },
+  {
+    "id": "mag:paulus-vi/la-cerimonia-1965",
+    "title": "La cerimonia. Ad Emum P. D. Hamletum Ioannem S. R. C. Cardinalem Cicognani, a publicis Ecclesiae negotiis, quem deligit ut Florentiae intersit sacris sollemnibus agendis, septimo exacto saeculo ab ortu Dantis Alagherii poetae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-11-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "La cerimonia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 964
+    }
+  },
+  {
+    "id": "mag:paulus-vi/laeto-animo-1965",
+    "title": "Laeto animo. Ad Emum P. D. Eugenium S. R. E. Cardinalem Tisserant, Episcopum Ostiensem, Portuensem et S. Rufinae, Sacri Collegii Decanum et primum e Consilio Praesidentiae Concilii Oecumenici Vaticani II, quem Summus Pontifex certiorem facit* statuisse Se ut die octavo proximi mensis decembris, in festo Immaculatae Conceptionis B. Mariae Virginis, Oecumenica Synodus sollemni ritu finem habeat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-11-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Laeto animo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 898
+    }
   },
   {
     "id": "mag:paulus-vi/quiti-urbis-1965",
@@ -7091,6 +7970,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/tibi-octogesimum-1965",
+    "title": "Tibi octogesimum. Ad Emum P. D. Petrum tit. S. Laurentii in Lucina S. R. E. Presb. Cardinalem Ciriaci, Sacrae Congregationis Concilii Praefectum, octogesimum natalem celebrantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-11-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
+      "shelf": "aas/1965",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Tibi octogesimum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 57,
+      "year": 1965,
+      "page": 966
+    }
+  },
+  {
     "id": "mag:paulus-vi/xysto-pp-v-1965",
     "title": "Xysto Pp. V",
     "idStatus": "minted",
@@ -7132,6 +8033,28 @@
       "volume": 58,
       "year": 1966,
       "page": 200
+    }
+  },
+  {
+    "id": "mag:paulus-vi/periucundo-animo-1965",
+    "title": "Periucundo animo. Ad Emum P. D. Aloisium S. R. E. Card. Traglia, vicaria potestate Urbis Antistitem, quarto exacto saeculo a Pontificio Seminario Romano in Urbe condito",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-11-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Periucundo animo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 47
     }
   },
   {
@@ -7686,6 +8609,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/comment-cesserions-nous-1965",
+    "title": "Comment cesserions-Nous. Ad Excmum P. D. Iosephum Malula, Archiepiscopum Leopoldopolitanum : Beatissimus Pater concordiam, prosperitatem et pacem Congolensibus optat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-12-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Comment cesserions-Nous",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 50
+    }
+  },
+  {
     "id": "mag:paulus-vi/urbi-et-orbi-christmas-1965",
     "title": "Urbi et Orbi Natale 1965",
     "idStatus": "minted",
@@ -7954,6 +8899,28 @@
       "volume": 58,
       "year": 1966,
       "page": 615
+    }
+  },
+  {
+    "id": "mag:paulus-vi/vous-savez-1966",
+    "title": "Vous savez. Ad Excellentissimum Virum Thant, Consilii Nationum Unitarum ab Actis, ob novum Genavae Coetum indictum apparatui militari imminuendo",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-01-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Vous savez",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 135
     }
   },
   {
@@ -8232,6 +9199,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/quamquam-religiosus-1966",
+    "title": "Quamquam religiosus. Ad Emum P. D. Carolum S. R. E. Cardinalem Confalonieri, Sacrae Congregationis Consistorialis Pro-Praefectum, decem lustra implentem, ex quo ad sacri presbyteratus gradum evectus est, quinque vero ab episcopali suscepta consecratione . •",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-03-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quamquam religiosus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 290
+    }
+  },
+  {
     "id": "mag:paulus-vi/clarissimum-dederunt-1966",
     "title": "Clarissimum dederunt",
     "idStatus": "minted",
@@ -8358,6 +9347,28 @@
       "volume": 58,
       "year": 1966,
       "page": 620
+    }
+  },
+  {
+    "id": "mag:paulus-vi/vox-laetitiae-1966",
+    "title": "Vox laetitiae. Ad Emum P. D. Paulum Mariam S. R. E. Cardinalem Richaud, Archiepiscopum Burdigalensem, quem Legatum eligit, ut sollemnibus praesideat celebrandi in ea urbe Eucharistici ex universa Gallica Natione conventus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-03-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Vox laetitiae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 356
     }
   },
   {
@@ -8778,6 +9789,28 @@
       "volume": 58,
       "year": 1966,
       "page": 477
+    }
+  },
+  {
+    "id": "mag:paulus-vi/nous-avons-appris-1966",
+    "title": "Nous avons appris. Ad Excellentissimum Virum U Thant, Consilii Nationum Unitarum Secretarium Generalem, ob coetus Mediolani habitos a Consilio v. d. «United Nations Development Program»",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-05-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nous avons appris",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 479
     }
   },
   {
@@ -9299,6 +10332,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/sacrosancta-portiunculae-1966",
+    "title": "Sacrosancta Portiunculae. Ad Revmum Patrem Constantinum Koser, Ordinis Fratrum Minorum Vicarium Generalem, septingentésimo quinquagesimo anno volvente ab « Indulgentia Portiunculae» per Honorium Pp. III Sancto Francisco concessa",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-07-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sacrosancta Portiunculae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 631
+    }
+  },
+  {
     "id": "mag:paulus-vi/tonsoriam-artem-1966",
     "title": "Tonsoriam artem",
     "idStatus": "minted",
@@ -9475,6 +10530,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/postquam-gravissima-1966",
+    "title": "Postquam gravissima. Ad Emum P. D. Paulum S. R. E. Cardinalem Marella, quem Legatum eligit, ut celebritatibus et coetibus praesideat Pittsburg! habendis a Sodalitate v. d. « Confraternity of Christian Doctrine »",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-08-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Postquam gravissima",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 797
+    }
+  },
+  {
+    "id": "mag:paulus-vi/decem-cum-condas-1966",
+    "title": "Decem cum condas. Ad Emum P. D. Iosephum S. R. E. Cardinalem Slipyj, Archiepiscopum Maiorem Leopolitanum Ucrainorum, decem exacta lustra, ex quo sacerdotio est auctus, celebraturam",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-08-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Decem cum condas",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 876
+    }
+  },
+  {
     "id": "mag:paulus-vi/optimo-sane-1966",
     "title": "Optimo sane",
     "idStatus": "minted",
@@ -9611,6 +10710,50 @@
       "volume": 58,
       "year": 1966,
       "page": 875
+    }
+  },
+  {
+    "id": "mag:paulus-vi/advolat-sueto-1966",
+    "title": "Advolat sueto. Ad Emum P. D. Laurentium titulo S. Leonis I Papae S. R. E. Cardinalem Jaeger, Archiepiscopum Paderbornensem, quinque condentem lustra a suscepta episcopali consecratione",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-09-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Advolat sueto",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 1141
+    }
+  },
+  {
+    "id": "mag:paulus-vi/novimus-tibi-1966",
+    "title": "Novimus tibi. Ad Emum P. D. Aloisium titulo S. Mariae Novae S. R. E. Cardinalem Concha, Archiepiscopum Bogotensem, decem exacta lustra celebraturam, ex quo sacerdotio auctus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-09-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Novimus tibi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 1142
     }
   },
   {
@@ -9869,6 +11012,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/est-cur-laetemur-1966",
+    "title": "Est cur laetemur. Emo P. D. Iosepho titulo S. Honuphrii in Ianiculo S. R. E. Cardinali Garibi et Rivera, Guadalaiarensi Archiepiscopo, quem Legatum eligit ad Missionalem ex universa Mexicana Natione agendum Conventum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-10-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Est cur laetemur",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 1143
+    }
+  },
+  {
     "id": "mag:paulus-vi/quemadmodum-semper-1966",
     "title": "Quemadmodum semper",
     "idStatus": "minted",
@@ -10090,6 +11255,28 @@
       "volume": 59,
       "year": 1967,
       "page": 606
+    }
+  },
+  {
+    "id": "mag:paulus-vi/wij-weten-met-1966",
+    "title": "Wij weten met. Ad Emum P. D. Bernardum S. R. E. Card. Alfrink, Archiepiscopum Ultraiectensem, ad Excmos Episcopos, utriusque ordinis Clerum, universosque catholicos Christifideles Hollandiae, pastorali coacto Coetu Oecumenicae Synodi decretis explorandis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-11-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Wij weten met",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 29
     }
   },
   {
@@ -10627,6 +11814,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/nihil-gratius-1967",
+    "title": "Nihil gratius. Ad Excmum P. D. Sanctem Portalupi, Archiepiscopum titulo Christopolitanum atque in Honduria Apostolicum Nuntium, quem Legatum Beatissimum Pater deligit, ut primo Eucharistico Conventui praesideat, ex universa Honduriensi natione Tegucigalpae celebrando",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-03-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nihil gratius",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 390
+    }
+  },
+  {
     "id": "mag:paulus-vi/butuanensis-1967",
     "title": "Butuanensis",
     "idStatus": "minted",
@@ -10801,6 +12010,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/obsequii-plenas-1967",
+    "title": "Obsequii plenas. Ad Revmum Patrem Iosephum Boeris, Ordinis Clericorum Regularium a Somascha Praepositum Generalem, ob celebranda sollemnia, altero volvente saeculo, ex quo S. Hieronymus Emiliani, religiosae illius Familiae conditor, in sanctorum caelitum album relatus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-04-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Obsequii plenas",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 611
+    }
+  },
+  {
+    "id": "mag:paulus-vi/ouencae-in-urbe-1967",
+    "title": "Ouencae, in urbe. Ad Emum P. D. Iulium S. R. E. Cardinalem Döpfner, Archiepiscopum Monacensem et Frisingensem, quem Legatum deligit, ut celebritatibus praesideat Eucharistici Coetus Cuencae habendi ex universa Aequatoriana Republica",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-04-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ouencae, in urbe",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 613
+    }
+  },
+  {
     "id": "mag:paulus-vi/deaarensis-1967",
     "title": "Deaarensis",
     "idStatus": "minted",
@@ -10897,6 +12150,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/gloriosa-dicta-1967",
+    "title": "Gloriosa dicta. Ad Emum P. D. Iosephum titulo S. Priscae S. R. E. Presb. Cardinalem da Costa Nunes, quem Legatum a latere renuntiat, ut agendis Fatimae in honorem Beatissimae Virginis Deiparae celebritatibus praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-04-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Gloriosa dicta",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 484
+    }
+  },
+  {
     "id": "mag:paulus-vi/quicensis-1967",
     "title": "Quicensis",
     "idStatus": "minted",
@@ -10929,6 +12204,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/ad-nos-nuper-1967",
+    "title": "Ad Nos nuper. Ad Emum P. D. Paulum S. R. E. Cardinalem Zoungrana, Archiepiscopum Uagaduguensem, quinque implentem lustra, ex quo sacerdotali dignitate auctus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-04-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ad Nos nuper",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 488
+    }
+  },
+  {
     "id": "mag:paulus-vi/praestans-opificium-1967",
     "title": "Praestans opificium",
     "idStatus": "minted",
@@ -10951,6 +12248,28 @@
       "volume": 60,
       "year": 1968,
       "page": 5
+    }
+  },
+  {
+    "id": "mag:paulus-vi/vexillum-regis-1967",
+    "title": "Vexillum Regis. Ad Revmum Patrem Theodorum Foley, Moderatorem Generalem Congregationis Clericorum Excalceatorum a Ssma Cruce et Passione Domini nostri Iesu Christi, primo saeculo volvente ex quo S. Paulus a Cruce, Religiosae illius Familiae Conditor, in Sanctorum relatus est album",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-04-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Vexillum Regis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 392
     }
   },
   {
@@ -10986,6 +12305,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/cinquantanni-or-sono-1967",
+    "title": "Cinquantanni or sono. Emo P. D. Gustavo S. R. E. Cardinali Testa, S. Congregationis pro Ecclesia Orientali Pro-Praefecto, quinquagesimo volvente anno, ex quo Sacrum illud Consilium a Benedicto Pp. XV sui iuris factum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-05-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Cinquantanni or sono",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 489
+    }
+  },
+  {
     "id": "mag:paulus-vi/episcopalis-potestatis-1967",
     "title": "Episcopalis Potestatis - Lettera Apostolica in forma di Motu Proprio con la quale vengono date ai Vescovi delle Chiese Orientali norme riguardanti la facoltà di dispensare",
     "idStatus": "minted",
@@ -11012,6 +12353,28 @@
       "volume": 59,
       "year": 1967,
       "page": 385
+    }
+  },
+  {
+    "id": "mag:paulus-vi/liverpolitanum-templum-1967",
+    "title": "Liverpolitanum templum. Ad Emum P. D. Ioannem Carmelum S. R. E. Cardinalem Heenan, Archiepiscopum Vestmonasteriensem, quem Legatum eligit, ut sollemni ritui dedicationis Liverpolitani templi cathedralis praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-05-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Liverpolitanum templum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 615
     }
   },
   {
@@ -11891,6 +13254,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/decem-sacerdotii-1967",
+    "title": "Decem sacerdotii. Ad Emum P. D. Carolum S. R. E. Cardinalem Journet, decem expleta sacerdotii lustra celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-07-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Decem sacerdotii",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 771
+    }
+  },
+  {
     "id": "mag:paulus-vi/arundelliensis-brichtelmestunensis-1967",
     "title": "Arundelliensis - Brichtelmestunensis",
     "idStatus": "minted",
@@ -11916,6 +13301,27 @@
       "volume": 60,
       "year": 1968,
       "page": 67
+    }
+  },
+  {
+    "id": "mag:paulus-vi/letter-1967-07-10",
+    "title": "Ad Emum P. D. Eugenium S. R. E. Cardinalem Tisserant, Sacri Collegii Decanum, sexagesimo anno volvente ex quo sacerdotio auctus est",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-07-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 856
     }
   },
   {
@@ -12001,6 +13407,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/letter-1967-07-16",
+    "title": "Ad Emum P. D. Emmanuelem S. R. E. Cardinalem Gonçalves Cerejeira, Patriarcham Lisbonensem, quem eligit ac nominat, ut ex omnibus nationibus duobus Conventibus, Mariologico atque Mariano, in Lusitania habendis, praesideat",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-07-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 854
+    }
+  },
+  {
     "id": "mag:paulus-vi/quantum-utilitatis-1967-07-27",
     "title": "Quantum utilitatis",
     "idStatus": "minted",
@@ -12023,6 +13450,27 @@
       "volume": 59,
       "year": 1967,
       "page": 953
+    }
+  },
+  {
+    "id": "mag:paulus-vi/letter-1967-07-28",
+    "title": "Ad Emum P. D. Aloisium S. R. E. Cardinalem Traglia, vicaria potestate Urbis Antistitem, decem condita lustra celebraturum, ex quo ad sacri presbyteratus ordinem est evectus",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-07-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 858
     }
   },
   {
@@ -12618,6 +14066,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/septmgentos-revolutos-1967",
+    "title": "Septmgentos revolutos. Ad Revmum Patrem D. Pium Federici, Congregationis Silvestrinae O. S. B. Abbatem Generalem, septimo exeunte saeculo a pio Sancti illius Congregationis Conditoris obitu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-11-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Septmgentos revolutos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 1122
+    }
+  },
+  {
     "id": "mag:paulus-vi/hasseletensis-1967-11-18",
     "title": "Hasseletensis",
     "idStatus": "minted",
@@ -12761,6 +14231,116 @@
     }
   },
   {
+    "id": "mag:paulus-vi/siamo-profondamente-1968",
+    "title": "Siamo profondamente. Ad Emum P. D. Alfredum S. R. E. Card. Ottaviani, munus Pro-Praefecti S. Congregationis pro Doctrina Fidei abdicantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-01-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Siamo profondamente",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 76
+    }
+  },
+  {
+    "id": "mag:paulus-vi/la-data-1968",
+    "title": "La data. Ad Emum P. D. Paulum S. R. E. Card. Giobbe, munus Datarii Sanctitatis Suae deponentem, cum Apostolica Constitutio « Regimini Ecclesiae universae » in eo esset, ut proxime vigere inciperet",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-01-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "La data",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 77
+    }
+  },
+  {
+    "id": "mag:paulus-vi/la-dedizione-1968",
+    "title": "La dedizione. Ad Emum P. D. Aloisium S. R. E. Card. Traglia, vice sacra Urbis Antistitis munere se abdicantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-01-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "La dedizione",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 79
+    }
+  },
+  {
+    "id": "mag:paulus-vi/mentre-e-reso-1968",
+    "title": "Mentre è reso. Ad Emum P. D. Arcadium Mariam S. R. E. Card. Larraona, munere Praefecti S. Congregationis Rituum se abdicantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-01-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Mentre è reso",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 80
+    }
+  },
+  {
+    "id": "mag:paulus-vi/negli-anni-1968",
+    "title": "Negli anni. Ad Emmum P. D. Angelum S. R. E. Card. Dell'Acqua, a Summo Pontifice vicaria potestate Urbis Antistitem renuntiatum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-01-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Negli anni",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 82
+    }
+  },
+  {
     "id": "mag:paulus-vi/bafianae-1968",
     "title": "Bafianae",
     "idStatus": "minted",
@@ -12846,6 +14426,72 @@
       "volume": 60,
       "year": 1968,
       "page": 319
+    }
+  },
+  {
+    "id": "mag:paulus-vi/abbiamo-assai-1968",
+    "title": "Abbiamo assai. Ad Emum P. D. Iosephum S. R. E. Card. Pizzardo, munere Praefecti S. Congregationis Seminariis et Studiorum Universitatibus praepositae se abdicantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-01-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Abbiamo assai",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 85
+    }
+  },
+  {
+    "id": "mag:paulus-vi/quinto-revoluto-1968",
+    "title": "Quinto revoluto. Ad E mos PP. DD. Maximilianum S. R. E. Card. de Fürstenberg, S. Congregationis pro Ecclesiis Orientalibus Praefectum, et Gregorium Petrum S. R. E. Card. Agagianian, S. Congregationis pro Gentium Evangelizatione Praefectum, quinto revoluto saeculo a Georgii Castriotae, Skanderbeg appellati, obitu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-01-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quinto revoluto",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 87
+    }
+  },
+  {
+    "id": "mag:paulus-vi/mille-transactos-1968",
+    "title": "Mille transactos. Ad Excmum P. D. Antonium Baraniak, Archiepiscopum Posnaniensem, ob celebranda sollemnia, mille transactis annis ab illa condita Ecclesia",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-01-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Mille transactos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 194
     }
   },
   {
@@ -13019,6 +14665,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/libenti-animo-1968",
+    "title": "Libenti animo. Ad Emum P. D. Paulum S. R. E. Cardinalem Marella, quinquagesimum sacerdotii sui natalem celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-02-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Libenti animo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 196
+    }
+  },
+  {
     "id": "mag:paulus-vi/njombenae-1968",
     "title": "Njombenae",
     "idStatus": "minted",
@@ -13107,6 +14775,28 @@
       "volume": 60,
       "year": 1968,
       "page": 705
+    }
+  },
+  {
+    "id": "mag:paulus-vi/lors-de-votre-1968",
+    "title": "Lors de votre. Ad Emum P. D. Achillem S. R. E. Cardinalem Liénart, Episcopum Insulensem, regimen illius dioecesis relinquentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-03-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Lors de votre",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 198
     }
   },
   {
@@ -13541,6 +15231,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/optimum-quidem-1968",
+    "title": "Optimum quidem. Ad Revmum P. Bernardum Navarro Allende, Ordinis B. Mariae Virginis de Mercede redimendis captivis Magistrum Generalem, septingentésimo et quinquagesimo volvente anno, ex quo ille Ordo originem duxit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-05-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Optimum quidem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 450
+    }
+  },
+  {
     "id": "mag:paulus-vi/world-mission-day-1968",
     "title": "Giornata Missionaria Mondiale, 1968",
     "idStatus": "minted",
@@ -13566,6 +15278,28 @@
       "volume": 60,
       "year": 1968,
       "page": 399
+    }
+  },
+  {
+    "id": "mag:paulus-vi/gara-mihi-1968",
+    "title": "Gara mihi. Ad Emum P. D. Petrum S. R. E. Cardinalem Parente, quem Legatum eligit ac renuntiat, ut Eucharistici Conventus, e tota Hispania Hispali habendi, celebritatibus praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-06-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Gara mihi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 386
     }
   },
   {
@@ -13909,6 +15643,72 @@
     }
   },
   {
+    "id": "mag:paulus-vi/quem-in-sacro-1968",
+    "title": "Quem in sacro. Ad Emum P. D. Augustinum S. E. E. Cardinalem Bea, quinquagesimum religiosae professionis diem anniversarium celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-07-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quem in sacro",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 522
+    }
+  },
+  {
+    "id": "mag:paulus-vi/inditae-columbiae-1968",
+    "title": "Inditae Columbiae. Ad Emum P. D. Iacobum S. R. E. Cardinalem Lercaro, quem Legatum a latere deligit, ut Eucharistici Conventus Bogotae ex omnibus nationibus habendi sollemnibus praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-07-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Inditae Columbiae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 523
+    }
+  },
+  {
+    "id": "mag:paulus-vi/annuus-temporis-1968",
+    "title": "Annuus temporis. Ad Revmum P. Rolandum Huot, Congregationis Presbyterorum a SS. Sacramento G-eneralem Moderatorem, saeculo volvente a S. Petri Iuliani Eymard piissimo obitu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-07-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Annuus temporis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 525
+    }
+  },
+  {
     "id": "mag:paulus-vi/humanae-vitae-1968",
     "title": "Humanae Vitae",
     "idStatus": "minted",
@@ -14067,6 +15867,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/ordo-fratrum-1968",
+    "title": "Ordo Fratrum. Ad Revmum Patrem Augustinum Trape, Ordinis Fratrum S. Augustini Priorem Generalem, ob universae religiosae communitatis Coetum Philadelphiae habendum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-08-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ordo Fratrum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 563
+    }
+  },
+  {
     "id": "mag:paulus-vi/evangelii-praeconum-1968",
     "title": "Evangelii praeconum",
     "idStatus": "minted",
@@ -14143,6 +15965,28 @@
       "volume": 61,
       "year": 1969,
       "page": 73
+    }
+  },
+  {
+    "id": "mag:paulus-vi/qua-praeses-1968",
+    "title": "Qua Praeses. Ad Exc.mum P. D. Georgium Andream Beck, Archiepiscopum Liverpolitanum, quarto saeculo volvente a condito Studiis provehendis « Duacensi Anglorum Collegio»",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-09-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Qua Praeses",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 661
     }
   },
   {
@@ -14260,6 +16104,28 @@
       "volume": 60,
       "year": 1968,
       "page": 657
+    }
+  },
+  {
+    "id": "mag:paulus-vi/lucida-flamma-1968",
+    "title": "Lucida flamma. Ad Emum P. D. Stephanum S. R. E. Cardinalem Wyszynski, Archiepiscopun Gnesnensem et Varsaviensem, decem exactis lustris a constituta Catholica Studiorum Universitate Lublinensi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Lucida flamma",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 710
     }
   },
   {
@@ -14430,6 +16296,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/letter-1968-11-04",
+    "title": "Ad Emum P. D. Albertum S. E. R. Card. di Jorio, munere Pro-Praesidis Pontificii Consilii Civitati Vaticanae administrandae se abdicantem",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-11-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 786
+    }
+  },
+  {
     "id": "mag:paulus-vi/maria-mater-1968",
     "title": "Maria, mater",
     "idStatus": "minted",
@@ -14452,6 +16339,49 @@
       "volume": 61,
       "year": 1969,
       "page": 161
+    }
+  },
+  {
+    "id": "mag:paulus-vi/perquam-acceptae-1968",
+    "title": "Perquam acceptae. Ad Excmum P. D. Tullium Botero Salazar, Archiepiscopum Medellensem, ob celebranda sollemnia, primo saeculo volvente ab illa archidioecesi constituta",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-11-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Perquam acceptae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 26
+    }
+  },
+  {
+    "id": "mag:paulus-vi/letter-1968-11-09",
+    "title": "Ad Emum P. D. Angelum S. R. Card. Dell'Acqua, vicaria potestate Urbis Antistitem, cum sollemnem Romana Dioecesis Pii Pp. XII ageret memoriam, a piissimo eius obitu decem exactis annis",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-11-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
+      "shelf": "aas/1968",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 788
     }
   },
   {
@@ -14631,6 +16561,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/letter-1969-01-10",
+    "title": "Ad Revmum P. Rollandum Huot, Congregationis Presbyterorum a SSmo Sacramento Moderatorem Generalem, cum proxime Romae de Eucharistico cultu cogendus esset Coetus",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-01-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 169
+    }
+  },
+  {
     "id": "mag:paulus-vi/machalensis-1969",
     "title": "Machalensis",
     "idStatus": "minted",
@@ -14792,6 +16743,28 @@
       "volume": 61,
       "year": 1969,
       "page": 305
+    }
+  },
+  {
+    "id": "mag:paulus-vi/communionem-obsequii-1969",
+    "title": "Communionem, obsequii. Ad Emum P. D. Iosephum S. R. E. Card. Frings, Archiepiscopum Coloniensem, moderatione illius archidioecesis se abdicantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-02-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Communionem, obsequii",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 235
     }
   },
   {
@@ -15001,6 +16974,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/col-tratto-1969",
+    "title": "Col tratto. Ad Emum P. D. Franciscum S. R. E. Card. Roberti, Praefecti Supremi Tribunalis Signaturae Apostolicae munere se abdicantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-03-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Col tratto",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 236
+    }
+  },
+  {
     "id": "mag:paulus-vi/dulcia-christi-1969",
     "title": "Dulcia Christi",
     "idStatus": "minted",
@@ -15149,6 +17144,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/tanta-in-episcopali-1969",
+    "title": "Tanta in episcopali. Ad Emum P. D. Iosephum S. R. E. Cardinalem Siri, Archiepiscopum Ianuensem, quinque condentem lustra ab episcopali suscepta ordinatione",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-04-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Tanta in episcopali",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 448
+    }
+  },
+  {
     "id": "mag:paulus-vi/barranquillensis-1969",
     "title": "Barranquillensis",
     "idStatus": "minted",
@@ -15178,6 +17195,28 @@
       "volume": 61,
       "year": 1969,
       "page": 697
+    }
+  },
+  {
+    "id": "mag:paulus-vi/con-gioia-1969",
+    "title": "Con gioia. Ad Excmum P. D. Henricum Nicodemo, Archiepiscopum Barensem, studiorum de Ecclesia Graeca in Italia in illa urbe coacto Coetu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-04-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Con gioia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 450
     }
   },
   {
@@ -15392,6 +17431,28 @@
       "volume": 61,
       "year": 1969,
       "page": 297
+    }
+  },
+  {
+    "id": "mag:paulus-vi/cor-dioecesis-1969",
+    "title": "« Cor dioecesis ». Excmo P. D. Ioanni Zareba, Episcopo titulo Bityliensi et Administratori Apostolico VLadislaviensi, quarto exacto saeculo a condito post Tridentinum Concilium in illa dioecesi Seminario",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Cor dioecesis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 451
     }
   },
   {
@@ -16007,6 +18068,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/allatus-est-1969",
+    "title": "Allatus est. Ad Emum P. D. Antonium S. R. E. Cardinalem B acci, sexagesimum exactum annum celebraturam, ex quo Sacerdotio auctus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-07-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
+      "shelf": "aas/1969",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Allatus est",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 61,
+      "year": 1969,
+      "page": 662
+    }
+  },
+  {
     "id": "mag:paulus-vi/fluminensis-seniensis-1969",
     "title": "Fluminensis-Seniensis",
     "idStatus": "minted",
@@ -16574,6 +18657,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/hodie-sollemnis-1969",
+    "title": "Hodie sollemnis. Ad Emum P. D. Benedictum S. E. E. Cardinalem Aloisi Masella, Praefectum Aerariis Apostolicae Sedis per Interregnum., decem implentem lustra, ex quo episcopali ordinatione auctus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1969-12-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Hodie sollemnis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 36
+    }
+  },
+  {
     "id": "mag:paulus-vi/urbi-et-orbi-christmas-1969",
     "title": "Messaggio Urbi et Orbi - Natale del Signore",
     "idStatus": "minted",
@@ -16729,6 +18834,28 @@
       "volume": 62,
       "year": 1970,
       "page": 756
+    }
+  },
+  {
+    "id": "mag:paulus-vi/le-dichiarazioni-1970",
+    "title": "Le dichiarazioni. Ad Emum P. D. Ioannem S. E. E. Card. Villot, a publicis Ecclesiae negotiis: de sacro ecclesiastico caelibatu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-02-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Le dichiarazioni",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 98
     }
   },
   {
@@ -17255,6 +19382,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:paulus-vi/laetanter-accepimus-1970",
+    "title": "Laetanter accepimus. Ad Emum P. D. Eugenium S. R. E. Cardinalem de Araújo Sales, Archiepiscopum S. Salvatoris in Brasilia, quem Legatum deligit, ut celebritatibus praesideat Eucharistici Coetus ex universa Natione Brasiliae habendi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-05-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Laetanter accepimus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 418
+    }
+  },
+  {
     "id": "mag:paulus-vi/qui-omnia-1970",
     "title": "Qui omnia, Lettera Decretale",
     "idStatus": "minted",
@@ -17303,6 +19452,28 @@
       "volume": 62,
       "year": 1970,
       "page": 817
+    }
+  },
+  {
+    "id": "mag:paulus-vi/cum-in-eo-est-1970",
+    "title": "Cum in eo est. Ad Revmum Patrem Anicetum Fernández, Ordinis Fratrum Praedicatorum Praepositum Generalem, ob celebranda sollemnia, octavo volvente saeculo, ex quo S. Dominicus de Guzmán, religiosae illius Familiae conditor, ortus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Cum in eo est",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 420
     }
   },
   {
@@ -18653,6 +20824,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/con-la-premura-1971",
+    "title": "Con la premura. Ad E.mum P. D. Eugenium S. R. E. Cardinalem Tissérant, Sanctae Romanae Ecclesiae Bibliothecam atque Tabularii munere se abdicantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-03-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Con la premura",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 269
+    }
+  },
+  {
+    "id": "mag:paulus-vi/siamo-lieti-1971",
+    "title": "Siamo lieti. Ad Excellentissimum Virum Iosephum Lazzati, Catholicae Studiorum Universitatis e S. Corde Iesu praeclarum Rectorem, quinquagesimo volvente anno ex quo Athenaeum conditum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-03-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Siamo lieti",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 270
+    }
+  },
+  {
     "id": "mag:paulus-vi/causas-matrimoniales-1971",
     "title": "Lettera Apostolica Causas matrimoniales",
     "idStatus": "minted",
@@ -18706,6 +20921,28 @@
     },
     "actKind": "liturgical",
     "sourceGenreLabel": "messages/urbi_et_orbi"
+  },
+  {
+    "id": "mag:paulus-vi/optimam-partem-1971",
+    "title": "Optimam partem. Ad Rev.mum Patrem Andream Poisson, Ordinis Cartusiensis Ministrum Generalem, ob universae religiosae communitatis Coetum habendum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-04-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Optimam partem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 447
+    }
   },
   {
     "id": "mag:paulus-vi/martyrum-sanguinem-1971",
@@ -18836,6 +21073,50 @@
     "sourceGenreLabel": "messages/vocations"
   },
   {
+    "id": "mag:paulus-vi/in-haec-tempora-1971",
+    "title": "In haec tempora. Rev.mo Patri Gebardo Koberger* Confoederationis Canonicorum Regularium S. Augustini Abbati Primati, quinto expleto saeculo ab excessu Thomae a Kempis, eiusdem religiosae familiae sodalis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "In haec tempora",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 535
+    }
+  },
+  {
+    "id": "mag:paulus-vi/hd-ja-1971",
+    "title": "Hd já. Ad E.mum P. D. Emmanuelem S. R. E. Cardinalem Gon-çalves Cerejeira, Patriarcham Lisbonensem, Patriarchatus moderatione se abdicantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Hd já",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 450
+    }
+  },
+  {
     "id": "mag:paulus-vi/octogesima-adveniens-1971",
     "title": "Octogesima Adveniens in occasione dell'80° anniversario dell'Enciclica Rerum Novarum",
     "idStatus": "minted",
@@ -18895,6 +21176,28 @@
       "volume": 63,
       "year": 1971,
       "page": 808
+    }
+  },
+  {
+    "id": "mag:paulus-vi/ao-comemordr-1971",
+    "title": "Ao comemordr. Rev.mo Patri iosepho Tarcisio de Camargo Barros, S. I., Apostolatus Orationis in universa Brasilia praefecto, cum centesimus ab instituta sodalitate expleretur annus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-05-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ao comemordr",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 538
     }
   },
   {
@@ -19179,6 +21482,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/zagrabiae-croatiae-capiti-1971",
+    "title": "Zagrabiae, Croatiae capiti. Ad E.mum P. D. Franciscum S. R. E. Cardinalem Seper, quem Legatum deligit ut universali Conventui VI Mariologico, XIII vero Mariano, Zagrabiae in Iugoslavia peragendo, praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-07-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Zagrabiae, Croatiae capiti",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 683
+    }
+  },
+  {
+    "id": "mag:paulus-vi/diligentiae-plenas-1971",
+    "title": "Diligentiae plenas. Ad E.mum P. D. Normannum Thomam S. R. E. Cardinalem GilrOy, Archiepiscopum Sydneyensem, moderatione illius archidioecesis se abdicantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-07-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Diligentiae plenas",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 685
+    }
+  },
+  {
     "id": "mag:paulus-vi/propenso-et-sollicito-1971",
     "title": "Propenso et sollicito",
     "idStatus": "minted",
@@ -19449,6 +21796,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/bononia-urbs-1971",
+    "title": "Bononia, urbs. Ad E.mum P. D. Arturum S. R. E. Cardinalem Tabera Araoz, quem Legatum deligit ut celebritatibus praesideat ob octavum expletum saeculum ab ortu Sancti Dominici, Ordinis Fratrum Praedicatorum Conditoris, Bononiae peractis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-10-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Bononia, urbs",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 869
+    }
+  },
+  {
     "id": "mag:paulus-vi/cum-venerabilis-1971",
     "title": "Cum venerabilis",
     "idStatus": "minted",
@@ -19531,6 +21900,50 @@
       "volume": 64,
       "year": 1972,
       "page": 274
+    }
+  },
+  {
+    "id": "mag:paulus-vi/iucunda-inter-1971",
+    "title": "Iucunda inter. Ad Exc.mum P. D. Franciscum Xaverium Nguyen Van Thuan, Nhatrangensem Episcopum, trecentesimo expleto anno ex quo primus Cocinèinae Vicarius Apostolicus in urbem Nha-Trang advenit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-11-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Iucunda inter",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 870
+    }
+  },
+  {
+    "id": "mag:paulus-vi/freude-und-dank-1971",
+    "title": "Freude und Dank. E.mo P. D. Iulio S. H. E. Cardinali Döpfner, cum annuum Societatis «Adveniat» coeptum pro America Latina initium habuit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-11-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Freude und Dank",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 872
     }
   },
   {
@@ -19791,6 +22204,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/we-are-pleased-1972",
+    "title": "We are pleased. Ad Exc.mum P. D. Stanislaum Brzana, Ogdensburgensem Episcopum, centesimo expleto anno ex quo ea dioecesis condita est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1972-02-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-64-1972-ocr.pdf",
+      "shelf": "aas/1972",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "We are pleased",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 64,
+      "year": 1972,
+      "page": 177
+    }
+  },
+  {
+    "id": "mag:paulus-vi/incliti-caelitis-1972",
+    "title": "Incliti caelitis. Ad Rev.mum P. Benedictum Calati, Congregationis Monachorum Eremitarum Camaldulensium Priorem Generalem, novies centenaria redeunte memoria pientissimi obitus Sancti Petri Damiani, Ecclesiae doctoris",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1972-02-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-64-1972-ocr.pdf",
+      "shelf": "aas/1972",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Incliti caelitis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 64,
+      "year": 1972,
+      "page": 178
+    }
+  },
+  {
     "id": "mag:paulus-vi/world-day-of-prayer-for-vocations-1972",
     "title": "IX Giornata Mondiale di Preghiera per le Vocazioni, 1972",
     "idStatus": "minted",
@@ -19995,6 +22452,28 @@
       "volume": 64,
       "year": 1972,
       "page": 372
+    }
+  },
+  {
+    "id": "mag:paulus-vi/verona-fidelis-1972",
+    "title": "« Verona fidelis ». Exc.mo P. D. Iosepho Carraro, Veronensi Episcopo, cum sextum et decimum expleretur saeculum ex quo S. Zeno, civitatis Episcopus atque Patronus, in Domino obiit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1972-04-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-64-1972-ocr.pdf",
+      "shelf": "aas/1972",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Verona fidelis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 64,
+      "year": 1972,
+      "page": 339
     }
   },
   {
@@ -20404,6 +22883,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/susceptum-iamdiu-1972",
+    "title": "Susceptum iamdiu. Ad E.mum P. D. Aloisium S. R. E. Cardinalem Concha, Archiepiscopum Bogotensem, moderatione illius archidioecesis se abdicantem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1972-07-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-64-1972-ocr.pdf",
+      "shelf": "aas/1972",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Susceptum iamdiu",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 64,
+      "year": 1972,
+      "page": 482
+    }
+  },
+  {
     "id": "mag:paulus-vi/neivensis-1972",
     "title": "Neivensis",
     "idStatus": "minted",
@@ -20518,6 +23019,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/signia-urbs-1972",
+    "title": "Signia, urbs. Ad Exc.mum P. D. Aloisium Carli, Signinum Episcopum, tertio et decimo expleto saeculo ab excessu Sancti Vitaliani Pontificis Maximi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1972-08-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-64-1972-ocr.pdf",
+      "shelf": "aas/1972",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Signia, urbs",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 64,
+      "year": 1972,
+      "page": 593
+    }
+  },
+  {
     "id": "mag:paulus-vi/ad-pascendum-1972",
     "title": "Ad Pascendum - Lettera Apostolica in forma di Motu Proprio con la quale vengono stabilite alcune norme sul diaconato",
     "idStatus": "minted",
@@ -20604,6 +23127,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/la-nobile-citta-1972",
+    "title": "La nobile città. Ad E.mum P. D. Antonium S. R. E. Cardinalem Poma, Archiepiscopum Bononiensem, quem mittit ad Eucharisticum Coetum, e tota Italia TJtini habendum, ut celebritatibus praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1972-08-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-64-1972-ocr.pdf",
+      "shelf": "aas/1972",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "La nobile città",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 64,
+      "year": 1972,
+      "page": 594
+    }
+  },
+  {
     "id": "mag:paulus-vi/ministeria-quaedam-1972",
     "title": "Ministeria quaedam - Lettera Apostolica in forma di Motu Proprio con la quale viene rinnovata la disciplina riguardante la prima tonsura, gli ordini minori e il suddiaconato nella Chiesa latina",
     "idStatus": "minted",
@@ -20659,6 +23204,28 @@
       "volume": 64,
       "year": 1972,
       "page": 667
+    }
+  },
+  {
+    "id": "mag:paulus-vi/sacrae-eelebritates-1972",
+    "title": "Sacrae eelebritates. Exc.mo P. D. Rudolfo Graber, Ratisbonensi Episcopo, decimo exacto saeculo ex quo Sanctus Volfgangus ad episcopalem cathedram Ratisbonensem evectus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1972-08-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-64-1972-ocr.pdf",
+      "shelf": "aas/1972",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sacrae eelebritates",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 64,
+      "year": 1972,
+      "page": 668
     }
   },
   {
@@ -20731,6 +23298,28 @@
       "volume": 66,
       "year": 1974,
       "page": 529
+    }
+  },
+  {
+    "id": "mag:paulus-vi/tot-inter-curas-1972",
+    "title": "Tot inter curas. Ad E.mum P. D. Iulium S. R. E. Cardinalem Döpfner, Archiepiscopum Monacensem et Frisingensem, Conferentiae Episcoporum Germaniae Praesidem, annuo eiusdem Conferentiae Conventu Fuldae celebrato",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1972-11-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-64-1972-ocr.pdf",
+      "shelf": "aas/1972",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Tot inter curas",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 64,
+      "year": 1972,
+      "page": 709
     }
   },
   {
@@ -20921,6 +23510,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/nuntius-sane-1972",
+    "title": "Nuntius sane. Exc.mo P. D. Stanislao Lokuang, Archiepiscopo Taipehensi, ob Eucharisticum Conventum e tota Formosa insula Taipehae celebrandum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1972-12-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nuntius sane",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 10
+    }
+  },
+  {
     "id": "mag:paulus-vi/cum-ob-suscepta-1972",
     "title": "Badullensis. Cum ob suscepta. Dioecesis Badullensis in vulgo « Sri Lanka » territorio conditur",
     "idStatus": "minted",
@@ -21000,6 +23611,94 @@
     }
   },
   {
+    "id": "mag:paulus-vi/en-cette-annee-1973",
+    "title": "En cette année. Ad Exc.mum P. D. Ioannem Badé, Baiocensem et Lexoviensem episcopum, prima centenaria redeunte memoria ab ortu Sanctae Theresiae a Iesu Infante",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-01-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "En cette année",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 12
+    }
+  },
+  {
+    "id": "mag:paulus-vi/aprestase-1973",
+    "title": "Aprestase. Ad Exc.mum P. D. Aloisium Lorscheider, Angelopolitanum Episcopum, Conferentiae Episcoporum Brasiliae Praesidem, eiusdem Conferentiae coacto Coetu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-01-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Aprestase",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 65
+    }
+  },
+  {
+    "id": "mag:paulus-vi/caeli-enarrami-1973",
+    "title": "« Caeli enarrami ». E.mo P. D. Stephano S. R. E. Cardinali Wyszynski, Gnesnensi et Varsaviensi Archiepiscopo, quinquies centenaria redeunte memoria ab ortu Nicolai Copernici",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-01-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Caeli enarrami",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 149
+    }
+  },
+  {
+    "id": "mag:paulus-vi/melbumi-in-urie-1973",
+    "title": "Melbumi, in urie. Ad E.mum P. D. Laurentium Iosephum S. R. E. Cardinalem Shehan, Baltimorensem Archiepiscopum, quem mittit ad Eucharisticum Conventum, ex omnibus nationibus Melburni in Australia habendum, ut celebritatibus praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-01-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Melbumi, in urie",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 68
+    }
+  },
+  {
     "id": "mag:paulus-vi/christi-iussum-1973",
     "title": "Kohimaënsis - Imphalensis. Christi iussum. Detractis quibusdam territoriis a dioecesi Dibrugarhensi nova conditur Sedes nomine « Kohimaënsis - Imphalensis »",
     "idStatus": "minted",
@@ -21072,6 +23771,28 @@
       "volume": 65,
       "year": 1973,
       "page": 227
+    }
+  },
+  {
+    "id": "mag:paulus-vi/na-perspectiva-1973",
+    "title": "Na perspectiva. Ad Exc.mum P. D. Aloisium Lorscheider, Angelopolitanum Episcopum, Conferentiae Episcoporum Brasiliae Praesidem, cum annuum ea in Natione Fraternitati Conciliandae Coeptum initium habuit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-02-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Na perspectiva",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 216
     }
   },
   {
@@ -21444,6 +24165,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/plurimas-tibi-gratias-1973",
+    "title": "Plurimas tibi gratias. E.mo P. D. Carolo S. R. E. Cardinali Confalonieri, Sacrae Congregationis pro Episcopis Praefecto, edito volumine quod «Directorium de Pastorali Ministerio Episcoporum » inscribitur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-02-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Plurimas tibi gratias",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 151
+    }
+  },
+  {
     "id": "mag:paulus-vi/quo-aptius-1973",
     "title": "Quo aptius - Lettera Apostolica in forma di Motu Proprio con la quale vengono trasferite alla Segreteria di Stato le funzioni della Cancelleria Apostolica",
     "idStatus": "minted",
@@ -21600,6 +24343,28 @@
     "sourceGenreLabel": "messages/lent"
   },
   {
+    "id": "mag:paulus-vi/facere-et-tacere-1973",
+    "title": "« Facere et tacere ». Ad Rev.mum P. D. Vincentium Minciacchi, Congregationis S. Ioseph Moderatorem Generalem, centesimo expleto anno ex quo Institutum a S. Leonardo Murialdo conditum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-03-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Facere et tacere",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 240
+    }
+  },
+  {
     "id": "mag:paulus-vi/quoniam-universae-1973",
     "title": "Quoniam universae. Nuntiatura Apostolica in Australia conditur",
     "idStatus": "minted",
@@ -21720,6 +24485,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/quamvis-religiosum-1973",
+    "title": "Quamvis religiosum. Ad Exc.mum P. D. Franciscum Tomasek, Administratorem Apostolicum Pragensem, millesimo exacto anno ex quo ea Ecclesia condita est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-04-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quamvis religiosum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 241
+    }
+  },
+  {
     "id": "mag:paulus-vi/ex-quo-christus-1973",
     "title": "Ruyigiensis. Ex quo Christus. In regione Burundi nova dioecesis conditur « Ruyigiensis » appellanda, detractis ab archidioecesi Gitegaënsi et a dioecesi Bururiensi nonnullis territoriis",
     "idStatus": "minted",
@@ -21767,6 +24554,28 @@
       "volume": 65,
       "year": 1973,
       "page": 420
+    }
+  },
+  {
+    "id": "mag:paulus-vi/apprendiamo-1973",
+    "title": "Apprendiamo. Ad E.mum P. D. Ioannem S. R. E. Cardinalem Colombo, Mediolanensem Archiepiscopum, centenaria redeunte memoria Alexandri Manzoni obitus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-04-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Apprendiamo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 302
     }
   },
   {
@@ -21865,6 +24674,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/a-plusieurs-reprises-1973",
+    "title": "A plusieurs reprises. Ad clarissimum Virum Marcolinum Candau, Instituti Internationalis compendiariis litteris v. d. OMS Moderatorem Generalem, quinto et vicesimo volvente anno ex quo Institutum conditum est \"",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-04-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "A plusieurs reprises",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 308
+    }
+  },
+  {
     "id": "mag:paulus-vi/world-communications-day-1973",
     "title": "VII Giornata Mondiale delle Comunicazioni Sociali, 1973 - Le comunicazioni sociali e l'affermazione e promozione dei valori spirituali",
     "idStatus": "minted",
@@ -21894,6 +24725,50 @@
       "volume": 65,
       "year": 1973,
       "page": 335
+    }
+  },
+  {
+    "id": "mag:paulus-vi/grata-expeetatague-1973",
+    "title": "Grata expeetatague. Ad Rev.mum P. D. Iosephum Sielski, Congregationis Clericorum Regularium Marianorum sub titulo Immaculatae Conceptionis B. Virginis Mariae Moderatorem Generalem, ob tertium volventem saeculum ex quo Institutum in Polonia conditum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-05-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Grata expeetatague",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 310
+    }
+  },
+  {
+    "id": "mag:paulus-vi/abbiamo-l-onore-1973",
+    "title": "Abbiamo l'onore. Ad Excellentissimum Virum Ioannem Leone, Reipublicae Italicae Praesidem, universali Iubilaeo in annum MCMLXXV indicto",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Abbiamo l'onore",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 312
     }
   },
   {
@@ -22063,6 +24938,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/quoniam-proxime-1973",
+    "title": "Quoniam proxime. Ad Rev.mum P. D. Constatinum Koser, ministrum generalem Ordinis Fratrum Minorum, ob Capitulum generale eiusdem Ordinis Matriti celebrandum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-05-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quoniam proxime",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 353
+    }
+  },
+  {
     "id": "mag:paulus-vi/votis-et-precibus-1973",
     "title": "Procopiensis. Votis et precibus. Quibusdam detractis territoriis a dioecesi Iacarezinhoënsi nova alia conditur, nomine «Procopiensis »",
     "idStatus": "minted",
@@ -22085,6 +24982,72 @@
       "volume": 65,
       "year": 1973,
       "page": 424
+    }
+  },
+  {
+    "id": "mag:paulus-vi/iniziandosi-ufficialmente-1973",
+    "title": "Iniziandosi ufficialmente. Ad E.mum P. D. Maximilianum S. R. E. Cardinalem de Fürstenberg ob indictum universale maximumque iubilaeum in annum MCMLXXV",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-05-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Iniziandosi ufficialmente",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 357
+    }
+  },
+  {
+    "id": "mag:paulus-vi/la-solenne-celebrazione-1973",
+    "title": "La solenne celebrazione. Ad E.mum P. D. Hugonem S. R. E. Cardinalem Poletti, vicaria potestate Urbis Antistitem, cum sollemnis ritus in Lateranensi Archibasilica celebratur ut Iubilaeum maximum in annum MCMLXXV indictum fructus afferat salubérrimos",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-06-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "La solenne celebrazione",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 361
+    }
+  },
+  {
+    "id": "mag:paulus-vi/augusta-vindelicorum-1973",
+    "title": "Augusta Vindelicorum. Ad E.mum P. D. Leonem Iosephum S. R. E. Cardinalem Suenens, Mechliniensem-Bruxellensem Archiepiscopum, quem Missum Extraordinarium deligit, ut in urbe Augusta Vindelicorum celebritatibus praesideat, millesimo expleto anno e pientissimo obitu Sancti Udalrici eiusdem civitatis Episcopi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Augusta Vindelicorum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 363
     }
   },
   {
@@ -22204,6 +25167,50 @@
       "volume": 65,
       "year": 1973,
       "page": 487
+    }
+  },
+  {
+    "id": "mag:paulus-vi/quae-ad-nos-1973",
+    "title": "Quae ad Nos. Rev.mo P. D. Constanti Bouchaud, Presbyterorum a S. Sulpitio summo moderatori, Capitulo generali eiusdem Societatis celebrato",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-07-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quae ad Nos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 431
+    }
+  },
+  {
+    "id": "mag:paulus-vi/alacre-studium-1973",
+    "title": "Alacre studium. Ad Rev.mum P. D. Iosephum Zambernardi, Congregationis Vallis Umbrosae O.S.B. Abbatem generalem, novies impleto saeculo e pientissimo obitu S. Ioannis Gualberti, eiusdem monastici Instituti Patris Legiferi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-07-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Alacre studium",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 434
     }
   },
   {
@@ -22396,6 +25403,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/flos-aguilonis-1973",
+    "title": "Flos aguilonis. Ad Exc.mum P. D. Ioannem E. Taylor, Holmiensem Episcopum, sexto evoluto saeculo ab obitu S. Birgittae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-09-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Flos aguilonis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 530
+    }
+  },
+  {
     "id": "mag:paulus-vi/quanta-pietate-1973",
     "title": "Quanta pietate. Sacra aedes Dominae Nostrae a Salute, in urbe Bangalore, in India, ad dignitatem Basilicae Minoris evehitur",
     "idStatus": "minted",
@@ -22509,6 +25538,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/redditae-sunt-1973",
+    "title": "Redditae sunt. Ad E.mum P. D. Antonium S. R. E. Cardinalem Caggiano, Bonaërensem Archiepiscopum, moderatione illius archidioecesis se abdicantem, ac simul munera Vicarii Castrensis et Ordinarii catholicorum ritus orientalis, qui Ordinario ritus proprii carent, deponentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-10-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Redditae sunt",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 255
+    }
+  },
+  {
     "id": "mag:paulus-vi/quamquam-sunt-1973",
     "title": "Quamquam sunt. Templum S. Mariae Maioris in urbe Tridento, in Italia, ad dignitatem Basilicae Minoris evehitur",
     "idStatus": "minted",
@@ -22597,6 +25648,28 @@
       "volume": 66,
       "year": 1974,
       "page": 315
+    }
+  },
+  {
+    "id": "mag:paulus-vi/gratissima-a-noi-1973",
+    "title": "Gratissima a noi. Ad E.mum P. D. Ioannem S. R. E. Cardinalem Colombo, sexto et decimo ineunte saeculo ex quo Sanctus Ambrosius, Mediolanensis Episcopus nec non Ecclesiae Doctor, ad episcopalem dignitatem evectus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-12-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Gratissima a noi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 647
     }
   },
   {
@@ -22863,6 +25936,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/radians-lumen-1974",
+    "title": "Radians lumen. Rev.mis PP. DD. Sighardo Kleiner, Abbati generali Sacri Ordinis Cisterciensis, et Ignatio Gillet, Abbati generali Ordinis Cisterciensium Reformatorum seu Strictions Observantiae, octavo pleno saeculo abeunte ex quo Sancto Bernardo Sanctorum Caelitum honores sunt decreti",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-01-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Radians lumen",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 482
+    }
+  },
+  {
     "id": "mag:paulus-vi/quotiescumque-1974",
     "title": "Santosensis - Itapevensis (Registrensis). Quotiescumque. Detractis nonnullis territoriis ab Ecclesiis Santosensi et Itapevensi, nova dioecesis conditur «Registrensis» nomine",
     "idStatus": "minted",
@@ -22957,6 +26052,28 @@
       "volume": 66,
       "year": 1974,
       "page": 325
+    }
+  },
+  {
+    "id": "mag:paulus-vi/cum-illa-1974",
+    "title": "Cum illa. E.mo P. D. Iosepho S. R. E. Cardinali Mindszenty",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-01-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Cum illa",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 63
     }
   },
   {
@@ -23211,6 +26328,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/urbs-excellentissima-1974",
+    "title": "« Urbs excellentissima ». Ad Exc.mum P. D. Bernardum Stein, Trevirensem Episcopum, cum cathedralis ecclesia, temporis iniuria atque damnis bellica calamitate illatis labefactata, ad pristinum est revocata splendorem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-04-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Urbs excellentissima",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 225
+    }
+  },
+  {
     "id": "mag:paulus-vi/world-day-of-prayer-for-vocations-1974",
     "title": "XI Giornata Mondiale di Preghiera per le Vocazioni, 1974",
     "idStatus": "minted",
@@ -23278,6 +26417,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/sextum-saeculum-1974",
+    "title": "Sextum saeculum. Ad E.mum P. D. Carolum S. R. E. Cardinalem Wojtyla, Cracoviensem Archiepiscopum, sexto expleto saeculo ab ortu Hedvigis Reginae Poloniae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-05-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sextum saeculum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 433
+    }
+  },
+  {
     "id": "mag:paulus-vi/mira-eademque-1974",
     "title": "Mira eademque. Beata Maria Virgo, quam appellant italice «Nostra Signora di Soviore» praecipua dioecesis Lunensis Patrona declaratur",
     "idStatus": "minted",
@@ -23319,6 +26480,28 @@
       "volume": 66,
       "year": 1974,
       "page": 379
+    }
+  },
+  {
+    "id": "mag:paulus-vi/aquini-in-amoena-1974",
+    "title": "Aquini, in amoena. Ad E.mum P. D. Petrum S. R. E. Cardinalem Parente quem mittit ad Eucharisticum Conventum Aquini habendum, septimo expleto saeculo e pientissimo obitu S. Thomae Aquinatis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-05-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Aquini, in amoena",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 329
     }
   },
   {
@@ -23395,6 +26578,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:paulus-vi/laetus-ad-nos-1974",
+    "title": "Laetus ad Nos. Ad E.mum P. D. Sebastianum S. R. E. Cardinalem Baggio, Sacrae Congregationis pro Episcopis Praefectum, quem Missum Extraordinarium eligit ut Eucharistici Coetus, Quiti habendi, e sex Nationibus Americae Mediae et Meridianae quae Bolivarianae traditioni inhaerent, celebritatibus praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Laetus ad Nos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 381
+    }
+  },
+  {
     "id": "mag:paulus-vi/divino-christi-mandato-1974",
     "title": "Viraoensis. Divino Christi mandato. Quibusdam detractis territoriis a dioecesi Legazpiensi nova alia conditur, nomine « Viracensis »",
     "idStatus": "minted",
@@ -23442,6 +26647,28 @@
       "volume": 66,
       "year": 1974,
       "page": 465
+    }
+  },
+  {
+    "id": "mag:paulus-vi/on-the-solemnity-1974",
+    "title": "On the solemnity. Ad E.mum P. D. Villelmum S. R. E. Cardinalem Conway, Archiepiscopum Armachanum, Episcopalis Conferentiae Hiberniae Praesidem, reconciliationis intuitu inter Hibernias gentes",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-05-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "On the solemnity",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 331
     }
   },
   {
@@ -23640,6 +26867,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/scientia-et-virtute-1974",
+    "title": "Scientia et virtute. Rev.mis PP. DD. Constantino Koser, Vitali Bommarco, Paschali Rywalski, Franciscanum Familiarum Moderatoribus, septimo expleto saeculo ab obitu Sancti Bonaventurae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-07-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Scientia et virtute",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 435
+    }
+  },
+  {
+    "id": "mag:paulus-vi/the-pontifical-mission-1974",
+    "title": "The Pontifical Mission. Ad Rev.mum D. Ioannem Nolan, Pontificiae Missionis pro Palaestina Praesidem, xxv exacto anno ab eadem Missione constituta",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-07-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "The Pontifical Mission",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 441
+    }
+  },
+  {
     "id": "mag:paulus-vi/quandoquidem-beatissima-virgo-1974",
     "title": "Quandoquidem Beatissima Virgo. Simulacrum B. M. Virginis a Caritate, in urbe vulgo Huatlanta, pretioso diademate coronari sinitur",
     "idStatus": "minted",
@@ -23728,6 +26999,50 @@
     "sourceGenreLabel": "messages/missions"
   },
   {
+    "id": "mag:paulus-vi/quemadmodum-accepimus-1974",
+    "title": "Quemadmodum accepimus. Ad E.mum P. D. Marium S. R. E. Cardinalem Nasalli Rocca di Corneliano, quem Missum Extraordinarium eligit ut celebritatibus praesideat in aede sacra B. M. V. ab Arcu appellatae apud urbem Neapolim, primo volvente saeculo ex quo eadem Deiparae imago aureo diademate redimita fuit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-08-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quemadmodum accepimus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 485
+    }
+  },
+  {
+    "id": "mag:paulus-vi/saltum-urbs-1974",
+    "title": "Saltum, urbs. E.mo P. D. Silvio S. R. E. Cardinali Oddi, quem Missum Extraordinarium eligit ut Eucharistici Coetus, Salti in finibus Argentinae habendi, celebritatibus praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-09-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Saltum, urbs",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 534
+    }
+  },
+  {
     "id": "mag:paulus-vi/maximopere-optantibus-1974",
     "title": "Titgtjegaraoana. Maximopere optantibus. In Insulis Philippinis nova provincia Ecclesiastica constituitur, nomine «Tuguegaraoana »",
     "idStatus": "minted",
@@ -23775,6 +27090,50 @@
       "volume": 66,
       "year": 1974,
       "page": 594
+    }
+  },
+  {
+    "id": "mag:paulus-vi/lugduni-in-urbe-1974",
+    "title": "Lugduni, in urbe. E.mo P. D. Ioanni S. R. E. Cardinali Villebrands, Secretariatus ad Christianorum Unitatem Fovendam Praesidi, quem Summus Pontifex Missum Extraordinarium eligit ut Lugduni celebritatibus praesideat septimo expleto saeculo ex quo alterum Generale Concilium Lugdunense actum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-10-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Lugduni, in urbe",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 620
+    }
+  },
+  {
+    "id": "mag:paulus-vi/vigente-adhuc-1974",
+    "title": "Vigente adhuc. Rev.mo P. Lucio Migliaccio, Rectori Generali Ordinis Clericorum Regularium Matris Dei, quadrigentesimo volvente anno ab instituto Ordine",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-10-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
+      "shelf": "aas/1974",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Vigente adhuc",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 66,
+      "year": 1974,
+      "page": 537
     }
   },
   {
@@ -24280,6 +27639,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/letter-1974-12-23",
+    "title": "Ad E.mum P. D. Paulum S. R. E. Cardinalem Zoungrana, Uagaduguensem Archiepiscopum, septuagesimo quinto expleto anno ex quo Evangelii praecones in Superioris Voltae regionem pervenerunt",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1974-12-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 91
+    }
+  },
+  {
     "id": "mag:paulus-vi/urbi-et-orbi-christmas-1974",
     "title": "Urbi et Orbi - Santo Natale 1974",
     "idStatus": "minted",
@@ -24565,6 +27945,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/nuntiatum-est-nobis-1975",
+    "title": "Nuntiatum est Nobis. E.mo P. D. Stephano S. R. E. Cardinali Wyszynski, Gnesnensi Archiepiscopo, nongentesimo septuagesimo quinto exacto anno ex quo ínclita Gnesnensis Ecclesia prima Poloniae metropolitana Sedes constituta est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-04-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nuntiatum est Nobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 326
+    }
+  },
+  {
     "id": "mag:paulus-vi/world-communications-day-1975",
     "title": "IX Giornata Mondiale delle Comunicazioni Sociali, 1975 - Comunicazione sociale e riconciliazione",
     "idStatus": "minted",
@@ -24620,6 +28022,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/vocem-exsultationis-1975",
+    "title": "Vocem exsultationis. Ad E.mum P. D. Ovenium S. R. E. Cardinalem McCann, Civitatis Capitis Archiepiscopum, quinque complentem lustra ex quo Episcopus ordinatus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-04-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Vocem exsultationis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 353
+    }
+  },
+  {
     "id": "mag:paulus-vi/gaudete-in-domino-1975",
     "title": "Gaudete in Domino",
     "idStatus": "minted",
@@ -24649,6 +28073,116 @@
     }
   },
   {
+    "id": "mag:paulus-vi/nous-avons-pris-1975",
+    "title": "Nous avons pris. Ad E.mum P. D. Michaelem S. R. E. Cardinalem Pellegrino, primo volvente saeculo ab obitu sacerdotis Iacobi Pauli Migne",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-05-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nous avons pris",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 469
+    }
+  },
+  {
+    "id": "mag:paulus-vi/e-con-sentimenti-1975",
+    "title": "È con sentimenti. E.mo P. D. Leoni Iosepho S. R. E. Cardinali Suenens, Mechliniensi-Bruxellensi Archiepiscopo, ob Marianum ex omnibus nationibus Conventum peragendum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "È con sentimenti",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 354
+    }
+  },
+  {
+    "id": "mag:paulus-vi/suave-nobis-1975",
+    "title": "Suave Nobis. Ad E.mum P. D. Sergium S. R. E. Cardinalem Pignedoli, quem Beatissimus Pater deligit Missum Extraordinarium ut ritum dedicationis peragat sanctuarii Martyrum Ugandensium in loco Namugongo",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-05-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Suave Nobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 360
+    }
+  },
+  {
+    "id": "mag:paulus-vi/divini-verla-salvatoris-1975",
+    "title": "Divini verla Salvatoris. Beato Ioanni Baptistae a Conceptione Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-05-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Divini verla Salvatoris",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 97
+    }
+  },
+  {
+    "id": "mag:paulus-vi/hispaniarum-tellus-1975",
+    "title": "Hispaniarum tellus. Beatae Vincentiae Mariae López Vicuña Sanctorum honores statuuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-05-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Hispaniarum tellus",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 107
+    }
+  },
+  {
     "id": "mag:paulus-vi/nomini-atque-honori-1975",
     "title": "Nomini atque honori. Templum S. Benedicti Abbatis in urbe et dioecesi Mariliensi in Brasilia ad Basilicae Minoris gradum evehitur",
     "idStatus": "minted",
@@ -24668,6 +28202,28 @@
       "volume": 69,
       "year": 1977,
       "page": 638
+    }
+  },
+  {
+    "id": "mag:paulus-vi/iustam-profecto-1975",
+    "title": "Iustam profecto. E.mo P. D. Ioanni Carmelo S. R. E. Cardinali Heenan, Vestmonasteriensi Archiepiscopo, Summi Pontificis Misso Extraordinario ad templum Benedictinorum coenobii apud Worth sollemniter lustratum rite inaugurandum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Iustam profecto",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 473
     }
   },
   {
@@ -24718,6 +28274,50 @@
       "volume": 68,
       "year": 1976,
       "page": 305
+    }
+  },
+  {
+    "id": "mag:paulus-vi/nos-sentimos-felix-1975",
+    "title": "Nos sentimos felix. Perillustri Dominae Helvi Sipilä, a Secretis Coetus ex omnibus nationibus habiti anno internationali «de muliere» celebrando",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-06-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nos sentimos felix",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 437
+    }
+  },
+  {
+    "id": "mag:paulus-vi/tot-inter-rerum-1975",
+    "title": "Tot inter rerum. Ad E.mum P. D. Sebastianum S. R. E. Cardinalem Baggio, Sacrae Congregationis pro Episcopis Praefectum, quem Summus Pontifex Missum Extraordinarium deligit ut Eucharistici Coetus, ex tota Brasilia in urbe Manao habendi, celebritatibus praesideat",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-07-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Tot inter rerum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 475
     }
   },
   {
@@ -24843,6 +28443,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/letter-1975-07-25",
+    "title": "En juin 1918. - Ad Exc.mum P. D. Augustinum Casaroli, Archiepiscopum tit. Carthaginensem, Virum a Secretis Consilii pro Publicis Ecclesiae Negotiis, quem Beatissimus Pater Delegatum mittit ad Conventum securitati et cooperationi in Europa fovendis in urbe v. Helsinki habendum",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-07-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 477
+    }
+  },
+  {
     "id": "mag:paulus-vi/quoniam-cathedrale-1975",
     "title": "Quoniam cathedrale. Ecclesia cathedralis, Sancto Cerbonio Episcopo dicata in dioecesi Massana-Populoniensi, titulo ac dignitate Basilicae Minoris exornatur",
     "idStatus": "minted",
@@ -24862,6 +28483,28 @@
       "volume": 67,
       "year": 1975,
       "page": 522
+    }
+  },
+  {
+    "id": "mag:paulus-vi/abbiamo-appreso-1975",
+    "title": "Abbiamo appreso. Exc.mo P. D. Aurelio Signora, Archiepiscopo titulari Nicosiensi, Pompeiano Praelato, expleto saeculo a translatione imaginis Beatissimae Virginis Mariae a SS.mo Rosario in Pompeianum templum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-08-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Abbiamo appreso",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 689
     }
   },
   {
@@ -24940,6 +28583,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/laetam-gratulationem-1975",
+    "title": "Laetam gratulationem. Ad Rev.mum P. Ioannem Musinski, Moderatorem Generalem Societatis Verbi Divini, centesimo volvente anno a Societate constituta",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-08-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Laetam gratulationem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 523
+    }
+  },
+  {
+    "id": "mag:paulus-vi/salesianae-societati-1975",
+    "title": "Salesianae Societati. Ad Rev.mum D. Aloisium Ricceri, Societatis S. Francisci Salesii Generalem Rectorem, integro revoluto saeculo ex quo decem S. Ioannis Bosco fratres missionale munus adimplendum susceperunt . . '",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-08-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Salesianae Societati",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 525
+    }
+  },
+  {
     "id": "mag:paulus-vi/quantum-pacis-1975",
     "title": "Quantum pacis. In Taprobanensi Republica seu vulgo Sri Lanka Nuntiatura Apostolica constituitur",
     "idStatus": "minted",
@@ -24962,6 +28649,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/argentorati-cathedrale-1975",
+    "title": "Argentorati cathedrale. Ad Exc.mum P. D. Arturum Elcb-mger, Argentoratensem Episcopum, septimo volvente saeculo ex quo cathedrale templum rite dedicatum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-09-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Argentorati cathedrale",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 529
+    }
+  },
+  {
     "id": "mag:paulus-vi/la-conscience-de-la-mission-1975",
     "title": "La conscience de la mission con la quale viene nuovamente ammonito Monsignor Lefebvre",
     "idStatus": "minted",
@@ -24980,6 +28689,28 @@
     },
     "incipit": "La conscience de la mission",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:paulus-vi/omnes-homines-1975",
+    "title": "Omnes homines. Beatae Elisabeth Annae Bayley vid. Seton fundatricis Congregationis Sororum a Caritate S. Ioseph in America, Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-09-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Omnes homines",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 689
+    }
   },
   {
     "id": "mag:paulus-vi/message-1975-09-16",
@@ -25025,6 +28756,50 @@
       "volume": 67,
       "year": 1975,
       "page": 550
+    }
+  },
+  {
+    "id": "mag:paulus-vi/quidquid-hiberniae-1975",
+    "title": "Quidquid Hiberniae. Ad Exc.mum P. D. Thomam Morris, Casheliensem Archiepiscopum, ob restauratam templum Abbatiae a Sancta Cruce",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-09-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quidquid Hiberniae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 566
+    }
+  },
+  {
+    "id": "mag:paulus-vi/qui-sanctorum-1975",
+    "title": "Qui sanctorum. Beato Ioanni Macias, ex Ordine Praedicatorum sodali, Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-09-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Qui sanctorum",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 443
     }
   },
   {
@@ -25125,6 +28900,50 @@
       "volume": 68,
       "year": 1976,
       "page": 113
+    }
+  },
+  {
+    "id": "mag:paulus-vi/christi-splendor-1975",
+    "title": "Christi splendor. Beato Olivarlo Plunkett Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Christi splendor",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 65
+    }
+  },
+  {
+    "id": "mag:paulus-vi/optabamus-quidem-1975",
+    "title": "Optabamus quidem. Ad Rev.mum P. Sebastianum Camera, Congregationis Passionis Iesu Christi Vicarium Generalem, bis centesima die anniversaria ab obitu S. Pauli a Cruce recurrente",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-10-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Optabamus quidem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 567
     }
   },
   {
@@ -25265,6 +29084,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/quantum-nos-1975",
+    "title": "Quantum Nos. Beato Iustino De Iacobis Sanctorum honores statuuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-10-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quantum Nos",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 23
+    }
+  },
+  {
+    "id": "mag:paulus-vi/mirabilem-deum-1975",
+    "title": "Mirabilem Deum. Exc.mo P. D. Hermanno Schaufele, Friburgensi Archiepiscopo, decimo expleto saeculo a pientissimo obitu Sancti Conradi, unius e patronis eiusdem archidioecesis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-11-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Mirabilem Deum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 691
+    }
+  },
+  {
     "id": "mag:paulus-vi/quantum-studii-1975",
     "title": "Quantum studii. Venerabili Dei Famulo Vincentio Grossi honores Beatorum Caelitum decernuntur",
     "idStatus": "minted",
@@ -25375,6 +29238,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/nous-tenons-1975",
+    "title": "Nous tenons. Ad Excellentissimum Virum Soleiman Frangié, Libanensis Reipublicae Praesidem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-11-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nous tenons",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 693
+    }
+  },
+  {
     "id": "mag:paulus-vi/perdocuit-concilium-1975",
     "title": "Perdocuit Concilium. Venerabili Dei Famulo Iosepho Moscati, laico, honores Beatorum decernuntur",
     "idStatus": "minted",
@@ -25422,6 +29307,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/nous-vous-avons-1975",
+    "title": "Nous vous avons. Ad E.mum P. D. Gabrielem Mariam S. R. E. Cardinalem Garrone, Sacrae Congregationis pro Institutione Catholica Praefectum, primo expleto saeculo a conditis Catholicis Studiorum Universitatibus in Gallia",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-11-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-67-1975-ocr.pdf",
+      "shelf": "aas/1975",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nous vous avons",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 67,
+      "year": 1975,
+      "page": 695
+    }
+  },
+  {
+    "id": "mag:paulus-vi/we-write-1975",
+    "title": "We write. Summi Pontificis rescriptum ad litteras Suae Gratiae Rev.mi Doctoris Friderici Donaldi Coggan, Archiepiscopi Cantuariensis, de sacerdotali mulierum magisterio",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-11-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "We write",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 599
+    }
+  },
+  {
     "id": "mag:paulus-vi/cum-in-oceania-1975",
     "title": "Cum in Oceania. In Papua Nova Guinea et Insulis Salomonicis conditur Delegatio Apostolica",
     "idStatus": "minted",
@@ -25441,6 +29370,28 @@
       "volume": 68,
       "year": 1976,
       "page": 171
+    }
+  },
+  {
+    "id": "mag:paulus-vi/res-iucunda-1975",
+    "title": "Res iucunda. Ad Exc.mum P. D. Ioannem C. Sison, Novae Segobiae Archiepiscopum, quarto expleto saeculo ex quo ea dioecesis condita est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-12-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Res iucunda",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 115
     }
   },
   {
@@ -25475,6 +29426,28 @@
       "volume": 68,
       "year": 1976,
       "page": 5
+    }
+  },
+  {
+    "id": "mag:paulus-vi/alors-que-touchent-1975",
+    "title": "Alors que touchent. Ad S. S. Demetrium I, Archiepiscopum Constantinopolitanum, Patriarcham Oecumenicum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1975-12-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Alors que touchent",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 116
     }
   },
   {
@@ -25554,6 +29527,28 @@
       "volume": 68,
       "year": 1976,
       "page": 307
+    }
+  },
+  {
+    "id": "mag:paulus-vi/vitae-sanctimonia-1976",
+    "title": "Vitae sanctimonia. Ad Exc.mum P. D. Telesphorum I. Cioli, Episcopum Arretinum, VII expleto saeculo, ab obitu Beati Gregorii X Pontificis Maximi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-01-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Vitae sanctimonia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 814
     }
   },
   {
@@ -25683,6 +29678,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/nous-voyons-1976",
+    "title": "Nous voyons. Ad Exc.mum P. D. Bernardum Yago, Abidianensem Archiepiscopum, ob inaugurandum institutum religiosis disciplinis fovendis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-02-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nous voyons",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 174
+    }
+  },
+  {
     "id": "mag:paulus-vi/cum-compertum-1976",
     "title": "Paciensis. Cum compertum. Praefectura Apostolica Paciensis in California Inferiore Meridionali ad gradum Vicariatus Apostolici attollitur, nomine immutato",
     "idStatus": "minted",
@@ -25807,6 +29824,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/as-the-tenth-1976",
+    "title": "As the tenth. Alterum Summi Pontificis ad Suam Gratiam Rev.mum Doctorem Fridericum Donaldum Coggan, Archiepiscopum Cantuariensem, datum rescriptum de mulierum sacerdotio",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-03-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "As the tenth",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 600
+    }
+  },
+  {
     "id": "mag:paulus-vi/supernae-animarum-1976",
     "title": "Arausicana In California. Supernae animarum. Diviso archidioecesis Angelorum in California territorio nova constituitur dioecesis, «Arausicana in California» appellanda",
     "idStatus": "minted",
@@ -25854,6 +29893,28 @@
       "volume": 68,
       "year": 1976,
       "page": 483
+    }
+  },
+  {
+    "id": "mag:paulus-vi/cum-in-eo-1976",
+    "title": "Cum in eo. Exc.mo P. D. Iosepho Matulaitis-L-abukas, Episcopo tit. Moptensi, Administratori Apostolico ad nutum Sanctae Sedis Kaunensi, quinquagesimo exacto saeculo a constituta provincia ecclesiastica Kaunensi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-03-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Cum in eo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 315
     }
   },
   {
@@ -26040,6 +30101,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/uarcidiocesi-di-bologna-1976",
+    "title": "Uarcidiocesi di Bologna. E.mo P. D. Antonio S. R. E. Cardinali Poma, Bononiensi Archiepiscopo, v exacto saeculo ex quo sacra B. M. V. imago a Sancto Luca quotannis urbem petere coepit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-04-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Uarcidiocesi di Bologna",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 401
+    }
+  },
+  {
     "id": "mag:paulus-vi/de-superna-1976",
     "title": "Limeirensis. De superna. Detractis ab Ecclesiis Campinensi et Piracicabensi quibusdam territoriis nova constituitur in Brasilia dioecesis, nomine «Limeirensis»",
     "idStatus": "minted",
@@ -26153,6 +30236,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/nous-sommes-heureux-1976",
+    "title": "Nous sommes heureux. Ad Exc.mum Virum Berney Danson, Canadensem Administrum pro Urbanis Negotiis eundemque Praesidem Conferentiae Unitarum Nationum (O.N.U.) in urbe Vancuverio instructae ad dignas hominum fovendas habitationes",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nous sommes heureux",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 403
+    }
+  },
+  {
     "id": "mag:paulus-vi/peculiare-et-assiduum-1976",
     "title": "Peculiare et assiduum. B. M. V. sub titulo Matris Divini Pastoris principalis confirmatur apud Deum Patrona dioecesis S. Caroli in Venetiola",
     "idStatus": "minted",
@@ -26222,6 +30327,28 @@
       "volume": 68,
       "year": 1976,
       "page": 450
+    }
+  },
+  {
+    "id": "mag:paulus-vi/to-our-venerable-1976",
+    "title": "To Our Venerable. Ad Foederatarum Americae Septemtrionalis Civitatum Episcopos, altero exeunte saeculo ab adepta civium libertate",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-06-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "To Our Venerable",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 406
     }
   },
   {
@@ -26325,6 +30452,50 @@
     }
   },
   {
+    "id": "mag:paulus-vi/avec-une-vive-1976",
+    "title": "Avec une vive. Suae Beatitudini Hemaiagh Petro XVII Ghedighian, electo Patriarchae Ciliciae Armenorum, ecclesiasticam communionem cum Romano Pontifice petenti",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-07-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Avec une vive",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 456
+    }
+  },
+  {
+    "id": "mag:paulus-vi/eventus-religiosus-1976",
+    "title": "Eventus religiosus. Ad E.mum P. D. Iacobum Robertum S. R. E. Cardinalem Knox, nominatum Legatum Pontificium ad praesidendum sollemnibus coetibusque XLI Congressus Eucharistici Internationalis, in urbe Philadelphia habendi",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-07-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Eventus religiosus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 454
+    }
+  },
+  {
     "id": "mag:paulus-vi/antiquitate-ipsa-1976",
     "title": "Antiquitate ipsa. Templum cathedrale Gedanense, in Polonia, ad Basilicae Minoris gradum attollitur",
     "idStatus": "minted",
@@ -26344,6 +30515,28 @@
       "volume": 68,
       "year": 1976,
       "page": 493
+    }
+  },
+  {
+    "id": "mag:paulus-vi/tjn-sentimento-1976",
+    "title": "TJn sentimento. Ad E.mum P. D. Albinum S. R. E. Cardinalem Luciani, Venetiarum Patriarcham, iv exeunte saeculo ab obitu Titiani Vecellii, insignis Itali pictoris",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-07-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "TJn sentimento",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 552
     }
   },
   {
@@ -26388,6 +30581,28 @@
       "volume": 68,
       "year": 1976,
       "page": 485
+    }
+  },
+  {
+    "id": "mag:paulus-vi/volaterrana-ecclesia-1976",
+    "title": "Volaterrana Ecclesia. Ad Exc.mum P. D. Robertum Carniello, Episcopum Volaterranum, exeunte saeculo xix ab obitu Sancti Lini Papae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-08-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Volaterrana Ecclesia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 601
     }
   },
   {
@@ -26504,6 +30719,50 @@
       "volume": 68,
       "year": 1976,
       "page": 642
+    }
+  },
+  {
+    "id": "mag:paulus-vi/gaudio-spiritali-1976",
+    "title": "Gaudio spiritali. Ad E.mum P. D. Michaelem Darium Miranda y Gómez, Archiepiscopum Mexicanum, nominatum Missum Extraordinarium ad praesidendum celebritati Dedicationis novi templi B. M. V. a Guadalupe",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-09-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
+      "shelf": "aas/1976",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Gaudio spiritali",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 68,
+      "year": 1976,
+      "page": 602
+    }
+  },
+  {
+    "id": "mag:paulus-vi/praeclara-ordinis-1976",
+    "title": "Praeclara Ordinis. Beatae Beatrici da Silva Meneses, virgini, Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-10-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Praeclara Ordinis",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 129
     }
   },
   {
@@ -26665,6 +30924,28 @@
       "volume": 68,
       "year": 1976,
       "page": 644
+    }
+  },
+  {
+    "id": "mag:paulus-vi/antonio-de-castro-xavier-monteiro-archiepiscopo-episcopo-dioec-1976",
+    "title": "Antonio de Castro Xavier Monteiro, Archiepiscopo-Episcopo dioec. Lamacensis, XIV exactis saeculis ab eiusdem Ecclesiae fundatione",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1976-10-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Antonio de Castro Xavier Monteiro, Archiepiscopo-Episcopo dioec",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 445
     }
   },
   {
@@ -27069,6 +31350,27 @@
       "volume": 69,
       "year": 1977,
       "page": 5
+    }
+  },
+  {
+    "id": "mag:paulus-vi/letter-1977-01-22",
+    "title": "Iacobo Darcy Card. Freeman, Archiepiscopo Sydneyensi, saeculo exacto ab obitu primi Australiae catholici Episcopi",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-01-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 202
     }
   },
   {
@@ -27620,6 +31922,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/hermanno-s-r-e-1977",
+    "title": "Hermanno S.R.E. Card. Volk, Episcopo Moguntino, quinto exacto saeculo a condita ipsa in urbe Studiorum Universitate",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-04-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Hermanno S.R.E",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 446
+    }
+  },
+  {
     "id": "mag:paulus-vi/cum-venerabilis-1977",
     "title": "Garagoënsis. Cum Venerabilis. Dioecesis Garagoënsis in Columbia constituitur",
     "idStatus": "minted",
@@ -27711,6 +32035,27 @@
       "volume": 69,
       "year": 1977,
       "page": 439
+    }
+  },
+  {
+    "id": "mag:paulus-vi/letter-1977-05-01",
+    "title": "Humberto Card Medeiros, Archiep. Bostoniensi, renuntiato Misso Extraordinario ad praesidendum sollemnibus in Fatimensi sanctuario",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-05-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 261
     }
   },
   {
@@ -27915,6 +32260,28 @@
     }
   },
   {
+    "id": "mag:paulus-vi/radulfo-francisco-s-r-e-1977",
+    "title": "Radulfo Francisco S.R.E. Card. Primatesta, occasione XVI Conventus Actionis Catholicae Argentinae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Radulfo Francisco S.R.E",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 447
+    }
+  },
+  {
     "id": "mag:paulus-vi/constat-christifideles-1977",
     "title": "Constat Christifideles. B.M.V. Immaculata confirmatur caelestis Patrona dioecesis Francopolitanae",
     "idStatus": "minted",
@@ -27978,6 +32345,49 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:paulus-vi/francisco-los-1977",
+    "title": "Francisco los. Iturriza Guillen, Episcopo Corensi in Venetiola, COCOL expletis annis ab urbe Coro condita",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-06-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Francisco los",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 505
+    }
+  },
+  {
+    "id": "mag:paulus-vi/letter-1977-06-29",
+    "title": "S.S. Demetrio I, Patriarchae Oecumenico",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-06-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 449
+    }
+  },
+  {
     "id": "mag:paulus-vi/praeclarum-s-annae-1977",
     "title": "Praeclarum S. Annae. Cathedrale templum in civitate Corensi titulo Basilicae Minoris exornatur",
     "idStatus": "minted",
@@ -28019,6 +32429,27 @@
       "volume": 69,
       "year": 1977,
       "page": 562
+    }
+  },
+  {
+    "id": "mag:paulus-vi/letter-1977-08-03",
+    "title": "Ad Moraviae Christifideles, altero exacto saeculo a constituta archidioecesi Olomucensi et condita dioecesi Brunensi, in Ce-",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-08-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 12
     }
   },
   {
@@ -28112,6 +32543,27 @@
     }
   },
   {
+    "id": "mag:paulus-vi/letter-1977-09-25",
+    "title": "Carolo Gnädinger, Vicario Capitulari archidioecesis Friburgensis, CL expletis annis ab eadem archidioecesi constituta",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-09-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 694
+    }
+  },
+  {
     "id": "mag:paulus-vi/quamvis-libanus-1977",
     "title": "Quamvis Libanus, Lettera Decretale",
     "idStatus": "minted",
@@ -28178,6 +32630,28 @@
       "volume": 70,
       "year": 1978,
       "page": 10
+    }
+  },
+  {
+    "id": "mag:paulus-vi/agnello-s-r-e-1977",
+    "title": "Agnello S.R.E. Card. Rossi, Praefecto S. Congr. pro Gentium Evangelizatione, nominato « Misso Extraordinario » ad praesidendum VII Conventui Missionali nationis Mexicanae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-10-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Agnello S.R.E",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 697
     }
   },
   {
@@ -29110,6 +33584,27 @@
     "sourceGenreLabel": "messages/vocations"
   },
   {
+    "id": "mag:paulus-vi/letter-1978-04-11",
+    "title": "Georgio Ablewicz, Episcopo Tarnoviensi, nono expleto saeculo",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1978-04-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 286
+    }
+  },
+  {
     "id": "mag:paulus-vi/homo-quisque-1978",
     "title": "Homo quisque",
     "idStatus": "minted",
@@ -29301,6 +33796,27 @@
       "volume": 70,
       "year": 1978,
       "page": 452
+    }
+  },
+  {
+    "id": "mag:paulus-vi/letter-1978-05-30",
+    "title": "Ad Constantinum Koser, Ordinis Fratrum Minorum Ministrum Generalem, quattuor exactis saeculis ex quo primi Fratres Minores ad Philippinas oras missi sunt, Evangelii nuntiandi",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1978-05-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 456
     }
   },
   {

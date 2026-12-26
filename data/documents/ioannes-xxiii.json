@@ -366,6 +366,50 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/in-primordio-1958",
+    "title": "In primordio. Ad Emos PP. DD. Iosephum S. R. E. Card. Wendel, Archiepiscopum Monacensem et Frisingensem; Iulium S. R. E. Card. Doepfner, Episcopum Berolinensem; ceterosque Excmos PP. Germaniae Archiepiscopos, Episcopos locorumque Ordinarios: communibus ofâciosis litteris, ad suum decessorem Pium XII missis, respondet",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1958-12-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "In primordio",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 12
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/al-suo-ingresso-1959",
+    "title": "Al suo ingresso. Ad Emum P. D. Ioannem S. R. E. Cardinalem Urbani, Venetiarum Patriarcham, cum primum in suam Cathedralem Basilicam ingressus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-01-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Al suo ingresso",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 16
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/chihuahuensis-1959",
     "title": "Chihuahuensis, con la quale viene istituito ilCapitolo dei Canonici nella cattedrale di Chihuahua in Messico",
     "idStatus": "minted",
@@ -483,6 +527,50 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/conserviamo-ancora-viva-1959",
+    "title": "Conserviamo ancora viva. Ad Emum P. D. Clementem S. R. E. Card. Micara, Episcopum Veliternum, suum Urbis Vicarium",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-01-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Conserviamo ancora viva",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 18
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/existimationi-nostrae-1959",
+    "title": "Existimationi Nostrae. Ad Emum P. D. Iosephum S. R. E. Card. Pizzardo, Episcopum Albanensem et S. Consilii Seminariis Studiorumque Universitatibus praepositi Praefectum, undevicesimo revoluto saeculo, ex quo S. Paulus Ap. ad Romanos Epistulam misit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-01-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Existimationi Nostrae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 82
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/opere-nobilissimo-1959",
     "title": "Opere Nobilissimo, con la quale viene concessa l'Indulgenza Plenaria e Parziale presso la Basilica di San Marco a Venezia",
     "idStatus": "minted",
@@ -587,6 +675,72 @@
       "volume": 51,
       "year": 1959,
       "page": 609
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/animo-nostro-1959",
+    "title": "Animo Nostro. Ad Excmos Vicarios Apostolicos Vietnamensis regionis, in urbe Saigon Marialem Conventum celebraturos ad terminanda saecularia sollemnia ob apparitionem Deiparae Virginis Mariae in Lapurdensi specu indicta, itemque ad tria recolenda exacta saecula, postquam primi Vicarii Apostolici in eadem regione constituti sunt",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-01-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Animo Nostro",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 84
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/certiores-quidem-1959",
+    "title": "Certiores quidem. Ad Emum P. D. Franciscum tit. Sanctorum Ioannis et Pauli, S. R. E. Presb. Card. Spellman, Archiepiscopum Neo-Eboracensem, quem Legatum mittit Congressui Eucharistico ex Americae Centralis nationibus in urbe Guatemalensi celebrando",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-01-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Certiores quidem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 87
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/la-familiarita-1959",
+    "title": "La familiarità. Ad Venerabiles Fratres Archiepiscopos, Episcopos ceterosque locorum Ordinarios Italiae, vicesimo exeunte anno ab obitu Pii Pp. XI f. r. et anno tricesimo revoluto, ex quo Conventiones inter Sanctam Sedem Italicumque Gubernium ad Lateranum pactae sunt",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-02-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "La familiarità",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 129
     }
   },
   {
@@ -743,6 +897,50 @@
       "motu-proprio"
     ],
     "sourceGenreLabel": "motu_proprio"
+  },
+  {
+    "id": "mag:ioannes-xxiii/florentinorum-civitas-1959",
+    "title": "Florentinorum civitas. Ad Emum P. D. Eliam tit. S. Marci S. B. E. Presb. Card. Dalla Costa, Archiepiscopum Florentinum, quinto exeunte saeculo a S. Antonini obitu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-02-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Florentinorum civitas",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 187
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/octogesimum-natalem-1959",
+    "title": "Octogesimum natalem. Ad Excmum P. D, Ludovicum Shvoy, Episcopum Albae Regalensis, octogesimum natalem agentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-02-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Octogesimum natalem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 190
+    }
   },
   {
     "id": "mag:ioannes-xxiii/agnes-sepulchrum-1959",
@@ -1016,6 +1214,50 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/primo-exacto-1959",
+    "title": "Primo exacto. Ad Emum P. D. Ioannem tit. Sanctae Priscae S. R. E. Presbyterum Cardinalem Urbani, Venetiarum Patriarcham, qui Legatus deligitur ad sollemnia in honorem S. Pii Papae X celebranda, sacris eius exuviis ad eam urbem delatis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-03-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Primo exacto",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 348
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/la-consacrazione-1959",
+    "title": "La consacrazione. Ad Revmum P. Renatum Ziggiotti, Moderatorem Generalem Societatis S. Francisci Salesii, cum novum in Urbe templum exstructum ac Deo in honorem S. Ioannis Bosco dicatum mox esset consecrandum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "La consacrazione",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 294
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/sancti-dominici-a-domina-nostra-vulgo-de-la-altagracia-in-higuey-seu-higueyensis-1959",
     "title": "Sancti Dominici (a Domina Nostra vulgo De La Altagracia in Higüey seu Higueyensis) con la quale viene eretta la diocesi di Nuestra Señora de la Altagracia en Higüey nella Repubblica Dominicana, ricavandone il territorio dalla diocesi di Santo Domingo",
     "idStatus": "minted",
@@ -1105,6 +1347,28 @@
       "volume": 51,
       "year": 1959,
       "page": 624
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/cum-natalicia-1959",
+    "title": "Cum natalicia. Ad Revmos PP. Augustinum Sépinski, Ordinis Fratrum Minorum Ministrum Generalem; Victorium Costantini, Ordinis Fratrum Minorum Conventualium Ministrum Generalem; Clementem a Milwaukee, Ordinis Fratrum Minorum Capulatorum Ministrum Generalem; et Ioannem Boccella, Tertii Ordinis Regularis S. Francisci Ministrum Generalem: septingentésimo et quinquagesimo volvente anno, ex quo Innocentius Pp. III Regulam, franciscalis disciplinae moderatricem, ratam habuit et sanxit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-04-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Cum natalicia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 296
     }
   },
   {
@@ -1542,6 +1806,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/si-ingratae-mentis-1959",
+    "title": "Si ingratae mentis. Ad Emum P. D. Antonium tit. S. Laurentii in Panisperna S. R. E. Card. Caggiano, Rosariensem Episcopum, et ad ceteros Argentinae Sacrorum Antistites, saeculo exeunte ab initis inter Petri Sedem et Argentinam gentem publicae amicitiae rationibus; quinto simul ac vicesimo vertente anno ab archidioecesibus compluribus in ea Natione constitutis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Si ingratae mentis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 417
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/cum-inde-1959",
     "title": "Cum inde Motu Proprio che conferisce al Pontificio Ateneo Lateranense il titolo di \"Universitas\"",
     "idStatus": "minted",
@@ -1747,6 +2033,50 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/fideles-praenestini-1959",
+    "title": "Fideles Praenestini. Ad Emum P. D. Benedictum S. R. E. Card. Aloisi Masella, Episcopum Praenestinum, Patriarchalis Basilicae Lateranensis Archipresbyterum ac Sacrae Congregationis de Disciplina Sacramentorum Praefectum, octogesimum aetatis annum celebraturam et quadragesimum a suscepto episcopatu annum implentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Fideles Praenestini",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 465
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/canonici-ordinis-1959",
+    "title": "Canonici Ordinis. Ad Excmum P. D. Ludovicum Severinum Haller, Episcopum tit. Bethleemitanum, Ordinis Canonicorum Regularium S. Augustini Abbatem Primatem, nono impleto saeculo a coacta Lateranensi Synodo et mox inita Foederatione e quattuor, quibus idem Ordo constat, Congregationibus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-05-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Canonici Ordinis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 466
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/delhiensis-et-simlensis-simlensis-1959",
     "title": "Delhiensis et Simlensis (Simlensis), con la quale viene eretta la diocesi di Simla, in India, ricavandone il territorio dall'Arcidiocesi di Delhi",
     "idStatus": "minted",
@@ -1910,6 +2240,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/abeunte-tibi-1959",
+    "title": "Abeunte tibi. Ad Emum P. D. Aloisium S. E. E. Card. Stepinac, Archiepiscopum Zagrabiensem, quintum et vicesimum annum a suscepto episcopatu implentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-06-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Abeunte tibi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 468
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/portus-alexii-et-vevakensis-gorokaensis-montis-hagensis-laensis-1959",
     "title": "Portus Alexii et Vevakensis (Gorokaensis, Montis Hagensis, Laensis), con la quale vengono eretti i vicariati apostolici di Goroka, Mount Hagen e Lae, in Papua Nuova Guinea, ricavandone il territorio dal vicariato apostolico di Alexishafen",
     "idStatus": "minted",
@@ -2042,6 +2394,28 @@
       "volume": 52,
       "year": 1960,
       "page": 65
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/initi-a-te-episcopalis-1959",
+    "title": "Initi a te episcopalis. Ad Emum P. D. Alfonsum tit. S. Calixti S. R. E. Presbyterum Cardinalem Castaldo, Archiepiscopum Neapolitanum, Episcopum Puteolanum, quina lustra a suscepto episcopatu celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-06-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Initi a te episcopalis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 535
     }
   },
   {
@@ -2397,6 +2771,94 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/catana-urbs-1959",
+    "title": "Catana, urbs. Ad Emum P. D. Marcellum S. R. E. Card. Mimmi, Episcopum Sabinensem et Mandelensem, a Secretis Sacrae Congregationis Consistorialis, quem Legatum mittit ad eucharisticum conventum ex universa Italia Catanae agendum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-08-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Catana, urbs",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 696
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/non-excidit-1959",
+    "title": "Non excidit. Ad Emum P. D. Ferdinandum S. R. E. Presbyterum Cardinalem Cento, qui Legatus mittitur ad Conventum Eucharisticum nationis Argentinae, Cordubae in Tucumania habendum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-08-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Non excidit",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 697
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/si-summo-1959",
+    "title": "Si summo. Ad Emum P. D. Alfredum S. R. E. Cardinalem Ottaviani, Supremae Sacrae Congregationis S. Officii Prosecretarius, qui Legatus deligitur ad sollemnia, quibus saecularis memoria Sacrae Hierarchiae in Canada constitutae celebrabitur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-08-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Si summo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 699
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/centum-1959",
+    "title": "Centum. Ad Excmum P. D. Martinum Ioannem 0'Connor, Archiepiscopum tit. Laodicenum in Syria, Pontificii Collegii Foederatarum Americae Civitatum in Urbe rectorem: saeculo exeunte ab eodem Collegio condito",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-08-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Centum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 701
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/respice-stellam-1959",
     "title": "« Respice Stellam », con la quale la B. M.V. di Guadalupe viene dichiarata patrona della diocesi di Basse-Terre e Pointe-à-Pitre in Francia a titolare della Basilica istituita nella medesima diocesi",
     "idStatus": "minted",
@@ -2448,6 +2910,28 @@
       "volume": 51,
       "year": 1959,
       "page": 673
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/nell-udienza-1959",
+    "title": "Nell'Udienza. Ad Emum P. D. Iosephum S. R. E. Cardinalem Pizzardo, Episcopum Albanensem, S. Congregationis de Seminariis et Studiorum Universitatibus Praefectum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nell'Udienza",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 809
     }
   },
   {
@@ -2825,6 +3309,50 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/eo-accolto-1959",
+    "title": "Eo accolto. Ad Emum P. D. Caietanum tit. S. Caeciliae S. R. E. Presb. Cardinalem Cicognani, Sacrae Rituum Congregationis Praefectum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-11-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Eo accolto",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 812
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/una-sollecitudine-1959",
+    "title": "Una sollecitudine. Ad Emum P. D. Eugenium S. R. E. Cardinalem Tisserant, Episcopum Ostiensem, Portuensem et S. Rufinae, S. Congregationis Caerimonialis Praefectum ac S. R. E. Bibliothecarium et Archi varium",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-11-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
+      "shelf": "aas/1959",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Una sollecitudine",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 51,
+      "year": 1959,
+      "page": 810
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/luctifera-bella-1959",
     "title": "Luctifera bella, con la quale la Beata Vergine Maria, Regina della Pace, viene eletta Patrona dell'Associazione Nazionale Vittime Civili di Guerra",
     "idStatus": "minted",
@@ -2901,6 +3429,50 @@
       "volume": 51,
       "year": 1959,
       "page": 833
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/quinquagesimum-natalem-1959",
+    "title": "Quinquagesimum natalem. Ad Emum P. D. Petrum tit. S. Praxedis S. R. E. Presbyterum Cardinalem Ciriaci, Sacrae Congregationis Concilii Praefectum, quinquagesimum natalem sacerdotii celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-11-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quinquagesimum natalem",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 35
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/benevolentiae-caritas-1959",
+    "title": "Benevolentiae caritas. Ad Emum P. D. Iacobum Aloisium tit. S. Hieronymi Illyricorum S. R. E. Presb. Cardinalem Copello, Sanctae Romanae Ecclesiae Cancellarium, octogesimum natalem celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-11-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Benevolentiae caritas",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 39
     }
   },
   {
@@ -2999,6 +3571,28 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:ioannes-xxiii/vt-filius-1959",
+    "title": "Vt filius. Ad Excmos PP. DD. Lithuaniae Episcopos, trecentesimo et quinquagesimo volvente anno a pio Melchioris Griedraitis, Episcopi, obitu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-12-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Vt filius",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 40
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/orientalis-ecclesiae-1959",
     "title": "Damascenae (Sarbensis). Orientalis Ecclesiae. Detractis quibusdam territoriis ab Eparchia Damascena, nova quaedam Eparchia, « Sarbensis cognominanda, conditur ritus Antiocheni Maronitarum",
     "idStatus": "minted",
@@ -3046,6 +3640,50 @@
       "volume": 52,
       "year": 1960,
       "page": 869
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/octogesimum-mox-1959",
+    "title": "Octogesimum mox. Ad Emum P. D. Clementem S. R. E. Cardinalem Micara, Episcopum Veliternum ac vice sacra Urbis Antistitem, octogesimum aetatis annum implentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-12-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Octogesimum mox",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 43
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/magnopere-nobis-1959",
+    "title": "Magnopere Nobis. Ad Emum P. D. Maurilium tit. S. Marcelli S. R. E. Presbyterum Cardinalem Fossati, Archiepiscopum Taurinensem, ob sollemnes illic celebritates indictas in honorem S. Iosephi Cafasso, saeculo exeunte a pientissimo eius obitu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1959-12-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Magnopere Nobis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 81
     }
   },
   {
@@ -3345,6 +3983,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/cum-tria-saecula-1960",
+    "title": "Cum tria saecula. Ad Revmum P. Villelmum Slattery, Moderatorem Generalem Congregationis Missionis, tertio exeunte saeculo a pio obitu S. Vincentii a Paulo et S. Ludovicae de Manilae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-02-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Cum tria saecula",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 147
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/de-pontificio-consilio-ecclesiasticis-italiae-tabularis-curandis-1960",
     "title": "De Pontificio Consilio Ecclesiasticis Italiae Tabularis curandis Motu proprio che stabilisce il riordinamento degli Archivi Ecclesiastici in Italia ed emana il nuovo Statuto",
     "idStatus": "minted",
@@ -3445,6 +4105,94 @@
       "volume": 52,
       "year": 1960,
       "page": 874
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/quoniam-ab-episcopali-1960",
+    "title": "Quoniam ab episcopali. Ad Emum P. D. Antonium tit. S. Laurentii in Panisperna S. R. E. Presbyterum Cardinalem Caggiano, Archiepiscopum Bonaërensem, vicesimum quintum a suscepto episcopatu annum implentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-03-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quoniam ab episcopali",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 150
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/undeviginti-saecula-1960",
+    "title": "Undeviginti saecula. Ad Emum P. D. Aloisium Iosephum tit. S. Bernardi ad Thermas S. R. E. Presb. Cardinalem Muench, quem Legatum deligit, ut celebritatibus praesit in insula Melita agendis ob undeviginti impleta saecula, ex quo S. Paulus ad eam oram naufragus adactus fuit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-03-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Undeviginti saecula",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 760
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/guritybae-1960",
+    "title": "Guritybae. Ad Emum P. D. Iacobum tit. SS. Bonifacii et Alexii S. R. E. Praesbyterum Cardinalem de Barros Cámara, Archiepiscopum S. Sebastiani Fluminis Ianuarii, quem Legatum deligit Conventui Eucharistico ex universa Brasilia Curitybae celebrando",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-03-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Guritybae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 385
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/publicae-utilitatis-1960",
+    "title": "Publicae utilitatis. Ad Emum P. D. Emmanuelem tit. SS. Mar-. cellini et Petri S. R. E. Presbyterum Cardinalem Conçalves Cerejeira, Patriarcham Lisbonensem, quem Legatum mittit ut novae urbis capitis « Brasiliae » dedicandae celebritatibus intersit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-03-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Publicae utilitatis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 387
     }
   },
   {
@@ -3670,6 +4418,28 @@
       "volume": 52,
       "year": 1960,
       "page": 876
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/quoniam-mox-1960",
+    "title": "Quoniam mox. Ad Emum P. D. Beniaminum tit. Sancti Vitalis S. R. E. Presb. Cardinalem de Arriba et Castro, Archiepiscopum Tarraconensem, quintum et vicesimum annum a suscepto Episcopatu implentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-04-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quoniam mox",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 516
     }
   },
   {
@@ -4181,6 +4951,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/alacre-pietatis-1960",
+    "title": "Alacre pietatis. Ad Excmum P. D. Beniaminum Ubaldi, Episcopum Eugubinum, octavo expleto saeculo a Sancti Ubaldi, illius civitatis caelestis Patroni, pio obitu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-05-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Alacre pietatis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 452
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/imprimis-insignis-1960",
     "title": "Imprimis insignis. Beata Maria Virgo de Columna Patrona praecipua et S. Pius Pp. X Patronus minus principalis totius archidioecesis Zamboangensis declarantur",
     "idStatus": "minted",
@@ -4353,6 +5145,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/terrenas-hominum-1960",
+    "title": "Terrenas hominum. Cultus Sancti Gregorii BarTbadici, Confessoris Pontificis, universae Ecclesiae praecipitur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-05-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Terrenas hominum",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 437
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/illas-in-ecclesia-1960",
     "title": "Segobricensis (Segobricensis - Castellionensis). Illas in Ecclesia. Dioecesi Segobricensi « Castellionensis » denominatio adiungitur atque in urbe Castellione concathedralis aedes constituitur",
     "idStatus": "minted",
@@ -4417,6 +5231,50 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:ioannes-xxiii/sacratissimo-verba-1960",
+    "title": "Sacratissimo, verba. Beato Ioanni de Ribera, Pontifici et Confessori, Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sacratissimo, verba",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 129
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/mox-quinquagesima-1960",
+    "title": "Mox quinquagesima. Ad Emum P. D. Ernestum tit. S. Sabinae S. R. E. Presb. Cardinalem Ruffini, Archiepiscopum Panormitanum, a suscepto sacerdotio quinquagesimum annum implentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-06-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Mox quinquagesima",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 561
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/cum-venerabilis-1960-06-25",
     "title": "Melensis (Fodinensis). Cum venerabilis. Quibusdam detractis territoriis e dioecesi Melensi, alia dioecesis conditur, « Fodinensis » nomine",
     "idStatus": "minted",
@@ -4464,6 +5322,72 @@
       "volume": 53,
       "year": 1961,
       "page": 144
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/si-religiosae-1960",
+    "title": "Si religiosae. Ad Emum P. D. Aloisium Iosephum tit. S. Bernardi ad Thermas S. R. E. Presb. Cardinalem Muench, quinque a suscepta episcopali dignitate lustra implentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-06-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Si religiosae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 761
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/alta-stirpe-1960",
+    "title": "Alta stirpe. Ad Emum P. D. Richardum Iacobum tit. S. Susannae Presb. Cardinalem Cushing, Archiepiscopum B ostoniensem, quem Legatum eligit ad Eucharisticum Conventum ex universa Peruviensi Natione in urbe Piura celebrandum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-06-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Alta stirpe",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 811
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/monachium-1960",
+    "title": "Monachium. Ad Emum P. D. Gustavum tit. S. Hieronymi Illyricorum S. R. E. Presb. Cardinalem Testa, quem Legatum mittit ad Eucharisticum ex universis gentibus Conventum Monachii celebrandum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-06-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Monachium",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 763
     }
   },
   {
@@ -4639,6 +5563,28 @@
     },
     "incipit": "Singulari studio",
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:ioannes-xxiii/proximo-mense-1960",
+    "title": "Proximo mense. Ad Emum P. D. Iosephum tit. S. Ioannis ante Portam Latinam Presb. Cardinalem Frings, Archiepiscopum Coloniensem, quinquagesimum ab inito sacerdotio impletum annum celebraturam",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-07-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Proximo mense",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 765
+    }
   },
   {
     "id": "mag:ioannes-xxiii/sicut-grandior-1960",
@@ -4889,6 +5835,50 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/gratulationis-1960",
+    "title": "Gratulationis. Ad Emum P. D. Iosephum tit. S. Mariae Novae Presb. Cardinalem Wendel, Archiepiscopum Monacensem et Frisingensem, ob Eucharisticum ex omnibus Nationibus Conventum Monachii celebratum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-08-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Gratulationis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 813
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/con-grande-1960",
+    "title": "Con grande. Ad Emum P. D. Eliam tit. S. Marci S. R. E. Presbyterum Cardinalem dalla Costa, Archiepiscopum Florentinum, ob sacram peragendam in ea urbe Missionem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-08-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Con grande",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 946
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/probatum-studium-1960",
     "title": "Probatum studium, con la quale le spoglie di San Venerio vennero trasferite definitivamente da Reggio Emilia al Vescovado di La Spezia",
     "idStatus": "minted",
@@ -4939,6 +5929,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/sollemnia-1960",
+    "title": "Sollemnia. Ad Excmum P. D. Ioannem Carolum McQuaid, Archiepiscopum Dublinensem, primo expleto saeculo, ex quo Seminarium princeps Dublinensis archidioecesis conditum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-09-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sollemnia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 890
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/cum-a-nobis-1960",
     "title": "Lyciensis. Cum a nobis. Lyciensis dioecesis e Provincia ecclesiastica Hydruntina seiungitur et Apostolicae Sedi immediate subicitur",
     "idStatus": "minted",
@@ -4961,6 +5973,28 @@
       "volume": 53,
       "year": 1961,
       "page": 345
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/l-ottobre-1960",
+    "title": "L'ottobre. Ad Emum P. D. Clementem S. R. E. Cardinalem Micara, Episcopum Veliternum ac Vicaria potestate. Urbis Antistitem: Romani praesertim Christifideles ad Mariale Rosarium per Octobrem mensem pie recitan dum invitantur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-09-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "L'ottobre",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 814
     }
   },
   {
@@ -5036,6 +6070,28 @@
       "volume": 53,
       "year": 1961,
       "page": 263
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/libenter-mox-1960",
+    "title": "Libenter mox. Ad Emum P. D. Marcellum S. R. E. Cardinalem Mimmi, Episcopum Sabinensem et Mandelensem ac Sacrae Congregationis Consistorialis a Secretis, quem Legatum mittit ad Marialem Conventum in urbe Bono Aere ex utriusque Americae Nationibus agendum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-10-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Libenter mox",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 948
     }
   },
   {
@@ -5161,6 +6217,50 @@
       "volume": 53,
       "year": 1961,
       "page": 582
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/l-heureuse-nouvelle-1960",
+    "title": "L'heureuse nouvelle. Ad Excmum P. D. Michaelem Bernard, Archiepiscopum Brazzapolitanum, ob sacra sollemnia indicta, cum Congensis Respublica sui iuris esse coepit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-11-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "L'heureuse nouvelle",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 950
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/nei-giorni-1960",
+    "title": "Nei giorni. Ad Excmum P. D. Vidonem Mariam Mazzocco, Episcopum Adriensem, ob eluviones aquarum, quae fines dioecesis ei concreditae dire vastarunt",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-11-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
+      "shelf": "aas/1960",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nei giorni",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 52,
+      "year": 1960,
+      "page": 952
     }
   },
   {
@@ -5334,6 +6434,28 @@
       "volume": 53,
       "year": 1961,
       "page": 529
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/nous-avons-appris-1960",
+    "title": "Nous avons appris. Ad Excmum P. D. Aloisium Ferrand, Archiepiscopum Turonensem, primo exeunte saeculo ex quo sepulcrum Sancti Martini, Galliarum Apostoli, repertum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1960-12-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nous avons appris",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 27
     }
   },
   {
@@ -5681,6 +6803,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/haud-minus-1961",
+    "title": "Haud minus. Ad Emum P. D. Iacobum Tit. Ss. Bonifatii et Alexii S. R. E. Presb. Card. de Barros Cámara, Archiepiscopum S. Sebastiani Fluminis Ianuarii, quinque lustra a suscepta episcopali dignitate implentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-01-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Haud minus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 101
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/iam-in-pontificatus-1961",
     "title": "Iam in Pontificatus, la Sacra Gerarchia istituita nel Vietnam",
     "idStatus": "minted",
@@ -5961,6 +7105,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/hibemorum-apostoli-1961",
+    "title": "Hibemorum Apostoli. Ad Emum P. D. Ioannem Tit. S. Agathae S. R. E. Presb. Cardinalem D'Alton, Archiepiscopum Armachanum, quinto et decimo exeunte saeculo a S. Patricii pio decessu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-02-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Hibemorum Apostoli",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 217
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/cum-in-iis-1961",
     "title": "Prumensis. Cum in iis. Apostolica Praefectura Promensis ad gradum dioecesis evehitur",
     "idStatus": "minted",
@@ -6033,6 +7199,28 @@
       "volume": 53,
       "year": 1961,
       "page": 599
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/admodum-cavisi-1961",
+    "title": "Admodum cavisi. Ad Emum P. D. Emmanuelem Tit. Ss. Marcellini et Petri S. R. E. Presb. Cardinalem Goncalves Cerejeira, Patriarcham Lisbonensem, quinquagesimum a suscepto sacerdotio annum implentem . . . ... . . :",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-03-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Admodum cavisi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 220
     }
   },
   {
@@ -6109,6 +7297,28 @@
       "volume": 53,
       "year": 1961,
       "page": 205
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/admodum-gratum-1961",
+    "title": "Admodum gratum. Ad Emum P. D. Hamletum Ioannem tit. S. Clementis S. R. E. Presbyterum Cardinalem Cicognani, quem Legatum deligit ad Conventum catechesi provehendae ex utraque America in urbe Dallas (Texas) celebrandum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-03-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Admodum gratum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 809
     }
   },
   {
@@ -6266,6 +7476,28 @@
       "volume": 53,
       "year": 1961,
       "page": 193
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/in-extremis-1961",
+    "title": "In extremis. Ad Revmum Patrem Ioannem Labrador O. P., Pontificiae et Regiae Manilanae Studiorum Universitatis a S. Thoma Aquinate Moderatorem, trecentesimo quinquagesimo anno exeunte, ex quo idem Athenaeum constitutum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-04-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "In extremis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 303
     }
   },
   {
@@ -6619,6 +7851,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/al-termine-1961",
+    "title": "Al termine. Ad Emum P. D. Ioannem tit. S. Priscae S. R. E. Presb. Cardinalem Urbani, Venetiarum Patriarcham, ob terminandum Coetum de christianae doctrinae institutione in eo Patriarchatu habitum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-04-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Al termine",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 305
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/ex-quo-1961",
     "title": "Ex quo. Beata Maria Virgo a Gratiis, vulgo « Madonna delle Grazie » nuncupata, una cum S. Aemygdio, urbis ac dioecesis Asculanae in Piceno praecipua Patrona renuntiatur",
     "idStatus": "minted",
@@ -6710,6 +7964,28 @@
       "volume": 54,
       "year": 1962,
       "page": 703
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/sanctorum-fastis-1961",
+    "title": "Sanctorum fastis. Beatae Mariae Bertillae Boscardin, Virgini, Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-05-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sanctorum fastis",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 705
     }
   },
   {
@@ -6882,6 +8158,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/tuus-quinquagesimus-1961",
+    "title": "Tuus quinquagesimus. Ad Excmum P. D. Iosephum Beran, Archiepiscopum Pragensem, quinquagesimo eius Sacerdotii vertente natali",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-05-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Tuus quinquagesimus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 487
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/novae-segobiae-1961",
     "title": "Novae Sbgobiae (Laoagensis). Novae Segobiae. Detractis ex archidioecesi Novae Segobiae quibusdam territoriis, nova dioecesis constituitur, «Laoagensis» appellanda",
     "idStatus": "minted",
@@ -6954,6 +8252,50 @@
       "volume": 54,
       "year": 1962,
       "page": 265
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/quinque-implenti-1961",
+    "title": "Quinque implenti. Ad Revmum D. Anselmum Albareda, Abbatem O. S. B., Apostolicae Bibliothecae Praefectum, quinto et vicesimo exeunte anno ex quo eo munere fungi coepit.",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quinque implenti",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 489
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/hoc-mense-1961",
+    "title": "Hoc mense. Ad Emum P. D. Eugenium S. R. E. Cardinalem Tisserant, Episcopum Ostiensem, Portuensem et S. Rufinae, quinque lustra implentem ex quo Sacra Romana honestatus est Purpura",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-06-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Hoc mense",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 490
     }
   },
   {
@@ -7073,6 +8415,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/nostra-patris-1961",
+    "title": "Nostra Patris. Ad Excmum P. D. Martinum Ioannem 0'Connor, Archiepiscopum titulo Laodicenum in Syria, Pontificii Consilii Rei Cinematographicae, Radiophonicae ac Televisificae praepositi Praesidem, quinto et vicesimo vertente arino, ex quo Pius Pp. XI Litteras Encyclicas « Vigilanti cura >7 edidit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-06-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Nostra Patris",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 491
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/quotiescumque-nobis-1961",
     "title": "Quotiescumque nobis, lo sviluppo della Sacra Gerarchia nell'Isola di Formosa",
     "idStatus": "minted",
@@ -7112,6 +8476,28 @@
       "volume": 54,
       "year": 1962,
       "page": 379
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/laetum-allatum-1961",
+    "title": "Laetum allatum. Ad Emum P. D. Richardum Iacobum tit. S. Susannae S. R. E. Presbyterum Cardinalem Cushing, Archiepiscopum Bostoniensem, quem Legatum mittit ad Eucharisticum Conventum in urbe Sanctae Crucis de Sierra ex universa Boliviana Natione celebrandum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-07-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Laetum allatum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 552
     }
   },
   {
@@ -7318,6 +8704,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/pater-misericordiarum-1961",
+    "title": "Pater misericordiarum. Ad Emum P. D. Rufinum tit. S. Mariae ad Montes S. R. E. Presbyterum Cardinalem Santos, Archiepiscopum Manilensem, ceterosque Ordinarios Insularum Philippinarum, quibus gratulatur de impensa eorum pro Seminariis cura",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-08-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Pater misericordiarum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 675
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/message-1961-09-10",
     "title": "Radiomessaggio a tutto il mondo per la concordia tra le genti, 10 settembre 1961",
     "idStatus": "provisional",
@@ -7431,6 +8839,28 @@
       "retrieved": "2026-09-12"
     },
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:ioannes-xxiii/semper-exspectatus-1961",
+    "title": "Semper exspectatus. Ad Emum P. D. Antonium Mariam tit. S. Chrysogoni» S. R. E. Presbyterum Cardinalem Barbieri, Archiepiscopum Montisvidei, quinque lustra implentem ex quo consecratus est Episcopus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Semper exspectatus",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 715
+    }
   },
   {
     "id": "mag:ioannes-xxiii/decus-comacli-1961",
@@ -7809,6 +9239,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/le-manifestazioni-1961",
+    "title": "Le manifestazioni. Ad Emum P. D. Cardinalem Hamlethum Ioannem Cicognani, a publicis Ecclesiae negotiis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-11-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Le manifestazioni",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 783
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/salutifera-evangelii-1961",
     "title": "Truxillensis (Humacueianae). Salutifera Evangelii. Ex archidioecesi Truxillensi quibusdam detractis territoriis, nova efficitur praelatura «nullius», «Humacuciana» appellanda",
     "idStatus": "minted",
@@ -7834,6 +9286,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/ad-dilectos-1961",
+    "title": "Ad dilectos. Ad Emos Patres Cardinales atque Exemos Archiepiscopos et Episcopos Americae Latinae, quorum anxiam participat curam Beatissimus Pater ob pericula, quae fidei et christianae vitae actioni in iis regionibus impendent",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-12-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ad dilectos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 28
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/christi-ecclesia-1961",
     "title": "Mechliniensis (Antverpiensis). Christi Ecclesia. Ab archidioecesi Mechliniensi quaedam territoria detrahuntur, quibus nova Ecclesia efficitur « Antverpiensis » cognominanda ; eandem. praeterea archidioecesim Mechliniensem-Bruxellensem, mutato nomine, appellari decernitur",
     "idStatus": "minted",
@@ -7856,6 +9330,28 @@
       "volume": 54,
       "year": 1962,
       "page": 765
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/iucunda-laudatio-1961",
+    "title": "Iucunda laudatio. Ad Revmum P. D. Hyginum Angles Pamies, Protonotarium Apostolicum ad instar participantium ac Pontificii Instituti Musicae Sacrae Docendae Praesidem, decem exactis lustris ab eiusdem Instituti ortu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-12-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
+      "shelf": "aas/1961",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Iucunda laudatio",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 53,
+      "year": 1961,
+      "page": 810
     }
   },
   {
@@ -8081,6 +9577,28 @@
     "sourceGenreLabel": "messages/urbi_et_orbi"
   },
   {
+    "id": "mag:ioannes-xxiii/quintam-et-vicesimam-1961",
+    "title": "Quintam et vicesimam. Ad Emum P. D. Aloisium tit. S. Andreae Apostoli de Valle S. R. E. Card. Traglia, in Urbe Pro vicarium et Episcopalis Consilii Actioni Catholicae ac laicorum apostolatui in Italia temperandis Praesidem, quinto et vicesimo impleto anno ex quo episcopali est auctus dignitate",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1961-12-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quintam et vicesimam",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 31
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/cisterciensis-familia-1961",
     "title": "Cisterciensis Familia. Nova Congregatio « Sanctae Crucis » in Brasilia, Sacri Ordinis Cisterciensis, erigitur",
     "idStatus": "minted",
@@ -8122,6 +9640,28 @@
       "volume": 55,
       "year": 1963,
       "page": 707
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/lilium-1962",
+    "title": "Lilium. Ad Revmum Patrem Augustinum Sépinski, Ordinis Fratrum Minorum Ministrum Generalem, quarto revoluto saeculo ex quo S. Petrus de Alcantara in caelum migravit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-01-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Lilium",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 94
     }
   },
   {
@@ -8462,6 +10002,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/piae-cum-certatione-1962",
+    "title": "Piae cum certatione. Ad Emum P. D. Antonium tit, S. Laurentii in Panisperna S. R. E. Cardinalem Caggiano, Archiepiscopum Bonaërensem, decem lustra implentem ex quo sacerdotio auctus est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-02-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Piae cum certatione",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 159
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/commune-patriae-1962",
     "title": "Commune patriae. Sanctus Petrus de Alcantara regionis Extremadurae in Hispania Patronus aeque principalis, una cum Sancta Maria de Guadalupe, eligitur",
     "idStatus": "minted",
@@ -8560,6 +10122,28 @@
       "volume": 55,
       "year": 1963,
       "page": 24
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/sanctitatis-altrix-1962",
+    "title": "Sanctitatis altrix. Ad Revmum Patrem Malcolmum La Velle, Congregationis Clericorum Excalceatorum SSmae Crucis et Passionis D. N. Iesu Christi Praepositum Generalem, centesimo exeunte anno ex quo S. Gabriel a Virgine Perdolente in Coelum migravit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-02-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sanctitatis altrix",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 160
     }
   },
   {
@@ -8796,6 +10380,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/gratulamur-1962",
+    "title": "Gratulamur. Ad Emum P. D. Petrum Tit. SSmae Trinitatis in Monte Pincio S. R. E. Presb. Cardinalem Gerlier, Archiepiscopum Lugdunensem, ob primum Missionalem ex omnibus nationibus Conventum, Lugduni celebrandum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-03-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Gratulamur",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 382
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/dignitas-ex-opere-1962",
     "title": "Dignitas ex opere. S. Benedictus Abbas in caelestem Patronum Italicae Consociationis Equitum operis causa seu, ut vulgo dicitur, «Federazione Nazionale dei Cavalieri del Lavoro», eligitur",
     "idStatus": "minted",
@@ -8887,6 +10493,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/gratiarum-actio-1962",
+    "title": "Gratiarum actio. Ad Revmum P. Otmarum Degrijse, Congregationis Immaculati Cordis Mariae Moderatorem Generalem, primo saeculo volvente ex quo eadem Congregatio condita est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-03-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Gratiarum actio",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 385
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/opiferam-matrem-1962",
     "title": "Opiferam Matrem. Beata Maria Virgo, « Auxilium Christianorum », et Sanctus Franciscus Xaverius Patroni principales Congregationis Pretiosissimi Sanguinis confirmantur",
     "idStatus": "minted",
@@ -8906,6 +10534,50 @@
       "volume": 54,
       "year": 1962,
       "page": 846
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/laeti-laetum-1962",
+    "title": "Laeti laetum. Ad Emum P. D. Carolum Mariam Tit. S. Mariae in Aquiro S. R. E. Presb. Cardinalem de la Torre, Archiepiscopum Quitensem, quinquagesimo a suscepto episcopatu exeunte anno",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-04-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Laeti laetum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 387
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/quanti-siete-1962",
+    "title": "Quanti siete. Ad christifideles urbis Romae, Oecumenico Vaticano Secundo Concilio appetente",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-04-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quanti siete",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 272
     }
   },
   {
@@ -9263,6 +10935,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/apostolorum-choro-1962",
+    "title": "Apostolorum choro. Ad Revmum P. Basilium M. Heiser, Ordinis Fratrum Minorum Conventualium Moderatorem Generalem, undevicesimo volvente saeculo ex quo S. Iacobus Minor Ap. glorioso martyrio cursum vitae consummavit",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-04-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Apostolorum choro",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 388
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/proficientibus-cotidie-1962",
     "title": "Monterreyensis (Linarinae). Proficientibus cotidie. Ex quibusdam territoriis archidioecesis Monterreyensis nova efficitur dioecesis, « Linarina » nomine",
     "idStatus": "minted",
@@ -9310,6 +11004,28 @@
       "volume": 55,
       "year": 1963,
       "page": 210
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/amantissimo-patris-1962",
+    "title": "Amantissimo Patris. Ad Emum P. D. Gregorium Petrum tit. S. Bartholomaei in Insula S. R. E. Presb. Cardinalem Agagianian, S. Congregationis de Propaganda Fide Praefectum, quadragesimo exacto anno a Litteris Apostolicis «Romanorum Pontificum» motu proprio datis, quibus Opus a Propagatione Fidei Pontificii titulo ornatum est",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Amantissimo Patris",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 429
     }
   },
   {
@@ -9407,6 +11123,50 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/allen-zum-1962",
+    "title": "Allen zum. Ad Emum P. D. Franciscum tit. S. Eusebii S. R. E. Presb. Cardinalem König, Archiepiscopum Vindobonensem, et ad omnes Austriae christifideles, qui Coetui v. «Katholikentag» interfuerunt Salisburgi habito",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Allen zum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 435
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/sexaginta-annos-1962",
+    "title": "Sexaginta annos. Ad Emum P. D. Benedictum S. R E. Cardinalem Aloisi Masella, Episcopum Praenestinum, Patriarchalis Basilicae Lateranensis Archipresbyterum atque S. Congregationis de disciplina Sacramentorum Praefectum, sexagesimo volvente anno ex quo sacerdotio est auctus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-05-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sexaginta annos",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 434
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/augustae-dei-1962",
     "title": "Augustae Dei. Beata Maria Virgo in caelum Assumpta Seguntinae-Guadalajarensis dioecesis praecipua Patrona eligitur",
     "idStatus": "minted",
@@ -9497,6 +11257,28 @@
       "volume": 55,
       "year": 1963,
       "page": 384
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/christi-caritas-1962",
+    "title": "Christi caritas. Beato Martino de Porres, Confessori, ex Ordine j",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-06-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Christi caritas",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 193
     }
   },
   {
@@ -9905,6 +11687,50 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/quamvis-religiosam-1962",
+    "title": "Quamvis religiosam. Ad Emum P. D. Eugenium S. R. E. Cardinalem Tisserant, Episcopum Ostiensem, Portuensem et Sanctae Rufinae, quinque a suscepta episcopali dignitate lustra implentem",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-07-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quamvis religiosam",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 565
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/duplicis-anniversariae-1962",
+    "title": "Duplicis anniversariae. Ad Excmum P. D. Iosephum Urtasum, Archiepiscopum Avenionensem, sexto exacto saeculo a pio Innocentii Pp. VI obitu et B. Urbani Pp. V ad Petri Sedem electione",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-07-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Duplicis anniversariae",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 653
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/etruriae-illa-1962",
     "title": "Etruriae illa. Beata Maria Virgo in caelum Assumpta in praecipuam Patronam pro tota dioecesi Apuana eligitur",
     "idStatus": "minted",
@@ -9924,6 +11750,28 @@
       "volume": 55,
       "year": 1963,
       "page": 147
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/causa-praeclara-1962",
+    "title": "Causa praeclara. Ad Emum P. D. Ferdinandum tit. S. Eustachii S. R. E. Presb. Cardinalem Cento, quem Legatum eligit ut Abulae in Hispania religiosis caerimoniis praesideat quarto saeculo exeunte ab inchoata a S. Teresia a Iesu Ordinis Carmelitarum renovatione",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-07-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Causa praeclara",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 566
     }
   },
   {
@@ -10073,6 +11921,28 @@
       "volume": 55,
       "year": 1963,
       "page": 823
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/cum-omne-1962",
+    "title": "Cum omne. Ad Emum P. D. Augustinum S. R. E. Cardinalem Bea, quinquagesimum Sacerdotii sui natalem celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-07-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Cum omne",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 570
     }
   },
   {
@@ -10511,6 +12381,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/con-soave-1962",
+    "title": "Con soave. Emo P. D. Ioanni Baptistae S. R. E. Cardinali Montini, Archiepiscopo Mediolanensi, qui in oppido v. « Imbersago » interfuit sollemnibus, quibus statua aenea Ioanni Pp. XXIII posita est in sacra Aede B. Mariae Virg. v. «Madonna del Bosco» appellatae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-10-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Con soave",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 850
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/ab-archangelo-1962",
     "title": "Ab Archangelo. Beata Maria Virgo «ab Angelo salutata» totius dioecesis Sanctae Mariae Angelorum praecipua Patrona eligitur",
     "idStatus": "minted",
@@ -10921,6 +12813,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/septingenti-et-quinquaginta-1962",
+    "title": "Septingenti et quinquaginta. Ad Revmum Patrem Michaelem a Iesu, Moderatorem Generalem Ordinis SSmae Trinitatis redemptionis captivorum, septingentésimo et quinquagesimo exeunte anno a pio S. Ioannis de Matha, eiusdem Ordinis conditoris, obitu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-11-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Septingenti et quinquaginta",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 31
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/augustissimis-poloniae-1962",
     "title": "Augustissimis Poloniae. Ecclesia paroecialis urbis v. d. « Piekary » ad dignitatem Basilicae Minoris evehitur",
     "idStatus": "minted",
@@ -11009,6 +12923,72 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/boni-pastoris-1962",
+    "title": "Boni pastoris. Beato Antonio Mariae Pucci, Confessori, Sancto-",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Boni pastoris",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 761
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/humilitatis-amator-1962",
+    "title": "Humilitatis amator. Beato Francisco Mariae a Camporubeo, Confessori, Sanctorum honores decernuntur",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
+      "shelf": "aas/1964",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Humilitatis amator",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 56,
+      "year": 1964,
+      "page": 63
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/sanctitatis-corona-1962",
+    "title": "Sanctitatis corona. Beato Petro Iuliano Eymard, Confessori, sum-",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Sanctitatis corona",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 369
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/quae-bellum-1962",
     "title": "Quae bellum. Beata Maria Virgo Rosarii a Fatima praecipua Patrona dioecesis Propriensis eligitur",
     "idStatus": "minted",
@@ -11028,6 +13008,28 @@
       "volume": 55,
       "year": 1963,
       "page": 947
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/quinque-celebranti-1962",
+    "title": "Quinque celebranti. Ad Emum P. D. Iosephum S. R. E. Cardinalem Pizzardo, Episcopum Albanensem et Praefectum S. Congregationis Seminariis Studiorumque Universitatibus praepositae, quinque implentem lustra, ex quo in Sacrum Purpuratorum Patrum Collegium est cooptatus",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-12-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quinque celebranti",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 32
     }
   },
   {
@@ -11192,6 +13194,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/mirabilis-ille-1963",
+    "title": "Mirabilis ille. Ad singulos Catholicae Ecclesiae Episcopos ceterosque Patres Concilii Oecumenici Vaticani II, in Epiphania Domini",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-01-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Mirabilis ille",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 149
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/monasticae-vitae-1963",
     "title": "Monasticae vitae. Titulo ac privilegiis Basilicae Minoris ecclesia Sanctae Mariae a Populeto, archidioecesis Tarraconensis, honestatur",
     "idStatus": "minted",
@@ -11233,6 +13257,28 @@
       "volume": 56,
       "year": 1964,
       "page": 263
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/franciscalis-familia-1963",
+    "title": "Franciscalis Familia. Ad Revmum Patrem Basilium Heiser, Ordinis Fratrum Minorum Conventualium Ministrum Generalem, septimo volvente saeculo, ex quo sacrae S. Antonii exuviae in Basilicam Patavii eius honori exstructam translatae sunt",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-01-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Franciscalis Familia",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 159
     }
   },
   {
@@ -11311,6 +13357,50 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/quamvis-cum-nullum-1963",
+    "title": "Quamvis, cum nullum. Ad Emum P. D. Petrum tit. S. Antonii Patavini de Urbe S. R. E. Presb. Cardinalem Tatsuo Doi, Archiepiscopum Tokiensem, a suscepta episcopali dignitate quinque impleta lustra celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-01-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quamvis, cum nullum",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 162
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/unitatis-ardor-1963",
+    "title": "Unitatis ardor. Vincentio Pallotti, Confessori, Sanctorum Caeli-",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-01-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Unitatis ardor",
+    "sourceGenreLabel": "Litterae Decretales",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 801
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/gloria-matriti-1963",
     "title": "Gloria Matriti. Titulo ac privilegiis Basilicae Minoris honestatur ecclesia Beatae Mariae Virginis ab Angelis, usitato more Sancti Francisci Maioris (vulgo « San Francisco ei Grande») appellata, dioecesis Matritensis",
     "idStatus": "minted",
@@ -11355,6 +13445,28 @@
     }
   },
   {
+    "id": "mag:ioannes-xxiii/quamvis-a-religioso-1963",
+    "title": "Quamvis a religioso. Ad Emum P. D. Ephraem tit. S. Crucis in Hierusalem S. R. E. Presbyterum Cardinalem Forni, a suscepta episcopali dignitate quinque implentem luxtra, decem autem lustra celebraturum exacta, ex quo auctus est sacerdotio",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-02-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Quamvis a religioso",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 163
+    }
+  },
+  {
     "id": "mag:ioannes-xxiii/christianae-veritatis-1963",
     "title": "Christianae veritatis. Nuntiatura Apostolica in Burundiae Regno erigitur",
     "idStatus": "minted",
@@ -11374,6 +13486,28 @@
       "volume": 55,
       "year": 1963,
       "page": 226
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/bene-ominatis-1963",
+    "title": "Bene ominatis. Ad Emum P. D. Iacobum tit. S. Mariae in Traspontina S. R. E. Presb. Cardinalem Lercaro, Archiepiscopum Bononiensem, quinto saeculo volvente a pio S. Catharinae de' Vigri obitu",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-02-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Bene ominatis",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 228
     }
   },
   {
@@ -11445,6 +13579,50 @@
       "volume": 55,
       "year": 1963,
       "page": 227
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/ex-obsequii-1963",
+    "title": "Ex obsequii. Ad clarissimum virum Ioannem Dell'Acqua, Universitatis Studiorum Ferrariensis Moderatorem, ob novam illius Athenaei sedem inaugurandam",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-02-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Ex obsequii",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 327
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/octogesimum-mox-1963",
+    "title": "Octogesimum mox. Ad Emum P. D. Hamletum Ioannem tit. Ecclesiae suburbicariae Tusculanae S. R. E. Cardinalem Cicognani, publicis Ecclesiae negotiis praepositum, octogesimum diem natalem celebraturum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-02-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Octogesimum mox",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 164
     }
   },
   {
@@ -12008,6 +14186,28 @@
       "volume": 56,
       "year": 1964,
       "page": 328
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/con-intimo-1963",
+    "title": "Con intimo. Ad Emum P. D. Hamletum Ioannem S. R. E. Card. Cicognani, Episcopum titulo Tusculanum, ob sollemnia Faventiae celebrata Francisci Lanzoni, sacerdotis clarissimique historici, honorandi causa",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1963-05-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
+      "shelf": "aas/1963",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Con intimo",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 55,
+      "year": 1963,
+      "page": 446
     }
   },
   {

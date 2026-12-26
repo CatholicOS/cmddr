@@ -27509,6 +27509,28 @@
     }
   },
   {
+    "id": "mag:pius-xii/novimus-vos-1956",
+    "title": "Novimus vos. Ad Excmos PP. DD. Iosephum Slipy, Archiep. Leopolitanum, Metropolitam Haliciensem; Constantinum Bohacewskyi, Archiep. tit. Beroënsem, Basilium Ladyka, Archiep. tit. Martyropolinum; Ioannem Bucko, Archiep. tit. Leucadensem; Nicolaum Carneckyi, Ep. tit. Lebediensem; Paulum Goidic, Ep. Fragopolitanum; Nilum Savaryn, Ep. tit. Iotamim; Isidorum Boreckyi, Ep. tit. Amathusium in Cypro; Andream Roboreekyi, Ep. tit. Tanaitanum; Gabrielem Bukatko, Ep. tit. Severianensem; Nicolaum Elko, Ep. tit. Apolloniensem; Nieetam Budka, Ep. tit. Patarensem; Ioannem Latysewskyi, Ep. tit. Adadensem; Ambrosium Senysyn, Ep. tit. Mainensem; Basilium Hopko, Ep. tit. Midilensem, Maximum Hermaniuk, Ep. tit. Sinnensem; pacem et communionem cum Apostolica Sede habentes: millesimo exeunte anno a quo princeps S. Olga Sacrum Baptismum recepit",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:pius-xii",
+    "issuerType": "pope",
+    "date": "1956-01-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-48-1956-ocr.pdf",
+      "shelf": "aas/1956",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Novimus vos",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 48,
+      "year": 1956,
+      "page": 260
+    }
+  },
+  {
     "id": "mag:pius-xii/papal-bull-1956-01-22",
     "title": "Quitensis (Guayaquilensis). Gum in Aequatoriana - In Aequatoriana Republica altera constituitur ecclesiastica Provincia, Guayaquilensis nuncupanda",
     "idStatus": "provisional",

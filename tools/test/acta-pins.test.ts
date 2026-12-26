@@ -47,6 +47,20 @@ describe('applyPins', () => {
     expect(joins).toEqual([{ key: 'AAS:42:512', shelfId: 'mag:pius-xii/inter-cetera-nobis-1950', pinnedId: 'mag:pius-xii/inter-cetera-1950', shelfIncipit: 'Inter cetera Nobis' }]);
   });
 
+  it("writes the shelf's own incipit on the record as source.shelfIncipit where its slug differs from the pin's, and not where they agree (ruling 6, owner 2026-12-26)", () => {
+    const d = doc({ id: 'mag:pius-xii/inter-cetera-nobis-1950', incipit: 'Inter cetera Nobis', source: { url: 'https://x/y', shelf: 'letters', retrieved: '2026-01-01' } });
+    applyPins([match(entry({}), d)], [d], indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]));
+    expect(d.source).toEqual({ url: 'https://x/y', shelf: 'letters', alsoShelvedAs: ['aas/1950'], shelfIncipit: 'Inter cetera Nobis', retrieved: '2026-01-01' });
+    // The slugs agree (the shelf's capitalisation is not the pin's): nothing to keep.
+    const same = doc({ id: 'mag:pius-xii/inter-cetera-1950', incipit: 'Inter Cetera', source: { url: 'https://x/y', shelf: 'letters', retrieved: '2026-01-01' } });
+    applyPins([match(entry({}), same)], [same], indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]));
+    expect(same.source).not.toHaveProperty('shelfIncipit');
+    // A provisional shelf record has no incipit of its own: nothing to keep either.
+    const bare = doc({ id: 'mag:pius-xii/litterae-apostolicae-1950-03-04', idStatus: 'provisional', source: { url: null, shelf: 'letters', retrieved: '2026-01-01' } });
+    applyPins([match(entry({}), bare)], [bare], indexPins([aasPin('mag:pius-xii/inter-cetera-1950', 'Inter cetera')]));
+    expect(bare.source).not.toHaveProperty('shelfIncipit');
+  });
+
   it('the same for an ASS reference, filing ass/{year}', () => {
     const d = doc({ id: 'mag:leo-xiii/cum-sicut-accepimus-1887', issuerId: 'rp:leo-xiii', date: '1887-05-12', incipit: 'Cum sicut accepimus', source: { url: null, shelf: 'briefs', alsoShelvedAs: ['ass/1887'], retrieved: '2026-01-01' } });
     const m = match(assEntry(), d);

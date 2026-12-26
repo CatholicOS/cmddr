@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { applyPageCorrections, pagelessKey, parseIndexGeneralis, latinDate, formulaNear, findIncipit, recoverPages, applyPageRows } from '../src/acta/recover.js';
+import { applyIndexSplits, applyPageCorrections, pagelessKey, parseIndexGeneralis, latinDate, formulaNear, findIncipit, recoverPages, applyPageRows } from '../src/acta/recover.js';
 import { parseActaIndex, type ActaEntry, type ActaParseResult, type PagelessEntry } from '../src/acta/index.js';
 
 describe('pagelessKey', () => {
@@ -428,6 +428,49 @@ describe('applyPageCorrections', () => {
       .toThrow(/stale page correction .* ACTA_PAGE_CORRECTIONS/);
     expect(() => applyPageCorrections(parse(), [{ key: '1930-12-31|LITTERAE ENCYCLICAE|Casti connubii|Ad venerabiles fratres', printed: 531, page: 539 }], 'ACTA_PAGE_CORRECTIONS'))
       .toThrow(/prints 530, not 531/);
+  });
+});
+
+describe('applyIndexSplits', () => {
+  const parse = () => parseActaIndex(`                                  H
+
+                             INDEX DOCUMENTORUM
+               CHRONOLOGICO ORDINE DIGESTUS
+
+                                  I. - ACTA BENEDICTI PP. XV
+
+                                                         V. - EPISTOLAE
+1917          Apr.         30      Habet hoc virtus. - Ad Ioannem Cavanaugh, exeunte anno
+                                       LXXV a condita eadem Universitate
+             Maii                 H 27 aprile. - Ad Petrum card. Gasparri, de pace 264
+1917          Maii         6       Confirmantur consilia. - Ad Iulianum Conan 267
+`, { year: 1917, volume: 9, part: 'I', columnar: true });
+  const key = (r: ActaParseResult) => pagelessKey(r.entries[0]!);
+  const row = (k: string, over: Partial<{ at: string; description: string }> = {}) => ({
+    key: k, at: over.at ?? 'aprile. - ',
+    entry: { incipit: 'Il 27 aprile', description: over.description ?? 'Ad Petrum card. Gasparri, de pace', date: '1917-05-05', page: 265 },
+  });
+  it('cuts the merged entry at the row\'s text and opens the second entry after it, with its own incipit, date and page', () => {
+    const r = parse();
+    expect(r.entries[0]!.description).toBe('Ad Ioannem Cavanaugh, exeunte anno LXXV a condita eadem Universitate aprile. - Ad Petrum card. Gasparri, de pace');
+    expect(applyIndexSplits(r, [row(key(r))], 'test')).toBe(1);
+    expect(r.entries.map((e) => [e.incipit, e.date, e.page, e.description])).toEqual([
+      ['Habet hoc virtus', '1917-04-30', 264, 'Ad Ioannem Cavanaugh, exeunte anno LXXV a condita eadem Universitate'],
+      ['Il 27 aprile', '1917-05-05', 265, 'Ad Petrum card. Gasparri, de pace'],
+      ['Confirmantur consilia', '1917-05-06', 267, 'Ad Iulianum Conan'],
+    ]);
+    // The raw lines are divided at the second entry's line, and the second keeps the first's category and pope.
+    expect(r.entries[0]!.raw).not.toContain('Gasparri');
+    expect(r.entries[1]).toMatchObject({ raw: expect.stringContaining('aprile. - Ad Petrum'), category: 'EPISTOLAE', pope: 'Benedictus XV', part: 'I', incipitCurated: true, pageSource: 'split' });
+    expect(r.entries[0]!.incipitCurated).toBeUndefined();
+    expect(r.entries[0]!.pageSource).toBeUndefined();
+  });
+  it('refuses a row whose entry the parser no longer reads, or whose cut and second entry the description no longer carries', () => {
+    expect(() => applyIndexSplits(parse(), [row('1917-04-30|EPISTOLAE|Habet hoc virtus|Something else')], 'ACTA_INDEX_SPLITS')).toThrow(/stale index split .* ACTA_INDEX_SPLITS/);
+    const r = parse();
+    expect(() => applyIndexSplits(r, [row(key(r), { at: 'maggio. - ' })], 'ACTA_INDEX_SPLITS')).toThrow(/stale index split/);
+    const r2 = parse();
+    expect(() => applyIndexSplits(r2, [row(key(r2), { description: 'Ad alium' })], 'ACTA_INDEX_SPLITS')).toThrow(/stale index split/);
   });
 });
 

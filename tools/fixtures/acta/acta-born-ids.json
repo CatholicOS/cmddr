@@ -11,6 +11,29 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/a-venerabili-fratre-nostro-1917",
+  "idStatus": "minted",
+  "incipit": "A venerabili fratre Nostro",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 263
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/acceptissimae-sane-1919",
+  "idStatus": "minted",
+  "incipit": "Acceptissimae sane",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 381
+  }
+ },
+ {
   "id": "mag:benedictus-xv/ad-augendam-fidelium-religionem-1917",
   "idStatus": "minted",
   "incipit": "Ad augendam fidelium religionem",
@@ -34,6 +57,73 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/admodum-iucunda-1918",
+  "idStatus": "minted",
+  "incipit": "Admodum iucunda",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 188
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/admodum-probatur-1917",
+  "idStatus": "minted",
+  "incipit": "Admodum probatur",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 378
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/aedificandi-1921",
+  "idStatus": "minted",
+  "incipit": "Aedificandi",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 377
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/affari-vos-1915",
+  "idStatus": "minted",
+  "incipit": "Affari vos",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 592
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/allatum-nuper-1915",
+  "idStatus": "minted",
+  "incipit": "Allatum nuper",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 166
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/altero-iam-exeunte-saeculo-1916",
+  "idStatus": "minted",
+  "incipit": "Altero iam exeunte saeculo",
+  "acta": {
+   "series": "AAS",
+   "volume": 8,
+   "year": 1916,
+   "page": 172
+  }
+ },
+ {
   "id": "mag:benedictus-xv/ampla-ac-pervetusta-1921",
   "idStatus": "minted",
   "incipit": "Ampla ac pervetusta",
@@ -45,6 +135,28 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/animus-tuus-1918",
+  "idStatus": "minted",
+  "incipit": "Animus tuus",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 449
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/anniversarium-diem-1918",
+  "idStatus": "minted",
+  "incipit": "Anniversarium diem",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 359
+  }
+ },
+ {
   "id": "mag:benedictus-xv/anno-domini-1921",
   "idStatus": "minted",
   "incipit": "Anno Domini",
@@ -53,6 +165,17 @@
    "volume": 13,
    "year": 1921,
    "page": 305
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/annua-pietatis-1917",
+  "idStatus": "minted",
+  "incipit": "Annua pietatis",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 58
   }
  },
  {
@@ -167,6 +290,61 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/benignitas-dei-1918",
+  "idStatus": "minted",
+  "incipit": "Benignitas Dei",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 91
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/bina-a-te-accepimus-1920",
+  "idStatus": "minted",
+  "incipit": "Bina a te accepimus",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 90
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/c-est-avec-un-interet-tout-particulier-1914",
+  "idStatus": "minted",
+  "incipit": "C'est avec un intérêt tout particulier",
+  "acta": {
+   "series": "AAS",
+   "volume": 6,
+   "year": 1914,
+   "page": 541
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/cardinalis-francisci-dubillard-1915",
+  "idStatus": "minted",
+  "incipit": "Cardinalis Francisci Dubillard",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 89
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/caritatemnumquam-excidere-1916",
+  "idStatus": "minted",
+  "incipit": "Caritatemnumquam excidere",
+  "acta": {
+   "series": "AAS",
+   "volume": 8,
+   "year": 1916,
+   "page": 33
+  }
+ },
+ {
   "id": "mag:benedictus-xv/cathedralis-ecclesiae-1921",
   "idStatus": "minted",
   "incipit": "Cathedralis ecclesiae",
@@ -189,6 +367,18 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/catholicam-ephemeridem-1917",
+  "idStatus": "minted",
+  "incipit": "Catholicam ephemeridem",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 176
+  }
+ },
+ {
   "id": "mag:benedictus-xv/catholici-fideles-1919",
   "idStatus": "minted",
   "incipit": "Catholici fideles",
@@ -197,6 +387,28 @@
    "volume": 11,
    "year": 1919,
    "page": 222
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/celeberrima-evenisse-sollemnia-1919",
+  "idStatus": "minted",
+  "incipit": "Celeberrima evenisse sollemnia",
+  "acta": {
+   "series": "AAS",
+   "volume": 12,
+   "year": 1920,
+   "page": 32
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/certiores-quotidie-1915",
+  "idStatus": "minted",
+  "incipit": "Certiores quotidie",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 168
   }
  },
  {
@@ -222,6 +434,74 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/cohaeret-plane-1919",
+  "idStatus": "minted",
+  "incipit": "Cohaeret plane",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 265
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/communem-vestram-1915",
+  "idStatus": "minted",
+  "incipit": "Communem vestram",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 591
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/communem-vestram-epistolam-1917",
+  "idStatus": "minted",
+  "incipit": "Communem vestram epistolam",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 326
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/communes-litteras-1919",
+  "idStatus": "minted",
+  "incipit": "Communes litteras",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 171
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/communi-vestra-epistola-1917",
+  "idStatus": "minted",
+  "incipit": "Communi vestra epistola",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 81
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/communis-epistola-1916",
+  "idStatus": "minted",
+  "incipit": "Communis epistola",
+  "acta": {
+   "series": "AAS",
+   "volume": 8,
+   "year": 1916,
+   "page": 434
+  }
+ },
+ {
   "id": "mag:benedictus-xv/compertum-est-1918",
   "idStatus": "minted",
   "incipit": "Compertum est",
@@ -242,6 +522,64 @@
    "year": 1917,
    "part": "I",
    "page": 5
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/compluribus-quidem-armis-1917",
+  "idStatus": "minted",
+  "incipit": "Compluribus quidem armis",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 104
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/con-particolare-soddisfazione-1921",
+  "idStatus": "minted",
+  "incipit": "Con particolare soddisfazione",
+  "acta": {
+   "series": "AAS",
+   "volume": 14,
+   "year": 1922,
+   "page": 152
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/con-viva-soddisfazione-1919",
+  "idStatus": "minted",
+  "incipit": "Con viva soddisfazione",
+  "acta": {
+   "series": "AAS",
+   "volume": 12,
+   "year": 1920,
+   "page": 29
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/confirmantur-consilia-1917",
+  "idStatus": "minted",
+  "incipit": "Confirmantur consilia",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 267
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/considerantibus-nobis-1917",
+  "idStatus": "minted",
+  "incipit": "Considerantibus Nobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 102
   }
  },
  {
@@ -298,6 +636,17 @@
    "volume": 13,
    "year": 1921,
    "page": 413
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/cum-adlatum-sit-1921",
+  "idStatus": "minted",
+  "incipit": "Cum adlatum sit",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 494
   }
  },
  {
@@ -369,6 +718,18 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/cum-nostra-caritas-1917",
+  "idStatus": "minted",
+  "incipit": "Cum nostra caritas",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 177
+  }
+ },
+ {
   "id": "mag:benedictus-xv/cum-primum-1920",
   "idStatus": "minted",
   "incipit": "Cum primum",
@@ -414,6 +775,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/cum-tu-novae-1915",
+  "idStatus": "minted",
+  "incipit": "Cum tu novae",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 167
+  }
+ },
+ {
   "id": "mag:benedictus-xv/curavit-exponendum-1921",
   "idStatus": "minted",
   "incipit": "Curavit exponendum",
@@ -434,6 +806,28 @@
    "year": 1917,
    "part": "I",
    "page": 561
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/diem-vertentis-1918",
+  "idStatus": "minted",
+  "incipit": "Diem vertentis",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 275
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/dignum-plane-1921",
+  "idStatus": "minted",
+  "incipit": "Dignum plane",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 307
   }
  },
  {
@@ -494,6 +888,18 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/diuturnae-munus-disciplinae-1917",
+  "idStatus": "minted",
+  "incipit": "Diuturnae munus disciplinae",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 107
+  }
+ },
+ {
   "id": "mag:benedictus-xv/diuturni-1919",
   "idStatus": "minted",
   "incipit": "Diuturni",
@@ -502,6 +908,17 @@
    "volume": 11,
    "year": 1919,
    "page": 305
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/dopo-gli-ultimi-1918",
+  "idStatus": "minted",
+  "incipit": "Dopo gli ultimi",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 478
   }
  },
  {
@@ -538,6 +955,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/edito-in-lucem-1920",
+  "idStatus": "minted",
+  "incipit": "Edito in lucem",
+  "acta": {
+   "series": "AAS",
+   "volume": 12,
+   "year": 1920,
+   "page": 108
+  }
+ },
+ {
   "id": "mag:benedictus-xv/episcopalis-carnutensis-ecclesia-1917",
   "idStatus": "minted",
   "incipit": "Episcopalis Carnutensis Ecclesia",
@@ -549,6 +977,62 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/epistola-tua-1915",
+  "idStatus": "minted",
+  "incipit": "Epistola tua",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 590
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/epistola-vestra-1917",
+  "idStatus": "minted",
+  "incipit": "Epistola vestra",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 327
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/equidem-libenti-animo-1919",
+  "idStatus": "minted",
+  "incipit": "Equidem libenti animo",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 411
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/est-sane-1919",
+  "idStatus": "minted",
+  "incipit": "Est sane",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 266
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/et-horrida-1915",
+  "idStatus": "minted",
+  "incipit": "Et hórrida",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 593
+  }
+ },
+ {
   "id": "mag:benedictus-xv/ex-actis-tempore-1915",
   "idStatus": "minted",
   "incipit": "Ex actis tempore",
@@ -557,6 +1041,28 @@
    "volume": 7,
    "year": 1915,
    "page": 229
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/ex-iis-litteris-1921",
+  "idStatus": "minted",
+  "incipit": "Ex iis litteris",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 424
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/exeunte-altero-1919",
+  "idStatus": "minted",
+  "incipit": "Exeunte altero",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 70
   }
  },
  {
@@ -580,6 +1086,18 @@
    "year": 1917,
    "part": "I",
    "page": 57
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/exploratum-vobis-est-1917",
+  "idStatus": "minted",
+  "incipit": "Exploratum vobis est",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 376
   }
  },
  {
@@ -629,6 +1147,163 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/facere-non-possumus-1918",
+  "idStatus": "minted",
+  "incipit": "Facere non possumus",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 88
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/feretrana-synodo-1915",
+  "idStatus": "minted",
+  "incipit": "Feretrana Synodo",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 568
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/fidei-et-obsequii-erga-nos-1917",
+  "idStatus": "minted",
+  "incipit": "Fidei et obsequii erga Nos",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 224
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/fuldae-sicut-vobis-1915",
+  "idStatus": "minted",
+  "incipit": "Fuldae, sicut vobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 460
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/grata-nobis-1918",
+  "idStatus": "minted",
+  "incipit": "Grata nobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 281
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/gratias-vobis-1917",
+  "idStatus": "minted",
+  "incipit": "Gratias vobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 15
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/gratum-equidem-1914",
+  "idStatus": "minted",
+  "incipit": "Gratum equidem",
+  "acta": {
+   "series": "AAS",
+   "volume": 6,
+   "year": 1914,
+   "page": 542
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/gratum-nobis-1919",
+  "idStatus": "minted",
+  "incipit": "Gratum nobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 307
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/gratum-sane-1920",
+  "idStatus": "minted",
+  "incipit": "Gratum sane",
+  "acta": {
+   "series": "AAS",
+   "volume": 12,
+   "year": 1920,
+   "page": 442
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/habet-hoc-virtus-1917",
+  "idStatus": "minted",
+  "incipit": "Habet hoc virtus",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 264
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/il-27-aprile-1917",
+  "idStatus": "minted",
+  "incipit": "Il 27 aprile",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 265
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/il-dolore-che-noi-provammo-1921",
+  "idStatus": "minted",
+  "incipit": "Il dolore che Noi provammo",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 218
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/il-nous-a-ete-1914",
+  "idStatus": "minted",
+  "incipit": "Il Nous a été",
+  "acta": {
+   "series": "AAS",
+   "volume": 6,
+   "year": 1914,
+   "page": 544
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/imaginem-vestrae-1918",
+  "idStatus": "minted",
+  "incipit": "Imaginem vestrae",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 35
+  }
+ },
+ {
   "id": "mag:benedictus-xv/in-cantabris-montibus-1921",
   "idStatus": "minted",
   "incipit": "In Cantabris montibus",
@@ -637,6 +1312,73 @@
    "volume": 14,
    "year": 1922,
    "page": 35
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/in-coetu-sodalium-1916",
+  "idStatus": "minted",
+  "incipit": "In coetu sodalium",
+  "acta": {
+   "series": "AAS",
+   "volume": 8,
+   "year": 1916,
+   "page": 395
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/in-consilium-1917",
+  "idStatus": "minted",
+  "incipit": "In consilium",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 16
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/in-his-temporum-1918",
+  "idStatus": "minted",
+  "incipit": "In his temporum",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 229
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/in-libro-1916",
+  "idStatus": "minted",
+  "incipit": "In libro",
+  "acta": {
+   "series": "AAS",
+   "volume": 8,
+   "year": 1916,
+   "page": 436
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/in-maximis-1918",
+  "idStatus": "minted",
+  "incipit": "In maximis",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 227
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/in-maximis-sollicitudinibus-1917",
+  "idStatus": "minted",
+  "incipit": "In maximis sollicitudinibus",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 428
   }
  },
  {
@@ -662,6 +1404,72 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/in-summa-animi-aegritudine-1914",
+  "idStatus": "minted",
+  "incipit": "In summa animi aegritudine",
+  "acta": {
+   "series": "AAS",
+   "volume": 6,
+   "year": 1914,
+   "page": 25
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/inde-ab-inito-1919",
+  "idStatus": "minted",
+  "incipit": "Inde ab inito",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 376
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/institutiones-theologiae-moralis-1916",
+  "idStatus": "minted",
+  "incipit": "Institutiones Theologiae Moralis",
+  "acta": {
+   "series": "AAS",
+   "volume": 8,
+   "year": 1916,
+   "page": 173
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/intelleximus-1920",
+  "idStatus": "minted",
+  "incipit": "Intelleximus",
+  "acta": {
+   "series": "AAS",
+   "volume": 12,
+   "year": 1920,
+   "page": 290
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/inter-egregias-1919",
+  "idStatus": "minted",
+  "incipit": "Inter egregias",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 230
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/inter-mariales-1919",
+  "idStatus": "minted",
+  "incipit": "Inter mariales",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 344
+  }
+ },
+ {
   "id": "mag:benedictus-xv/inter-officia-1920",
   "idStatus": "minted",
   "incipit": "Inter officia",
@@ -670,6 +1478,17 @@
    "volume": 12,
    "year": 1920,
    "page": 25
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/inter-praeclaras-laudes-1920",
+  "idStatus": "minted",
+  "incipit": "Inter praeclaras laudes",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 89
   }
  },
  {
@@ -706,6 +1525,73 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/iucundus-nobis-1918",
+  "idStatus": "minted",
+  "incipit": "Iucundus Nobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 358
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/la-notizia-1920",
+  "idStatus": "minted",
+  "incipit": "La notizia",
+  "acta": {
+   "series": "AAS",
+   "volume": 12,
+   "year": 1920,
+   "page": 288
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/laeta-tristia-1915",
+  "idStatus": "minted",
+  "incipit": "Laeta, tristia",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 567
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/laetamur-plane-1914",
+  "idStatus": "minted",
+  "incipit": "Laetamur plane",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 25
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/laetamur-tecum-1919",
+  "idStatus": "minted",
+  "incipit": "Laetamur tecum",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 273
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/legislatricem-charitatis-ecclesiam-1917",
+  "idStatus": "minted",
+  "incipit": "Legislatricem charitatis Ecclesiam",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 169
+  }
+ },
+ {
   "id": "mag:benedictus-xv/legitimis-litteris-1919",
   "idStatus": "minted",
   "incipit": "Legitimis litteris",
@@ -717,6 +1603,83 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/libenter-abs-te-1915",
+  "idStatus": "minted",
+  "incipit": "Libenter abs te",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 569
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/litteras-abs-te-1914",
+  "idStatus": "minted",
+  "incipit": "Litteras abs te",
+  "acta": {
+   "series": "AAS",
+   "volume": 6,
+   "year": 1914,
+   "page": 513
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/litteras-obsequii-plenas-1914",
+  "idStatus": "minted",
+  "incipit": "Litteras obsequii plenas",
+  "acta": {
+   "series": "AAS",
+   "volume": 6,
+   "year": 1914,
+   "page": 540
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/litteris-quibus-1918",
+  "idStatus": "minted",
+  "incipit": "Litteris, quibus",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 86
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/litteris-tuis-1916",
+  "idStatus": "minted",
+  "incipit": "Litteris tuis",
+  "acta": {
+   "series": "AAS",
+   "volume": 8,
+   "year": 1916,
+   "page": 144
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/magno-animum-nostrum-1919",
+  "idStatus": "minted",
+  "incipit": "Magno animum nostrum",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 379
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/maximas-inter-1918",
+  "idStatus": "minted",
+  "incipit": "Maximas inter",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 273
+  }
+ },
+ {
   "id": "mag:benedictus-xv/maxime-interest-1920",
   "idStatus": "minted",
   "incipit": "Maxime interest",
@@ -725,6 +1688,84 @@
    "volume": 12,
    "year": 1920,
    "page": 270
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/maximus-ille-1921",
+  "idStatus": "minted",
+  "incipit": "Maximus ille",
+  "acta": {
+   "series": "AAS",
+   "volume": 14,
+   "year": 1922,
+   "page": 38
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/mentes-animosque-1916",
+  "idStatus": "minted",
+  "incipit": "Mentes animosque",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 79
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/mentre-amare-lagrime-1918",
+  "idStatus": "minted",
+  "incipit": "Mentre amare lagrime",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 317
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/mirifice-1919",
+  "idStatus": "minted",
+  "incipit": "Mirifice",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 121
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/multiplices-quidem-1919",
+  "idStatus": "minted",
+  "incipit": "Multiplices quidem",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 122
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/natalis-trecentesimi-1917",
+  "idStatus": "minted",
+  "incipit": "Natalis trecentesimi",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 57
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/nel-decorso-anno-1919",
+  "idStatus": "minted",
+  "incipit": "Nel decorso anno",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 342
   }
  },
  {
@@ -762,6 +1803,129 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/non-mediocri-cum-fructu-1917",
+  "idStatus": "minted",
+  "incipit": "Non mediocri cum fructu",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 225
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/non-senza-1921",
+  "idStatus": "minted",
+  "incipit": "Non senza",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 473
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/non-solum-1915",
+  "idStatus": "minted",
+  "incipit": "Non solum",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 461
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/nonnullos-1916",
+  "idStatus": "minted",
+  "incipit": "Nonnullos",
+  "acta": {
+   "series": "AAS",
+   "volume": 8,
+   "year": 1916,
+   "page": 143
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/novum-idemque-1921",
+  "idStatus": "minted",
+  "incipit": "Novum idemque",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 495
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/nuper-1919",
+  "idStatus": "minted",
+  "incipit": "Nuper",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 108
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/officiosissimis-litteris-1915",
+  "idStatus": "minted",
+  "incipit": "Officiosissimis litteris",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 434
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/opinionem-1915",
+  "idStatus": "minted",
+  "incipit": "Opinionem",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 91
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/opportune-admodum-1920",
+  "idStatus": "minted",
+  "incipit": "Opportune admodum",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 10
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/optimam-nos-1915",
+  "idStatus": "minted",
+  "incipit": "Optimam Nos",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 407
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/opus-a-propagatione-fidei-1917",
+  "idStatus": "minted",
+  "incipit": "Opus a Propagatione Fidei",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 175
+  }
+ },
+ {
   "id": "mag:benedictus-xv/papal-bull-1915-03-21",
   "idStatus": "provisional",
   "acta": {
@@ -782,6 +1946,28 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/pastoralem-epistolam-1920",
+  "idStatus": "minted",
+  "incipit": "Pastoralem epistolam",
+  "acta": {
+   "series": "AAS",
+   "volume": 12,
+   "year": 1920,
+   "page": 246
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/pastoralis-sollertiae-1918",
+  "idStatus": "minted",
+  "incipit": "Pastoralis sollertiae",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 357
+  }
+ },
+ {
   "id": "mag:benedictus-xv/pastoralis-sollicitudo-1921",
   "idStatus": "minted",
   "incipit": "Pastoralis sollicitudo",
@@ -790,6 +1976,40 @@
    "volume": 13,
    "year": 1921,
    "page": 336
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/perspecta-iam-diu-1915",
+  "idStatus": "minted",
+  "incipit": "Perspecta iam diu",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 589
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/petis-tu-1914",
+  "idStatus": "minted",
+  "incipit": "Petis tu",
+  "acta": {
+   "series": "AAS",
+   "volume": 6,
+   "year": 1914,
+   "page": 692
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/petrianam-accepimus-stipem-1917",
+  "idStatus": "minted",
+  "incipit": "Petrianam accepimus stipem",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 223
   }
  },
  {
@@ -815,6 +2035,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/pietatem-et-fidem-1919",
+  "idStatus": "minted",
+  "incipit": "Pietatem et fidem",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 36
+  }
+ },
+ {
   "id": "mag:benedictus-xv/pietatis-honorisque-1918",
   "idStatus": "minted",
   "incipit": "Pietatis honorisque",
@@ -823,6 +2054,28 @@
    "volume": 10,
    "year": 1918,
    "page": 186
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/plane-intelligimus-1920",
+  "idStatus": "minted",
+  "incipit": "Plane intelligimus",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 12
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/pontificatum-1914",
+  "idStatus": "minted",
+  "incipit": "Pontificatum",
+  "acta": {
+   "series": "AAS",
+   "volume": 6,
+   "year": 1914,
+   "page": 543
   }
  },
  {
@@ -837,6 +2090,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/praeclara-1919",
+  "idStatus": "minted",
+  "incipit": "Praeclara",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 71
+  }
+ },
+ {
   "id": "mag:benedictus-xv/praeclara-gesta-1920",
   "idStatus": "minted",
   "incipit": "Praeclara gesta",
@@ -845,6 +2109,17 @@
    "volume": 12,
    "year": 1920,
    "page": 265
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/praeclarum-studium-1918",
+  "idStatus": "minted",
+  "incipit": "Praeclarum studium",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 276
   }
  },
  {
@@ -870,6 +2145,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/priusquam-1921",
+  "idStatus": "minted",
+  "incipit": "Priusquam",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 529
+  }
+ },
+ {
   "id": "mag:benedictus-xv/pro-benedictione-1921",
   "idStatus": "minted",
   "incipit": "Pro benedictione",
@@ -878,6 +2164,39 @@
    "volume": 13,
    "year": 1921,
    "page": 416
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/pro-vestro-1918",
+  "idStatus": "minted",
+  "incipit": "Pro vestro",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 448
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/proximo-mense-1918",
+  "idStatus": "minted",
+  "incipit": "Proximo mense",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 320
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/qua-flores-1918",
+  "idStatus": "minted",
+  "incipit": "Qua flores",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 323
   }
  },
  {
@@ -927,6 +2246,84 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/quae-in-proximis-1918",
+  "idStatus": "minted",
+  "incipit": "Quae in proximis",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 445
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/quae-pompeios-1919",
+  "idStatus": "minted",
+  "incipit": "Quae Pompeios",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 264
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/quae-praeclaro-1920",
+  "idStatus": "minted",
+  "incipit": "Quae praeclaro",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 11
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/quandoquidem-1921",
+  "idStatus": "minted",
+  "incipit": "Quandoquidem",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 528
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/qui-cancellarii-munere-1917",
+  "idStatus": "minted",
+  "incipit": "Qui, Cancellarii munere",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 381
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/quinquagesimo-exeunte-anno-1921",
+  "idStatus": "minted",
+  "incipit": "Quinquagesimo exeunte anno",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 426
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/quinquagesimo-sacerdotii-tui-1915",
+  "idStatus": "minted",
+  "incipit": "Quinquagesimo sacerdotii tui",
+  "acta": {
+   "series": "AAS",
+   "volume": 8,
+   "year": 1916,
+   "page": 140
+  }
+ },
+ {
   "id": "mag:benedictus-xv/quo-maiori-1921",
   "idStatus": "minted",
   "incipit": "Quo maiori",
@@ -935,6 +2332,17 @@
    "volume": 13,
    "year": 1921,
    "page": 489
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/quoad-hungaria-vestra-1919",
+  "idStatus": "minted",
+  "incipit": "Quoad Hungaria vestra",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 378
   }
  },
  {
@@ -949,6 +2357,28 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/quod-christianae-1921",
+  "idStatus": "minted",
+  "incipit": "Quod christianae",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 346
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/quod-de-natali-1918",
+  "idStatus": "minted",
+  "incipit": "Quod de natali",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 59
+  }
+ },
+ {
   "id": "mag:benedictus-xv/quod-inclytus-1920",
   "idStatus": "minted",
   "incipit": "Quod inclytus",
@@ -957,6 +2387,29 @@
    "volume": 13,
    "year": 1921,
    "page": 8
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/quod-nuntias-1917",
+  "idStatus": "minted",
+  "incipit": "Quod nuntias",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 377
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/quod-nuper-1918",
+  "idStatus": "minted",
+  "incipit": "Quod nuper",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 479
   }
  },
  {
@@ -972,6 +2425,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/quum-annus-1919",
+  "idStatus": "minted",
+  "incipit": "Quum annus",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 37
+  }
+ },
+ {
   "id": "mag:benedictus-xv/quum-iampridem-1915",
   "idStatus": "minted",
   "incipit": "Quum iampridem",
@@ -980,6 +2444,29 @@
    "volume": 7,
    "year": 1915,
    "page": 317
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/quum-te-1919",
+  "idStatus": "minted",
+  "incipit": "Quum te",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 267
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/redditae-sunt-nobis-1917",
+  "idStatus": "minted",
+  "incipit": "Redditae sunt Nobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 486
   }
  },
  {
@@ -1074,6 +2561,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/salesiani-instituti-1918",
+  "idStatus": "minted",
+  "incipit": "Salesiani instituti",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 233
+  }
+ },
+ {
   "id": "mag:benedictus-xv/sanctae-mariae-ad-rupes-1916",
   "idStatus": "minted",
   "incipit": "Sanctae Mariae ad Rupes",
@@ -1082,6 +2580,18 @@
    "volume": 8,
    "year": 1916,
    "page": 387
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/scribendi-ad-vos-1916",
+  "idStatus": "minted",
+  "incipit": "Scribendi ad vos",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 12
   }
  },
  {
@@ -1118,6 +2628,29 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/si-quid-est-1917",
+  "idStatus": "minted",
+  "incipit": "Si- quid est",
+  "acta": {
+   "series": "AAS",
+   "volume": 9,
+   "year": 1917,
+   "part": "I",
+   "page": 380
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/singularis-vestra-1918",
+  "idStatus": "minted",
+  "incipit": "Singularis vestra",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 280
+  }
+ },
+ {
   "id": "mag:benedictus-xv/sodalitatem-1921",
   "idStatus": "minted",
   "incipit": "Sodalitatem",
@@ -1126,6 +2659,17 @@
    "volume": 13,
    "year": 1921,
    "page": 342
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/sollemnia-1916",
+  "idStatus": "minted",
+  "incipit": "Sollemnia",
+  "acta": {
+   "series": "AAS",
+   "volume": 8,
+   "year": 1916,
+   "page": 221
   }
  },
  {
@@ -1140,6 +2684,39 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/studii-erga-nos-1918",
+  "idStatus": "minted",
+  "incipit": "Studii erga nos",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 228
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/suadet-has-ad-te-1915",
+  "idStatus": "minted",
+  "incipit": "Suadet has ad te",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 169
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/sui-nostro-cuore-1915",
+  "idStatus": "minted",
+  "incipit": "Sui Nostro cuore",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 90
+  }
+ },
+ {
   "id": "mag:benedictus-xv/summa-afficimur-laetitia-1916",
   "idStatus": "minted",
   "incipit": "Summa afficimur laetitia",
@@ -1148,6 +2725,17 @@
    "volume": 8,
    "year": 1916,
    "page": 385
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/summas-in-quibus-1919",
+  "idStatus": "minted",
+  "incipit": "Summas, in quibus",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 460
   }
  },
  {
@@ -1160,6 +2748,39 @@
    "year": 1917,
    "part": "I",
    "page": 323
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/suspensum-occupatumque-1919",
+  "idStatus": "minted",
+  "incipit": "Suspensum occupatumque",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 380
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/tanta-nos-1917",
+  "idStatus": "minted",
+  "incipit": "Tanta Nos",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 14
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/te-nuper-1919",
+  "idStatus": "minted",
+  "incipit": "Te nuper",
+  "acta": {
+   "series": "AAS",
+   "volume": 12,
+   "year": 1920,
+   "page": 12
   }
  },
  {
@@ -1198,6 +2819,28 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/tertii-ordinis-a-poenitentia-1921",
+  "idStatus": "minted",
+  "incipit": "Tertii Ordinis a Poenitentia",
+  "acta": {
+   "series": "AAS",
+   "volume": 13,
+   "year": 1921,
+   "page": 130
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/testem-vestrae-in-nos-1915",
+  "idStatus": "minted",
+  "incipit": "Testem vestrae in Nos",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 458
+  }
+ },
+ {
   "id": "mag:benedictus-xv/tribus-abhinc-annis-1918",
   "idStatus": "minted",
   "incipit": "Tribus abhinc annis",
@@ -1206,6 +2849,39 @@
    "volume": 10,
    "year": 1918,
    "page": 305
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/tristia-laeta-1919",
+  "idStatus": "minted",
+  "incipit": "Tristia laeta",
+  "acta": {
+   "series": "AAS",
+   "volume": 11,
+   "year": 1919,
+   "page": 272
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/tuae-sane-1915",
+  "idStatus": "minted",
+  "incipit": "Tuae sane",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 473
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/tuam-in-nos-1914",
+  "idStatus": "minted",
+  "incipit": "Tuam in Nos",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 165
   }
  },
  {
@@ -1244,6 +2920,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/variis-sane-1918",
+  "idStatus": "minted",
+  "incipit": "Variis sane",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 442
+  }
+ },
+ {
   "id": "mag:benedictus-xv/venerabilis-frater-1920",
   "idStatus": "minted",
   "incipit": "Venerabilis, frater",
@@ -1252,6 +2939,28 @@
    "volume": 13,
    "year": 1921,
    "page": 188
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/venuti-per-avventura-1915",
+  "idStatus": "minted",
+  "incipit": "Venuti per avventura",
+  "acta": {
+   "series": "AAS",
+   "volume": 7,
+   "year": 1915,
+   "page": 433
+  }
+ },
+ {
+  "id": "mag:benedictus-xv/vicesimum-quintam-1918",
+  "idStatus": "minted",
+  "incipit": "Vicesimum quintam",
+  "acta": {
+   "series": "AAS",
+   "volume": 10,
+   "year": 1918,
+   "page": 322
   }
  },
  {
@@ -1288,6 +2997,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/accipitearmaturam-2009",
+  "idStatus": "minted",
+  "incipit": "Accipitearmaturam",
+  "acta": {
+   "series": "AAS",
+   "volume": 103,
+   "year": 2011,
+   "page": 168
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/ad-aptius-fovendum-2010",
   "idStatus": "minted",
   "incipit": "Ad aptius fovendum",
@@ -1296,6 +3016,17 @@
    "volume": 102,
    "year": 2010,
    "page": 442
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/ad-participes-incepti-2012",
+  "idStatus": "minted",
+  "incipit": "Ad participes incepti",
+  "acta": {
+   "series": "AAS",
+   "volume": 104,
+   "year": 2012,
+   "page": 833
   }
  },
  {
@@ -1365,6 +3096,38 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/ancillaeoperantur-2009",
+  "idStatus": "minted",
+  "incipit": "Ancillaeoperantur",
+  "acta": {
+   "series": "AAS",
+   "volume": 103,
+   "year": 2011,
+   "page": 721
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/animadverto-me-oblationem-2008",
+  "idStatus": "minted",
+  "incipit": "Animadverto me oblationem",
+  "acta": {
+   "series": "AAS",
+   "volume": 102,
+   "year": 2010,
+   "page": 521
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/apostolic-letter-2008-10-18",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 101,
+   "year": 2009,
+   "page": 3
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/apostolic-letter-2008-11-01-1",
   "idStatus": "provisional",
   "acta": {
@@ -1405,6 +3168,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/apprehenderem-te-2012",
+  "idStatus": "minted",
+  "incipit": "Apprehenderem te",
+  "acta": {
+   "series": "AAS",
+   "volume": 105,
+   "year": 2013,
+   "page": 241
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/beati-qui-persecutionem-2005",
   "idStatus": "minted",
   "incipit": "Beati, qui persecutionem",
@@ -1413,6 +3187,17 @@
    "volume": 98,
    "year": 2006,
    "page": 9
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/bene-omnia-fecit-2006",
+  "idStatus": "minted",
+  "incipit": "Bene omnia fecit",
+  "acta": {
+   "series": "AAS",
+   "volume": 99,
+   "year": 2007,
+   "page": 773
   }
  },
  {
@@ -1501,6 +3286,17 @@
    "volume": 105,
    "year": 2013,
    "page": 24
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/cum-mortuus-fuero-2006",
+  "idStatus": "minted",
+  "incipit": "Cum mortuus fuero",
+  "acta": {
+   "series": "AAS",
+   "volume": 99,
+   "year": 2007,
+   "page": 401
   }
  },
  {
@@ -1702,6 +3498,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/est-autem-fides-2005",
+  "idStatus": "minted",
+  "incipit": "Est autem fides",
+  "acta": {
+   "series": "AAS",
+   "volume": 98,
+   "year": 2006,
+   "page": 641
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/et-circumibat-iesus-2009",
   "idStatus": "minted",
   "incipit": "Et circumibat Iesus",
@@ -1798,6 +3605,17 @@
    "volume": 105,
    "year": 2013,
    "page": 11
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/gaudium-et-spes-2008",
+  "idStatus": "minted",
+  "incipit": "Gaudium et spes",
+  "acta": {
+   "series": "AAS",
+   "volume": 102,
+   "year": 2010,
+   "page": 868
   }
  },
  {
@@ -2065,6 +3883,116 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/letter-2005-05-19",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 97,
+   "year": 2005,
+   "page": 774
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/letter-2005-05-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 97,
+   "year": 2005,
+   "page": 776
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/letter-2005-09-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 97,
+   "year": 2005,
+   "page": 941
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/letter-2005-10-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 97,
+   "year": 2005,
+   "page": 943
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/letter-2006-05-15",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 98,
+   "year": 2006,
+   "page": 458
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/letter-2007-06-17",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 99,
+   "year": 2007,
+   "page": 651
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/letter-2007-07-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 99,
+   "year": 2007,
+   "page": 795
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/letter-2007-11-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 99,
+   "year": 2007,
+   "page": 1042
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/letter-2008-03-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 100,
+   "year": 2008,
+   "page": 266
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/letter-2009-07-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 101,
+   "year": 2009,
+   "page": 727
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/letter-2010-03-19",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 102,
+   "year": 2010,
+   "page": 209
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/libentissime-igitur-2010",
   "idStatus": "minted",
   "incipit": "Libentissime igitur",
@@ -2084,6 +4012,17 @@
    "volume": 99,
    "year": 2007,
    "page": 319
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/me-in-divina-2006",
+  "idStatus": "minted",
+  "incipit": "Me in Divina",
+  "acta": {
+   "series": "AAS",
+   "volume": 99,
+   "year": 2007,
+   "page": 313
   }
  },
  {
@@ -2117,6 +4056,36 @@
    "volume": 102,
    "year": 2010,
    "page": 15
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/message-2008-06-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 100,
+   "year": 2008,
+   "page": 483
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/message-2009-01-18",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 101,
+   "year": 2009,
+   "page": 141
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/message-2009-09-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 101,
+   "year": 2009,
+   "page": 877
   }
  },
  {
@@ -2241,6 +4210,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/omnia-possumt-2009",
+  "idStatus": "minted",
+  "incipit": "Omnia possumt",
+  "acta": {
+   "series": "AAS",
+   "volume": 102,
+   "year": 2010,
+   "page": 865
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/omnia-vestra-2007",
   "idStatus": "minted",
   "incipit": "Omnia vestra",
@@ -2282,6 +4262,16 @@
    "volume": 105,
    "year": 2013,
    "page": 30
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/papal-bull-2007-06-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 100,
+   "year": 2008,
+   "page": 361
   }
  },
  {
@@ -2347,6 +4337,17 @@
    "volume": 105,
    "year": 2013,
    "page": 18
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/pertransiit-benefaciendo-2007",
+  "idStatus": "minted",
+  "incipit": "Pertransiit benefaciendo",
+  "acta": {
+   "series": "AAS",
+   "volume": 100,
+   "year": 2008,
+   "page": 209
   }
  },
  {
@@ -2493,6 +4494,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/salutis-omnium-2007",
+  "idStatus": "minted",
+  "incipit": "Salutis omnium",
+  "acta": {
+   "series": "AAS",
+   "volume": 100,
+   "year": 2008,
+   "page": 121
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/secundum-eum-2011",
   "idStatus": "minted",
   "incipit": "Secundum eum",
@@ -2559,6 +4571,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/spiritum-sanctum-2012",
+  "idStatus": "minted",
+  "incipit": "Spiritum Sanctum",
+  "acta": {
+   "series": "AAS",
+   "volume": 104,
+   "year": 2012,
+   "page": 863
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/spiritus-domini-2008",
   "idStatus": "minted",
   "incipit": "Spiritus Domini",
@@ -2589,6 +4612,17 @@
    "volume": 99,
    "year": 2007,
    "page": 406
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/suscitabo-mihi-2009",
+  "idStatus": "minted",
+  "incipit": "Suscitabo mihi",
+  "acta": {
+   "series": "AAS",
+   "volume": 102,
+   "year": 2010,
+   "page": 871
   }
  },
  {
@@ -2625,6 +4659,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/venerabili-fratri-nostro-tharsicio-s-r-e-2008",
+  "idStatus": "minted",
+  "incipit": "Venerabili Fratri Nostro Tharsicio S.R.E",
+  "acta": {
+   "series": "AAS",
+   "volume": 100,
+   "year": 2008,
+   "page": 365
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/venite-ad-me-2010",
   "idStatus": "minted",
   "incipit": "Venite ad me",
@@ -2644,6 +4689,17 @@
    "volume": 105,
    "year": 2013,
    "page": 731
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/verba-haec-2005",
+  "idStatus": "minted",
+  "incipit": "Verba haec",
+  "acta": {
+   "series": "AAS",
+   "volume": 98,
+   "year": 2006,
+   "page": 425
   }
  },
  {
@@ -2677,6 +4733,17 @@
    "volume": 105,
    "year": 2013,
    "page": 143
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/vir-pacis-est-2007",
+  "idStatus": "minted",
+  "incipit": "Vir pacis est",
+  "acta": {
+   "series": "AAS",
+   "volume": 99,
+   "year": 2007,
+   "page": 769
   }
  },
  {
@@ -2768,6 +4835,61 @@
   }
  },
  {
+  "id": "mag:franciscus-i/ad-eminentissimum-d-num-silvanum-mariam-s-r-e-2021",
+  "idStatus": "minted",
+  "incipit": "Ad Eminentissimum D.num Silvanum Mariam S.R.E",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1087
+  }
+ },
+ {
+  "id": "mag:franciscus-i/ad-eminentissimum-dominum-marcum-armandum-cardinalem-s-r-e-2016",
+  "idStatus": "minted",
+  "incipit": "Ad Eminentissimum Dominum Marcum Armandum Cardinalem S.R.E",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 525
+  }
+ },
+ {
+  "id": "mag:franciscus-i/ad-emm-mum-d-num-ioannem-iosephum-s-r-e-2022",
+  "idStatus": "minted",
+  "incipit": "Ad Emm.mum D.num Ioannem Iosephum S.R.E",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1474
+  }
+ },
+ {
+  "id": "mag:franciscus-i/ad-participes-conventus-v-d-2019",
+  "idStatus": "minted",
+  "incipit": "Ad participes Conventus v.d",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1581
+  }
+ },
+ {
+  "id": "mag:franciscus-i/ad-participes-occursus-cui-titulus-2021",
+  "idStatus": "minted",
+  "incipit": "Ad participes Occursus, cui titulus",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 989
+  }
+ },
+ {
   "id": "mag:franciscus-i/age-quod-agis-2016",
   "idStatus": "minted",
   "incipit": "Age quod agis",
@@ -2776,6 +4898,17 @@
    "volume": 111,
    "year": 2019,
    "page": 1267
+  }
+ },
+ {
+  "id": "mag:franciscus-i/al-termine-dell-viii-2017",
+  "idStatus": "minted",
+  "incipit": "Al termine dell’VIII",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 349
   }
  },
  {
@@ -2801,6 +4934,26 @@
   }
  },
  {
+  "id": "mag:franciscus-i/apostolic-letter-2014-12-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 107,
+   "year": 2015,
+   "page": 21
+  }
+ },
+ {
+  "id": "mag:franciscus-i/apostolic-letter-2018-01-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 110,
+   "year": 2018,
+   "page": 93
+  }
+ },
+ {
   "id": "mag:franciscus-i/apostolic-letter-2018-04-10",
   "idStatus": "provisional",
   "acta": {
@@ -2808,6 +4961,16 @@
    "volume": 110,
    "year": 2018,
    "page": 695
+  }
+ },
+ {
+  "id": "mag:franciscus-i/apostolic-letter-2019-01-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 128
   }
  },
  {
@@ -2951,6 +5114,17 @@
    "volume": 115,
    "year": 2023,
    "page": 132
+  }
+ },
+ {
+  "id": "mag:franciscus-i/commissio-novorum-martyrum-fidei-testium-2023",
+  "idStatus": "minted",
+  "incipit": "Commissio Novorum Martyrum – Fidei Testium",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 748
   }
  },
  {
@@ -3581,6 +5755,17 @@
   }
  },
  {
+  "id": "mag:franciscus-i/ho-appreso-con-gioia-2017",
+  "idStatus": "minted",
+  "incipit": "Ho appreso con gioia",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 1181
+  }
+ },
+ {
   "id": "mag:franciscus-i/hoc-est-praeceptum-2014",
   "idStatus": "minted",
   "incipit": "Hoc est praeceptum",
@@ -3713,6 +5898,17 @@
   }
  },
  {
+  "id": "mag:franciscus-i/in-questi-giorni-2017",
+  "idStatus": "minted",
+  "incipit": "In questi giorni",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 1285
+  }
+ },
+ {
   "id": "mag:franciscus-i/in-quo-mundabit-2022",
   "idStatus": "minted",
   "incipit": "In quo mundabit",
@@ -3801,6 +5997,17 @@
   }
  },
  {
+  "id": "mag:franciscus-i/la-visita-pastorale-2017",
+  "idStatus": "minted",
+  "incipit": "La visita pastorale",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 977
+  }
+ },
+ {
   "id": "mag:franciscus-i/labia-enim-2015",
   "idStatus": "minted",
   "incipit": "Labia enim",
@@ -3820,6 +6027,536 @@
    "volume": 116,
    "year": 2024,
    "page": 1016
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2013-09-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 105,
+   "year": 2013,
+   "page": 816
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2014-08-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 679
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2014-12-20",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 107
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2015-10-14",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 107,
+   "year": 2015,
+   "page": 1118
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2016-07-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 869
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2018-04-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 110,
+   "year": 2018,
+   "page": 590
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2018-08-20",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 110,
+   "year": 2018,
+   "page": 1284
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2018-11-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 110,
+   "year": 2018,
+   "page": 1720
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2019-01-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 4
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2019-02-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 277
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2019-05-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 843
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2019-06-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1040
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2019-08-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1379
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2019-08-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1526
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2020-04-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 435
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2020-04-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 437
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2020-05-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 542
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2020-07-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 614
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2020-10-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 1078
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2020-11-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 1168
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2020-12-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 28
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2021-02-20",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 366
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2021-04-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 452
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2021-05-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 563
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2021-06-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 644
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2021-06-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 647
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2021-07-03",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 800
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2021-09-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 932
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2021-10-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1081
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2021-10-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1085
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2021-12-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2022-02-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 210
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2022-03-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 461
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2022-08-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1471
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2022-11-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1476
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2023-06-20",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 850
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2023-07-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 745
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2023-07-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 852
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2023-07-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 981
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2023-08-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 974
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2023-09-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 1061
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2023-11-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 8
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-02-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 454
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-03-19",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 456
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-05-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 543
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-06-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 670
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-07-17",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1103
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-09-16",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1205
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-10-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1441
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-10-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1442
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-11-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1582
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-11-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1584
+  }
+ },
+ {
+  "id": "mag:franciscus-i/letter-2024-11-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1590
   }
  },
  {
@@ -3886,6 +6623,646 @@
    "volume": 110,
    "year": 2018,
    "page": 1169
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2013-11-16",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 105,
+   "year": 2013,
+   "page": 1173
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2013-11-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 105,
+   "year": 2013,
+   "page": 1176
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2013-12-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 38
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2014-04-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 392
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2014-04-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 394
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2014-07-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 646
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2014-08-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 719
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2014-11-20",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 1040
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2014-11-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 1043
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2015-01-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 107,
+   "year": 2015,
+   "page": 84
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2015-02-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 107,
+   "year": 2015,
+   "page": 283
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2016-02-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 298
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2016-04-19",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 580
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2016-05-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 582
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2016-05-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 694
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2016-06-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 771
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2016-07-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 874
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2016-07-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 876
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2016-11-15",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 1417
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2016-11-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 1419
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2017-04-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 487
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2017-10-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 1231
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2017-12-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 1342
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2018-05-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 110,
+   "year": 2018,
+   "page": 754
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2018-05-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 110,
+   "year": 2018,
+   "page": 757
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2019-01-18",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 166
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2019-02-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 337
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2019-06-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1152
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2019-06-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1156
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2019-10-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1738
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2019-11-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1912
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2020-03-19",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 366
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2020-04-03",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 368
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2020-05-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 588
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2020-06-17",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 632
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2020-09-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 881
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2020-10-15",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 1105
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2020-11-19",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 1189
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2020-11-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 112,
+   "year": 2020,
+   "page": 1193
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2020-12-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 81
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2020-12-16",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 83
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-02-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 223
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-02-15",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 303
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-04-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 492
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-05-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 586
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-05-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 589
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-06-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 699
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-06-17",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 703
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-08-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 880
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-08-18",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 882
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-09-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 991
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-10-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1165
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-11-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1267
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-11-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1270
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-11-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 113,
+   "year": 2021,
+   "page": 1272
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2021-12-19",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 64
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2022-02-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 265
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2022-02-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 342
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2022-05-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 744
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2022-07-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1009
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2023-01-20",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 201
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2023-02-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 326
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2023-02-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 328
+  }
+ },
+ {
+  "id": "mag:franciscus-i/message-2024-05-21",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 741
   }
  },
  {
@@ -4062,6 +7439,17 @@
    "volume": 109,
    "year": 2017,
    "page": 844
+  }
+ },
+ {
+  "id": "mag:franciscus-i/oggi-giorno-2016",
+  "idStatus": "minted",
+  "incipit": "Oggi, giorno",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 9
   }
  },
  {
@@ -5058,6 +8446,17 @@
   }
  },
  {
+  "id": "mag:franciscus-i/quiero-acercarme-2017",
+  "idStatus": "minted",
+  "incipit": "Quiero acercarme",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 576
+  }
+ },
+ {
   "id": "mag:franciscus-i/quis-nos-2019",
   "idStatus": "minted",
   "incipit": "Quis nos",
@@ -5322,6 +8721,17 @@
   }
  },
  {
+  "id": "mag:franciscus-i/sono-lieto-di-annunciarvi-2017",
+  "idStatus": "minted",
+  "incipit": "Sono lieto di annunciarvi",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 117
+  }
+ },
+ {
   "id": "mag:franciscus-i/spe-gaudentes-2019",
   "idStatus": "minted",
   "incipit": "Spe gaudentes",
@@ -5509,6 +8919,17 @@
   }
  },
  {
+  "id": "mag:franciscus-i/while-we-walk-2015",
+  "idStatus": "minted",
+  "incipit": "While we walk",
+  "acta": {
+   "series": "AAS",
+   "volume": 107,
+   "year": 2015,
+   "page": 344
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-ii/ab-ipsa-ecclesiae-1983",
   "idStatus": "minted",
   "incipit": "Ab ipsa Ecclesiae",
@@ -5544,6 +8965,58 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-ii/ad-universos-ecclesiae-episcopos-1980",
+  "idStatus": "minted",
+  "incipit": "Ad universos Ecclesiae Episcopos",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 113
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/apostolic-letter-1980-08-15",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 791
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/apostolic-letter-1993-05-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 869
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/apostolic-letter-2001-01-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 93,
+   "year": 2001,
+   "page": 266
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/apostolica-sedes-1982",
+  "idStatus": "minted",
+  "incipit": "Apostolica sedes",
+  "acta": {
+   "series": "AAS",
+   "volume": 80,
+   "year": 1988,
+   "page": 823
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-ii/atque-in-te-benedicentur-2004",
   "idStatus": "minted",
   "incipit": "Atque in te benedicentur",
@@ -5552,6 +9025,29 @@
    "volume": 97,
    "year": 2005,
    "page": 121
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/cardinali-roberto-lac-1979",
+  "idStatus": "minted",
+  "incipit": "Cardinali Roberto lac",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 335
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/christifidelibus-hispaniae-missus-1982",
+  "idStatus": "minted",
+  "incipit": "Christifidelibus Hispaniae missus",
+  "acta": {
+   "series": "AAS",
+   "volume": 75,
+   "year": 1983,
+   "part": "I",
+   "page": 77
   }
  },
  {
@@ -5575,6 +9071,17 @@
    "volume": 81,
    "year": 1989,
    "page": 1014
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/convenistis-1985",
+  "idStatus": "minted",
+  "incipit": "Convenistis",
+  "acta": {
+   "series": "AAS",
+   "volume": 77,
+   "year": 1985,
+   "page": 718
   }
  },
  {
@@ -5645,6 +9152,17 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-ii/e-mus-p-d-augustinus-s-r-e-1984",
+  "idStatus": "minted",
+  "incipit": "E.mus P. D. Augustinus S.R.E",
+  "acta": {
+   "series": "AAS",
+   "volume": 77,
+   "year": 1985,
+   "page": 13
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-ii/ea-in-regione-1989",
   "idStatus": "minted",
   "incipit": "Ea in regione",
@@ -5653,6 +9171,28 @@
    "volume": 81,
    "year": 1989,
    "page": 1012
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/ecce-nunc-1986",
+  "idStatus": "minted",
+  "incipit": "Ecce nunc",
+  "acta": {
+   "series": "AAS",
+   "volume": 78,
+   "year": 1986,
+   "page": 689
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/eidem-s-r-e-1979",
+  "idStatus": "minted",
+  "incipit": "Eidem S.R.E",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 337
   }
  },
  {
@@ -5734,6 +9274,28 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-ii/in-cenaculum-1988",
+  "idStatus": "minted",
+  "incipit": "In Cenaculum",
+  "acta": {
+   "series": "AAS",
+   "volume": 80,
+   "year": 1988,
+   "page": 1280
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/in-questo-periodo-1988",
+  "idStatus": "minted",
+  "incipit": "In questo periodo",
+  "acta": {
+   "series": "AAS",
+   "volume": 80,
+   "year": 1988,
+   "page": 1121
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-ii/indorum-inter-gentes-1989",
   "idStatus": "minted",
   "incipit": "Indorum inter gentes",
@@ -5753,6 +9315,592 @@
    "volume": 81,
    "year": 1989,
    "page": 1006
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/l-imminente-ricorrenza-1988",
+  "idStatus": "minted",
+  "incipit": "L'imminente ricorrenza",
+  "acta": {
+   "series": "AAS",
+   "volume": 80,
+   "year": 1988,
+   "page": 1119
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1978-11-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 20
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1978-12-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 22
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1979-03-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 651
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1979-03-19",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 522
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1979-03-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 527
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1979-03-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 655
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1979-04-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 656
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1979-04-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 658
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1979-08-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 1400
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1979-09-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 1402
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1979-09-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 1404
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1979-11-14",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 1517
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1980-05-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 612
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1980-08-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 813
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1981-03-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 73,
+   "year": 1981,
+   "page": 513
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1981-05-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 73,
+   "year": 1981,
+   "page": 654
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1981-07-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 199
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1981-08-20",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 73,
+   "year": 1981,
+   "page": 658
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-01-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 390
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-02-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 548
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-04-19",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 827
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-04-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 829
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-05-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 833
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-05-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 836
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-06-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 991
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-06-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 1108
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-07-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 1114
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-08-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 1116
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1982-09-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 1224
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1983-03-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 75,
+   "year": 1983,
+   "part": "I",
+   "page": 413
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1983-04-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 75,
+   "year": 1983,
+   "part": "I",
+   "page": 547
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1983-04-16",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 75,
+   "year": 1983,
+   "part": "I",
+   "page": 613
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1983-05-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 75,
+   "year": 1983,
+   "part": "I",
+   "page": 681
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1983-08-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 76,
+   "year": 1984,
+   "page": 86
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1983-09-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 76,
+   "year": 1984,
+   "page": 267
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1983-10-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 77,
+   "year": 1985,
+   "page": 716
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1983-11-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 76,
+   "year": 1984,
+   "page": 270
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1983-12-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 76,
+   "year": 1984,
+   "page": 274
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1984-02-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 76,
+   "year": 1984,
+   "page": 639
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1985-08-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 77,
+   "year": 1985,
+   "page": 1030
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1985-12-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 78,
+   "year": 1986,
+   "page": 502
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1987-04-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 79,
+   "year": 1987,
+   "page": 1285
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1988-06-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 81,
+   "year": 1989,
+   "page": 274
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1989-03-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 81,
+   "year": 1989,
+   "page": 1030
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1989-08-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 82,
+   "year": 1990,
+   "page": 44
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1990-02-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 82,
+   "year": 1990,
+   "page": 556
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1990-04-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 82,
+   "year": 1990,
+   "page": 417
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1990-07-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 83,
+   "year": 1991,
+   "page": 174
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1990-08-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 82,
+   "year": 1990,
+   "page": 1513
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1990-12-14",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 83,
+   "year": 1991,
+   "page": 561
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1991-07-03",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 84,
+   "year": 1992,
+   "page": 283
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1993-04-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 85,
+   "year": 1993,
+   "page": 880
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-1994-03-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 86,
+   "year": 1994,
+   "page": 641
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-2004-11-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 96,
+   "year": 2004,
+   "page": 928
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-2005-02-11",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 97,
+   "year": 2005,
+   "page": 306
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/letter-2005-02-14",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 97,
+   "year": 2005,
+   "page": 313
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/magnum-baptismi-donum-1988",
+  "idStatus": "minted",
+  "incipit": "Magnum Baptismi donum",
+  "acta": {
+   "series": "AAS",
+   "volume": 80,
+   "year": 1988,
+   "page": 988
   }
  },
  {
@@ -5776,6 +9924,157 @@
    "volume": 92,
    "year": 2000,
    "page": 565
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/mariali-anno-1988",
+  "idStatus": "minted",
+  "incipit": "Mariali anno",
+  "acta": {
+   "series": "AAS",
+   "volume": 80,
+   "year": 1988,
+   "page": 1746
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1982-06-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 865
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1985-04-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 77,
+   "year": 1985,
+   "page": 747
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1986-03-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 78,
+   "year": 1986,
+   "page": 730
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1987-04-17",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 79,
+   "year": 1987,
+   "page": 1322
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1988-04-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 80,
+   "year": 1988,
+   "page": 1352
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1989-03-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 81,
+   "year": 1989,
+   "page": 1158
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1990-04-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 82,
+   "year": 1990,
+   "page": 992
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1990-05-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 83,
+   "year": 1991,
+   "page": 95
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1991-03-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 84,
+   "year": 1992,
+   "page": 69
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1992-04-17",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 84,
+   "year": 1992,
+   "page": 984
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1993-04-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 86,
+   "year": 1994,
+   "page": 82
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1994-04-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 87,
+   "year": 1995,
+   "page": 87
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1995-04-14",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 87,
+   "year": 1995,
+   "page": 1110
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/message-1998-04-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 90,
+   "year": 1998,
+   "page": 614
   }
  },
  {
@@ -5820,6 +10119,17 @@
    "volume": 89,
    "year": 1997,
    "page": 16
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/omnibus-patriarchis-archiepiscopis-et-episcopis-catholicae-ecclesiae-1984",
+  "idStatus": "minted",
+  "incipit": "Omnibus Patriarchis, Archiepiscopis et Episcopis catholicae Ecclesiae",
+  "acta": {
+   "series": "AAS",
+   "volume": 76,
+   "year": 1984,
+   "page": 704
   }
  },
  {
@@ -6063,6 +10373,51 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-ii/r-p-d-1980",
+  "idStatus": "minted",
+  "incipit": "R.P.D",
+  "acta": {
+   "series": "AAS",
+   "volume": 73,
+   "year": 1981,
+   "page": 223
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/reverendissimis-germaniae-occidentalis-episcopis-1980",
+  "idStatus": "minted",
+  "incipit": "Reverendissimis Germaniae Occidentalis Episcopis",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 385
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/reverendissimo-episcopo-maceraten-1982",
+  "idStatus": "minted",
+  "incipit": "Reverendissimo Episcopo Maceraten",
+  "acta": {
+   "series": "AAS",
+   "volume": 75,
+   "year": 1983,
+   "part": "I",
+   "page": 26
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/reverendissimo-vincentio-truijen-o-s-b-abbati-claravallensi-1984",
+  "idStatus": "minted",
+  "incipit": "Reverendissimo Vincentio Truijen O. S. B. Abbati Claravallensi",
+  "acta": {
+   "series": "AAS",
+   "volume": 76,
+   "year": 1984,
+   "page": 275
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-ii/sanctissimum-sacramentum-2004",
   "idStatus": "minted",
   "incipit": "Sanctissimum Sacramentum",
@@ -6174,6 +10529,28 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/abeunte-tibi-1959",
+  "idStatus": "minted",
+  "incipit": "Abeunte tibi",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 468
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/ad-dilectos-1961",
+  "idStatus": "minted",
+  "incipit": "Ad dilectos",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 28
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/ad-hominis-1960",
   "idStatus": "minted",
   "incipit": "Ad hominis",
@@ -6196,6 +10573,28 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/admodum-cavisi-1961",
+  "idStatus": "minted",
+  "incipit": "Admodum cavisi",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 220
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/admodum-gratum-1961",
+  "idStatus": "minted",
+  "incipit": "Admodum gratum",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 809
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/agatha-splendidissima-1963",
   "idStatus": "minted",
   "incipit": "Agatha, splendidissima",
@@ -6204,6 +10603,72 @@
    "volume": 55,
    "year": 1963,
    "page": 951
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/al-suo-ingresso-1959",
+  "idStatus": "minted",
+  "incipit": "Al suo ingresso",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 16
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/al-termine-1961",
+  "idStatus": "minted",
+  "incipit": "Al termine",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 305
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/alacre-pietatis-1960",
+  "idStatus": "minted",
+  "incipit": "Alacre pietatis",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 452
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/allen-zum-1962",
+  "idStatus": "minted",
+  "incipit": "Allen zum",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 435
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/alta-stirpe-1960",
+  "idStatus": "minted",
+  "incipit": "Alta stirpe",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 811
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/amantissimo-patris-1962",
+  "idStatus": "minted",
+  "incipit": "Amantissimo Patris",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 429
   }
  },
  {
@@ -6226,6 +10691,17 @@
    "volume": 53,
    "year": 1961,
    "page": 585
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/animo-nostro-1959",
+  "idStatus": "minted",
+  "incipit": "Animo Nostro",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 84
   }
  },
  {
@@ -6301,6 +10777,17 @@
    "volume": 56,
    "year": 1964,
    "page": 328
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/apostolorum-choro-1962",
+  "idStatus": "minted",
+  "incipit": "Apostolorum choro",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 388
   }
  },
  {
@@ -6392,6 +10879,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/bene-ominatis-1963",
+  "idStatus": "minted",
+  "incipit": "Bene ominatis",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 228
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/benedictus-abbas-1961",
   "idStatus": "minted",
   "incipit": "Benedictus Abbas",
@@ -6403,6 +10901,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/benevolentiae-caritas-1959",
+  "idStatus": "minted",
+  "incipit": "Benevolentiae caritas",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 39
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/bergomum-urbs-1963",
   "idStatus": "minted",
   "incipit": "Bergomum, urbs",
@@ -6411,6 +10920,17 @@
    "volume": 55,
    "year": 1963,
    "page": 311
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/boni-pastoris-1962",
+  "idStatus": "minted",
+  "incipit": "Boni pastoris",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 761
   }
  },
  {
@@ -6502,6 +11022,28 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/canonici-ordinis-1959",
+  "idStatus": "minted",
+  "incipit": "Canonici Ordinis",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 466
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/catana-urbs-1959",
+  "idStatus": "minted",
+  "incipit": "Catana, urbs",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 696
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/catholicae-res-1963",
   "idStatus": "minted",
   "incipit": "Catholicae res",
@@ -6513,6 +11055,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/causa-praeclara-1962",
+  "idStatus": "minted",
+  "incipit": "Causa praeclara",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 566
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/centenarius-annus-1961",
   "idStatus": "minted",
   "incipit": "Centenarius annus",
@@ -6521,6 +11074,39 @@
    "volume": 54,
    "year": 1962,
    "page": 147
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/centum-1959",
+  "idStatus": "minted",
+  "incipit": "Centum",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 701
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/certiores-quidem-1959",
+  "idStatus": "minted",
+  "incipit": "Certiores quidem",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 87
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/christi-caritas-1962",
+  "idStatus": "minted",
+  "incipit": "Christi caritas",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 193
   }
  },
  {
@@ -6700,6 +11286,50 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/con-grande-1960",
+  "idStatus": "minted",
+  "incipit": "Con grande",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 946
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/con-intimo-1963",
+  "idStatus": "minted",
+  "incipit": "Con intimo",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 446
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/con-soave-1962",
+  "idStatus": "minted",
+  "incipit": "Con soave",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 850
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/conserviamo-ancora-viva-1959",
+  "idStatus": "minted",
+  "incipit": "Conserviamo ancora viva",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 18
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/consueverunt-1960",
   "idStatus": "minted",
   "incipit": "Consueverunt",
@@ -6810,6 +11440,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/cum-natalicia-1959",
+  "idStatus": "minted",
+  "incipit": "Cum natalicia",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 296
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/cum-nobis-1959",
   "idStatus": "minted",
   "incipit": "Cum Nobis",
@@ -6854,6 +11495,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/cum-omne-1962",
+  "idStatus": "minted",
+  "incipit": "Cum omne",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 570
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/cum-parvulum-1959",
   "idStatus": "minted",
   "incipit": "Cum parvulum",
@@ -6895,6 +11547,17 @@
    "volume": 53,
    "year": 1961,
    "page": 597
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/cum-tria-saecula-1960",
+  "idStatus": "minted",
+  "incipit": "Cum tria saecula",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 147
   }
  },
  {
@@ -7096,6 +11759,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/duplicis-anniversariae-1962",
+  "idStatus": "minted",
+  "incipit": "Duplicis anniversariae",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 653
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/ecclesia-christi-1961",
   "idStatus": "minted",
   "incipit": "Ecclesia Christi",
@@ -7195,6 +11869,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/eo-accolto-1959",
+  "idStatus": "minted",
+  "incipit": "Eo accolto",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 812
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/est-in-more-1959",
   "idStatus": "minted",
   "incipit": "Est in more",
@@ -7236,6 +11921,17 @@
    "volume": 55,
    "year": 1963,
    "page": 77
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/ex-obsequii-1963",
+  "idStatus": "minted",
+  "incipit": "Ex obsequii",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 327
   }
  },
  {
@@ -7291,6 +11987,17 @@
    "volume": 56,
    "year": 1964,
    "page": 255
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/existimationi-nostrae-1959",
+  "idStatus": "minted",
+  "incipit": "Existimationi Nostrae",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 82
   }
  },
  {
@@ -7382,6 +12089,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/fideles-praenestini-1959",
+  "idStatus": "minted",
+  "incipit": "Fideles Praenestini",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 465
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/firmissima-christianis-1962",
   "idStatus": "minted",
   "incipit": "Firmissima Christianis",
@@ -7404,6 +12122,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/florentinorum-civitas-1959",
+  "idStatus": "minted",
+  "incipit": "Florentinorum civitas",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 187
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/floridense-templum-1963",
   "idStatus": "minted",
   "incipit": "Floridense templum",
@@ -7423,6 +12152,17 @@
    "volume": 55,
    "year": 1963,
    "page": 388
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/franciscalis-familia-1963",
+  "idStatus": "minted",
+  "incipit": "Franciscalis Familia",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 159
   }
  },
  {
@@ -7481,6 +12221,39 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/gratiarum-actio-1962",
+  "idStatus": "minted",
+  "incipit": "Gratiarum actio",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 385
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/gratulamur-1962",
+  "idStatus": "minted",
+  "incipit": "Gratulamur",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 382
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/gratulationis-1960",
+  "idStatus": "minted",
+  "incipit": "Gratulationis",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 813
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/gratum-acceptumque-1961",
   "idStatus": "minted",
   "incipit": "Gratum acceptumque",
@@ -7500,6 +12273,28 @@
    "volume": 55,
    "year": 1963,
    "page": 87
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/guritybae-1960",
+  "idStatus": "minted",
+  "incipit": "Guritybae",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 385
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/haud-minus-1961",
+  "idStatus": "minted",
+  "incipit": "Haud minus",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 101
   }
  },
  {
@@ -7525,6 +12320,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/hibemorum-apostoli-1961",
+  "idStatus": "minted",
+  "incipit": "Hibemorum Apostoli",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 217
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/hispanae-linguae-1961",
   "idStatus": "minted",
   "incipit": "Hispanae linguae",
@@ -7536,6 +12342,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/hoc-mense-1961",
+  "idStatus": "minted",
+  "incipit": "Hoc mense",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 490
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/honoris-tituli-1961",
   "idStatus": "minted",
   "incipit": "Honoris tituli",
@@ -7544,6 +12361,17 @@
    "volume": 54,
    "year": 1962,
    "page": 92
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/humilitatis-amator-1962",
+  "idStatus": "minted",
+  "incipit": "Humilitatis amator",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 63
   }
  },
  {
@@ -7624,6 +12452,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/in-extremis-1961",
+  "idStatus": "minted",
+  "incipit": "In extremis",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 303
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/in-peculiare-1962",
   "idStatus": "minted",
   "incipit": "In peculiare",
@@ -7632,6 +12471,17 @@
    "volume": 54,
    "year": 1962,
    "page": 845
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/in-primordio-1958",
+  "idStatus": "minted",
+  "incipit": "In primordio",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 12
   }
  },
  {
@@ -7654,6 +12504,17 @@
    "volume": 54,
    "year": 1962,
    "page": 839
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/initi-a-te-episcopalis-1959",
+  "idStatus": "minted",
+  "incipit": "Initi a te episcopalis",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 535
   }
  },
  {
@@ -7712,6 +12573,83 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/iucunda-laudatio-1961",
+  "idStatus": "minted",
+  "incipit": "Iucunda laudatio",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 810
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/l-heureuse-nouvelle-1960",
+  "idStatus": "minted",
+  "incipit": "L'heureuse nouvelle",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 950
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/l-ottobre-1960",
+  "idStatus": "minted",
+  "incipit": "L'ottobre",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 814
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/la-consacrazione-1959",
+  "idStatus": "minted",
+  "incipit": "La consacrazione",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 294
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/la-familiarita-1959",
+  "idStatus": "minted",
+  "incipit": "La familiarità",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 129
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/laeti-laetum-1962",
+  "idStatus": "minted",
+  "incipit": "Laeti laetum",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 387
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/laetum-allatum-1961",
+  "idStatus": "minted",
+  "incipit": "Laetum allatum",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 552
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/latissimas-ecclesias-1961",
   "idStatus": "minted",
   "incipit": "Latissimas Ecclesias",
@@ -7731,6 +12669,39 @@
    "volume": 54,
    "year": 1962,
    "page": 556
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/le-manifestazioni-1961",
+  "idStatus": "minted",
+  "incipit": "Le manifestazioni",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 783
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/libenter-mox-1960",
+  "idStatus": "minted",
+  "incipit": "Libenter mox",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 948
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/lilium-1962",
+  "idStatus": "minted",
+  "incipit": "Lilium",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 94
   }
  },
  {
@@ -7800,6 +12771,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/magnopere-nobis-1959",
+  "idStatus": "minted",
+  "incipit": "Magnopere Nobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 81
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/mariae-regnum-1961",
   "idStatus": "minted",
   "incipit": "Mariae Regnum",
@@ -7855,6 +12837,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/mirabilis-ille-1963",
+  "idStatus": "minted",
+  "incipit": "Mirabilis ille",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 149
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/miris-modis-1962",
   "idStatus": "minted",
   "incipit": "Miris modis",
@@ -7888,6 +12881,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/monachium-1960",
+  "idStatus": "minted",
+  "incipit": "Monachium",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 763
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/monasticae-vitae-1963",
   "idStatus": "minted",
   "incipit": "Monasticae vitae",
@@ -7896,6 +12900,17 @@
    "volume": 55,
    "year": 1963,
    "page": 833
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/mox-quinquagesima-1960",
+  "idStatus": "minted",
+  "incipit": "Mox quinquagesima",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 561
   }
  },
  {
@@ -7918,6 +12933,28 @@
    "volume": 56,
    "year": 1964,
    "page": 238
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/nei-giorni-1960",
+  "idStatus": "minted",
+  "incipit": "Nei giorni",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 952
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/nell-udienza-1959",
+  "idStatus": "minted",
+  "incipit": "Nell'Udienza",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 809
   }
  },
  {
@@ -7954,6 +12991,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/non-excidit-1959",
+  "idStatus": "minted",
+  "incipit": "Non excidit",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 697
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/non-latet-1962",
   "idStatus": "minted",
   "incipit": "Non latet",
@@ -7962,6 +13010,28 @@
    "volume": 55,
    "year": 1963,
    "page": 694
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/nostra-patris-1961",
+  "idStatus": "minted",
+  "incipit": "Nostra Patris",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 491
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/nous-avons-appris-1960",
+  "idStatus": "minted",
+  "incipit": "Nous avons appris",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 27
   }
  },
  {
@@ -7995,6 +13065,39 @@
    "volume": 54,
    "year": 1962,
    "page": 372
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/octogesimum-mox-1959",
+  "idStatus": "minted",
+  "incipit": "Octogesimum mox",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 43
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/octogesimum-mox-1963",
+  "idStatus": "minted",
+  "incipit": "Octogesimum mox",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 164
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/octogesimum-natalem-1959",
+  "idStatus": "minted",
+  "incipit": "Octogesimum natalem",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 190
   }
  },
  {
@@ -8225,6 +13328,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/pater-misericordiarum-1961",
+  "idStatus": "minted",
+  "incipit": "Pater misericordiarum",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 675
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/peramplas-ecclesias-1962",
   "idStatus": "minted",
   "incipit": "Peramplas Ecclesias",
@@ -8255,6 +13369,17 @@
    "volume": 53,
    "year": 1961,
    "page": 589
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/piae-cum-certatione-1962",
+  "idStatus": "minted",
+  "incipit": "Piae cum certatione",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 159
   }
  },
  {
@@ -8346,6 +13471,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/primo-exacto-1959",
+  "idStatus": "minted",
+  "incipit": "Primo exacto",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 348
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/proficientibus-cotidie-1962",
   "idStatus": "minted",
   "incipit": "Proficientibus cotidie",
@@ -8387,6 +13523,28 @@
    "volume": 54,
    "year": 1962,
    "page": 551
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/proximo-mense-1960",
+  "idStatus": "minted",
+  "incipit": "Proximo mense",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 765
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/publicae-utilitatis-1960",
+  "idStatus": "minted",
+  "incipit": "Publicae utilitatis",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 387
   }
  },
  {
@@ -8467,6 +13625,39 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/quamvis-a-religioso-1963",
+  "idStatus": "minted",
+  "incipit": "Quamvis a religioso",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 163
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/quamvis-cum-nullum-1963",
+  "idStatus": "minted",
+  "incipit": "Quamvis, cum nullum",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 162
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/quamvis-religiosam-1962",
+  "idStatus": "minted",
+  "incipit": "Quamvis religiosam",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 565
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/quandoquidem-1960-03-12",
   "idStatus": "minted",
   "incipit": "Quandoquidem",
@@ -8530,6 +13721,17 @@
    "volume": 54,
    "year": 1962,
    "page": 379
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/quanti-siete-1962",
+  "idStatus": "minted",
+  "incipit": "Quanti siete",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 272
   }
  },
  {
@@ -8698,6 +13900,50 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/quinquagesimum-natalem-1959",
+  "idStatus": "minted",
+  "incipit": "Quinquagesimum natalem",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 35
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/quinque-celebranti-1962",
+  "idStatus": "minted",
+  "incipit": "Quinque celebranti",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 32
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/quinque-implenti-1961",
+  "idStatus": "minted",
+  "incipit": "Quinque implenti",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 489
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/quintam-et-vicesimam-1961",
+  "idStatus": "minted",
+  "incipit": "Quintam et vicesimam",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 31
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/quo-aptius-1962",
   "idStatus": "minted",
   "incipit": "Quo aptius",
@@ -8852,6 +14098,28 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/quoniam-ab-episcopali-1960",
+  "idStatus": "minted",
+  "incipit": "Quoniam ab episcopali",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 150
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/quoniam-mox-1960",
+  "idStatus": "minted",
+  "incipit": "Quoniam mox",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 516
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/quos-nationum-1959",
   "idStatus": "minted",
   "incipit": "Quos nationum",
@@ -8951,6 +14219,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/sacratissimo-verba-1960",
+  "idStatus": "minted",
+  "incipit": "Sacratissimo, verba",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 129
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/sacrum-consilium-1963",
   "idStatus": "minted",
   "incipit": "Sacrum Consilium",
@@ -9028,6 +14307,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/sanctitatis-altrix-1962",
+  "idStatus": "minted",
+  "incipit": "Sanctitatis altrix",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 160
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/sanctitatis-apicem-1962",
   "idStatus": "minted",
   "incipit": "Sanctitatis apicem",
@@ -9036,6 +14326,28 @@
    "volume": 55,
    "year": 1963,
    "page": 85
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/sanctitatis-corona-1962",
+  "idStatus": "minted",
+  "incipit": "Sanctitatis corona",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 369
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/sanctorum-fastis-1961",
+  "idStatus": "minted",
+  "incipit": "Sanctorum fastis",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 705
   }
  },
  {
@@ -9058,6 +14370,72 @@
    "volume": 53,
    "year": 1961,
    "page": 803
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/semper-exspectatus-1961",
+  "idStatus": "minted",
+  "incipit": "Semper exspectatus",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 715
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/septingenti-et-quinquaginta-1962",
+  "idStatus": "minted",
+  "incipit": "Septingenti et quinquaginta",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 31
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/sexaginta-annos-1962",
+  "idStatus": "minted",
+  "incipit": "Sexaginta annos",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 434
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/si-ingratae-mentis-1959",
+  "idStatus": "minted",
+  "incipit": "Si ingratae mentis",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 417
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/si-religiosae-1960",
+  "idStatus": "minted",
+  "incipit": "Si religiosae",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 761
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/si-summo-1959",
+  "idStatus": "minted",
+  "incipit": "Si summo",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 699
   }
  },
  {
@@ -9135,6 +14513,17 @@
    "volume": 56,
    "year": 1964,
    "page": 325
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/sollemnia-1960",
+  "idStatus": "minted",
+  "incipit": "Sollemnia",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 890
   }
  },
  {
@@ -9281,6 +14670,17 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/terrenas-hominum-1960",
+  "idStatus": "minted",
+  "incipit": "Terrenas hominum",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 437
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/tot-inter-1963",
   "idStatus": "minted",
   "incipit": "Tot inter",
@@ -9289,6 +14689,50 @@
    "volume": 56,
    "year": 1964,
    "page": 263
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/tuus-quinquagesimus-1961",
+  "idStatus": "minted",
+  "incipit": "Tuus quinquagesimus",
+  "acta": {
+   "series": "AAS",
+   "volume": 53,
+   "year": 1961,
+   "page": 487
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/una-sollecitudine-1959",
+  "idStatus": "minted",
+  "incipit": "Una sollecitudine",
+  "acta": {
+   "series": "AAS",
+   "volume": 51,
+   "year": 1959,
+   "page": 810
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/undeviginti-saecula-1960",
+  "idStatus": "minted",
+  "incipit": "Undeviginti saecula",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 760
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/unitatis-ardor-1963",
+  "idStatus": "minted",
+  "incipit": "Unitatis ardor",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 801
   }
  },
  {
@@ -9366,6 +14810,17 @@
    "volume": 54,
    "year": 1962,
    "page": 503
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/vt-filius-1959",
+  "idStatus": "minted",
+  "incipit": "Vt filius",
+  "acta": {
+   "series": "AAS",
+   "volume": 52,
+   "year": 1960,
+   "page": 40
   }
  },
  {
@@ -10260,6 +15715,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/a-plusieurs-reprises-1973",
+  "idStatus": "minted",
+  "incipit": "A plusieurs reprises",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 308
+  }
+ },
+ {
   "id": "mag:paulus-vi/a-polonie-maioribus-1976",
   "idStatus": "minted",
   "incipit": "A Polonie maioribus",
@@ -10279,6 +15745,39 @@
    "volume": 65,
    "year": 1973,
    "page": 134
+  }
+ },
+ {
+  "id": "mag:paulus-vi/abbiamo-appreso-1975",
+  "idStatus": "minted",
+  "incipit": "Abbiamo appreso",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 689
+  }
+ },
+ {
+  "id": "mag:paulus-vi/abbiamo-assai-1968",
+  "idStatus": "minted",
+  "incipit": "Abbiamo assai",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 85
+  }
+ },
+ {
+  "id": "mag:paulus-vi/abbiamo-l-onore-1973",
+  "idStatus": "minted",
+  "incipit": "Abbiamo l'onore",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 312
   }
  },
  {
@@ -10348,6 +15847,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/ad-ecclesiam-1963",
+  "idStatus": "minted",
+  "incipit": "Ad Ecclesiam",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 23
+  }
+ },
+ {
   "id": "mag:paulus-vi/ad-hominum-respicientes-1976",
   "idStatus": "minted",
   "incipit": "Ad hominum respicientes",
@@ -10356,6 +15866,17 @@
    "volume": 68,
    "year": 1976,
    "page": 307
+  }
+ },
+ {
+  "id": "mag:paulus-vi/ad-nos-nuper-1967",
+  "idStatus": "minted",
+  "incipit": "Ad Nos nuper",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 488
   }
  },
  {
@@ -10392,6 +15913,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/ad-te-dilecte-1964",
+  "idStatus": "minted",
+  "incipit": "Ad te, Dilecte",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 424
+  }
+ },
+ {
   "id": "mag:paulus-vi/ad-urbem-1973",
   "idStatus": "minted",
   "incipit": "Ad urbem",
@@ -10422,6 +15954,17 @@
    "volume": 65,
    "year": 1973,
    "page": 420
+  }
+ },
+ {
+  "id": "mag:paulus-vi/advolat-sueto-1966",
+  "idStatus": "minted",
+  "incipit": "Advolat sueto",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 1141
   }
  },
  {
@@ -10458,6 +16001,50 @@
   }
  },
  {
+  "id": "mag:paulus-vi/agnello-s-r-e-1977",
+  "idStatus": "minted",
+  "incipit": "Agnello S.R.E",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 697
+  }
+ },
+ {
+  "id": "mag:paulus-vi/alacre-studium-1973",
+  "idStatus": "minted",
+  "incipit": "Alacre studium",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 434
+  }
+ },
+ {
+  "id": "mag:paulus-vi/allatus-est-1969",
+  "idStatus": "minted",
+  "incipit": "Allatus est",
+  "acta": {
+   "series": "AAS",
+   "volume": 61,
+   "year": 1969,
+   "page": 662
+  }
+ },
+ {
+  "id": "mag:paulus-vi/alors-que-touchent-1975",
+  "idStatus": "minted",
+  "incipit": "Alors que touchent",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 116
+  }
+ },
+ {
   "id": "mag:paulus-vi/amicae-necessitudinis-1966",
   "idStatus": "minted",
   "incipit": "Amicae necessitudinis",
@@ -10466,6 +16053,17 @@
    "volume": 58,
    "year": 1966,
    "page": 350
+  }
+ },
+ {
+  "id": "mag:paulus-vi/anconae-in-vigilia-1964",
+  "idStatus": "minted",
+  "incipit": "Anconae in vigilia",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 933
   }
  },
  {
@@ -10524,6 +16122,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/annuus-temporis-1968",
+  "idStatus": "minted",
+  "incipit": "Annuus temporis",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 525
+  }
+ },
+ {
   "id": "mag:paulus-vi/antiqua-illa-1974",
   "idStatus": "minted",
   "incipit": "Antiqua illa",
@@ -10543,6 +16152,28 @@
    "volume": 68,
    "year": 1976,
    "page": 493
+  }
+ },
+ {
+  "id": "mag:paulus-vi/antonio-de-castro-xavier-monteiro-archiepiscopo-episcopo-dioec-1976",
+  "idStatus": "minted",
+  "incipit": "Antonio de Castro Xavier Monteiro, Archiepiscopo-Episcopo dioec",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 445
+  }
+ },
+ {
+  "id": "mag:paulus-vi/ao-comemordr-1971",
+  "idStatus": "minted",
+  "incipit": "Ao comemordr",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 538
   }
  },
  {
@@ -10643,6 +16274,28 @@
   }
  },
  {
+  "id": "mag:paulus-vi/apprendiamo-1973",
+  "idStatus": "minted",
+  "incipit": "Apprendiamo",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 302
+  }
+ },
+ {
+  "id": "mag:paulus-vi/aprestase-1973",
+  "idStatus": "minted",
+  "incipit": "Aprestase",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 65
+  }
+ },
+ {
   "id": "mag:paulus-vi/aptam-ecclesiarum-1975",
   "idStatus": "minted",
   "incipit": "Aptam Ecclesiarum",
@@ -10662,6 +16315,17 @@
    "volume": 70,
    "year": 1978,
    "page": 230
+  }
+ },
+ {
+  "id": "mag:paulus-vi/aquini-in-amoena-1974",
+  "idStatus": "minted",
+  "incipit": "Aquini, in amoena",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 329
   }
  },
  {
@@ -10698,6 +16362,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/argentorati-cathedrale-1975",
+  "idStatus": "minted",
+  "incipit": "Argentorati cathedrale",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 529
+  }
+ },
+ {
   "id": "mag:paulus-vi/armoricae-regionis-1964",
   "idStatus": "minted",
   "incipit": "Armoricae regionis",
@@ -10706,6 +16381,17 @@
    "volume": 57,
    "year": 1965,
    "page": 571
+  }
+ },
+ {
+  "id": "mag:paulus-vi/as-the-tenth-1976",
+  "idStatus": "minted",
+  "incipit": "As the tenth",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 600
   }
  },
  {
@@ -10720,6 +16406,28 @@
   }
  },
  {
+  "id": "mag:paulus-vi/augusta-vindelicorum-1973",
+  "idStatus": "minted",
+  "incipit": "Augusta Vindelicorum",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 363
+  }
+ },
+ {
+  "id": "mag:paulus-vi/aurora-praenuntia-1965",
+  "idStatus": "minted",
+  "incipit": "Aurora, praenuntia",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 500
+  }
+ },
+ {
   "id": "mag:paulus-vi/australiam-terram-1976",
   "idStatus": "minted",
   "incipit": "Australiam terram",
@@ -10728,6 +16436,17 @@
    "volume": 69,
    "year": 1977,
    "page": 29
+  }
+ },
+ {
+  "id": "mag:paulus-vi/avec-une-vive-1976",
+  "idStatus": "minted",
+  "incipit": "Avec une vive",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 456
   }
  },
  {
@@ -10808,6 +16527,39 @@
   }
  },
  {
+  "id": "mag:paulus-vi/bombayae-in-urbe-1964",
+  "idStatus": "minted",
+  "incipit": "Bombayae in urbe",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 975
+  }
+ },
+ {
+  "id": "mag:paulus-vi/bononia-urbs-1971",
+  "idStatus": "minted",
+  "incipit": "Bononia, urbs",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 869
+  }
+ },
+ {
+  "id": "mag:paulus-vi/caeli-enarrami-1973",
+  "idStatus": "minted",
+  "incipit": "Caeli enarrami",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 149
+  }
+ },
+ {
   "id": "mag:paulus-vi/caelitum-regina-1970",
   "idStatus": "minted",
   "incipit": "Caelitum Regina",
@@ -10816,6 +16568,17 @@
    "volume": 63,
    "year": 1971,
    "page": 268
+  }
+ },
+ {
+  "id": "mag:paulus-vi/caritatis-insigne-1964",
+  "idStatus": "minted",
+  "incipit": "Caritatis insigne",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 744
   }
  },
  {
@@ -10918,6 +16681,28 @@
   }
  },
  {
+  "id": "mag:paulus-vi/christi-splendor-1975",
+  "idStatus": "minted",
+  "incipit": "Christi splendor",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 65
+  }
+ },
+ {
+  "id": "mag:paulus-vi/cinquantanni-or-sono-1967",
+  "idStatus": "minted",
+  "incipit": "Cinquantanni or sono",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 489
+  }
+ },
+ {
   "id": "mag:paulus-vi/cliscentibus-fere-1973",
   "idStatus": "minted",
   "incipit": "Cliscentibus fere",
@@ -10929,6 +16714,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/col-tratto-1969",
+  "idStatus": "minted",
+  "incipit": "Col tratto",
+  "acta": {
+   "series": "AAS",
+   "volume": 61,
+   "year": 1969,
+   "page": 236
+  }
+ },
+ {
   "id": "mag:paulus-vi/coloniae-agrippinae-1965",
   "idStatus": "minted",
   "incipit": "Coloniae Agrippinae",
@@ -10937,6 +16733,50 @@
    "volume": 58,
    "year": 1966,
    "page": 626
+  }
+ },
+ {
+  "id": "mag:paulus-vi/comment-cesserions-nous-1965",
+  "idStatus": "minted",
+  "incipit": "Comment cesserions-Nous",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 50
+  }
+ },
+ {
+  "id": "mag:paulus-vi/communionem-obsequii-1969",
+  "idStatus": "minted",
+  "incipit": "Communionem, obsequii",
+  "acta": {
+   "series": "AAS",
+   "volume": 61,
+   "year": 1969,
+   "page": 235
+  }
+ },
+ {
+  "id": "mag:paulus-vi/con-gioia-1969",
+  "idStatus": "minted",
+  "incipit": "Con gioia",
+  "acta": {
+   "series": "AAS",
+   "volume": 61,
+   "year": 1969,
+   "page": 450
+  }
+ },
+ {
+  "id": "mag:paulus-vi/con-la-premura-1971",
+  "idStatus": "minted",
+  "incipit": "Con la premura",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 269
   }
  },
  {
@@ -10970,6 +16810,17 @@
    "volume": 69,
    "year": 1977,
    "page": 503
+  }
+ },
+ {
+  "id": "mag:paulus-vi/cor-dioecesis-1969",
+  "idStatus": "minted",
+  "incipit": "Cor dioecesis",
+  "acta": {
+   "series": "AAS",
+   "volume": 61,
+   "year": 1969,
+   "page": 451
   }
  },
  {
@@ -11025,6 +16876,39 @@
    "volume": 68,
    "year": 1976,
    "page": 309
+  }
+ },
+ {
+  "id": "mag:paulus-vi/cum-illa-1974",
+  "idStatus": "minted",
+  "incipit": "Cum illa",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 63
+  }
+ },
+ {
+  "id": "mag:paulus-vi/cum-in-eo-1976",
+  "idStatus": "minted",
+  "incipit": "Cum in eo",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 315
+  }
+ },
+ {
+  "id": "mag:paulus-vi/cum-in-eo-est-1970",
+  "idStatus": "minted",
+  "incipit": "Cum in eo est",
+  "acta": {
+   "series": "AAS",
+   "volume": 62,
+   "year": 1970,
+   "page": 420
   }
  },
  {
@@ -11259,6 +17143,72 @@
   }
  },
  {
+  "id": "mag:paulus-vi/decem-cum-condas-1966",
+  "idStatus": "minted",
+  "incipit": "Decem cum condas",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 876
+  }
+ },
+ {
+  "id": "mag:paulus-vi/decem-sacerdotii-1967",
+  "idStatus": "minted",
+  "incipit": "Decem sacerdotii",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 771
+  }
+ },
+ {
+  "id": "mag:paulus-vi/depuis-notre-1964",
+  "idStatus": "minted",
+  "incipit": "Depuis Notre",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 163
+  }
+ },
+ {
+  "id": "mag:paulus-vi/dies-qui-1964",
+  "idStatus": "minted",
+  "incipit": "Dies qui",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 563
+  }
+ },
+ {
+  "id": "mag:paulus-vi/diligentiae-plenas-1971",
+  "idStatus": "minted",
+  "incipit": "Diligentiae plenas",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 685
+  }
+ },
+ {
+  "id": "mag:paulus-vi/divini-verla-salvatoris-1975",
+  "idStatus": "minted",
+  "incipit": "Divini verla Salvatoris",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 97
+  }
+ },
+ {
   "id": "mag:paulus-vi/divino-christi-mandato-1974",
   "idStatus": "minted",
   "incipit": "Divino Christi mandato",
@@ -11278,6 +17228,17 @@
    "volume": 56,
    "year": 1964,
    "page": 913
+  }
+ },
+ {
+  "id": "mag:paulus-vi/e-con-sentimenti-1975",
+  "idStatus": "minted",
+  "incipit": "È con sentimenti",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 354
   }
  },
  {
@@ -11314,6 +17275,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/en-cette-annee-1973",
+  "idStatus": "minted",
+  "incipit": "En cette année",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 12
+  }
+ },
+ {
   "id": "mag:paulus-vi/episcopalis-synodus-1964",
   "idStatus": "minted",
   "incipit": "Episcopalis synodus",
@@ -11336,6 +17308,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/est-cur-laetemur-1966",
+  "idStatus": "minted",
+  "incipit": "Est cur laetemur",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 1143
+  }
+ },
+ {
   "id": "mag:paulus-vi/evangelicum-illud-1964",
   "idStatus": "minted",
   "incipit": "Evangelicum illud",
@@ -11344,6 +17327,17 @@
    "volume": 58,
    "year": 1966,
    "page": 42
+  }
+ },
+ {
+  "id": "mag:paulus-vi/eventus-religiosus-1976",
+  "idStatus": "minted",
+  "incipit": "Eventus religiosus",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 454
   }
  },
  {
@@ -11391,6 +17385,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/facere-et-tacere-1973",
+  "idStatus": "minted",
+  "incipit": "Facere et tacere",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 240
+  }
+ },
+ {
   "id": "mag:paulus-vi/felix-sane-1963",
   "idStatus": "minted",
   "incipit": "Felix sane",
@@ -11399,6 +17404,72 @@
    "volume": 56,
    "year": 1964,
    "page": 523
+  }
+ },
+ {
+  "id": "mag:paulus-vi/festa-anniversaria-1964",
+  "idStatus": "minted",
+  "incipit": "Festa anniversaria",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 683
+  }
+ },
+ {
+  "id": "mag:paulus-vi/flos-aguilonis-1973",
+  "idStatus": "minted",
+  "incipit": "Flos aguilonis",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 530
+  }
+ },
+ {
+  "id": "mag:paulus-vi/francisco-los-1977",
+  "idStatus": "minted",
+  "incipit": "Francisco los",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 505
+  }
+ },
+ {
+  "id": "mag:paulus-vi/freude-und-dank-1971",
+  "idStatus": "minted",
+  "incipit": "Freude und Dank",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 872
+  }
+ },
+ {
+  "id": "mag:paulus-vi/galviae-in-hibernia-1965",
+  "idStatus": "minted",
+  "incipit": "Galviae in Hibernia",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 718
+  }
+ },
+ {
+  "id": "mag:paulus-vi/gara-mihi-1968",
+  "idStatus": "minted",
+  "incipit": "Gara mihi",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 386
   }
  },
  {
@@ -11413,6 +17484,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/gaudio-spiritali-1976",
+  "idStatus": "minted",
+  "incipit": "Gaudio spiritali",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 602
+  }
+ },
+ {
   "id": "mag:paulus-vi/gentis-peruvianae-1965",
   "idStatus": "minted",
   "incipit": "Gentis Peruvianae",
@@ -11424,6 +17506,39 @@
   }
  },
  {
+  "id": "mag:paulus-vi/gloriosa-dicta-1967",
+  "idStatus": "minted",
+  "incipit": "Gloriosa dicta",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 484
+  }
+ },
+ {
+  "id": "mag:paulus-vi/grata-expeetatague-1973",
+  "idStatus": "minted",
+  "incipit": "Grata expeetatague",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 310
+  }
+ },
+ {
+  "id": "mag:paulus-vi/gratissima-a-noi-1973",
+  "idStatus": "minted",
+  "incipit": "Gratissima a noi",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 647
+  }
+ },
+ {
   "id": "mag:paulus-vi/gravis-illa-sententia-1975",
   "idStatus": "minted",
   "incipit": "Gravis illa sententia",
@@ -11432,6 +17547,17 @@
    "volume": 67,
    "year": 1975,
    "page": 465
+  }
+ },
+ {
+  "id": "mag:paulus-vi/gregorii-mendel-1965",
+  "idStatus": "minted",
+  "incipit": "Gregorii Mendel",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 309
   }
  },
  {
@@ -11479,6 +17605,28 @@
   }
  },
  {
+  "id": "mag:paulus-vi/hd-ja-1971",
+  "idStatus": "minted",
+  "incipit": "Hd já",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 450
+  }
+ },
+ {
+  "id": "mag:paulus-vi/hermanno-s-r-e-1977",
+  "idStatus": "minted",
+  "incipit": "Hermanno S.R.E",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 446
+  }
+ },
+ {
   "id": "mag:paulus-vi/hildesiae-decus-1963",
   "idStatus": "minted",
   "incipit": "Hildesiae decus",
@@ -11487,6 +17635,28 @@
    "volume": 56,
    "year": 1964,
    "page": 973
+  }
+ },
+ {
+  "id": "mag:paulus-vi/hispaniarum-tellus-1975",
+  "idStatus": "minted",
+  "incipit": "Hispaniarum tellus",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 107
+  }
+ },
+ {
+  "id": "mag:paulus-vi/hodie-sollemnis-1969",
+  "idStatus": "minted",
+  "incipit": "Hodie sollemnis",
+  "acta": {
+   "series": "AAS",
+   "volume": 62,
+   "year": 1970,
+   "page": 36
   }
  },
  {
@@ -11534,6 +17704,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/in-bombayensi-1964",
+  "idStatus": "minted",
+  "incipit": "In Bombayensi",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 977
+  }
+ },
+ {
   "id": "mag:paulus-vi/in-christi-1966",
   "idStatus": "minted",
   "incipit": "In Christi",
@@ -11545,6 +17726,39 @@
   }
  },
  {
+  "id": "mag:paulus-vi/in-dominiciana-republica-1965",
+  "idStatus": "minted",
+  "incipit": "In Dominiciana Republica",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 376
+  }
+ },
+ {
+  "id": "mag:paulus-vi/in-gongo-1964",
+  "idStatus": "minted",
+  "incipit": "In Gongo",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 160
+  }
+ },
+ {
+  "id": "mag:paulus-vi/in-haec-tempora-1971",
+  "idStatus": "minted",
+  "incipit": "In haec tempora",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 535
+  }
+ },
+ {
   "id": "mag:paulus-vi/in-magno-sacramento-1975",
   "idStatus": "minted",
   "incipit": "In magno sacramento",
@@ -11553,6 +17767,17 @@
    "volume": 68,
    "year": 1976,
    "page": 244
+  }
+ },
+ {
+  "id": "mag:paulus-vi/in-urbe-huancayo-1965",
+  "idStatus": "minted",
+  "incipit": "In urbe Huancayo",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 719
   }
  },
  {
@@ -11575,6 +17800,39 @@
    "volume": 57,
    "year": 1965,
    "page": 219
+  }
+ },
+ {
+  "id": "mag:paulus-vi/incliti-caelitis-1972",
+  "idStatus": "minted",
+  "incipit": "Incliti caelitis",
+  "acta": {
+   "series": "AAS",
+   "volume": 64,
+   "year": 1972,
+   "page": 178
+  }
+ },
+ {
+  "id": "mag:paulus-vi/inditae-columbiae-1968",
+  "idStatus": "minted",
+  "incipit": "Inditae Columbiae",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 523
+  }
+ },
+ {
+  "id": "mag:paulus-vi/iniziandosi-ufficialmente-1973",
+  "idStatus": "minted",
+  "incipit": "Iniziandosi ufficialmente",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 357
   }
  },
  {
@@ -11666,6 +17924,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/iucunda-inter-1971",
+  "idStatus": "minted",
+  "incipit": "Iucunda inter",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 870
+  }
+ },
+ {
   "id": "mag:paulus-vi/iussum-christi-1975",
   "idStatus": "minted",
   "incipit": "Iussum Christi",
@@ -11674,6 +17943,138 @@
    "volume": 68,
    "year": 1976,
    "page": 164
+  }
+ },
+ {
+  "id": "mag:paulus-vi/iustam-profecto-1975",
+  "idStatus": "minted",
+  "incipit": "Iustam profecto",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 473
+  }
+ },
+ {
+  "id": "mag:paulus-vi/la-cerimonia-1965",
+  "idStatus": "minted",
+  "incipit": "La cerimonia",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 964
+  }
+ },
+ {
+  "id": "mag:paulus-vi/la-data-1968",
+  "idStatus": "minted",
+  "incipit": "La data",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 77
+  }
+ },
+ {
+  "id": "mag:paulus-vi/la-dedizione-1968",
+  "idStatus": "minted",
+  "incipit": "La dedizione",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 79
+  }
+ },
+ {
+  "id": "mag:paulus-vi/la-diletta-1965",
+  "idStatus": "minted",
+  "incipit": "La diletta",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 502
+  }
+ },
+ {
+  "id": "mag:paulus-vi/la-nobile-citta-1972",
+  "idStatus": "minted",
+  "incipit": "La nobile città",
+  "acta": {
+   "series": "AAS",
+   "volume": 64,
+   "year": 1972,
+   "page": 594
+  }
+ },
+ {
+  "id": "mag:paulus-vi/la-solenne-celebrazione-1973",
+  "idStatus": "minted",
+  "incipit": "La solenne celebrazione",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 361
+  }
+ },
+ {
+  "id": "mag:paulus-vi/la-venue-1965",
+  "idStatus": "minted",
+  "incipit": "La venue",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 379
+  }
+ },
+ {
+  "id": "mag:paulus-vi/laetam-gratulationem-1975",
+  "idStatus": "minted",
+  "incipit": "Laetam gratulationem",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 523
+  }
+ },
+ {
+  "id": "mag:paulus-vi/laetanter-accepimus-1970",
+  "idStatus": "minted",
+  "incipit": "Laetanter accepimus",
+  "acta": {
+   "series": "AAS",
+   "volume": 62,
+   "year": 1970,
+   "page": 418
+  }
+ },
+ {
+  "id": "mag:paulus-vi/laeto-animo-1965",
+  "idStatus": "minted",
+  "incipit": "Laeto animo",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 898
+  }
+ },
+ {
+  "id": "mag:paulus-vi/laetus-ad-nos-1974",
+  "idStatus": "minted",
+  "incipit": "Laetus ad Nos",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 381
   }
  },
  {
@@ -11688,6 +18089,199 @@
   }
  },
  {
+  "id": "mag:paulus-vi/laudando-probandoque-1965",
+  "idStatus": "minted",
+  "incipit": "Laudando probandoque",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 375
+  }
+ },
+ {
+  "id": "mag:paulus-vi/le-dichiarazioni-1970",
+  "idStatus": "minted",
+  "incipit": "Le dichiarazioni",
+  "acta": {
+   "series": "AAS",
+   "volume": 62,
+   "year": 1970,
+   "page": 98
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1963-07-03",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 859
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1967-07-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 856
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1967-07-16",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 854
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1967-07-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 858
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1968-11-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 786
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1968-11-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 788
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1969-01-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 61,
+   "year": 1969,
+   "page": 169
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1974-12-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 91
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1975-07-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 477
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1977-01-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 202
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1977-05-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 261
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1977-06-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 449
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1977-08-03",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 70,
+   "year": 1978,
+   "page": 12
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1977-09-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 694
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1978-04-11",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 70,
+   "year": 1978,
+   "page": 286
+  }
+ },
+ {
+  "id": "mag:paulus-vi/letter-1978-05-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 70,
+   "year": 1978,
+   "page": 456
+  }
+ },
+ {
+  "id": "mag:paulus-vi/libenti-animo-1968",
+  "idStatus": "minted",
+  "incipit": "Libenti animo",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 196
+  }
+ },
+ {
   "id": "mag:paulus-vi/litteris-die-1973",
   "idStatus": "minted",
   "incipit": "Litteris die",
@@ -11699,6 +18293,50 @@
   }
  },
  {
+  "id": "mag:paulus-vi/liverpolitanum-templum-1967",
+  "idStatus": "minted",
+  "incipit": "Liverpolitanum templum",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 615
+  }
+ },
+ {
+  "id": "mag:paulus-vi/lors-de-votre-1968",
+  "idStatus": "minted",
+  "incipit": "Lors de votre",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 198
+  }
+ },
+ {
+  "id": "mag:paulus-vi/lucida-flamma-1968",
+  "idStatus": "minted",
+  "incipit": "Lucida flamma",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 710
+  }
+ },
+ {
+  "id": "mag:paulus-vi/lugduni-in-urbe-1974",
+  "idStatus": "minted",
+  "incipit": "Lugduni, in urbe",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 620
+  }
+ },
+ {
   "id": "mag:paulus-vi/lumen-sanctitatis-1963",
   "idStatus": "minted",
   "incipit": "Lumen sanctitatis",
@@ -11707,6 +18345,17 @@
    "volume": 55,
    "year": 1963,
    "page": 1008
+  }
+ },
+ {
+  "id": "mag:paulus-vi/lusitania-inclita-1964",
+  "idStatus": "minted",
+  "incipit": "Lusitania, inclita",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 562
   }
  },
  {
@@ -11732,6 +18381,39 @@
   }
  },
  {
+  "id": "mag:paulus-vi/melbumi-in-urie-1973",
+  "idStatus": "minted",
+  "incipit": "Melbumi, in urie",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 68
+  }
+ },
+ {
+  "id": "mag:paulus-vi/mentre-e-reso-1968",
+  "idStatus": "minted",
+  "incipit": "Mentre è reso",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 80
+  }
+ },
+ {
+  "id": "mag:paulus-vi/mille-transactos-1968",
+  "idStatus": "minted",
+  "incipit": "Mille transactos",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 194
+  }
+ },
+ {
   "id": "mag:paulus-vi/ministerium-verbi-1975",
   "idStatus": "minted",
   "incipit": "Ministerium verbi",
@@ -11751,6 +18433,28 @@
    "volume": 66,
    "year": 1974,
    "page": 378
+  }
+ },
+ {
+  "id": "mag:paulus-vi/mirabilem-deum-1975",
+  "idStatus": "minted",
+  "incipit": "Mirabilem Deum",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 691
+  }
+ },
+ {
+  "id": "mag:paulus-vi/mirabilis-deus-1963",
+  "idStatus": "minted",
+  "incipit": "Mirabilis Deus",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 736
   }
  },
  {
@@ -11809,6 +18513,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/na-perspectiva-1973",
+  "idStatus": "minted",
+  "incipit": "Na perspectiva",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 216
+  }
+ },
+ {
   "id": "mag:paulus-vi/ne-institutae-1977",
   "idStatus": "minted",
   "incipit": "Ne institutae",
@@ -11817,6 +18532,17 @@
    "volume": 69,
    "year": 1977,
    "page": 500
+  }
+ },
+ {
+  "id": "mag:paulus-vi/negli-anni-1968",
+  "idStatus": "minted",
+  "incipit": "Negli anni",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 82
   }
  },
  {
@@ -11842,6 +18568,28 @@
   }
  },
  {
+  "id": "mag:paulus-vi/neo-eboraci-1964",
+  "idStatus": "minted",
+  "incipit": "Neo-Eboraci",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 357
+  }
+ },
+ {
+  "id": "mag:paulus-vi/nihil-gratius-1967",
+  "idStatus": "minted",
+  "incipit": "Nihil gratius",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 390
+  }
+ },
+ {
   "id": "mag:paulus-vi/nimium-patens-1976",
   "idStatus": "minted",
   "incipit": "Nimium patens",
@@ -11861,6 +18609,17 @@
    "volume": 70,
    "year": 1978,
    "page": 145
+  }
+ },
+ {
+  "id": "mag:paulus-vi/nobiscum-deus-1965",
+  "idStatus": "minted",
+  "incipit": "Nobiscum Deus",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 581
   }
  },
  {
@@ -11897,6 +18656,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/nos-sentimos-felix-1975",
+  "idStatus": "minted",
+  "incipit": "Nos sentimos felix",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 437
+  }
+ },
+ {
   "id": "mag:paulus-vi/nostra-ipsorum-1977",
   "idStatus": "minted",
   "incipit": "Nostra ipsorum",
@@ -11905,6 +18675,105 @@
    "volume": 69,
    "year": 1977,
    "page": 247
+  }
+ },
+ {
+  "id": "mag:paulus-vi/nous-avons-1965",
+  "idStatus": "minted",
+  "incipit": "Nous avons",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 579
+  }
+ },
+ {
+  "id": "mag:paulus-vi/nous-avons-appris-1966",
+  "idStatus": "minted",
+  "incipit": "Nous avons appris",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 479
+  }
+ },
+ {
+  "id": "mag:paulus-vi/nous-avons-pris-1975",
+  "idStatus": "minted",
+  "incipit": "Nous avons pris",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 469
+  }
+ },
+ {
+  "id": "mag:paulus-vi/nous-sommes-heureux-1976",
+  "idStatus": "minted",
+  "incipit": "Nous sommes heureux",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 403
+  }
+ },
+ {
+  "id": "mag:paulus-vi/nous-tenons-1975",
+  "idStatus": "minted",
+  "incipit": "Nous tenons",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 693
+  }
+ },
+ {
+  "id": "mag:paulus-vi/nous-vous-avons-1975",
+  "idStatus": "minted",
+  "incipit": "Nous vous avons",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 695
+  }
+ },
+ {
+  "id": "mag:paulus-vi/nous-voyons-1976",
+  "idStatus": "minted",
+  "incipit": "Nous voyons",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 174
+  }
+ },
+ {
+  "id": "mag:paulus-vi/novimus-tibi-1966",
+  "idStatus": "minted",
+  "incipit": "Novimus tibi",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 1142
+  }
+ },
+ {
+  "id": "mag:paulus-vi/nuntiatum-est-nobis-1975",
+  "idStatus": "minted",
+  "incipit": "Nuntiatum est Nobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 326
   }
  },
  {
@@ -11919,6 +18788,28 @@
   }
  },
  {
+  "id": "mag:paulus-vi/nuntius-sane-1972",
+  "idStatus": "minted",
+  "incipit": "Nuntius sane",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 10
+  }
+ },
+ {
+  "id": "mag:paulus-vi/obsequii-plenas-1967",
+  "idStatus": "minted",
+  "incipit": "Obsequii plenas",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 611
+  }
+ },
+ {
   "id": "mag:paulus-vi/officio-disseminandae-1975",
   "idStatus": "minted",
   "incipit": "Officio disseminandae",
@@ -11930,6 +18821,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/omnes-homines-1975",
+  "idStatus": "minted",
+  "incipit": "Omnes homines",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 689
+  }
+ },
+ {
   "id": "mag:paulus-vi/omnia-et-in-omnibus-1976",
   "idStatus": "minted",
   "incipit": "Omnia et in omnibus",
@@ -11938,6 +18840,72 @@
    "volume": 69,
    "year": 1977,
    "page": 252
+  }
+ },
+ {
+  "id": "mag:paulus-vi/on-the-solemnity-1974",
+  "idStatus": "minted",
+  "incipit": "On the solemnity",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 331
+  }
+ },
+ {
+  "id": "mag:paulus-vi/optabamus-quidem-1975",
+  "idStatus": "minted",
+  "incipit": "Optabamus quidem",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 567
+  }
+ },
+ {
+  "id": "mag:paulus-vi/optimam-partem-1971",
+  "idStatus": "minted",
+  "incipit": "Optimam partem",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 447
+  }
+ },
+ {
+  "id": "mag:paulus-vi/optimum-quidem-1968",
+  "idStatus": "minted",
+  "incipit": "Optimum quidem",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 450
+  }
+ },
+ {
+  "id": "mag:paulus-vi/ordo-fratrum-1968",
+  "idStatus": "minted",
+  "incipit": "Ordo Fratrum",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 563
+  }
+ },
+ {
+  "id": "mag:paulus-vi/ouencae-in-urbe-1967",
+  "idStatus": "minted",
+  "incipit": "Ouencae, in urbe",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 613
   }
  },
  {
@@ -11969,6 +18937,17 @@
    "volume": 66,
    "year": 1974,
    "page": 322
+  }
+ },
+ {
+  "id": "mag:paulus-vi/pastoralem-episcoporum-1965",
+  "idStatus": "minted",
+  "incipit": "Pastoralem Episcoporum",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 857
   }
  },
  {
@@ -12038,6 +19017,50 @@
   }
  },
  {
+  "id": "mag:paulus-vi/periucundo-animo-1965",
+  "idStatus": "minted",
+  "incipit": "Periucundo animo",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 47
+  }
+ },
+ {
+  "id": "mag:paulus-vi/perlatum-est-1964",
+  "idStatus": "minted",
+  "incipit": "Perlatum est",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 685
+  }
+ },
+ {
+  "id": "mag:paulus-vi/perlatum-nobis-1963",
+  "idStatus": "minted",
+  "incipit": "Perlatum Nobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 180
+  }
+ },
+ {
+  "id": "mag:paulus-vi/perquam-acceptae-1968",
+  "idStatus": "minted",
+  "incipit": "Perquam acceptae",
+  "acta": {
+   "series": "AAS",
+   "volume": 61,
+   "year": 1969,
+   "page": 26
+  }
+ },
+ {
   "id": "mag:paulus-vi/pientissimae-matris-1963",
   "idStatus": "minted",
   "incipit": "Pientissimae Matris",
@@ -12068,6 +19091,17 @@
    "volume": 70,
    "year": 1978,
    "page": 240
+  }
+ },
+ {
+  "id": "mag:paulus-vi/plurimas-tibi-gratias-1973",
+  "idStatus": "minted",
+  "incipit": "Plurimas tibi gratias",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 151
   }
  },
  {
@@ -12104,6 +19138,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/postquam-gravissima-1966",
+  "idStatus": "minted",
+  "incipit": "Postquam gravissima",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 797
+  }
+ },
+ {
   "id": "mag:paulus-vi/praecipuum-animarum-1977",
   "idStatus": "minted",
   "incipit": "Praecipuum animarum",
@@ -12123,6 +19168,17 @@
    "volume": 66,
    "year": 1974,
    "page": 326
+  }
+ },
+ {
+  "id": "mag:paulus-vi/praeclara-ordinis-1976",
+  "idStatus": "minted",
+  "incipit": "Praeclara Ordinis",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 129
   }
  },
  {
@@ -12302,6 +19358,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/qua-praeses-1968",
+  "idStatus": "minted",
+  "incipit": "Qua Praeses",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 661
+  }
+ },
+ {
   "id": "mag:paulus-vi/qua-sollicita-1970",
   "idStatus": "minted",
   "incipit": "Qua sollicita",
@@ -12310,6 +19377,17 @@
    "volume": 63,
    "year": 1971,
    "page": 360
+  }
+ },
+ {
+  "id": "mag:paulus-vi/quae-ad-nos-1973",
+  "idStatus": "minted",
+  "incipit": "Quae ad Nos",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 431
   }
  },
  {
@@ -12533,6 +19611,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/quamquam-religiosus-1966",
+  "idStatus": "minted",
+  "incipit": "Quamquam religiosus",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 290
+  }
+ },
+ {
   "id": "mag:paulus-vi/quamquam-sunt-1973",
   "idStatus": "minted",
   "incipit": "Quamquam sunt",
@@ -12552,6 +19641,28 @@
    "volume": 66,
    "year": 1974,
    "page": 369
+  }
+ },
+ {
+  "id": "mag:paulus-vi/quamvis-prorsus-1963",
+  "idStatus": "minted",
+  "incipit": "Quamvis prorsus",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 738
+  }
+ },
+ {
+  "id": "mag:paulus-vi/quamvis-religiosum-1973",
+  "idStatus": "minted",
+  "incipit": "Quamvis religiosum",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 241
   }
  },
  {
@@ -12742,6 +19853,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/quantum-nos-1975",
+  "idStatus": "minted",
+  "incipit": "Quantum Nos",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 23
+  }
+ },
+ {
   "id": "mag:paulus-vi/quantum-pacis-1975",
   "idStatus": "minted",
   "incipit": "Quantum pacis",
@@ -12775,6 +19897,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/quartum-hisce-1964",
+  "idStatus": "minted",
+  "incipit": "Quartum hisce",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 158
+  }
+ },
+ {
   "id": "mag:paulus-vi/quas-venerabilis-1976",
   "idStatus": "minted",
   "incipit": "Quas Venerabilis",
@@ -12783,6 +19916,28 @@
    "volume": 68,
    "year": 1976,
    "page": 451
+  }
+ },
+ {
+  "id": "mag:paulus-vi/quem-in-sacro-1968",
+  "idStatus": "minted",
+  "incipit": "Quem in sacro",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 522
+  }
+ },
+ {
+  "id": "mag:paulus-vi/quemadmodum-accepimus-1974",
+  "idStatus": "minted",
+  "incipit": "Quemadmodum accepimus",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 485
   }
  },
  {
@@ -13028,6 +20183,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/qui-sanctorum-1975",
+  "idStatus": "minted",
+  "incipit": "Qui sanctorum",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 443
+  }
+ },
+ {
   "id": "mag:paulus-vi/qui-summi-dei-1974",
   "idStatus": "minted",
   "incipit": "Qui summi Dei",
@@ -13083,6 +20249,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/quidquid-hiberniae-1975",
+  "idStatus": "minted",
+  "incipit": "Quidquid Hiberniae",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 566
+  }
+ },
+ {
   "id": "mag:paulus-vi/quin-in-eorum-1974",
   "idStatus": "minted",
   "incipit": "Quin in eorum",
@@ -13091,6 +20268,28 @@
    "volume": 66,
    "year": 1974,
    "page": 325
+  }
+ },
+ {
+  "id": "mag:paulus-vi/quinquagesimum-1963",
+  "idStatus": "minted",
+  "incipit": "Quinquagesimum",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 668
+  }
+ },
+ {
+  "id": "mag:paulus-vi/quinto-revoluto-1968",
+  "idStatus": "minted",
+  "incipit": "Quinto revoluto",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 87
   }
  },
  {
@@ -13171,6 +20370,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/quod-apostolici-1963",
+  "idStatus": "minted",
+  "incipit": "Quod Apostolici",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 740
+  }
+ },
+ {
   "id": "mag:paulus-vi/quod-oecumenicum-1976",
   "idStatus": "minted",
   "incipit": "Quod Oecumenicum",
@@ -13190,6 +20400,17 @@
    "volume": 66,
    "year": 1974,
    "page": 190
+  }
+ },
+ {
+  "id": "mag:paulus-vi/quod-societas-1965",
+  "idStatus": "minted",
+  "incipit": "Quod Societas",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 227
   }
  },
  {
@@ -13303,6 +20524,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/quoniam-proxime-1973",
+  "idStatus": "minted",
+  "incipit": "Quoniam proxime",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 353
+  }
+ },
+ {
   "id": "mag:paulus-vi/quoniam-romano-1975",
   "idStatus": "minted",
   "incipit": "Quoniam Romano",
@@ -13358,6 +20590,28 @@
   }
  },
  {
+  "id": "mag:paulus-vi/radians-lumen-1974",
+  "idStatus": "minted",
+  "incipit": "Radians lumen",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 482
+  }
+ },
+ {
+  "id": "mag:paulus-vi/radulfo-francisco-s-r-e-1977",
+  "idStatus": "minted",
+  "incipit": "Radulfo Francisco S.R.E",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 447
+  }
+ },
+ {
   "id": "mag:paulus-vi/rebus-in-secundis-1964",
   "idStatus": "minted",
   "incipit": "Rebus in secundis",
@@ -13366,6 +20620,28 @@
    "volume": 57,
    "year": 1965,
    "page": 370
+  }
+ },
+ {
+  "id": "mag:paulus-vi/recens-percepimus-1963",
+  "idStatus": "minted",
+  "incipit": "Recens percepimus",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 739
+  }
+ },
+ {
+  "id": "mag:paulus-vi/redditae-sunt-1973",
+  "idStatus": "minted",
+  "incipit": "Redditae sunt",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 255
   }
  },
  {
@@ -13410,6 +20686,17 @@
    "volume": 70,
    "year": 1978,
    "page": 277
+  }
+ },
+ {
+  "id": "mag:paulus-vi/res-iucunda-1975",
+  "idStatus": "minted",
+  "incipit": "Res iucunda",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 115
   }
  },
  {
@@ -13490,6 +20777,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/sacrae-eelebritates-1972",
+  "idStatus": "minted",
+  "incipit": "Sacrae eelebritates",
+  "acta": {
+   "series": "AAS",
+   "volume": 64,
+   "year": 1972,
+   "page": 668
+  }
+ },
+ {
   "id": "mag:paulus-vi/sacrarum-litterarum-1972",
   "idStatus": "minted",
   "incipit": "Sacrarum Litterarum",
@@ -13509,6 +20807,50 @@
    "volume": 69,
    "year": 1977,
    "page": 137
+  }
+ },
+ {
+  "id": "mag:paulus-vi/sacrosancta-ecclesia-1964",
+  "idStatus": "minted",
+  "incipit": "Sacrosancta ecclesia",
+  "acta": {
+   "series": "AAS",
+   "volume": 56,
+   "year": 1964,
+   "page": 426
+  }
+ },
+ {
+  "id": "mag:paulus-vi/sacrosancta-portiunculae-1966",
+  "idStatus": "minted",
+  "incipit": "Sacrosancta Portiunculae",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 631
+  }
+ },
+ {
+  "id": "mag:paulus-vi/salesianae-societati-1975",
+  "idStatus": "minted",
+  "incipit": "Salesianae Societati",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 525
+  }
+ },
+ {
+  "id": "mag:paulus-vi/saltum-urbs-1974",
+  "idStatus": "minted",
+  "incipit": "Saltum, urbs",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 534
   }
  },
  {
@@ -13556,6 +20898,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/scientia-et-virtute-1974",
+  "idStatus": "minted",
+  "incipit": "Scientia et virtute",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 435
+  }
+ },
+ {
   "id": "mag:paulus-vi/scribae-illi-1973",
   "idStatus": "minted",
   "incipit": "Scribae illi",
@@ -13589,6 +20942,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/septmgentos-revolutos-1967",
+  "idStatus": "minted",
+  "incipit": "Septmgentos revolutos",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 1122
+  }
+ },
+ {
   "id": "mag:paulus-vi/sex-amplius-1964",
   "idStatus": "minted",
   "incipit": "Sex amplius",
@@ -13597,6 +20961,28 @@
    "volume": 57,
    "year": 1965,
    "page": 371
+  }
+ },
+ {
+  "id": "mag:paulus-vi/sexagesimum-1963",
+  "idStatus": "minted",
+  "incipit": "Sexagesimum",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 669
+  }
+ },
+ {
+  "id": "mag:paulus-vi/sextum-saeculum-1974",
+  "idStatus": "minted",
+  "incipit": "Sextum saeculum",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 433
   }
  },
  {
@@ -13619,6 +21005,39 @@
    "volume": 68,
    "year": 1976,
    "page": 596
+  }
+ },
+ {
+  "id": "mag:paulus-vi/siamo-lieti-1971",
+  "idStatus": "minted",
+  "incipit": "Siamo lieti",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 270
+  }
+ },
+ {
+  "id": "mag:paulus-vi/siamo-profondamente-1968",
+  "idStatus": "minted",
+  "incipit": "Siamo profondamente",
+  "acta": {
+   "series": "AAS",
+   "volume": 60,
+   "year": 1968,
+   "page": 76
+  }
+ },
+ {
+  "id": "mag:paulus-vi/signia-urbs-1972",
+  "idStatus": "minted",
+  "incipit": "Signia, urbs",
+  "acta": {
+   "series": "AAS",
+   "volume": 64,
+   "year": 1972,
+   "page": 593
   }
  },
  {
@@ -13699,6 +21118,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/suave-nobis-1975",
+  "idStatus": "minted",
+  "incipit": "Suave Nobis",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 360
+  }
+ },
+ {
   "id": "mag:paulus-vi/sublimis-veluti-1964",
   "idStatus": "minted",
   "incipit": "Sublimis veluti",
@@ -13776,6 +21206,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/susceptum-iamdiu-1972",
+  "idStatus": "minted",
+  "incipit": "Susceptum iamdiu",
+  "acta": {
+   "series": "AAS",
+   "volume": 64,
+   "year": 1972,
+   "page": 482
+  }
+ },
+ {
   "id": "mag:paulus-vi/tametsi-christi-1977",
   "idStatus": "minted",
   "incipit": "Tametsi Christi",
@@ -13809,6 +21250,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/tanta-in-episcopali-1969",
+  "idStatus": "minted",
+  "incipit": "Tanta in episcopali",
+  "acta": {
+   "series": "AAS",
+   "volume": 61,
+   "year": 1969,
+   "page": 448
+  }
+ },
+ {
   "id": "mag:paulus-vi/templum-paroeciale-1975",
   "idStatus": "minted",
   "incipit": "Templum paroeciale",
@@ -13828,6 +21280,94 @@
    "volume": 56,
    "year": 1964,
    "page": 915
+  }
+ },
+ {
+  "id": "mag:paulus-vi/the-inauguration-1965",
+  "idStatus": "minted",
+  "incipit": "The inauguration",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 630
+  }
+ },
+ {
+  "id": "mag:paulus-vi/the-pontifical-mission-1974",
+  "idStatus": "minted",
+  "incipit": "The Pontifical Mission",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 441
+  }
+ },
+ {
+  "id": "mag:paulus-vi/tibi-mox-1963",
+  "idStatus": "minted",
+  "incipit": "Tibi mox",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 670
+  }
+ },
+ {
+  "id": "mag:paulus-vi/tibi-octogesimum-1965",
+  "idStatus": "minted",
+  "incipit": "Tibi octogesimum",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 966
+  }
+ },
+ {
+  "id": "mag:paulus-vi/tjn-sentimento-1976",
+  "idStatus": "minted",
+  "incipit": "TJn sentimento",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 552
+  }
+ },
+ {
+  "id": "mag:paulus-vi/to-our-venerable-1976",
+  "idStatus": "minted",
+  "incipit": "To Our Venerable",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 406
+  }
+ },
+ {
+  "id": "mag:paulus-vi/tot-inter-curas-1972",
+  "idStatus": "minted",
+  "incipit": "Tot inter curas",
+  "acta": {
+   "series": "AAS",
+   "volume": 64,
+   "year": 1972,
+   "page": 709
+  }
+ },
+ {
+  "id": "mag:paulus-vi/tot-inter-rerum-1975",
+  "idStatus": "minted",
+  "incipit": "Tot inter rerum",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 475
   }
  },
  {
@@ -13864,6 +21404,17 @@
   }
  },
  {
+  "id": "mag:paulus-vi/uarcidiocesi-di-bologna-1976",
+  "idStatus": "minted",
+  "incipit": "Uarcidiocesi di Bologna",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 401
+  }
+ },
+ {
   "id": "mag:paulus-vi/urbi-in-aeternum-1965",
   "idStatus": "minted",
   "incipit": "Urbi in aeternum",
@@ -13872,6 +21423,17 @@
    "volume": 58,
    "year": 1966,
    "page": 199
+  }
+ },
+ {
+  "id": "mag:paulus-vi/urbs-excellentissima-1974",
+  "idStatus": "minted",
+  "incipit": "Urbs excellentissima",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 225
   }
  },
  {
@@ -14051,6 +21613,50 @@
   }
  },
  {
+  "id": "mag:paulus-vi/verona-fidelis-1972",
+  "idStatus": "minted",
+  "incipit": "Verona fidelis",
+  "acta": {
+   "series": "AAS",
+   "volume": 64,
+   "year": 1972,
+   "page": 339
+  }
+ },
+ {
+  "id": "mag:paulus-vi/vestigiis-insistens-1965",
+  "idStatus": "minted",
+  "incipit": "Vestigiis insistens",
+  "acta": {
+   "series": "AAS",
+   "volume": 57,
+   "year": 1965,
+   "page": 963
+  }
+ },
+ {
+  "id": "mag:paulus-vi/vexillum-regis-1967",
+  "idStatus": "minted",
+  "incipit": "Vexillum Regis",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 392
+  }
+ },
+ {
+  "id": "mag:paulus-vi/vigente-adhuc-1974",
+  "idStatus": "minted",
+  "incipit": "Vigente adhuc",
+  "acta": {
+   "series": "AAS",
+   "volume": 66,
+   "year": 1974,
+   "page": 537
+  }
+ },
+ {
   "id": "mag:paulus-vi/viget-salubriter-1963",
   "idStatus": "minted",
   "incipit": "Viget salubriter",
@@ -14059,6 +21665,39 @@
    "volume": 56,
    "year": 1964,
    "page": 524
+  }
+ },
+ {
+  "id": "mag:paulus-vi/vitae-sanctimonia-1976",
+  "idStatus": "minted",
+  "incipit": "Vitae sanctimonia",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 814
+  }
+ },
+ {
+  "id": "mag:paulus-vi/vocem-exsultationis-1975",
+  "idStatus": "minted",
+  "incipit": "Vocem exsultationis",
+  "acta": {
+   "series": "AAS",
+   "volume": 67,
+   "year": 1975,
+   "page": 353
+  }
+ },
+ {
+  "id": "mag:paulus-vi/volaterrana-ecclesia-1976",
+  "idStatus": "minted",
+  "incipit": "Volaterrana Ecclesia",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 601
   }
  },
  {
@@ -14092,6 +21731,72 @@
    "volume": 65,
    "year": 1973,
    "page": 424
+  }
+ },
+ {
+  "id": "mag:paulus-vi/vous-savez-1966",
+  "idStatus": "minted",
+  "incipit": "Vous savez",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 135
+  }
+ },
+ {
+  "id": "mag:paulus-vi/vox-laetitiae-1966",
+  "idStatus": "minted",
+  "incipit": "Vox laetitiae",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 356
+  }
+ },
+ {
+  "id": "mag:paulus-vi/we-are-pleased-1972",
+  "idStatus": "minted",
+  "incipit": "We are pleased",
+  "acta": {
+   "series": "AAS",
+   "volume": 64,
+   "year": 1972,
+   "page": 177
+  }
+ },
+ {
+  "id": "mag:paulus-vi/we-write-1975",
+  "idStatus": "minted",
+  "incipit": "We write",
+  "acta": {
+   "series": "AAS",
+   "volume": 68,
+   "year": 1976,
+   "page": 599
+  }
+ },
+ {
+  "id": "mag:paulus-vi/wij-weten-met-1966",
+  "idStatus": "minted",
+  "incipit": "Wij weten met",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 29
+  }
+ },
+ {
+  "id": "mag:paulus-vi/zagrabiae-croatiae-capiti-1971",
+  "idStatus": "minted",
+  "incipit": "Zagrabiae, Croatiae capiti",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 683
   }
  },
  {
@@ -14893,6 +22598,17 @@
    "volume": 4,
    "year": 1912,
    "page": 663
+  }
+ },
+ {
+  "id": "mag:pius-x/cum-incolarum-1912",
+  "idStatus": "minted",
+  "incipit": "Cum incolarum",
+  "acta": {
+   "series": "AAS",
+   "volume": 4,
+   "year": 1912,
+   "page": 436
   }
  },
  {
@@ -16125,6 +23841,17 @@
    "volume": 3,
    "year": 1911,
    "page": 18
+  }
+ },
+ {
+  "id": "mag:pius-x/quamdiu-per-agri-1912",
+  "idStatus": "minted",
+  "incipit": "Quamdiu per agri",
+  "acta": {
+   "series": "AAS",
+   "volume": 4,
+   "year": 1912,
+   "page": 437
   }
  },
  {
@@ -17445,6 +25172,17 @@
    "volume": 16,
    "year": 1924,
    "page": 460
+  }
+ },
+ {
+  "id": "mag:pius-xi/antoniana-solemnia-1931",
+  "idStatus": "minted",
+  "incipit": "Antoniana solemnia",
+  "acta": {
+   "series": "AAS",
+   "volume": 23,
+   "year": 1931,
+   "page": 71
   }
  },
  {
@@ -22144,6 +29882,17 @@
   }
  },
  {
+  "id": "mag:pius-xi/missionalium-rerum-1937",
+  "idStatus": "minted",
+  "incipit": "Missionalium rerum",
+  "acta": {
+   "series": "AAS",
+   "volume": 29,
+   "year": 1937,
+   "page": 413
+  }
+ },
+ {
   "id": "mag:pius-xi/moderator-ac-religiosi-1929",
   "idStatus": "minted",
   "incipit": "Moderator ac religiosi",
@@ -25772,6 +33521,17 @@
    "volume": 17,
    "year": 1925,
    "page": 307
+  }
+ },
+ {
+  "id": "mag:pius-xi/quod-sancti-bernardi-1923",
+  "idStatus": "minted",
+  "incipit": "Quod sancti Bernardi",
+  "acta": {
+   "series": "AAS",
+   "volume": 15,
+   "year": 1923,
+   "page": 437
   }
  },
  {
@@ -33968,6 +41728,17 @@
    "volume": 48,
    "year": 1956,
    "page": 662
+  }
+ },
+ {
+  "id": "mag:pius-xii/novimus-vos-1956",
+  "idStatus": "minted",
+  "incipit": "Novimus vos",
+  "acta": {
+   "series": "AAS",
+   "volume": 48,
+   "year": 1956,
+   "page": 260
   }
  },
  {

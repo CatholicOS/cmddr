@@ -536,6 +536,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2013-09-04",
+    "title": "Ad Praesidem Foederationis Russicae Excellentissimum Dominum Vladimirum Putin occasione Congressionis Coetus G20 apud Petroburgum in Russia habitae",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2013-09-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2013",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 105,
+      "year": 2013,
+      "page": 816
+    }
+  },
+  {
     "id": "mag:franciscus-i/apostolic-letter-2013-09-07",
     "title": "Lettera Apostolica inviata a nome del Santo Padre dal Segretario di Stato, S.E. Mons. Pietro Parolin, in occasione dell'iscrizione all'albo dei Beati di Maria Bolognesi",
     "idStatus": "provisional",
@@ -911,6 +932,48 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2013-11-16",
+    "title": "Ad peregrinantes in Sanctuarium Guadalupense in Mexico",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2013-11-16",
+    "source": {
+      "url": null,
+      "shelf": "aas/2013",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 105,
+      "year": 2013,
+      "page": 1173
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2013-11-21",
+    "title": "Ad participes Tertii Festivalium de Sociali Doctrina Ecclesiae",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2013-11-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2013",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 105,
+      "year": 2013,
+      "page": 1176
+    }
+  },
+  {
     "id": "mag:franciscus-i/evangelii-gaudium-2013",
     "title": "\"Evangelii gaudium\": Esortazione Apostolica sull'annuncio del Vangelo nel mondo attuale",
     "idStatus": "minted",
@@ -1020,6 +1083,27 @@
       "volume": 106,
       "year": 2014,
       "page": 22
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2013-12-09",
+    "title": "Occasione Motus « pro fame exstinguenda » Institutione Caritas Internationalis provecti",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2013-12-09",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 38
     }
   },
   {
@@ -1546,6 +1630,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2014-04-25",
+    "title": "Ad Polonicos occasione Canonizationis beati Ioannis Pauli II",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-04-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 392
+    }
+  },
+  {
     "id": "mag:franciscus-i/hoc-est-praeceptum-2014",
     "title": "« Hoc est praeceptum ». Servo Dei Iosepho Girotti Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -1584,6 +1689,27 @@
       "retrieved": "2026-09-12"
     },
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:franciscus-i/message-2014-04-28",
+    "title": "Ad Argentinos iuvenes occasione Diei « Pascua de la Juventud » nuncupati",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-04-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 394
+    }
   },
   {
     "id": "mag:franciscus-i/attenta-deliberatione-2014",
@@ -1872,6 +1998,69 @@
       "volume": 106,
       "year": 2014,
       "page": 815
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2014-07-13",
+    "title": "Ad Aegrotos Universitarii Polyclinici « Agostino Gemelli » Romae",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-07-13",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 646
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2014-08-02",
+    "title": "Ad I Conventum Latinoamericanum de Pastorali Cura pro Familia",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-08-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 719
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2014-08-09",
+    "title": "Ad Secretarium Generalem Unitarum Nationum Coetus (O.N.U.) de Rerum Condicione in Septentrionali Regione Iraquiae",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-08-09",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 679
     }
   },
   {
@@ -2194,6 +2383,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2014-11-20",
+    "title": "Ad participes IV Editionis Festivalium Veronae de sociali Doctrina Ecclesiae",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-11-20",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 1040
+    }
+  },
+  {
     "id": "mag:franciscus-i/apostolic-letter-2014-11-21",
     "title": "Lettera Apostolica a tutti i consacrati in occasione dell'Anno della Vita Consacrata",
     "idStatus": "provisional",
@@ -2259,6 +2469,27 @@
       "retrieved": "2026-09-12"
     },
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:franciscus-i/message-2014-11-29",
+    "title": "Ad Participes Vigiliae Precationis apud Basilicam Liberianam, anno Vitae Consecratae dicato ineunte",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-11-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 1043
+    }
   },
   {
     "id": "mag:franciscus-i/world-day-of-the-sick-2015",
@@ -2334,6 +2565,48 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2014-12-20",
+    "title": "Ad Venerabilem Fratrem Nostrum Robertum Cardinalem Sarah, Praefectum Congregationis de Cultu Divino et Disciplina Sacramentorum",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-12-20",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 107
+    }
+  },
+  {
+    "id": "mag:franciscus-i/apostolic-letter-2014-12-21",
+    "title": "Ad Christifideles Orientis Propinqui",
+    "idStatus": "provisional",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-12-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2015",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 107,
+      "year": 2015,
+      "page": 21
+    }
+  },
+  {
     "id": "mag:franciscus-i/cum-ad-provehendam-2014",
     "title": "\"Cum ad provehendam\". Il Santo Padre ha eretto la nuova diocesi di Kuzhithurai in India",
     "idStatus": "minted",
@@ -2400,6 +2673,27 @@
       "volume": 107,
       "year": 2015,
       "page": 80
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2015-01-01",
+    "title": "Ad Populum Brasiliensem, ineunte celebratione CDL annorum ab urbe Sancto Sebastiano Fluminis Ianuarii condita",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2015-01-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2015",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 107,
+      "year": 2015,
+      "page": 84
     }
   },
   {
@@ -2613,6 +2907,27 @@
     "sourceGenreLabel": "messages/consecrated_life"
   },
   {
+    "id": "mag:franciscus-i/message-2015-02-07",
+    "title": "Occasione eventus nuncupati « Exhibitio idearum »",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2015-02-07",
+    "source": {
+      "url": null,
+      "shelf": "aas/2015",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 107,
+      "year": 2015,
+      "page": 283
+    }
+  },
+  {
     "id": "mag:franciscus-i/statuti-dei-nuovi-organismi-economici-2015",
     "title": "Statuti dei nuovi Organismi Economici",
     "idStatus": "minted",
@@ -2633,6 +2948,28 @@
       "motu-proprio"
     ],
     "sourceGenreLabel": "motu_proprio"
+  },
+  {
+    "id": "mag:franciscus-i/while-we-walk-2015",
+    "title": "While we walk. Ad Episcopos Nigeriae",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2015-03-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2015",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "While we walk",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 107,
+      "year": 2015,
+      "page": 344
+    }
   },
   {
     "id": "mag:franciscus-i/ad-aptius-2015",
@@ -3726,6 +4063,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2015-10-14",
+    "title": "Ad Venerabilem Fratrem Nostrum Dominum Petrum Cardinalem Parolin Secretarium Status",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2015-10-14",
+    "source": {
+      "url": null,
+      "shelf": "aas/2015",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 107,
+      "year": 2015,
+      "page": 1118
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-food-day-2015",
     "title": "Messaggio per la Giornata Mondiale dell'Alimentazione 2015",
     "idStatus": "minted",
@@ -4273,6 +4631,27 @@
     "sourceGenreLabel": "messages/consecrated_life"
   },
   {
+    "id": "mag:franciscus-i/message-2016-02-08",
+    "title": "Apostolico itinere in Mexicum instante",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-02-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 298
+    }
+  },
+  {
     "id": "mag:franciscus-i/qui-consiliis-2016",
     "title": "\"Qui consiliis\". Il Santo Padre ha eretto la nuova diocesi di Kumba in Camerun",
     "idStatus": "minted",
@@ -4302,6 +4681,28 @@
       "volume": 108,
       "year": 2016,
       "page": 452
+    }
+  },
+  {
+    "id": "mag:franciscus-i/ad-eminentissimum-dominum-marcum-armandum-cardinalem-s-r-e-2016",
+    "title": "Ad Eminentissimum Dominum Marcum Armandum Cardinalem S.R.E. Ouellet, Praesidem Pontificiae Commissionis pro America Latina",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-03-19",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Ad Eminentissimum Dominum Marcum Armandum Cardinalem S.R.E",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 525
     }
   },
   {
@@ -4413,6 +4814,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2016-04-19",
+    "title": "Occasione XXXV anniversariae memoriae constitutionis Sedis vulgo Astalli pro profugis accipiendis",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-04-19",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 580
+    }
+  },
+  {
     "id": "mag:franciscus-i/calicem-quidem-2016",
     "title": "« Calicem quidem ». Venerabilibus Servis Dei Valentino Palencia Marquina et IV sociis, martyribus, Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -4432,6 +4854,27 @@
       "volume": 111,
       "year": 2019,
       "page": 1264
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2016-05-04",
+    "title": "Nationali XXXIX Conventu Confoederationis Societatum Cooperativarum accidente",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-05-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 582
     }
   },
   {
@@ -4490,6 +4933,27 @@
       "volume": 111,
       "year": 2019,
       "page": 1267
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2016-05-25",
+    "title": "Occasione C « Diei Catholicorum Germanorum »",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-05-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 694
     }
   },
   {
@@ -4692,6 +5156,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2016-06-21",
+    "title": "Ad participes VI Conventus Mundialis adversum Capitis Poenam, Oslae (21-23 mensis Iunii, anno 2016)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-06-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 771
+    }
+  },
+  {
     "id": "mag:franciscus-i/vultum-dei-quaerere-2016",
     "title": "Vultum Dei quaerere, sulla vita contemplativa femminile",
     "idStatus": "minted",
@@ -4727,6 +5212,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2016-07-02",
+    "title": "Ad participes Conventus Publici Sodalium Consociationis vulgo « Insieme per l’Europa » in urbe Monacensi",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-07-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 874
+    }
+  },
+  {
     "id": "mag:franciscus-i/i-beni-temporali-2016",
     "title": "Lettera Apostolica in forma di 'Motu Proprio' I beni temporali, circa alcune competenze in materia economica-finanziaria",
     "idStatus": "minted",
@@ -4757,6 +5263,48 @@
       "volume": 108,
       "year": 2016,
       "page": 862
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2016-07-05",
+    "title": "Occasione motus pro pace in Syria Consociatione, quae appellatur « Caritas Internationalis », editi",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-07-05",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 876
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2016-07-08",
+    "title": "Ad Praesidem Conferentiae Episcopalis Argentinae occasione ducentesimae anniversariae memoriae a Rei Publicae Argentinae libertate adepta",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-07-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 869
     }
   },
   {
@@ -5428,6 +5976,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2016-11-15",
+    "title": "Ad Sodales Conventus Generalis Coetus Episcoporum Foederatarum Civitatum Americae Septentrionalis",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-11-15",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 1417
+    }
+  },
+  {
     "id": "mag:franciscus-i/non-enim-accepistis-2016",
     "title": "« Non enim accepistis ». Venerabili Servo Dei Mariae Eugenio a Iesu infante (in saec.: Henrico Grialou), Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -5484,6 +6053,27 @@
       "volume": 108,
       "year": 2016,
       "page": 1311
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2016-11-24",
+    "title": "Occasione VI Editionis Festivalium de Doctrina Sociali Ecclesiae",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-11-24",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 1419
     }
   },
   {
@@ -5692,6 +6282,28 @@
     }
   },
   {
+    "id": "mag:franciscus-i/oggi-giorno-2016",
+    "title": "« Oggi, giorno ». Ad Episcopos occasione Festi Innocentium Sanctorum Martyrum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-12-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Oggi, giorno",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 9
+    }
+  },
+  {
     "id": "mag:franciscus-i/insita-humanae-naturae-2017",
     "title": "Danliensis. « Insita humanae naturae ». In Honduria, dismembratis quibusdam territoriis ecclesiasticae circumscriptionis Tegucigalpensis, dioecesis Danliensis conditur",
     "idStatus": "minted",
@@ -5736,6 +6348,28 @@
       "volume": 109,
       "year": 2017,
       "page": 907
+    }
+  },
+  {
+    "id": "mag:franciscus-i/sono-lieto-di-annunciarvi-2017",
+    "title": "« Sono lieto di annunciarvi ». Ad iuvenes occasione data praesentationis Documenti Praeparatorii IV Coetus Generalis Ordinarii Synodi Episcoporum",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-01-13",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Sono lieto di annunciarvi",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 117
     }
   },
   {
@@ -5903,6 +6537,28 @@
     }
   },
   {
+    "id": "mag:franciscus-i/al-termine-dell-viii-2017",
+    "title": "« Al termine dell’VIII ». Ad familias, ut preces mittantur pro ventura Episcoporum Synodo",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-03-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Al termine dell’VIII",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 349
+    }
+  },
+  {
     "id": "mag:franciscus-i/si-quis-vult-2017",
     "title": "« Si quis vult ». Venerabilibus Servis Dei Iosepho Álvarez-Benavides y de la Torre, presbytero et Capituli Cathedralis Decano, et CXIV Sociis, martyribus, Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -6033,6 +6689,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2017-04-23",
+    "title": "Ad Participes Praesentationis Operum Omnium Reverendi Domini L. Milani in Industria Libraria Italica Mediolani",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-04-23",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 487
+    }
+  },
+  {
     "id": "mag:franciscus-i/ego-sum-2017-04-29",
     "title": "« Ego sum ». Venerabili Dei Servae Leopoldinae Naudet caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
@@ -6074,6 +6751,28 @@
       "volume": 111,
       "year": 2019,
       "page": 270
+    }
+  },
+  {
+    "id": "mag:franciscus-i/quiero-acercarme-2017",
+    "title": "« Quiero acercarme ». Ad participes XXXVI Coetus Generalis Consilii Episcopalis Americae Latinae (CELAM)",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-05-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Quiero acercarme",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 576
     }
   },
   {
@@ -6464,6 +7163,28 @@
     }
   },
   {
+    "id": "mag:franciscus-i/la-visita-pastorale-2017",
+    "title": "« La visita pastorale ». Ad Episcopos Iaponiae in occasione visitationis pastoralis Cardinalis Ferdinandi Filoni, Praefecti Congregationis pro Gentium Evangelizatione",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-09-14",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "La visita pastorale",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 977
+    }
+  },
+  {
     "id": "mag:franciscus-i/quam-indefatigabilis-2017",
     "title": "Bomadiensis. « Quam indefatigabilis ». Vicariatus Apostolicus Bomadiensis in Nigeria ad Dioecesis gradum dignitatemque attollitur immutatis finibus et nomine",
     "idStatus": "minted",
@@ -6764,6 +7485,28 @@
     "sourceGenreLabel": "messages/food"
   },
   {
+    "id": "mag:franciscus-i/ho-appreso-con-gioia-2017",
+    "title": "« Ho appreso con gioia ». Ad Custodem Terrae Sanctae in occasione octingentorum annorum praesentiae Franciscalis",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-10-17",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Ho appreso con gioia",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1181
+    }
+  },
+  {
     "id": "mag:franciscus-i/hi-sunt-2017",
     "title": "« Hi sunt ». Venerabilibus Servis Dei Matthaeo Casals, presbytero, Theophilo Casajús, Ferdinando Saperas et CVI Sociis, martyribus, Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -6805,6 +7548,27 @@
       "volume": 109,
       "year": 2017,
       "page": 1177
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2017-10-26",
+    "title": "Ad participes XLVIII Hebdomadae Socialis Catholicorum Italicorum",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-10-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1231
     }
   },
   {
@@ -7017,6 +7781,28 @@
     }
   },
   {
+    "id": "mag:franciscus-i/in-questi-giorni-2017",
+    "title": "« In questi giorni ». Ad participes Conferentiae Internationalis « A litteris enc. Populorum progressio ad Laudato si ’ » (Aula Nova Synodi, 23-34 Novembris 2017)",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-11-23",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "In questi giorni",
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1285
+    }
+  },
+  {
     "id": "mag:franciscus-i/ego-sum-2017-11-25",
     "title": "« Ego sum ». Venerabili Servae Dei Catharinae a Maria, in saeculo Iosephae Saturninae Rodríguez, viduae de Zavalía et Fundatrici Congregationis Sororum Servarum SS.mi Cordis Iesu, Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -7122,6 +7908,27 @@
       "volume": 110,
       "year": 2018,
       "page": 473
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2017-12-01",
+    "title": "In occasione Conventus « Congressio catholicorum qui politica sumunt munera ut populos Americae Latinae iuvent » (1-3 Decembris 2017)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-12-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1342
     }
   },
   {
@@ -7271,6 +8078,27 @@
       "volume": 110,
       "year": 2018,
       "page": 249
+    }
+  },
+  {
+    "id": "mag:franciscus-i/apostolic-letter-2018-01-25",
+    "title": "Ad Magnum Cancellarium Pontificii Instituti Theologici pro Scientiis de Matrimonio et Familia Sancto Ioanni Paulo II dicati in occasione inaugurationis Cathedrae « Gaudium et spes » eiusdem Instituti",
+    "idStatus": "provisional",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2018-01-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2018",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 110,
+      "year": 2018,
+      "page": 93
     }
   },
   {
@@ -7479,6 +8307,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2018-04-04",
+    "title": "Ad Episcopos Chiliae post relationem ab Exc.mo Domino Carolo J. Scicluna traditam",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2018-04-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2018",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 110,
+      "year": 2018,
+      "page": 590
+    }
+  },
+  {
     "id": "mag:franciscus-i/apostolic-letter-2018-04-10",
     "title": "Statutum Dicasterii pro Laicis, Familia et Vita",
     "idStatus": "provisional",
@@ -7633,6 +8482,48 @@
       "volume": 112,
       "year": 2020,
       "page": 6
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2018-05-07",
+    "title": "Ad participes II Fori internationalis de servitute nostra aetate (in Argentina)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2018-05-07",
+    "source": {
+      "url": null,
+      "shelf": "aas/2018",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 110,
+      "year": 2018,
+      "page": 754
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2018-05-12",
+    "title": "Ad participes Vigiliae Marianae internationalis iuvenum in paranda proxima Sessione Synodi Episcoporum",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2018-05-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2018",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 110,
+      "year": 2018,
+      "page": 757
     }
   },
   {
@@ -7829,6 +8720,27 @@
       "volume": 111,
       "year": 2019,
       "page": 1698
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2018-08-20",
+    "title": "Ad Populum Dei",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2018-08-20",
+    "source": {
+      "url": null,
+      "shelf": "aas/2018",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 110,
+      "year": 2018,
+      "page": 1284
     }
   },
   {
@@ -8299,6 +9211,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2018-11-12",
+    "title": "Ad Magnum Cancellarium Pontificiae Universitatis Lateranensis occasione inaugurationis Anni Academici et Institutionis novi curriculi studiorum in « Scientiis Pacis »",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2018-11-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2018",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 110,
+      "year": 2018,
+      "page": 1720
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-youth-day-2019",
     "title": "Videomessaggio del Santo Padre ai giovani in preparazione alla XXXIV Giornata Mondiale della Gioventù 2019 [Panama, 22-27 gennaio 2019]",
     "idStatus": "minted",
@@ -8614,6 +9547,48 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2019-01-01",
+    "title": "Ad Episcopos Foederatarum Civitatum Americae Septentrionalis qui exercitationes spirituales participant apud Seminarium v. Mundelein Chicagiae (2-8 Ianuarii 2019)",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-01-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 4
+    }
+  },
+  {
+    "id": "mag:franciscus-i/apostolic-letter-2019-01-06",
+    "title": "Ad Praesidem Pontificiae Academiae pro Vita in occasione XXV anniversariae memoriae ab institutione Pontificiae Academiae (11 Februarii 1994 – 11 Februarii 2019)",
+    "idStatus": "provisional",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-01-06",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 128
+    }
+  },
+  {
     "id": "mag:franciscus-i/apostolic-letter-2019-01-17-1",
     "title": "Lettera Apostolica in forma di Motu Proprio circa la Cappella Musicale Pontificia",
     "idStatus": "provisional",
@@ -8664,6 +9639,27 @@
       "motu-proprio"
     ],
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:franciscus-i/message-2019-01-18",
+    "title": "Ad participes Occursus Mundialis Iuvenum Indigenarum (IMGI) in oppido Soloy (in Panama)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-01-18",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 166
+    }
   },
   {
     "id": "mag:franciscus-i/statuto-dell-ufficio-del-revisore-generale-2019",
@@ -8793,6 +9789,48 @@
       "ordinal": 23
     },
     "sourceGenreLabel": "messages/consecrated_life"
+  },
+  {
+    "id": "mag:franciscus-i/message-2019-02-10",
+    "title": "Nuntius televisificus Summi Pontificis Francisci participibus VII World Government Summit (Dubaiae, 10-12 Februarii 2019)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-02-10",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 337
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2019-02-26",
+    "title": "Ad Missum Extraordinarium ad celebrationes septingentesimae anniversariae memoriae occursus sancti Francisci Assisiensis et sultani al-Malik al-Kamil (in Aegypto, 1-3 Martii 2019)",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-02-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 277
+    }
   },
   {
     "id": "mag:franciscus-i/rex-mundi-2019-03-09",
@@ -9153,6 +10191,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2019-05-29",
+    "title": "Ad Praesidem POM occasione Coetus Generalis Moderatorum Nationalium Pontificalium Operum Missionalium",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-05-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 843
+    }
+  },
+  {
     "id": "mag:franciscus-i/papal-bull-2019-05-30",
     "title": "Sancti Vincentii De Caguan: In Columbia, Vicariatus Apostolicus Sancti Vincentii de Caguan in dioecesim eodem titulo extollitur",
     "idStatus": "provisional",
@@ -9198,6 +10257,27 @@
       "volume": 111,
       "year": 2019,
       "page": 835
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2019-06-08",
+    "title": "Ad participes Congressus Mundialis « Catholic International Education Office » (Novi Eboraci, 5-8 Iunii 2019)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-06-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1152
     }
   },
   {
@@ -9292,6 +10372,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2019-06-21",
+    "title": "Ad participes Conferentiae in linea electronica contra insultum socialem et insultum socialem medialem sub titulo « #StopCyberbullyingDay – 24h Scholas Talks » (Romae, 21 Iunii 2019)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-06-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1156
+    }
+  },
+  {
     "id": "mag:franciscus-i/iesus-recordatur-2019",
     "title": "« Iesus recordatur ». Venerabilibus Servis Dei Mariae Carmelitidi (in saec.: Isabellae) Lacaba Andía et XIII Sociis, religiosis professis, martyribus, Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -9311,6 +10412,27 @@
       "volume": 112,
       "year": 2020,
       "page": 130
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2019-06-29",
+    "title": "Ad Dei populum qui in itinere in Germania est",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-06-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1040
     }
   },
   {
@@ -9408,6 +10530,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2019-08-04",
+    "title": "Ad presbyteros occasione CLX anniversarii mortis sancti Curionis de Ars",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-08-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1379
+    }
+  },
+  {
     "id": "mag:franciscus-i/rex-mundi-2019-08-20",
     "title": "« Rex mundi ». Venerabili Servo Dei Richardo Henkes, presbytero professo Societatis Apostolatus Catholici, martyri, Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -9427,6 +10570,27 @@
       "volume": 113,
       "year": 2021,
       "page": 171
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2019-08-30",
+    "title": "Ad Suam Sanct itatem Bartholomaeum I, Patriarcham Constantinopolitanum quae donum aliquarum reliquiarum Sancti Petri comitatur",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-08-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1526
     }
   },
   {
@@ -9509,6 +10673,28 @@
       "volume": 113,
       "year": 2021,
       "page": 174
+    }
+  },
+  {
+    "id": "mag:franciscus-i/ad-participes-conventus-v-d-2019",
+    "title": "Ad participes Conventus v.d. Climate Action Summit, in cursu sedis ONU Novi Eboraci (23-26 Septembris 2019)",
+    "idStatus": "minted",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-09-23",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Ad participes Conventus v.d",
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1581
     }
   },
   {
@@ -9913,6 +11099,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2019-10-31",
+    "title": "Ad participes IV Occursus Mundialis Iuvenum, quem « Scholas Occurrentes » provexit (Mexicopoli, 28-31 Octobris 2019)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-10-31",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1738
+    }
+  },
+  {
     "id": "mag:franciscus-i/papal-bull-2019-11-06-1",
     "title": "Santaremensis: Nova in Brasilia erigitur Provincia Ecclesiastica, cuius sedes erit Ecclesia Santaremensis, quae, hanc ob rem, ad Metropolitanae Ecclesiae gradum et dignitatem evehitur et suffraganeae eius erunt Cathedrales Ecclesiae Obidensis et Xinguensis – Altamirensis atque Praelaturae territoriales Itaitubaënsis et Xinguensis Superior – Tucumanensis in Brasilia",
     "idStatus": "provisional",
@@ -10026,6 +11233,27 @@
       "volume": 112,
       "year": 2020,
       "page": 794
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2019-11-21",
+    "title": "Ad participes IX editionis Festivitatis Socialis Doctrinae Ecclesiae (Veronae, 21-24 Novembris 2019)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-11-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1912
     }
   },
   {
@@ -10528,6 +11756,27 @@
     "sourceGenreLabel": "motu_proprio"
   },
   {
+    "id": "mag:franciscus-i/message-2020-03-19",
+    "title": "Occasione precis a Conferentia Episcopali Italica provectae pro universa Natione in sollemnitate sancti Ioseph",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-03-19",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 366
+    }
+  },
+  {
     "id": "mag:franciscus-i/urbi-et-orbi-2020-03-27",
     "title": "\"Urbi et Orbi\" - Momento straordinario di preghiera presieduto dal Santo Padre",
     "idStatus": "provisional",
@@ -10578,6 +11827,48 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2020-04-03",
+    "title": "Ad familias in Italia et in mundo hoc tempore pandemiae",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-04-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 368
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2020-04-09",
+    "title": "Ad Archiepiscopum Taurinensem occasione Ostensionis extraordinariae Sindonis",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-04-09",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 435
+    }
+  },
+  {
     "id": "mag:franciscus-i/urbi-et-orbi-easter-2020",
     "title": "\"Urbi et Orbi\" - Pasqua 2020",
     "idStatus": "minted",
@@ -10612,6 +11903,27 @@
       "volume": 112,
       "year": 2020,
       "page": 451
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2020-04-25",
+    "title": "Ad omnes fideles pro mense Maio anni 2020",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-04-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 437
     }
   },
   {
@@ -10730,6 +12042,48 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:franciscus-i/letter-2020-05-24",
+    "title": "Ad Praesidem Pontificii Consilii ad Unitatem Christianorum fovendam occasione XXV anniversarii Litterarum Encyclicarum Ut unum sint",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-05-24",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 542
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2020-05-30",
+    "title": "Ad participes Vigiliae mundialis Pentecostes a coetu CHARIS in linea electronica provectae",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-05-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 588
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-mission-day-2020",
     "title": "Messaggio per la Giornata Missionaria Mondiale 2020",
     "idStatus": "minted",
@@ -10798,6 +12152,48 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2020-06-17",
+    "title": "Ad Operatores Maris",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-06-17",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 632
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2020-07-02",
+    "title": "Papae emerito occasione mortis eius fratris Rev.mi Domini Georgii Ratzinger",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-07-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 614
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-day-of-prayer-for-the-care-of-creation-2020",
     "title": "Messaggio del Santo Padre per la celebrazione della VI Giornata Mondiale di Preghiera per la Cura del Creato",
     "idStatus": "minted",
@@ -10833,6 +12229,27 @@
       "volume": 112,
       "year": 2020,
       "page": 812
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2020-09-25",
+    "title": "Occasione LXXV Sessionis Coetus Generalis Nationum Unitarum",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-09-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 881
     }
   },
   {
@@ -11022,6 +12439,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2020-10-15",
+    "title": "Occasione Occursus « Global compact education. Together to look beyond » (Pontificia Universitas Lateranensis, 15 Octobris 2020)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-10-15",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 1105
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-food-day-2020",
     "title": "Messaggio per la Giornata Mondiale dell'Alimentazione 2020",
     "idStatus": "minted",
@@ -11052,6 +12490,27 @@
       "volume": 112,
       "year": 2020,
       "page": 1110
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2020-10-22",
+    "title": "Secretario Status occasione XL anniversariae memoriae Commissionis Episcopatuum Europaeae Unionis (CO-MECE), L anniversariae memoriae necessitudinum inter Sanctam Sedem et Unionem Europaeam necnon L anniversariae memoriae praesentiae Sanctae Sedis veluti Observatoris Permanentis apud Europae Consilium",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-10-22",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 1078
     }
   },
   {
@@ -11137,6 +12596,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2020-11-09",
+    "title": "Ad Episcopum de Punta Arenas et ad omnes dioeceses Chiliae occasione D anniversariae memoriae primae Missae celebratae in Chiliensi territorio",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-11-09",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 1168
+    }
+  },
+  {
     "id": "mag:franciscus-i/lent-2021",
     "title": "Quaresima 2021: “Ecco, noi saliamo a Gerusalemme…” (Mt 20,18). Quaresima: tempo per rinnovare fede, speranza e carità",
     "idStatus": "minted",
@@ -11176,6 +12656,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2020-11-19",
+    "title": "Ad participes Seminarii virtualis « America Latina: Ecclesia, Papa Franciscus et pandemiae scaenaria »",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-11-19",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 1189
+    }
+  },
+  {
     "id": "mag:franciscus-i/ab-initio-2020",
     "title": "Lettera Apostolica in forma di Motu proprio \"Ab initio\", sulla modifica dei cann. 435 §1 e 506 §1 del Codice dei Canoni delle Chiese Orientali",
     "idStatus": "minted",
@@ -11206,6 +12707,27 @@
       "volume": 112,
       "year": 2020,
       "page": 1152
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2020-11-21",
+    "title": "Ad participes Occursus Internationalis « Economy of Francesco – Papa Franciscus et iuvenes e toto mundo pro oeconomia crastini diei » (Asisii, 19-21 Novembris 2020)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-11-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2020",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 112,
+      "year": 2020,
+      "page": 1193
     }
   },
   {
@@ -11392,6 +12914,48 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2020-12-12",
+    "title": "Occasione eventus « High Level Virtual Climate Ambition Summit 2020 »",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-12-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 81
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2020-12-16",
+    "title": "Ad participes occursus occasione data initii Missionis 4.7 et « Global Compact on Education »",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-12-16",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 83
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-day-of-the-sick-2021",
     "title": "XXIX Giornata Mondiale del Malato, 2021",
     "idStatus": "minted",
@@ -11427,6 +12991,27 @@
       "volume": 113,
       "year": 2021,
       "page": 208
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2020-12-24",
+    "title": "Litterae ad Libanenses occasione celebrationis Nativitatis DNIC",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2020-12-24",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 28
     }
   },
   {
@@ -11644,6 +13229,27 @@
     "sourceGenreLabel": "messages/consecrated_life"
   },
   {
+    "id": "mag:franciscus-i/message-2021-02-04",
+    "title": "Occasione celebrationis I Diei Internationalis Fraternitatis Humanae",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-02-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 223
+    }
+  },
+  {
     "id": "mag:franciscus-i/apostolic-letter-2021-02-08",
     "title": "Lettera Apostolica in forma di “Motu Proprio” del Sommo Pontefice Francesco recante modifiche in materia di giustizia",
     "idStatus": "provisional",
@@ -11696,6 +13302,48 @@
       "volume": 113,
       "year": 2021,
       "page": 269
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2021-02-15",
+    "title": "Occasione memoriae Martyrum Coptorum in Libya necatorum",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-02-15",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 303
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2021-02-20",
+    "title": "Ad Cardinalem Vicarium Dioecesis Romanae de culturalis aestimationis profectu Palatii Lateranensis",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-02-20",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 366
     }
   },
   {
@@ -11855,6 +13503,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2021-04-21",
+    "title": "Ad Secretarium Generalem Secretariae Generalis Hispanoamericanae occasione XXVII Conventus Hispanoamericani (Andorrae, 20-21 aprilis 2021)",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-04-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 452
+    }
+  },
+  {
     "id": "mag:franciscus-i/beati-qui-persecutionem-2021",
     "title": "« Beati, qui persecutionem ». Venerabilibus Servis Dei Iosepho Mariae Gran Cirera et IX Sociis Beatorum honores decernentur",
     "idStatus": "minted",
@@ -11953,6 +13622,27 @@
       "volume": 113,
       "year": 2021,
       "page": 447
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2021-04-29",
+    "title": "Pro beatificatione Servi Dei Iosephi Gregorii Hernández Cisneros (Caracis, 30 Aprilis 2021)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-04-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 492
     }
   },
   {
@@ -12109,6 +13799,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2021-05-22",
+    "title": "Occasione conclusionis Vigiliae Oecumenicae Internationalis a CHARIS provectae",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-05-22",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 586
+    }
+  },
+  {
     "id": "mag:franciscus-i/costituzione-apostolica-pascite-gregem-dei-2021",
     "title": "Costituzione Apostolica Pascite Gregem Dei con cui viene riformato il libro VI del Codice di Diritto Canonico",
     "idStatus": "minted",
@@ -12139,6 +13850,48 @@
       "volume": 113,
       "year": 2021,
       "page": 534
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2021-05-24",
+    "title": "Ad Fratrem Gerardum Franciscum Timoner, O.P., Magistrum Generalem Ordinis Praedicatorum, occasione VIII centenariae memoriae ab obitu sancti Dominici de Calaroga",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-05-24",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 563
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2021-05-25",
+    "title": "Pro inauguratione Operis Laudato si’",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-05-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 589
     }
   },
   {
@@ -12246,6 +13999,48 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2021-06-09",
+    "title": "Ad participes Fori « Qui rerum status Amoris laetitia? Proposita pro applicatione Adhortationis Papae Francisci » (9-12 Iunii 2021)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-06-09",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 699
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2021-06-10",
+    "title": "Ad Cardinalem Renardum Marx, Archiepiscopum Monacensem et Frisingensem",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-06-10",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 644
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-day-of-the-poor-2021",
     "title": "V Giornata Mondiale dei Poveri, 2021: «I poveri li avete sempre con voi» (Mc 14,7)",
     "idStatus": "minted",
@@ -12284,6 +14079,69 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2021-06-17",
+    "title": "In inauguratione CIX Sessionis Coetus Conferentiae Internationalis Laboris (Genavae, 17 Iunii 2021)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-06-17",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 703
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2021-06-27",
+    "title": "Ad Patriarchas catholicos Medii Orientis occasione I « Diei pacis pro Oriente »",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-06-27",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 647
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2021-07-03",
+    "title": "Ad Archiepiscopum Maiorem et ad Episcopos Synodi Ecclesiae Syrorum-Malabarensium",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-07-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 800
+    }
+  },
+  {
     "id": "mag:franciscus-i/apostolic-letter-2021-07-16",
     "title": "Lettera Apostolica in forma di “Motu proprio” di Papa Francesco “Traditionis custodes” sull'uso della Liturgia Romana anteriore alla Riforma del 1970",
     "idStatus": "provisional",
@@ -12317,6 +14175,48 @@
       "volume": 113,
       "year": 2021,
       "page": 793
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2021-08-13",
+    "title": "Ad Participes Congressus de Vita Religiosa in America Latina et Caraibis (CLAR) via electronica provecti (13-15 Augusti 2021)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-08-13",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 880
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2021-08-18",
+    "title": "Ad populos de vaccini seri insitione contra virus coronarium promovenda",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-08-18",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 882
     }
   },
   {
@@ -12436,6 +14336,49 @@
     }
   },
   {
+    "id": "mag:franciscus-i/ad-participes-occursus-cui-titulus-2021",
+    "title": "Ad participes Occursus, cui titulus. Missio nostra communis pro pueris Dei protegendis (Varsaviae, 19-22 Septembris 2021)",
+    "idStatus": "minted",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-09-18",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Ad participes Occursus, cui titulus",
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 989
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2021-09-23",
+    "title": "Concessio Communionis Ecclesiasticae novo Patriarchae Ciliciae Armenorum",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-09-23",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 932
+    }
+  },
+  {
     "id": "mag:franciscus-i/si-mundus-2021",
     "title": "« Si mundus ». Venerabili Servo Dei Ioanni Fornasini Beatorum honores decernuntur",
     "idStatus": "minted",
@@ -12455,6 +14398,48 @@
       "volume": 114,
       "year": 2022,
       "page": 692
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2021-09-29",
+    "title": "Ad iuvenes participes Seminarii ab Italia provecti in consociatione v.d. Youth4Climate: Driving Ambition (Mediolani, 28-30 Septembris 2021)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-09-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 991
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2021-10-02",
+    "title": "In II Eventu Mundiali « De Oeconomia Francisci »",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-10-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1165
     }
   },
   {
@@ -12499,6 +14484,27 @@
       "volume": 114,
       "year": 2022,
       "page": 1191
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2021-10-07",
+    "title": "Ad Magnum Cancellarium Pontificiae Universitatis Lateranensis pro instituendo curriculo studiorum de « Cura Domus nostrae Communis et tutela Creatorum » et Cathedrae UNESCO « De socialibus pactionibus circa institutionem ad tolerabilem profectum »",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-10-07",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1081
     }
   },
   {
@@ -12593,6 +14599,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2021-10-22",
+    "title": "Ad Suam Sanctitatem Patriarcham Oecumenicum Bartholomaeum I in XXX anniversaria memoria eius electionis in Archiepiscopum Constantinopolitanum et Patriarcham Oecumenicum",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-10-22",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1085
+    }
+  },
+  {
     "id": "mag:franciscus-i/apostolic-letter-2021-10-23",
     "title": "Lettera Apostolica con la quale il Sommo Pontefice ha iscritto all'albo dei Beati la Venerabile Serva di Dio Lucia dell’Immacolata (al secolo: Maria Ripamonti)",
     "idStatus": "provisional",
@@ -12630,6 +14657,28 @@
       "volume": 115,
       "year": 2023,
       "page": 409
+    }
+  },
+  {
+    "id": "mag:franciscus-i/ad-eminentissimum-d-num-silvanum-mariam-s-r-e-2021",
+    "title": "Ad Eminentissimum D.num Silvanum Mariam S.R.E. Cardinalem Tomasi, C.S., Delegatum Specialem apud Supremum Militarem Ordinem Hospitalarium Sancti Ioannis Hierosolymitani, Rhodiensis et Melitensis",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-10-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Ad Eminentissimum D.num Silvanum Mariam S.R.E",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1087
     }
   },
   {
@@ -12793,6 +14842,69 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2021-11-23",
+    "title": "Ad participes Coetus Plenarii Pontificii Consilii de Cultura de argumento: « Ad humanitatem necessariam »",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-11-23",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1267
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2021-11-25",
+    "title": "Ad participes XI editionis Festivitatis Doctrinae Socialis Ecclesiae (Veronae, 25-28 Novembris 2021)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-11-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1270
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2021-11-29",
+    "title": "In LXX anniversaria memoria Instituti Internationalis pro Migrationibus (Genevae, 29 Novembris 2021)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-11-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2021",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 113,
+      "year": 2021,
+      "page": 1272
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-day-of-peace-2022",
     "title": "LV Giornata Mondiale della Pace 2022 - Dialogo fra generazioni, educazione e lavoro: strumenti per edificare una pace duratura",
     "idStatus": "minted",
@@ -12872,6 +14984,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2021-12-19",
+    "title": "Ad Universitatem Studiorum Catholicam Sacratissimi Cordis in inauguratione anni academici 2021-2022, in C anniversaria memoria a fundatione Athenaei",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-12-19",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 64
+    }
+  },
+  {
     "id": "mag:franciscus-i/urbi-et-orbi-christmas-2021",
     "title": "Messaggio natalizio e Benedizione “Urbi et Orbi” 2021",
     "idStatus": "minted",
@@ -12908,6 +15041,27 @@
       "volume": 114,
       "year": 2022,
       "page": 54
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2021-12-26",
+    "title": "Ad sponsos occasione Anni « Familia Amoris Laetitia »",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2021-12-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1
     }
   },
   {
@@ -13050,6 +15204,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2022-02-01",
+    "title": "Ad Em.mum Ioannem Franciscum S.R.E. Cardinalem Ravasi, occasione XXV Sessionis Publicae Academiarum Pontificiarum",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-02-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 210
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-day-for-consecrated-life-2022",
     "title": "XXVI Giornata Mondiale della Vita Consacrata - Festa della presentazione del Signore",
     "idStatus": "minted",
@@ -13078,6 +15253,48 @@
       "ordinal": 26
     },
     "sourceGenreLabel": "messages/consecrated_life"
+  },
+  {
+    "id": "mag:franciscus-i/message-2022-02-04",
+    "title": "In celebratione II Diei Internationalis Fraternitatis Humanae",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-02-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 265
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2022-02-08",
+    "title": "In VIII Die Internationali precis et meditationis contra Hominum Mercaturam, cuius argumentum « Curae vis. Mulieres, oeconomia et hominum mercatura »",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-02-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 342
+    }
   },
   {
     "id": "mag:franciscus-i/competentias-quasdam-decernere-2022",
@@ -13186,6 +15403,27 @@
       "volume": 114,
       "year": 2022,
       "page": 375
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2022-03-21",
+    "title": "Ad omnes Episcopos de Consecratione Russiae et Ucrainae Immaculato Cordi Mariae",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-03-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 461
     }
   },
   {
@@ -13460,6 +15698,27 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:franciscus-i/message-2022-05-26",
+    "title": "Ad participes Coetus Plenarii Pontificiae Commissionis pro America Latina (CAL) (24-27 Maii 2022)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-05-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 744
+    }
+  },
+  {
     "id": "mag:franciscus-i/deus-superbi-insurrexerunt-2022",
     "title": "« Deus, superbi insurrexerunt ». Venerabili Dei Servo Aloisio Lenzini caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
@@ -13687,6 +15946,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2022-07-02",
+    "title": "Ad Gentes Reipublicae Democraticae Congensis et Sudaniae Australis",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-07-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1009
+    }
+  },
+  {
     "id": "mag:franciscus-i/ad-charisma-tuendum-2022",
     "title": "Lettera Apostolica in forma di “Motu proprio” Ad charisma tuendum",
     "idStatus": "minted",
@@ -13815,6 +16095,27 @@
     "sourceGenreLabel": "messages/youth"
   },
   {
+    "id": "mag:franciscus-i/letter-2022-08-31",
+    "title": "Ad participes Congressus Mundialis Institutionis Catholicae de argumento « Schola catholica ut corpus spei mundi permutandi. Institutionis vicum simul construere » (Massiliae, 1-3 Decembris 2022)",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-08-31",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1471
+    }
+  },
+  {
     "id": "mag:franciscus-i/apostolic-letter-2022-09-03",
     "title": "Decreto per il Sovrano Militare Ordine Ospedaliero di San Giovanni di Gerusalemme, di Rodi e di Malta (S.M.O.M.)",
     "idStatus": "provisional",
@@ -13857,6 +16158,28 @@
       "volume": 115,
       "year": 2023,
       "page": 1223
+    }
+  },
+  {
+    "id": "mag:franciscus-i/ad-emm-mum-d-num-ioannem-iosephum-s-r-e-2022",
+    "title": "Ad Emm.mum D.num Ioannem Iosephum S.R.E. Cardinalem Omella Omella occasione V centenariae memoriae a conversione s. Ignatii de Loyola",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-09-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Ad Emm.mum D.num Ioannem Iosephum S.R.E",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1474
     }
   },
   {
@@ -14135,6 +16458,27 @@
       "motu-proprio"
     ],
     "sourceGenreLabel": "motu_proprio"
+  },
+  {
+    "id": "mag:franciscus-i/letter-2022-11-24",
+    "title": "Ad populum Ucrainum IX mensibus transactis belli incohati",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2022-11-24",
+    "source": {
+      "url": null,
+      "shelf": "aas/2022",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 114,
+      "year": 2022,
+      "page": 1476
+    }
   },
   {
     "id": "mag:franciscus-i/apostolic-letter-2022-12-05",
@@ -14462,6 +16806,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/message-2023-01-20",
+    "title": "Ad Iuvenes qui se parant ad Diem Mundialem Iuvenum celebrandum Olisipone anni MMXXIII",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-01-20",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 201
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-communications-day-2023",
     "title": "LVII Giornata Mondiale delle Comunicazioni Sociali, 2023 - Parlare col cuore. «Secondo verità nella carità» (Ef 4,15)",
     "idStatus": "minted",
@@ -14619,6 +16984,48 @@
       "volume": 115,
       "year": 2023,
       "page": 199
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2023-02-04",
+    "title": "Pro celebratione III Diei Internationalis Fraternitatis Humanae",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-02-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 326
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2023-02-08",
+    "title": "Pro IX Die Internationali precis et meditationis contra Hominum Mercaturam, cui titulus « Pro Dignitate ambulare »",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-02-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 328
     }
   },
   {
@@ -15349,6 +17756,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2023-06-20",
+    "title": "X anniversaria occurrente memoria visitationis Lopadusae",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-06-20",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 850
+    }
+  },
+  {
     "id": "mag:franciscus-i/quamdiu-fecistis-2023",
     "title": "« Quamdiu fecistis ». Venerabili Servae Dei Elisabethae Martinez caelitum Beatorum tribuitur dignitas",
     "idStatus": "minted",
@@ -15392,6 +17820,49 @@
       "volume": 115,
       "year": 2023,
       "page": 719
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2023-07-01",
+    "title": "Ad novum Praefectum Dicasterii pro Doctrina Fidei",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-07-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 745
+    }
+  },
+  {
+    "id": "mag:franciscus-i/commissio-novorum-martyrum-fidei-testium-2023",
+    "title": "« Commissio Novorum Martyrum – Fidei Testium ». apud Dicasterium de Causis Sanctorum instituitur",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-07-03",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "incipit": "Commissio Novorum Martyrum – Fidei Testium",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 748
     }
   },
   {
@@ -15441,6 +17912,48 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2023-07-25",
+    "title": "XXX anniversaria occurrente memoria insidiarum in Basilica Papali Lateranensi et in ecclesia S. Georgii in Velabro",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-07-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 852
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2023-07-31",
+    "title": "Occasione XXX anniversariae occurrentis memoriae obitus Rev.di D.ni Iosephi Puglisi",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-07-31",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 981
+    }
+  },
+  {
     "id": "mag:franciscus-i/apostolic-letter-2023-08-01",
     "title": "Decreto di Nomina dei membri del Consiglio Superiore di Coordinamento della Pontificia Università Lateranense",
     "idStatus": "provisional",
@@ -15461,6 +17974,27 @@
       "motu-proprio"
     ],
     "sourceGenreLabel": "motu_proprio"
+  },
+  {
+    "id": "mag:franciscus-i/letter-2023-08-05",
+    "title": "Ad Presbyteros dioecesis Urbis",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-08-05",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 974
+    }
   },
   {
     "id": "mag:franciscus-i/apostolic-letter-2023-08-08",
@@ -15538,6 +18072,27 @@
       "volume": 115,
       "year": 2023,
       "page": 956
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2023-09-08",
+    "title": "Ad Communitatem Catholicam Vietnamiae occasione probati Pacti de Statuto Legati Pontificii Residentis et de Officio Legati Pontificii Residentis Sanctae Sedis in Vietnamia",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-09-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 1061
     }
   },
   {
@@ -15826,6 +18381,27 @@
       "retrieved": "2026-09-12"
     },
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:franciscus-i/letter-2023-11-29",
+    "title": "Ad Em.mum ac Rev.mum D.num Georgium S.R.E. Cardinalem Alancherry",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2023-11-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 8
+    }
   },
   {
     "id": "mag:franciscus-i/lent-2024",
@@ -16218,6 +18794,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2024-02-22",
+    "title": "Ad Em.mum ac Rev.mum D.num Marium S.R.E. Cardinalem Grech, Secretarium Generalem Secretariae Generalis Synodi",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-02-22",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 454
+    }
+  },
+  {
     "id": "mag:franciscus-i/pastoralis-sollicitudinis-2024",
     "title": "\"Pastoralis sollicitudinis\": Il Santo Padre ha eretto la diocesi di Boké (Guinea)",
     "idStatus": "minted",
@@ -16317,6 +18914,27 @@
       "volume": 116,
       "year": 2024,
       "page": 502
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2024-03-19",
+    "title": "Occasione XXX anniversariae memoriae occisionis Rev.di D.ni Iosephi Diana",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-03-19",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 456
     }
   },
   {
@@ -16466,6 +19084,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2024-05-02",
+    "title": "Ad Curiones occasione Occursus Internationalis, cui argumentum « Curiones pro Synodo »",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-05-02",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 543
+    }
+  },
+  {
     "id": "mag:franciscus-i/spes-non-confundit-2024",
     "title": "Spes non confundit - Bolla di indizione del Giubileo Ordinario dell'Anno 2025",
     "idStatus": "minted",
@@ -16539,6 +19178,27 @@
       "volume": 116,
       "year": 2024,
       "page": 666
+    }
+  },
+  {
+    "id": "mag:franciscus-i/message-2024-05-21",
+    "title": "Ad participes Conventus Internationalis « Centenarium Concilii Sinensis: inter historiam et tempus praesens » a Pontificia Universitate Urbaniana in consociata opera cum Procuratione Fides et Commissione Pastorali pro Sinis provecti (in Pontificia Universitate Urbaniana, 21 Maii 2024)",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-05-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nuntii televisifici",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 741
     }
   },
   {
@@ -16626,6 +19286,27 @@
       "retrieved": "2026-09-12"
     },
     "sourceGenreLabel": "apost_letters"
+  },
+  {
+    "id": "mag:franciscus-i/letter-2024-06-04",
+    "title": "In LXXX anniversaria memoria voti « Mariae Saluti Populi Romani »",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-06-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 670
+    }
   },
   {
     "id": "mag:franciscus-i/world-day-of-the-poor-2024",
@@ -16873,6 +19554,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2024-07-17",
+    "title": "De pondere litterarum in institutione",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-07-17",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1103
+    }
+  },
+  {
     "id": "mag:franciscus-i/papal-bull-2024-08-01",
     "title": "Gandana: In Angolia, dismembrato territorio Ecclesiae Benguelensis, nova dioecesis Gandana appellanda conditur",
     "idStatus": "provisional",
@@ -16960,6 +19662,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/letter-2024-09-16",
+    "title": "Ad Collegium Cardinalium",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-16",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1205
+    }
+  },
+  {
     "id": "mag:franciscus-i/papal-bull-2024-09-26",
     "title": "Tallinnen.: In Estonia Administratio Apostolica Estoniensis ad gradum et dignitatem dioecesis Tallinnensis appellandae evehitur",
     "idStatus": "provisional",
@@ -17012,6 +19735,48 @@
       "volume": 116,
       "year": 2024,
       "page": 1191
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2024-10-06",
+    "title": "Ad novos Cardinales",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-10-06",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1441
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2024-10-07",
+    "title": "Ad catholicos Medii Orientis",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-10-07",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1442
     }
   },
   {
@@ -17154,6 +19919,69 @@
       "volume": 116,
       "year": 2024,
       "page": 1569
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2024-11-08",
+    "title": "De Iubilaeo ad Parochos, Religiosos et Clerum",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-11-08",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1582
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2024-11-09",
+    "title": "De memoria in Ecclesiis particularibus propriorum Sanctorum, Beatorum et Venerabilium Servorum Dei",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-11-09",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1584
+    }
+  },
+  {
+    "id": "mag:franciscus-i/letter-2024-11-21",
+    "title": "De renovatione studii historiae Ecclesiae",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-11-21",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1590
     }
   },
   {

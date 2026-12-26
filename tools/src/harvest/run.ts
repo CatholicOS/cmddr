@@ -16,7 +16,7 @@ import { issuerLocalPart, mintId } from '../ids.js';
 import { slugify } from '../slug.js';
 import { applyActa, citeKey, citeRef } from '../acta/join.js';
 import { categoryForHeading } from '../acta/categories.js';
-import { createFromActa } from '../acta/create.js';
+import { createFromActa, isReviewFirstFlag } from '../acta/create.js';
 import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, assertOverrideSubjectsKept, checkPins, pinKey, pinSuccessor } from '../acta/pins.js';
 import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
@@ -407,13 +407,13 @@ for (const j of pinJoins) {
 // pope's file; the collision and ordinal passes then run again over the merged set, and
 // any shelf id that changes as a result is a finding, printed here and listed in the
 // join report -- expected none.
-const creation = createFromActa(acta.result, allDocs);
+const creation = createFromActa(acta.result, allDocs, undefined, undefined, pinIndex);
 {
   const byReason = new Map<string, number>();
   for (const h of creation.held) byReason.set(h.reason, (byReason.get(h.reason) ?? 0) + 1);
   console.log(
     `Acta-born documents: ${creation.created.length} created (${creation.created.filter((c) => c.entry.series === 'ASS').length} from the ASS), ${creation.held.length} held (`
-    + [...byReason].sort().map(([r, n]) => `${r} ${n}`).join(', ') + ')',
+    + [...byReason].sort().map(([r, n]) => `${r} ${n}`).join(', ') + `), ${creation.flagged.length} flagged`,
   );
   for (const c of creation.created.filter((c) => c.record.idStatus === 'provisional')) {
     console.warn(`Provisional id (no incipit in the Acta index) ${c.record.issuerId} ${c.record.source?.shelf} ${c.record.date}: '${c.record.title}'`);
@@ -431,6 +431,28 @@ for (const [doc, before] of shelfIdsBefore) {
 assertPinnedIdsKept(idsBeforeCollisions, new Set(pins.filter((p) => p.idStatus === 'minted').map((p) => p.id)));
 assertIdsUnique(allDocs);
 assertOverrideSubjectsKept(overrideSubjects, pinJoins);
+// A pinned entry the widened or the in-run guard (#72) would have held is created, its id
+// being permanent, and named here for the owner's ruling: loud, never silent. Printed after
+// the collision and ordinal passes, so the id is the record's final one.
+// A candidate's id was captured before the collision pass: printed as the id its record
+// carries now (a created candidate's year form may have been re-minted to the full date).
+{
+  // Keyed by the id, the date and the title: two year-form candidates differ by date, two
+  // provisional ones of one date by title.
+  const finalKey = (id: string, d: { date: string; title: string }) => `${id}|${d.date}|${d.title}`;
+  const finalIds = new Map<string, string[]>();
+  for (const [doc, before] of idsBeforeCollisions) finalIds.set(finalKey(before, doc), [...(finalIds.get(finalKey(before, doc)) ?? []), doc.id]);
+  const finalId = (c: { id: string; date: string; title: string }) => (finalIds.get(finalKey(c.id, c)) ?? [c.id]).join(' or ');
+  // One by one, the flags to review first (a pinned record against a shelf record or a held new
+  // entry); the audit of pinned records against one another as one count, for the report to list.
+  const audit = creation.flagged.filter((f) => !isReviewFirstFlag(f));
+  for (const f of creation.flagged.filter(isReviewFirstFlag)) {
+    console.warn(`Flagged pinned record ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map(finalId).join(', ')}`);
+  }
+  if (audit.length) {
+    console.warn(`Flags on pinned records against other pinned records only: ${audit.length} on ${new Set(audit.map((f) => f.record)).size} records (listed in docs/superpowers/reports/2026-12-24-aas-ungated.md §4.2)`);
+  }
+}
 {
   const check = checkPins(allDocs, pins);
   for (const p of check.unclaimed) {

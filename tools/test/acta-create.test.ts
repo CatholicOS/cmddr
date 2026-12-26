@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import {
   createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
-  assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED,
+  assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED, LEGACY_GATE_NOTE,
+  candidateKey, heldCandidate,
 } from '../src/acta/create.js';
 import { matchActa, incipitSlug, POPE_ISSUERS } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
@@ -11,7 +12,7 @@ import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
 import { resolveIncipitCollisions } from '../src/harvest/collisions.js';
-import { isActaBornIn, loadActaPins, pinKey } from '../src/acta/pins.js';
+import { assertPinnedIdsKept, indexPins, isActaBornIn, loadActaPins, pinKey, type ActaPin } from '../src/acta/pins.js';
 import { mintId } from '../src/ids.js';
 import { slugify } from '../src/slug.js';
 import type { AssEntry } from '../src/acta/ass.js';
@@ -29,7 +30,8 @@ const doc = (over: Partial<DocumentRecord> & { id: string }): DocumentRecord => 
   issuerType: 'pope', date: '2023-02-20', ...over,
 });
 /** Match then create, as the orchestrator does. */
-const run = (entries: ActaEntry[], docs: DocumentRecord[]) => createFromActa(matchActa(entries, docs), docs, '2026-09-12');
+const run = (entries: ActaEntry[], docs: DocumentRecord[], pins?: Map<string, ActaPin[]>) =>
+  createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, pins);
 
 describe('createFromActa: what is created (spec §2, §4)', () => {
   it('creates a record for an unmatched entry of a created category, minted from the incipit', () => {
@@ -98,18 +100,25 @@ describe('createFromActa: what is created (spec §2, §4)', () => {
     expect(r.created[0]!.record.source!.shelf).toBe('aas/2020');
   });
 
-  it('creates two acts of one year with one incipit as two records (the orchestrator extends both to the full date)', () => {
-    const r = run([
+  it('creates two pinned acts of one year with one incipit as two records (the orchestrator extends both to the full date)', () => {
+    // Two new ones are held by the in-run guard (#72); pinned, both are kept and flagged.
+    const acts = [
       entry({ incipit: 'Venite benedicti', date: '2013-04-07', page: 1246 }),
       entry({ incipit: 'Venite, benedicti', date: '2013-11-10', page: 747 }),
-    ], []);
+    ];
+    const pins = indexPins(acts.map((e) => ({
+      id: mintId('rp:franciscus-i', e.incipit!, e.date, { fullDate: true }), idStatus: 'minted' as const, incipit: e.incipit!,
+      acta: { series: 'AAS' as const, volume: e.volume, year: e.year, page: e.page },
+    })));
+    const r = run(acts, [], pins);
     expect(r.created.map((c) => c.record.id)).toEqual(['mag:franciscus-i/venite-benedicti-2013', 'mag:franciscus-i/venite-benedicti-2013']);
     expect(r.held).toEqual([]);
+    expect(r.flagged.map((f) => f.reason)).toEqual(['same-incipit-elsewhere', 'same-incipit-elsewhere']);
   });
 
   it('notes, without holding, an incipit-less shelf record of the genre a day off', () => {
     const r = run([entry({ incipit: 'Et dabo vobis', date: '2015-05-16' })],
-      [doc({ id: 'mag:franciscus-i/apostolic-letter-2015-05-17', idStatus: 'provisional', date: '2015-05-17' })]);
+      [doc({ id: 'mag:franciscus-i/apostolic-letter-2015-05-17', idStatus: 'provisional', date: '2015-05-17' })], new Map());
     expect(r.created).toHaveLength(1);
     expect(r.created[0]!.notes).toEqual(['a provisional shelf record of the genre stands a day off: mag:franciscus-i/apostolic-letter-2015-05-17 (2015-05-17)']);
   });
@@ -125,19 +134,55 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
   });
 
   it('holds a harvested category the registry does not create from the Acta, with the curated reason', () => {
-    const r = run([entry({ category: 'EPISTULAE APOSTOLICAE', incipit: 'While we walk', description: 'Ad Episcopos Nigeriae', date: '2015-03-02' })], []);
-    expect(reasons(r)).toEqual([['not-created-category', []]]);
-    expect(r.held[0]!.note).toBe(NOT_CREATED['Epistulae Apostolicae']);
+    // *Epistulae Apostolicae* is created now (#72): only the occasional *Nuntii* is held. The entry
+    // is the act's own (AAS 107 (2015) 344), whose id the harvest of #72 pinned there.
+    const e = run([entry({ category: 'EPISTULAE APOSTOLICAE', incipit: 'While we walk', description: 'Ad Episcopos Nigeriae', date: '2015-03-02', volume: 107, year: 2015, page: 344 })], []);
+    expect(e.held).toEqual([]);
+    expect(e.created.map((c) => c.record.id)).toEqual(['mag:franciscus-i/while-we-walk-2015']);
     const n = run([entry({ category: 'NUNTII', incipit: null, description: 'Pro LVI Die Mundiali Pacis' })], []);
     expect(reasons(n)).toEqual([['not-created-category', []]]);
+    expect(n.held[0]!.note).toBe(NOT_CREATED['Nuntii']);
   });
 
-  it('holds a pope whose shelf for the class is not harvested, and an unknown pope', () => {
-    // Benedict XVI's page lists no bulls shelf, so a decretal of his is held.
-    const r = run([entry({ pope: 'Benedictus XVI', category: 'LITTERAE DECRETALES', incipit: 'Ego autem', date: '2010-05-30' })], []);
-    expect(reasons(r)).toEqual([['shelf-not-harvested', []]]);
+  it('restores the pre-#72 shelf gate under legacyGate, for the ungated report only', () => {
+    const legacy = (entries: ActaEntry[]) => {
+      const m = matchActa(entries, []);
+      return createFromActa(m, [], '2026-09-12', ASS_DISTINCT, new Map(), { legacyGate: true });
+    };
+    const decretal = entry({ pope: 'Benedictus XVI', category: 'LITTERAE DECRETALES', incipit: 'Ego autem', date: '2010-05-30' });
+    const g = legacy([decretal]);
+    expect(g.created).toEqual([]);
+    expect(reasons(g)).toEqual([['not-created-category', []]]);
+    expect(g.held[0]!.note).toBe(`${LEGACY_GATE_NOTE}: the bulls shelf is not harvested for rp:benedictus-xvi`);
+    // The gate's holds are marked on the row, for the report to tell them from the guards' (ruling 6d).
+    expect(g.held.map((h) => h.legacyGate)).toEqual([true]);
+    // The three categories #72 began creating were not created at all, for any pope.
+    const ep = legacy([entry({ category: 'EPISTULAE APOSTOLICAE', incipit: 'While we walk', description: 'Ad Episcopos Nigeriae', date: '2015-03-02' })]);
+    expect(ep.created).toEqual([]);
+    expect(ep.held[0]!.note).toBe(`${LEGACY_GATE_NOTE}: Epistulae Apostolicae was not created from the Acta`);
+    expect(ep.held.map((h) => h.legacyGate)).toEqual([true]);
+    // A guard's hold in the same run carries no mark.
+    const n = legacy([entry({ category: 'NUNTII', incipit: null, description: 'Pro LVI Die Mundiali Pacis' })]);
+    expect(n.held.map((h) => [h.reason, h.legacyGate])).toEqual([['not-created-category', undefined]]);
+    // A category whose shelf the pope's file carries passes the gate as before.
+    expect(legacy([entry({ page: 263 })]).created.map((c) => c.record.id)).toEqual(['mag:franciscus-i/ius-nativum-2023']);
+  });
+
+  it('creates a decretal of Benedict XVI, whose bulls shelf is not harvested: no shelf gate (#72)', () => {
+    const r = run([entry({ pope: 'Benedictus XVI', category: 'LITTERAE DECRETALES', incipit: 'Ego autem', date: '2010-05-30' })], [], new Map());
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:benedictus-xvi/ego-autem-2010']);
     const u = run([entry({ pope: 'Leo XIV', date: '2025-05-09' })], []);
     expect(reasons(u)).toEqual([['pope-not-harvested', []]]);
+  });
+
+  it('creates a Litterae pastorales and a Nuntius televisificus entry as letter and message', () => {
+    const r = run([
+      entry({ pope: 'Benedictus XVI', category: 'LITTERAE PASTORALES', incipit: null, description: 'Ad Catholicos Hiberniae', date: '2010-03-19', year: 2010, volume: 102, page: 209 }),
+      entry({ pope: 'Benedictus XVI', category: 'NUNTII TELEVISIFICI', incipit: null, description: 'Ad participes conventus', date: '2010-05-01', year: 2010, volume: 102, page: 300 }),
+    ], []);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.genre)).toEqual(['letter', 'message']);
   });
 
   it('holds an entry dated before the pope\'s election: an earlier pontificate\'s act in brackets with no pope named', () => {
@@ -206,29 +251,350 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
 
   it('holds the same incipit elsewhere in the pontificate: same genre on any date, or any genre in the year', () => {
     const genre = run([entry({ category: 'CONSTITUTIONES APOSTOLICAE', incipit: 'Quo firmiores', date: '2017-05-04' })],
-      [doc({ id: 'mag:franciscus-i/quo-firmiores-2013', incipit: 'Quo firmiores', genre: 'papal-bull', characteristics: ['apostolic-constitution'], date: '2013-05-01' })]);
+      [doc({ id: 'mag:franciscus-i/quo-firmiores-2013', incipit: 'Quo firmiores', genre: 'papal-bull', characteristics: ['apostolic-constitution'], date: '2013-05-01' })], new Map());
     expect(reasons(genre)).toEqual([['same-incipit-elsewhere', ['mag:franciscus-i/quo-firmiores-2013']]]);
     // Another genre, another date, same year: the collision rule would re-mint the shelf id.
     const year = run([entry({ category: 'LITTERAE DECRETALES', incipit: 'Venite benedicti', date: '2022-05-15' })],
-      [doc({ id: 'mag:franciscus-i/venite-benedicti-2022', incipit: 'Venite benedicti', date: '2022-11-06' })]);
+      [doc({ id: 'mag:franciscus-i/venite-benedicti-2022', incipit: 'Venite benedicti', date: '2022-11-06' })], new Map());
     expect(reasons(year)).toEqual([['same-incipit-elsewhere', ['mag:franciscus-i/venite-benedicti-2022']]]);
-    // Another genre, another year: two acts can share an incipit; created.
+    // Another genre, another year: held too since the shelf gate went (#72), by the widened check.
     const other = run([entry({ category: 'LITTERAE DECRETALES', incipit: 'Venite benedicti', date: '2022-05-15' })],
-      [doc({ id: 'mag:franciscus-i/venite-benedicti-2013', incipit: 'Venite benedicti', date: '2013-11-10' })]);
-    expect(other.created).toHaveLength(1);
+      [doc({ id: 'mag:franciscus-i/venite-benedicti-2013', incipit: 'Venite benedicti', date: '2013-11-10' })], new Map());
+    expect(other.created).toEqual([]);
+    expect(reasons(other)).toEqual([['same-incipit-elsewhere', ['mag:franciscus-i/venite-benedicti-2013']]]);
+    expect(other.held[0]!.note).toContain('another genre and another year');
+  });
+
+  describe('the widened AAS guard (#72): every record of the pope, pinned entries flagged', () => {
+    const quasPrimas = doc({
+      id: 'mag:pius-xi/quas-primas-1925', incipit: 'Quas primas', genre: 'encyclical', issuerId: 'rp:pius-xi', date: '1925-12-11',
+      source: { url: 'https://x/y', shelf: 'encyclicals', retrieved: '2026-01-01' },
+    });
+    const letter = entry({
+      pope: 'Pius XI', series: 'AAS', volume: 22, year: 1930, page: 9001, category: 'EPISTULAE', date: '1930-03-02',
+      incipit: 'Quas primas', description: 'Ad Episcopos', raw: '2 Martii 1930 Quas primas. Ad Episcopos .... 9001',
+    });
+    const pinOn = (e: ActaEntry, id: string, idStatus: ActaPin['idStatus'] = 'minted'): Map<string, ActaPin[]> => indexPins([{
+      id, idStatus, ...(e.incipit !== null && idStatus === 'minted' ? { incipit: e.incipit } : {}),
+      acta: { series: 'AAS', volume: e.volume, year: e.year, ...(e.part ? { part: e.part } : {}), page: e.page },
+    }]);
+    const create = (entries: ActaEntry[], docs: DocumentRecord[], pins: Map<string, ActaPin[]>) =>
+      createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, pins);
+
+    it('holds a new AAS entry whose incipit a record of another genre and year carries (widened same-incipit)', () => {
+      const r = create([letter], [quasPrimas], new Map());
+      expect(r.created).toEqual([]);
+      expect(reasons(r)).toEqual([['same-incipit-elsewhere', ['mag:pius-xi/quas-primas-1925']]]);
+      expect(r.flagged).toEqual([]);
+    });
+
+    it('creates and flags a pinned AAS entry that only the widened check fires on', () => {
+      const r = create([letter], [quasPrimas], pinOn(letter, 'mag:pius-xi/quas-primas-1930'));
+      expect(r.held).toEqual([]);
+      expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/quas-primas-1930']);
+      expect(r.flagged.map((f) => [f.record.id, f.reason, f.candidates.map((c) => c.id)]))
+        .toEqual([['mag:pius-xi/quas-primas-1930', 'same-incipit-elsewhere', ['mag:pius-xi/quas-primas-1925']]]);
+      expect(r.flagged[0]!.entry).toBe(letter);
+      // Against a shelf record: not an audit of the pinned records alone (§4.1 of the ungated report).
+      expect(r.flagged[0]!.pinnedOnly).toBe(false);
+      // A pin of another act on the reference is not this entry's: held, as a new entry is.
+      const other = create([letter], [quasPrimas], pinOn(letter, 'mag:pius-xi/aliud-1930'));
+      expect(reasons(other)).toEqual([['same-incipit-elsewhere', ['mag:pius-xi/quas-primas-1925']]]);
+      expect(other.flagged).toEqual([]);
+    });
+
+    it('still holds a pinned entry that an existing check fires on', () => {
+      const sameDay = { ...quasPrimas, id: 'mag:pius-xi/quas-primas-1930', date: letter.date };
+      const r = create([letter], [sameDay], pinOn(letter, 'mag:pius-xi/quas-primas-1930'));
+      expect(r.created).toEqual([]);
+      expect(r.flagged).toEqual([]);
+      expect(reasons(r)).toEqual([['class-mismatch', ['mag:pius-xi/quas-primas-1930']]]);
+    });
+
+    it('holds a Nuntius televisificus beside a same-date World Day message with series', () => {
+      const tv = entry({
+        pope: 'Benedictus XVI', category: 'NUNTII TELEVISIFICI', incipit: null, description: 'Ad participes conventus',
+        date: '2010-05-01', year: 2010, volume: 102, page: 9002,
+      });
+      const worldDay = doc({
+        id: 'mag:benedictus-xvi/world-day-of-prayer-for-vocations-2010', genre: 'message', issuerId: 'rp:benedictus-xvi', date: '2010-05-01',
+        series: { id: 'world-day-of-prayer-for-vocations', year: 2010 },
+      });
+      // The join sends the entry to the message, the one record of the class on the date: never created.
+      expect(matchActa([tv], [worldDay]).matches.map((m) => m.documentId)).toEqual([worldDay.id]);
+      // Released to the creator (a claim the join drops), the guard holds it, pinned or not.
+      for (const pins of [new Map<string, ActaPin[]>(), pinOn(tv, 'mag:benedictus-xvi/message-2010-05-01', 'provisional')]) {
+        const released = { ...matchActa([], []), unmatched: [{ entry: tv, sameDate: [], nearMisses: [] }] };
+        const r = createFromActa(released, [worldDay], '2026-09-12', ASS_DISTINCT, pins);
+        expect(r.created).toEqual([]);
+        expect(r.flagged).toEqual([]);
+        expect(reasons(r)).toEqual([['possible-identity', ['mag:benedictus-xvi/world-day-of-prayer-for-vocations-2010']]]);
+      }
+    });
+  });
+
+  describe('the in-run guard (#72): created candidates against one another and the pins', () => {
+    const first = entry({
+      pope: 'Pius XI', series: 'AAS', volume: 22, year: 1930, page: 101, category: 'EPISTULAE', date: '1930-03-02',
+      incipit: 'Cum proxime', description: 'Ad Episcopos', raw: '2 Martii 1930 Cum proxime. Ad Episcopos .... 101',
+    });
+    const second = { ...first, volume: 23, year: 1931, page: 202, date: '1931-05-10', raw: '10 Maii 1931 Cum proxime. Ad Episcopos .... 202' };
+    const pinned = (e: ActaEntry, id: string): Map<string, ActaPin[]> =>
+      indexPins([{ id, idStatus: 'minted', incipit: e.incipit!, acta: { series: 'AAS', volume: e.volume, year: e.year, page: e.page } }]);
+
+    it('holds both of two new AAS entries of one pope with one incipit in different volumes', () => {
+      const r = run([first, second], [], new Map());
+      expect(r.created).toEqual([]);
+      expect(r.flagged).toEqual([]);
+      expect(reasons(r)).toEqual([
+        ['same-incipit-elsewhere', ['mag:pius-xi/cum-proxime-1931']],
+        ['same-incipit-elsewhere', ['mag:pius-xi/cum-proxime-1930']],
+      ]);
+      expect(r.held[0]!.note).toContain('AAS 23 (1931) 202');
+      expect(r.held[1]!.note).toContain('AAS 22 (1930) 101');
+    });
+
+    it('holds the new entry and flags the pinned one when they share an incipit', () => {
+      const r = run([first, second], [], pinned(first, 'mag:pius-xi/cum-proxime-1930'));
+      expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930']);
+      expect(reasons(r)).toEqual([['same-incipit-elsewhere', ['mag:pius-xi/cum-proxime-1930']]]);
+      expect(r.held[0]!.entry).toBe(second);
+      expect(r.held[0]!.note).toContain('AAS 22 (1930) 101');
+      expect(r.flagged.map((f) => [f.record.id, f.reason, f.candidates.map((c) => c.id)]))
+        .toEqual([['mag:pius-xi/cum-proxime-1930', 'same-incipit-elsewhere', ['mag:pius-xi/cum-proxime-1931']]]);
+      expect(r.flagged[0]!.note).toContain('AAS 23 (1931) 202');
+      // Against a held new entry of the run: §4.1.
+      expect(r.flagged[0]!.pinnedOnly).toBe(false);
+      // Two pinned acts of one incipit are both kept, each flagged: a pin is never held.
+      const both = indexPins([...pinned(first, 'mag:pius-xi/cum-proxime-1930').values(), ...pinned(second, 'mag:pius-xi/cum-proxime-1931').values()].flat());
+      const kept = run([first, second], [], both);
+      expect(kept.held).toEqual([]);
+      expect(kept.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930', 'mag:pius-xi/cum-proxime-1931']);
+      expect(kept.flagged.map((f) => [f.record.id, f.reason])).toEqual([
+        ['mag:pius-xi/cum-proxime-1930', 'same-incipit-elsewhere'], ['mag:pius-xi/cum-proxime-1931', 'same-incipit-elsewhere'],
+      ]);
+      // Each against the other pinned record only: an audit of the Acta-born records (§4.2).
+      expect(kept.flagged.map((f) => f.pinnedOnly)).toEqual([true, true]);
+      // A third, new entry of the incipit joins the candidates: the flags are no longer pinned-only.
+      const third = { ...first, volume: 24, year: 1932, page: 404, date: '1932-01-06', raw: '6 Ian. 1932 Cum proxime. Ad Episcopos .... 404' };
+      const mixed = run([first, second, third], [], both);
+      expect(mixed.held.map((h) => h.entry)).toEqual([third]);
+      expect(mixed.flagged.map((f) => [f.record.id, f.pinnedOnly])).toEqual([
+        ['mag:pius-xi/cum-proxime-1930', false], ['mag:pius-xi/cum-proxime-1931', false],
+      ]);
+    });
+
+    it('holds a new entry whose slug and year a pinned id carries, rather than re-minting the pin', () => {
+      const sameYear = { ...second, volume: 22, year: 1930, page: 303, date: '1930-11-10' };
+      const pins = pinned(first, 'mag:pius-xi/cum-proxime-1930');
+      const r = run([first, sameYear], [], pins);
+      expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930']);
+      expect(r.created[0]!.entry).toBe(first);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[sameYear, 'id-collision']]);
+      expect(r.held[0]!.note).toContain('AAS 22 (1930) 101');
+      // The pin protects its id with its record absent from the run (held, or joined to a shelf record).
+      const alone = run([sameYear], [], pins);
+      expect(alone.created).toEqual([]);
+      expect(alone.held.map((h) => h.reason)).toEqual(['id-collision']);
+      expect(alone.held[0]!.note).toContain('would put the pinned id through the collision pass');
+      // A full-date pin is left alone by the collision pass: the hold stands, as an identity question.
+      const fullDate = run([sameYear], [], pinned(first, 'mag:pius-xi/cum-proxime-1930-03-02'));
+      expect(fullDate.held.map((h) => h.reason)).toEqual(['id-collision']);
+      expect(fullDate.held[0]!.note).toContain('the pinned act mag:pius-xi/cum-proxime-1930-03-02 (pinned on AAS 22 (1930) 101) shares the incipit *Cum proxime* and the year 1930; a human decides whether the entry is the same act');
+      expect(fullDate.held[0]!.note).not.toContain('collision pass');
+    });
+
+    it('gives the retained record its full-date pin when the guard holds its only same-year peer (PR #79)', () => {
+      // The pin was minted to the full date beside a peer of the year; the peer is now held,
+      // so no surviving record leads the collision pass to restore the full date.
+      const sameYear = { ...second, volume: 22, year: 1930, page: 303, date: '1930-11-10' };
+      const pinnedId = 'mag:pius-xi/cum-proxime-1930-03-02';
+      const pins = pinned(first, pinnedId);
+      const r = run([first, sameYear], [], pins);
+      expect(r.created.map((c) => [c.entry, c.record.id])).toEqual([[first, pinnedId]]);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[sameYear, 'id-collision']]);
+      // As the orchestrator runs it: the collision pass leaves the lone full-date id alone, and the pin guard passes.
+      const records = r.created.map((c) => c.record);
+      const before = new Map(records.map((d) => [d, d.id]));
+      resolveIncipitCollisions(records);
+      expect(records.map((d) => d.id)).toEqual([pinnedId]);
+      expect(() => assertPinnedIdsKept(before, new Set([pinnedId]))).not.toThrow();
+      // Beside a same-year peer the run keeps (both pinned), the year form stands for the collision pass to extend.
+      const both = indexPins([...pins.values(), ...pinned(sameYear, 'mag:pius-xi/cum-proxime-1930-11-10').values()].flat());
+      const kept = run([first, sameYear], [], both);
+      expect(kept.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930', 'mag:pius-xi/cum-proxime-1930']);
+    });
+
+    it('names the restored full-date id in the holds and flags that cite the retained record (PR #79)', () => {
+      const fullFirst = 'mag:pius-xi/cum-proxime-1930-03-02';
+      const fullSecond = 'mag:pius-xi/cum-proxime-1931-05-10';
+      // (1) A new entry of another year held against the pinned record: its candidate is the record's restored id.
+      const one = run([first, second], [], pinned(first, fullFirst));
+      expect(one.created.map((c) => c.record.id)).toEqual([fullFirst]);
+      expect(one.held.map((h) => [h.entry, h.candidates.map((c) => c.id)])).toEqual([[second, [fullFirst]]]);
+      const written = new Set(one.created.map((c) => candidateKey(c.record)));
+      expect(heldCandidate(one.held[0]!.candidates[0]!, written)).toBe(false);
+      // (2) Two pinned records of other years, each restored: each flag's candidate is the other's restored id.
+      const both = indexPins([...pinned(first, fullFirst).values(), ...pinned(second, fullSecond).values()].flat());
+      const two = run([first, second], [], both);
+      expect(two.created.map((c) => c.record.id)).toEqual([fullFirst, fullSecond]);
+      expect(two.flagged.map((f) => [f.record.id, f.candidates.map((c) => c.id)])).toEqual([[fullFirst, [fullSecond]], [fullSecond, [fullFirst]]]);
+      // (3) Two entries of one date with one incipit: the held one's note names the kept record by its restored id.
+      const twin = { ...first, page: 120, raw: '2 Martii 1930 Cum proxime. Ad Episcopos .... 120' };
+      const three = run([first, twin], [], pinned(first, fullFirst));
+      expect(three.created.map((c) => c.record.id)).toEqual([fullFirst]);
+      expect(three.held.map((h) => h.entry)).toEqual([twin]);
+      expect(three.held[0]!.note).toContain(`the pinned record ${fullFirst} is kept`);
+      expect(three.held[0]!.note).not.toMatch(/cum-proxime-1930(?![-\w])/);
+      // The flag's candidate is the held twin, not the kept record: it keeps its own year-form id and stays held.
+      const w3 = new Set(three.created.map((c) => candidateKey(c.record)));
+      expect(three.flagged.map((f) => [f.record.id, f.candidates.map((c) => c.id)])).toEqual([[fullFirst, ['mag:pius-xi/cum-proxime-1930']]]);
+      expect(heldCandidate(three.flagged[0]!.candidates[0]!, w3)).toBe(true);
+    });
+
+    it('leaves a pin of another reference by its own id when the kept record of its key is restored (PR #79)', () => {
+      const fullFirst = 'mag:pius-xi/cum-proxime-1930-03-02';
+      const yearPin = 'mag:pius-xi/cum-proxime-1930';
+      // A year-form pin on a reference absent from the run, and the kept record's own full-date pin, share a key.
+      const pins = indexPins([...pinned(first, fullFirst).values(), ...pinned({ ...first, page: 999 }, yearPin).values()].flat());
+      const later = { ...first, page: 300, date: '1930-06-01', raw: '1 Iunii 1930 Cum proxime. Ad Episcopos .... 300' };
+      const r = run([first, later], [], pins);
+      expect(r.created.map((c) => c.record.id)).toEqual([fullFirst]);
+      const h = r.held.find((x) => x.entry === later)!;
+      expect(h.note).toContain(`${yearPin} (pinned on AAS 22 (1930) 999)`);
+      expect(h.note).not.toContain(`${fullFirst} (pinned on AAS 22 (1930) 999)`);
+    });
+
+    it('holds an incipit-less new entry beside a created act of the date on another reference', () => {
+      const bare = { ...first, page: 404, incipit: null, raw: '2 Martii 1930 Ad Episcopos .... 404' };
+      const r = run([first, bare], [], new Map());
+      expect(r.created).toEqual([]);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[first, 'possible-identity'], [bare, 'possible-identity']]);
+      expect(r.held[1]!.note).toContain('AAS 22 (1930) 101');
+    });
+
+    it('creates a pinned incipit-less act and holds a new entry of the date on another reference (in-run possible-identity)', () => {
+      const bare = { ...first, page: 404, incipit: null, raw: '2 Martii 1930 Ad Episcopos .... 404' };
+      const pins = indexPins([{ id: 'mag:pius-xi/letter-1930-03-02', idStatus: 'provisional', acta: { series: 'AAS', volume: 22, year: 1930, page: 404 } }]);
+      const r = run([first, bare], [], pins);
+      expect(r.created.map((c) => c.entry)).toEqual([bare]);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[first, 'possible-identity']]);
+      expect(r.flagged.map((f) => [f.entry, f.reason, f.candidates.map((c) => c.id), f.pinnedOnly]))
+        .toEqual([[bare, 'possible-identity', ['mag:pius-xi/cum-proxime-1930'], false]]);
+      expect(r.flagged[0]!.note).toContain('AAS 22 (1930) 101');
+    });
+
+    it('merges the run\'s candidates into the flag the widened guard raised on a pinned record', () => {
+      const shelf = doc({
+        id: 'mag:pius-xi/cum-proxime-1925', incipit: 'Cum proxime', genre: 'encyclical', issuerId: 'rp:pius-xi', date: '1925-12-11',
+        source: { url: 'https://x/y', shelf: 'encyclicals', retrieved: '2026-01-01' },
+      });
+      // Both pinned: a new one would be held by the widened guard and never reach the in-run guard.
+      const both = indexPins([...pinned(first, 'mag:pius-xi/cum-proxime-1930').values(), ...pinned(second, 'mag:pius-xi/cum-proxime-1931').values()].flat());
+      const r = run([first, second], [shelf], both);
+      expect(r.held).toEqual([]);
+      expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930', 'mag:pius-xi/cum-proxime-1931']);
+      // One flag per record and reason: the shelf record and the other pinned record, the two notes joined;
+      // a shelf candidate keeps the flag out of the pinned-only audit.
+      expect(r.flagged.map((f) => [f.record.id, f.reason, f.candidates.map((c) => c.id), f.pinnedOnly])).toEqual([
+        ['mag:pius-xi/cum-proxime-1930', 'same-incipit-elsewhere', ['mag:pius-xi/cum-proxime-1925', 'mag:pius-xi/cum-proxime-1931'], false],
+        ['mag:pius-xi/cum-proxime-1931', 'same-incipit-elsewhere', ['mag:pius-xi/cum-proxime-1925', 'mag:pius-xi/cum-proxime-1930'], false],
+      ]);
+      expect(r.flagged[0]!.note).toContain('1925-12-11');
+      expect(r.flagged[0]!.note).toContain('; another entry of the run carries the same incipit (AAS 23 (1931) 202');
+    });
+
+    // Spec §4.3: a record that already exists is not re-held. The older post-passes (page-shared,
+    // the ASS/AAS slug-and-year pass, the same-date same-incipit pass) hold the new members of a
+    // group with one pinned member and flag the pinned one.
+    it('keeps and flags a pinned record whose page a new entry cites (page-shared), holding the new one', () => {
+      const onPage = { ...first, incipit: 'Alia res', date: '1930-03-05', raw: '5 Martii 1930 Alia res. Ad Episcopos .... 101' };
+      const r = run([first, onPage], [], pinned(first, 'mag:pius-xi/cum-proxime-1930'));
+      expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930']);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[onPage, 'page-shared']]);
+      expect(r.held[0]!.note).toContain('the pinned record mag:pius-xi/cum-proxime-1930 is kept');
+      expect(r.flagged.map((f) => [f.record.id, f.reason, f.candidates.map((c) => c.id), f.pinnedOnly]))
+        .toEqual([['mag:pius-xi/cum-proxime-1930', 'possible-identity', ['mag:pius-xi/alia-res-1930'], false]]);
+      expect(r.flagged[0]!.note).toContain('AAS:22:101');
+      // Two pinned records on one page keep today's behaviour: both held, loudly.
+      const both = indexPins([...pinned(first, 'mag:pius-xi/cum-proxime-1930').values(), ...pinned(onPage, 'mag:pius-xi/alia-res-1930').values()].flat());
+      const loud = run([first, onPage], [], both);
+      expect(loud.created).toEqual([]);
+      expect(loud.held.map((h) => h.reason)).toEqual(['page-shared', 'page-shared']);
+    });
+
+    it('keeps and flags a pinned record beside a new entry of its date and incipit (id-collision), holding the new one', () => {
+      const twice = { ...first, page: 202, raw: '2 Martii 1930 Cum proxime. Ad Episcopos .... 202' };
+      const r = run([first, twice], [], pinned(first, 'mag:pius-xi/cum-proxime-1930'));
+      expect(r.created.map((c) => c.entry)).toEqual([first]);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[twice, 'id-collision']]);
+      expect(r.held[0]!.note).toContain('the pinned record mag:pius-xi/cum-proxime-1930 is kept');
+      expect(r.flagged.map((f) => [f.record.id, f.reason, f.pinnedOnly])).toEqual([['mag:pius-xi/cum-proxime-1930', 'possible-identity', false]]);
+      expect(r.flagged[0]!.note).toContain('AAS 22 (1930) 202');
+      // Two pinned keep today's behaviour.
+      const both = indexPins([{ id: 'mag:pius-xi/cum-proxime-1930', idStatus: 'minted', incipit: 'Cum proxime', acta: { series: 'AAS', volume: 22, year: 1930, page: 101 } },
+        { id: 'mag:pius-xi/cum-proxime-1930', idStatus: 'minted', incipit: 'Cum proxime', acta: { series: 'AAS', volume: 22, year: 1930, page: 202 } }]);
+      expect(run([first, twice], [], both).held.map((h) => h.reason)).toEqual(['id-collision', 'id-collision']);
+    });
+
+    // PR #79 (CodeRabbit): a pinned record absent from the run is compared by incipit across years,
+    // as a present one is (spec §4.3), not by its slug and year alone.
+    it('holds a new entry whose incipit a pinned record absent from the run carries in another year', () => {
+      const r = run([second], [], pinned(first, 'mag:pius-xi/cum-proxime-1930'));
+      expect(r.created).toEqual([]);
+      expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[second, 'same-incipit-elsewhere']]);
+      expect(r.held[0]!.note).toContain('mag:pius-xi/cum-proxime-1930 (pinned on AAS 22 (1930) 101)');
+      // A distinct-acts row (ACTA_DISTINCT) naming the pin's reference lets it through.
+      const distinct = { 'AAS:22:101': { distinctFrom: ['AAS:23:202'], evidence: 'test' } };
+      const through = createFromActa(matchActa([second], []), [], '2026-09-12', ASS_DISTINCT, pinned(first, 'mag:pius-xi/cum-proxime-1930'), { actaDistinct: distinct });
+      expect(through.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1931']);
+    });
+
+    it('creates two entries of one incipit an ACTA_DISTINCT row rules distinct acts, and holds them without it', () => {
+      const distinct = { 'AAS:22:101': { distinctFrom: ['AAS:23:202'], evidence: 'test' } };
+      const r = createFromActa(matchActa([first, second], []), [], '2026-09-12', ASS_DISTINCT, new Map(), { actaDistinct: distinct });
+      expect(r.held).toEqual([]);
+      expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-xi/cum-proxime-1930', 'mag:pius-xi/cum-proxime-1931']);
+      // Without the row both are held, as above; a row naming another reference releases neither.
+      const other = createFromActa(matchActa([first, second], []), [], '2026-09-12', ASS_DISTINCT, new Map(), { actaDistinct: { 'AAS:22:101': { distinctFrom: ['AAS:23:203'], evidence: 'test' } } });
+      expect(other.created).toEqual([]);
+      expect(other.held.map((h) => h.reason)).toEqual(['same-incipit-elsewhere', 'same-incipit-elsewhere']);
+    });
+
+    // PR #79 (CodeRabbit, architecture): a provisional pin protects its reference's ordinal, not
+    // whatever act the reference now carries; its genre and date must be the record's.
+    it('counts a provisional pin as the record\'s only where its genre and date, ordinal stripped, are the record\'s', () => {
+      const substitute = { ...first, page: 404, date: '1930-05-01', incipit: null, description: 'Ad Episcopum Alium', raw: '1 Maii 1930 Ad Episcopum Alium .... 404' };
+      const other = { ...first, page: 500, date: '1930-05-01', incipit: 'Aliud opus', description: 'Ad Quendam', raw: '1 Maii 1930 Aliud opus. Ad Quendam .... 500' };
+      const provisional = (id: string) => indexPins([{ id, idStatus: 'provisional', acta: { series: 'AAS', volume: 22, year: 1930, page: 404 } }]);
+      // The pin names another date: not the record's pin, and the two new entries are held alike.
+      const stale = run([substitute, other], [], provisional('mag:pius-xi/letter-1930-03-02'));
+      expect(stale.created).toEqual([]);
+      expect(stale.held.map((h) => [h.entry.page, h.reason])).toEqual([[404, 'possible-identity'], [500, 'possible-identity']]);
+      // Another genre: the same.
+      expect(run([substitute, other], [], provisional('mag:pius-xi/apostolic-letter-1930-05-01')).created).toEqual([]);
+      // The record's genre and date, with an ordinal: pinned, kept and flagged, the other held.
+      const kept = run([substitute, other], [], provisional('mag:pius-xi/letter-1930-05-01-2'));
+      expect(kept.created.map((c) => c.entry)).toEqual([substitute]);
+      expect(kept.held.map((h) => [h.entry, h.reason])).toEqual([[other, 'possible-identity']]);
+    });
   });
 
   it('counts a brief as another genre for the guards, as it was before in-forma-brevis replaced the brief genre', () => {
-    // Romanorum Pontificum (Benedict XV): the 1916 brief of the briefs shelf holds neither the
-    // 1914 nor the 1921 apostolic letter the AAS index prints under the same common incipit.
+    // Romanorum Pontificum (Benedict XV): the 1916 brief of the briefs shelf is not of the genre
+    // of the 1914 apostolic letter the AAS index prints under the same common incipit. Since the
+    // shelf gate went (#72) the widened check reads every genre, so it holds the letter all the
+    // same; the note says which reach fired.
     const brief = doc({ id: 'mag:benedictus-xv/romanorum-pontificum-1916', incipit: 'Romanorum Pontificum', characteristics: ['in-forma-brevis'], date: '1916-02-25', issuerId: 'rp:benedictus-xv' });
-    const r = run([entry({ series: 'AAS', volume: 7, year: 1915, pope: 'Benedictus XV', incipit: 'Romanorum Pontificum', date: '1914-12-31' })], [brief]);
-    expect(r.held).toEqual([]);
-    expect(r.created.map((c) => c.record.id)).toEqual(['mag:benedictus-xv/romanorum-pontificum-1914']);
-    // Without the characteristic it is a record of the genre, and the guard holds.
+    const r = run([entry({ series: 'AAS', volume: 7, year: 1915, pope: 'Benedictus XV', incipit: 'Romanorum Pontificum', date: '1914-12-31' })], [brief], new Map());
+    expect(r.created).toEqual([]);
+    expect(reasons(r)).toEqual([['same-incipit-elsewhere', ['mag:benedictus-xv/romanorum-pontificum-1916']]]);
+    expect(r.held[0]!.note).toContain('another genre and another year');
+    // Without the characteristic it is a record of the genre, and the old check holds.
     const letter = run([entry({ series: 'AAS', volume: 7, year: 1915, pope: 'Benedictus XV', incipit: 'Romanorum Pontificum', date: '1914-12-31' })],
-      [{ ...brief, characteristics: undefined }]);
+      [{ ...brief, characteristics: undefined }], new Map());
     expect(reasons(letter)).toEqual([['same-incipit-elsewhere', ['mag:benedictus-xv/romanorum-pontificum-1916']]]);
+    expect(letter.held[0]!.note).toContain('a record of the genre, or of the year');
   });
 
   it('holds both of two entries of one date with one incipit: the id scheme cannot tell them apart', () => {
@@ -346,14 +712,15 @@ describe('createFromActa on the volumes (acta volumes spec §5)', () => {
     expect(idx.created[0]!.record.source).toEqual({ url: null, shelf: 'aas/2012', retrieved: '2026-09-12' });
   });
 
-  it('creates an Epistula only for a pope whose letters shelf is harvested', () => {
-    const letter = (pope: string, date: string) => entry({
-      pope, category: 'EPISTOLAE', date, year: 1931, volume: 23, incipit: 'Quoniam annus', description: 'Ad R. P. D. Iulium Zichy', page: 49,
+  it('creates an Epistula for any pope (#72)', () => {
+    const letter = (pope: string, date: string, page = 49) => entry({
+      pope, category: 'EPISTOLAE', date, year: 1931, volume: 23, incipit: 'Quoniam annus', description: 'Ad R. P. D. Iulium Zichy', page,
     });
     const created = run([letter('Pius XI', '1930-12-13')], []);
     expect(created.created.map((c) => [c.record.id, c.record.genre, c.record.sourceGenreLabel])).toEqual([['mag:pius-xi/quoniam-annus-1930', 'letter', 'Epistulae']]);
-    const held = run([letter('Benedictus XV', '1917-12-13'), letter('Franciscus', '2023-12-13')], []);
-    expect(held.held.map((h) => h.reason)).toEqual(['shelf-not-harvested', 'shelf-not-harvested']);
+    const other = run([letter('Benedictus XV', '1917-12-13'), letter('Franciscus', '2023-12-13', 50)], []);
+    expect(other.held).toEqual([]);
+    expect(other.created.map((c) => c.record.id.split('/')[1])).toEqual(['quoniam-annus-1917', 'quoniam-annus-2023']);
   });
 
   it('holds an entry whose page a matched document or another entry already cites, the note agreeing in number', () => {
@@ -372,6 +739,16 @@ describe('createFromActa on the volumes (acta volumes spec §5)', () => {
     // A match and one other entry: plural.
     const mixed = run([entry({ page: 263 }), entry({ incipit: 'Alterum opus', date: '2023-02-21', page: 263 }), entry({ incipit: 'Tertium opus', date: '2023-02-22', page: 263 })], [shelf]);
     expect(notes(mixed)).toEqual(Array(2).fill(['page-shared', 'a matched shelf document and 1 other entry of the index cite']));
+  });
+
+  // PR #79 (CodeRabbit): a pinned entry on a page a matched shelf document cites is no flag but an
+  // identity question; writing both would fail invariant 25 after the harvest, so it fails before.
+  it('throws, naming the page, the shelf record and the pin, when a pinned entry shares its page with a matched shelf document', () => {
+    const shelf = doc({ id: 'mag:franciscus-i/ius-nativum-2023', incipit: 'Ius nativum', date: '2023-02-20' });
+    const alt = entry({ incipit: 'Alterum opus', date: '2023-02-21', page: 263 });
+    const pins = indexPins([{ id: 'mag:franciscus-i/alterum-opus-2023', idStatus: 'minted', incipit: 'Alterum opus', acta: { series: 'AAS', volume: 115, year: 2023, page: 263 } }]);
+    expect(() => run([entry({ page: 263 }), alt], [shelf], pins))
+      .toThrow(/AAS:115:263.*mag:franciscus-i\/ius-nativum-2023.*mag:franciscus-i\/alterum-opus-2023.*ACTA_SHARED_PAGES/);
   });
 
   it('never creates a month-only entry, and holds an OCR-damaged incipit or toponym', () => {
@@ -396,7 +773,8 @@ describe('createFromActa on the volumes (acta volumes spec §5)', () => {
     const typeset = run([
       entry({ pope: 'Franciscus', year: 2019, volume: 111, category: 'LITTERAE APOSTOLICAE MOTU PROPRIO DATAE', date: '2019-06-01', page: 1, incipit: 'Lex N. DCXXVI', description: 'De re', raw: 'x' }),
       entry({ pope: 'Franciscus', year: 2019, volume: 111, category: 'LITTERAE APOSTOLICAE', date: '2019-11-30', page: 2, incipit: 'Il 30 novembre 2019', quoted: true, description: 'De re', raw: 'x' }),
-    ], []);
+      // No pins: the committed pin of *Il 30 novembre 2019* stands on its own reference, and would hold this one (PR #79).
+    ], [], new Map());
     expect(typeset.created.map((c) => c.entry.page)).toEqual([1, 2]);
     // A toponym-and-incipit constitution of 1958 mints from the incipit, the toponym in the title.
     const both = run([entry({
@@ -405,6 +783,14 @@ describe('createFromActa on the volumes (acta volumes spec §5)', () => {
       raw: '1957 Apr. 10 SANTAREMENSIS (Obidensis). Cum sit. - Distractis quibusdam municipiis 24',
     })], []);
     expect(both.created[0]!.record).toMatchObject({ id: 'mag:pius-xii/cum-sit-1957', title: 'Santaremensis (Obidensis). Cum sit. Distractis quibusdam municipiis' });
+  });
+
+  it('creates the second entry of a curated split, whose incipit the row reads from the act, though a volume\'s digit would hold it', () => {
+    // ACTA_INDEX_SPLITS (PR #79): *Il 27 aprile*, AAS 9-I (1917) 265, the date its incipit opens with being the letter's text.
+    const letter = pius({ pope: 'Benedictus XV', year: 1917, volume: 9, part: 'I', category: 'EPISTOLAE', date: '1917-05-05', page: 265,
+      incipit: 'Il 27 aprile', description: 'Ad Petrum S. R. E. card. Gasparri', raw: 'aprile. - Ad Petrum S. R. E. card. Gasparri' });
+    expect(run([letter], [], new Map()).held.map((h) => h.reason)).toEqual(['ocr-damaged']);
+    expect(run([{ ...letter, incipitCurated: true }], [], new Map()).created.map((c) => c.record.id)).toEqual(['mag:benedictus-xv/il-27-aprile-1917']);
   });
 });
 
@@ -485,14 +871,14 @@ describe('createFromActa on the volumes of 1979-2002 and the index PDFs of 2010-
     expect(r.held.map((h) => h.reason)).toEqual(['same-incipit-elsewhere']);
   });
 
-  it('holds an Epistula and a decretal of Benedict XVI (no letters or bulls shelf), and creates a decretal of John Paul II (bulls harvested)', () => {
+  it('creates an Epistula and a decretal of Benedict XVI and a decretal of John Paul II, whatever the shelves (#72)', () => {
     const r = run([
       jp2({ year: 2011, volume: 103, part: undefined, page: 168, category: 'LITTERAE DECRETALES', date: '2009-04-26', incipit: 'Accipite armaturam', quoted: true, toponym: null, description: 'Quibus beato Nonio Sanctorum honores decernuntur', pope: 'Benedictus XVI' }),
       jp2({ year: 1994, volume: 86, part: undefined, page: 305, category: 'LITTERAE DECRETALES', date: '1992-05-31', incipit: 'Notum feci vobis', quoted: true, toponym: null, description: 'Beatus Claudius La Colombière Sanctus renuntiatur' }),
       jp2({ year: 1980, volume: 72, part: undefined, page: 5, category: 'EPISTULAE', date: '1980-01-02', incipit: null, toponym: null, description: 'Ad Patriarchas' }),
     ], []);
-    expect(r.created.map((c) => c.record.id)).toEqual(['mag:ioannes-paulus-ii/notum-feci-vobis-1992']);
-    expect(r.held.map((h) => [h.entry.page, h.reason])).toEqual([[168, 'shelf-not-harvested'], [5, 'shelf-not-harvested']]);
+    expect(r.held).toEqual([]);
+    expect(r.created.map((c) => c.record.id)).toEqual(['mag:benedictus-xvi/accipite-armaturam-2009', 'mag:ioannes-paulus-ii/notum-feci-vobis-1992', expect.stringMatching(/^mag:ioannes-paulus-ii\/letter-1980/)]);
   });
 });
 
@@ -532,7 +918,7 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     const r = run([ass({
       volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-01-22',
       opening: 'Christiani nominis dum nullo quidem tempore acerrimi desunt', evidence: { salutation: 'PIUS PP. X' },
-    })], []);
+    })], [], new Map());
     expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-x/christiani-nominis-1908']);
     expect(r.created[0]!.record.source!.shelf).toBe('ass/1908');
   });
@@ -544,7 +930,8 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     expect(r.created).toEqual([]);
     expect(r.held).toMatchObject([{ reason: 'same-incipit-elsewhere', candidates: [{ id: 'mag:leo-xiii/quod-iam-diu-1899' }] }]);
     // A word-boundary prefix only: `quod-iam-d` is no incipit of `quod-iam-diu-…`.
-    expect(run([e], [{ ...shelf, incipit: 'Quod iam d' }]).created).toHaveLength(1);
+    // No pins: a committed pin of the incipit on another reference would hold the entry (PR #79).
+    expect(run([e], [{ ...shelf, incipit: 'Quod iam d' }], new Map()).created).toHaveLength(1);
   });
 
   it('holds an entry beside a same-date record of any genre that prints no incipit (possible identity across genres)', () => {
@@ -610,28 +997,48 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
   it('holds an ASS entry whose slug and year an AAS-born record of the same run takes, so the collision pass re-mints neither', () => {
     const aas = entry({ pope: 'Pius X', category: 'LITTERAE APOSTOLICAE', incipit: 'Christiani nominis', date: '1908-11-30', year: 1909, volume: 1, page: 9 });
     const e = ass({ volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-01-22', opening: 'Christiani nominis dum nullo quidem tempore' });
-    const r = run([aas, e], []);
+    const r = run([aas, e], [], new Map());
     expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-x/christiani-nominis-1908']);
     expect(r.created[0]!.entry.series).toBe('AAS');
     expect(r.held).toMatchObject([{ reason: 'id-collision', entry: { series: 'ASS', page: 5 } }]);
   });
 
+  it('keeps and flags a pinned ASS-born record beside a new AAS-born one of its slug and year, holding the AAS one (spec §4.3)', () => {
+    const aas = entry({ pope: 'Pius X', category: 'LITTERAE APOSTOLICAE', incipit: 'Christiani nominis', date: '1908-11-30', year: 1909, volume: 1, page: 9 });
+    const e = ass({ volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-01-22', opening: 'Christiani nominis dum nullo quidem tempore' });
+    const pins = indexPins([{ id: 'mag:pius-x/christiani-nominis-1908', idStatus: 'minted', incipit: 'Christiani nominis', acta: { series: 'ASS', volume: 41, year: 1908, page: 5 } }]);
+    const r = run([aas, e], [], pins);
+    expect(r.created.map((c) => c.entry)).toEqual([e]);
+    expect(r.held).toMatchObject([{ reason: 'id-collision', entry: { series: 'AAS', page: 9 } }]);
+    expect(r.held[0]!.note).toContain('the pinned record mag:pius-x/christiani-nominis-1908 is kept');
+    expect(r.flagged.map((f) => [f.record.id, f.reason, f.candidates.map((c) => c.id), f.pinnedOnly]))
+      .toEqual([['mag:pius-x/christiani-nominis-1908', 'same-incipit-elsewhere', ['mag:pius-x/christiani-nominis-1908'], false]]);
+    expect(r.flagged[0]!.note).toContain('AAS 1 (1909) 9');
+  });
+
   it('keeps the AAS-born record when the rejected ASS candidate shares its exact date', () => {
     const aas = entry({ pope: 'Pius X', category: 'LITTERAE APOSTOLICAE', incipit: 'Christiani nominis', date: '1908-11-30', year: 1909, volume: 1, page: 9 });
     const e = ass({ volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-11-30', opening: 'Christiani nominis dum nullo quidem tempore' });
-    const r = run([aas, e], []);
+    const r = run([aas, e], [], new Map());
     expect(r.created.map((c) => c.record.id)).toEqual(['mag:pius-x/christiani-nominis-1908']);
     expect(r.created[0]!.entry.series).toBe('AAS');
     expect(r.held).toMatchObject([{ reason: 'id-collision', entry: { series: 'ASS', page: 5 } }]);
     expect(r.held).toHaveLength(1);
   });
 
-  it('creates two entries of one year with one slug, and the collision pass gives both the full-date form', () => {
-    const r = run([
+  it('creates two pinned entries of one year with one slug, and the collision pass gives both the full-date form', () => {
+    // Two new ones are held by the in-run guard (#72); pinned, both are kept and flagged.
+    const acts = [
       ass({ volume: 35, year: 1902, page: 39, pope: 'Leo XIII', date: '1902-06-10', opening: 'Oblatis Nobis precibus annuentes a dilecto filio Petro' }),
       ass({ volume: 35, year: 1902, page: 40, pope: 'Leo XIII', date: '1902-06-17', opening: 'Oblatis Nobis precibus annuentes a dilecto filio Paulo' }),
-    ], []);
+    ];
+    const pins = indexPins(acts.map((e) => ({
+      id: mintId('rp:leo-xiii', 'Oblatis Nobis', e.date, { fullDate: true }), idStatus: 'minted' as const, incipit: 'Oblatis Nobis',
+      acta: { series: 'ASS' as const, volume: e.volume, year: e.year, page: e.page },
+    })));
+    const r = run(acts, [], pins);
     expect(r.held).toEqual([]);
+    expect(r.flagged.map((f) => f.reason)).toEqual(['same-incipit-elsewhere', 'same-incipit-elsewhere']);
     const records = r.created.map((c) => c.record);
     resolveIncipitCollisions(records);
     expect(records.map((d) => d.id)).toEqual(['mag:leo-xiii/oblatis-nobis-1902-06-10', 'mag:leo-xiii/oblatis-nobis-1902-06-17']);
@@ -766,6 +1173,11 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
         expect(isActaBornIn(d!), `${p.id} is no longer Acta-born, nor shelved with the Acta`).toBe(true);
       } else {
         expect(keys.has(pinKey(p.acta)), `${p.id}: its reference ${pinKey(p.acta)} left data/`).toBe(true);
+        // The pin protects the ordinal, not whatever act the reference carries (PR #79): a record of
+        // the reference has the pin's genre and date, the ordinal set aside.
+        const stem = (id: string) => id.replace(/(-\d{4}-\d{2}-\d{2})-\d+$/, '$1');
+        expect(everything.filter((d) => d.acta && pinKey(d.acta) === pinKey(p.acta)).map((d) => stem(d.id)), `${p.id}: no record of its genre and date on ${pinKey(p.acta)}`)
+          .toContain(stem(p.id));
       }
     }
     const pinnedIds = new Set(ids);

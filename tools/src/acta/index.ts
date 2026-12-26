@@ -180,9 +180,10 @@ export interface ActaEntry {
   /**
    * Where the page came from when the index did not print it (phase 2b-iii-b, spec §10.3):
    * `recovered` from the volume body by the sidecar, `reading` from a curated row
-   * (ACTA_PAGE_READINGS). Absent for a page read from the index line.
+   * (ACTA_PAGE_READINGS), `split` from a curated split's store reading (ACTA_INDEX_SPLITS).
+   * Absent for a page read from the index line.
    */
-  pageSource?: 'recovered' | 'reading' | 'corrected';
+  pageSource?: 'recovered' | 'reading' | 'corrected' | 'split';
   /**
    * The page the index line prints where a curated correction (ACTA_PAGE_CORRECTIONS)
    * replaced it with the page the volume opens the act at -- the OCR's `530` for *Casti
@@ -190,6 +191,12 @@ export interface ActaEntry {
    * the report; `page` is the act's.
    */
   printedPage?: number;
+  /**
+   * Set on the second entry of a curated split (ACTA_INDEX_SPLITS), whose incipit the row reads
+   * from the act itself: no OCR reading the creator's damage guard is for (`Il 27 aprile`, the
+   * date its incipit opens with being the text's).
+   */
+  incipitCurated?: true;
   /**
    * An ASS entry's first eight words after the salutation line (ass volumes spec §3): the
    * scanner cannot know how many words the shelf's incipit has, so `incipit` is null and
@@ -519,7 +526,16 @@ const CONSISTORY_CATEGORY_RE = /^ACTA\s+(?:SACRI\s+)?CONSISTORII/;
 // words decide the category, and normaliseHeading drops the numeral the same way.
 // AAS 90 (1998) 1052 and 91 (1999) 1204 number a heading with a full stop and no dash
 // (`I. LITTERAE APOSTOLICAE MOTU PROPRIO DATAE`, `I. LITTERAE ENCYCLICAE`).
-const HEADING_RE = /^\s*[IVXLJYivxl1]+(?:[.-]?\s*[r•?]?\s*[–—-]\s*|\.\s+)[A-Z][A-ZÀ-Ý .,'’():«»-]*(?: [\[|\\])?$/;
+// AAS 11 (1919): the OCR leaves a short tail of noise after the heading's closing full stop
+// (`VI. - ALLOCUTIONES. i'`), which kept the heading from being read and filed its two
+// allocutions under the Epistulae above them (PR #79, CodeRabbit). One or two characters
+// whose first is not a capital are dropped (HEADING_OCR_TAIL_RE; capitals there were read as
+// the heading's own words before, and still are); measured over every fixture, the 1919
+// heading is the only one it reads, and its two allocutions the only entries it moves.
+const HEADING_OCR_TAIL_RE = /\.\s+[^\sA-Z]\S?\s*$/;
+const HEADING_RE = /^\s*[IVXLJYivxl1]+(?:[.-]?\s*[r•?]?\s*[–—-]\s*|\.\s+)[A-Z][A-ZÀ-Ý .,'’():«»-]*(?: [\[|\\]|(?<=\.)\s+[^\sA-Z]\S?\s*)?$/;
+/** A heading line without the OCR's tail after its full stop (HEADING_OCR_TAIL_RE). */
+const headingText = (l: string): string => (HEADING_RE.test(l) ? l.replace(HEADING_OCR_TAIL_RE, '.') : l);
 /**
  * The OCR of AAS 46 (1954) 801 sets one heading in mixed case (`XIV - Sacra Consistoria`),
  * and AAS 59 (1967) prints its headings unnumbered, several in mixed case (`Litterae
@@ -1530,8 +1546,8 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
 
     if (isHeading(line)) {
       flushDefect();
-      headingLines = [line];
-      category = normaliseHeading(line);
+      headingLines = [headingText(line)];
+      category = normaliseHeading(headingText(line));
       lastCategoryNumeral = numeralOf(line) ?? lastCategoryNumeral;
       headingOpen = true;
       continue;

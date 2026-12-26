@@ -1,6 +1,6 @@
 {
   "source": "1919",
-  "generated": "2026-09-21",
+  "generated": "2026-12-26",
   "text": "~/development/sources/AAS/txt/aas-11-1919.txt (536 pages)",
   "rows": [
     {
@@ -124,9 +124,9 @@
       "header": "Annus XI - Vol. XI 1 Aprilis 1919 Num. 5"
     },
     {
-      "key": "1919-03-10|EPISTOLAE|Antequam Ordinem|Allocutio SS. D. N. Benedi-3 3 cti PP. XV, habita in Consist",
+      "key": "1919-03-10|ALLOCUTIONES|Antequam Ordinem|Allocutio SS. D. N. Benedi-3 3 cti PP. XV, habita in Consist",
       "date": "1919-03-10",
-      "category": "EPISTOLAE",
+      "category": "ALLOCUTIONES",
       "incipit": "Antequam Ordinem",
       "page": 97,
       "rule": "unique",
@@ -314,9 +314,9 @@
       "header": "Acta Benedicti PP. XV 263"
     },
     {
-      "key": "1919-07-03|EPISTOLAE|Nobis quidem|Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. ",
+      "key": "1919-07-03|ALLOCUTIONES|Nobis quidem|Allocutio SS. D. N. Benedicti PP. XV, 257 i i VII. - SERMO. ",
       "date": "1919-07-03",
-      "category": "EPISTOLAE",
+      "category": "ALLOCUTIONES",
       "incipit": "Nobis quidem",
       "page": 257,
       "rule": "unique",

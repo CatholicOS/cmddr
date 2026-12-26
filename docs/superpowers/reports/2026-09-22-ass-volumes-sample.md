@@ -90,7 +90,7 @@ the report of phase 2c-i of [#25](https://github.com/CatholicOS/cmddr/issues/25)
    quoted here, and the shelf has never carried it. None is the `LITTERAE IN FORMA BREVIS` of ASS 23 and 33 (finding 9),
    none is held by the class rule against an encyclical (finding 7), and 0 is the Latin printing whose one candidate the
    Italian printing already claimed (finding 8). The creator makes a document of each the guards let through, and holds the rest (§4):
-   **22 documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2). This sample run alone creates 23: the full run holds 1 of them (ASS 33 p. 404, *Oblatis Nobis* of 10 March 1900, which it also sees printed in ASS 32: an id-collision on both printings), so it is not among the 22 listed.
+   **22 documents were created** from the entries no shelf record carries (ASS-born documents spec §6; the list in §4.2).
 7. **The two acts the class rule held are both resolved, and neither needed a match override.**
    *Catholicae Ecclesiae* of 20 November 1890, on the slave trade in Africa, is headed `LITTERAE circulares` at ASS 23
    p. 257 and shelved as an encyclical (`mag:leo-xiii/catholicae-ecclesiae-1890`). The join refused it while *letter* and
@@ -603,8 +603,8 @@ reading with a narrower correction. That is a curation decision for the era that
 | Reason | Entries | Keys |
 |---|---|---|
 | reprint | 1 | `ASS:23:206` |
-| same-incipit-elsewhere | 2 | `ASS:41:580`, `ASS:41:65` |
-| **total** | **3** | |
+| same-incipit-elsewhere | 3 | `ASS:33:404`, `ASS:41:580`, `ASS:41:65` |
+| **total** | **4** | |
 
 ### 4.2 Created (ASS-born documents)
 
@@ -735,4 +735,4 @@ By genre: apostolic-letter 19, letter 3.
 
 ## 7. Corpus
 
-Documents: 8736; with an ASS reference: 467 (300 shelf records, the rest ASS-born; 64 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 297.
+Documents: 9460; with an ASS reference: 467 (300 shelf records, the rest ASS-born; 64 shelf records cite these five volumes); shelf documents dated 1865–1908: 496, of which with a reference of either series: 297.
