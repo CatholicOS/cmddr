@@ -30,11 +30,12 @@ export const ITINERA_WORDS = {
   /**
    * A named addressee, in the case an addressee takes (after *ad*, *cum*, *convenit*, *salutat*, or the
    * dative): bishops, cardinals, ambassadors, the clergy, priests and deacons, religious, the authorities
-   * and heads of state, academics, Jews, and other Christians -- the explicit addressees of the
+   * and heads of state, a city's officials (its prefect, rectors, mayor: *Praefectum*, *Rectores*, *Magistro*,
+   * AAS 59 (1967) 847, 63 (1971) 51, 81 (1989) 686; PR #83's review), academics, Jews, and other Christians -- the explicit addressees of the
    * evidence's list (item 3). A crowd (*christifideles*, *iuvenes*, *populus*) is no named addressee:
    * on a journey it is as often the congregation of a Mass.
    */
-  addressee: /\b(?:episcop(?:os|is|um|o)|praesul(?:es|ibus|em|i)|cardinal(?:es|ibus)|legat(?:os|is|um|o)|corpus legatorum|cler(?:um|o|icis|icos)|sacerdot(?:es|ibus)|presbyter(?:os|is)|diacon(?:os|is)|religios(?:os|as|is)|auctoritat(?:es|ibus)|praesid(?:em|i)|regem|regi|imperatorem|academic(?:os|is)|professor(?:es|ibus)|iudae(?:os|is)|patriarch(?:am|ae)|lutheran(?:os|is)|(?:fratr|christian)\w*\b[^,;]{0,60}?\b(?:seiunct|separat)\w*|(?:nationum|gentium) oratores|oratores (?:gentium|nationum))\b/iu,
+  addressee: /\b(?:episcop(?:os|is|um|o)|praesul(?:es|ibus|em|i)|cardinal(?:es|ibus)|legat(?:os|is|um|o)|corpus legatorum|cler(?:um|o|icis|icos)|sacerdot(?:es|ibus)|presbyter(?:os|is)|diacon(?:os|is)|religios(?:os|as|is)|auctoritat(?:es|ibus)|praesid(?:em|i)|regem|regi|imperatorem|praefect(?:um|o|os|is)|rector(?:es|ibus|em|i)|magistr(?:um|o)|academic(?:os|is)|professor(?:es|ibus)|iudae(?:os|is)|patriarch(?:am|ae)|lutheran(?:os|is)|(?:fratr|christian)\w*\b[^,;]{0,60}?\b(?:seiunct|separat)\w*|(?:nationum|gentium) oratores|oratores (?:gentium|nationum))\b/iu,
   /** A line summing up several acts (`allocutiones et homiliae habitae`, 1979). */
   summary: /\b(?:[Aa]llocutiones|[Hh]omiliae|[Ss]ermones|Delectae)\b/u,
   /** An act of another kind: a prayer, a message or telegram, a declaration, a blessing, a letter. */

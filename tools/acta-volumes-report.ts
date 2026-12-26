@@ -1803,7 +1803,10 @@ p();
   p();
   p('A row of `ACTA_PAGE_CORRECTIONS` (curation.ts) replaces the page an index line prints -- the OCR\'s digit, or the index\'s own slip --');
   p('with the page the volume opens the act at, both read; the entry is matched, created and checked for a shared page at the act\'s page.');
-  const corrected = entries.filter((e) => e.pageSource === 'corrected');
+  p('The date is the one the entry is matched and created at, an `ACTA_INDEX_CORRECTIONS` row\'s where one re-dates the line.');
+  // The date the entry is matched and created at: an ACTA_INDEX_CORRECTIONS row's, where one re-dates it (PR #83's review:
+  // AAS 80 (1988) 1346, printed 25 February, the act's 25 March), as the allocution tables give it.
+  const corrected = correctedEntries(entries).filter((e) => e.pageSource === 'corrected');
   if (corrected.length === 0) p('None among the era\'s sources.');
   else {
     p();
