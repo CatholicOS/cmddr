@@ -23,6 +23,15 @@ Each task measures its effect in the addresses report before the final harvest.
 - `findings.md`
 - `scripts/`
 
+That directory is git-ignored, so a fresh checkout does not have it. Every table in it is a section of the addresses report, which a fresh checkout regenerates: `npx tsx tools/acta-addresses-report.ts > docs/superpowers/reports/2026-12-26-acta-addresses.md` (or `npm run reports -- --skip-store`). It reads the fixtures, `data/` and the pins only. To see the measurements as they stood before these tasks, run the report at commit `91a765d`, where the plan was written. The sections, item by item:
+- item 1, the shared pages: §7 *Page-shared groups*, and the `page-shared` and `curated` holds of §2.2;
+- item 2, the month-only dates: the `unresolvable-date` and `curated` holds of §2.2;
+- item 3, the journeys: §8.4 (the *Itinera* entries of 1979–1996 with no counterpart), §8.5 (the class rule, every one of the 505 lines with its class), the `itinera-rule` and `listed-twice` holds of §2.2, and §10;
+- item 4, the canonisations: §8.1–§8.3, and the `fused-entry` holds of §2.2;
+- `findings.md`: §1 (totals) and §2 (holds by reason).
+
+The store quotes that each curated row gives (file and line) come from the volume store `~/development/sources/AAS/txt/` and `~/development/sources/ASS/txt/`. The store is not checked in: `tools/regenerate-reports.ts` names the generators that read it.
+
 ## Global Constraints
 
 - The harvest is deterministic and never reads the previous `data/`. Pre-existing records and pins (those before PR #80) are unchanged.
