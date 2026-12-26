@@ -3898,11 +3898,13 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       'mag:benedictus-xvi/omnium-in-mentem-2009', 'mag:benedictus-xvi/ubicumque-et-semper-2010',
       'mag:ioannes-xxiii/maiora-in-dies-1959', 'mag:ioannes-xxiii/superno-dei-1960',
     ];
+    // Ruled a distinct act, admitted by name (owner 2026-12-26, AAS 100 (2008) 483): Benedict XVI's video message to the young people of the Quebec Eucharistic Congress, dated 21 June 2008 like *Antiqua ordinatione*.
+    const ruledDistinct = new Set(['mag:benedictus-xvi/message-2008-06-21']);
     const byId = new Map(shelf.map((d) => [d.id, d]));
     for (const id of thirty) {
       const d = byId.get(id);
       expect(d, id).toBeDefined();
-      const twins = born.filter((b) => b.issuerId === d!.issuerId && b.date === d!.date
+      const twins = born.filter((b) => b.issuerId === d!.issuerId && b.date === d!.date && !ruledDistinct.has(b.id)
         && (b.incipit === undefined || d!.incipit === undefined || slugify(b.incipit) === slugify(d!.incipit)));
       expect(twins.map((t) => t.id), id).toEqual([]);
     }
