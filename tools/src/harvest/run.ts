@@ -415,11 +415,6 @@ const creation = createFromActa(acta.result, allDocs, undefined, undefined, pinI
     `Acta-born documents: ${creation.created.length} created (${creation.created.filter((c) => c.entry.series === 'ASS').length} from the ASS), ${creation.held.length} held (`
     + [...byReason].sort().map(([r, n]) => `${r} ${n}`).join(', ') + `), ${creation.flagged.length} flagged`,
   );
-  // A pinned entry the widened guard (#72) would have held is created, its id being permanent,
-  // and named here for the owner's ruling: loud, never silent.
-  for (const f of creation.flagged) {
-    console.warn(`Flagged pinned record ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map((c) => c.id).join(', ')}`);
-  }
   for (const c of creation.created.filter((c) => c.record.idStatus === 'provisional')) {
     console.warn(`Provisional id (no incipit in the Acta index) ${c.record.issuerId} ${c.record.source?.shelf} ${c.record.date}: '${c.record.title}'`);
   }
@@ -436,6 +431,12 @@ for (const [doc, before] of shelfIdsBefore) {
 assertPinnedIdsKept(idsBeforeCollisions, new Set(pins.filter((p) => p.idStatus === 'minted').map((p) => p.id)));
 assertIdsUnique(allDocs);
 assertOverrideSubjectsKept(overrideSubjects, pinJoins);
+// A pinned entry the widened or the in-run guard (#72) would have held is created, its id
+// being permanent, and named here for the owner's ruling: loud, never silent. Printed after
+// the collision and ordinal passes, so the id is the record's final one.
+for (const f of creation.flagged) {
+  console.warn(`Flagged pinned record ${citeRef(f.entry)} ${f.record.id}: ${f.reason}, beside ${f.candidates.map((c) => c.id).join(', ')}`);
+}
 {
   const check = checkPins(allDocs, pins);
   for (const p of check.unclaimed) {

@@ -28,7 +28,7 @@
  * have created twice. A hold is cheap to release by hand; a duplicate is not.
  */
 import { slugify } from '../slug.js';
-import { mintId, mintProvisionalId } from '../ids.js';
+import { mintId, mintProvisionalId, parseId } from '../ids.js';
 import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
 import {
@@ -38,7 +38,7 @@ import { assIncipit } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
 import { collisionKey } from '../harvest/collisions.js';
 import type { AssEntry } from './ass.js';
-import { ACTA_FIXTURES_RETRIEVED, citeKey, sourceOfEntry } from './join.js';
+import { ACTA_FIXTURES_RETRIEVED, citeKey, citeRef, sourceOfEntry } from './join.js';
 import {
   POPE_ISSUERS, incipitAgrees, incipitSlug, isMonthOnly, shiftDate, titleHasToponym, type ActaCandidate, type ActaMatchResult,
 } from './match.js';
@@ -773,8 +773,9 @@ export function createFromActa(
 
     const record = toActaDocument(entry, issuerId, cls, category, retrieved);
     // The widened guard (#72, to the ASS guard's reach): with no shelf gate, an act the shelf
-    // files under another genre in another year -- or the index under two headings -- must not
-    // become a second record. Same incipit: any record of the pope, of any genre and any year,
+    // files under another genre in another year must not become a second record (an act the
+    // index prints twice, under two headings or in two volumes, is the in-run guard's, after
+    // the loop). Same incipit: any record of the pope, of any genre and any year,
     // whose incipit slug equals the entry's (the index's own incipit: equality, not the ASS
     // prefix rule). Possible identity needs no widening: the check above already reads every
     // same-date record without an incipit, of any genre, series records among them. A new
@@ -803,7 +804,8 @@ export function createFromActa(
   // Two created records of one issuer, one date and one incipit (the two *Vos autem*
   // decretals of 13 October 2019) cannot both be minted: the identifiers spec's collision
   // rule stops at the full date. Both are held, neither is chosen. Two of one *year* are
-  // not a collision -- the orchestrator's collision pass extends both to the full date.
+  // not a collision -- the orchestrator's collision pass extends both to the full date (two
+  // new ones are held all the same, by the in-run guard below; two pinned ones are kept).
   const byId = new Map<string, ActaCreated[]>();
   for (const c of created) {
     if (c.record.idStatus !== 'minted') continue;
@@ -859,6 +861,75 @@ export function createFromActa(
         `${group.length} entries of ${c.entry.date} print the incipit *${c.record.incipit}*; the identifier scheme cannot tell them apart beyond the full date (${c.entry.series} ${group.map((g) => `${g.entry.volume} (${g.entry.year}) ${g.entry.page}`).join(', ')})`);
     }
   }
+  // The in-run guard (#72): the guards above read the shelf, not the run, so an act the index
+  // prints twice -- in two volumes, or under two headings -- would become two records. Over
+  // the surviving candidates of both series, the pins counting as candidates: an entry whose
+  // id a pin of another reference carries (slug and year: the collision pass would re-mint
+  // the pin to the full date) is held, whether or not the pin's record is of the run; and
+  // two candidates of the pope on other references, with one incipit, or on one date where
+  // one prints none, are a group whose pinned members are flagged and other members held.
+  const survivors = created.filter((c) => !collided.has(c));
+  const isPinned = new Set(survivors.filter((c) => isPinnedCandidate(c.entry, c.record, pins)));
+  const pinsByKey = new Map<string, ActaPin[]>();
+  for (const p of [...pins.values()].flat()) {
+    const parsed = p.idStatus === 'minted' ? parseId(p.id) : null;
+    if (parsed === null) continue;
+    const k = `${parsed.issuer}|${parsed.slug}|${parsed.year}`;
+    pinsByKey.set(k, [...(pinsByKey.get(k) ?? []), p]);
+  }
+  const ref = (c: ActaCreated) => `${citeRef(c.entry)}, ${c.record.genre}, ${c.record.date}`;
+  const inRunHeld = new Set<ActaCreated>();
+  for (const c of survivors) {
+    if (isPinned.has(c) || c.record.idStatus !== 'minted') continue;
+    const taken = (pinsByKey.get(collisionKey(c.record)) ?? []).filter((p) => pinKey(p.acta) !== pinKey(c.entry));
+    if (!taken.length) continue;
+    inRunHeld.add(c);
+    hold(c.entry, 'id-collision', `${taken.map((p) => `${p.id} (pinned on ${citeRef(p.acta)})`).join(', ')} already carries the slug of *${c.record.incipit}* in ${c.record.date.slice(0, 4)}; minting beside it would put the pinned id through the collision pass, and a pinned id is permanent`);
+  }
+  const groupBy = (key: (c: ActaCreated) => string | null) => {
+    const m = new Map<string, ActaCreated[]>();
+    for (const c of survivors) {
+      const k = key(c);
+      if (k !== null) m.set(k, [...(m.get(k) ?? []), c]);
+    }
+    return m;
+  };
+  const slugKey = (c: ActaCreated) => (c.record.idStatus === 'minted' && c.record.incipit !== undefined ? `${c.record.issuerId}|${incipitSlug(c.record.incipit)}` : null);
+  const dateKey = (c: ActaCreated) => `${c.record.issuerId}|${c.record.date}`;
+  const bySlug = groupBy(slugKey);
+  const byDate = groupBy(dateKey);
+  const rules: { reason: 'same-incipit-elsewhere' | 'possible-identity'; others: (c: ActaCreated) => ActaCreated[]; note: (others: ActaCreated[]) => string }[] = [
+    {
+      reason: 'same-incipit-elsewhere',
+      others: (c) => (bySlug.get(slugKey(c) ?? '') ?? []).filter((o) => pinKey(o.entry) !== pinKey(c.entry)),
+      note: (others) => `another entry of the run carries the same incipit (${others.map(ref).join('; ')}); two acts can share an incipit, but the index can print one act twice, in two volumes or under two headings, and a human decides`,
+    },
+    {
+      reason: 'possible-identity',
+      others: (c) => (byDate.get(dateKey(c)) ?? [])
+        .filter((o) => pinKey(o.entry) !== pinKey(c.entry) && (c.record.incipit === undefined || o.record.incipit === undefined)),
+      note: (others) => `another entry of the run bears the date on another reference, and one of the two prints no incipit (${others.map(ref).join('; ')}); only the documents' own text can say whether they are one act (#31)`,
+    },
+  ];
+  for (const rule of rules) {
+    for (const c of survivors) {
+      const others = rule.others(c);
+      if (!others.length) continue;
+      const note = rule.note(others);
+      const candidates = others.map((o) => candidateOf(o.record));
+      if (!isPinned.has(c)) {
+        if (!inRunHeld.has(c)) hold(c.entry, rule.reason, note, candidates);
+        inRunHeld.add(c);
+        continue;
+      }
+      // A pinned member is flagged once per reason: beside a flag the widened guard raised,
+      // the run's candidates join it.
+      const prior = flagged.find((f) => f.record === c.record && f.reason === rule.reason);
+      if (prior === undefined) flagged.push({ entry: c.entry, record: c.record, reason: rule.reason, note, candidates });
+      else { prior.note += `; ${note}`; prior.candidates.push(...candidates); }
+    }
+  }
+  for (const c of inRunHeld) collided.add(c);
   const kept = created.filter((c) => !collided.has(c));
   const keptRecords = new Set(kept.map((c) => c.record));
   return { created: kept, held, flagged: flagged.filter((f) => keptRecords.has(f.record)) };
