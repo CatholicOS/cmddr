@@ -908,7 +908,7 @@ export function splitEntryText(text: string, opts: { bareIncipits?: boolean; con
  * OCR misread beyond the table (`» Ott. 3` is listed; an unlisted word is not): the
  * entries after it that inherit the month are unreadable too, until a printed month.
  */
-interface DateState {
+export interface DateState {
   day: number | null;
   month: number | null;
   /**
@@ -928,7 +928,7 @@ interface DateState {
 }
 
 /** A date line read: the resolved date (day null for a month-only entry), and the text after the date tokens. */
-interface DateLine {
+export interface DateLine {
   date: DateState | null;
   /** Why the date did not resolve: a ditto with nothing to inherit, a day out of range. */
   unreadable?: string;
@@ -949,9 +949,9 @@ const WORDLESS_DATED_RE = /^\s*(?:\d{4}|»)\s+(?:[A-Z][a-z]{2,5}\.?|»)\s+(?:\d{
 /**
  * Read the date tokens at the head of a line, tolerant of the layout mode's spacing and
  * of stray punctuation between them; null when the line opens no entry. `volumeYear`
- * bounds the OCR-year repair below.
+ * bounds the OCR-year repair below. Exported for the tests of its paths (the wordless mark).
  */
-function readDateLine(line: string, prev: DateState | null, columnar: boolean, volumeYear?: number): DateLine | null {
+export function readDateLine(line: string, prev: DateState | null, columnar: boolean, volumeYear?: number): DateLine | null {
   const tokens = line.trim().split(/\s+/);
   // OCR punctuation stuck to the first token (`.1978 Sept. 3`); an `i` or `l` for the
   // year's first digit (`i944 Maii 11`, `i 945 Apr. 15`, AAS 37, 1945), split or not.
@@ -1091,6 +1091,11 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
   let rest = line.replace(/^\s+/, '');
   for (let k = 0; k < i + joined; k++) rest = rest.replace(/^\S+\s*/, '');
   const text = rest;
+  // The provenance mark of a journey's wordless line (`wordless`): every date or state this function returns that keeps a
+  // field (year, month or day) inherited from `prev` carries `prev`'s mark, on every path, columnar or not, so that the
+  // entries the line dates, and the lines that inherit from them in turn, are never read as dated by their own tokens
+  // (CodeRabbit, PR #83, second to fourth reviews). A line that types every field it keeps inherits nothing.
+  const markIf = (inherits: boolean): Pick<DateState, 'wordless'> => (inherits && prev?.wordless ? { wordless: prev.wordless } : {});
 
   if (!columnar) {
     // The index PDFs: three positional tokens, day-first (`5 Dec. 2022`, `30 Sep. »`,
@@ -1101,7 +1106,7 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
     if (seq.length === 2 && at(0)!.kind === 'month' && (at(1)!.kind === 'year' || at(1)!.kind === 'ditto')) {
       const year = at(1)!.kind === 'year' ? (at(1) as { n: number | null }).n : prev?.year;
       if (year === undefined || year === null) return { date: null, unreadable: 'a ditto with nothing to inherit', text, tokens: seq.length };
-      return { date: { day: null, month: (at(0) as { n: number }).n, year }, text, tokens: seq.length };
+      return { date: { day: null, month: (at(0) as { n: number }).n, year, ...markIf(at(1)!.kind === 'ditto') }, text, tokens: seq.length };
     }
     if (seq.length !== 3) return null;
     const yearFirst = at(0)!.kind === 'year' || at(2)!.kind === 'day';
@@ -1116,7 +1121,7 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
     }
     if (day === null) return { date: null, unreadable: 'a ditto day after a month-only entry', text, tokens: seq.length };
     if (day < 1 || day > 31 || year < 1900) return { date: null, unreadable: 'out of range', text, tokens: seq.length };
-    return { date: { day, month, year }, text, tokens: seq.length };
+    return { date: { day, month, year, ...markIf(yTok.kind === 'ditto' || mTok.kind === 'ditto' || dTok.kind === 'ditto') }, text, tokens: seq.length };
   }
 
   // The columnar layout: typed tokens stand for themselves; a `»` stands for the next
@@ -1156,7 +1161,7 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
     // The month is the OCR's, here or on the entry this one inherits from: the year is
     // kept for the entries after, the entry itself is unreadable.
     return {
-      date: null, state: { year, month: null, day: null }, text, tokens: seq.length, ...(note ? { note } : {}),
+      date: null, state: { year, month: null, day: null, ...markIf(yHow !== 'typed') }, text, tokens: seq.length, ...(note ? { note } : {}),
       unreadable: mHow === 'typed' ? `unreadable month '${tokens[seq.findIndex((t) => t.kind === 'month')]}'` : 'inherits an unreadable month',
     };
   }
@@ -1167,9 +1172,9 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
     day = prev.day;
   } else day = mHow === 'blank' ? (prev?.day ?? null) : null;
   if (year !== null && (year < 1900 || (volumeYear !== undefined && year > volumeYear + 1))) return { date: null, unreadable: `year ${year} out of range`, text, tokens: seq.length };
-  // A date whose year or month the journey's wordless line set keeps the line's mark (the
-  // date's provenance), the month-only shapes below included: the month they keep is the line's.
-  const wordless = (yHow !== 'typed' || mHow !== 'typed') ? prev?.wordless : undefined;
+  // The fields inherited from `prev`: a year or month not typed (a blank day inherits only under a blank month), or a
+  // day a ditto stands for under a typed month. The month-only shapes below keep the inherited year and month, and carry the mark too.
+  const { wordless } = markIf(yHow !== 'typed' || mHow !== 'typed' || dHow === 'ditto');
   // An OCR-misread day (`» Mai. 80`, `» Nov. 38`; `2$>`): the month is read, the day is
   // not -- the entry is month-only and reported, and the ditto chain after it keeps the month.
   if (dHow === 'typed' && (typed.day as { n: number | null }).n === null) {

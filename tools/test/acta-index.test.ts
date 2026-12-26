@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parseActaIndex, splitEntryText, joinLines, romanToInt, parseRate, harvestedParseRate, NESTED_TOC_HEADINGS } from '../src/acta/index.js';
+import { parseActaIndex, readDateLine, splitEntryText, joinLines, romanToInt, parseRate, harvestedParseRate, NESTED_TOC_HEADINGS } from '../src/acta/index.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 
 /** Wrap an excerpt of the chronological index in the title page and part heading it needs. */
@@ -332,6 +332,61 @@ ${heading}
     const r = parseActaIndex(volume(body, 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
     expect(r.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
       [139, '1983-09-10', null], [965, '1984-05', '1984 Mai. 3 963'], [967, '1984-05-04', '1984 Mai. 3 963'],
+    ]);
+  });
+
+  // Every path of readDateLine that returns a date or a state, with the wordless line's date in force (PR #83, fourth review):
+  // a field inherited from it carries its mark, a line that types every field it keeps carries none. The non-columnar rows
+  // guard paths no committed index reaches (the index PDFs open an entry on a wordless line, so no state there is marked).
+  const W = { year: 1984, month: 5, day: 3, wordless: '1984 Mai. 3 963' };
+  const mark = { wordless: W.wordless };
+  it.each([
+    ['columnar, all dittos', '» » » Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: 3, ...mark } }],
+    ['columnar, year and month dittos, day typed', '» » 4 Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: 4, ...mark } }],
+    ['columnar, year and month typed, day a ditto', '1984 Mai. » Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: 3, ...mark } }],
+    ['columnar, year a ditto, month and day blank', '» Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: 3, ...mark } }],
+    ['columnar, every field typed', '1984 Mai. 4 Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: 4 } }],
+    ['columnar, year and month typed, day blank (month-only)', '1984 Mai. Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: null } }],
+    ['columnar, an OCR-broken day under an inherited year', '» Mai. 2$> Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: null, ...mark } }],
+    ['columnar, a day out of range under an inherited year and month', '» » 38 Seuli, ad Episcopos', true, { date: { year: 1984, month: 5, day: null, ...mark } }],
+    ['columnar, an unreadable month keeping the inherited year', '» Xyzab 4 Seuli, ad Episcopos', true, { date: null, state: { year: 1984, month: null, day: null, ...mark } }],
+    ['columnar, an unreadable month under a typed year', '1984 Xyzab 4 Seuli, ad Episcopos', true, { date: null, state: { year: 1984, month: null, day: null } }],
+    ['non-columnar, year-first dittos', '» » 4 Seuli, ad Episcopos', false, { date: { year: 1984, month: 5, day: 4, ...mark } }],
+    ['non-columnar, day-first with a year ditto', '» Maii 1984 Seuli', false, { date: { year: 1984, month: 5, day: 3, ...mark } }],
+    ['non-columnar, every field typed', '4 Maii 1984 Seuli', false, { date: { year: 1984, month: 5, day: 4 } }],
+    ['non-columnar, month-only under a year ditto', 'Maii » Seuli', false, { date: { year: 1984, month: 5, day: null, ...mark } }],
+    ['non-columnar, month-only under a typed year', 'Maii 1984 Seuli', false, { date: { year: 1984, month: 5, day: null } }],
+  ] as const)('readDateLine carries the wordless mark on every inherited field: %s', (_path, line, columnarLayout, expected) => {
+    const r = readDateLine(line, W, columnarLayout, 1984);
+    expect(r).toMatchObject(expected);
+    if (expected.date !== null) expect(r!.date).toEqual(expected.date);
+    else expect(r!.state).toEqual(expected.state);
+  });
+
+  it('keeps the mark through an unreadable month that keeps the wordless line\'s year, onto the entries after it (PR #83, fourth review)', () => {
+    const body = `                                      I - ALLOCUTIONES
+1983       Sept.       10     Vindobonae, ad Christifideles congregatos . . 139
+                                              XVII - ITINERA APOSTOLICA
+1984       Mai.         3                                                                                                                    963
+  »           Xyzab     4     Seuli, ad Episcopos Coreae . .                                                                                965
+  »           Iun.      2     Cuanginae, ad catechumenos et ad Christifideles congregatos .                                                  967`;
+    const r = parseActaIndex(volume(body, 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(r.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [967, '1984-06-02', '1984 Mai. 3 963'],
+    ]);
+  });
+
+  it('keeps the mark on a later line that reuses the year a marked entry carried on (PR #83, fourth review)', () => {
+    const body = `                                      I - ALLOCUTIONES
+1983       Sept.       10     Vindobonae, ad Christifideles congregatos . . 139
+                                              XVII - ITINERA APOSTOLICA
+1984       Mai.         3                                                                                                                    963
+  »           »         4     Seuli, ad Episcopos Coreae . .                                                                                965
+  »           Iun.      2     Cuanginae, ad catechumenos et ad Christifideles congregatos .                                                  967
+1984       Iun.         3     Bangkok, ad Christifideles . .                                                                                970`;
+    const r = parseActaIndex(volume(body, 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(r.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [965, '1984-05-04', '1984 Mai. 3 963'], [967, '1984-06-02', '1984 Mai. 3 963'], [970, '1984-06-03', null],
     ]);
   });
 
