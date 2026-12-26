@@ -226,6 +226,21 @@ export interface ActaFlag {
 export interface ActaCreation { created: ActaCreated[]; held: ActaHoldRow[]; flagged: ActaFlag[] }
 
 /**
+ * For comparison only (`legacyGate`, the ungated report its only caller): the note that opens
+ * every hold the pre-#72 shelf gate makes, so the report can tell the gate's holds from the
+ * guards'. The gate held an AAS entry whose category's shelves (CREATED_CATEGORIES) none of
+ * the pope's harvested shelves carries, and the three categories #72 began creating were
+ * NOT_CREATED rows; both are restored, as `not-created-category` holds under this note.
+ */
+export const LEGACY_GATE_NOTE = 'the shelf gate before #72';
+const LEGACY_NOT_CREATED: ReadonlySet<string> = new Set(['Epistulae Apostolicae', 'Litterae pastorales', 'Nuntii televisifici']);
+/** The internal options of createFromActa: never passed by the harvest. */
+export interface ActaCreateOptions {
+  /** Restore the shelf gate #72 removed, for tools/aas-ungated-report.ts's comparison. */
+  legacyGate?: boolean;
+}
+
+/**
  * Whether the record the creator would make for the entry is the act its reference is
  * pinned as: a minted pin on the reference carries the record's id, or its full-date form;
  * or the record is provisional and the reference carries a provisional pin (whose ordinal
@@ -507,6 +522,7 @@ export function createFromActa(
   result: ActaMatchResult, docs: DocumentRecord[], retrieved?: string,
   assDistinct: Readonly<Record<string, AssDistinctRow>> = ASS_DISTINCT,
   pins: Map<string, ActaPin[]> = indexPins(loadActaPins()),
+  options: ActaCreateOptions = {},
 ): ActaCreation {
   const byIssuerDate = new Map<string, DocumentRecord[]>();
   const byIssuerSlug = new Map<string, DocumentRecord[]>();
@@ -646,6 +662,10 @@ export function createFromActa(
     const cls: GenreClass | null = headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
       ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
       : headingClass;
+    if (options.legacyGate && LEGACY_NOT_CREATED.has(category.id)) {
+      hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: ${category.id} was not created from the Acta`, u.sameDate);
+      continue;
+    }
     if (row === undefined || cls === null) {
       hold(entry, 'not-created-category', NOT_CREATED[category.id] ?? `${category.id} is not created from the Acta`, u.sameDate);
       continue;
@@ -661,6 +681,10 @@ export function createFromActa(
     // No shelf gate (#72), for the AAS as for the ASS (ASS-born documents spec §6.1.1): the
     // class is the taxonomy's, the shelves are accessory, and the widened guard below
     // answers whether the act is already registered.
+    if (options.legacyGate && !ass && !row.shelves.some((s) => pope.shelves.includes(s))) {
+      hold(entry, 'not-created-category', `${LEGACY_GATE_NOTE}: the ${row.shelves.join('/')} shelf is not harvested for ${issuerId}`);
+      continue;
+    }
     if (entry.date < began) {
       hold(entry, 'date-before-pontificate', `${entry.date} precedes the election of ${issuerId} (${began}): an earlier pontificate's act printed in this volume`);
       continue;

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import {
   createFromActa, actaTitle, printedToponym, titleContainsIncipit, toActaDocument, isActaShelf, isAssShelf, assShelf,
-  assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED,
+  assIncipitSuspect, pontificalYear, pontificalYearRange, quotedDateline, CREATED_CATEGORIES, NOT_CREATED, LEGACY_GATE_NOTE,
 } from '../src/acta/create.js';
 import { matchActa, incipitSlug, POPE_ISSUERS } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
@@ -140,6 +140,24 @@ describe('createFromActa: what is held (spec §2, §3, §5)', () => {
     const n = run([entry({ category: 'NUNTII', incipit: null, description: 'Pro LVI Die Mundiali Pacis' })], []);
     expect(reasons(n)).toEqual([['not-created-category', []]]);
     expect(n.held[0]!.note).toBe(NOT_CREATED['Nuntii']);
+  });
+
+  it('restores the pre-#72 shelf gate under legacyGate, for the ungated report only', () => {
+    const legacy = (entries: ActaEntry[]) => {
+      const m = matchActa(entries, []);
+      return createFromActa(m, [], '2026-09-12', ASS_DISTINCT, new Map(), { legacyGate: true });
+    };
+    const decretal = entry({ pope: 'Benedictus XVI', category: 'LITTERAE DECRETALES', incipit: 'Ego autem', date: '2010-05-30' });
+    const g = legacy([decretal]);
+    expect(g.created).toEqual([]);
+    expect(reasons(g)).toEqual([['not-created-category', []]]);
+    expect(g.held[0]!.note).toBe(`${LEGACY_GATE_NOTE}: the bulls shelf is not harvested for rp:benedictus-xvi`);
+    // The three categories #72 began creating were not created at all, for any pope.
+    const ep = legacy([entry({ category: 'EPISTULAE APOSTOLICAE', incipit: 'While we walk', description: 'Ad Episcopos Nigeriae', date: '2015-03-02' })]);
+    expect(ep.created).toEqual([]);
+    expect(ep.held[0]!.note).toBe(`${LEGACY_GATE_NOTE}: Epistulae Apostolicae was not created from the Acta`);
+    // A category whose shelf the pope's file carries passes the gate as before.
+    expect(legacy([entry({ page: 263 })]).created.map((c) => c.record.id)).toEqual(['mag:franciscus-i/ius-nativum-2023']);
   });
 
   it('creates a decretal of Benedict XVI, whose bulls shelf is not harvested: no shelf gate (#72)', () => {
