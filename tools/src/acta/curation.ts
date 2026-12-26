@@ -2148,6 +2148,16 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
     indexLine: "Pii PP. X ad Legationem extraordinariam Abyssiniae (i).",
     reason: "Pius X's address to the extraordinary legation of Abyssinia (ASS 40 (1907) 667): the store's footnote dates the legate's speech 7 October 1907 (ass-40-1907.txt p. 667 l. 36), vatican.va dates the address 8 October 1907 ('Alla legazione straordinaria d'Abissinia'). The date is ASS_READINGS 'ASS:40:667', the store's. A disputed date, issue #81 part 1 (owner, 2026-12-26): held until a third source settles it.",
   },
+  // PR #83's second review: a title the OCR misspells (`ineridianae` for *meridianae*) and the line cut at its wrap
+  // (`occasione visi-`), the entry's date already corrected by ACTA_INDEX_CORRECTIONS '1977:575'. Held, as the
+  // misspelled incipits above are, rather than minting a title the act does not print.
+  "1977:575": {
+    indexLine: "» » Ad sacros Praesules ineridianae Gallicae regionis, occasione visi- / 575",
+    reason: "the index's `ineridianae Gallicae regionis, occasione visi-` is the OCR's misspelling, cut at the line's wrap: the address of 4 June 1977 "
+      + "(AAS 69 (1977) 575, PDF page 575 of AAS-69-1977-ocr.pdf, pdftotext, read 2026-12-26) is headed 'Ad sacros Praesules meridianae Galliae "
+      + "Regionis, occasione ipsorum visitationis « Ad limina » coram admissos.*'. A record created from the line would carry a title the act does "
+      + "not print; held until a title correction can be curated (aas-69-1977.txt l. 360).",
+  },
 };
 
 export interface PageCorrection {
