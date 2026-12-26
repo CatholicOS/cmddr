@@ -1014,7 +1014,7 @@ p();
 
 p('## 10. The Lenten addresses under *Hortationes*');
 p();
-p(`The ACTA_CREATE_AS rows (curation.ts), which create Pius XII's Lenten address to the parish priests of Rome as \`discourse-address\` (owner 2026-12-26), and the one journeys line whose words name the setting of the homily the store prints (the Sydney cathedral, 1970; the deferred addresses, Task 4 review), and what the plain run does with each:`);
+p(`The ACTA_CREATE_AS rows (curation.ts), which create Pius XII's Lenten address to the parish priests of Rome as \`discourse-address\` (owner 2026-12-26), and the journeys lines whose words name the setting of the homily the store prints (the Sydney cathedral and the Colombo airport Mass, 1970; the deferred addresses, Task 4 review), and what the plain run does with each:`);
 p();
 p('| Key | Index line (the row\'s) | Genre | Plain run | Candidates | Note |');
 p('|---|---|---|---|---|---|');

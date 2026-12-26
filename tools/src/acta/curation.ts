@@ -3686,9 +3686,9 @@ export interface CreateAsRow {
  * addressIncipit) applies to these entries as to the address categories. The parser reads no
  * entry at the spec's other two (the 1945 line prints no date, the 1949 line no head): both are
  * curated entries (ACTA_CURATED_ENTRIES), the 1945 one, AAS 37 (1945) 33 (`IUSTRUCTIO PASTORALIS`),
- * dated from vatican.va, the act printing no date (owner, 2026-12-26). And one *Itinera Apostolica* line
- * whose words name the setting, not the act (the Sydney cathedral, 1970), created as the homily the
- * store prints (the deferred addresses, Task 4 review): the row outranks the journeys' class rule.
+ * dated from vatican.va, the act printing no date (owner, 2026-12-26). And two *Itinera Apostolica* lines
+ * whose words name the setting, not the act (the Sydney cathedral and the Colombo airport Mass, 1970),
+ * each created as the homily the store prints (the deferred addresses, Task 4 review): the row outranks the journeys' class rule.
  */
 export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
   // The owner's ruling of 2026-12-26 (PR #80): the curated entry, dated from vatican.va (ACTA_CURATED_ENTRIES '1945:33').
@@ -3726,6 +3726,20 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
       + "the text preached at the Mass. vatican.va files it among the homilies: 'Santa Messa nella Cattedrale di Santa Maria a Sydney, in "
       + "Australia', 30 novembre 1970 (hf_p-vi_hom_19701130_australia, https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/"
       + "hf_p-vi_hom_19701130_australia.html). A homily (controller's ruling, Task 4 review, 2026-12-26).",
+  },
+  // The same ruling for the Mass at Colombo airport, the third act of the line split at AAS 63 (1971) 78/80/81.
+  '1971:81': {
+    indexLine: 'Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro 81',
+    genre: 'homily',
+    evidence: "aas-63-1971.txt l. 453 under the journey's heading 'SUMMI PONTIFICIS PEREGRINANTES ITER IN ASIAM ET OCEANIAM', the third act of "
+      + "the line split by ACTA_INDEX_SPLITS (4 December 1970): its words name the congregation of a Mass ('qui in aëroportu intererant Sacro'), "
+      + "so the journeys' class rule holds it as a crowd. The store (PDF page 81 of AAS-63-1971-ocr.pdf, pdftotext, read 2026-12-26) prints l. 18 "
+      + "'Christifideles quam plurimos, qui in aëroportu intererant Sacro, Beatissimus Pater ita alloquitur:', and the text speaks within the Mass: "
+      + "ll. 21-22 'have made it possible for us to share together / in this Eucharistie célébration, on Lanka's lo ved and holy soil', ll. 47-50 "
+      + "'if, in / this highest and characteristic act of our religion, we turn now to you / the fellow members of our Catholic Faith, to say how one "
+      + "we are — we / who share this one Bread at the altar'. vatican.va files it among the homilies: 'Santa Messa all'Aeroporto di Colombo, "
+      + "capitale di Ceylon', 4 dicembre 1970 (hf_p-vi_hom_19701204_colombo, https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/"
+      + "hf_p-vi_hom_19701204_colombo.html). A homily (controller's ruling, Task 4 review, 2026-12-26).",
   },
 };
 
