@@ -184,8 +184,8 @@ Of the 57 rows, 0 are answered by a curated reading at the same page (§5.1).
 | ASS 36 (1903) 15 | BREVE | 1903-05-05 | *Opera non minus cultu quam arte insignia quaeque* | — |
 | ASS 36 (1903) 16 | BREVE | 1903-07-01 | *Cum sicuti accepimus in ecclesia S. Vincentii, martyris* | — |
 | ASS 36 (1903) 198 | BREVE | 1902-11-28 | *Singulare studium ac paterna charitas, qua catholicam Brasiliensem* | — |
-| ASS 36 (1903) 268 | ALLOCUTIO | ????-??-?? | *Sacerdoti e chierici dilettissimi, Vi sono estremamente riconoscente* | — |
-| ASS 36 (1903) 273 | ALLOCUTIO | ????-??-?? | *Volentieri benedico la Società di S. Girolamo per* | — |
+| ASS 36 (1903) 268 | ALLOCUTIO | ????-??-?? | *Sacerdoti e chierici dilettissimi, Vi sono estremamente riconoscente* | unresolved: no date read, none searched |
+| ASS 36 (1903) 273 | ALLOCUTIO | ????-??-?? | *Volentieri benedico la Società di S. Girolamo per* | unresolved: no date read, none searched |
 | ASS 36 (1903) 285 | BREVE | 1903-11-06 | *Mentre Ci accingiamo a restaurare Turnan genere in* | — |
 | ASS 36 (1903) 321 | ALLOCUTIO | 1903-12-23 | *Con lieto animo accettiamo, Signor Cardinale, gli augurii,* | — |
 | ASS 36 (1903) 347 | BREVE | 1903-12-08 | *Quidquid boni, utilitatis et felicitatis catholico nomini ac* | `mag:pius-x/opus-a-catechismis-1903`, `mag:pius-x/quas-e-1903` |
@@ -196,7 +196,7 @@ Of the 57 rows, 0 are answered by a curated reading at the same page (§5.1).
 | ASS 36 (1903) 463 | EPISTOLA | 1903-12-01 | *Societatem Caecilianam iamdudum apud vos ex instituto id* | — |
 | ASS 36 (1903) 471 | BREVE | 1895-05-09 | *Quod iam inde ab initio Nostri Pontificatus Nos* | — |
 | ASS 36 (1903) 535 | LITTERAE | 1904-03-03 | *Quae Nostra fuerit mens in indicenda Sacra Visitatione* | `mag:pius-x/quae-nostra-1904` |
-| ASS 36 (1903) 544 | ALLOCUTIO | ????-??-?? | *Accogliamo con viva soddisfazione i felici augura che* | — |
+| ASS 36 (1903) 544 | ALLOCUTIO | ????-??-?? | *Accogliamo con viva soddisfazione i felici augura che* | unresolved: no date read, none searched |
 | ASS 36 (1903) 552 | BREVE | 1904-03-01 | *Curavit exponendum Nobis Venerabilis Frater Iosephus Episcopus Andegavensis,* | — |
 | ASS 36 (1903) 577 | LITTERAE APOSTOLICAE | 1903-09-09 | *Quae de Washingtoniensis Lycei magni fortuna, minus sane* | — |
 | ASS 36 (1903) 578 | LITTERAE APOSTOLICAE | 1904-03-19 | *Fra le tante dimostrazioni di affetto alla Nostra* | `mag:pius-x/arduum-sane-munus-1904` |
@@ -213,24 +213,24 @@ Of the 57 rows, 0 are answered by a curated reading at the same page (§5.1).
 | ASS 37 (1904) 11 | BREVE | 1904-06-06 | *Oblatis Nobis precibus a dilecto filio Augustino Veneziani,* | — |
 | ASS 37 (1904) 13 | BREVE | 1904-06-10 | *Ad Apostolicae Sedis fastigium divinae dementiae munere erecti,* | — |
 | ASS 37 (1904) 16 | BREVE | 1904-06-28 | *Benigne annuentes oblatis Nobis piis precibus a dilecto* | `mag:pius-x/librum-1904` |
-| ASS 37 (1904) 150 | ALLOCUTIO | ????-??-?? | *Soyez les bienvenus, très chers fils, qui venez,* | — |
-| ASS 37 (1904) 154 | ALLOCUTIO | ????-??-?? | *Chaque fois que les auteurs des Livres inspirés* | — |
-| ASS 37 (1904) 231 | ALLOCUTIO | ????-??-?? | *Si Nous n'avions pas déjà d'autres motifs pour* | — |
-| ASS 37 (1904) 296 | ALLOCUTIO | ????-??-?? | *(i) Per relatam allocutionem Beatitudo Sua respondere dignata* | — |
-| ASS 37 (1904) 359 | ALLOCUTIO | ????-??-?? | *(i) Die i5 Octobris 1904 Sanctitas Sua in* | — |
+| ASS 37 (1904) 150 | ALLOCUTIO | ????-??-?? | *Soyez les bienvenus, très chers fils, qui venez,* | unresolved: no date read, none searched |
+| ASS 37 (1904) 154 | ALLOCUTIO | ????-??-?? | *Chaque fois que les auteurs des Livres inspirés* | unresolved: no date read, none searched |
+| ASS 37 (1904) 231 | ALLOCUTIO | ????-??-?? | *Si Nous n'avions pas déjà d'autres motifs pour* | unresolved: no date read, none searched |
+| ASS 37 (1904) 296 | ALLOCUTIO | ????-??-?? | *(i) Per relatam allocutionem Beatitudo Sua respondere dignata* | unresolved: no date read, none searched |
+| ASS 37 (1904) 359 | ALLOCUTIO | ????-??-?? | *(i) Die i5 Octobris 1904 Sanctitas Sua in* | unresolved: no date read, none searched |
 | ASS 37 (1904) 367 | BREVE | 1904-09-05 | *Ut sacrarum Missionum, quae variis in regionibus divinae* | — |
 | ASS 37 (1904) 369 | BREVE | 1904-12-05 | *S. Alphonsus Maria de Ligorio non solum strenuus* | — |
-| ASS 37 (1904) 433 | ALLOCUTIO | ????-??-?? | *(i) SSmus Dominus Noster die 12 Decembris 1904,* | — |
+| ASS 37 (1904) 433 | ALLOCUTIO | ????-??-?? | *(i) SSmus Dominus Noster die 12 Decembris 1904,* | unresolved: no date read, none searched |
 | ASS 37 (1904) 634 | BREVE | 1904-08-29 | *Salutare illud praeceptum, quod Redemptor humani generis Christus* | — |
-| ASS 37 (1904) 677 | ALLOCUTIO | ????-??-?? | *(i) Hic Conventus solemniter celebratus fuit Romae a* | — |
-| ASS 37 (1904) 768 | ALLOCUTIO | ????-??-?? | *(i) Die 24 Aprilis 1905 Sanctitas Sua in* | — |
+| ASS 37 (1904) 677 | ALLOCUTIO | ????-??-?? | *(i) Hic Conventus solemniter celebratus fuit Romae a* | unresolved: no date read, none searched |
+| ASS 37 (1904) 768 | ALLOCUTIO | ????-??-?? | *(i) Die 24 Aprilis 1905 Sanctitas Sua in* | unresolved: no date read, none searched |
 | ASS 38 (1905) 131 | LITTERAE | 1904-09-08 | *Habiti quotannis coetus catholicorum Germaniae in eam Nos* | — |
 | ASS 38 (1905) 133 | BREVE | 1904-09-08 | *Divinae semper fuit Providentiae consilium, ut in Ecclesia* | — |
 | ASS 38 (1905) 140 | BREVE | 1905-09-15 | *Dilectus filius Bonaventura Marrani, Ordinis Fratrum Minorum Procurator* | — |
 | ASS 38 (1905) 197 | BREVE | 1904-10-23 | *Africam, terram triumphis divitem, iam veteres terrarum orbis* | — |
 | ASS 38 (1905) 259 | BREVE | 1905-11-01 | *Opus a Praeservatione Fidei, optimo et peropportuno consilio* | — |
-| ASS 39 (1906) 28 | ALLOCUTIO | ????-??-?? | *I sentimenti, che Voi, Venerabile Fratello, mi avete* | — |
-| ASS 39 (1906) 30 | ALLOCUTIO | ????-??-?? | *Gravissimum apostolici muneris officium impleturi, vos hodierno die* | — |
+| ASS 39 (1906) 28 | ALLOCUTIO | ????-??-?? | *I sentimenti, che Voi, Venerabile Fratello, mi avete* | unresolved: no date read, none searched |
+| ASS 39 (1906) 30 | ALLOCUTIO | ????-??-?? | *Gravissimum apostolici muneris officium impleturi, vos hodierno die* | unresolved: no date read, none searched |
 | ASS 39 (1906) 137 | EPISTOLA | 1904-06-27 | *Librum, quem Nos ipsi ut conscriberes desideravimus, conscriptum* | — |
 | ASS 39 (1906) 145 | BREVE | 1904-11-01 | *De fortissimis Hieromartyribus verba facturis obversantur Nobis animo* | — |
 | ASS 39 (1906) 263 | BREVE | 1904-11-01 | *Euge serve bone et fidelis quia super pauca* | — |
@@ -244,13 +244,13 @@ Of the 57 rows, 0 are answered by a curated reading at the same page (§5.1).
 | ASS 40 (1907) 195 | BREVE | 1906-03-19 | *Quod Ioannes vidit in monte Sion Virginum agmen* | `mag:pius-x/religiosorum-ordinum-1906` |
 | ASS 40 (1907) 203 | BREVE | 1906-04-15 | *Martyrum purpurata sanguine vel ab ipsis primordiis Ecclesia* | — |
 | ASS 40 (1907) 259 | ALLOCUTIO | 1907-04-15 | *Festivitas dominicae Passionis, quae nuper adfuit nobis, inter* | — |
-| ASS 40 (1907) 266 | ALLOCUTIO | ????-??-?? | *Accogliamo colla più viva compiacenza i sentimenti di* | — |
+| ASS 40 (1907) 266 | ALLOCUTIO | ????-??-?? | *Accogliamo colla più viva compiacenza i sentimenti di* | unresolved: no date read, none searched |
 | ASS 40 (1907) 325 | BREVE | 1906-05-21 | *Salvator ac D. N. I. Christus, qui infirma mundi eligit,* | — |
 | ASS 40 (1907) 394 | BREVE | 1903-09-14 | *Piam Archisodalitatem a nocturna sanctissimi Sacramenti adoratione a* | — |
 | ASS 40 (1907) 395 | BREVE | 1905-01-02 | *Cum Nobis nihil antiquius sit, quam ut catholicum* | — |
 | ASS 40 (1907) 455 | BREVE | 1905-02-15 | *Cum, sicuti admotae Nobis ab Archiepiscopo Coloniensi preces* | — |
 | ASS 40 (1907) 457 | BREVE | 1906-05-13 | *Nullo sane tempore in Ecclesia Domini héroes defuere,* | — |
-| ASS 40 (1907) 667 | ALLOCUTIO | ????-??-?? | *Sono veramente lieto dei sentimenti, che in nome* | — |
+| ASS 40 (1907) 667 | ALLOCUTIO | ????-??-?? | *Sono veramente lieto dei sentimenti, che in nome* | unresolved: no date read, none searched |
 | ASS 40 (1907) 669 | ALLOCUTIO | 1907-10-28 | *Lamento nè più ragionevole, nè più universale si* | — |
 | ASS 40 (1907) 193 | EPISTOLA | 1907-01-20 | *Ut te deligeremus, qui Nobis a largitionibus esses,* | `mag:pius-x/letter-1907-01-20` |
 

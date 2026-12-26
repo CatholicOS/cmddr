@@ -122,16 +122,16 @@ Of the 98 rows, 10 are answered by a curated reading at the same page (§5.1). T
 | ASS 3 (1867) 289 | ALLOCUTIO | 1867-12-20 | *Dives in misericordia Deus, qui consolatur nos in* | — |
 | ASS 3 (1867) 322 | LITTERAE APOSTOLICAE | 1866-06-12 | *Universi Dominici gregis cura Nobis utpote Beatissimi Petri* | — |
 | ASS 3 (1867) 380 | LITTERAE APOSTOLICAE | 1868-01-14 | *Apostolici Nostri officii memores per similes in forma Brevis* | — |
-| ASS 4 (1868) 10 | ALLOCUTIO | ????-??-?? | *Nunquam certe fore putavissemus, Venerabiles Fratres, ut post* | — |
+| ASS 4 (1868) 10 | ALLOCUTIO | ????-??-?? | *Nunquam certe fore putavissemus, Venerabiles Fratres, ut post* | unresolved: no date read, none searched |
 | ASS 4 (1868) 118 | LITTERAE APOSTOLICAE | 1868-07-28 | *Quisque vestrum optime noscit, Nos pro supremi Nostri* | — |
 | ASS 4 (1868) 443 | LITTERAE APOSTOLICAE | 1869-03-16 | *Quod in maximis Nostris acerbissimisque curis vix fore* | — |
 | ASS 4 (1868) 502 | LITTERAE APOSTOLICAE | 1869-04-11 | *Nemo certe ignorat, oecumenicum Concilium a Nobis fuisse* | — |
 | ASS 4 (1868) 552 | EPISTOLA | 1869-04-17 | *Non levi Nobis consolationi fuit, dum filialis animi* | — |
-| ASS 4 (1868) 641 | ALLOCUTIO | ????-??-?? | *Novam, et catholicae Ecclesiae, eiusque immunitati, libertati, et* | — |
+| ASS 4 (1868) 641 | ALLOCUTIO | ????-??-?? | *Novam, et catholicae Ecclesiae, eiusque immunitati, libertati, et* | unresolved: no date read, none searched |
 | ASS 4 (1868) 675 | BREVE | 1859-06-11 | *Iam alias ab hac Sancta Sede indulgentias plenarias* | — |
 | ASS 5 (1869) 121 | EPISTOLA | 1869-09-04 | *Per ephemerides accepimus, Doctorem Cumming Scotum quaesivisse a* | — |
 | ASS 5 (1869) 220 | EPISTOLA | 1869-10-30 | *Quum in litteris ad te, Venerabilis Frater, datis* | — |
-| ASS 5 (1869) 245 | ALLOCUTIO | ????-??-?? | *Sacri Oecumenici Vaticani Concilii conventus post paucos hinc* | — |
+| ASS 5 (1869) 245 | ALLOCUTIO | ????-??-?? | *Sacri Oecumenici Vaticani Concilii conventus post paucos hinc* | unresolved: no date read, none searched |
 | ASS 5 (1869) 249 | BREVE | 1869-11-27 | *Multiplices inter, quibus divexamur angustias, ad Divinae Clementiae,* | — |
 | ASS 5 (1869) 395 | LITTERAE APOSTOLICAE | 1869-03-22 | *Supremi Apostolatus officium humilitati Nostrae in persona B.mi* | — |
 | ASS 5 (1869) 532 | EPISTOLA | 1870-03-12 | *Dolendum profecto est, dilecte fili, nonnullos esse inter* | — |
@@ -139,13 +139,13 @@ Of the 98 rows, 10 are answered by a curated reading at the same page (§5.1). T
 | ASS 6 (1870) 129 | LITTERAE APOSTOLICAE | 1870-11-29 | *In tot tantisque rerum asperitatibus atque angustiis temporum,* | — |
 | ASS 6 (1870) 320 | LITTERAE APOSTOLICAE | 1871-07-07 | *Qui Ecclesiae suae numquam se defuturum spopondit Christus* | — |
 | ASS 6 (1870) 324 | LITTERAE APOSTOLICAE | 1871-07-07 | *Inclytum Patriarcham Beatum Iosephum, quem Deus Omnipotens prae* | — |
-| ASS 6 (1870) 369 | ALLOCUTIO | ????-??-?? | *Ordinem Vestrum amplissimum, usitati ritus solemnitate intermissa, huc* | — |
+| ASS 6 (1870) 369 | ALLOCUTIO | ????-??-?? | *Ordinem Vestrum amplissimum, usitati ritus solemnitate intermissa, huc* | unresolved: no date read, none searched |
 | ASS 6 (1870) 481 | LITTERAE APOSTOLICAE | 1872-02-23 | *Maximas sine intermissione in humilitate nostra reddimus grates* | — |
 | ASS 7 (1872) 25 | LITTERAE APOSTOLICAE | 1872-06-11 | *Ad Catholicam Fidem inter populos interioris Africae inducendam* | — |
-| ASS 7 (1872) 165 | ALLOCUTIO | ????-??-?? | *Iustus et misericors Deus, cuius inscrutabilia iudicia et* | — |
-| ASS 7 (1872) 363 | ALLOCUTIO | ????-??-?? | *Quod prae nuncia vi mus, Venerabiles Fratres, dum* | — |
-| ASS 8 (1874) 177 | ALLOCUTIO | ????-??-?? | *Conspici ente s Nos quo acerbitates et gravitatis* | — |
-| ASS 8 (1874) 301 | ALLOCUTIO | ????-??-?? | *Curarum nostrarum partem esse agnoso.mles his praesertim miserrimis* | — |
+| ASS 7 (1872) 165 | ALLOCUTIO | ????-??-?? | *Iustus et misericors Deus, cuius inscrutabilia iudicia et* | unresolved: no date read, none searched |
+| ASS 7 (1872) 363 | ALLOCUTIO | ????-??-?? | *Quod prae nuncia vi mus, Venerabiles Fratres, dum* | unresolved: no date read, none searched |
+| ASS 8 (1874) 177 | ALLOCUTIO | ????-??-?? | *Conspici ente s Nos quo acerbitates et gravitatis* | unresolved: no date read, none searched |
+| ASS 8 (1874) 301 | ALLOCUTIO | ????-??-?? | *Curarum nostrarum partem esse agnoso.mles his praesertim miserrimis* | unresolved: no date read, none searched |
 | ASS 8 (1874) 375 | LITTERAE APOSTOLICAE | 1875-03-19 | *Ecclesiasticis viris, quos nostra haec tulit aetas, religione,* | — |
 | ASS 8 (1874) 493 | LITTERAE APOSTOLICAE | 1875-03-31 | *In universa Dei Ecclesia custodes ac vindices catholicae* | — |
 | ASS 8 (1874) 622 | LITTERAE | 1875-06-28 | *In Ecclesiae vexatione tam acri tantaque veritatis oppugnatione* | — |
@@ -165,7 +165,7 @@ Of the 98 rows, 10 are answered by a curated reading at the same page (§5.1). T
 | ASS 9 (1876) 513 | BREVE | 1876-09-15 | *Cum omnes religiosae actus pietatis, tum illi sunt* | — |
 | ASS 9 (1876) 515 | BREVE | 1876-09-26 | *Spirituali Fidelium bono et consolationi quantum in Domino* | — |
 | ASS 10 (1877) 69 | BREVE | 1877-02-27 | *Quandoquidem Catholica Iuventutis Italicae Societas, praeter alia permulta* | — |
-| ASS 10 (1877) 161 | ALLOCUTIO | ????-??-?? | *Gratissimum est Nobis hodie conspectu frui frequentiaque Vestra,* | — |
+| ASS 10 (1877) 161 | ALLOCUTIO | ????-??-?? | *Gratissimum est Nobis hodie conspectu frui frequentiaque Vestra,* | unresolved: no date read, none searched |
 | ASS 10 (1877) 209 | LITTERAE APOSTOLICAE | 1877-03-24 | *Pium sane et gloriae Deiparae et Immaculatae opportunum* | — |
 | ASS 10 (1877) 417 | ALLOCUTIO | 1877-12-28 | *Frequentia et conspectus vester iucundissimam Nobis opportunitatem affert* | — |
 | ASS 11 (1878) 99 | LITTERAE | 1878-06-26 | *In mezzo alle ragioni di letizia e di conforto che* | — |

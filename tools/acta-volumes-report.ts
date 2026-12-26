@@ -34,7 +34,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, actaSource, applyCuratedReferences, citeKey, citeRef, loadActaIndexes, sourceKeyOf, type ActaSource } from './src/acta/join.js';
-import { matchActa, correctedEntry, POPE_ISSUERS, isMonthOnly, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
+import { matchActa, correctedEntry, POPE_ISSUERS, isMonthOnly, isUnprintedYear, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
   ADDRESS_CATEGORIES, candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
@@ -153,7 +153,8 @@ const ERAS: Record<string, Era> = {
         `   columns and leaves a column blank for a ditto; a printed month with a blank day (*1917 Iul. Universalis Ecclesiae*`,
         `   *procuratio*, AAS 9-I p. 595, blank in the rendering too) is an act the index dates to the month only. ${r1909.stats.monthOnly + r1917.stats.monthOnly + r1931.stats.monthOnly + r1958.stats.monthOnly + r1978.stats.monthOnly} such`,
         `   entries in the sample (§1) are kept with a month-precision date, matched by incipit within the month where the shelf`,
-        `   supplies the day (§5, *incipit-month*), and never created (§7, *unresolvable date*). An OCR-misread day (*» Mai. 80*,`,
+        `   supplies the day (§5, *incipit-month*; in a harvested category -- a create-only one is joined by a curated row alone),`,
+        `   and never created (§7, *unresolvable date*). An OCR-misread day (*» Mai. 80*,`,
         `   1978) reads the same way and is reported (§3).`,
         `4. **pypdf's default mode breaks the columns; its layout mode keeps them, and interleaves one page.** In the default mode the`,
         `   text layer of the OCR'd volumes emits each date column as a run of its own -- every month of the page, then every day,`,
@@ -295,7 +296,7 @@ const ERAS: Record<string, Era> = {
         `   capitalised continuation line at the entry column (\`Sanctorum honores decernuntur 161\`, AAS 47) is not.`,
         `4. **The columnar layout still dates some acts to the month, and the volumes list an act's translations under it.**`,
         `   ${monthOnly} entries print a month and no day (§1), kept with a month-precision date, matched by incipit within the month`,
-        `   and never created (§9). Pius XII's radio messages and encyclicals are followed by their versions, each with a page`,
+        `   (in a harvested category; a create-only one by a curated row alone) and never created (§9). Pius XII's radio messages and encyclicals are followed by their versions, each with a page`,
         `   (\`Eius versiones a Statione radiophonica Civitatis Vaticanae editae: lingua gallica … 205\`, AAS 33; \`E textu latino`,
         `   versio anglica 645\`, AAS 31): ${translations} such lines are consumed as sub-items of the act and left out of the`,
         `   parse rate's denominator, since they are the act again. Four encyclicals of Pius XI are indexed twice for the same`,
@@ -1395,14 +1396,22 @@ function belief(u: ActaUnmatched): string {
   const c = cat(e)!;
   const issuer = POPE_ISSUERS[e.pope];
   const began = ACTA_POPES.find((x) => x.issuerId === issuer)?.began;
+  // No readable year: match.ts searches nothing (isUnprintedYear), so an empty candidate list says nothing of the shelf.
+  if (isUnprintedYear(e)) return `**unresolved date**: the index prints no readable year (${e.date}), so the join searches no date; a curated correction quoting the act can supply it`;
   if (began !== undefined && e.date < began) return 'act of a previous pontificate printed in this volume; no document of this pope can match';
+  // A create-only category (match.ts) is joined by a curated row alone: no incipit match within the month, no class rule on the date.
+  const createOnly = c.createOnly === true;
   if (isMonthOnly(e)) {
+    const how = createOnly ? 'a create-only category, joined by a curated row alone (no incipit match within the month)' : null;
     return u.sameDate.length
-      ? `**month-only date**: the pope has ${u.sameDate.length} document(s) of the class in ${e.date} (${candidateList(u.sameDate)}), none with this incipit`
-      : `**month-only date**: nothing of the class in ${e.date} is harvested`;
+      ? `**month-only date**: the pope has ${u.sameDate.length} document(s) of the class in ${e.date} (${candidateList(u.sameDate)})${how ? `; ${how}` : ', none with this incipit'}`
+      : `**month-only date**: nothing of the class in ${e.date} is harvested${how ? `; ${how}` : ''}`;
   }
   const sameGenre = u.sameDate.filter((d) => c.classes.some((k) => k.genre === d.genre)
     && !(e.incipit !== null && d.incipit !== undefined && slugify(d.incipit) !== slugify(e.incipit)));
+  if (sameGenre.length && createOnly) {
+    return `**create-only, not joined by class**: the shelf has \`${sameGenre.map((d) => d.id).join('`, `')}\` (${sameGenre.map(cls).join(', ')}) on ${e.date}; a curated ACTA_MATCH_OVERRIDES row alone joins it, and the creator's guard decides (§8, §9)`;
+  }
   if (sameGenre.length) {
     return `**class mismatch**: the shelf files \`${sameGenre.map((d) => d.id).join('`, `')}\` as ${sameGenre.map(cls).join(', ')}; not matched by rule, a filing difference to adjudicate`;
   }
@@ -1412,7 +1421,9 @@ function belief(u: ActaUnmatched): string {
   if (u.nearMisses.length) {
     return `**date discrepancy (±1 day)**: \`${u.nearMisses.map((d) => `${d.id}\` (${d.date})`).join(', `')}; reported, never matched`;
   }
-  return '**shelf gap**: nothing of this date is harvested';
+  return createOnly
+    ? '**no record of the date**: the pope\'s harvested records hold nothing of this date (the class\'s shelf is not harvested; the creator reads the entry, §8, §9)'
+    : '**shelf gap**: nothing of this date is harvested';
 }
 
 // ---------------------------------------------------------------------------------------
@@ -1436,7 +1447,8 @@ p();
 p('Entries parsed over the lines of the pope parts that end in a page number (spec §4), with the lines consumed without an');
 p('entry; the same over the harvested categories alone (the shelf-harvested ones, the create-only address categories outside it); *opened without a page* counts the entries a');
 p('date line opened that never reached a page number, *month-only* the entries the index dates to the month (a printed');
-p('month, a blank day: kept, matched by incipit within the month, never created). A source under 95 % is explained below,');
+p('month, a blank day: kept, matched by incipit within the month in a harvested category -- a create-only one by a curated row');
+p('alone -- and never created). A source under 95 % is explained below,');
 p('not used silently.');
 p();
 p('| Source | PDF pages | Lines | Page lines | Entries | **Parse rate** | Harvested categories | Opened without a page | Month-only | Sub-items | Consumed | Unseen headings | Unmapped popes |');

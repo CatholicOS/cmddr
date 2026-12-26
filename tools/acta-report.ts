@@ -19,7 +19,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_YEARS, applyCuratedReferences, loadActaIndexes } from './src/acta/join.js';
-import { matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
+import { isUnprintedYear, matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
   ADDRESS_CATEGORIES, candidateKey, createFromActa, CREATED_CATEGORIES, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, NOT_CREATED, type ActaHoldRow, type HoldReason,
@@ -130,12 +130,23 @@ function belief(u: ActaUnmatched): string {
   const c = cat(e)!;
   const curated = READINGS[`${e.year}:${e.page}`];
   if (curated !== undefined) return curated;
+  // No readable year: match.ts searches nothing (isUnprintedYear), so an empty candidate list says nothing of the shelf.
+  if (isUnprintedYear(e)) return `**unresolved date**: the index prints no readable year (${e.date}), so the join searches no date; a curated correction quoting the act can supply it`;
   if (e.date < '2013-03-13') return 'act of a previous pontificate printed in this volume; no Francis document can match';
-  if (e.date.length === 7) return `**month-only date**: the index prints no day; ${u.sameDate.length ? `the shelf has ${u.sameDate.length} of the class in the month, none with this incipit` : 'nothing of the class in the month is harvested'}`;
+  // A create-only category (match.ts) is joined by a curated row alone: no incipit match within the month, no class rule on the date.
+  const createOnly = c.createOnly === true;
+  if (e.date.length === 7) {
+    return `**month-only date**: the index prints no day; ${u.sameDate.length ? `the shelf has ${u.sameDate.length} of the class in the month${createOnly ? '' : ', none with this incipit'}` : 'nothing of the class in the month is harvested'}`
+      + (createOnly ? '; a create-only category, joined by a curated row alone (no incipit match within the month)' : '');
+  }
   // A same-date document of the genre is the act filed under another class only if it
   // could be the same act: one that prints a different incipit is a different act.
   const sameGenre = u.sameDate.filter((d) => c.classes.some((k) => k.genre === d.genre)
     && !(e.incipit !== null && d.incipit !== undefined && slugify(d.incipit) !== slugify(e.incipit)));
+  if (sameGenre.length && createOnly) {
+    return `**create-only, not joined by class**: the shelf has \`${sameGenre.map((d) => d.id).join('`, `')}\` (${sameGenre.map(cls).join(', ')}) on ${e.date}; `
+      + 'a curated ACTA_MATCH_OVERRIDES row alone joins it, and the creator\'s guard decides (§8, §9)';
+  }
   if (sameGenre.length) {
     return `**class mismatch**: the shelf files \`${sameGenre.map((d) => d.id).join('`, `')}\` as ${sameGenre.map(cls).join(', ')}; `
       + 'not matched by rule (spec §4.3), a filing difference to adjudicate';
@@ -171,7 +182,9 @@ function belief(u: ActaUnmatched): string {
         : '**not harvested**: an occasional message on the year-partitioned pont-messages shelf (#4)';
     }
     default:
-      return '**shelf gap**: nothing of this date is harvested';
+      return createOnly
+        ? '**no record of the date**: the pope\'s harvested records hold nothing of this date (the class\'s shelf is not harvested; the creator reads the entry, §8, §9)'
+        : '**shelf gap**: nothing of this date is harvested';
   }
 }
 

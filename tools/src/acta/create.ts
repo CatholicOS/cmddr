@@ -889,14 +889,19 @@ export function createFromActa(
       hold(entry, 'date-before-pontificate', `${entry.date} precedes the election of ${issuerId} (${began}): an earlier pontificate's act printed in this volume`);
       continue;
     }
-    // §2.5 -- the date. A month-only entry (acta volumes spec §4) is matched by incipit
-    // within the month, never created: a record needs the day.
-    if (isMonthOnly(entry)) {
-      hold(entry, 'unresolvable-date', `the index dates the entry to ${entry.date} with no day printed; matched by incipit within the month only, never created`, u.sameDate);
-      continue;
-    }
+    // A year the index does not print comes first: match.ts searches nothing for it, a month or not (`????-11`).
     if (entry.date.startsWith('????')) {
       hold(entry, 'unresolvable-date', `the index prints no readable year for the entry (${entry.date}: a ditto with nothing above it, or a token the OCR has broken); a curated correction quoting the act can supply it (curation.ts)`, u.sameDate);
+      continue;
+    }
+    // §2.5 -- the date. A month-only entry (acta volumes spec §4) is matched by incipit
+    // within the month -- in a harvested category; a create-only one (match.ts) by a curated
+    // row alone -- and never created: a record needs the day.
+    if (isMonthOnly(entry)) {
+      const how = category.createOnly === true
+        ? 'a create-only category, joined by a curated row alone (no incipit match within the month)'
+        : 'matched by incipit within the month only';
+      hold(entry, 'unresolvable-date', `the index dates the entry to ${entry.date} with no day printed; ${how}, never created`, u.sameDate);
       continue;
     }
     if (!isCalendarDate(entry.date)) {

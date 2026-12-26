@@ -259,12 +259,12 @@ Of the 144 rows, 22 are answered by a curated reading at the same page (§5.1).
 | ASS 23 (1890) 522 | MOTU PROPRIO | 1891-03-14 | *Ut mysticam Sponsam Christi, qui lux vera est,* | — |
 | ASS 33 (1900) 212 | BREVE | 1893-05-01 | *Cum, sicuti accepimus, pia Christifidelium Confraternitas sub titulo* | — |
 | ASS 33 (1900) 213 | BREVE | 1894-08-21 | *Romanorum Pontificum praedecessorum Nostrorum vestigiis inhaerentes, pias fidelium* | — |
-| ASS 33 (1900) 396 | ALLOCUTIO | ????-??-?? | *Prope iam exegimus piacularis anni urbana solemnia spatiumque* | — |
+| ASS 33 (1900) 396 | ALLOCUTIO | ????-??-?? | *Prope iam exegimus piacularis anni urbana solemnia spatiumque* | unresolved: no date read, none searched |
 | ASS 33 (1900) 401 | BREVE | 1899-12-18 | *Quum, sicuti Nobis relatum est, a quodam Sacerdote* | — |
 | ASS 33 (1900) 404 | BREVE | 1900-03-10 | *Oblatis Nobis precibus a dilecto filio Caesare Cagliero* | — |
-| ASS 13 (1880) 49 | ALLOCUTIO | ????-??-?? | *Summi Pontificatus sacrosancta maiestas, quam sicut habemus ipsa* | — |
+| ASS 13 (1880) 49 | ALLOCUTIO | ????-??-?? | *Summi Pontificatus sacrosancta maiestas, quam sicut habemus ipsa* | unresolved: no date read, none searched |
 | ASS 13 (1880) 154 | LITTERAE | 1880-07-09 | *Acceptae nuper a Nobis nomine dilecti filii Ioannis* | — |
-| ASS 13 (1880) 198 | ALLOCUTIO | ????-??-?? | *Si fuit in re christiana tempus ullum difficile* | — |
+| ASS 13 (1880) 198 | ALLOCUTIO | ????-??-?? | *Si fuit in re christiana tempus ullum difficile* | unresolved: no date read, none searched |
 | ASS 13 (1880) 248 | LITTERAE | 1881-01-03 | *Epistolam tuam, quam Nobis cum Romae esses coram* | — |
 | ASS 13 (1880) 337 | LITTERAE | 1880-11-12 | *Apostolatus officium, meritis licet imparibus, Nobis ex alto commissum,* | — |
 | ASS 13 (1880) 338 | LITTERAE | 1880-05-31 | *Non sine magna animi Nostri iucunditate, Dilecte Fili,* | — |
@@ -272,7 +272,7 @@ Of the 144 rows, 22 are answered by a curated reading at the same page (§5.1).
 | ASS 13 (1880) 433 | LITTERAE IN FORMA BREVIS | 1880-05-14 | *Quo expeditius in nonnullis negotiis ad Ecclesiae utilitatem* | — |
 | ASS 13 (1880) 529 | LITTERAE | 1880-11-15 | *Gratulamur vobis, venerabilis frater et dilecti filii, quod cum* | — |
 | ASS 13 (1880) 565 | BREVE | 1881-05-06 | *Cum, sicuti relatum est Nobis, cura pii Catholicorum* | — |
-| ASS 14 (1881) 49 | ALLOCUTIO | ????-??-?? | *Convocare ad Nos maturavimus amplissimum Collegium Vestrum, ut* | — |
+| ASS 14 (1881) 49 | ALLOCUTIO | ????-??-?? | *Convocare ad Nos maturavimus amplissimum Collegium Vestrum, ut* | unresolved: no date read, none searched |
 | ASS 14 (1881) 97 | LITTERAE APOSTOLICAE | 1881-07-05 | *Ex hac augusta Principis Apostolorum Cathedra, in qua Deo* | — |
 | ASS 14 (1881) 145 | LITTERAE | 1881-08-03 | *Licet multa postremis hisce temporibus, in Belgio contigerint* | `mag:leo-xiii/licet-multa-1881` |
 | ASS 14 (1881) 481 | LITTERAE APOSTOLICAE | 1882-05-12 | *Singulare praesidium et decus semper Ecclesia catholica sibi* | — |
@@ -283,20 +283,20 @@ Of the 144 rows, 22 are answered by a curated reading at the same page (§5.1).
 | ASS 15 (1882) 193 | MOTU PROPRIO | 1882-05-25 | *In perdifficili aerumnisque plena, quae facta est* | — |
 | ASS 15 (1882) 449 | BREVE | 1883-03-06 | *Hac in adversitate temporum, dum tot tamque scelera videt* | — |
 | ASS 15 (1882) 451 | LITTERAE | 1883-03-08 | *Incorruptae fidei et egregiae in Nos voluntatis vestrae* | — |
-| ASS 16 (1883) 353 | ALLOCUTIO | ????-??-?? | *Post excitatus seditionum fluctus, quorum immanes impetus in* | — |
+| ASS 16 (1883) 353 | ALLOCUTIO | ????-??-?? | *Post excitatus seditionum fluctus, quorum immanes impetus in* | unresolved: no date read, none searched |
 | ASS 16 (1883) 465 | LITTERAE IN FORMA BREVIS | 1884-03-08 | *Redditum fuit Nobis a Ven. Fratre Nostro Iohanne* | — |
 | ASS 17 (1884) 175 | LITTERAE APOSTOLICAE | 1884-10-25 | *Ubi primum latissimae Americae Septentrionalis plagae deductis ex Europa* | — |
-| ASS 17 (1884) 216 | ALLOCUTIO | ????-??-?? | *Quam aspera in Ecclesiam saevire procella pergat, quam* | — |
+| ASS 17 (1884) 216 | ALLOCUTIO | ????-??-?? | *Quam aspera in Ecclesiam saevire procella pergat, quam* | unresolved: no date read, none searched |
 | ASS 17 (1884) 260 | LITTERAE | 1884-12-18 | *Litteras legentes a Te datas nobilissimis tui obsequii* | — |
 | ASS 17 (1884) 262 | LITTERAE APOSTOLICAE | 1884-11-01 | *Deus Omnipotens, qui mirabilis est in Sanctis suis, providentissime* | — |
 | ASS 17 (1884) 417 | LITTERAE | 1885-02-01 | *Commotum nuper bellum in quibusdam Imperii Tui regionibus* | — |
 | ASS 17 (1884) 513 | LITTERAE | 1885-05-20 | *Plane quidem intelligis, quod saepe Nos et non* | — |
 | ASS 18 (1885) 45 | LITTERAE | 1885-05-12 | *Cum multa Jesus Christus humano generi praecepta tradidit,* | — |
-| ASS 18 (1885) 49 | ALLOCUTIO | ????-??-?? | *Ex quo Nos in hac ipsa dignitate loci* | — |
+| ASS 18 (1885) 49 | ALLOCUTIO | ????-??-?? | *Ex quo Nos in hac ipsa dignitate loci* | unresolved: no date read, none searched |
 | ASS 18 (1885) 262 | LITTERAE | 1885-11-23 | *Gratissimae extiterunt Nobis litterae a Vobis datae, nec* | — |
 | ASS 18 (1885) 305 | LITTERAE | 1885-11-27 | *Spectata fides et singularis in hanc Sedem Apostolicam.* | `mag:leo-xiii/spectata-fides-1885` |
 | ASS 18 (1885) 307 | LITTERAE | 1885-12-13 | *Quod universa Seraphici Doctoris opera de integro edenda* | — |
-| ASS 18 (1885) 309 | ALLOCUTIO | ????-??-?? | *Etsi res, de qua dicere instituimus, in communi* | — |
+| ASS 18 (1885) 309 | ALLOCUTIO | ????-??-?? | *Etsi res, de qua dicere instituimus, in communi* | unresolved: no date read, none searched |
 | ASS 19 (1886) 51 | LITTERAE APOSTOLICAE | 1886-07-30 | *Validis firmisque doctrinae praesidiis Cleri institutioni iuvandae, inclitus* | — |
 | ASS 19 (1886) 176 | LITTERAE APOSTOLICAE | 1886-09-01 | *Humanae salutis auctor Iesus Christus, cum nos sanguine suo* | — |
 | ASS 19 (1886) 513 | LITTERAE IN FORMA BREVIS | 1887-05-20 | *Quod iampridem Praedecessoribus Nostris in votis fuit, ut* | `mag:leo-xiii/quod-iampridem-1887` |
@@ -304,13 +304,13 @@ Of the 144 rows, 22 are answered by a curated reading at the same page (§5.1).
 | ASS 20 (1887) 257 | LITTERAE | 1887-12-22 | *Officio sanctissimo adducti muneris Apostolici, multum diuque, ipsi* | `mag:leo-xiii/officio-sanctissimo-1887` |
 | ASS 20 (1887) 369 | LITTERAE IN FORMA BREVIS | 1888-02-03 | *Praeclaro divinae gratiae munere effectum est, ut sacerdotalis* | `mag:leo-xiii/praeclaro-divinae-1888` |
 | ASS 20 (1887) 559 | LITTERAE | 1887-01-10 | *Agnovimus libenter ex litteris vestris postridie Kalendas Novembris* | — |
-| ASS 20 (1887) 614 | ALLOCUTIO | ????-??-?? | *Mirandum sane fidei pietatisque publicae exemplum toto hoc* | — |
+| ASS 20 (1887) 614 | ALLOCUTIO | ????-??-?? | *Mirandum sane fidei pietatisque publicae exemplum toto hoc* | unresolved: no date read, none searched |
 | ASS 21 (1888) 3 | LITTERAE | 1888-06-24 | *Saepe Nos ex hoc apostolici muneris fastigio curas* | `mag:leo-xiii/saepe-nos-1888` |
 | ASS 21 (1888) 65 | LITTERAE IN FORMA BREVIS | 1888-07-17 | *Quod singulari Dei concessu et munere adeo provecti sunt* | — |
 | ASS 21 (1888) 258 | EPISTOLA | 1888-12-10 | *Quam aerumnosa et calamitosa sit eorum conditio, qui* | `mag:leo-xiii/quam-aerumnosa-1888` |
 | ASS 21 (1888) 513 | BREVE | 1889-02-02 | *Iamdudum pars ea Canadensis regionis, quae gallica et* | `mag:leo-xiii/iamdudum-pars-1889` |
 | ASS 21 (1888) 520 | LITTERAE | 1889-03-21 | *Gratam scito Nobis epistolam tuam fuisse. In ea* | — |
-| ASS 21 (1888) 705 | ALLOCUTIO | ????-??-?? | *Quod nuper, cum Vos hoc ipso in loco* | — |
+| ASS 21 (1888) 705 | ALLOCUTIO | ????-??-?? | *Quod nuper, cum Vos hoc ipso in loco* | unresolved: no date read, none searched |
 | ASS 22 (1889) 257 | LITTERAE APOSTOLICAE IN FORMA BREVIS | 1889-11-16 | *Quemadmodum Christiana religio ab ipsa origine innumerorum martyrum* | — |
 | ASS 22 (1889) 458 | LITTERAE APOSTOLICAE | 1890-01-01 | *Vicariam potestatem Eius in terris gerentes, qui via,* | — |
 | ASS 24 (1891) 3 | LITTERAE | 1890-12-15 | *In supremo, quo fungimur, ministerio, nihil rei christianae* | `mag:leo-xiii/in-supremo-1890` |
@@ -342,10 +342,10 @@ Of the 144 rows, 22 are answered by a curated reading at the same page (§5.1).
 | ASS 30 (1897) 478 | BREVE | 1898-03-01 | *Iucundo animum Nostrum sensu perfuderunt, Nostrisque plane responderunt* | — |
 | ASS 30 (1897) 563 | MOTU PROPRIO | 1897-10-31 | *Christianae reipublicae tam late fusa tamque operosa administratio* | — |
 | ASS 31 (1898) 146 | EPISTOLA | 1898-09-05 | *Diuturni temporis spatium animo respicientes, quod in Pontificatu* | `mag:leo-xiii/diuturni-temporis-1898` |
-| ASS 31 (1898) 267 | ALLOCUTIO | ????-??-?? | *Priusquam referamus hodierno die ad amplissimum Collegium vestrum* | — |
+| ASS 31 (1898) 267 | ALLOCUTIO | ????-??-?? | *Priusquam referamus hodierno die ad amplissimum Collegium vestrum* | unresolved: no date read, none searched |
 | ASS 32 (1899) 700 | BREVE | 1900-04-03 | *Inter subsidia religionis, quae Venerabiles Fratres Americae Latinae* | — |
 | ASS 32 (1899) 757 | BREVE | 1900-03-10 | *Oblatis Nobis precibus a dilecto filio Caesare Cagherò* | — |
-| ASS 34 (1901) 260 | ALLOCUTIO | ????-??-?? | *Afferre iucundiora velimus: at contra impellimur ac propemodum* | — |
+| ASS 34 (1901) 260 | ALLOCUTIO | ????-??-?? | *Afferre iucundiora velimus: at contra impellimur ac propemodum* | unresolved: no date read, none searched |
 | ASS 34 (1901) 634 | BREVE | 1901-03-25 | *Dilectus Filius Noster Georgius S. R. E. Presbyter* | — |
 | ASS 34 (1901) 636 | BREVE | 1901-12-02 | *Oblatis Nobis precibus benigne annuentes, de Omnipotentis Dei* | — |
 | ASS 34 (1901) 636 | BREVE | 1901-03-17 | *Ad fidelium cultum pietatemque erga divinum Cor Iesu* | — |
@@ -360,7 +360,7 @@ Of the 144 rows, 22 are answered by a curated reading at the same page (§5.1).
 | ASS 35 (1902) 580 | BREVE | 1903-02-13 | *Omnium sane templorum quae bo. me. Ioannes Bosco* | — |
 | ASS 35 (1902) 582 | BREVE | 1903-02-16 | *Admotae Nobis preces nomine dilecti filii Aloisii Palliola* | — |
 | ASS 35 (1902) 584 | CONSTITUTIO APOSTOLICA | 1903-02-20 | *Actum praeclare a divina Providentia cum Cubana insula* | — |
-| ASS 35 (1902) 643 | ALLOCUTIO | ????-??-?? | *Nobis quidem apprime gratum, quod vos in huius* | — |
+| ASS 35 (1902) 643 | ALLOCUTIO | ????-??-?? | *Nobis quidem apprime gratum, quod vos in huius* | unresolved: no date read, none searched |
 | ASS 35 (1902) 659 | BREVE | 1903-03-17 | *Sacris aedibus Deo in honorem Deiparae Virginis dicatis, quae* | — |
 | ASS 35 (1902) 661 | BREVE | 1903-05-04 | *Romanorum Pontificum Decessorum Nostrorum vestigiis insistentes templa* | — |
 
