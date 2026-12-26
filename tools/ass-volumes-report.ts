@@ -135,8 +135,10 @@ const openingActs = result.matches.filter((m) => m.by === 'opening')
   .map((m) => { const e = m.entry as AssEntry; const d = docs.find((x) => x.id === m.documentId); return `*${md(d?.incipit ?? d?.title ?? m.documentId)}* (${e.volume} p. ${e.page})`; })
   .join(', ');
 const um = result.unmatched as (ActaUnmatched & { entry: AssEntry })[];
-const umNoCandidate = um.filter((u) => u.sameDate.length === 0);
-const umWithCandidate = um.filter((u) => u.sameDate.length > 0);
+/** Unmatched with no date the scanner read (`????-??-??`): unresolved, not a shelf gap (CodeRabbit, PR #80). */
+const umUndated = um.filter((u) => u.entry.date.includes('?'));
+const umNoCandidate = um.filter((u) => u.sameDate.length === 0 && !umUndated.includes(u));
+const umWithCandidate = um.filter((u) => u.sameDate.length > 0 && !umUndated.includes(u));
 const umBrevis = umWithCandidate.filter((u) => u.entry.category === 'LITTERAE IN FORMA BREVIS');
 /** The entry whose only candidates the join already gave to another entry of the same act. */
 /** Finding 9's acts, as the report names them and as the shelf files their one candidate. */
@@ -299,10 +301,10 @@ p(`   toponym match, ${byRule('curated') === 0 ? 'no curated override' : `${nOf(
 p(`   pope, a class and a date name one act, where the 2003–2009 indexes produced 60 ambiguities in 1 118 entries (that era's report, §2).`);
 p(`   ${assShared.length === 1 ? 'The one page two acts share is' : `The ${assShared.length} pages that two acts each share are`} curated in \`ACTA_SHARED_PAGES\` — ${sharedNamed} —`);
 p(`   so both of each pair are written rather than both withheld by invariant 25.`);
-p(`6. **The ${um.length} unmatched divide three ways, and ${umClassHold.length + umBrevis.length === 0 ? 'none of them is' : `only ${umClassHold.length + umBrevis.length} of them are`} the join's doing.** ${umNoCandidate.length} have **no shelf record at all on their`);
+p(`6. **The ${um.length} unmatched divide ${umUndated.length ? 'four' : 'three'} ways, and ${umClassHold.length + umBrevis.length === 0 ? 'none of them is' : `only ${umClassHold.length + umBrevis.length} of them are`} the join's doing.**${umUndated.length ? ` ${umUndated.length} carry **no date the scanner read** (\`????-??-??\`), so whether the shelf has them is **unresolved** (§3.3): ${byVolumeAndPage(umUndated.map((u) => u.entry))}, ${umUndated.every((u) => u.entry.category === 'ALLOCUTIO') ? 'all allocutions, the ASS printing an allocution\'s date in its heading, not in a dateline' : 'the ASS printing the date in a heading, not a dateline'}.` : ''} ${umNoCandidate.length} have **no shelf record at all on their`);
 p(`   date** (§3.3's "Same date" column is empty for every one), and they are ${byVolumeAndPage(umNoCandidate.map((u) => u.entry))}`);
 p(`   — ASS 1's two apostolic letters of 1866, three acts of ASS 12 and three of ASS 23 the letters shelf does not hold,`);
-p(`   the Lourdes letter of ASS 41 p. 65, ${umAllocutions.length ? `the ${nOf(umAllocutions.length, 'allocution', 'allocutions')} the homilies and addresses spec brings to the join (${byVolumeAndPage(umAllocutions.map((u) => u.entry))}), ` : ''}and ${umNoBrevia} of class \`BREVE\`: the ${umBreviaHeaded.length} the volumes head with the class word`);
+p(`   the Lourdes letter of ASS 41 p. 65, ${umAllocutions.length ? `${umAllocutions.length === 1 ? 'the one allocution' : `the ${nOf(umAllocutions.length, 'allocution', 'allocutions')}`} the homilies and addresses spec brings to the join (${byVolumeAndPage(umAllocutions.map((u) => u.entry))}), ` : ''}and ${umNoBrevia} of class \`BREVE\`: the ${umBreviaHeaded.length} the volumes head with the class word`);
 p(`   (${byVolumeAndPage(umBreviaHeaded.map((u) => u.entry))}), the ${umBreviaRing} phase 2c-ii-a read from the ring and the ${umBreviaRead.length} curated readings of phase 2c-iii`);
 p(`   (${byVolumeAndPage(umBreviaRead.map((u) => u.entry))}), not one of which the briefs shelves`);
 p(`   hold. These are the registry's gap, not the scanner's: the act is printed, read, dated and`);
