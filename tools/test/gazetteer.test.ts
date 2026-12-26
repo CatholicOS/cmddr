@@ -258,8 +258,8 @@ describe('resolveReading', () => {
 
   it('resolves a single reading through the gazetteer, marking a city after *apud* near', () => {
     expect(resolved('AAS 12 (1920) 223')).toMatchObject({ kind: 'place', id: 'st-peters-basilica' });
-    const ars = all.find((e) => (readings.get(placeKey(e)) as PlaceReading | undefined)?.printed === 'Ars')!;
-    const r = resolveReading(g, readings.get(placeKey(ars))!, ars);
-    if (r.kind === 'place') expect(r.near).toBe(true);
+    const ars = all.find((e) => (readings.get(placeKey(e)) as PlaceReading | undefined)?.printed === 'Ars');
+    expect(ars).toBeDefined();
+    expect(resolveReading(g, readings.get(placeKey(ars!))!, ars!)).toMatchObject({ kind: 'place', id: 'ars-sur-formans', near: true });
   });
 });
