@@ -40,7 +40,7 @@ Each journey is also recorded in its own right: its destinations, its dates and 
 - **Precedence.** The AAS is the authority, and vatican.va corroborates. Where the two name different places for one act, the act is held for review, in the manner of #81.
 - **Evidence.** Every value quotes its source: the index line, the store page with line numbers, or the vatican.va link text.
 - **Determinism.** The same inputs give the same `data/`. A liveness test guards every curated row.
-- **Records from before PR #80.** They gain `place` and `journey` only from the vatican.va journey pages (§4.2), an addition, never a change of an existing field.
+- **Records from before PR #80.** They gain `place` and `journey` as an addition only, never a change of an existing field or id.
 
 ## 4. Sources
 
