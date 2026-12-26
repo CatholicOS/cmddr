@@ -1166,6 +1166,16 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
       expect(assIncipitSuspect('Constanti H', 'Constanti H unga')).not.toBeNull();
       expect(assIncipitSuspect('A Noi', 'A Noi')).not.toBeNull();
     });
+    it('allows the Italian article I opening an Italian opening (ASS 39 (1906) 28, I sentimenti) and the verb è (ASS 37 (1904) 359), and no lone I elsewhere', () => {
+      expect(assIncipitSuspect('I sentimenti', 'I sentimenti, che Voi, Venerabile Fratello, mi avete')).toBeNull();
+      expect(assIncipitSuspect('I luttuosi', 'I luttuosi avvenimenti, che si succedono in Gina,')).toBeNull();
+      expect(assIncipitSuspect('Mi è', 'Mi è ben grata la vostra presenza, o')).toBeNull();
+      // a Latin opening, a split capital, a footnote mark
+      expect(assIncipitSuspect('I nter', 'I nter multiplices curas')).not.toBeNull();
+      expect(assIncipitSuspect('I Nostri', 'I Nostri della diocesi')).not.toBeNull();
+      expect(assIncipitSuspect('i Per relatam', '(i) Per relatam allocutionem Beatitudo Sua respondere dignata')).not.toBeNull();
+      expect(assIncipitSuspect('Fra I', 'Fra I molti e gravi uffici, ai quali')).not.toBeNull();
+    });
     it('passes a vernacular opening as a Latin one (mag:leo-xiii/il-divisamento-1893, mag:pius-x/le-moment-1908)', () => {
       expect(assIncipitSuspect('Il divisamento', 'Il divisamento di celebrare')).toBeNull();
       expect(assIncipitSuspect("Le moment", 'Le moment est venu')).toBeNull();

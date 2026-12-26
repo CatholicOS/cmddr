@@ -35,7 +35,7 @@ import {
   ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
   curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow,
 } from './curation.js';
-import { assIncipit } from './ass-incipit.js';
+import { assIncipit, openingLanguage } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
 import { collisionKey } from '../harvest/collisions.js';
 import type { AssEntry } from './ass.js';
@@ -523,7 +523,15 @@ export function assIncipitSuspect(incipit: string, opening: string): string | nu
   if (words.some((w) => /\p{N}/u.test(w))) return 'a digit in the incipit';
   // The Latin prepositions *a* and *e* are words of the registry's incipits (`mag:pius-x/quas-e-1903`,
   // `mag:pius-x/opus-a-catechismis-1903`); any other lone letter is a split word or a mark (`S`, `u`, `i`, `H`).
-  if (words.some((w) => [...w].length < 2 && w !== 'a' && w !== 'e')) return 'a one-letter word other than the prepositions a and e';
+  // In an Italian opening two more one-letter words are words, as incipitDamaged admits them in the AAS: the article *I*
+  // opening it before a lower-case word (`I sentimenti, che Voi, Venerabile Fratello, mi avete`, ASS 39 (1906) 28; PR #83's
+  // review) and the verb *è* (`Mi è ben grata la vostra presenza`, ASS 37 (1904) 359). Measured over the 573 computed ASS
+  // incipits: they admit those two entries, and `I luttuosi` (ASS 33 p. 3), which the join matches to its shelf record;
+  // a footnote mark (`(i) Per relatam`) or a split capital in a Latin opening stays held.
+  const italian = (): boolean => openingLanguage(opening.split(/\s+/).map((x) => x.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''))) === 'it';
+  const italianWord = (w: string, i: number): boolean =>
+    ((i === 0 && w === 'I' && /^\p{Ll}{2,}$/u.test(words[1] ?? '')) || w === 'è' || w === 'È') && italian();
+  if (words.some((w, i) => [...w].length < 2 && w !== 'a' && w !== 'e' && !italianWord(w, i))) return 'a one-letter word other than the prepositions a, e and, in an Italian opening, the article I and the verb è';
   if (!/^\p{L}/u.test(words[0]!)) return 'the first word does not begin with a letter';
   if (!words.every((w) => /^\p{L}+(?:['’-]\p{L}+)*$/u.test(w))) return 'a character other than a letter inside a word';
   if (words.some((w) => HEADER_WORDS.has(w.toUpperCase()))) return 'a header or signature word (PP, PAPA, CARD, CARDINALIS)';
