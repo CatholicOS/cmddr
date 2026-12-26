@@ -26,12 +26,17 @@ jobs:
       # The gazetteer is built offline from the committed Wikidata responses
       # (tools/fixtures/gazetteer/wikidata/): a curated row or a reader change that
       # moves a form must come with the regenerated data/gazetteer*.json.
+      # `git add --intent-to-add` puts a file the generators wrote anew (a new
+      # registry page, say) into the diff: `git diff` alone sees tracked files only,
+      # so an uncommitted new page would pass.
       - name: Regeneration drift
         run: |
           npm run gazetteer -- --offline
+          git add --intent-to-add data/gazetteer.json data/gazetteer-review.json
           git diff --exit-code data/gazetteer.json data/gazetteer-review.json
           npm run harvest
           npm run render
+          git add --intent-to-add data/ registry/
           git diff --exit-code data/ registry/
 
       # The committed reports of docs/superpowers/reports/ state counts their generators
@@ -43,4 +48,5 @@ jobs:
       - name: Report drift
         run: |
           npm run reports -- --skip-store
+          git add --intent-to-add docs/superpowers/reports/
           git diff --exit-code docs/superpowers/reports/
