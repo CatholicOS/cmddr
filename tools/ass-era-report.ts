@@ -436,7 +436,13 @@ if (overrides.length === 0) p('None.');
 else {
   p('| Key | Document | Evidence |');
   p('|---|---|---|');
-  for (const [k, o] of overrides) p(`| ${k} | \`${o.documentId}\` | ${md(o.evidence)} |`);
+  // The row names the shelf record the harvest matched; where that record has since taken the
+  // entry's pin (#71), the saved id is shown beside it, as the curated match replays.
+  const savedId = (k: string) => result.matches.find((m) => m.by === 'curated' && `${m.entry.series}:${m.entry.volume}:${m.entry.page}` === k)?.documentId;
+  for (const [k, o] of overrides) {
+    const saved = savedId(k);
+    p(`| ${k} | \`${o.documentId}\`${saved !== undefined && saved !== o.documentId ? ` (saved as \`${saved}\`, its pinned id)` : ''} | ${md(o.evidence)} |`);
+  }
 }
 p();
 
