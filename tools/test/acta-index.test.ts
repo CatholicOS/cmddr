@@ -319,6 +319,22 @@ ${heading}
     ]);
   });
 
+  it('keeps the mark on an entry whose OCR-damaged day leaves it month-only under the wordless line\'s month (PR #83, third review)', () => {
+    // The damaged-day fallback (a day out of range, or one the OCR broke) returns the month-only shape; the year and month are
+    // still the wordless line's, so the mark stays. No committed entry takes the path (measured 2026-12-26: the 25 marked
+    // entries are the same with and without the change).
+    const body = `                                      I - ALLOCUTIONES
+1983       Sept.       10     Vindobonae, ad Christifideles congregatos . . 139
+                                              XVII - ITINERA APOSTOLICA
+1984       Mai.         3                                                                                                                    963
+  »           »         38    Seuli, ad Episcopos Coreae . .                                                                                965
+  »           »         4     Cuanginae, ad catechumenos et ad Christifideles congregatos .                                                  967`;
+    const r = parseActaIndex(volume(body, 'I - ACTA IOANNIS PAULI PP. II'), { year: 1984, volume: 76, ...columnar });
+    expect(r.entries.map((e) => [e.page, e.date, e.dateFromWordless ?? null])).toEqual([
+      [139, '1983-09-10', null], [965, '1984-05', '1984 Mai. 3 963'], [967, '1984-05-04', '1984 Mai. 3 963'],
+    ]);
+  });
+
   it('dates the 1984 Asia and the 1988 journeys from the fixtures as the volumes do', () => {
     const at = (file: string, year: number, vol: number) => parseActaIndex(readFileSync(`tools/fixtures/acta/${file}`, 'utf8'), { year, volume: vol, columnar: true })
       .entries.filter((e) => e.dateFromWordless !== undefined).map((e) => e.date);

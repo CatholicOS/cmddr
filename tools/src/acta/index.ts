@@ -1167,13 +1167,15 @@ function readDateLine(line: string, prev: DateState | null, columnar: boolean, v
     day = prev.day;
   } else day = mHow === 'blank' ? (prev?.day ?? null) : null;
   if (year !== null && (year < 1900 || (volumeYear !== undefined && year > volumeYear + 1))) return { date: null, unreadable: `year ${year} out of range`, text, tokens: seq.length };
+  // A date whose year or month the journey's wordless line set keeps the line's mark (the
+  // date's provenance), the month-only shapes below included: the month they keep is the line's.
+  const wordless = (yHow !== 'typed' || mHow !== 'typed') ? prev?.wordless : undefined;
   // An OCR-misread day (`» Mai. 80`, `» Nov. 38`; `2$>`): the month is read, the day is
   // not -- the entry is month-only and reported, and the ditto chain after it keeps the month.
   if (dHow === 'typed' && (typed.day as { n: number | null }).n === null) {
-    return { date: { day: null, month, year, ...(note ? { note } : {}) }, unreadable: `day '${tokens[seq.findIndex((t) => t.kind === 'day')]}' unreadable, read as month-only`, text, tokens: seq.length, ...(note ? { note } : {}) };
+    return { date: { day: null, month, year, ...(note ? { note } : {}), ...(wordless ? { wordless } : {}) }, unreadable: `day '${tokens[seq.findIndex((t) => t.kind === 'day')]}' unreadable, read as month-only`, text, tokens: seq.length, ...(note ? { note } : {}) };
   }
-  if (day !== null && (day < 1 || day > 31)) return { date: { day: null, month, year, ...(note ? { note } : {}) }, unreadable: `day ${day} out of range, read as month-only`, text, tokens: seq.length, ...(note ? { note } : {}) };
-  const wordless = (yHow !== 'typed' || mHow !== 'typed') ? prev?.wordless : undefined;
+  if (day !== null && (day < 1 || day > 31)) return { date: { day: null, month, year, ...(note ? { note } : {}), ...(wordless ? { wordless } : {}) }, unreadable: `day ${day} out of range, read as month-only`, text, tokens: seq.length, ...(note ? { note } : {}) };
   return { date: { day, month, year, ...(note ? { note } : {}), ...(noteRef ? { noteRef } : {}), ...(wordless ? { wordless } : {}) }, text, tokens: seq.length, ...(note ? { note } : {}) };
 }
 
