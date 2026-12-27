@@ -384,13 +384,15 @@ function journeyOutcomes(): string {
   const isJourney = (e: ActaEntry) => categoryForHeading(e.category)?.id === 'Itinera Apostolica';
   const created = creation.created.filter((c) => isJourney(c.entry));
   const curatedRows = created.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)] !== undefined);
+  // The examples are homilies only: since PR #86 an angelus row also gives a journey entry its class.
+  const curatedHomilies = curatedRows.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)]?.genre === 'homily');
   const held = creation.held.filter((h) => isJourney(h.entry));
   const byReason = new Map<string, number>();
   for (const h of held) byReason.set(h.reason, (byReason.get(h.reason) ?? 0) + 1);
   const cite1 = (e: ActaEntry) => `AAS ${e.volume} (${e.year}) ${e.page}`;
   const fused = held.filter((h) => h.reason === 'fused-entry');
   return `the creator makes ${created.length - curatedRows.length} records where the line names its act`
-    + (curatedRows.length ? ` and ${curatedRows.length} where a curated \`ACTA_CREATE_AS\` row gives the class the line's words do not, as for the homilies whose line names only the rite (${curatedRows.slice(0, 2).map((c) => cite1(c.entry)).join(', ')}${curatedRows.length > 2 ? ', among others' : ''})` : '')
+    + (curatedRows.length ? ` and ${curatedRows.length} where a curated \`ACTA_CREATE_AS\` row gives the class the line's words do not, as for the homilies whose line names only the rite (${curatedHomilies.slice(0, 2).map((c) => cite1(c.entry)).join(', ')}${curatedHomilies.length > 2 ? ', among others' : ''})` : '')
     + `, and holds ${held.length} (${[...byReason].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${n} \`${r}\``).join(', ')}${fused.length ? `; the \`fused-entry\` holds are lines that combine two entries, as ${cite1(fused[0]!.entry)}` : ''}) (§8, §9)`;
 }
 /** The ACTA_SHARED_PAGES keys of the AAS volumes of the years lo-hi (the volume's year is its number + 1908, its part dropped). */
