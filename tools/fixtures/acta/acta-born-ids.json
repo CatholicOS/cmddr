@@ -8196,6 +8196,16 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/homily-2006-05-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 98,
+   "year": 2006,
+   "page": 465
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/homily-2006-05-28",
   "idStatus": "provisional",
   "acta": {
@@ -30271,6 +30281,16 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-i/discourse-address-1978-09-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 70,
+   "year": 1978,
+   "page": 746
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-i/discourse-address-1978-09-28",
   "idStatus": "provisional",
   "acta": {
@@ -30278,6 +30298,16 @@
    "volume": 70,
    "year": 1978,
    "page": 768
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-i/homily-1978-09-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 70,
+   "year": 1978,
+   "page": 747
   }
  },
  {

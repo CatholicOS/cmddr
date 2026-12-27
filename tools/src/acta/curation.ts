@@ -961,6 +961,26 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
     indexLine: "» Sept. U Sociis Unionis sodalitatum cui nomen « Mouvement Ouvrier Chré­ / tien de Belgique », ad S. Sedem peregrinantibus ... . . 547",
     evidence: "AAS 41 (1949) 547, PDF page 547 of AAS-41-1949-ocr.pdf, read 2026-12-26, pdftotext l. 30 'de Belgique », ad S. Sedem peregrinantium. *', l. 34 '* Habita die 11 Septembris mensis a. 1948.' -- the footnote prints 1948, the index (volume 1949, `Sept.`) and vatican.va ('Aux membres du Mouvement ouvrier chrétien de Belgique', 11 septembre 1949) 1949: the day is common to all three, the year disputed. The entry is held all the same (ACTA_HOLDS '1949:547', issue #81 part 1); this row gives it the day.",
   },
+  // Issue #81 part 1, settled by a third source (2026-12-27): John Paul I's possession of the Lateran, and the
+  // Warsaw Mass of Benedict XVI. Each row replaces the hold that waited for that source (ACTA_HOLDS).
+  "1978:747": {
+    printed: "1978-09-13",
+    date: "1978-09-23",
+    indexLine: "» » 13 In Lateranensi Basilica, die quo eiusdem possessionem cepit, / Romanae dioecesis Episcopus . 747",
+    evidence: "AAS 70 (1978) 744-745, PDF pages 744-745 of AAS-70-1978-ocr.pdf, read 2026-12-27: before the narrative the volume prints the Notification of the Master of Pontifical Ceremonies that announced the day (pdftotext -layout p. 744: 'Denique, quod spectaret ad possessionem, a Summo Pontifice capiendam, / Archibasilicae Patriarchalis Sanctissimi Salvatoris, Magister Caeremonia- / rum Pontificalium hanc Notificationem edendam mittendamque curavit: / Il Santo Padre Giovanni Paolo I, in occasione della presa di posses- / so della sua Cattedra di Vescovo di Roma, il 23 settembre p. v., alle ore / 18, presiederà alla Cappella Papale, celebrata nell'arcibasilica patriar- / cale di S. Giovanni in Laterano.'; p. 745: 'Città del Vaticano, 16 Settembre 1978. / Per mandato del Santo Padre / Virgilio Noè'). The narrative that follows opens 'Statuto die 13 m. septembris' -- 'on the appointed day', which a notice of 16 September appoints as the 23rd: the `13` (and the index's, taken from it) is a misprint for 23. vatican.va dates the homily 'Patriarchal Archbasilica of St John Lateran / Saturday, 23 September 1978' (https://www.vatican.va/content/john-paul-i/en/homilies/documents/hf_jp-i_hom_23091978.html, read 2026-12-27), and the Pope's Angelus of the next day says 'Yesterday afternoon I went to St. John Lateran' ('Sunday, 24 September 1978', https://www.vatican.va/content/john-paul-i/en/angelus/documents/hf_jp-i_ang_24091978.html, read 2026-12-27).",
+  },
+  "1978:746": {
+    printed: "1978-09-13",
+    date: "1978-09-23",
+    indexLine: "» » 13 Ad Romanae Civitatis supremum Moderatorem 747",
+    evidence: "AAS 70 (1978) 746 (the index prints 747; ACTA_PAGE_CORRECTIONS): John Paul I's greeting to the Mayor of Rome at the Capitol, on his way to the Lateran the same day, which the narrative dates with the homily ('Statuto die 13 m. septembris', p. 745). The day is the Lateran possession's, 23 September 1978, by the Notification the volume prints at pp. 744-745 (ACTA_INDEX_CORRECTIONS '1978:747'); vatican.va dates the address 23 September 1978 ('Al sindaco di Roma', https://www.vatican.va/content/john-paul-i/it/speeches/documents/hf_jp-i_spe_23091978_rome-mayor.html, read 2026-12-26), and the homily of that day names the greeting: 'A few moments ago, Professor Argan, Syndic of Rome, made me a courteous address of greetings and good wishes' (hf_jp-i_hom_23091978, read 2026-12-27).",
+  },
+  "2006:465": {
+    printed: "2006-05-25",
+    date: "2006-05-26",
+    indexLine: "2006 Maii 25 In eucaristica celebratione apud Varsaviensem aream vulgo / Pilsudski ................. 465",
+    evidence: "AAS 98 (2006) 465: the index (aas-indice-2006.txt ll. 418-419) and the act's footnote print 25 May 2006 (giugno-2006.pdf, p. 465, pdftotext -layout ll. 1687-1689 'I / In eucharistica celebratione apud Varsaviensem aream vulgo Piłsudski.*', l. 1706 '* Die 25 Maii 2006.'). The Mass was on the Pope's second day in Poland, Friday 26 May 2006: vatican.va dates it 26 May ('Celebrazione eucaristica in Piazza Piłsudski, Varsavia', hf_ben-xvi_hom_20060526_varsavia, read 2026-12-26), and its journey page gives 25 May to the arrival at Okęcie, the clergy at St John's Cathedral and the ecumenical meeting, 26 May to 'Santa Messa nella Piazza Piłsudski' and Jasna Góra (https://www.vatican.va/content/benedict-xvi/it/travels/2006/outside/documents/polonia.html); the Associated Press, WARSAW, published May 26, 2006: 'About 270,000 people on Friday attended a Mass by Pope Benedict XVI' (https://www.foxnews.com/story/270000-attend-mass-by-pope-benedict-xvi), and the Voice of America, 26 May 2006: 'On his second day in Poland, Pope Benedict XVI celebrated morning mass in Warsaw under pouring rain' (https://www.voanews.com/a/a-13-2006-05-26-voa40/327431.html); all read 2026-12-27. The footnote's `25` is the journey's first day (the volume's heading: 'per Poloniam a die 25 ad diem 28 mensis Maii').",
+  },
   "1955:551": {
     printed: "1955-07",
     date: "1955-07-26",
@@ -2045,8 +2065,8 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
     reason: "AAS 73 (1981) 64, aas-73-1981.txt ll. 392-397 (*Itinera Apostolica*, the German journey of November 1980): the head addresses a crowd, `ad Christifideles in diaspora … commorantes habita`, which the journeys' class rule holds; the *Christianos fratres a Sede Apostolica seiunctos* it would read as a named addressee are the words of the summary the volume prints after *habita*, not the addressee. Held for the later round that reads the crowd lines in the store (owner, 2026-12-26, the deferred addresses' ruling 4).",
   },
   // The deferred addresses (owner, 2026-12-26, ruling 2): one act the index lists twice on a page, the
-  // duplicate line held by its pageless key (`entry`) and the other kept; and the two acts of John
-  // Paul I's possession of the Lateran, whose date is disputed (issue #81).
+  // duplicate line held by its pageless key (`entry`) and the other kept. (The two acts of John Paul I's
+  // possession of the Lateran, held here until issue #81 was settled, are dated by ACTA_INDEX_CORRECTIONS '1978:747', '1978:746'.)
   "1977:47": {
     indexLine: "» » 25 In sollemnitate Nativitatis D.N.I.Ch., Apostolicam Benedictio­ / nem «Urbi et Orbi» impertiens . 47",
     entry: "1976-12-25|ALLOCUTIONES||In sollemnitate Nativitatis D.N.I.Ch., Apostolicam Benedicti",
@@ -2067,14 +2087,6 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
     entry: "2018-01-20|ALLOCUTIONES||In Sancta Missa in planities urbis Huanchacensis",
     reason: "AAS 110 (2018) 315, aas-indice-2018.txt l. 420 under l. 382 'XI – ALLOCUTIONES': the Mass at Huanchaco, 20 January 2018, which the index also lists under l. 316 'X – HOMILIAE' (l. 331 '20 » » In Sancta Missa in planitie urbis Huanchacensis. . . . . . . 315'). The fascicle acta-febbraio2018.pdf prints one act at p. 315 (PDF page 141, read 2026-12-26, pdftotext ll. 1-6: '315 / Acta Francisci Pp. / XIV / In Sancta Missa in planitie urbis Huanchacensis.*'; footnote l. 37 '* Die 20 Ianuarii 2018.'), a homily. The same act listed twice: held, the *Homiliae* entry being the act's (owner, 2026-12-26, the deferred addresses' ruling 2).",
   },
-  "1978:747": {
-    indexLine: "» » 13 In Lateranensi Basilica, die quo eiusdem possessionem cepit, / Romanae dioecesis Episcopus . 747",
-    reason: "AAS 70 (1978) 747, aas-70-1978.txt ll. 400-401 under l. 396 'III - HOMILIAE': John Paul I's homily at his possession of the Lateran. The index and the volume's narrative (p. 745, PDF page 745 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext l. 31: 'Statuto die 13 m. septembris, e Vaticanis Aedibus profectus, Patriarchalem Basilicam Lateranensem Ioannes Paulus I adiit') date it 13 September 1978; vatican.va dates the day 23 September 1978. A disputed date: held until a third source (L'Osservatore Romano, or a historian) settles it, issue #81 part 1 (owner, 2026-12-26).",
-  },
-  "1978:746": {
-    indexLine: "» » 13 Ad Romanae Civitatis supremum Moderatorem 747",
-    reason: "AAS 70 (1978) 746 (the index prints 747; ACTA_PAGE_CORRECTIONS), aas-70-1978.txt l. 417 under l. 404 'IV - ALLOCUTIONES': John Paul I's greeting to the Mayor of Rome at the Capitol, on his way to the Lateran the same day (p. 746, PDF page 746 of AAS-70-1978-ocr.pdf, read 2026-12-26, pdftotext ll. 5-7: 'Consistens ad Capitolium, Civitatis Moderatorem his verbis salutavit : / Onorevole Signor Sindaco,'). Its date is the narrative's, 13 September 1978 (p. 745 l. 31); vatican.va dates the address 23 September 1978 ('Al sindaco di Roma', https://www.vatican.va/content/john-paul-i/it/speeches/documents/hf_jp-i_spe_23091978_rome-mayor.html, read 2026-12-26). A disputed date, the Lateran homily's (ACTA_HOLDS '1978:747'): held until a third source settles it, issue #81 part 1 (owner, 2026-12-26).",
-  },
   // The deferred addresses, ruling 3: the dates in dispute (issue #81 part 1), dated by ACTA_INDEX_CORRECTIONS so that the
   // hold names the dispute; and four entries of AAS 55 (1963) whose lines the index's layout interleaved.
   "1949:547": {
@@ -2084,11 +2096,6 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
   "1963:744": {
     indexLine: "» Aug. 30 Moderatoribus atque Sodalibus Congregationis a Missione, qui / tertio et tricesimo Generali Conventui interfuerunt .... 744",
     reason: "Paul VI's address to the Congregation of the Mission (AAS 55 (1963) 744): the act's footnote and the index print 30 August 1963 (PDF page 744 of AAS-55-1963-ocr.pdf, pdftotext l. 31 '* Die 30 Augusti mensis a. 1963.'), vatican.va dates the address 31 August 1963. A disputed date, issue #81 part 1 (owner, 2026-12-26): held until a third source settles the date.",
-  },
-  // PR #83's review (2026-12-26): a homily the journeys' class rule now reads (*eucaristica*), dated by the AAS a day before vatican.va dates it.
-  "2006:465": {
-    indexLine: "2006 Maii 25 In eucaristica celebratione apud Varsaviensem aream vulgo / Pilsudski ................. 465",
-    reason: "Benedict XVI's homily at the Mass in Pilsudski Square, Warsaw (AAS 98 (2006) 465): the index (aas-indice-2006.txt ll. 418-419) and the act's footnote print 25 May 2006 (giugno-2006.pdf, the June fascicle, p. 465, pdftotext -layout ll. 1687-1689 'I / In eucharistica celebratione apud Varsaviensem aream vulgo Piłsudski.*', l. 1706 '* Die 25 Maii 2006.'; read 2026-12-26), vatican.va dates the Mass 26 May 2006 ('Celebrazione eucaristica in Piazza Piłsudski, Varsavia', hf_ben-xvi_hom_20060526_varsavia, https://www.vatican.va/content/benedict-xvi/it/homilies/2006.index.html, read 2026-12-26). A disputed date, held as the dates of issue #81 part 1 are (owner, 2026-12-26): held until a third source settles the date.",
   },
   "1963:648": {
     indexLine: "Ad clarissimos Viros e Legationibus extra ordinem ad sollemnia ginam 648",
@@ -2287,7 +2294,7 @@ export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
     indexLine: "» » 5 Ad sacros Praesules Galliae ecclesiasticarum circumscriptionum / Mediterraneam Provinciam spectantium, occasione visitationis / 528",
     evidence: "AAS 69 (1977) p. 523 (PDF page 523 of AAS-69-1977-ocr.pdf, read 2026-12-26, pdftotext ll. 5-7) prints 'VI / Ad sacros Praesules ecclesiasticarum Galliae circumscriptionum Mediterraneam Provinciam spectantium, occasione visitationis « Ad limina » coram admissos. / Chers Frères', the footnote 'Die 5 m. maii a. 1977' (l. 34). P. 528 (ll. 19-21) opens 'VII / Ad Madagascariae sacros Praesules, occasione visitationis « Ad limina » coram admissos.*' (6 May 1977), cited there by the index's next line (aas-69-1977.txt l. 346). The entry's line is aas-69-1977.txt l. 343 under l. 256 'VIII - ALLOCUTIONES'.",
   },
-  // AAS 70 (1978): the index's `747` for John Paul I's greeting to the Mayor of Rome on the day he took possession of the Lateran, which the volume prints at 746 (p. 747 opens the Lateran homily). The entry and the homily are held all the same (ACTA_HOLDS '1978:746', '1978:747'): their date is disputed (issue #81).
+  // AAS 70 (1978): the index's `747` for John Paul I's greeting to the Mayor of Rome on the day he took possession of the Lateran, which the volume prints at 746 (p. 747 opens the Lateran homily). The entry and the homily are dated 23 September 1978 (ACTA_INDEX_CORRECTIONS '1978:746', '1978:747'; issue #81).
   "1978|1978-09-13|ALLOCUTIONES||Ad Romanae Civitatis supremum Moderatorem": {
     printed: 747,
     page: 746,
