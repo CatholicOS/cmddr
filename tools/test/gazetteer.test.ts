@@ -207,10 +207,14 @@ describe('the curated rows (liveness)', () => {
       expect(overrideKeyOf(e), o.key).toBe(o.key);
       expect(formsOf(e), o.key).toEqual(o.printed === null ? [] : [o.printed]);
       // A line reading no place: the row says what it gives, from the line before, which still prints that
-      // form, and which the note quotes as it stands in the index (AAS v (year) page: 'line').
+      // form, and which the note quotes as it stands in the index (AAS v (year) page: 'line'). The line before
+      // may be reached over lines of the same day that read no place either (AAS 63 (1971) 52, over 51).
       if (o.printed === null) {
         expect(o.from, o.key).toBeDefined();
-        const before = all[all.indexOf(e) - 1]!;
+        let i = all.indexOf(e) - 1;
+        while (i > 0 && formsOf(all[i]!).length === 0 && all[i]!.date === e.date && all[i]!.volume === e.volume) i -= 1;
+        const before = all[i]!;
+        expect(before.date, `${o.key}: the line before is of the same day`).toBe(e.date);
         // The line before in the same volume's index, never the last line of the volume before.
         expect([before.series, before.volume, before.part, before.year], `${o.key}: the line before is in its volume`)
           .toEqual([e.series, e.volume, e.part, e.year]);
