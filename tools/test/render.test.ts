@@ -122,6 +122,12 @@ describe('genre views through broader (the Angelus genre, 2026-12-27)', () => {
     expect(md).toContain('| [`angelus`](documents/by-genre/angelus.md) (kind of `prayer`) | 2 | 1962-10-28 – 1962-12-25 |');
     expect(md).toContain('| [`encyclical`](documents/by-genre/encyclical.md) | 2 |');
   });
+
+  it('gives a broader genre with no documents of its own a row, counting its narrower genres', () => {
+    const md = renderIndexMd([...all.slice(1), ...docs], undefined, [...genres, { id: 'letter' }]);
+    expect(md).toContain('| [`prayer`](documents/by-genre/prayer.md) | 0 (2 with narrower genres) |  |'); // the date range, as in every row, is of its own documents
+    expect(md).not.toContain('documents/by-genre/letter.md'); // no documents, no narrower genre: no row
+  });
 });
 
 describe('renderKeywordMd', () => {

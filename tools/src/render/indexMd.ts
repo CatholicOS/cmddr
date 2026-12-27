@@ -38,7 +38,13 @@ export function renderIndexMd(docs: DocumentRecord[], g?: Places, genres: readon
   // readdirSync order -- filesystem-dependent, in a file this project checks in.
   const byIssuer = [...group(docs, (d) => issuerLocalPart(d.issuerId))].sort(
     (a, b) => cmp(range(a[1]), range(b[1])) || cmp(a[0], b[0]));
-  const byGenre = [...group(docs, (d) => d.genre)].sort(
+  const grouped = group(docs, (d) => d.genre);
+  // A broader genre with no documents of its own still gets its row when a narrower genre has
+  // some (PR #86 review), so the index links the page run.ts renders for it.
+  for (const r of genres) {
+    if (!grouped.has(r.id) && narrowerGenres(r.id, genres).some((n) => grouped.has(n))) grouped.set(r.id, []);
+  }
+  const byGenre = [...grouped].sort(
     (a, b) => cmp(genreFile(a[0]), genreFile(b[0])));
   const byKeyword = new Map<string, DocumentRecord[]>();
   for (const d of docs) {
