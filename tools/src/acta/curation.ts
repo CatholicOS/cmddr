@@ -3446,6 +3446,14 @@ export const ASS_INCIPITS: Readonly<Record<string, AssIncipitRow>> = {
     incipit: 'Mentre Ci accingiamo',
     citation: 'Owner ruling 2026-12-23, following AAS vernacular precedent (8 of 9 incipits with Ci/Nous in second place run on to the verb). Opening: "Mentre Ci accingiamo a restaurare Turnan genere in"',
   },
+  // Pius X to the French jurists, 15 October 1904: the default cut gives *Mi è*, a copula without its complement. The AAS
+  // index runs a copula or auxiliary in second place on to its complement (*Chi è fedele*, AAS 115 (2023) 1; *Ci è
+  // pervenuta*, AAS 23 (1931) 425), and no incipit ends on the adverb *ben* (*È certo ben noto*, AAS 43 (1951) 548, runs
+  // on past it). The registry's *Vi è ben noto* (`mag:leo-xiii/vi-e-ben-noto-1887`) is cut the same way.
+  'ASS:37:359': {
+    incipit: 'Mi è ben grata',
+    citation: 'Owner ruling 2026-12-27 (PR #85), following AAS precedent; vatican.va cites the act by incipit: "Mi è ben grata", 15 ottobre 1904 (hf_p-x_spe_19041015_giureconsulti-francesi.html). Opening: "Mi è ben grata la vostra presenza, o"',
+  },
   // Pius X to the bishops present for the jubilee of the Immaculate Conception, 12 December 1904: the default
   // cut gives *Io avrei*, the auxiliary without its participle. In the AAS index every Italian incipit whose
   // second word is an auxiliary runs on to the participle -- *Si è annunciato* (AAS 18 (1926) 84), *Ci è
