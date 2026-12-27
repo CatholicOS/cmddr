@@ -44,8 +44,8 @@ export const longDate = (iso: string): string => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/u.exec(iso);
   return m ? `${Number(m[3])} ${MONTH_NAMES[Number(m[2]) - 1]} ${m[1]}` : iso;
 };
-/** The act's noun in its citation: a homily is a Homily, a discourse-address an Address. */
-const CITED_AS: Readonly<Record<string, string>> = { homily: 'Homily', 'discourse-address': 'Address' };
+/** The act's noun in its citation: a homily is a Homily, a discourse-address an Address, an angelus an Angelus. */
+const CITED_AS: Readonly<Record<string, string>> = { homily: 'Homily', 'discourse-address': 'Address', angelus: 'Angelus' };
 
 /**
  * The citation of a placed act (places and journeys spec §5.4), with the gazetteer label: *Homily at Puebla,

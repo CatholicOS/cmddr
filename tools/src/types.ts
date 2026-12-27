@@ -81,8 +81,12 @@ export interface DocumentRecord {
   };
 }
 
-/** The genres a `place` may stand on (places and journeys spec §2; invariant 26). */
-export const PLACE_GENRES: ReadonlySet<string> = new Set(['homily', 'discourse-address']);
+/**
+ * The genres a `place` may stand on (places and journeys spec §2; invariant 26). The Angelus
+ * (2026-12-27) is an address given where the Pope prays it, and its acts were addresses until the
+ * genre was made: they keep the places the index gives them.
+ */
+export const PLACE_GENRES: ReadonlySet<string> = new Set(['homily', 'discourse-address', 'angelus']);
 
 /** The place of an act (places and journeys spec §5.2, §7a). */
 export interface DocumentPlace {

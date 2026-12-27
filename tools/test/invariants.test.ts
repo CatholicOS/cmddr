@@ -518,7 +518,7 @@ describe('the series form of a minted id (messages spec §3)', () => {
 });
 
 describe('checkDocuments: place (invariant 26)', () => {
-  const PLACE_GENRES_ROWS: GenreLike[] = [...GENRES, { id: 'homily', issuerTypes: ['pope'] }];
+  const PLACE_GENRES_ROWS: GenreLike[] = [...GENRES, { id: 'homily', issuerTypes: ['pope'] }, { id: 'angelus', issuerTypes: ['pope'] }];
   const homily: DocumentRecord = {
     id: 'mag:ioannes-paulus-ii/homily-1979-01-28', title: 'Homilia', idStatus: 'provisional', genre: 'homily',
     issuerId: 'rp:ioannes-paulus-ii', issuerType: 'pope', date: '1979-01-28',
@@ -558,7 +558,12 @@ describe('checkDocuments: place (invariant 26)', () => {
     expect(v.map((x) => x.id)).toEqual([astray.id]);
   });
 
-  it('fails a place on a genre other than homily and discourse-address', () => {
+  it('passes a place on an Angelus address, given where the Pope prays it (the Angelus genre, 2026-12-27)', () => {
+    const angelus = { ...homily, id: 'mag:ioannes-paulus-ii/angelus-1979-01-28', genre: 'angelus' };
+    expect(rules26([angelus], places)).toEqual([]);
+  });
+
+  it('fails a place on a genre other than homily, discourse-address and angelus', () => {
     const letter = { ...good, place: homily.place };
     expect(rules26([letter], places)).toHaveLength(1);
   });

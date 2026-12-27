@@ -287,13 +287,13 @@ export function checkDocuments(
       byProvisionalGroup.set(k, [...(byProvisionalGroup.get(k) ?? []), d]);
     }
 
-    // Rule 26 (places and journeys spec §2, §5.2): a place stands on a homily or an address
-    // only, and names a gazetteer place. Like rule 25's for `acta`, this is the only invariant
+    // Rule 26 (places and journeys spec §2, §5.2): a place stands on a homily, an address or an
+    // Angelus address (PLACE_GENRES) only, and names a gazetteer place. Like rule 25's for `acta`, this is the only invariant
     // that reads `place`, which bears on nothing but where the act was given. A `place` of
     // null is malformed: the schema reports it, and the record's other checks go on.
     if (d.place !== undefined && d.place !== null) {
       if (d.genre === null || !PLACE_GENRES.has(d.genre)) {
-        out.push({ rule: 26, id: d.id, message: `place on genre ${d.genre ?? 'null'}: only homily and discourse-address take one` });
+        out.push({ rule: 26, id: d.id, message: `place on genre ${d.genre ?? 'null'}: only homily, discourse-address and angelus take one` });
       }
       if (places !== undefined && !places.has(d.place.id)) {
         out.push({ rule: 26, id: d.id, message: `place.id '${d.place.id}' is not a resolved place of data/gazetteer.json` });

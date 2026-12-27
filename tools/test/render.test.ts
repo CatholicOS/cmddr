@@ -305,6 +305,8 @@ describe('the place views (places and journeys spec §5.4)', () => {
     expect(placeCitation(puebla, g)).toBe('Homily at Puebla, 28 January 1979');
     expect(placeCitation(near, g)).toBe('Address near Mexico City, 29 January 1979');
     expect(placeCitation(unplaced, g)).toBeNull();
+    // The Angelus genre (2026-12-27): *Angelus at Puebla*.
+    expect(placeCitation({ ...puebla, genre: 'angelus' }, g)).toBe('Angelus at Puebla, 28 January 1979');
   });
 
   it('cites an act at a country or a region with *in*, not *at* (*Address in Malta*)', () => {

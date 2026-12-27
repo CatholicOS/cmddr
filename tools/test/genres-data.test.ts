@@ -17,15 +17,16 @@ describe('data/genres.json', () => {
     }
   });
 
-  it('transcribes all sixteen rows of README Table 1', () => {
+  it('transcribes all seventeen rows of README Table 1', () => {
     // #10: motu proprio is a characteristic of apostolic-letter, not a row; #15 adds
     // urbi-et-orbi; #4 adds message, placed after audience-catechesis and before urbi-et-orbi.
     // The brief, likewise, is a characteristic of apostolic-letter (in-forma-brevis), not a row.
-    expect(genres).toHaveLength(16);
+    // The owner's ruling of 2026-12-27 adds angelus, a kind of prayer, after prayer.
+    expect(genres).toHaveLength(17);
     expect(genres.map((g) => g.id)).toEqual([
       'constitution', 'decree', 'declaration', 'papal-bull', 'encyclical',
       'apostolic-exhortation', 'apostolic-letter', 'letter',
-      'discourse-address', 'homily', 'prayer', 'audience-catechesis', 'message', 'urbi-et-orbi',
+      'discourse-address', 'homily', 'prayer', 'angelus', 'audience-catechesis', 'message', 'urbi-et-orbi',
       'episcopal-pastoral-letter', 'episcopal-homily',
     ]);
   });
@@ -58,6 +59,22 @@ describe('data/genres.json', () => {
     const row = genres.find((g) => g.id === 'apostolic-letter')!;
     expect(validate({ ...row, allowedCharacteristics: ['motu-proprio', 'encyclical'] })).toBe(false);
     expect(validate({ ...row, allowedCharacteristics: ['motu-proprio', 'motu-proprio'] })).toBe(false);
+  });
+
+  it('files the Angelus / Regina Caeli as a kind of prayer, capped like prayer and the addresses (owner, 2026-12-27)', () => {
+    const by = Object.fromEntries(genres.map((g) => [g.id as string, g]));
+    const row = by['angelus']!;
+    expect(row.label).toBe('Angelus / Regina Caeli');
+    expect(row.broader).toBe('prayer');
+    for (const k of ['issuerTypes', 'defaultScope', 'defaultRegister', 'ceiling'] as const) {
+      expect(row[k], k).toEqual(by['prayer']![k]);
+      expect(row[k], k).toEqual(by['discourse-address']![k]);
+    }
+    expect(row.allowedCharacteristics).toBeUndefined();
+    expect(row.description).toMatch(/Regina Caeli/);
+    expect(row.description).toMatch(/angelus shelf/);
+    // No other row has a broader genre yet.
+    expect(genres.filter((g) => g.broader !== undefined).map((g) => g.id)).toEqual(['angelus']);
   });
 
   it('caps Urbi et Orbi at authentic-ordinary: the blessing is the act, the address is assessed per statement (#15)', () => {
