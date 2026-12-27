@@ -1672,14 +1672,15 @@ export const ACTA_MATCH_OVERRIDES: Readonly<Record<string, MatchOverride>> = {
   // `A Paulo VI Pont. Max. pronuntiata …`), so the class rule leaves the entry ambiguous.
   // The volume page names the act.
   'AAS:60:433': {
-    documentId: 'mag:paulus-vi/credo-del-popolo-di-dio-1968',
+    // The record's id since the owner's ruling of PR #86 (SHELF_INCIPIT_RULINGS: incipit *Sollemni hac Liturgia*).
+    documentId: 'mag:paulus-vi/sollemni-hac-liturgia-1968',
     indexLine: '1968 Iun. 30 A Paulo VT Pont. Max. pronuntiata ante Basilicam Petrianam / die XXX mensis Iunii anno MCMLXVIII, anno a fide vo­ / '
       + 'cato, et saec. xix a martyrio SS. Petri et Pauli App. com­ / pletis 433',
     evidence: "AAS 60 (1968) p. 433 (PDF page 433 of AAS-60-1968-ocr.pdf, read 2026-09-13), the first page of the fascicle of 10 August 1968, "
       + "opens 'ACTA PAULI PP. VI / SOLLEMNIS PROFESSIO FIDEI / A Paulo VI Pont. Max. pronuntiata ante Basilicam Petrianam die XXX mensis Iunii "
       + "anno MCMLXVIII, anno a fide vocato, et saec. XIX a martyrio SS. Petri et Pauli App. completis. / Venerabiles Fratres ac dilecti Filii, / 1. "
       + "Sollemni hac Liturgia concludimus …', the act vatican.va's motu_proprio shelf files as 'Credo del Popolo di Dio - Solenne Professione di "
-      + "fede' (`mag:paulus-vi/credo-del-popolo-di-dio-1968`, 1968-06-30, …/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html). "
+      + "fede' (`mag:paulus-vi/sollemni-hac-liturgia-1968`, once `mag:paulus-vi/credo-del-popolo-di-dio-1968`, 1968-06-30, …/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html). "
       + 'The other motu proprio of the day, *Romanae dioecesis* (…/hf_p-vi_motu-proprio_19680630_romanae-dioecesis.html), is a different act.',
   },
   // The owner's ruling E of 2026-12-26 (homilies and addresses spec §5.7): thirteen entries of the address
@@ -3768,7 +3769,8 @@ export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> 
 /** The owner's rulings of 2026-12-27 that create the Angelus genre and file its acts there, quoted. */
 const ANGELUS_RULING = "The owner's rulings of 2026-12-27: 'Yes let's create an Angelus genre'; 'Angelus can be a subtype of prayer'; "
   + "'Yes, own genre with `broader: \"prayer\"`'. The genre is the papal address given with the Angelus Domini, or the Regina Caeli in "
-  + "Eastertide, which vatican.va keeps on its own angelus shelf (data/genres.json `angelus`).";
+  + "Eastertide (data/genres.json `angelus`). The owner's second rulings of 2026-12-27 (PR #86): when the act's own text shows an Angelus, "
+  + "it is `angelus`, whatever the vatican.va shelf; the shelf, where it agrees, corroborates.";
 
 /** An entry created under another class than its heading's. */
 export interface CreateAsRow {
@@ -3794,8 +3796,9 @@ export interface CreateAsRow {
  * the store prints as the Pope's homily, vatican.va filing it among the homilies (owner, 2026-12-26:
  * 'If they are homilies yes; other discourses and addresses have a different genre'; Task 4b).
  * And one *Allocutiones* line whose words and page print *Homilia*, the canonisation of 13 May 1920 (PR #83's review).
- * And the Angelus and Regina Caeli addresses (owner, 2026-12-27: the `angelus` genre, a kind of prayer): each line names the
- * Marian prayer as the act, and vatican.va files each on its angelus shelf; one is a *Homiliae* line (AAS 108 (2016) 228).
+ * And the Angelus and Regina Caeli addresses (owner, 2026-12-27: the `angelus` genre, a kind of prayer): each act's own line or
+ * text shows the Marian prayer, whatever its vatican.va shelf (the second rulings, PR #86); one is a *Homiliae* line (AAS 108 (2016)
+ * 228), one a journeys line the class rule holds as other-kind (AAS 109 (2017) 1102, created by its row).
  */
 export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
   // The owner's ruling of 2026-12-26 (PR #80): the curated entry, dated from vatican.va (ACTA_CURATED_ENTRIES '1945:33').
@@ -4108,6 +4111,22 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
     indexLine: "6 » » Salutatio Angelica (apud Hortos Tagi, Olisipone) . . . . . 904",
     genre: 'angelus',
     evidence: "aas-indice-2023.txt l. 617, under l. 464 'XI – ALLOCUTIONES': 'Salutatio Angelica (apud Hortos Tagi, Olisipone) . . . . . 904'; the journey's list, l. 845, 'Dies 6. All. in Salutatione Angelica (apud Hortos Tagi, Olisipone) . . . . . 904'. The Angelus at the close of the World Youth Day. vatican.va files it on Francis's angelus shelf: 'Apostolic Journey to Portugal: Angelus at \"Parque Tejo\", 6 August 2023' (https://www.vatican.va/content/francesco/en/angelus/2023/documents/20230806-portogallo-angelus.html, read 2026-12-27)." + ' ' + ANGELUS_RULING,
+  },
+  // The owner's second rulings (PR #86, 2026-12-27): the act's own text shows the Angelus, whatever the shelf.
+  '2017:1102': {
+    indexLine: "Summus Pontifex convenit operarios, opere carentes, Delgatos v. Unindustria, opificum Collegia, v. Confcoo- perative et Legacoop, et recitat orationem « Angelus » in Platea Maiore Bononiae",
+    genre: 'angelus',
+    evidence: "aas-indice-2017.txt ll. 736-739, under the journeys' heading, the day's lines opening at l. 730 ('1 Oct. 2017 Beatissimus Pater cives convenit Caesenae'): 'Summus Pontifex convenit operarios, opere carentes, / Delgatos v. Unindustria, opificum Collegia, v. Confcoo- / perative et Legacoop, et recitat orationem « Angelus » in / Platea Maiore Bononiae . . . 1102'. The class rule holds the line as other-kind (itineraClass: *Angelus*); the row creates it, the line and the page naming the Angelus as the act. The store (acta-ottobre2017.pdf, AAS 109 (2017), the October fascicle, pdftotext -layout of the whole fascicle, read 2026-12-27) prints at p. 1102 ll. 4884-4887 'IV / Summus Pontifex convenit operarios, opere carentes, Delgatos v. Unindustria, / opificum Collegia, v. Confcooperative et Legacoop, et recitat orationem « An- / gelus » in Platea Maiore Bononiae.*', at p. 1103 l. 4918 '* Die 1 Octobris 2017.', and closes ll. 4948-4951 'A Lei, così venerata da tutti i bolognesi, ci rivolgiamo ora con la preghiera / dell’Angelus. / Angelus domini...'. vatican.va files it on Francis's angelus shelf: 'Angelus, 1 October 2017, Bologna' (https://www.vatican.va/content/francesco/en/angelus/2017/documents/papa-francesco_angelus-bologna_20171001.html, read 2026-12-27). No record of the day stands on the page (the day's other acts are at pp. 1090, 1094, 1099, 1105, 1114 and 1118). The owner's ruling (PR #86): 'create it as `angelus`'." + ' ' + ANGELUS_RULING,
+  },
+  '2019:558': {
+    indexLine: "25 » » In occasione itineris Summi Pontificis in Lauretum . . . . 558",
+    genre: 'angelus',
+    evidence: "aas-indice-2019.txt l. 617, under *Allocutiones*: 'In occasione itineris Summi Pontificis in Lauretum . . . . 558'; the visits' list, ll. 936-937, 'Visitatio die 25 Martii ad Sanctuarium Lauretanum: / Occasione occursus cum fidelibus in Salutatione Angelica . . . 558'. The store (acta-aprile2019.pdf, AAS 111 (2019), the April fascicle, pdftotext -layout of the whole fascicle, read 2026-12-27) prints at p. 558 ll. 6795-6796 'V / In occasione itineris Summi Pontificis in Lauretum.*', l. 6829 '* Die 25 Martii 2019.', and closes at p. 561 ll. 6946-6947 'Con queste intenzioni, ora ci uniamo insieme nella preghiera dell’An- / gelus.' vatican.va files it on the speeches shelf, 'Visit to Loreto: Meeting with the faithful (25 March 2019)' (https://www.vatican.va/content/francesco/en/speeches/2019/march/documents/papa-francesco_20190325_visita-loreto.html, read 2026-12-27), and not on the angelus shelf: the act's text decides (the owner's ruling, PR #86)." + ' ' + ANGELUS_RULING,
+  },
+  '2022:1423': {
+    indexLine: "Occursus Precis et Salutatio Angelica cum Episcopis, Sacer - dotibus, Viris et Mulieribus Consecratis",
+    genre: 'angelus',
+    evidence: "aas-indice-2022.txt ll. 606-609, under *Allocutiones*: 'Occursus Precis et Salutatio Angelica cum Episcopis, Sacer - / dotibus, Viris et Mulieribus Consecratis, Seminarii Tiro- / nibus et Operatoribus Pastoralibus (in ecclesia Sacratis - / simi Cordis, Manamae) . . . 1423'; the journey's list, l. 811, 'Dies 6. All. in Occursu Precis et Salutationis Angelicae cum Episcopis'. The store (acta-novembre2022.pdf, AAS 114 (2022), the November fascicle, pdftotext -layout of the whole fascicle, read 2026-12-27) prints at p. 1423 ll. 3499-3502 'VII / Occursus Precis et Salutatio Angelica cum Episcopis, Sacerdotibus, Viris et / Mulieribus Consecratis, Seminarii Tironibus et Operatoribus Pastoralibus (in / ecclesia Sacratissimi Cordis, Manamae).*' and l. 3533 '* Die 6 Novembris 2022.': the prayer meeting that closes with the Angelus, *Salutatio Angelica* being the Latin name of the Angelus devotion (the owner, PR #86). The text the store prints ends with the address ('Ed ora invochiamo l’intercessione materna della Vergine Maria …'); the act's heading names the Angelus. vatican.va files it on the speeches shelf only, 'Apostolic Journey to the Kingdom of Bahrain: Prayer Meeting and Angelus', headed 'Prayer meeting and Angelus with bishops, priests, consecrated persons, seminarians and pastoral workers' (https://www.vatican.va/content/francesco/en/speeches/2022/november/documents/20221106-chiesa-bahrain.html, read 2026-12-27): the act's text decides (the owner's ruling, PR #86)." + ' ' + ANGELUS_RULING,
   },
 };
 

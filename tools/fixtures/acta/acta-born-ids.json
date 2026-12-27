@@ -11955,6 +11955,36 @@
   }
  },
  {
+  "id": "mag:franciscus-i/angelus-2017-10-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 1102
+  }
+ },
+ {
+  "id": "mag:franciscus-i/angelus-2019-03-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 558
+  }
+ },
+ {
+  "id": "mag:franciscus-i/angelus-2022-11-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1423
+  }
+ },
+ {
   "id": "mag:franciscus-i/angelus-2023-08-06",
   "idStatus": "provisional",
   "acta": {
@@ -17579,16 +17609,6 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2019-03-25",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 111,
-   "year": 2019,
-   "page": 558
-  }
- },
- {
   "id": "mag:franciscus-i/discourse-address-2019-03-26",
   "idStatus": "provisional",
   "acta": {
@@ -20046,16 +20066,6 @@
    "volume": 114,
    "year": 2022,
    "page": 1417
-  }
- },
- {
-  "id": "mag:franciscus-i/discourse-address-2022-11-06",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 114,
-   "year": 2022,
-   "page": 1423
   }
  },
  {

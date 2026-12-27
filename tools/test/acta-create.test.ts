@@ -1892,6 +1892,8 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       // The Angelus genre (owner, 2026-12-27).
       '1962:859': 'angelus', '1963:48': 'angelus', '1979:1028': 'angelus', '2009:524': 'angelus', '2012:40': 'angelus',
       '2016:228': 'angelus', '2017:1082': 'angelus', '2023:904': 'angelus',
+      // The owner's second rulings (PR #86): the act's own text shows the Angelus, whatever the shelf.
+      '2017:1102': 'angelus', '2019:558': 'angelus', '2022:1423': 'angelus',
     };
     expect(Object.fromEntries(Object.entries(ACTA_CREATE_AS).map(([k, r]) => [k, r.genre]))).toEqual(PINNED);
     const created: (string | null)[] = [];
@@ -1905,10 +1907,10 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
         .toEqual([[PINNED[key], at[0]!.page, correctedEntry(at[0]!).date]]);
       created.push(...r.created.map((c) => c.record.genre));
     }
-    // Counted from the created records, not the literal: 45 homilies, 4 addresses, 8 Angelus addresses.
+    // Counted from the created records, not the literal: 45 homilies, 4 addresses, 11 Angelus addresses.
     expect(created.filter((g) => g === 'homily')).toHaveLength(45);
     expect(created.filter((g) => g === 'discourse-address')).toHaveLength(4);
-    expect(created.filter((g) => g === 'angelus')).toHaveLength(8);
+    expect(created.filter((g) => g === 'angelus')).toHaveLength(11);
   });
 
   it('creates the line an ACTA_CREATE_AS row quotes, not its journeys twin at the same page (AAS 109 (2017) 1082, the Cartagena Angelus)', () => {
