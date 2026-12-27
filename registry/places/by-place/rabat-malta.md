@@ -7,12 +7,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q44381](https://www.wikidata.org/wiki/Q44381)
 - Country: [Malta](../by-country/MT.md) (`MT`)
-- Printed in the AAS index as: *Rabat*
+- Printed in the AAS index as: *Basilica Sancti Pauli*, *Rabat*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:benedictus-xvi/discourse-address-2010-04-17-2` † | Dum Summus Pontifex invisit Specum sancti Pauli in urbe Rabat | discourse-address | `rp:benedictus-xvi` | 2010-04-17 | *Address at [Rabat](rabat-malta.md), 17 April 2010* | *Rabat* | AAS 102 (2010) 287 |
+| `mag:franciscus-i/discourse-address-2022-04-03-1` † | Visitatio cavernae Sancti Pauli (in Basilica Sancti Pauli, Rabati Melitae) | discourse-address | `rp:franciscus-i` | 2022-04-03 | *Address at [Rabat](rabat-malta.md), 3 April 2022* | *Basilica Sancti Pauli* | AAS 114 (2022) 643 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

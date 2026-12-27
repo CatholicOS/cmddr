@@ -10,7 +10,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Within: [Rome](rome.md)
 - Printed in the AAS index as: *Archibasilica Lateranensi*, *Lateranensi Archibasiliea*, *Lateranensi Basilica*, *Lateranum*, *Papali Archibasilica S. Ioannis in Laterano*, *Papali Basilica Sanctissimi Salvatoris*, *Patriarchali Archibasilica Lateranensi*, *patriarchali Archibasilica Lateranensi*, *Patriarchali Archibasilicae Lateranensi*, *patriarchali Arehibasilica SS.mi Salvatoris*, *Patriarchali Arehibasiliea Lateranensi*
 
-25 documents.
+26 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | `mag:paulus-vi/homily-1973-04-19` † | In Patriarchali Archibasilica Lateranensi habita, feria quinta «in Cena Domini», Beatissimo Patre Sacrum pontificali ritu peragente | homily | `rp:paulus-vi` | 1973-04-19 | *Homily at [Archbasilica of Saint John Lateran](lateran-basilica.md), 19 April 1973* | *Patriarchali Archibasilica Lateranensi* | AAS 65 (1973) 244 |
 | `mag:paulus-vi/homily-1974-04-11` † | In Patriarchali Archibasilica Lateranensi habita, feria quinta «in Cena Domini», Beatissimo Patre Sacrum peragente | homily | `rp:paulus-vi` | 1974-04-11 | *Homily at [Archbasilica of Saint John Lateran](lateran-basilica.md), 11 April 1974* | *Patriarchali Archibasilica Lateranensi* | AAS 66 (1974) 228 |
 | `mag:paulus-vi/discourse-address-1977-01-08` † | In patriarchali Arehibasilica SS.mi Salvatoris, Romae, die promulgationis Constitutionis Apostolicae, qua Vicariatus Urbis nova ratione ordinatus est | discourse-address | `rp:paulus-vi` | 1977-01-08 | *Address at [Archbasilica of Saint John Lateran](lateran-basilica.md), 8 January 1977* | *patriarchali Arehibasilica SS.mi Salvatoris* | AAS 69 (1977) 53 |
+| `mag:ioannes-paulus-i/homily-1978-09-23` † | In Lateranensi Basilica, die quo eiusdem possessionem cepit, Romanae dioecesis Episcopus | homily | `rp:ioannes-paulus-i` | 1978-09-23 | *Homily at [Archbasilica of Saint John Lateran](lateran-basilica.md), 23 September 1978* | *Lateranensi Basilica* | AAS 70 (1978) 747 |
 | `mag:ioannes-paulus-ii/homily-1978-11-12` † | In Lateranensi Basilica, die eiusdem possessionis | homily | `rp:ioannes-paulus-ii` | 1978-11-12 | *Homily at [Archbasilica of Saint John Lateran](lateran-basilica.md), 12 November 1978* | *Lateranensi Basilica* | AAS 70 (1978) 984 |
 | `mag:ioannes-paulus-ii/homily-1979-04-12-2` † | In Lateranensi Basilica, inter Missarum sollemnia « In Cena Domini » | homily | `rp:ioannes-paulus-ii` | 1979-04-12 | *Homily at [Archbasilica of Saint John Lateran](lateran-basilica.md), 12 April 1979* | *Lateranensi Basilica* | AAS 71 (1979) 577 |
 | `mag:ioannes-paulus-ii/discourse-address-1980-02-21` † | Ad Curiones et utriusque cleri Sacerdotes qui Romae animarum curam persequuntur habita apud Lateranum, post audita verba a quibusdam presbyteris dicta: unitas cum Episcopo in apostolatus inceptis enixe commendatur | discourse-address | `rp:ioannes-paulus-ii` | 1980-02-21 | *Address at [Archbasilica of Saint John Lateran](lateran-basilica.md), 21 February 1980* | *Lateranum* | AAS 72 (1980) 197 |

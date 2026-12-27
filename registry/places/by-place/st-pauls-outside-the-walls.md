@@ -10,7 +10,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Within: [Rome](rome.md)
 - Printed in the AAS index as: *Basilica Ostiensi*, *basilica Ostiensi*, *Basilica Patriarchali S. Pauli*, *Basilica S. Pauli*, *Basilica Sancti Pauli*, *Patriarchali Basilica Ostiensi*
 
-15 documents.
+14 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,5 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | `mag:ioannes-paulus-ii/discourse-address-2001-01-25` † | In basilica Ostiensi habita | discourse-address | `rp:ioannes-paulus-ii` | 2001-01-25 | *Address at [St. Paul's Outside the Walls](st-pauls-outside-the-walls.md), 25 January 2001* | *basilica Ostiensi* | AAS 93 (2001) 344 |
 | `mag:benedictus-xvi/discourse-address-2005-05-07` † | In Basilica Sancti Pauli | discourse-address | `rp:benedictus-xvi` | 2005-05-07 | *Address at [St. Paul's Outside the Walls](st-pauls-outside-the-walls.md), 7 May 2005* | *Basilica Sancti Pauli* | AAS 97 (2005) 744 |
 | `mag:benedictus-xvi/homily-2007-01-25` † | In festo Conversionis Sancti Pauli, in Basilica Ostiensi | homily | `rp:benedictus-xvi` | 2007-01-25 | *Homily at [St. Paul's Outside the Walls](st-pauls-outside-the-walls.md), 25 January 2007* | *Basilica Ostiensi* | AAS 99 (2007) 68 |
-| `mag:franciscus-i/discourse-address-2022-04-03-1` † | Visitatio cavernae Sancti Pauli (in Basilica Sancti Pauli, Rabati Melitae) | discourse-address | `rp:franciscus-i` | 2022-04-03 | *Address at [St. Paul's Outside the Walls](st-pauls-outside-the-walls.md), 3 April 2022* | *Basilica Sancti Pauli* | AAS 114 (2022) 643 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

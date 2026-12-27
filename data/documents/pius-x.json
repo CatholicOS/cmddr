@@ -2303,6 +2303,28 @@
     "sourceGenreLabel": "letters"
   },
   {
+    "id": "mag:pius-x/io-avrei-voluto-1904",
+    "title": "Pii PP. X ad Episcopos solemniis quinquagenariis Immaculatae B. M.V. Conceptionis praesentes in Urbe (i).",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1904-12-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-37-1904-5-ocr.pdf",
+      "shelf": "ass/1904",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "Io avrei voluto",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 37,
+      "year": 1904,
+      "page": 433
+    }
+  },
+  {
     "id": "mag:pius-x/habitum-a-vobis-1904",
     "title": "Habitum a vobis",
     "idStatus": "minted",
@@ -3664,6 +3686,28 @@
       "volume": 39,
       "year": 1906,
       "page": 201
+    }
+  },
+  {
+    "id": "mag:pius-x/i-sentimenti-1906",
+    "title": "Pii PP. X ad Patriarcham Ciliciae Armenorum, de unione Ec­ clesiae Orientalis cum Latina pro viribus fovenda.",
+    "idStatus": "minted",
+    "genre": "discourse-address",
+    "issuerId": "rp:pius-x",
+    "issuerType": "pope",
+    "date": "1906-01-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/ass/documents/ASS-39-1906-ocr.pdf",
+      "shelf": "ass/1906",
+      "retrieved": "2026-09-22"
+    },
+    "incipit": "I sentimenti",
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "ASS",
+      "volume": 39,
+      "year": 1906,
+      "page": 28
     }
   },
   {

@@ -13,9 +13,8 @@ a site taking the country of the place it lies within (places and journeys spec 
 | --- | --- | --- |
 | [Ancona](../by-place/ancona.md) |  | 2 |
 | [Aosta](../by-place/aosta.md) |  | 1 |
-| [Aosta Valley](../by-place/aosta-valley.md) |  | 1 |
 | [Aquileia](../by-place/aquileia.md) |  | 2 |
-| [Archbasilica of Saint John Lateran](../by-place/lateran-basilica.md) | [Rome](../by-place/rome.md) | 25 |
+| [Archbasilica of Saint John Lateran](../by-place/lateran-basilica.md) | [Rome](../by-place/rome.md) | 26 |
 | [Assisi](../by-place/assisi.md) |  | 4 |
 | [Asti](../by-place/asti.md) |  | 1 |
 | [Aversa](../by-place/aversa.md) |  | 1 |
@@ -29,6 +28,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 | [Carpi](../by-place/carpi.md) |  | 1 |
 | [Castel Gandolfo](../by-place/castel-gandolfo.md) |  | 17 |
 | [Castelnuovo di Porto](../by-place/castelnuovo-di-porto.md) |  | 1 |
+| [Castiglione delle Stiviere](../by-place/castiglione-delle-stiviere.md) |  | 1 |
 | [Catania](../by-place/catania.md) |  | 1 |
 | [Cesena](../by-place/cesena.md) |  | 1 |
 | [Civita Castellana](../by-place/civita-castellana.md) |  | 1 |
@@ -43,7 +43,6 @@ a site taking the country of the place it lies within (places and journeys spec 
 | [L'Aquila](../by-place/laquila.md) |  | 1 |
 | [Lamezia Terme](../by-place/lamezia-terme.md) |  | 1 |
 | [Loreto](../by-place/loreto.md) |  | 4 |
-| [Mantua](../by-place/mantua.md) |  | 1 |
 | [Matelica](../by-place/matelica.md) |  | 1 |
 | [Messina](../by-place/messina.md) |  | 1 |
 | [Milan](../by-place/milan.md) |  | 3 |
@@ -59,6 +58,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 | [Pompei](../by-place/pompei.md) |  | 1 |
 | [Potenza](../by-place/potenza.md) |  | 1 |
 | [Reggio Calabria](../by-place/reggio-calabria.md) |  | 1 |
+| [Rhêmes-Saint-Georges](../by-place/rhemes-saint-georges.md) |  | 1 |
 | [Riese Pio X](../by-place/riese-pio-x.md) |  | 1 |
 | [Rimini](../by-place/rimini.md) |  | 1 |
 | [Rome](../by-place/rome.md) |  | 61 |
@@ -66,7 +66,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 | [Santa Maria Maggiore](../by-place/st-mary-major.md) | [Rome](../by-place/rome.md) | 7 |
 | [Savona](../by-place/savona.md) |  | 1 |
 | [Siena](../by-place/siena.md) |  | 1 |
-| [St. Paul's Outside the Walls](../by-place/st-pauls-outside-the-walls.md) | [Rome](../by-place/rome.md) | 15 |
+| [St. Paul's Outside the Walls](../by-place/st-pauls-outside-the-walls.md) | [Rome](../by-place/rome.md) | 14 |
 | [Susa](../by-place/susa.md) |  | 1 |
 | [Taranto](../by-place/taranto.md) |  | 2 |
 | [Teramo](../by-place/teramo.md) |  | 1 |
@@ -121,6 +121,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 | `mag:paulus-vi/discourse-address-1975-01-25` † | In Basilica S. Pauli Apostoli in Via Ostiensi, cum ritus celebraretur ad unitatem Christianorum implorandam | discourse-address | `rp:paulus-vi` | 1975-01-25 | *Address at [St. Paul's Outside the Walls](../by-place/st-pauls-outside-the-walls.md), 25 January 1975* | AAS 67 (1975) 112 |
 | `mag:paulus-vi/discourse-address-1977-01-08` † | In patriarchali Arehibasilica SS.mi Salvatoris, Romae, die promulgationis Constitutionis Apostolicae, qua Vicariatus Urbis nova ratione ordinatus est | discourse-address | `rp:paulus-vi` | 1977-01-08 | *Address at [Archbasilica of Saint John Lateran](../by-place/lateran-basilica.md), 8 January 1977* | AAS 69 (1977) 53 |
 | `mag:paulus-vi/homily-1978-05-28` † | In Basilica Patriarchali S. Pauli in Urbe, die festo Corporis et Sanguinis Domini | homily | `rp:paulus-vi` | 1978-05-28 | *Homily at [St. Paul's Outside the Walls](../by-place/st-pauls-outside-the-walls.md), 28 May 1978* | AAS 70 (1978) 390 |
+| `mag:ioannes-paulus-i/homily-1978-09-23` † | In Lateranensi Basilica, die quo eiusdem possessionem cepit, Romanae dioecesis Episcopus | homily | `rp:ioannes-paulus-i` | 1978-09-23 | *Homily at [Archbasilica of Saint John Lateran](../by-place/lateran-basilica.md), 23 September 1978* | AAS 70 (1978) 747 |
 | `mag:ioannes-paulus-ii/homily-1978-11-12` † | In Lateranensi Basilica, die eiusdem possessionis | homily | `rp:ioannes-paulus-ii` | 1978-11-12 | *Homily at [Archbasilica of Saint John Lateran](../by-place/lateran-basilica.md), 12 November 1978* | AAS 70 (1978) 984 |
 | `mag:ioannes-paulus-ii/homily-1978-12-08` † | In Basilica Liberiana, seu S. Mariae Maioris habita | homily | `rp:ioannes-paulus-ii` | 1978-12-08 | *Homily at [Santa Maria Maggiore](../by-place/st-mary-major.md), 8 December 1978* | AAS 71 (1979) 10 |
 | `mag:ioannes-paulus-ii/homily-1978-12-18` † | In Basilica Sancti Pauli | homily | `rp:ioannes-paulus-ii` | 1978-12-18 | *Homily at [St. Paul's Outside the Walls](../by-place/st-pauls-outside-the-walls.md), 18 December 1978* | AAS 71 (1979) 14 |
@@ -195,7 +196,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 | `mag:ioannes-paulus-ii/discourse-address-1991-03-19` † | Camerini, ad academicas auctoritates, docentes alumnosque Universitatis | discourse-address | `rp:ioannes-paulus-ii` | 1991-03-19 | *Address at [Camerino](../by-place/camerino.md), 19 March 1991* | AAS 83 (1991) 1047 |
 | `mag:ioannes-paulus-ii/discourse-address-1991-03-20` † | Matilicae, ad opifices | discourse-address | `rp:ioannes-paulus-ii` | 1991-03-20 | *Address at [Matelica](../by-place/matelica.md), 20 March 1991* | AAS 83 (1991) 1053 |
 | `mag:ioannes-paulus-ii/discourse-address-1991-04-28` † | Potentiae, in Italia, ad civiles Auctoritates habita | discourse-address | `rp:ioannes-paulus-ii` | 1991-04-28 | *Address at [Potenza](../by-place/potenza.md), 28 April 1991* | AAS 84 (1992) 118 |
-| `mag:ioannes-paulus-ii/discourse-address-1991-06-22` † | Apud Mantuam, in Italia, ad iuventam allocutio habita, IV expleto saeculo ab obitu sancti Aloisii o Gonzaga | discourse-address | `rp:ioannes-paulus-ii` | 1991-06-22 | *Address near [Mantua](../by-place/mantua.md), 22 June 1991* | AAS 84 (1992) 311 |
+| `mag:ioannes-paulus-ii/discourse-address-1991-06-22` † | Apud Mantuam, in Italia, ad iuventam allocutio habita, IV expleto saeculo ab obitu sancti Aloisii o Gonzaga | discourse-address | `rp:ioannes-paulus-ii` | 1991-06-22 | *Address at [Castiglione delle Stiviere](../by-place/castiglione-delle-stiviere.md), 22 June 1991* | AAS 84 (1992) 311 |
 | `mag:ioannes-paulus-ii/discourse-address-1991-07-14` † | Segusii, in Italia, ob decretos episcopo Eduardo Rosaz Beatorum caelitum honores | discourse-address | `rp:ioannes-paulus-ii` | 1991-07-14 | *Address at [Susa](../by-place/susa.md), 14 July 1991* | AAS 84 (1992) 508 |
 | `mag:ioannes-paulus-ii/homily-1993-09-26` † | Hastae habita, ob decretos Dei Servo Iosepho Marello Beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1993-09-26 | *Homily at [Asti](../by-place/asti.md), 26 September 1993* | AAS 86 (1994) 396 |
 | `mag:ioannes-paulus-ii/homily-1994-11-05` † | Catanae, ob decretos Dei servae Magdalenae Morano Beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1994-11-05 | *Homily at [Catania](../by-place/catania.md), 5 November 1994* | AAS 87 (1995) 606 |
@@ -214,7 +215,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 | `mag:ioannes-paulus-ii/discourse-address-2002-11-14` † | Romae, in palatio Montis citatorii, ad senatores et deputatos congregatos | discourse-address | `rp:ioannes-paulus-ii` | 2002-11-14 | *Address at [Rome](../by-place/rome.md), 14 November 2002*, in palatio Montis citatorii | AAS 95 (2003) 248 |
 | `mag:benedictus-xvi/discourse-address-2005-05-07` † | In Basilica Sancti Pauli | discourse-address | `rp:benedictus-xvi` | 2005-05-07 | *Address at [St. Paul's Outside the Walls](../by-place/st-pauls-outside-the-walls.md), 7 May 2005* | AAS 97 (2005) 744 |
 | `mag:benedictus-xvi/homily-2005-05-29` † | Barii habita in conclusione XXIV Conventus Eucharistici Italicae Nationis, die 29 mensis Maii | homily | `rp:benedictus-xvi` | 2005-05-29 | *Homily at [Bari](../by-place/bari.md), 29 May 2005* | AAS 97 (2005) 785 |
-| `mag:benedictus-xvi/discourse-address-2006-07-23` † | Preces habitae in Ecclesia loci v. Rhemes Saint-George (Vallis Augustanae) | discourse-address | `rp:benedictus-xvi` | 2006-07-23 | *Address in [Aosta Valley](../by-place/aosta-valley.md), 23 July 2006* | AAS 98 (2006) 594 |
+| `mag:benedictus-xvi/discourse-address-2006-07-23` † | Preces habitae in Ecclesia loci v. Rhemes Saint-George (Vallis Augustanae) | discourse-address | `rp:benedictus-xvi` | 2006-07-23 | *Address at [Rhêmes-Saint-Georges](../by-place/rhemes-saint-georges.md), 23 July 2006* | AAS 98 (2006) 594 |
 | `mag:benedictus-xvi/homily-2006-10-19` † | In eucharistica celebratione Veronae habita occasione IV Conventus Nationalis Ecclesiae in Italia | homily | `rp:benedictus-xvi` | 2006-10-19 | *Homily at [Verona](../by-place/verona.md), 19 October 2006* | AAS 98 (2006) 796 |
 | `mag:benedictus-xvi/homily-2007-01-25` † | In festo Conversionis Sancti Pauli, in Basilica Ostiensi | homily | `rp:benedictus-xvi` | 2007-01-25 | *Homily at [St. Paul's Outside the Walls](../by-place/st-pauls-outside-the-walls.md), 25 January 2007* | AAS 99 (2007) 68 |
 | `mag:benedictus-xvi/homily-2007-04-21` † | In Eucharistica celebratione Vigevani habita apud aream Ducalem (Italia) | homily | `rp:benedictus-xvi` | 2007-04-21 | *Homily at [Vigevano](../by-place/vigevano.md), 21 April 2007* | AAS 99 (2007) 335 |
@@ -248,7 +249,6 @@ a site taking the country of the place it lies within (places and journeys spec 
 | `mag:franciscus-i/homily-2017-10-02` † | Concelebratio Eucharistica in Basilica Sanctae Mariae Maioris in occasione Visitationis apud Pontificium Institutum Orientale | homily | `rp:franciscus-i` | 2017-10-02 | *Homily at [Santa Maria Maggiore](../by-place/st-mary-major.md), 2 October 2017* | AAS 109 (2017) 1183 |
 | `mag:franciscus-i/homily-2019-04-18-2` † | In Sancta Missa « in Cena Domini » apud Domum Detentionis Velitrarum (Romae) | homily | `rp:franciscus-i` | 2019-04-18 | *Homily at [Velletri](../by-place/velletri.md), 18 April 2019* | AAS 111 (2019) 693 |
 | `mag:franciscus-i/homily-2019-06-23` † | In Sollemnitate Sanctissimi Corporis et Sanguinis DNIC in loco v.d. Casal Bertone (Romae) | homily | `rp:franciscus-i` | 2019-06-23 | *Homily at [Rome](../by-place/rome.md), 23 June 2019* | AAS 111 (2019) 1066 |
-| `mag:franciscus-i/discourse-address-2022-04-03-1` † | Visitatio cavernae Sancti Pauli (in Basilica Sancti Pauli, Rabati Melitae) | discourse-address | `rp:franciscus-i` | 2022-04-03 | *Address at [St. Paul's Outside the Walls](../by-place/st-pauls-outside-the-walls.md), 3 April 2022* | AAS 114 (2022) 643 |
 | `mag:franciscus-i/homily-2022-04-14-2` † | In Sancta Missa « in Cena Domini » apud Novum Institutum Paenitentiarium Centumcellarum (Romae) | homily | `rp:franciscus-i` | 2022-04-14 | *Homily at [Civitavecchia](../by-place/civitavecchia.md), 14 April 2022* | AAS 114 (2022) 563 |
 | `mag:franciscus-i/homily-2024-04-28` † | In Sancta Missa in Foro Sancti Marci (Venetiis) | homily | `rp:franciscus-i` | 2024-04-28 | *Homily at [Venice](../by-place/venice.md), 28 April 2024* | AAS 116 (2024) 583 |
 | `mag:franciscus-i/discourse-address-2024-05-18-4` † | In Occursu cum Custodibus paenitentiariis publicae securitatis, cum detentis et Voluntariis (apud Domum detentionis in municipio v.d. Montorio, Veronae) | discourse-address | `rp:franciscus-i` | 2024-05-18 | *Address at [Verona](../by-place/verona.md), 18 May 2024*, apud Domum detentionis in municipio v.d. Montorio | AAS 116 (2024) 766 |

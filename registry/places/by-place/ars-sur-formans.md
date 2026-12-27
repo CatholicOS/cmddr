@@ -13,6 +13,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1986-10-05` † | Apud Ars, ad clerum Gallicum | discourse-address | `rp:ioannes-paulus-ii` | 1986-10-05 | *Address near [Ars-sur-Formans](ars-sur-formans.md), 5 October 1986* | *Ars* | AAS 79 (1987) 317 |
+| `mag:ioannes-paulus-ii/discourse-address-1986-10-05` † | Apud Ars, ad clerum Gallicum | discourse-address | `rp:ioannes-paulus-ii` | 1986-10-05 | *Address at [Ars-sur-Formans](ars-sur-formans.md), 5 October 1986* | *Ars* | AAS 79 (1987) 317 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.
