@@ -570,6 +570,14 @@
     ],
     "status": "reviewed"
   },
+  "castiglione-delle-stiviere": {
+    "wikidata": "Q42890",
+    "label": "Castiglione delle Stiviere",
+    "country": "IT",
+    "forms": [],
+    "status": "reviewed",
+    "note": "The place of AAS 84 (1992) 311 (PLACE_OVERRIDES), whose line prints *Apud Mantuam*."
+  },
   "catania": {
     "wikidata": "Q1903",
     "label": "Catania",

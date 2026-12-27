@@ -1464,6 +1464,10 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     id: 'velletri', wikidata: 'Q189236', label: 'Velletri', country: 'IT', forms: {},
     note: 'The place of AAS 111 (2019) 693 (PLACE_OVERRIDES), whose line prints *Domum Detentionis Velitrarum (Romae)*.',
   },
+  {
+    id: 'castiglione-delle-stiviere', wikidata: 'Q42890', label: 'Castiglione delle Stiviere', country: 'IT', forms: {},
+    note: 'The place of AAS 84 (1992) 311 (PLACE_OVERRIDES), whose line prints *Apud Mantuam*.',
+  },
 ];
 
 /**
@@ -1526,7 +1530,23 @@ export const PLACE_OVERRIDES: readonly PlaceOverride[] = [
       + 'in Rabat (https://www.vatican.va/content/francesco/it/travels/2022/outside/documents/malta-2022.html, read 2026-12-27). '
       + 'Rabat is the town of AAS 102 (2010) 287 (*Specum sancti Pauli in urbe Rabat*), the same grotto.',
   },
-
+  {
+    key: '1987:317', printed: 'Ars', place: 'ars-sur-formans',
+    quote: 'AAS 79 (1987) 317: Apud Ars, ad clerum Gallicum',
+    note: 'The retreat for priests, deacons and seminarians given at Ars itself on the French journey of 1986: the act\'s heading '
+      + 'prints *Apud « Ars », intra fines dioecesis Bellicensis, ad clerum gallicum habita* (AAS 79 (1987) 317), and vatican.va dates '
+      + 'it "Ars (France) Lundi, 6 octobre 1986" (https://www.vatican.va/content/john-paul-ii/fr/speeches/1986/october/documents/'
+      + 'hf_jp-ii_spe_19861006_ars-ritiro-spirituale-francia.html). *Apud* names the place, as at Pagani (1991:652): no `near`.',
+  },
+  {
+    key: '1992:311', printed: 'Mantuam', place: 'castiglione-delle-stiviere',
+    quote: 'AAS 84 (1992) 311: Apud Mantuam, in Italia, ad iuventam allocutio habita, IV expleto saeculo ab obitu sancti Aloisii o Gonzaga',
+    note: 'The address to the young people for the fourth centenary of the death of St Aloysius Gonzaga, given at his birthplace in '
+      + 'the province of Mantua: the act\'s heading prints *Apud Mantuani, in Italia, ad iuventam habita* and opens *Carissimi ragazzi e '
+      + 'ragazze di Mantova!* (footnote: *Die 22 m. Iunii a. 1991*), and vatican.va gives the place: "Piazza della Repubblica di '
+      + 'Castiglione delle Stiviere - Sabato, 22 giugno 1991" (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/'
+      + 'hf_jp-ii_hom_19910622_giovani-stiviere.html). The site, not the city it was near, as at Pagani (1991:652) and Sumaré (2013:697).',
+  },
 ];
 
 /** The key of an entry in PLACE_OVERRIDES: its year and page. */

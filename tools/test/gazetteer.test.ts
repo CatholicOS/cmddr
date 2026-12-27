@@ -258,8 +258,15 @@ describe('resolveReading', () => {
 
   it('resolves a single reading through the gazetteer, marking a city after *apud* near', () => {
     expect(resolved('AAS 12 (1920) 223')).toMatchObject({ kind: 'place', id: 'st-peters-basilica' });
+    const glasgow = all.find((e) => (readings.get(placeKey(e)) as PlaceReading | undefined)?.printed === 'Glasguam');
+    expect(glasgow).toBeDefined();
+    expect(resolveReading(g, readings.get(placeKey(glasgow!))!, glasgow!)).toMatchObject({ kind: 'place', id: 'glasgow', near: true });
+  });
+  it('lets an override give the site itself after *apud*, without near (AAS 79 (1987) 317, Ars)', () => {
     const ars = all.find((e) => (readings.get(placeKey(e)) as PlaceReading | undefined)?.printed === 'Ars');
     expect(ars).toBeDefined();
-    expect(resolveReading(g, readings.get(placeKey(ars!))!, ars!)).toMatchObject({ kind: 'place', id: 'ars-sur-formans', near: true });
+    const r = resolveReading(g, readings.get(placeKey(ars!))!, ars!);
+    expect(r).toMatchObject({ kind: 'place', id: 'ars-sur-formans', override: '1987:317' });
+    expect(r).not.toHaveProperty('near');
   });
 });
