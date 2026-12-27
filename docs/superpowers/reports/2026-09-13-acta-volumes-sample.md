@@ -1364,7 +1364,7 @@ fixture's `retrieved` date, `source.shelf` `aas/{year}`, and `acta.part` for a d
 | Nuntii televisifici | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
 | **Total** | **2** | **55** | **61** | **74** | **111** | **90** | **393** |
 
-By class: apostolic-letter+motu-proprio 3; apostolic-letter 118; discourse-address 150; homily 45; letter 44; message 1; papal-bull+apostolic-constitution 31; papal-bull 1. Provisional (no incipit read): 203.
+By class: angelus 1; apostolic-letter+motu-proprio 3; apostolic-letter 118; discourse-address 149; homily 45; letter 44; message 1; papal-bull+apostolic-constitution 31; papal-bull 1. Provisional (no incipit read): 203.
 
 **Circumscription material.** Of the 31 AAS-born constitutions of the era, the index describes 20 with an erection or elevation
 verb (*conditur*, *erigitur*, *constituitur*, *dismembrato*, *evehitur*, *attollitur*, *extollitur*); none carries `keywords` or `actKind` (spec 2a §4).
@@ -1770,7 +1770,7 @@ the shelf's ordinals are what a pass over the shelf records alone assigns; no mi
 | AAS 104 (2012) 24 | Allocutiones | `mag:benedictus-xvi/discourse-address-2011-12-18-1` † | Dum Beatissimus Pater carcerem v.d. «Rebibbia» visit | ` » » 18 Dum Beatissimus Pater carcerem v.d. «Rebibbia» visit . . . 24` |  |
 | AAS 104 (2012) 28 | Allocutiones | `mag:benedictus-xvi/discourse-address-2011-12-18-2` † | Summus Pontifex in carcere v.d. «Rebibbia» ad rogata circumstantium viva voce respondet | ` » » » Summus Pontifex in carcere v.d. «Rebibbia» ad rogata circum- / stantium viva voce respondet . . . . . . . . . . . 28` |  |
 | AAS 104 (2012) 34 | Allocutiones | `mag:benedictus-xvi/discourse-address-2011-12-22` † | Ad Romanam Curiam occasione gratulandi inter se de propinquo Die Natali Christi | ` » » 22 Ad Romanam Curiam occasione gratulandi inter se de pro - / pinquo Die Natali Christi . . . . . . . . . . . . . 34` |  |
-| AAS 104 (2012) 40 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-01-06` † | In publica precationis «Angelus» recitatione, nuntius de Consistorii celebratione ad novos Cardinales creandos | `2012 Ian. 6 In publica precationis «Angelus» recitatione, nuntius de Con - / sistorii celebratione ad novos Cardinales creandos . . . 40` |  |
+| AAS 104 (2012) 40 | Allocutiones | `mag:benedictus-xvi/angelus-2012-01-06` † | In publica precationis «Angelus» recitatione, nuntius de Consistorii celebratione ad novos Cardinales creandos | `2012 Ian. 6 In publica precationis «Angelus» recitatione, nuntius de Con - / sistorii celebratione ad novos Cardinales creandos . . . 40` |  |
 | AAS 104 (2012) 93 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-01-09` † | Dum Beatissimus Pater Legatis civitatum apud Sanctam Sedem omina ob Novum Annum profert | ` » » 9 Dum Beatissimus Pater Legatis civitatum apud Sanctam Se - / dem omina ob Novum Annum profert . . . . . . . . 93` |  |
 | AAS 104 (2012) 100 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-01-20` † | Ad itineris Neocatecumenalis Communitates | ` » » 20 Ad itineris Neocatecumenalis Communitates . . . . . . . 100` |  |
 | AAS 104 (2012) 103 | Allocutiones | `mag:benedictus-xvi/discourse-address-2012-01-21` † | Ad Sacrae Rotae Romanae Tribunal, occasione inaugurationis Anni Iudicialis | ` » » 21 Ad Sacrae Rotae Romanae Tribunal, occasione inauguratio - / nis Anni Iudicialis . . . . . . . . . . . . . . . . 103` |  |
@@ -2139,9 +2139,9 @@ era and in total; the AAS-only records of every other era are in the *after* col
 | `rp:ioannes-paulus-i` | 7 | 10 | 10 | 17 |
 | `rp:ioannes-paulus-ii` | 2105 | 2465 | 9 | 4570 |
 | `rp:benedictus-xvi` | 301 | 856 | 90 | 1157 |
-| `rp:franciscus-i` | 366 | 1822 | 0 | 2188 |
-| **Popes of the AAS** | **4536** | **10596** | **393** | **15132** |
-| **Registry** | **4975** | **10596** | **393** | **15778** |
+| `rp:franciscus-i` | 366 | 1823 | 0 | 2189 |
+| **Popes of the AAS** | **4536** | **10597** | **393** | **15133** |
+| **Registry** | **4975** | **10597** | **393** | **15779** |
 
 The registry total also counts the 207 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
 

@@ -3228,6 +3228,26 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/angelus-2009-05-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 101,
+   "year": 2009,
+   "page": 524
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/angelus-2012-01-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 104,
+   "year": 2012,
+   "page": 40
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/animadverto-me-oblationem-2008",
   "idStatus": "minted",
   "incipit": "Animadverto me oblationem",
@@ -5771,16 +5791,6 @@
   }
  },
  {
-  "id": "mag:benedictus-xvi/discourse-address-2009-05-12-3",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 101,
-   "year": 2009,
-   "page": 524
-  }
- },
- {
   "id": "mag:benedictus-xvi/discourse-address-2009-05-13",
   "idStatus": "provisional",
   "acta": {
@@ -7118,16 +7128,6 @@
    "volume": 104,
    "year": 2012,
    "page": 34
-  }
- },
- {
-  "id": "mag:benedictus-xvi/discourse-address-2012-01-06",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 104,
-   "year": 2012,
-   "page": 40
   }
  },
  {
@@ -11935,6 +11935,66 @@
   }
  },
  {
+  "id": "mag:franciscus-i/angelus-2016-02-14",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 228
+  }
+ },
+ {
+  "id": "mag:franciscus-i/angelus-2017-09-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 1082
+  }
+ },
+ {
+  "id": "mag:franciscus-i/angelus-2017-10-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 1102
+  }
+ },
+ {
+  "id": "mag:franciscus-i/angelus-2019-03-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 558
+  }
+ },
+ {
+  "id": "mag:franciscus-i/angelus-2022-11-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 114,
+   "year": 2022,
+   "page": 1423
+  }
+ },
+ {
+  "id": "mag:franciscus-i/angelus-2023-08-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 904
+  }
+ },
+ {
   "id": "mag:franciscus-i/apostolic-letter-2014-12-21",
   "idStatus": "provisional",
   "acta": {
@@ -16049,16 +16109,6 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2017-09-10",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 109,
-   "year": 2017,
-   "page": 1082
-  }
- },
- {
   "id": "mag:franciscus-i/discourse-address-2017-09-14",
   "idStatus": "provisional",
   "acta": {
@@ -17556,16 +17606,6 @@
    "volume": 111,
    "year": 2019,
    "page": 553
-  }
- },
- {
-  "id": "mag:franciscus-i/discourse-address-2019-03-25",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 111,
-   "year": 2019,
-   "page": 558
   }
  },
  {
@@ -20029,16 +20069,6 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2022-11-06",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 114,
-   "year": 2022,
-   "page": 1423
-  }
- },
- {
   "id": "mag:franciscus-i/discourse-address-2022-11-10",
   "idStatus": "provisional",
   "acta": {
@@ -20739,17 +20769,7 @@
   }
  },
  {
-  "id": "mag:franciscus-i/discourse-address-2023-08-06-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 115,
-   "year": 2023,
-   "page": 904
-  }
- },
- {
-  "id": "mag:franciscus-i/discourse-address-2023-08-06-2",
+  "id": "mag:franciscus-i/discourse-address-2023-08-06",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -23729,23 +23749,13 @@
   }
  },
  {
-  "id": "mag:franciscus-i/homily-2016-02-14-1",
+  "id": "mag:franciscus-i/homily-2016-02-14",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 108,
    "year": 2016,
    "page": 225
-  }
- },
- {
-  "id": "mag:franciscus-i/homily-2016-02-14-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 108,
-   "year": 2016,
-   "page": 228
   }
  },
  {
@@ -30357,6 +30367,16 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-ii/angelus-1979-08-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 1028
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-ii/apostolic-letter-1980-08-15",
   "idStatus": "provisional",
   "acta": {
@@ -31204,16 +31224,6 @@
  },
  {
   "id": "mag:ioannes-paulus-ii/discourse-address-1979-08-26-2",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 71,
-   "year": 1979,
-   "page": 1028
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1979-08-26-3",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -55347,6 +55357,26 @@
   }
  },
  {
+  "id": "mag:ioannes-xxiii/angelus-1962-10-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 54,
+   "year": 1962,
+   "page": 859
+  }
+ },
+ {
+  "id": "mag:ioannes-xxiii/angelus-1962-12-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 55,
+   "year": 1963,
+   "page": 48
+  }
+ },
+ {
   "id": "mag:ioannes-xxiii/animo-nostro-1959",
   "idStatus": "minted",
   "incipit": "Animo Nostro",
@@ -58228,16 +58258,6 @@
   }
  },
  {
-  "id": "mag:ioannes-xxiii/discourse-address-1962-10-28",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 54,
-   "year": 1962,
-   "page": 859
-  }
- },
- {
   "id": "mag:ioannes-xxiii/discourse-address-1962-12-07",
   "idStatus": "provisional",
   "acta": {
@@ -58285,16 +58305,6 @@
    "volume": 55,
    "year": 1963,
    "page": 46
-  }
- },
- {
-  "id": "mag:ioannes-xxiii/discourse-address-1962-12-25",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 55,
-   "year": 1963,
-   "page": 48
   }
  },
  {

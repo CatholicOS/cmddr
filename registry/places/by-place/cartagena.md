@@ -13,7 +13,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:franciscus-i/discourse-address-2017-09-10` † | Carthagine Columbiae, Oratio « Angelus » apud ecclesiam Sancti Petri Claver atque visitatio apud Domum Sanctuarium Sancti Petri Claver | discourse-address | `rp:franciscus-i` | 2017-09-10 | *Address at [Cartagena](cartagena.md), 10 September 2017* | *Carthagine Columbiae* | AAS 109 (2017) 1082 |
+| `mag:franciscus-i/angelus-2017-09-10` † | Carthagine Columbiae, Oratio « Angelus » apud ecclesiam Sancti Petri Claver atque visitatio apud Domum Sanctuarium Sancti Petri Claver | angelus | `rp:franciscus-i` | 2017-09-10 | *Angelus at [Cartagena](cartagena.md), 10 September 2017* | *Carthagine Columbiae* | AAS 109 (2017) 1082 |
 | `mag:franciscus-i/homily-2017-09-10` † | Carthagini Columbiae, Sancta Missa in area portus et valedictio Columbiae | homily | `rp:franciscus-i` | 2017-09-10 | *Homily at [Cartagena](cartagena.md), 10 September 2017* | *Carthagini Columbiae* | AAS 109 (2017) 1085 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

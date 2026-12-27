@@ -48,7 +48,7 @@ import { pagelessKey } from './recover.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
 import { indexPins, loadActaPins, pinKey, type ActaPin } from './pins.js';
-import { ADDRESS_CATEGORIES, addressIncipit, addressRuled, ITINERA, ITINERA_UNREAD, itineraClass } from './address.js';
+import { ADDRESS_CATEGORIES, addressIncipit, addressRuled, createAsRow, ITINERA, ITINERA_UNREAD, itineraClass } from './address.js';
 
 import { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
@@ -887,7 +887,7 @@ export function createFromActa(
     const row = CREATED_CATEGORIES[category.id];
     // An entry created as another class than its heading's (ACTA_CREATE_AS: Pius XII's Lenten
     // addresses under *Hortationes*, owner 2026-12-26); the heading's other entries stay held.
-    const createAs = ass ? undefined : ACTA_CREATE_AS[key];
+    const createAs = createAsRow(entry);
     // A journeys line's class is its own words' (itineraClass), the heading naming two.
     const journey = !ass && category.id === ITINERA ? itineraClass(entry) : undefined;
     const headingClass = journey !== undefined ? ('genre' in journey ? { genre: journey.genre } : null) : classOf(category);

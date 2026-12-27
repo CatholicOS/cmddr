@@ -205,10 +205,10 @@ describe('the harvested place field', () => {
     .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
   const placed = docs.filter((d) => d.place !== undefined);
 
-  it('stands only on homilies and addresses, each naming a gazetteer place', () => {
+  it('stands only on homilies, addresses and Angelus addresses, each naming a gazetteer place', () => {
     expect(placed.length).toBeGreaterThan(0);
     for (const d of placed) {
-      expect(['homily', 'discourse-address'], d.id).toContain(d.genre);
+      expect(['homily', 'discourse-address', 'angelus'], d.id).toContain(d.genre);
       expect(real.has(d.place!.id), d.id).toBe(true);
       expect(d.place!.source).toBe('aas-index');
     }

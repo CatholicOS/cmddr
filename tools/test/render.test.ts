@@ -86,6 +86,50 @@ describe('renderGenreMd', () => {
   });
 });
 
+describe('genre views through broader (the Angelus genre, 2026-12-27)', () => {
+  const prayer: DocumentRecord = {
+    id: 'mag:ioannes-xxiii/prayer-1961-09-29', title: 'Piccolo saggio', idStatus: 'provisional', genre: 'prayer',
+    issuerId: 'rp:ioannes-xxiii', issuerType: 'pope', date: '1961-09-29',
+  };
+  const angelus = (date: string): DocumentRecord => ({
+    id: `mag:ioannes-xxiii/angelus-${date}`, title: 'Post recitatas preces', idStatus: 'provisional', genre: 'angelus',
+    issuerId: 'rp:ioannes-xxiii', issuerType: 'pope', date,
+  });
+  const all = [prayer, angelus('1962-10-28'), angelus('1962-12-25')];
+  const genres = [{ id: 'prayer' }, { id: 'angelus', broader: 'prayer' }, { id: 'encyclical' }];
+
+  it('lists the narrower genres on the broader genre\'s page, with their counts and the total, its own table unchanged', () => {
+    const md = renderGenreMd('prayer', [prayer], undefined, genres, all);
+    expect(md).toContain('1 documents.');
+    expect(md).toContain('Narrower genres: [`angelus`](angelus.md) (2 documents). With them, 3 documents are of genre `prayer`.');
+    expect(md).not.toContain('angelus-1962-10-28');
+  });
+
+  it('names the broader genre on the narrower genre\'s page', () => {
+    const md = renderGenreMd('angelus', all.slice(1), undefined, genres, all);
+    expect(md).toContain('A kind of [`prayer`](prayer.md) (its `broader` genre).');
+    expect(md).not.toContain('Narrower genres');
+  });
+
+  it('says nothing of broader or narrower genres for a genre with neither, or without the genre rows', () => {
+    expect(renderGenreMd('encyclical', docs, undefined, genres, [...all, ...docs])).not.toMatch(/Narrower|A kind of/);
+    expect(renderGenreMd('prayer', [prayer])).not.toMatch(/Narrower|A kind of/);
+  });
+
+  it('counts the narrower genres in the broader genre\'s row of the index, and marks the narrower row', () => {
+    const md = renderIndexMd([...all, ...docs], undefined, genres);
+    expect(md).toContain('| [`prayer`](documents/by-genre/prayer.md) | 1 (3 with narrower genres) | 1961-09-29 – 1961-09-29 |');
+    expect(md).toContain('| [`angelus`](documents/by-genre/angelus.md) (kind of `prayer`) | 2 | 1962-10-28 – 1962-12-25 |');
+    expect(md).toContain('| [`encyclical`](documents/by-genre/encyclical.md) | 2 |');
+  });
+
+  it('gives a broader genre with no documents of its own a row, counting its narrower genres', () => {
+    const md = renderIndexMd([...all.slice(1), ...docs], undefined, [...genres, { id: 'letter' }]);
+    expect(md).toContain('| [`prayer`](documents/by-genre/prayer.md) | 0 (2 with narrower genres) |  |'); // the date range, as in every row, is of its own documents
+    expect(md).not.toContain('documents/by-genre/letter.md'); // no documents, no narrower genre: no row
+  });
+});
+
 describe('renderKeywordMd', () => {
   const tagged: DocumentRecord = {
     id: 'mag:ioannes-paulus-ii/usbekistaniae-2005', title: 'Usbekistaniae', incipit: 'Usbekistaniae',
@@ -305,6 +349,8 @@ describe('the place views (places and journeys spec §5.4)', () => {
     expect(placeCitation(puebla, g)).toBe('Homily at Puebla, 28 January 1979');
     expect(placeCitation(near, g)).toBe('Address near Mexico City, 29 January 1979');
     expect(placeCitation(unplaced, g)).toBeNull();
+    // The Angelus genre (2026-12-27): *Angelus at Puebla*.
+    expect(placeCitation({ ...puebla, genre: 'angelus' }, g)).toBe('Angelus at Puebla, 28 January 1979');
   });
 
   it('cites an act at a country or a region with *in*, not *at* (*Address in Malta*)', () => {

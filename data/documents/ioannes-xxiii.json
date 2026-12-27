@@ -16657,32 +16657,10 @@
     }
   },
   {
-    "id": "mag:ioannes-xxiii/con-soave-1962",
-    "title": "Con soave. Emo P. D. Ioanni Baptistae S. R. E. Cardinali Montini, Archiepiscopo Mediolanensi, qui in oppido v. « Imbersago » interfuit sollemnibus, quibus statua aenea Ioanni Pp. XXIII posita est in sacra Aede B. Mariae Virg. v. «Madonna del Bosco» appellatae",
-    "idStatus": "minted",
-    "genre": "letter",
-    "issuerId": "rp:ioannes-xxiii",
-    "issuerType": "pope",
-    "date": "1962-10-28",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
-      "shelf": "aas/1962",
-      "retrieved": "2026-09-13"
-    },
-    "incipit": "Con soave",
-    "sourceGenreLabel": "Epistulae",
-    "acta": {
-      "series": "AAS",
-      "volume": 54,
-      "year": 1962,
-      "page": 850
-    }
-  },
-  {
-    "id": "mag:ioannes-xxiii/discourse-address-1962-10-28",
+    "id": "mag:ioannes-xxiii/angelus-1962-10-28",
     "title": "Ad Christifideles in Petriano foro die dominica adstantes, hora meridiana, post recitatas «angelicae salutationis» preces",
     "idStatus": "provisional",
-    "genre": "discourse-address",
+    "genre": "angelus",
     "issuerId": "rp:ioannes-xxiii",
     "issuerType": "pope",
     "date": "1962-10-28",
@@ -16702,6 +16680,28 @@
       "id": "st-peters-square",
       "printed": "Petriano foro",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-xxiii/con-soave-1962",
+    "title": "Con soave. Emo P. D. Ioanni Baptistae S. R. E. Cardinali Montini, Archiepiscopo Mediolanensi, qui in oppido v. « Imbersago » interfuit sollemnibus, quibus statua aenea Ioanni Pp. XXIII posita est in sacra Aede B. Mariae Virg. v. «Madonna del Bosco» appellatae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-xxiii",
+    "issuerType": "pope",
+    "date": "1962-10-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
+      "shelf": "aas/1962",
+      "retrieved": "2026-09-13"
+    },
+    "incipit": "Con soave",
+    "sourceGenreLabel": "Epistulae",
+    "acta": {
+      "series": "AAS",
+      "volume": 54,
+      "year": 1962,
+      "page": 850
     }
   },
   {
@@ -17611,10 +17611,10 @@
     }
   },
   {
-    "id": "mag:ioannes-xxiii/discourse-address-1962-12-25",
+    "id": "mag:ioannes-xxiii/angelus-1962-12-25",
     "title": "Die Nativitatis Domini Iesu Christi, adstantibus in foro S. Petri, post recitatas « angelicae salutationis » preces",
     "idStatus": "provisional",
-    "genre": "discourse-address",
+    "genre": "angelus",
     "issuerId": "rp:ioannes-xxiii",
     "issuerType": "pope",
     "date": "1962-12-25",

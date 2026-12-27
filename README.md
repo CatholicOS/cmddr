@@ -91,6 +91,7 @@ addressee, and a possible `regional` value are all deferred to [#4](https://gith
 | Discourse / Address | Pope | universal | Authentic Ordinary | Authentic Ordinary | Pastoral vehicle; cannot host a definition. |
 | Homily | Pope | universal | Authentic Ordinary | Authentic Ordinary | |
 | Prayer | Pope | universal | Authentic Ordinary | Authentic Ordinary | |
+| Angelus / Regina Caeli | Pope | universal | Authentic Ordinary | Authentic Ordinary | A kind of Prayer (`broader: prayer`): the papal address given with the *Angelus Domini*, or with the *Regina Caeli* that replaces it in Eastertide, wherever the act’s own text shows it (vatican.va keeps most on its *Angelus* shelf, some among the speeches). The Marian prayer is the act; the address carries what teaching there is, assessed per statement. Views count its documents under Prayer too. |
 | Audience / Catechesis | Pope | universal | Authentic Ordinary | Authentic Ordinary | |
 | Message | Pope | universal | Authentic Ordinary | Authentic Ordinary | Covers both the annual World Day / Lent series and occasional messages to a congress, dicastery or body. Non-defining pastoral vehicle; sits beside Discourse, Homily and Audience. |
 | Urbi et Orbi | Pope | universal | Authentic Ordinary | Authentic Ordinary | A solemn papal **blessing** to the City and the World (vatican.va’s *Urbi et Orbi* shelf under *Messaggi*), with a plenary indulgence attached under the usual conditions — extended by the Apostolic Penitentiary to those who receive it by radio, television or internet. The blessing is the act; only the accompanying address carries teaching, assessed per statement. See *Acts that do not teach* below. |
@@ -569,7 +570,7 @@ Concrete documents live in [`data/documents/`](data/documents/), rendered as
 `npm run harvest` and checked by `npm run validate`; see
 [SCHEMA.md](SCHEMA.md#identifier-minting).
 
-A homily or an address whose line in the AAS index prints where it was given carries a `place`: a place of the gazetteer,
+A homily, an address or an Angelus address whose line in the AAS index prints where it was given carries a `place`, when the place reader recognises the line's form and the gazetteer resolves it (a line in a form the reader does not yet read, such as AAS 109 (2017) 1102's *in Platea Maiore Bononiae*, has none): a place of the gazetteer,
 [`data/gazetteer.json`](data/gazetteer.json), each with its Wikidata item, English label and country, built by
 `npm run gazetteer -- --offline` from the committed Wikidata answers (`tools/fixtures/gazetteer/wikidata/`) and the curated
 rows of `tools/src/places/curation.ts`. Offline, a form missing from that cache is an error; `npm run gazetteer` without

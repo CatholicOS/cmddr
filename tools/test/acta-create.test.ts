@@ -7,7 +7,7 @@ import {
 } from '../src/acta/create.js';
 import { matchActa, incipitSlug, POPE_ISSUERS, correctedEntry } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
-import { itineraClass } from '../src/acta/address.js';
+import { createAsRow, itineraClass } from '../src/acta/address.js';
 import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ASS_BRIEF_FORM, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, ASS_READINGS, overrideKey } from '../src/acta/curation.js';
 import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
@@ -1319,7 +1319,8 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
       pius({}),
       pius({ category: 'HOMILIA', page: 80, date: '1948-02-01' }),
       pius({ category: 'SERMO', page: 81, date: '1948-02-02' }),
-      pius({ category: 'HORTATIONES', page: 315, date: '1948-03-10', incipit: null, description: 'Ad parochos Urbis et concionatores sacri temporis quadragesimalis', raw: 'x 315' }),
+      // The row's own line (createAsRow reads the quote, not the key alone).
+      pius({ category: 'HORTATIONES', page: 315, date: '1948-03-10', incipit: null, description: 'Ad parochos Urbis et concionatores sacri temporis quadragesimalis', raw: ACTA_CREATE_AS['1948:315']!.indexLine }),
       pius({ category: 'EPISTULAE', page: 82, date: '1948-02-03', incipit: 'Cum proxime', description: 'Ad Episcopum' }),
       pius({ category: 'SOLLEMNES CANONIZATIONES', page: 212, date: '1949-05-15', volume: 41, year: 1949, incipit: null, description: 'B. Ioannae de Lestonnac', raw: 'x 212' }),
     ];
@@ -1843,7 +1844,7 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
 
   it('does not hold an ACTA_CREATE_AS journeys line as listed-twice: the row, not the address category, decides it (create.ts)', () => {
     // AAS 98 (2006) 712, the Munich Vespers (ACTA_CREATE_AS '2006:712'), beside a synthetic *Homiliae* entry at its date and page.
-    const vespers = journey('Vesperarum celebratione in cathedrali templo Monacensi', { volume: 98, year: 2006, date: '2006-09-10', page: 712, pope: 'Benedictus XVI' });
+    const vespers = journey('Vesperarum celebratione in cathedrali templo Monacensi', { volume: 98, year: 2006, date: '2006-09-10', page: 712, pope: 'Benedictus XVI', raw: ACTA_CREATE_AS['2006:712']!.indexLine });
     const twin = entry({ volume: 98, year: 2006, date: '2006-09-10', page: 712, pope: 'Benedictus XVI', category: 'HOMILIAE', incipit: null, description: 'In Vesperis Monachii', raw: '» » 10 In Vesperis Monachii 712' });
     const r = create([vespers, twin]);
     // The row's entry reaches the page check, which holds both as page-shared; it is never held listed-twice.
@@ -1876,7 +1877,7 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     const keyOf = (e: ActaEntry) => `${e.year}:${e.page}`;
     // Each row's genre, pinned as a literal (the Task 4b review): a row whose genre changes, or two
     // rows whose genres are swapped, fails here and not only in the created record.
-    const PINNED: Readonly<Record<string, 'discourse-address' | 'homily'>> = {
+    const PINNED: Readonly<Record<string, 'discourse-address' | 'homily' | 'angelus'>> = {
       '1920:223': 'homily', '1945:33': 'discourse-address', '1946:182': 'discourse-address', '1948:315': 'discourse-address',
       '1949:182': 'discourse-address', '1967:844': 'homily', '1971:32': 'homily', '1971:52': 'homily',
       '1971:63': 'homily', '1971:81': 'homily', '1981:340': 'homily', '1983:300': 'homily', '1983:320': 'homily',
@@ -1888,11 +1889,17 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       '1990:1401': 'homily', '1992:356': 'homily', '1992:360': 'homily', '1992:376': 'homily',
       '1992:609': 'homily', '1992:629': 'homily', '1992:873': 'homily', '1993:171': 'homily', '1993:795': 'homily',
       '1994:265': 'homily', '1994:281': 'homily', '2006:712': 'homily',
+      // The Angelus genre (owner, 2026-12-27).
+      '1962:859': 'angelus', '1963:48': 'angelus', '1979:1028': 'angelus', '2009:524': 'angelus', '2012:40': 'angelus',
+      '2016:228': 'angelus', '2017:1082': 'angelus', '2023:904': 'angelus',
+      // The owner's second rulings (PR #86): the act's own text shows the Angelus, whatever the shelf.
+      '2017:1102': 'angelus', '2019:558': 'angelus', '2022:1423': 'angelus',
     };
     expect(Object.fromEntries(Object.entries(ACTA_CREATE_AS).map(([k, r]) => [k, r.genre]))).toEqual(PINNED);
     const created: (string | null)[] = [];
     for (const [key] of Object.entries(ACTA_CREATE_AS)) {
-      const at = entries.filter((e) => keyOf(e) === key && (!(key in ACTA_CURATED_ENTRIES) || e.pageSource === 'curated'));
+      // The entry the row quotes (createAsRow): at AAS 109 (2017) 1082 the journeys' twin of the line stands beside it.
+      const at = entries.filter((e) => keyOf(e) === key && (!(key in ACTA_CURATED_ENTRIES) || e.pageSource === 'curated') && createAsRow(e) !== undefined);
       expect(at, key).toHaveLength(1);
       const r = create(at);
       expect(r.held.map((h) => h.reason), key).toEqual([]);
@@ -1900,9 +1907,19 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
         .toEqual([[PINNED[key], at[0]!.page, correctedEntry(at[0]!).date]]);
       created.push(...r.created.map((c) => c.record.genre));
     }
-    // Counted from the created records, not the literal: 45 homilies, 4 addresses.
+    // Counted from the created records, not the literal: 45 homilies, 4 addresses, 11 Angelus addresses.
     expect(created.filter((g) => g === 'homily')).toHaveLength(45);
     expect(created.filter((g) => g === 'discourse-address')).toHaveLength(4);
+    expect(created.filter((g) => g === 'angelus')).toHaveLength(11);
+  });
+
+  it('creates the line an ACTA_CREATE_AS row quotes, not its journeys twin at the same page (AAS 109 (2017) 1082, the Cartagena Angelus)', () => {
+    const entries = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries).filter((e) => e.series === 'AAS' && `${e.year}:${e.page}` === '2017:1082');
+    expect(entries.map((e) => e.category).sort()).toEqual(['ALLOCUTIONES', 'ITINERA APOSTOLICA, VISITATIONES PASTORALES, VISITATIONES, ITINERA']);
+    expect(entries.map((e) => createAsRow(e) !== undefined)).toEqual(entries.map((e) => e.category === 'ALLOCUTIONES'));
+    const r = create(entries);
+    expect(r.created.map((c) => [c.record.genre, c.entry.category])).toEqual([['angelus', 'ALLOCUTIONES']]);
+    expect(r.held.map((h) => h.reason)).toEqual(['listed-twice']);
   });
 
   it('holds the journeys as before the spec under withoutAddresses, the comparison run', () => {

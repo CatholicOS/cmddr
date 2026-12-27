@@ -11877,6 +11877,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/angelus-2016-02-14",
+    "title": "Iter Apostolicum in Mexicum. Dum Summus Pontifex in urbe Ecatepec salutationem Angelicam recitat",
+    "idStatus": "provisional",
+    "genre": "angelus",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-02-14",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 228
+    }
+  },
+  {
     "id": "mag:franciscus-i/discourse-address-2016-02-14",
     "title": "Iter Apostolicum in Mexicum. Occasione visitationis ad valetudinarium paediatricum Federico Gómez Mexicopoli",
     "idStatus": "provisional",
@@ -11898,7 +11919,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/homily-2016-02-14-1",
+    "id": "mag:franciscus-i/homily-2016-02-14",
     "title": "Iter Apostolicum in Mexicum. Occasione celebrationis Eucharisticae in urbe Ecatepec",
     "idStatus": "provisional",
     "genre": "homily",
@@ -11921,27 +11942,6 @@
       "id": "ecatepec-de-morelos",
       "printed": "Ecatepec",
       "source": "aas-index"
-    }
-  },
-  {
-    "id": "mag:franciscus-i/homily-2016-02-14-2",
-    "title": "Iter Apostolicum in Mexicum. Dum Summus Pontifex in urbe Ecatepec salutationem Angelicam recitat",
-    "idStatus": "provisional",
-    "genre": "homily",
-    "issuerId": "rp:franciscus-i",
-    "issuerType": "pope",
-    "date": "2016-02-14",
-    "source": {
-      "url": null,
-      "shelf": "aas/2016",
-      "retrieved": "2026-09-12"
-    },
-    "sourceGenreLabel": "Homiliae",
-    "acta": {
-      "series": "AAS",
-      "volume": 108,
-      "year": 2016,
-      "page": 228
     }
   },
   {
@@ -19074,10 +19074,10 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2017-09-10",
+    "id": "mag:franciscus-i/angelus-2017-09-10",
     "title": "Carthagine Columbiae, Oratio « Angelus » apud ecclesiam Sancti Petri Claver atque visitatio apud Domum Sanctuarium Sancti Petri Claver",
     "idStatus": "provisional",
-    "genre": "discourse-address",
+    "genre": "angelus",
     "issuerId": "rp:franciscus-i",
     "issuerType": "pope",
     "date": "2017-09-10",
@@ -19340,6 +19340,27 @@
       "volume": 110,
       "year": 2018,
       "page": 691
+    }
+  },
+  {
+    "id": "mag:franciscus-i/angelus-2017-10-01",
+    "title": "Summus Pontifex convenit operarios, opere carentes, Delgatos v. Unindustria, opificum Collegia, v. Confcooperative et Legacoop, et recitat orationem « Angelus » in Platea Maiore Bononiae",
+    "idStatus": "provisional",
+    "genre": "angelus",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-10-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1102
     }
   },
   {
@@ -26255,6 +26276,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/angelus-2019-03-25",
+    "title": "In occasione itineris Summi Pontificis in Lauretum",
+    "idStatus": "provisional",
+    "genre": "angelus",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-03-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 558
+    }
+  },
+  {
     "id": "mag:franciscus-i/christus-vivit-2019",
     "title": "\"Christus vivit\": Esortazione Apostolica post-sinodale ai Giovani e a tutto il Popolo di Dio",
     "idStatus": "minted",
@@ -26288,27 +26330,6 @@
       "volume": 111,
       "year": 2019,
       "page": 391
-    }
-  },
-  {
-    "id": "mag:franciscus-i/discourse-address-2019-03-25",
-    "title": "In occasione itineris Summi Pontificis in Lauretum",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:franciscus-i",
-    "issuerType": "pope",
-    "date": "2019-03-25",
-    "source": {
-      "url": null,
-      "shelf": "aas/2019",
-      "retrieved": "2026-09-12"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 111,
-      "year": 2019,
-      "page": 558
     }
   },
   {
@@ -40975,10 +40996,10 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2022-11-06",
+    "id": "mag:franciscus-i/angelus-2022-11-06",
     "title": "Occursus Precis et Salutatio Angelica cum Episcopis, Sacerdotibus, Viris et Mulieribus Consecratis, Seminarii Tironibus et Operatoribus Pastoralibus (in ecclesia Sacratissimi Cordis, Manamae)",
     "idStatus": "provisional",
-    "genre": "discourse-address",
+    "genre": "angelus",
     "issuerId": "rp:franciscus-i",
     "issuerType": "pope",
     "date": "2022-11-06",
@@ -44611,10 +44632,10 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2023-08-06-1",
+    "id": "mag:franciscus-i/angelus-2023-08-06",
     "title": "Salutatio Angelica (apud Hortos Tagi, Olisipone)",
     "idStatus": "provisional",
-    "genre": "discourse-address",
+    "genre": "angelus",
     "issuerId": "rp:franciscus-i",
     "issuerType": "pope",
     "date": "2023-08-06",
@@ -44638,7 +44659,7 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2023-08-06-2",
+    "id": "mag:franciscus-i/discourse-address-2023-08-06",
     "title": "Occursus cum Voluntariis Diei Mundialis Iuvenum (apud Ambulacrum maritimum, in loco v.d. Algés)",
     "idStatus": "provisional",
     "genre": "discourse-address",

@@ -837,7 +837,12 @@ describe('the Paul VI corpus', () => {
   });
 
   it('deduplicates the four twice-shelved apost_letters/motu_proprio documents', () => {
-    const twice = docs.filter((d) => (d.source?.alsoShelvedAs?.length ?? 0) > 0);
+    // The Credo of the People of God also files the homilies shelf, which the harvest does not read: an owner
+    // ruling records it (SHELF_INCIPIT_RULINGS, PR #86), not the merge.
+    const credo = docs.find((d) => d.id === 'mag:paulus-vi/sollemni-hac-liturgia-1968')!;
+    expect(credo.source!.alsoShelvedAs).toEqual(['homilies']);
+    expect(credo.source!.shelfIncipit).toBe('Credo del Popolo di Dio');
+    const twice = docs.filter((d) => (d.source?.alsoShelvedAs?.length ?? 0) > 0 && d !== credo);
     expect(twice).toHaveLength(4);
     expect(twice.map((d) => d.incipit).sort()).toEqual([
       'Africae terrarum', 'Apostolatus peragendi', 'Causas matrimoniales', 'Iustitiam et pacem',
@@ -2449,7 +2454,8 @@ describe('the recovered-incipit shelf', () => {
     const formal = everything.filter((d) => !isMessagesShelf(d.source?.shelf ?? null) && !isActaShelf(d.source?.shelf));
     expect(formal.filter((d) => d.idStatus === 'provisional')).toHaveLength(299);
     // Issue #81 settled (2026-12-27): +3, the Lateran pair of 23 September 1978 and the Warsaw Mass of 26 May 2006.
-    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // PR #86's rulings: +1, the Bologna Angelus of 1 October 2017 (AAS 109 (2017) 1102, ACTA_CREATE_AS).
+    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('keeps the two Leo XIV 2025 letters provisional, which AAS confirms have no incipit', () => {
@@ -3099,7 +3105,7 @@ describe('the AAS reference (acta reference spec)', () => {
     expect(by['mag:paulus-vi/summi-dei-verbum-1963']).toEqual({ series: 'AAS', volume: 55, year: 1963, page: 979 });
     // The Credo of the People of God, under its own heading *Sollemnis professio fidei*, by a curated override
     // against the other motu proprio of the day.
-    expect(by['mag:paulus-vi/credo-del-popolo-di-dio-1968']).toEqual({ series: 'AAS', volume: 60, year: 1968, page: 433 });
+    expect(by['mag:paulus-vi/sollemni-hac-liturgia-1968']).toEqual({ series: 'AAS', volume: 60, year: 1968, page: 433 });
     // Two erections from one mother see on one day, told apart by the new see in parentheses (match.ts).
     expect(by['mag:ioannes-xxiii/durangensis-chihuahuensis-1958']).toEqual({ series: 'AAS', volume: 51, year: 1959, page: 408 });
     expect(by['mag:ioannes-xxiii/papal-bull-1958-11-22']).toEqual({ series: 'AAS', volume: 51, year: 1959, page: 406 });
@@ -3229,15 +3235,18 @@ describe('the AAS reference (acta reference spec)', () => {
     const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
     const rows: [string, { indexLine: string }][] = [...Object.entries(ACTA_CREATE_AS), ...Object.entries(ACTA_ADDRESS_INCIPITS)];
     expect(Object.keys(ACTA_CREATE_AS).length).toBeGreaterThan(0);
+    // An ACTA_CREATE_AS row names the entry whose line carries its quote (createAsRow): at AAS 109 (2017) 1082 the
+    // index lists the Cartagena Angelus twice, under *Allocutiones* and under the journeys, and the row quotes the first.
+    const twinned = new Set(['2017:1082']);
     for (const [key, row] of rows) {
       // At a curated entry's key (1920:585), the row names the curated entry, not the held line beside it.
       const at = entries.filter((e) => actaCurationKey(e) === key && (!(key in ACTA_CURATED_ENTRIES) || e.pageSource === 'curated'));
-      expect(at, key).toHaveLength(1);
-      expect(flat(at[0]!.raw), key).toContain(flat(row.indexLine));
+      expect(at, key).toHaveLength(twinned.has(key) ? 2 : 1);
+      expect(at.filter((e) => flat(e.raw).includes(flat(row.indexLine))), key).toHaveLength(1);
     }
     // An ACTA_CREATE_AS entry is one its heading's class would not create; an ACTA_ADDRESS_INCIPITS entry is of the address rule.
     for (const [key, row] of Object.entries(ACTA_CREATE_AS)) {
-      const e = entries.find((x) => actaCurationKey(x) === key)!;
+      const e = entries.find((x) => actaCurationKey(x) === key && flat(x.raw).includes(flat(row.indexLine)))!;
       // A journeys line: the class rule reads its own words, and the row names the class they do not (1971:52, the Sydney cathedral homily).
       if (categoryForHeading(e.category)!.id === ITINERA) {
         const read = itineraClass(e);
@@ -3496,7 +3505,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       '1990': 113, '1991': 100, '1992': 90, '1993': 96, '1994': 71, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 52,
       '2003': 57, '2004': 74, '2005': 72, '2006': 112, '2007': 97, '2008': 126, '2009': 122,
       '2010': 115, '2011': 92, '2012': 90, '2013': 122, '2014': 138,
-      '2015': 124, '2016': 182, '2017': 179, '2018': 160, '2019': 254, '2020': 82, '2021': 131, '2022': 160, '2023': 162, '2024': 184,
+      // 2017: +1, the Bologna Angelus (AAS 109 (2017) 1102; PR #86's rulings).
+      '2015': 124, '2016': 182, '2017': 180, '2018': 160, '2019': 254, '2020': 82, '2021': 131, '2022': 160, '2023': 162, '2024': 184,
     });
     // Phase 2b' (spec §11) adds 79 from the seven index PDFs of 2003-2009, few while John
     // Paul II's shelves hold what the index prints and many once Benedict XVI's thin out
@@ -3516,7 +3526,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // +1 (AAS 85 (1993) 26). The deferred addresses spec (owner, 2026-12-26): +435 (the addresses report §0).
     // PR #83's review: +3 (the journeys' addresses to a city's officials); its second review +1 (AAS 71 (1979) 1028).
     // Issue #81 settled (2026-12-27): +3 (AAS 70 (1978) 746 and 747, 23 September 1978; AAS 98 (2006) 465, 26 May 2006).
-    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1 + 3); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // PR #86's rulings: +1, the Bologna Angelus (AAS 109 (2017) 1102, ACTA_CREATE_AS).
+    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1 + 3 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
     const byClass = new Map<string, number>();
     for (const d of born) byClass.set(cls(d), (byClass.get(cls(d)) ?? 0) + 1);
     expect(Object.fromEntries([...byClass].sort())).toEqual({
@@ -3556,7 +3567,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #83's review: the 1920 canonisation homily is a homily (ACTA_CREATE_AS), AAS 55 (1963) 641 is held, and the
     // Kraków Mass of 2006 (*eucaristica*) is created: 2 addresses fewer, 2 homilies more; then 3 addresses more (a city's officials).
     // Issue #81 settled: the Lateran homily and the Warsaw Mass, 2 homilies more; the greeting at the Capitol, 1 address more.
-      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
+    // The Angelus genre (owner, 2026-12-27): 7 addresses and 1 homily (Ecatepec, AAS 108 (2016) 228) are re-filed as angelus (ACTA_CREATE_AS);
+    // PR #86's rulings re-file 2 more addresses (Loreto 2019, Manama 2022) and create the Bologna Angelus of 2017.
+      angelus: 11, 'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3593,8 +3606,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // (the Kraków Mass of 2006), Paul VI -1 (AAS 55 (1963) 641 held); then Paul VI +2, John Paul II +1 (a city's officials).
     // Its second review: John Paul II +1 (AAS 71 (1979) 1028, the allocutio before the Angelus); Paul VI -1 (AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)).
     // Issue #81 settled (2026-12-27): John Paul I +2 (the Lateran pair), Benedict XVI +1 (the Warsaw Mass).
+    // PR #86's rulings: Francis +1 (the Bologna Angelus, AAS 109 (2017) 1102).
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 271 + 5, 'rp:benedictus-xvi': 841 + 13 + 1 + 1, 'rp:franciscus-i': 1735 + 77 + 10, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
+      'rp:benedictus-xv': 271 + 5, 'rp:benedictus-xvi': 841 + 13 + 1 + 1, 'rp:franciscus-i': 1735 + 77 + 10 + 1, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
     });
     expect(born.every((d) => d.issuerId in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.issuerId]!)).toBe(true);
     // The *Epistulae* were created only where the letters shelf is harvested (Pius X, Pius XI,
@@ -3672,7 +3686,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // (AAS 85 (1993) 26, its head freed of the embedded heading). The deferred addresses spec (owner, 2026-12-26): +430,
     // the provisional records among its 435 (five minted by ACTA_ADDRESS_INCIPITS). PR #83's review: +3 (a city's officials);
     // its second review +1 (AAS 71 (1979) 1028, the allocutio before the Angelus). Issue #81 settled: +3 (AAS 70 (1978) 746, 747; 98 (2006) 465).
-    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // PR #86's rulings: +1, the Bologna Angelus (AAS 109 (2017) 1102).
+    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('creates the examples the sample report names (acta volumes spec §5)', () => {
@@ -4996,7 +5011,7 @@ describe('the place field (places phase 1 plan, Task 4)', () => {
     expect(placed.length).toBeGreaterThan(800);
   });
 
-  it('gives no record outside homily and discourse-address a place', () => {
-    expect(placed.filter((d) => d.genre !== 'homily' && d.genre !== 'discourse-address').map((d) => d.id)).toEqual([]);
+  it('gives no record outside homily, discourse-address and angelus a place', () => {
+    expect(placed.filter((d) => d.genre !== 'homily' && d.genre !== 'discourse-address' && d.genre !== 'angelus').map((d) => d.id)).toEqual([]);
   });
 });

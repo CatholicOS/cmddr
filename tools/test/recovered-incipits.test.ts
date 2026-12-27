@@ -85,3 +85,30 @@ describe('RECOVERED_INCIPITS', () => {
     ]);
   });
 });
+
+describe('toDocument with an owner ruling on a shelf heading (SHELF_INCIPIT_RULINGS)', () => {
+  // vatican.va's motu_proprio shelf heads the Credo of the People of God with its name in italics, which
+  // the harvest reads as the incipit; the AAS prints the act opening 'Sollemni hac Liturgia' (owner, PR #86).
+  const credo: HarvestItem = {
+    title: 'Credo del Popolo di Dio - Solenne Professione di fede', incipit: 'Credo del Popolo di Dio',
+    date: '1968-06-30', sourceGenreLabel: 'motu_proprio', url: 'https://www.vatican.va/content/paul-vi/it/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html',
+    languages: ['IT'], shelf: 'motu_proprio', pageSlug: 'paul-vi',
+  };
+
+  it('mints from the ruled incipit, keeps the shelf\'s as source.shelfIncipit, and takes the ruled title and shelves', () => {
+    const d = toDocument(credo, '2026-09-12');
+    expect(d.id).toBe('mag:paulus-vi/sollemni-hac-liturgia-1968');
+    expect(d.incipit).toBe('Sollemni hac Liturgia');
+    expect(d.title).toBe('Sollemni hac Liturgia - Credo del Popolo di Dio - Solenne Professione di fede');
+    expect(d.source!.shelfIncipit).toBe('Credo del Popolo di Dio');
+    expect(d.source!.alsoShelvedAs).toEqual(['homilies']);
+    expect(d.genre).toBe('apostolic-letter');
+    expect(d.characteristics).toEqual(['motu-proprio']);
+  });
+
+  it('touches no item the table does not key', () => {
+    const d = toDocument({ ...credo, title: 'Romanae Dioecesis - Lettera Apostolica', incipit: 'Romanae Dioecesis' }, '2026-09-12');
+    expect(d.id).toBe('mag:paulus-vi/romanae-dioecesis-1968');
+    expect(d.source).not.toHaveProperty('shelfIncipit');
+  });
+});

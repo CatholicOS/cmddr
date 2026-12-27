@@ -27,7 +27,7 @@ import {
   type ActaCreated, type ActaCreation, type ActaFlag, type ActaHoldRow,
 } from './src/acta/create.js';
 import { categoryForHeading, PRINTED_HEADING_LINES } from './src/acta/categories.js';
-import { ITINERA, ITINERA_UNREAD, ITINERA_WORDS, itineraClass, type ItineraUnread } from './src/acta/address.js';
+import { createAsRow, ITINERA, ITINERA_UNREAD, ITINERA_WORDS, itineraClass, type ItineraUnread } from './src/acta/address.js';
 import { parseActaIndex } from './src/acta/index.js';
 import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey, overrideKey } from './src/acta/curation.js';
 import { citedAt, correctedEntries, correctedEntry } from './src/acta/match.js';
@@ -131,7 +131,6 @@ const runKey = (e: ActaEntry) => `${citeRef(e)}|${e.date}|${e.raw}|${catId(e)}`;
 /** An entry by its volume, its line as printed, which no correction touches, and its category; a curated entry (ACTA_CURATED_ENTRIES) may quote the line another entry is read from, and is told apart. */
 const lineKey = (e: ActaEntry) => `${e.series}|${e.volume}|${e.part ?? ''}|${e.raw}|${catId(e)}${e.pageSource === 'curated' ? '|curated' : ''}`;
 const pageKey = (e: ActaEntry) => `${e.series}:${e.volume}${e.part ? `-${e.part}` : ''}:${e.page}`;
-const createAsRow = (e: ActaEntry) => (e.series === 'ASS' ? undefined : ACTA_CREATE_AS[curationKey(e)]);
 /** The entries the spec brings in: the address categories, and the ACTA_CREATE_AS entries. */
 const isAddressEntry = (e: ActaEntry) => ADDRESS_CATEGORIES.has(catId(e)) || createAsRow(e) !== undefined;
 const ADDRESS_LIST = [...ADDRESS_CATEGORIES].sort();
@@ -1064,7 +1063,8 @@ p();
   // Grouped by the index heading each row's entry is printed under (catId): the rows are not all
   // Lenten addresses under *Hortationes*.
   const rows = Object.entries(ACTA_CREATE_AS).sort((a, b) => cmp(a[0], b[0])).map(([key, row]) => {
-    const e = now.acta.entries.map(corrected).find((x) => x.series !== 'ASS' && curationKey(x) === key);
+    // The entry whose line carries the row's quote (createAsRow): AAS 109 (2017) 1082 has a journeys twin beside it.
+    const e = now.acta.entries.map(corrected).find((x) => x.series !== 'ASS' && curationKey(x) === key && createAsRow(x) !== undefined);
     if (e === undefined) throw new Error(`ACTA_CREATE_AS ${key} names no parsed entry`);
     return { key, row, e };
   });
@@ -1072,7 +1072,7 @@ p();
   for (const r of rows) groups.set(catId(r.e), [...(groups.get(catId(r.e)) ?? []), r]);
   const byGenre = (rs: typeof rows) => [...new Set(rs.map((r) => r.row.genre))].sort(cmp)
     .map((g) => `${rs.filter((r) => r.row.genre === g).length} \`${g}\``).join(', ');
-  p(`The ACTA_CREATE_AS rows (curation.ts), ${rows.length}, each creating its entry under another class than its heading maps to, by the heading the index prints it under: ${[...groups].map(([h, rs]) => `*${h}* ${rs.length} (${byGenre(rs)})`).join('; ')}. Under *Hortationes*, Pius XII's Lenten addresses to the parish priests of Rome, created as \`discourse-address\` (owner 2026-12-26). Under *Itinera Apostolica*, the journeys' lines whose words name the setting or the rite, not the act, created as the homily the store prints, the row outranking the journeys' class rule: the Sydney cathedral and the Colombo airport Mass, 1970 (the deferred addresses, Task 4 review), and the lines the rule holds as rite-only whose page is the Pope's homily, vatican.va filing it among the homilies (owner, 2026-12-26: 'If they are homilies yes'; Task 4b). What the plain run does with each:`);
+  p(`The ACTA_CREATE_AS rows (curation.ts), ${rows.length}, each creating its entry under another class than its heading maps to, by the heading the index prints it under: ${[...groups].map(([h, rs]) => `*${h}* ${rs.length} (${byGenre(rs)})`).join('; ')}. Under *Hortationes*, Pius XII's Lenten addresses to the parish priests of Rome, created as \`discourse-address\` (owner 2026-12-26). Under *Itinera Apostolica*, the journeys' lines whose words name the setting or the rite, not the act, created as the homily the store prints, the row outranking the journeys' class rule: the Sydney cathedral and the Colombo airport Mass, 1970 (the deferred addresses, Task 4 review), and the lines the rule holds as rite-only whose page is the Pope's homily, vatican.va filing it among the homilies (owner, 2026-12-26: 'If they are homilies yes'; Task 4b). Under *Allocutiones*, the journeys and *Homiliae*, the Angelus and Regina Caeli addresses, created as \`angelus\`, a kind of prayer (owner, 2026-12-27: 'Yes let\'s create an Angelus genre'). What the plain run does with each:`);
   for (const [h, rs] of [...groups].sort((a, b) => cmp(a[0], b[0]))) {
     p();
     p(`### *${h}* (${rs.length})`);

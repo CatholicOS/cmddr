@@ -3,7 +3,7 @@ import { mintId, mintProvisionalId, mintSeriesId } from '../ids.js';
 import { easterSunday } from '../dates.js';
 import {
   VATICAN_SLUG_TO_ISSUER, SOURCE_GENRE_TO_GENRE, CONCILIAR_SOURCE_GENRE_TO_GENRE,
-  CONCILIAR_REASSIGNMENTS, COUNCILS, RECOVERED_INCIPITS, GENRE_OVERRIDES, keywordsFor,
+  CONCILIAR_REASSIGNMENTS, COUNCILS, RECOVERED_INCIPITS, SHELF_INCIPIT_RULINGS, GENRE_OVERRIDES, keywordsFor,
   CIRCUMSCRIPTION_KEYWORDS, seriesForShelf, SERIES_OCCASION_YEARS, SERIES_ORDINALS,
   SERIES_EXCLUSIONS, SERIES_URBI_OCCASIONS,
 } from '../mappings/index.js';
@@ -170,7 +170,12 @@ export function toDocument(item: HarvestItem, retrieved: string): DocumentRecord
   const recovered = item.incipit === null
     ? RECOVERED_INCIPITS[`${item.pageSlug}|${slugify(item.title)}|${item.date}`]
     : undefined;
-  const incipit = item.incipit ?? recovered?.incipit ?? null;
+  // An owner ruling may replace a printed italic that names the act rather than opening it
+  // (SHELF_INCIPIT_RULINGS): the shelf's italic is kept as `source.shelfIncipit`.
+  const ruling = item.incipit !== null
+    ? SHELF_INCIPIT_RULINGS[`${item.pageSlug}|${slugify(item.title)}|${item.date}`]
+    : undefined;
+  const incipit = ruling?.incipit ?? item.incipit ?? recovered?.incipit ?? null;
 
   // A *Messaggi* series item is keyed by occasion, not by first words (messages spec §3):
   // the id, its status, the genre and the series come from the series step, and the
@@ -184,7 +189,7 @@ export function toDocument(item: HarvestItem, retrieved: string): DocumentRecord
       // The genre slug plus the full date is the provisional form (spec §3.5); the ordinal,
       // where two share a date, is assigned by the orchestrator, which alone sees the group.
       : mintProvisionalId(issuerId, genre ?? slugify(item.sourceGenreLabel), item.date)),
-    title: item.title,
+    title: ruling?.title ?? item.title,
     idStatus: series?.idStatus ?? (incipit !== null ? 'minted' : 'provisional'),
     genre: series ? series.genre : genre,
     issuerId,
@@ -192,7 +197,9 @@ export function toDocument(item: HarvestItem, retrieved: string): DocumentRecord
     date: item.date,
     source: {
       url: item.url, shelf: item.shelf, languages: item.languages, retrieved,
-      ...(item.alsoShelvedAs?.length ? { alsoShelvedAs: item.alsoShelvedAs } : {}),
+      ...(item.alsoShelvedAs?.length || ruling?.alsoShelvedAs?.length
+        ? { alsoShelvedAs: [...new Set([...(item.alsoShelvedAs ?? []), ...(ruling?.alsoShelvedAs ?? [])])].sort() } : {}),
+      ...(ruling !== undefined ? { shelfIncipit: item.incipit! } : {}),
     },
   };
 

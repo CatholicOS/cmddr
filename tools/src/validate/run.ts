@@ -1,13 +1,11 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { acceptedPlaceIds, checkDocuments, checkAssessments, type AssessmentLike } from './invariants.js';
+import { acceptedPlaceIds, checkDocuments, checkAssessments, checkGenres, type AssessmentLike, type GenreLike } from './invariants.js';
 import type { DocumentRecord } from '../types.js';
 
 const documentSchema = JSON.parse(readFileSync('schema/document.schema.json', 'utf8'));
-const genres = JSON.parse(readFileSync('data/genres.json', 'utf8')) as Array<
-  { id: string; issuerTypes?: string[]; allowedCharacteristics?: string[] }
->;
+const genres = JSON.parse(readFileSync('data/genres.json', 'utf8')) as GenreLike[];
 const keywords = JSON.parse(readFileSync('data/keywords.json', 'utf8')) as Array<{ id: string }>;
 const series = JSON.parse(readFileSync('data/series.json', 'utf8')) as
   Array<{ id: string; firstYear?: number; renumberings?: { fromYear: number; offset: number }[] }>;
@@ -50,7 +48,7 @@ for (const f of readdirSync('examples').filter((f) => f.endsWith('.json'))) {
   if (Array.isArray(bundle.assessments)) assessments.push(...bundle.assessments);
 }
 
-for (const v of [...checkDocuments(docs, genres, keywords, series, placeIds), ...checkAssessments(assessments, documentIds)]) {
+for (const v of [...checkGenres(genres), ...checkDocuments(docs, genres, keywords, series, placeIds), ...checkAssessments(assessments, documentIds)]) {
   failures++;
   console.error(`rule ${v.rule}  ${v.id}: ${v.message}`);
 }

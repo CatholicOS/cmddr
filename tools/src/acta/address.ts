@@ -4,7 +4,7 @@
  * creator and the pins (pinFor) read the same rule without importing each other.
  */
 import { categoryForHeading } from './categories.js';
-import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, curationKey, type AddressIncipitRow } from './curation.js';
+import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, curationKey, type AddressIncipitRow, type CreateAsRow } from './curation.js';
 import type { ActaEntry } from './index.js';
 
 /**
@@ -92,14 +92,29 @@ export function itineraClass(entry: Pick<ActaEntry, 'category' | 'incipit' | 'de
   return { unread: 'no-act' };
 }
 
+const flatLine = (t: string): string => t.replace(/\s+/g, ' ').trim();
+
 /**
- * Whether the address rule governs the entry: an AAS entry of ADDRESS_CATEGORIES, or one ACTA_CREATE_AS names.
+ * The ACTA_CREATE_AS row an AAS entry is created by: the row at its curation key whose quoted index
+ * line the entry's own line carries. The quote, not the key alone, names the entry, so that where the
+ * index lists one act twice at one page (AAS 109 (2017) 1082, the Cartagena Angelus, under
+ * *Allocutiones* and under the journeys) the row names the one it quotes, and the other stays the
+ * journeys' twin, held as listed-twice.
+ */
+export const createAsRow = (entry: ActaEntry, table: Readonly<Record<string, CreateAsRow>> = ACTA_CREATE_AS): CreateAsRow | undefined => {
+  if (entry.series === 'ASS') return undefined;
+  const row = table[curationKey(entry)];
+  return row !== undefined && flatLine(entry.raw).includes(flatLine(row.indexLine)) ? row : undefined;
+};
+
+/**
+ * Whether the address rule governs the entry: an AAS entry of ADDRESS_CATEGORIES, or one ACTA_CREATE_AS names (createAsRow).
  * It also decides the owner's rule A (spec §5.7): such an entry is held as a possible identity only
  * against a record of its own genre, and two such entries of one date on different pages are distinct acts.
  */
 export const addressRuled = (entry: ActaEntry): boolean =>
   entry.series !== 'ASS'
-  && (ADDRESS_CATEGORIES.has(categoryForHeading(entry.category)?.id ?? '') || ACTA_CREATE_AS[curationKey(entry)] !== undefined);
+  && (ADDRESS_CATEGORIES.has(categoryForHeading(entry.category)?.id ?? '') || createAsRow(entry) !== undefined);
 
 /**
  * The incipit the creator reads for an entry (the owner's ruling 1 of 2026-12-26): for an AAS
