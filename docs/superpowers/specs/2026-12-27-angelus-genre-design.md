@@ -111,7 +111,10 @@ the eight genres, `data/documents` is unchanged against `main`.
 evidence comes from the store's fascicles:
 
 - Manama. Heading p. 1423: *Occursus Precis et Salutatio Angelica cum Episcopis … (in ecclesia Sacratissimi Cordis,
-  Manamae)*.
+  Manamae)*. Closing p. 1428, which the owner points to: *Ed ora invochiamo l'intercessione materna della Vergine Maria,
+  che sono felice di venerare come Nostra Signora d'Arabia. Ella ci aiuti a lasciarci sempre guidare dallo Spirito Santo
+  e ci mantenga gioiosi, uniti nell'affetto e nella preghiera. Ci conto: non dimenticatevi di pregare per me.* The
+  Angelus's own words are not printed.
 - Loreto. Closing p. 561: *Con queste intenzioni, ora ci uniamo insieme nella preghiera dell'Angelus*.
 - Bologna. Heading p. 1102: *… et recitat orationem « Angelus » in Platea Maiore Bononiae*. Closing p. 1103: *ci
   rivolgiamo ora con la preghiera dell'Angelus. Angelus domini...*.
