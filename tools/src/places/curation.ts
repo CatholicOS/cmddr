@@ -98,7 +98,7 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
       'Sixtina Aede': 'AAS 59 (1967) 338: In Sixtina Aede habita, die dominica «Laetare», Emo P.…',
       'Sixtina sacra Aede': 'AAS 58 (1966) 1172: Habita in Sixtina sacra Aede, Eucharistico Sacrificio a Beatissimo P…',
       'Aula Sixtina': 'AAS 59 (1967) 147: Habita in Aula Sixtina sedecim diaconis e Pont. Collegio « Bed…',
-      'Sacello Sixtino': 'AAS 55 (1963) 641: Coronationis missos, quos in Sacello Sixtino Summus Pontifex comiter excepit',
+      'Sacello Sixtino': 'AAS 57 (1965) 173: In Sacello Sixtino habita ad Legatorum Civitatum Coetum, nocte Nativitatis Domini nostri Iesu Christi, Beatissimo Patre Sacrum peragente',
       'Sacellum Sixtinum': 'AAS 101 (2009) 1051: Dum Summus Pontifex apud Sacellum Sixtinum Artifices alloquitur',
     },
     note: `${RULING_2}: within the Apostolic Palace, where the chapel lies (Wikidata: "chapel in the Apostolic Palace"), and so within Vatican City (the implementer's call).`,
