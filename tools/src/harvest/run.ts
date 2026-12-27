@@ -21,6 +21,7 @@ import type { ActaCandidate } from '../acta/match.js';
 import { loadActaPins, indexPins, applyPins, assertPinnedIdsKept, assertOverrideSubjectsKept, checkPins, pinKey, pinSuccessor } from '../acta/pins.js';
 import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import { applyPlaces } from '../places/apply.js';
+import { applyWithAngelus } from '../acta/with-angelus.js';
 import { loadGazetteer } from '../places/gazetteer.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
 
@@ -479,6 +480,10 @@ assertOverrideSubjectsKept(overrideSubjects, pinJoins);
 // the only field it sets. What it withholds -- a form unresolved or shared by two places, a line
 // naming two places, a record whose two entries disagree -- is counted here and listed in the
 // places report (docs/superpowers/reports/2026-12-26-places.md §8).
+// The addresses and homilies given with the Angelus or the Regina Caeli (WITH_ANGELUS, owner 2026-12-27): the
+// `with-angelus` characteristic, after every id is final, so no creation guard or join reads it.
+console.log(`With the Angelus: ${applyWithAngelus(allDocs).length} addresses and homilies marked (WITH_ANGELUS)`);
+
 {
   const p = applyPlaces(allDocs, acta.entries, loadGazetteer());
   console.log(

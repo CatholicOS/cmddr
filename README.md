@@ -119,8 +119,9 @@ Some distinctions the sources draw are not genres but qualities a document of a 
 sub-genres, these are non-exclusive, document-level **characteristics** that a genre row *allows*: a document may carry none,
 one, or several of the characteristics its genre allows, and none that it does not (invariant 22 in [SCHEMA.md](SCHEMA.md)).
 Modeling them as document-level metadata (not separate genres) keeps the base genre stable, so it can be baked into a document’s
-canonical id without forcing a mutually-exclusive choice. Two genres currently allow characteristics: **Papal Bull** allows
-`apostolic-constitution` and `dogmatic-definition`; **Apostolic Letter** allows `in-forma-brevis` and `motu-proprio`.
+canonical id without forcing a mutually-exclusive choice. Four genres currently allow characteristics: **Papal Bull** allows
+`apostolic-constitution` and `dogmatic-definition`; **Apostolic Letter** allows `in-forma-brevis` and `motu-proprio`;
+**Discourse / Address** and **Homily** allow `with-angelus`.
 
 | Characteristic | Allowed by | Meaning | Bearing on authority |
 |---|---|---|---|
@@ -128,6 +129,7 @@ canonical id without forcing a mutually-exclusive choice. Two genres currently a
 | `dogmatic-definition` | Papal Bull | Contains an *ex cathedra* dogmatic definition (e.g. *Ineffabilis Deus*, 1854; *Munificentissimus Deus*, 1950). | Its defining statement is **Extraordinary / infallible** — recorded as a Table 2 assessment. |
 | `in-forma-brevis` | Apostolic Letter | Issued as a brief — *Litterae Apostolicae in forma Brevis*, sealed with the Fisherman’s ring (*sub anulo Piscatoris*) rather than a lead bulla, and until 1967 expedited by the *Secretaria Brevium* — a form of the instrument, not a genre (e.g. *Superiore iam aetate*, 1950; *Quod Ioannes*, 1917). | None; the register of any statement is assessed per statement in Table 2. |
 | `motu-proprio` | Apostolic Letter | Issued on the pope’s own initiative — a mode of issuance, not a genre; *Litterae Apostolicae motu proprio datae* (e.g. *Summorum Pontificum*, *Traditionis Custodes*, *Ad Tuendam Fidem*). | None; the register of any statement is assessed per statement in Table 2. |
+| `with-angelus` | Discourse / Address, Homily | Given with the *Angelus Domini* or, in Eastertide, the *Regina Caeli*: the act's text closes with the prayer, introduces it, or prints the words said with it (e.g. Francis to the papal representatives, 17 September 2016: *Vi invito a pregare insieme l'Angelus. È mezzogiorno.*). Curated per act (`WITH_ANGELUS`); an act whose act *is* the prayer is of genre `angelus`. | None; the register of any statement is assessed per statement in Table 2. |
 
 *Munificentissimus Deus* bears **both** bull characteristics: it is an apostolic constitution that also defines a dogma. A bull
 of canonization bears **neither**. *Socialium Scientiarum* (1994) is an apostolic letter that bears `motu-proprio`; *Ordinatio

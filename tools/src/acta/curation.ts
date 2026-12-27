@@ -6369,3 +6369,104 @@ export const ACTA_REPRINTS: Readonly<Record<string, Reprint>> = {
       + "printing, ASS 41 (1908) 619.",
   },
 };
+
+/** One act WITH_ANGELUS marks: the record and the store's text that shows the prayer. */
+export interface WithAngelusRow {
+  /** The record the row marks, cited at the row's key. */
+  documentId: string;
+  /** The store's text of the act that shows the Angelus or the Regina Caeli, quoted with its page and line. */
+  evidence: string;
+}
+
+/** The owner's request and approval (2026-12-27), quoted in every row. */
+const WITH_ANGELUS_RULING = "The owner (2026-12-27): \"anything that ends with the prayer of the angelus, even if classified as an address, "
+  + "should also carry an 'Angelus' marker\"; the `with-angelus` characteristic, covering the Regina Caeli too, approved the same day "
+  + "(venues-and-angelus-marker spec §3).";
+
+/**
+ * The addresses and homilies given with the Angelus or, in Eastertide, the Regina Caeli: the act's text closes with
+ * the prayer, introduces it, or prints the words said with it (venues-and-angelus-marker spec §3). Keyed by the
+ * record's AAS reference (`AAS:{volume}:{page}`, the act's first page); each row was read by hand in the store's
+ * text of the act (pdftotext -layout of the volume or fascicle, read 2026-12-27). The harvest adds `with-angelus`
+ * to each record (applyWithAngelus, with-angelus.ts) after every id is final; a row whose record is gone, cites
+ * another page or is not an address or a homily is a hard error. The genre `angelus` is for acts whose act *is*
+ * the Marian prayer (ACTA_CREATE_AS); this marker is for an address or a homily that ends with it.
+ */
+export const WITH_ANGELUS: Readonly<Record<string, WithAngelusRow>> = {
+  'AAS:55:33': {
+    documentId: 'mag:ioannes-xxiii/discourse-address-1962-12-07',
+    evidence: "AAS-55-1963-ocr.pdf (pdftotext -layout, read 2026-12-27) p. 33 l. 1309: 'Etenim modo recitata marialis precatio Angelus Domini, quae Nobis / suavissima est, vestras Congregationes Generales conclusit' -- the address to the Council Fathers closing the first series of General Congregations (7 December 1962), given after the Angelus it names." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:82:157': {
+    documentId: 'mag:ioannes-paulus-ii/homily-1989-10-08',
+    evidence: "AAS-82-1990-ocr.pdf (pdftotext -layout, read 2026-12-27) p. 162 l. 6564: 'Post Missam Summus Pontifex, dicta precatione ((Angelus Domini)), / haec verba addidit:' -- the Seoul Mass closing the 44th International Eucharistic Congress (8 October 1989, the homily from p. 157), the words after the Angelus printed with it." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:82:1390': {
+    documentId: 'mag:ioannes-paulus-ii/discourse-address-1990-04-22',
+    evidence: "AAS-82-1990-ocr.pdf (pdftotext -layout, read 2026-12-27) p. 1395 l. 66030: 'Precatione Regina Caeli, una cum Christifidelibus recitata, beatis' -- (the line goes on 'simus Pater adstantes linguis Slovachiensi, Polonica, Ungarica, Ale-'); Velehrad (22 April 1990, the act from p. 1390), the Regina Caeli prayed with the faithful at its close." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:83:476': {
+    documentId: 'mag:ioannes-paulus-ii/discourse-address-1990-10-14',
+    evidence: "AAS-83-1991-ocr.pdf (pdftotext -layout, read 2026-12-27) p. 478 l. 23104: 'vi animano; a Lei adesso ci rivolgiamo con la preghiera dell'Angelus.' -- the address to the people of Genoa (the act from p. 476, headed 'Ianuae, in Italia, ad cives congregatos habita'), whose last words introduce the Angelus." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:93:448': {
+    documentId: 'mag:ioannes-paulus-ii/discourse-address-2001-03-16',
+    evidence: "AAS-93-2001-ocr.pdf (pdftotext -layout, read 2026-12-27) p. 449 l. 19440: 'Al termine del discorso, dopo la preghiera dell'« Angelus Domini», il Santo / Padre ha detto:' -- the address to the plenary of the Pontifical Council for Social Communications (16 March 2001, the act from p. 448), the words after the Angelus printed with it." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:100:544': {
+    documentId: 'mag:benedictus-xvi/homily-2008-07-20',
+    evidence: "agosto-2008.pdf (pdftotext -layout, read 2026-12-27) p. 550 l. 1452: 'Expleta eucharistica celebratione, post antiphonam “Angelus” Summus Pon- / tifex omnibus valedixit:' -- the closing Mass of World Youth Day, Sydney (20 July 2008, the homily from p. 544), the farewell after the Angelus printed with it." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:106:461': {
+    documentId: 'mag:franciscus-i/homily-2014-05-25',
+    evidence: "acta-giugno2014.pdf (pdftotext -layout, read 2026-12-27) p. 463 l. 1451: '(è seguita la recita del Regina Caeli, preceduta dalle parole del Papa)' -- the Mass in Manger Square, Bethlehem (25 May 2014, the homily from p. 461), the Regina Caeli after it." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:107:547': {
+    documentId: 'mag:franciscus-i/discourse-address-2015-06-05',
+    evidence: "acta-giugno2015.pdf (pdftotext -layout, read 2026-12-27) p. 549 l. 1997: 'Possiamo pregare insieme l’Angelus.' -- the address to the Pontifical Mission Societies (5 June 2015, the act from p. 547), its last words." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:108:724': {
+    documentId: 'mag:franciscus-i/discourse-address-2016-06-04',
+    evidence: "acta-luglio2016.pdf (pdftotext -layout, read 2026-12-27) p. 726 l. 550: 'E vi invito a pregare insieme l’Angelus.' -- the address to the Pontifical Mission Societies (4 June 2016, the act from p. 724), its last words." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:108:1105': {
+    documentId: 'mag:franciscus-i/discourse-address-2016-09-17',
+    evidence: "acta-ottobre2016.pdf (pdftotext -layout, read 2026-12-27) p. 1113 l. 2380: 'Vi invito a pregare insieme l’Angelus. È mezzogiorno.' -- the audience for the meeting of papal representatives (17 September 2016, the act from p. 1105), its last words." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:109:359': {
+    documentId: 'mag:franciscus-i/discourse-address-2017-03-17',
+    evidence: "acta-aprile2017.pdf (pdftotext -layout, read 2026-12-27) p. 363 l. 1084: 'Vi invito – è l’ora – a pregare l’Angelus insieme: “Angelus Domini…” / [Benedizione]' -- the address to the course on the internal forum of the Apostolic Penitentiary (17 March 2017, the act from p. 359), its close." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:111:862': {
+    documentId: 'mag:franciscus-i/discourse-address-2019-05-10',
+    evidence: "acta-giugno2019.pdf (pdftotext -layout, read 2026-12-27) p. 873 l. 1813: 'Grazie tante, pregate per me e vi invito a pregare insieme / il Regina Caeli.' -- the address to the UISG plenary (10 May 2019, the act from p. 862), its last words." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:111:899': {
+    documentId: 'mag:franciscus-i/discourse-address-2019-06-06',
+    evidence: "acta-giugno2019.pdf (pdftotext -layout, read 2026-12-27) p. 901 l. 2951: 'È mezzogiorno, preghiamo il Regina Caeli insieme.' -- the address to the congress of the national vocations services of Europe (6 June 2019, the act from p. 899), its last words." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:114:96': {
+    documentId: 'mag:franciscus-i/discourse-address-2021-12-05',
+    evidence: "acta-gennaio2022.pdf (pdftotext -layout, read 2026-12-27) p. 100 l. 3722: 'Adesso preghiamo la Madonna tutti insieme.' -- and l. 3724 '[Angelus]'; the visit to the refugees at Mytilene (5 December 2021, the act from p. 96), its close." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:114:645': {
+    documentId: 'mag:franciscus-i/homily-2022-04-03',
+    evidence: "acta-maggio2022.pdf (pdftotext -layout, read 2026-12-27) p. 648 l. 3514: 'Angelus al termine della Messa' -- the Mass at the Granaries, Floriana (3 April 2022, the homily from p. 645), the Angelus address printed after it." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:114:1363': {
+    documentId: 'mag:franciscus-i/discourse-address-2022-10-26',
+    evidence: "acta-novembre2022.pdf (pdftotext -layout, read 2026-12-27) p. 1380 l. 1967: 'Grazie tante, cari! Adesso preghiamo la Madonna perché ci aiuti tutti.' -- and ll. 1969-1971 '[Angelus domini …]', '[Benedizione]'; the meeting with seminarians and priests studying in Rome (the act from p. 1363, its footnote 'Die 26 Octobris 2022'), its close." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:115:550': {
+    documentId: 'mag:franciscus-i/homily-2023-04-30',
+    evidence: "acta-maggio2023.pdf (pdftotext -layout, read 2026-12-27) p. 553 l. 2846: 'Parole prima della recita del Regina Caeli' -- the Mass in Kossuth Lajos Square, Budapest (30 April 2023, the homily from p. 550), the Regina Caeli address printed after it." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:116:1261': {
+    documentId: 'mag:franciscus-i/homily-2024-09-08',
+    evidence: "acta-ottobre2024.pdf (pdftotext -layout, read 2026-12-27) p. 1262 l. 2666: 'prima di concludere questa celebrazione, ci rivolgiamo alla Vergine Maria / con la preghiera dell’Angelus.' -- the Mass at the Sir John Guise Stadium, Port Moresby (8 September 2024, the homily from p. 1261), the Angelus at its close." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:116:1330': {
+    documentId: 'mag:franciscus-i/homily-2024-09-29',
+    evidence: "acta-ottobre2024.pdf (pdftotext -layout, read 2026-12-27) p. 1334 l. 5251: 'Ci rivolgiamo ora alla Vergine Maria recitando insieme l’Angelus.' -- the Mass at the King Baudouin Stadium, Brussels (29 September 2024, the homily from p. 1330), the Angelus at its close." + ' ' + WITH_ANGELUS_RULING,
+  },
+};

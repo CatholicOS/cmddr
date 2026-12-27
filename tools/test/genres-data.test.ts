@@ -47,8 +47,11 @@ describe('data/genres.json', () => {
     expect(by['papal-bull']!.allowedCharacteristics)
       .toEqual(['apostolic-constitution', 'dogmatic-definition']);
     expect(by['apostolic-letter']!.allowedCharacteristics).toEqual(['in-forma-brevis', 'motu-proprio']);
+    // The Angelus marker (owner, 2026-12-27): an address or a homily given with the Angelus or the Regina Caeli.
+    expect(by['discourse-address']!.allowedCharacteristics).toEqual(['with-angelus']);
+    expect(by['homily']!.allowedCharacteristics).toEqual(['with-angelus']);
     for (const g of genres) {
-      if (g.id === 'papal-bull' || g.id === 'apostolic-letter') continue;
+      if (['papal-bull', 'apostolic-letter', 'discourse-address', 'homily'].includes(g.id as string)) continue;
       expect(g.allowedCharacteristics, g.id as string).toBeUndefined();
     }
   });

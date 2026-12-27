@@ -3403,7 +3403,11 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
   // The AAS-born: the ASS-born documents (2c-iii PR 2) have their own tests (acta-create.test.ts).
   const born = everything.filter((d) => isAasShelf(d.source?.shelf));
   const shelf = everything.filter((d) => !isActaShelf(d.source?.shelf));
-  const cls = (d: DocumentRecord) => `${d.genre}${d.characteristics?.length ? '+' + d.characteristics.join('+') : ''}`;
+  // The class the creator gives: `with-angelus` is written after creation by a curated table (WITH_ANGELUS), not a class.
+  const cls = (d: DocumentRecord) => {
+    const c = (d.characteristics ?? []).filter((x) => x !== 'with-angelus');
+    return `${d.genre}${c.length ? '+' + c.join('+') : ''}`;
+  };
 
   const sourceOf = (d: DocumentRecord) => `${d.acta!.year}${d.acta!.part ? `-${d.acta!.part}` : ''}`;
 

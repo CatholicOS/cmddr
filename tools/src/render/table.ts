@@ -19,8 +19,11 @@ export const byDateThenId = (a: DocumentRecord, b: DocumentRecord): number =>
 export const idCell = (d: DocumentRecord): string =>
   d.idStatus === 'provisional' ? `\`${d.id}\` †` : `\`${d.id}\``;
 
+/** A record marked `with-angelus` (an address or a homily given with the Angelus or the Regina Caeli). */
+const withAngelus = (d: DocumentRecord): boolean => d.characteristics?.includes('with-angelus') === true;
+
 export const genreCell = (d: DocumentRecord): string =>
-  d.genre ?? `— (${cell(d.sourceGenreLabel ?? 'unmapped')})`;
+  d.genre === null ? `— (${cell(d.sourceGenreLabel ?? 'unmapped')})` : `${d.genre}${withAngelus(d) ? ' (with the Angelus)' : ''}`;
 
 /** The conventional short citation, `AAS 115 (2023) 1041`; empty when no reference is recorded. */
 export const actaCell = (d: DocumentRecord): string =>
@@ -58,7 +61,7 @@ export const placeCitation = (d: DocumentRecord, g: Places, label: (id: string, 
   if (p === undefined) return null;
   const e = g.get(p.id);
   const prep = p.near ? 'near' : e?.level !== undefined ? 'in' : 'at';
-  return `${CITED_AS[d.genre ?? ''] ?? 'Act'} ${prep} ${label(p.id, e?.label ?? p.id)}, ${longDate(d.date)}`;
+  return `${CITED_AS[d.genre ?? ''] ?? 'Act'}${withAngelus(d) ? ' with the Angelus' : ''} ${prep} ${label(p.id, e?.label ?? p.id)}, ${longDate(d.date)}`;
 };
 
 /**
