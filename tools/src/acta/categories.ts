@@ -522,7 +522,7 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // AAS 60 (1968) 836: `I - SOLLEMNIS PROFESSIO FIDEI`, the Credo of the People of God
   // pronounced on 30 June 1968 (`A Paulo VI Pont. Max. pronuntiata ante Basilicam Petrianam
   // die XXX mensis Iunii anno MCMLXVIII … 433`), which vatican.va files on the motu_proprio
-  // shelf (`mag:paulus-vi/credo-del-popolo-di-dio-1968`, apostolic-letter + motu-proprio).
+  // shelf (`mag:paulus-vi/sollemni-hac-liturgia-1968`, apostolic-letter + motu-proprio).
   // One heading for one act: the row maps to that class as `partly`, so the matcher writes
   // the reference the shelf evidences and the creator never mints from the heading
   // (create.ts, NOT_CREATED) -- the class is the shelf's filing, not the index's word.

@@ -156,3 +156,50 @@ export const RECOVERED_INCIPITS: Record<string, RecoveredIncipit> = {
       + 'March, so no AAS citation exists yet.',
   },
 };
+
+/**
+ * Owner rulings on a shelf record whose heading prints, in italics, a name the harvest reads as the
+ * incipit while the act's own opening words (the AAS, the incipit authority) are another. Unlike a
+ * RECOVERED_INCIPITS row, a row here replaces a printed italic, so it is written only on an owner
+ * ruling and quotes the act's opening as the AAS prints it. The shelf's italic stays on the record as
+ * `source.shelfIncipit` (the incipit as vatican.va gives it, the field applyPins writes for the same
+ * disagreement), the title carries both (`title`, in the shelf's own `{incipit} - {description}`
+ * shape), and `alsoShelvedAs` names the other vatican.va shelves that file the act where the
+ * harvest does not read them.
+ *
+ * Keyed `${pageSlug}|${slugify(title)}|${isoDate}`, as RECOVERED_INCIPITS is.
+ */
+export interface ShelfIncipitRuling {
+  /** The act's opening words, as the AAS prints them. */
+  incipit: string;
+  /** The record's title. */
+  title: string;
+  /** vatican.va shelves the harvest does not read that also file the act. */
+  alsoShelvedAs?: readonly string[];
+  /** The ruling, quoted, and the sources read. */
+  evidence: string;
+}
+
+export const SHELF_INCIPIT_RULINGS: Record<string, ShelfIncipitRuling> = {
+  'paul-vi|credo-del-popolo-di-dio-solenne-professione-di-fede|1968-06-30': {
+    incipit: 'Sollemni hac Liturgia',
+    title: 'Sollemni hac Liturgia - Credo del Popolo di Dio - Solenne Professione di fede',
+    alsoShelvedAs: ['homilies'],
+    evidence: "The owner's ruling (PR #86, 2026-12-27): the Credo of the People of God stays an apostolic letter in the form of "
+      + "motu proprio and carries the title *Solemni hac liturgia*; vatican.va also shelves it under the homilies, Paul VI having made "
+      + "the profession of faith in the solemn liturgy that closed the Year of Faith and commemorated the martyrdom of Saints Peter and "
+      + "Paul. The AAS, the incipit authority, prints the act at AAS 60 (1968) 433 (PDF page 433 of AAS-60-1968-ocr.pdf, pdftotext "
+      + "-layout, read 2026-12-27): 'ACTA PAULI PP. VI / SOLLEMNIS PROFESSIO FIDEI / A Paulo VI Pont. Max. pronuntiata ante Basilicam "
+      + "Petrianam die / XXX mensis Iunii anno MCMLXVIII, … / Venerabiles Fratres ac dilecti Filii, / 1. Sollemni hac Liturgia "
+      + "concludimus sive commemoratio- / nem saeculi xix post martyrium …': *Sollemni*, with the double l (the owner's *Solemni* "
+      + "is the classical spelling). The Latin page of the motu_proprio shelf opens 'Sollemni hac liturgia concludimus' "
+      + "(https://www.vatican.va/content/paul-vi/la/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html, read 2026-12-27). "
+      + "The title follows Paul VI's motu_proprio shelf, whose headings read '{incipit} - {description}' (*Pontificalia Insignia - "
+      + "Lettera Apostolica in forma di Motu Proprio sull'uso delle Insegne Pontificali*), the description here being the shelf's own "
+      + "'Credo del Popolo di Dio - Solenne Professione di fede'. The homilies shelf files it as '30 giugno 1968: Solenne "
+      + "concelebrazione a conclusione dell'«Anno della Fede», nel XIX centenario del Martirio degli Apostoli Pietro e Paolo "
+      + "-Professione di fede' (https://www.vatican.va/content/paul-vi/it/homilies/1968/documents/hf_p-vi_hom_19680630.html, "
+      + "listed on https://www.vatican.va/content/paul-vi/it/homilies/1968.index.html, read 2026-12-27); the harvest reads no "
+      + "homilies shelf of Paul VI (pontiffs.ts: the year-partitioned shelves are out of scope), so the filing is recorded here.",
+  },
+};

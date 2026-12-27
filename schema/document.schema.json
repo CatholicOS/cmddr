@@ -49,7 +49,7 @@
         "alsoShelvedAs": { "type": "array", "items": { "type": "string" },
           "description": "Other vatican.va shelves the same document is filed under; the shelves are not disjoint." },
         "shelfIncipit": { "type": "string",
-          "description": "The incipit vatican.va gives the act, kept where the record took a pinned Acta-born id and incipit whose slug differs from it (tools/src/acta/pins.ts, applyPins); absent otherwise." },
+          "description": "The incipit vatican.va gives the act, kept where the record took a pinned Acta-born id and incipit whose slug differs from it (tools/src/acta/pins.ts, applyPins), or where an owner ruling replaced the shelf heading's italic with the act's opening words as the AAS prints them (SHELF_INCIPIT_RULINGS, tools/src/mappings/recovered-incipits.ts); absent otherwise." },
         "languages": { "type": "array", "items": { "type": "string" },
           "description": "The languages the vatican.va page offers; omitted for a document created from the AAS index, which evidences none." },
         "retrieved": { "type": "string", "format": "date",
