@@ -19343,6 +19343,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/angelus-2017-10-01",
+    "title": "Summus Pontifex convenit operarios, opere carentes, Delgatos v. Unindustria, opificum Collegia, v. Confcooperative et Legacoop, et recitat orationem « Angelus » in Platea Maiore Bononiae",
+    "idStatus": "provisional",
+    "genre": "angelus",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-10-01",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 1102
+    }
+  },
+  {
     "id": "mag:franciscus-i/discourse-address-2017-10-01-1",
     "title": "Occursus cum Clero, Consecratis Viris Mulieribusque, Laicis Consiliorum Pastoralium, Sodalibus Curiae et Delegatis Paroeciarum Caesenae",
     "idStatus": "provisional",
@@ -26255,6 +26276,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/angelus-2019-03-25",
+    "title": "In occasione itineris Summi Pontificis in Lauretum",
+    "idStatus": "provisional",
+    "genre": "angelus",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-03-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 558
+    }
+  },
+  {
     "id": "mag:franciscus-i/christus-vivit-2019",
     "title": "\"Christus vivit\": Esortazione Apostolica post-sinodale ai Giovani e a tutto il Popolo di Dio",
     "idStatus": "minted",
@@ -26288,27 +26330,6 @@
       "volume": 111,
       "year": 2019,
       "page": 391
-    }
-  },
-  {
-    "id": "mag:franciscus-i/discourse-address-2019-03-25",
-    "title": "In occasione itineris Summi Pontificis in Lauretum",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:franciscus-i",
-    "issuerType": "pope",
-    "date": "2019-03-25",
-    "source": {
-      "url": null,
-      "shelf": "aas/2019",
-      "retrieved": "2026-09-12"
-    },
-    "sourceGenreLabel": "Allocutiones",
-    "acta": {
-      "series": "AAS",
-      "volume": 111,
-      "year": 2019,
-      "page": 558
     }
   },
   {
@@ -40975,10 +40996,10 @@
     }
   },
   {
-    "id": "mag:franciscus-i/discourse-address-2022-11-06",
+    "id": "mag:franciscus-i/angelus-2022-11-06",
     "title": "Occursus Precis et Salutatio Angelica cum Episcopis, Sacerdotibus, Viris et Mulieribus Consecratis, Seminarii Tironibus et Operatoribus Pastoralibus (in ecclesia Sacratissimi Cordis, Manamae)",
     "idStatus": "provisional",
-    "genre": "discourse-address",
+    "genre": "angelus",
     "issuerId": "rp:franciscus-i",
     "issuerType": "pope",
     "date": "2022-11-06",

@@ -23877,39 +23877,6 @@
     }
   },
   {
-    "id": "mag:paulus-vi/credo-del-popolo-di-dio-1968",
-    "title": "Credo del Popolo di Dio - Solenne Professione di fede",
-    "idStatus": "minted",
-    "genre": "apostolic-letter",
-    "issuerId": "rp:paulus-vi",
-    "issuerType": "pope",
-    "date": "1968-06-30",
-    "source": {
-      "url": "https://www.vatican.va/content/paul-vi/it/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html",
-      "shelf": "motu_proprio",
-      "languages": [
-        "DE",
-        "EN",
-        "ES",
-        "IT",
-        "LA",
-        "PT"
-      ],
-      "retrieved": "2026-09-12"
-    },
-    "incipit": "Credo del Popolo di Dio",
-    "characteristics": [
-      "motu-proprio"
-    ],
-    "sourceGenreLabel": "motu_proprio",
-    "acta": {
-      "series": "AAS",
-      "volume": 60,
-      "year": 1968,
-      "page": 433
-    }
-  },
-  {
     "id": "mag:paulus-vi/romanae-dioecesis-1968",
     "title": "Romanae Dioecesis - Lettera Apostolica in forma di Motu Proprio che prevede l'attribuzione dei Benefici Ecclesiastici in Roma",
     "idStatus": "minted",
@@ -23936,6 +23903,43 @@
       "volume": 60,
       "year": 1968,
       "page": 377
+    }
+  },
+  {
+    "id": "mag:paulus-vi/sollemni-hac-liturgia-1968",
+    "title": "Sollemni hac Liturgia - Credo del Popolo di Dio - Solenne Professione di fede",
+    "idStatus": "minted",
+    "genre": "apostolic-letter",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1968-06-30",
+    "source": {
+      "url": "https://www.vatican.va/content/paul-vi/it/motu_proprio/documents/hf_p-vi_motu-proprio_19680630_credo.html",
+      "shelf": "motu_proprio",
+      "languages": [
+        "DE",
+        "EN",
+        "ES",
+        "IT",
+        "LA",
+        "PT"
+      ],
+      "retrieved": "2026-09-12",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfIncipit": "Credo del Popolo di Dio"
+    },
+    "incipit": "Sollemni hac Liturgia",
+    "characteristics": [
+      "motu-proprio"
+    ],
+    "sourceGenreLabel": "motu_proprio",
+    "acta": {
+      "series": "AAS",
+      "volume": 60,
+      "year": 1968,
+      "page": 433
     }
   },
   {
