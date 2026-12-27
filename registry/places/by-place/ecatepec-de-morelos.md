@@ -13,6 +13,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:franciscus-i/homily-2016-02-14-1` † | Iter Apostolicum in Mexicum. Occasione celebrationis Eucharisticae in urbe Ecatepec | homily | `rp:franciscus-i` | 2016-02-14 | *Homily at [Ecatepec](ecatepec-de-morelos.md), 14 February 2016* | *Ecatepec* | AAS 108 (2016) 225 |
+| `mag:franciscus-i/homily-2016-02-14` † | Iter Apostolicum in Mexicum. Occasione celebrationis Eucharisticae in urbe Ecatepec | homily | `rp:franciscus-i` | 2016-02-14 | *Homily at [Ecatepec](ecatepec-de-morelos.md), 14 February 2016* | *Ecatepec* | AAS 108 (2016) 225 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

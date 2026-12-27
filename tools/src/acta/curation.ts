@@ -3765,11 +3765,16 @@ export const ACTA_ADDRESS_INCIPITS: Readonly<Record<string, AddressIncipitRow>> 
   },
 };
 
+/** The owner's rulings of 2026-12-27 that create the Angelus genre and file its acts there, quoted. */
+const ANGELUS_RULING = "The owner's rulings of 2026-12-27: 'Yes let's create an Angelus genre'; 'Angelus can be a subtype of prayer'; "
+  + "'Yes, own genre with `broader: \"prayer\"`'. The genre is the papal address given with the Angelus Domini, or the Regina Caeli in "
+  + "Eastertide, which vatican.va keeps on its own angelus shelf (data/genres.json `angelus`).";
+
 /** An entry created under another class than its heading's. */
 export interface CreateAsRow {
   /** The index line, quoted as extracted (whitespace run together). */
   indexLine: string;
-  genre: 'discourse-address' | 'homily';
+  genre: 'discourse-address' | 'homily' | 'angelus';
   /** Why the entry is of the class, quoted. */
   evidence: string;
 }
@@ -3789,6 +3794,8 @@ export interface CreateAsRow {
  * the store prints as the Pope's homily, vatican.va filing it among the homilies (owner, 2026-12-26:
  * 'If they are homilies yes; other discourses and addresses have a different genre'; Task 4b).
  * And one *Allocutiones* line whose words and page print *Homilia*, the canonisation of 13 May 1920 (PR #83's review).
+ * And the Angelus and Regina Caeli addresses (owner, 2026-12-27: the `angelus` genre, a kind of prayer): each line names the
+ * Marian prayer as the act, and vatican.va files each on its angelus shelf; one is a *Homiliae* line (AAS 108 (2016) 228).
  */
 export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
   // The owner's ruling of 2026-12-26 (PR #80): the curated entry, dated from vatican.va (ACTA_CURATED_ENTRIES '1945:33').
@@ -4060,6 +4067,47 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
     indexLine: "» » 16 Assumptionopoli, ob decretos Rocho González et sociis Sancto- 1603",
     genre: 'homily',
     evidence: "The *Itinera Apostolica* line names the rite, not the act (the journeys' class rule holds it as rite-only). The store (PDF page 1603 of AAS-80-1988-ocr.pdf, pdftotext, read 2026-12-26) prints ll. 5-6 'Assumptionopoli, ob decretos Ven. Dei Servis Rocho González et Sociis / eius, Sanctorum caelitum honores.*' and the text, ll. 8-12 '« j Señor, dueño nuestro, / qué admirable es tu nombre / en toda la tierra ! » / 1. Hoy, amadísimos hermanos y hermanas de Asunción'; l. 42 '* Die 16 m. Maii a. 1988.': the Pope's homily at the rite. vatican.va files it among the homilies: 'Canonizzazione di Padre Rocco González, Alfonso Rodríguez e Juan del Castillo nel Campo «Ñu Guazú» di Asunción (Paraguay)', hf_jp-ii_hom_19880516_asuncion (https://www.vatican.va/content/john-paul-ii/it/homilies/1988/documents/hf_jp-ii_hom_19880516_asuncion.html). The parser dates it from the journey's first index line, which prints a date and a page but no words (index.ts `WORDLESS_DATED_RE`): 1988-05-16, the act's own date. A homily (owner, 2026-12-26, the rite-only journeys lines: 'If they are homilies yes').",
+  },
+  // The Angelus genre (owner, 2026-12-27): the Angelus and Regina Caeli addresses, filed under *Allocutiones*, the journeys or *Homiliae*.
+  '1962:859': {
+    indexLine: "» » 28 Ad Christifideles in Petriano foro die dominica adstantes, hora meridiana, post recitatas «angelicae salutationis» preces . . 859",
+    genre: 'angelus',
+    evidence: "aas-54-1962.txt l. 606, under l. 462 'XIV - ALLOCUTIONES': 'Ad Christifideles in Petriano foro die dominica adstantes, hora meridiana, post recitatas «angelicae salutationis» preces . . 859' -- the Sunday address at noon after the Angelus. vatican.va files it on John XXIII's angelus shelf: 'Angelus, 28 ottobre 1962, Solennità di Cristo Re' (https://www.vatican.va/content/john-xxiii/it/angelus/documents/hf_j-xxiii_ang_19621028.html, read 2026-12-27)." + ' ' + ANGELUS_RULING,
+  },
+  '1963:48': {
+    indexLine: "» » 25 Die Nativitatis Domini Iesu Christi, adstantibus in foro S. Petri, post recitatas « angelicae salutationis » preces 48",
+    genre: 'angelus',
+    evidence: "aas-55-1963.txt ll. 451-452, under l. 436 'XI - ALLOCUTIONES': 'Die Nativitatis Domini Iesu Christi, adstantibus in foro S. Petri, / post recitatas « angelicae salutationis » preces 48' -- the Christmas address after the Angelus. vatican.va files it on John XXIII's angelus shelf: 'Angelus, 25 dicembre 1962' (https://www.vatican.va/content/john-xxiii/it/angelus/documents/hf_j-xxiii_ang_19621225_natale.html, read 2026-12-27)." + ' ' + ANGELUS_RULING,
+  },
+  '1979:1028': {
+    indexLine: "In summo monte v. « Marmolada » allocutio, ante recitatas preces « Angelus Domini » 1028",
+    genre: 'angelus',
+    evidence: "aas-71-1979.txt ll. 559-560, under l. 522 'XIV - ITINERA APOSTOLICA': 'In summo monte v. « Marmolada » allocutio, ante recitatas / preces « Angelus Domini » 1028' -- the address before the Angelus. vatican.va files it on John Paul II's angelus shelf: 'Angelus, 26 agosto 1979, Marmolada (Belluno)' (https://www.vatican.va/content/john-paul-ii/it/angelus/1979/documents/hf_jp-ii_ang_19790826.html, read 2026-12-27)." + ' ' + ANGELUS_RULING,
+  },
+  '2009:524': {
+    indexLine: "» » » In recitatione antiphonae « Regina Caeli » in Cenaculo . . 524",
+    genre: 'angelus',
+    evidence: "aas-indice-2009.txt l. 463, under l. 404 'XI – ALLOCUTIONES': 'In recitatione antiphonae « Regina Caeli » in Cenaculo . . 524' -- the Regina Caeli of Eastertide. vatican.va files it on Benedict XVI's angelus shelf: 'Regina Cæli, 12 May 2009 - Jerusalem (Holy Land)' (https://www.vatican.va/content/benedict-xvi/en/angelus/2009/documents/hf_ben-xvi_reg_20090512_gerusalemme.html, read 2026-12-27)." + ' ' + ANGELUS_RULING,
+  },
+  '2012:40': {
+    indexLine: "2012 Ian. 6 In publica precationis «Angelus» recitatione, nuntius de Con - sistorii celebratione ad novos Cardinales creandos . . . 40",
+    genre: 'angelus',
+    evidence: "aas-indice-2012.txt ll. 313-314, under l. 305 'VII – ALLOCUTIONES': '2012 Ian. 6 In publica precationis «Angelus» recitatione, nuntius de Con - / sistorii celebratione ad novos Cardinales creandos . . . 40' -- the Epiphany Angelus, at which the Pope announced the consistory. vatican.va files it on Benedict XVI's angelus shelf: 'Angelus, 6 January 2012, Solemnity of the Epiphany of the Lord' (https://www.vatican.va/content/benedict-xvi/en/angelus/2012/documents/hf_ben-xvi_ang_20120106_epifania.html, read 2026-12-27)." + ' ' + ANGELUS_RULING,
+  },
+  '2016:228': {
+    indexLine: "Iter Apostolicum in Mexicum: Dum Summus Pontifex in urbe Ecatepec salutationem Angelicam recitat. . . . . . . 228",
+    genre: 'angelus',
+    evidence: "aas-indice-2016.txt ll. 346-347, under l. 312 'X – HOMILIAE': 'Iter Apostolicum in Mexicum: Dum Summus Pontifex in urbe / Ecatepec salutationem Angelicam recitat. . . . . . . . 228'; the journey's list, l. 781, 'Dies 14 Hom. dum in urbe Ecatepec salutationem Angelicam recitat . . . 228'. The index files it under *Homiliae*, but its words name the Angelus as the act, and vatican.va files it on Francis's angelus shelf: 'Angelus, 14 February 2016, Mexico' (https://www.vatican.va/content/francesco/en/angelus/2016/documents/papa-francesco_angelus-messico_20160214.html, read 2026-12-27). It moves with the others: the owner made the genre for these acts." + ' ' + ANGELUS_RULING,
+  },
+  '2017:1082': {
+    indexLine: "Carthagine Columbiae, Oratio « Angelus » apud ecclesiam Sancti Petri Claver atque visitatio apud Domum Sanc- tuarium Sancti Petri Claver",
+    genre: 'angelus',
+    evidence: "aas-indice-2017.txt ll. 512-514, under l. 381 'IX – ALLOCUTIONES': 'Carthagine Columbiae, Oratio « Angelus » apud ecclesiam / Sancti Petri Claver atque visitatio apud Domum Sanc- / tuarium Sancti Petri Claver . . . 1082'; the journeys' twin of the line (l. 724, 'Oratio « Angelus » apud ecclesiam Sancti Petri Claver') stays held as listed-twice: the row quotes the *Allocutiones* line, which createAsRow (address.ts) reads. The Angelus at the church of St Peter Claver, with the visit to his house after it. vatican.va files it on Francis's angelus shelf: 'Apostolic Journey to Colombia: Angelus, 10 September 2017, Cartagena de Indias (Colombia)' (https://www.vatican.va/content/francesco/en/angelus/2017/documents/papa-francesco_angelus-colombia_20170910.html, read 2026-12-27)." + ' ' + ANGELUS_RULING,
+  },
+  '2023:904': {
+    indexLine: "6 » » Salutatio Angelica (apud Hortos Tagi, Olisipone) . . . . . 904",
+    genre: 'angelus',
+    evidence: "aas-indice-2023.txt l. 617, under l. 464 'XI – ALLOCUTIONES': 'Salutatio Angelica (apud Hortos Tagi, Olisipone) . . . . . 904'; the journey's list, l. 845, 'Dies 6. All. in Salutatione Angelica (apud Hortos Tagi, Olisipone) . . . . . 904'. The Angelus at the close of the World Youth Day. vatican.va files it on Francis's angelus shelf: 'Apostolic Journey to Portugal: Angelus at \"Parque Tejo\", 6 August 2023' (https://www.vatican.va/content/francesco/en/angelus/2023/documents/20230806-portogallo-angelus.html, read 2026-12-27)." + ' ' + ANGELUS_RULING,
   },
 };
 

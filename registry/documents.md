@@ -36,14 +36,15 @@ Every document appears in both views below; neither is a subset of the other.
 
 | Genre | Documents | Dates |
 | --- | --- | --- |
+| [`angelus`](documents/by-genre/angelus.md) | 8 | 1962-10-28 – 2023-08-06 |
 | [`apostolic-exhortation`](documents/by-genre/apostolic-exhortation.md) | 57 | 1908-08-04 – 2025-10-04 |
 | [`apostolic-letter`](documents/by-genre/apostolic-letter.md) | 3923 | 1741-05-30 – 2026-08-29 |
 | [`constitution`](documents/by-genre/constitution.md) | 6 | 1870-04-24 – 1965-12-07 |
 | [`declaration`](documents/by-genre/declaration.md) | 3 | 1965-10-28 – 1965-12-07 |
 | [`decree`](documents/by-genre/decree.md) | 9 | 1963-12-04 – 1965-12-07 |
-| [`discourse-address`](documents/by-genre/discourse-address.md) | 5229 | 1848-04-29 – 2024-11-28 |
+| [`discourse-address`](documents/by-genre/discourse-address.md) | 5222 | 1848-04-29 – 2024-11-28 |
 | [`encyclical`](documents/by-genre/encyclical.md) | 287 | 1740-12-03 – 2026-05-15 |
-| [`homily`](documents/by-genre/homily.md) | 1130 | 1920-05-13 – 2025-02-01 |
+| [`homily`](documents/by-genre/homily.md) | 1129 | 1920-05-13 – 2025-02-01 |
 | [`letter`](documents/by-genre/letter.md) | 1772 | 1863-12-21 – 2024-11-21 |
 | [`message`](documents/by-genre/message.md) | 619 | 1960-12-22 – 2026-08-15 |
 | [`papal-bull`](documents/by-genre/papal-bull.md) | 2592 | 1749-03-15 – 2026-01-08 |
@@ -177,7 +178,7 @@ can evidence them. Deliberately absent:
 - **Occasional acts on vatican.va's own shelves** — speeches (after Leo XIII, whose are genuine Latin allocutions),
   homilies, general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly 99% of the
   archive by volume, and those shelves are not harvested. The homilies and addresses the *Acta* print
-  are in the registry nonetheless, wherever the creator can evidence them: 6318 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
+  are in the registry nonetheless, wherever the creator can evidence them: 6310 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
   that prints no incipit taking a provisional genre-and-date id; 832 homilies and addresses carry the `place` their
   index line prints (By country above); an entry the creator holds is listed in the join reports. The acts of those shelves the *Acta* do not print remain absent.
 - **Occasional messages** — the year-partitioned `pont-messages` / `pont_messages` shelf under
@@ -187,7 +188,7 @@ can evidence them. Deliberately absent:
 - **Year-partitioned `letters` shelves** — John XXIII, Benedict XV, and Paul VI onward. The
   `letters` shelf is harvested only where the aggregate index carries its items.
 - **The shelves are selections, and the *Acta Apostolicae Sedis* fill what they lack.** 10596 documents are created from the annual *Acta Apostolicae Sedis* index (1909–2024) for acts the
-  harvested shelves lack — 5159 `discourse-address`, 1614 `apostolic-letter`, 1317 `letter`, 1299 `papal-bull`, 1119 `homily`, 85 `message`, 3 `apostolic-exhortation`; `source.shelf` is
+  harvested shelves lack — 5152 `discourse-address`, 1614 `apostolic-letter`, 1317 `letter`, 1299 `papal-bull`, 1118 `homily`, 85 `message`, 8 `angelus`, 3 `apostolic-exhortation`; `source.shelf` is
   `aas/{year}`, the AAS column is their source as well as their citation, and their titles are the index's
   Latin entries. An entry the creator cannot evidence (an act a shelf may already hold, a line it cannot date or
   name) is held, not created; the join reports list every entry held and why.

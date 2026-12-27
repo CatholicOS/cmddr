@@ -3229,15 +3229,18 @@ describe('the AAS reference (acta reference spec)', () => {
     const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
     const rows: [string, { indexLine: string }][] = [...Object.entries(ACTA_CREATE_AS), ...Object.entries(ACTA_ADDRESS_INCIPITS)];
     expect(Object.keys(ACTA_CREATE_AS).length).toBeGreaterThan(0);
+    // An ACTA_CREATE_AS row names the entry whose line carries its quote (createAsRow): at AAS 109 (2017) 1082 the
+    // index lists the Cartagena Angelus twice, under *Allocutiones* and under the journeys, and the row quotes the first.
+    const twinned = new Set(['2017:1082']);
     for (const [key, row] of rows) {
       // At a curated entry's key (1920:585), the row names the curated entry, not the held line beside it.
       const at = entries.filter((e) => actaCurationKey(e) === key && (!(key in ACTA_CURATED_ENTRIES) || e.pageSource === 'curated'));
-      expect(at, key).toHaveLength(1);
-      expect(flat(at[0]!.raw), key).toContain(flat(row.indexLine));
+      expect(at, key).toHaveLength(twinned.has(key) ? 2 : 1);
+      expect(at.filter((e) => flat(e.raw).includes(flat(row.indexLine))), key).toHaveLength(1);
     }
     // An ACTA_CREATE_AS entry is one its heading's class would not create; an ACTA_ADDRESS_INCIPITS entry is of the address rule.
     for (const [key, row] of Object.entries(ACTA_CREATE_AS)) {
-      const e = entries.find((x) => actaCurationKey(x) === key)!;
+      const e = entries.find((x) => actaCurationKey(x) === key && flat(x.raw).includes(flat(row.indexLine)))!;
       // A journeys line: the class rule reads its own words, and the row names the class they do not (1971:52, the Sydney cathedral homily).
       if (categoryForHeading(e.category)!.id === ITINERA) {
         const read = itineraClass(e);
@@ -3556,7 +3559,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #83's review: the 1920 canonisation homily is a homily (ACTA_CREATE_AS), AAS 55 (1963) 641 is held, and the
     // Kraków Mass of 2006 (*eucaristica*) is created: 2 addresses fewer, 2 homilies more; then 3 addresses more (a city's officials).
     // Issue #81 settled: the Lateran homily and the Warsaw Mass, 2 homilies more; the greeting at the Capitol, 1 address more.
-      'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
+    // The Angelus genre (owner, 2026-12-27): 7 addresses and 1 homily (Ecatepec, AAS 108 (2016) 228) are re-filed as angelus (ACTA_CREATE_AS).
+      angelus: 8, 'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -4996,7 +5000,7 @@ describe('the place field (places phase 1 plan, Task 4)', () => {
     expect(placed.length).toBeGreaterThan(800);
   });
 
-  it('gives no record outside homily and discourse-address a place', () => {
-    expect(placed.filter((d) => d.genre !== 'homily' && d.genre !== 'discourse-address').map((d) => d.id)).toEqual([]);
+  it('gives no record outside homily, discourse-address and angelus a place', () => {
+    expect(placed.filter((d) => d.genre !== 'homily' && d.genre !== 'discourse-address' && d.genre !== 'angelus').map((d) => d.id)).toEqual([]);
   });
 });
