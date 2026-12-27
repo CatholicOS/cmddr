@@ -3439,6 +3439,18 @@ export const ASS_INCIPITS: Readonly<Record<string, AssIncipitRow>> = {
     incipit: 'Mentre Ci accingiamo',
     citation: 'Owner ruling 2026-12-23, following AAS vernacular precedent (8 of 9 incipits with Ci/Nous in second place run on to the verb). Opening: "Mentre Ci accingiamo a restaurare Turnan genere in"',
   },
+  // Pius X to the bishops present for the jubilee of the Immaculate Conception, 12 December 1904: the default
+  // cut gives *Io avrei*, the auxiliary without its participle. In the AAS index every Italian incipit whose
+  // second word is an auxiliary runs on to the participle -- *Si è annunciato* (AAS 18 (1926) 84), *Ci è
+  // pervenuta* (AAS 23 (1931) 425), *Ci si è domandato* (AAS 21 (1929) 297), *Mi hai informato* (AAS 109
+  // (2017) 441): 4 of 4 -- and every one opening on *Abbiamo* or *Ho* before a participle keeps it (*Abbiamo
+  // ricevuto*, AAS 6 (1914) 106; *Abbiamo avuto*, AAS 49 (1957) 207 and 59 (1967) 329; *Abbiamo appreso*,
+  // AAS 67 (1975) 689; *Ho appreso con gioia*, AAS 109 (2017) 1181): none ends on the auxiliary. vatican.va
+  // cites the act by the same three words.
+  'ASS:37:433': {
+    incipit: 'Io avrei voluto',
+    citation: 'vatican.va cites the act by incipit: "Io avrei voluto", 12 dicembre 1904 (https://www.vatican.va/content/pius-x/it/speeches.index.html; hf_p-x_spe_19041212_vescovi.html, read 2026-12-27); the cut follows the AAS index, where no Italian incipit ends on an auxiliary before its participle (4 of 4 with the auxiliary in second place run on, and 5 of 5 opening on it). Opening: "Io avrei voluto ricevervi ad uno ad uno,"',
+  },
 };
 
 /** An ASS entry whose two-word incipit passes the sanity guard's shape but is not the text as printed. */
