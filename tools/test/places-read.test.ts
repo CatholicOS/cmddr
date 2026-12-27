@@ -286,6 +286,10 @@ describe('readVenueCity: a city closing a building phrase, read only where the l
   it('keeps the venue to the building phrase itself (AAS 112 (2020) 1093) and writes its *in* in lower case (AAS 61 (1969) 503)', () => {
     expect(readVenueCity('Occasione XXXIV Occursus pro pace a Communitate Sancti Aegidii provecti in « spiritu Assisii » in foro Capitolino Romae'))
       .toEqual([{ printed: 'Romae', venue: 'in foro Capitolino' }]);
+    // A congress's building places the congress, not the act (CodeRabbit, PR #87); an act-local building still places the act.
+    expect(readVenueCity('Ad participes Congressus in Palatio Gubernationis Limae habiti')).toEqual([]);
+    expect(readVenueCity('Ad participes Congressus in Palatio Gubernationis Limae')).toEqual([]);
+    expect(readVenueCity('Ad Auctoritates in Palatio Gubernationis Limae')).toEqual([{ printed: 'Limae', venue: 'in Palatio Gubernationis' }]);
     expect(readVenueCity('In Aedibus Consilii Oecumenici Ecclesiarum Genavae habita')).toEqual([{ printed: 'Genavae', venue: 'in Aedibus Consilii Oecumenici Ecclesiarum' }]);
   });
 

@@ -363,6 +363,10 @@ export function readVenueCity(description: string): Array<{ printed: string; ven
     const venue = m[0].slice(0, m[0].length - city.length).trim().replace(/^In\b/u, 'in');
     const prev = venue.split(/\s+/).pop() ?? '';
     if (VENUE_CITY_NOT.test(city) || VENUE_CITY_AFTER.test(prev)) continue;
+    // A building of a congress its addressees attended (`Ad participes Congressus in Palatio … Limae`), or of one held
+    // there (`Congressus in Palatio … Limae habiti`), places the congress, not the act: the same exclusion as `in urbe X`.
+    const after = t.slice(m.index! + m[0].length);
+    if (heldByCongress(t, m.index!) && (ATTENDEES.test(t.slice(0, m.index!)) || /^\s*habit(?:o|i|ae|is|um)\b/u.test(after))) continue;
     out.push({ printed: city, venue });
   }
   return out;
