@@ -9,10 +9,11 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Hastae*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1993-09-26` † | Hastae habita, ob decretos Dei Servo Iosepho Marello Beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1993-09-26 | *Homily at [Asti](asti.md), 26 September 1993* | *Hastae* | AAS 86 (1994) 396 |
+| `mag:franciscus-i/homily-2022-11-20` † | In XXXVII Die Mundiali Iuvenum (in cathedrali templo Hastae) | homily | `rp:franciscus-i` | 2022-11-20 | *Homily at [Asti](asti.md), 20 November 2022*, in cathedrali templo | *Hastae* | AAS 114 (2022) 1484 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

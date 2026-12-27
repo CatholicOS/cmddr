@@ -9,13 +9,14 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Bononiae*, *Bononiae, in Italia*
 
-4 documents.
+5 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1982-04-18` † | Bononiae, in Italia, ad Clerum et Religiosas sorores habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-04-18 | *Address at [Bologna](bologna.md), 18 April 1982* | *Bononiae, in Italia* | AAS 74 (1982) 776 |
 | `mag:ioannes-paulus-ii/discourse-address-1988-06-07` † | Bononiae in aedibus almae Matris studiorum, IX exeunte | discourse-address | `rp:ioannes-paulus-ii` | 1988-06-07 | *Address at [Bologna](bologna.md), 7 June 1988*, in aedibus almae Matris studiorum | *Bononiae* | AAS 80 (1988) 1762 |
 | `mag:ioannes-paulus-ii/discourse-address-1997-09-20` † | Bononiae, Eucharistico conventu exeunte | discourse-address | `rp:ioannes-paulus-ii` | 1997-09-20 | *Address at [Bologna](bologna.md), 20 September 1997* | *Bononiae* | AAS 90 (1998) 529 |
+| `mag:franciscus-i/angelus-2017-10-01` † | Summus Pontifex convenit operarios, opere carentes, Delgatos v. Unindustria, opificum Collegia, v. Confcooperative et Legacoop, et recitat orationem « Angelus » in Platea Maiore Bononiae | angelus | `rp:franciscus-i` | 2017-10-01 | *Angelus at [Bologna](bologna.md), 1 October 2017*, in Platea Maiore | *Bononiae* | AAS 109 (2017) 1102 |
 | `mag:franciscus-i/homily-2017-10-01` † | Sancta Missa in Stadio « Renato Dall’Ara » dicato Bononiae | homily | `rp:franciscus-i` | 2017-10-01 | *Homily at [Bologna](bologna.md), 1 October 2017* | *Bononiae* | AAS 109 (2017) 1118 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

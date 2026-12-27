@@ -64,7 +64,7 @@ A keyword is a descriptive subject tag and carries no claim about authority.
 
 ## By country
 
-The homilies and addresses whose line in the AAS index prints where they were given: 832 documents,
+The homilies and addresses whose line in the AAS index prints where they were given: 843 documents,
 each with a `place` mapped to `data/gazetteer.json`. A country's page lists its places, each linking to the
 page of the place, and the acts at a site appear under the country of the place it lies within (St Peter's
 Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). Jerusalem lies in no single country and is counted under each of `IL` and `PS`.
@@ -114,9 +114,9 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [India](places/by-country/IN.md) (`IN`) | 1 | 1 |
 | [Indonesia](places/by-country/ID.md) (`ID`) | 2 | 1 |
 | [Israel](places/by-country/IL.md) (`IL`) | 1 | 1 |
-| [Italy](places/by-country/IT.md) (`IT`) | 171 | 69 |
+| [Italy](places/by-country/IT.md) (`IT`) | 174 | 69 |
 | [Ivory Coast](places/by-country/CI.md) (`CI`) | 1 | 1 |
-| [Japan](places/by-country/JP.md) (`JP`) | 3 | 1 |
+| [Japan](places/by-country/JP.md) (`JP`) | 4 | 1 |
 | [Jordan](places/by-country/JO.md) (`JO`) | 2 | 2 |
 | [Kenya](places/by-country/KE.md) (`KE`) | 1 | 1 |
 | [Latvia](places/by-country/LV.md) (`LV`) | 1 | 1 |
@@ -124,24 +124,24 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Lesotho](places/by-country/LS.md) (`LS`) | 1 | 1 |
 | [Liechtenstein](places/by-country/LI.md) (`LI`) | 1 | 1 |
 | [Lithuania](places/by-country/LT.md) (`LT`) | 2 | 1 |
-| [Madagascar](places/by-country/MG.md) (`MG`) | 7 | 1 |
+| [Madagascar](places/by-country/MG.md) (`MG`) | 8 | 1 |
 | [Malawi](places/by-country/MW.md) (`MW`) | 1 | 1 |
 | [Malta](places/by-country/MT.md) (`MT`) | 4 | 3 |
 | [Mauritius](places/by-country/MU.md) (`MU`) | 2 | 1 |
 | [Mexico](places/by-country/MX.md) (`MX`) | 6 | 4 |
 | [Mongolia](places/by-country/MN.md) (`MN`) | 1 | 1 |
 | [Morocco](places/by-country/MA.md) (`MA`) | 1 | 1 |
-| [Mozambique](places/by-country/MZ.md) (`MZ`) | 4 | 1 |
+| [Mozambique](places/by-country/MZ.md) (`MZ`) | 5 | 1 |
 | [Netherlands](places/by-country/NL.md) (`NL`) | 1 | 1 |
 | [New Zealand](places/by-country/NZ.md) (`NZ`) | 1 | 1 |
 | [Nigeria](places/by-country/NG.md) (`NG`) | 3 | 2 |
-| [North Macedonia](places/by-country/MK.md) (`MK`) | 3 | 1 |
+| [North Macedonia](places/by-country/MK.md) (`MK`) | 4 | 1 |
 | [Norway](places/by-country/NO.md) (`NO`) | 1 | 1 |
 | [Palestine](places/by-country/PS.md) (`PS`) | 1 | 1 |
 | [Panama](places/by-country/PA.md) (`PA`) | 1 | 1 |
 | [Papua New Guinea](places/by-country/PG.md) (`PG`) | 3 | 2 |
 | [Paraguay](places/by-country/PY.md) (`PY`) | 2 | 2 |
-| [Peru](places/by-country/PE.md) (`PE`) | 1 | 1 |
+| [Peru](places/by-country/PE.md) (`PE`) | 3 | 1 |
 | [Philippines](places/by-country/PH.md) (`PH`) | 8 | 3 |
 | [Poland](places/by-country/PL.md) (`PL`) | 27 | 12 |
 | [Portugal](places/by-country/PT.md) (`PT`) | 17 | 3 |
@@ -157,9 +157,9 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Sri Lanka](places/by-country/LK.md) (`LK`) | 3 | 1 |
 | [Sudan](places/by-country/SD.md) (`SD`) | 1 | 1 |
 | [Sweden](places/by-country/SE.md) (`SE`) | 1 | 1 |
-| [Switzerland](places/by-country/CH.md) (`CH`) | 6 | 3 |
+| [Switzerland](places/by-country/CH.md) (`CH`) | 7 | 3 |
 | [Tanzania](places/by-country/TZ.md) (`TZ`) | 1 | 1 |
-| [Thailand](places/by-country/TH.md) (`TH`) | 5 | 1 |
+| [Thailand](places/by-country/TH.md) (`TH`) | 6 | 1 |
 | [Timor-Leste](places/by-country/TL.md) (`TL`) | 1 | 1 |
 | [Tunisia](places/by-country/TN.md) (`TN`) | 1 | 1 |
 | [Turkey](places/by-country/TR.md) (`TR`) | 4 | 4 |
@@ -179,7 +179,7 @@ can evidence them. Deliberately absent:
   homilies, general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly 99% of the
   archive by volume, and those shelves are not harvested. The homilies and addresses the *Acta* print
   are in the registry nonetheless, wherever the creator can evidence them: 6308 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
-  that prints no incipit taking a provisional genre-and-date id; 832 homilies and addresses carry the `place` their
+  that prints no incipit taking a provisional genre-and-date id; 843 homilies and addresses carry the `place` their
   index line prints (By country above); an entry the creator holds is listed in the join reports. The acts of those shelves the *Acta* do not print remain absent.
 - **Occasional messages** — the year-partitioned `pont-messages` / `pont_messages` shelf under
   *Messaggi*, and John Paul I's three messages, which sit directly on his *Messaggi* landing page.

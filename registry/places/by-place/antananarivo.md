@@ -9,13 +9,14 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Madagascar](../by-country/MG.md) (`MG`)
 - Printed in the AAS index as: *Antananarivi*, *Tananarivi*
 
-7 documents.
+8 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1989-04-29` † | Tananarivi, ad Nationum legatos | discourse-address | `rp:ioannes-paulus-ii` | 1989-04-29 | *Address at [Antananarivo](antananarivo.md), 29 April 1989* | *Tananarivi* | AAS 81 (1989) 1226 |
 | `mag:franciscus-i/discourse-address-2019-09-07-1` † | Occursus cum Auctoritatibus, Societate Civili et Corpore Legatorum in Ceremony Building (Antananarivi) | discourse-address | `rp:franciscus-i` | 2019-09-07 | *Address at [Antananarivo](antananarivo.md), 7 September 2019* | *Antananarivi* | AAS 111 (2019) 1583 |
 | `mag:franciscus-i/discourse-address-2019-09-07-2` † | Occursus cum Episcopis Madagascariae in Cathedrali templo in loco v.d. Andohalo (Antananarivi) | discourse-address | `rp:franciscus-i` | 2019-09-07 | *Address at [Antananarivo](antananarivo.md), 7 September 2019* | *Antananarivi* | AAS 111 (2019) 1594 |
+| `mag:franciscus-i/homily-2019-09-07-1` † | Recitatio Horae Mediae in Monasterio Carmelitanarum Discalceatarum Antananarivi | homily | `rp:franciscus-i` | 2019-09-07 | *Homily at [Antananarivo](antananarivo.md), 7 September 2019*, in Monasterio Carmelitanarum Discalceatarum | *Antananarivi* | AAS 111 (2019) 1587 |
 | `mag:franciscus-i/homily-2019-09-07-2` † | Vigilia cum Iuvenibus in Campo Dioecesano v.d. Soamandrakizay (Antananarivi) | homily | `rp:franciscus-i` | 2019-09-07 | *Homily at [Antananarivo](antananarivo.md), 7 September 2019* | *Antananarivi* | AAS 111 (2019) 1601 |
 | `mag:franciscus-i/discourse-address-2019-09-08-1` † | Visitatio « Urbis Amicitiae », Akamasoa (Antananarivi) | discourse-address | `rp:franciscus-i` | 2019-09-08 | *Address at [Antananarivo](antananarivo.md), 8 September 2019* | *Antananarivi* | AAS 111 (2019) 1609 |
 | `mag:franciscus-i/discourse-address-2019-09-08-2` † | Occursus cum Presbyteris, Viris et Mulieribus Religiosis, Consecratis et cum Seminarii Tironibus in Collegio Sancti Michaëlis (Antananarivi) | discourse-address | `rp:franciscus-i` | 2019-09-08 | *Address at [Antananarivo](antananarivo.md), 8 September 2019* | *Antananarivi* | AAS 111 (2019) 1611 |

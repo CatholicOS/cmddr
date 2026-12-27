@@ -19361,6 +19361,12 @@
       "volume": 109,
       "year": 2017,
       "page": 1102
+    },
+    "place": {
+      "id": "bologna",
+      "printed": "Bononiae",
+      "source": "aas-index",
+      "venue": "in Platea Maiore"
     }
   },
   {
@@ -21556,6 +21562,12 @@
       "volume": 110,
       "year": 2018,
       "page": 311
+    },
+    "place": {
+      "id": "lima",
+      "printed": "Limae",
+      "source": "aas-index",
+      "venue": "in Palatio Gubernationis"
     }
   },
   {
@@ -21640,6 +21652,12 @@
       "volume": 110,
       "year": 2018,
       "page": 338
+    },
+    "place": {
+      "id": "lima",
+      "printed": "Limae",
+      "source": "aas-index",
+      "venue": "in Palatio Archiepiscopali"
     }
   },
   {
@@ -27142,6 +27160,12 @@
       "volume": 111,
       "year": 2019,
       "page": 954
+    },
+    "place": {
+      "id": "skopje",
+      "printed": "Scopiae",
+      "source": "aas-index",
+      "venue": "in Templo cathedrali"
     }
   },
   {
@@ -28581,6 +28605,12 @@
       "volume": 111,
       "year": 2019,
       "page": 1416
+    },
+    "place": {
+      "id": "maputo",
+      "printed": "Maputi",
+      "source": "aas-index",
+      "venue": "in Palatio Praesidiali"
     }
   },
   {
@@ -28732,6 +28762,12 @@
       "volume": 111,
       "year": 2019,
       "page": 1587
+    },
+    "place": {
+      "id": "antananarivo",
+      "printed": "Antananarivi",
+      "source": "aas-index",
+      "venue": "in Monasterio Carmelitanarum Discalceatarum"
     }
   },
   {
@@ -30155,6 +30191,12 @@
       "volume": 111,
       "year": 2019,
       "page": 1942
+    },
+    "place": {
+      "id": "bangkok",
+      "printed": "Bancokii",
+      "source": "aas-index",
+      "venue": "in Nationali Campo institutionis athleticae v.d Supachalasai"
     }
   },
   {
@@ -30439,6 +30481,12 @@
       "volume": 111,
       "year": 2019,
       "page": 1985
+    },
+    "place": {
+      "id": "tokyo",
+      "printed": "Tokii",
+      "source": "aas-index",
+      "venue": "in cathedrali Templo Sanctae Mariae Immaculatae"
     }
   },
   {
@@ -32588,6 +32636,12 @@
       "volume": 112,
       "year": 2020,
       "page": 1093
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index",
+      "venue": "in foro Capitolino"
     }
   },
   {
@@ -41143,6 +41197,12 @@
       "volume": 114,
       "year": 2022,
       "page": 1484
+    },
+    "place": {
+      "id": "asti",
+      "printed": "Hastae",
+      "source": "aas-index",
+      "venue": "in cathedrali templo"
     }
   },
   {

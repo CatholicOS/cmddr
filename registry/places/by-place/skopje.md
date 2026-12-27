@@ -9,12 +9,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [North Macedonia](../by-country/MK.md) (`MK`)
 - Printed in the AAS index as: *Scopiae*
 
-3 documents.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:franciscus-i/discourse-address-2019-05-07-1` † | Occursus cum Auctoritatibus, Societate Civili et Corpore Legatorum in Mosaique Aula Palatii Praesidis (Scopiae) | discourse-address | `rp:franciscus-i` | 2019-05-07 | *Address at [Skopje](skopje.md), 7 May 2019* | *Scopiae* | AAS 111 (2019) 941 |
 | `mag:franciscus-i/discourse-address-2019-05-07-2` † | Occursus Oecumenicus et Interreligiosus cum iuvenibus in Sede Pastorali (Scopiae) | discourse-address | `rp:franciscus-i` | 2019-05-07 | *Address at [Skopje](skopje.md), 7 May 2019* | *Scopiae* | AAS 111 (2019) 947 |
+| `mag:franciscus-i/discourse-address-2019-05-07-3` † | Occursus cum Sacerdotibus eorumque familiis et cum Religiosis in Templo cathedrali Scopiae | discourse-address | `rp:franciscus-i` | 2019-05-07 | *Address at [Skopje](skopje.md), 7 May 2019*, in Templo cathedrali | *Scopiae* | AAS 111 (2019) 954 |
 | `mag:franciscus-i/homily-2019-05-07` † | Sancta Missa in Foro Macedoniae (Scopiae) | homily | `rp:franciscus-i` | 2019-05-07 | *Homily at [Skopje](skopje.md), 7 May 2019* | *Scopiae* | AAS 111 (2019) 944 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

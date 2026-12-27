@@ -10,7 +10,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Sites within it: [Archbasilica of Saint John Lateran](lateran-basilica.md), [St. Mary Major](st-mary-major.md), [St. Paul Outside the Walls](st-pauls-outside-the-walls.md)
 - Printed in the AAS index as: *Romae*, *Romano*
 
-61 documents.
+62 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -73,6 +73,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | `mag:franciscus-i/discourse-address-2017-06-19` † | In occasione inaugurationis Conventus Ecclesialis Dioecesis Romanae in Papali Basilica Sanctissimi Salvatoris ac Sanctorum Ioannis Baptistae et Ioannis Evangelistae ad Lateranum | discourse-address | `rp:franciscus-i` | 2017-06-19 | *Address at [Archbasilica of Saint John Lateran](lateran-basilica.md), 19 June 2017* | *Papali Basilica Sanctissimi Salvatoris* | AAS 109 (2017) 729 |
 | `mag:franciscus-i/homily-2017-10-02` † | Concelebratio Eucharistica in Basilica Sanctae Mariae Maioris in occasione Visitationis apud Pontificium Institutum Orientale | homily | `rp:franciscus-i` | 2017-10-02 | *Homily at [St. Mary Major](st-mary-major.md), 2 October 2017* | *Basilica Sanctae Mariae Maioris* | AAS 109 (2017) 1183 |
 | `mag:franciscus-i/homily-2019-06-23` † | In Sollemnitate Sanctissimi Corporis et Sanguinis DNIC in loco v.d. Casal Bertone (Romae) | homily | `rp:franciscus-i` | 2019-06-23 | *Homily at [Rome](rome.md), 23 June 2019* | *Romae* | AAS 111 (2019) 1066 |
+| `mag:franciscus-i/discourse-address-2020-10-20` † | Occasione XXXIV Occursus pro pace a Communitate Sancti Aegidii provecti in « spiritu Assisii » in foro Capitolino Romae | discourse-address | `rp:franciscus-i` | 2020-10-20 | *Address at [Rome](rome.md), 20 October 2020*, in foro Capitolino | *Romae* | AAS 112 (2020) 1093 |
 | `mag:franciscus-i/homily-2024-10-06` † | In Prece sacratissimi Rosarii pro Pace invocanda (in Papali Basilica S. Mariae Maioris) | homily | `rp:franciscus-i` | 2024-10-06 | *Homily at [St. Mary Major](st-mary-major.md), 6 October 2024* | *Papali Basilica S. Mariae Maioris* | AAS 116 (2024) 1444 |
 | `mag:franciscus-i/discourse-address-2024-10-25` † | Ad Conventum dioecesis Urbis « Resarcire lacerationem: praeter dissimilitudines » (in Papali Archibasilica S. Ioannis in Laterano) | discourse-address | `rp:franciscus-i` | 2024-10-25 | *Address at [Archbasilica of Saint John Lateran](lateran-basilica.md), 25 October 2024* | *Papali Archibasilica S. Ioannis in Laterano* | AAS 116 (2024) 1458 |
 

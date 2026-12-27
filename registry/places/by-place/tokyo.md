@@ -9,12 +9,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Japan](../by-country/JP.md) (`JP`)
 - Printed in the AAS index as: *Tokii*
 
-3 documents.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-23` † | Tokii, ad sacros Praesules habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-23 | *Address at [Tokyo](tokyo.md), 23 February 1981* | *Tokii* | AAS 73 (1981) 405 |
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-24` † | Tokii, ad nationum Legatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-24 | *Address at [Tokyo](tokyo.md), 24 February 1981* | *Tokii* | AAS 73 (1981) 410 |
+| `mag:franciscus-i/discourse-address-2019-11-25-2` † | Occursus cum Iuvenibus in cathedrali Templo Sanctae Mariae Immaculatae Tokii | discourse-address | `rp:franciscus-i` | 2019-11-25 | *Address at [Tokyo](tokyo.md), 25 November 2019*, in cathedrali Templo Sanctae Mariae Immaculatae | *Tokii* | AAS 111 (2019) 1985 |
 | `mag:franciscus-i/discourse-address-2019-11-25-3` † | Occursus cum Auctoritatibus et Corpore Legatorum Iaponiae in Kantei (Tokii) | discourse-address | `rp:franciscus-i` | 2019-11-25 | *Address at [Tokyo](tokyo.md), 25 November 2019* | *Tokii* | AAS 111 (2019) 1995 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.
