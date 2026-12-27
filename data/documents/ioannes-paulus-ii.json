@@ -53357,6 +53357,9 @@
       "shelf": "aas/1990",
       "retrieved": "2026-09-13"
     },
+    "characteristics": [
+      "with-angelus"
+    ],
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
       "series": "AAS",
@@ -56101,6 +56104,9 @@
       "shelf": "aas/1990",
       "retrieved": "2026-09-13"
     },
+    "characteristics": [
+      "with-angelus"
+    ],
     "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
@@ -58409,6 +58415,9 @@
       "shelf": "aas/1991",
       "retrieved": "2026-09-13"
     },
+    "characteristics": [
+      "with-angelus"
+    ],
     "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",
@@ -96836,6 +96845,9 @@
       "shelf": "aas/2001",
       "retrieved": "2026-09-13"
     },
+    "characteristics": [
+      "with-angelus"
+    ],
     "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "AAS",

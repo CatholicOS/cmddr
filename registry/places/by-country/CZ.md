@@ -19,7 +19,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 
 | ID | Title | Genre | Issuer | Date | Place | Acta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1990-04-22` † | Veleradii, in Moravia, ad Christifideles Bohemos, Moravos, Slovachos finitimosque | discourse-address | `rp:ioannes-paulus-ii` | 1990-04-22 | *Address at [Velehrad](../by-place/velehrad.md), 22 April 1990* | AAS 82 (1990) 1390 |
+| `mag:ioannes-paulus-ii/discourse-address-1990-04-22` † | Veleradii, in Moravia, ad Christifideles Bohemos, Moravos, Slovachos finitimosque | discourse-address (with the Angelus) | `rp:ioannes-paulus-ii` | 1990-04-22 | *Address with the Angelus at [Velehrad](../by-place/velehrad.md), 22 April 1990* | AAS 82 (1990) 1390 |
 | `mag:ioannes-paulus-ii/homily-1995-05-21` † | Olomucii habita ob decretos Zdislavae de Lemberk et Ioanni Sarkander Sanctorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1995-05-21 | *Homily at [Olomouc](../by-place/olomouc.md), 21 May 1995* | AAS 88 (1996) 157 |
 | `mag:ioannes-paulus-ii/discourse-address-1997-04-27` † | Pragae habita, X volvente saeculo a martyrio S. Adalberti episcopi | discourse-address | `rp:ioannes-paulus-ii` | 1997-04-27 | *Address at [Prague](../by-place/prague.md), 27 April 1997* | AAS 90 (1998) 143 |
 | `mag:benedictus-xvi/discourse-address-2009-09-27-1` † | Pragae ad conventum oecumenicum in sede archidioecesis habitum | discourse-address | `rp:benedictus-xvi` | 2009-09-27 | *Address at [Prague](../by-place/prague.md), 27 September 2009* | AAS 101 (2009) 866 |

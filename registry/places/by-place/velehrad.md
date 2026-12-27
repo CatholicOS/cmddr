@@ -13,6 +13,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1990-04-22` † | Veleradii, in Moravia, ad Christifideles Bohemos, Moravos, Slovachos finitimosque | discourse-address | `rp:ioannes-paulus-ii` | 1990-04-22 | *Address at [Velehrad](velehrad.md), 22 April 1990* | *Veleradii, in Moravia* | AAS 82 (1990) 1390 |
+| `mag:ioannes-paulus-ii/discourse-address-1990-04-22` † | Veleradii, in Moravia, ad Christifideles Bohemos, Moravos, Slovachos finitimosque | discourse-address (with the Angelus) | `rp:ioannes-paulus-ii` | 1990-04-22 | *Address with the Angelus at [Velehrad](velehrad.md), 22 April 1990* | *Veleradii, in Moravia* | AAS 82 (1990) 1390 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.
