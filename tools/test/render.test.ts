@@ -3,6 +3,10 @@ import { renderIssuerMd } from '../src/render/issuerMd.js';
 import { renderGenreMd } from '../src/render/genreMd.js';
 import { renderIndexMd } from '../src/render/indexMd.js';
 import { renderKeywordMd } from '../src/render/keywordMd.js';
+import { renderCountryMd, renderPlaceMd, groupByCountry, groupByPlace, countriesOf } from '../src/render/placeMd.js';
+import { placeCitation } from '../src/render/table.js';
+import { COUNTRY_NAMES } from '../src/render/countries.js';
+import { Gazetteer, loadGazetteer, type GazetteerEntry } from '../src/places/gazetteer.js';
 import type { DocumentRecord } from '../src/types.js';
 
 const docs: DocumentRecord[] = [
@@ -210,6 +214,26 @@ describe('renderIndexMd', () => {
     expect(none).toMatch(/No document is yet created from the \*Acta Apostolicae Sedis\* index/);
   });
 
+  it('counts the homilies and addresses created from the Acta in Coverage, with their span and their places, from the data', () => {
+    const homily: DocumentRecord = {
+      ...docs[0]!, id: 'mag:ioannes-paulus-ii/homily-1979-01-28', title: 'Homilia', incipit: undefined, idStatus: 'provisional',
+      genre: 'homily', issuerId: 'rp:ioannes-paulus-ii', date: '1979-01-28',
+      source: { url: null, shelf: 'aas/1979', retrieved: '2026-09-12' },
+      acta: { series: 'AAS', volume: 71, year: 1979, page: 200 },
+      place: { id: 'puebla', printed: 'Pueblae', source: 'aas-index' },
+    };
+    const md = renderIndexMd([...docs, homily]);
+    expect(md).toMatch(/1 is created from the AAS index, 1979-01-28 – 1979-01-28/);
+    expect(md).toMatch(/1 homily or address carries the `place` its/);
+    expect(md).toMatch(/index \(1979–1979\)/);
+    expect(md).toContain('1 `homily`');
+    expect(md).not.toMatch(/2015–2024|waits for that harvest/);
+    expect(md).toMatch(/the \*Acta\* print\s+are in the registry nonetheless, wherever the creator can evidence them: 1 is created/);
+    expect(md).toMatch(/an entry the creator holds is listed in the join reports\. The acts/);
+    expect(md).toMatch(/the acts the \*Acta\* print wherever the creator\s+can evidence them\. Deliberately absent/);
+    expect(renderIndexMd(docs)).not.toMatch(/the \*Acta\* print\s+are in the registry/);
+  });
+
   it('reports the remaining candidate count in Coverage, generated from the data', () => {
     // A toponym-shaped apostolic constitution of a pope whose headings are not textually
     // tagged, and which carries no keyword yet, is exactly what the harvest itself flags
@@ -251,5 +275,140 @@ describe('renderIndexMd', () => {
       .filter((l) => l.includes('documents/by-issuer/shared-local.md'));
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatch(/\| 2 \|/);
+  });
+});
+
+describe('the place views (places and journeys spec §5.4)', () => {
+  const entry = (wikidata: string, label: string, country: string | null, extra: Partial<GazetteerEntry> = {}): GazetteerEntry =>
+    ({ wikidata, label, country, forms: [], status: 'reviewed', ...extra });
+  const g = new Gazetteer([
+    ['puebla', entry('Q125293', 'Puebla', 'MX')],
+    ['mexico-city', entry('Q1489', 'Mexico City', 'MX')],
+    // A site whose country is given only by the place it lies within: the country page reaches it through `within`.
+    ['basilica-of-guadalupe', entry('Q1069012', 'Basilica of Our Lady of Guadalupe', null, { within: 'mexico-city' })],
+    ['czestochowa', entry('Q102317', 'Częstochowa', 'PL')],
+    ['jerusalem', entry('Q1218', 'Jerusalem', null, { countries: ['IL', 'PS'] })],
+  ]);
+  const homily = (id: string, date: string, place: DocumentRecord['place']): DocumentRecord => ({
+    id: `mag:ioannes-paulus-ii/${id}`, title: 'Homilia', idStatus: 'provisional', genre: 'homily',
+    issuerId: 'rp:ioannes-paulus-ii', issuerType: 'pope', date, place,
+  });
+  const puebla = homily('homily-1979-01-28', '1979-01-28', { id: 'puebla', printed: 'Pueblae', source: 'aas-index', venue: 'in seminario Palafoxiano' });
+  const guadalupe = homily('homily-1979-01-27', '1979-01-27', { id: 'basilica-of-guadalupe', printed: 'in Basilica Guadalupensi', source: 'aas-index' });
+  const near = { ...homily('discourse-address-1979-01-29', '1979-01-29', { id: 'mexico-city', printed: 'Mexicopolim', source: 'aas-index', near: true }), genre: 'discourse-address' };
+  const carried = homily('discourse-address-1979-06-04', '1979-06-04', { id: 'czestochowa', printed: 'Clari Montis', source: 'aas-index', carried: true });
+  const jerusalem = homily('homily-2000-03-26', '2000-03-26', { id: 'jerusalem', printed: 'Hierosolymis', source: 'aas-index' });
+  const unplaced = homily('homily-1979-10-01', '1979-10-01', undefined);
+  const all = [puebla, guadalupe, near, carried, jerusalem, unplaced];
+
+  it('cites a placed act with the gazetteer label, at it or near it (spec §5.4: *Homily at Puebla, 28 January 1979*)', () => {
+    expect(placeCitation(puebla, g)).toBe('Homily at Puebla, 28 January 1979');
+    expect(placeCitation(near, g)).toBe('Address near Mexico City, 29 January 1979');
+    expect(placeCitation(unplaced, g)).toBeNull();
+  });
+
+  it('cites an act at a country or a region with *in*, not *at* (*Address in Malta*)', () => {
+    const levels = new Map<string, GazetteerEntry>([
+      ['malta', entry('Q233', 'Malta', 'MT', { level: 'country' })],
+      ['aosta-valley', entry('Q1222', 'Aosta Valley', 'IT', { level: 'region' })],
+    ]);
+    const malta = { ...homily('discourse-address-1990-05-25', '1990-05-25', { id: 'malta', printed: 'in Melitensi insula', source: 'aas-index' }), genre: 'discourse-address' };
+    const aosta = homily('homily-1986-09-07', '1986-09-07', { id: 'aosta-valley', printed: 'In Valle Augustana', source: 'aas-index' });
+    expect(placeCitation(malta, levels)).toBe('Address in Malta, 25 May 1990');
+    expect(placeCitation(aosta, levels)).toBe('Homily in Aosta Valley, 7 September 1986');
+    // *near* still wins: the line read the place after *apud*.
+    expect(placeCitation({ ...malta, place: { ...malta.place!, near: true } }, levels)).toBe('Address near Malta, 25 May 1990');
+  });
+
+  it('puts the citation, with the gazetteer label, in the Place column of a placed record, with its venue after it', () => {
+    const md = renderIssuerMd('ioannes-paulus-ii', all, g);
+    expect(md).toContain('| ID | Title | Incipit | Genre | Date | Promulgated by | Acta | Place |');
+    const row = md.split('\n').find((l) => l.includes('homily-1979-01-28'))!;
+    expect(row.endsWith('| *Homily at [Puebla](../../places/by-place/puebla.md), 28 January 1979*, in seminario Palafoxiano |')).toBe(true);
+    expect(renderGenreMd('homily', all, g)).toContain('[Puebla](../../places/by-place/puebla.md)');
+    // A record without a place leaves the cell empty.
+    expect(md.split('\n').find((l) => l.includes('homily-1979-10-01'))!.endsWith('|  |')).toBe(true);
+  });
+
+  it('shows no Place column where no record of the view carries a place, or without the gazetteer', () => {
+    expect(renderIssuerMd('leo-xiii', docs, g)).not.toContain('Place |');
+    expect(renderIssuerMd('ioannes-paulus-ii', all)).not.toContain('Place |');
+  });
+
+  it('shows a place read after apud as near it, and marks a carried place unobtrusively, with its footnote', () => {
+    const md = renderIssuerMd('ioannes-paulus-ii', all, g);
+    expect(md).toContain('| *Address near [Mexico City](../../places/by-place/mexico-city.md), 29 January 1979* |');
+    expect(md).toContain('| *Homily at [Częstochowa](../../places/by-place/czestochowa.md), 4 June 1979* ‡ |');
+    expect(md).toMatch(/‡ A carried place/);
+    expect(renderIssuerMd('ioannes-paulus-ii', [puebla], g)).not.toContain('‡');
+  });
+
+  it('lists a record on its country\'s page, and the acts at a site within a place there (through `within`)', () => {
+    const byCountry = groupByCountry(all, g);
+    expect([...byCountry.keys()].sort()).toEqual(['IL', 'MX', 'PL', 'PS']);
+    const mx = renderCountryMd('MX', byCountry.get('MX')!, g);
+    expect(mx).toContain('# Homilies and addresses given in Mexico (`MX`)');
+    expect(mx).toContain('homily-1979-01-28');
+    expect(mx).toContain('homily-1979-01-27');
+    expect(mx).toContain('discourse-address-1979-01-29');
+    expect(mx).not.toContain('czestochowa');
+    expect(mx).toContain('| [Basilica of Our Lady of Guadalupe](../by-place/basilica-of-guadalupe.md) | [Mexico City](../by-place/mexico-city.md) | 1 |');
+    // A place counts the acts at its sites too: Mexico City holds the basilica's act and its own.
+    expect(mx).toContain('| [Mexico City](../by-place/mexico-city.md) |  | 2 |');
+    expect(mx).toContain('3 documents at 3 places.');
+    expect(renderCountryMd('PL', groupByCountry(all, g).get('PL')!, g)).toContain('1 document at 1 place.');
+    expect(renderPlaceMd('puebla', [puebla], g)).toContain('\n1 document.\n');
+    expect(mx.indexOf('homily-1979-01-27')).toBeLessThan(mx.indexOf('homily-1979-01-28'));
+  });
+
+  it('lists a place in no single country (Jerusalem) on the page of each, and says so', () => {
+    expect(countriesOf(g, 'jerusalem')).toEqual(['IL', 'PS']);
+    const byCountry = groupByCountry(all, g);
+    for (const cc of ['IL', 'PS']) {
+      const md = renderCountryMd(cc, byCountry.get(cc)!, g);
+      expect(md).toContain('homily-2000-03-26');
+      expect(md).toContain('Jerusalem lies in no single country: its acts are listed on the page of each of [Israel](IL.md) and [Palestine](PS.md)');
+    }
+  });
+
+  it('gives a site its own page, and lists its acts on the page of the place it lies within', () => {
+    const byPlace = groupByPlace(all, g);
+    const site = renderPlaceMd('basilica-of-guadalupe', byPlace.get('basilica-of-guadalupe')!, g);
+    expect(site).toContain('# Homilies and addresses given at Basilica of Our Lady of Guadalupe');
+    expect(site).toContain('homily-1979-01-27');
+    expect(site).toContain('- Within: [Mexico City](mexico-city.md)');
+    expect(site).toContain('- Country: [Mexico](../by-country/MX.md) (`MX`)');
+    expect(site).toContain('*in Basilica Guadalupensi*');
+    const city = renderPlaceMd('mexico-city', byPlace.get('mexico-city')!, g);
+    expect(city).toContain('homily-1979-01-27');
+    expect(city).toContain('discourse-address-1979-01-29');
+    expect(city).toContain('- Sites within it: [Basilica of Our Lady of Guadalupe](basilica-of-guadalupe.md)');
+    expect(city).toContain('- Wikidata: [Q1489](https://www.wikidata.org/wiki/Q1489)');
+    expect(byPlace.has('puebla')).toBe(true);
+    expect([...byPlace.values()].flat()).not.toContain(unplaced);
+  });
+
+  it('links each country from the index, counting its documents, only where a document carries a place', () => {
+    const md = renderIndexMd(all, g);
+    expect(md).toMatch(/## By country/);
+    expect(md).toContain('| [Mexico](places/by-country/MX.md) (`MX`) | 3 | 3 |');
+    expect(md).toContain('| [Poland](places/by-country/PL.md) (`PL`) | 1 | 1 |');
+    expect(md).toMatch(/Jerusalem lies in no single country and is counted under each of `IL` and `PS`/);
+    expect(md.indexOf('(`IL`)')).toBeLessThan(md.indexOf('(`MX`)'));
+    expect(renderIndexMd(docs, g)).not.toMatch(/## By country/);
+    expect(renderIndexMd(all)).not.toMatch(/## By country/);
+  });
+
+  it('names every country the gazetteer gives', () => {
+    for (const [id, e] of loadGazetteer()) {
+      for (const c of e.country !== null ? [e.country] : e.countries ?? []) expect(COUNTRY_NAMES[c], `${id}: ${c}`).toBeDefined();
+    }
+  });
+
+  it('gives every site of the gazetteer its within\'s country (St Peter\'s in VA, the Lateran in IT: ruling 2)', () => {
+    const real = loadGazetteer();
+    expect(countriesOf(real, 'st-peters-basilica')).toEqual(['VA']);
+    expect(countriesOf(real, 'lateran-basilica')).toEqual(['IT']);
+    for (const [id, e] of real) if (e.within !== undefined && e.country !== null) expect(countriesOf(real, id), id).toEqual([e.country]);
   });
 });

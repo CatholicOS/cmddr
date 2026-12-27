@@ -1,4 +1,5 @@
 import type { DocumentRecord } from '../types.js';
+import type { GazetteerEntry } from '../places/gazetteer.js';
 
 /** Escape a Markdown table cell's own column separator; the source is scraped text. */
 export const cell = (s: string): string => s.replace(/\|/g, '\\|');
@@ -29,3 +30,57 @@ export const FOOTNOTE =
   '† A provisional identifier: the source prints no incipit for this document, '
   + 'so the id is genre-and-date based and may be re-minted if a conventional name '
   + 'is established. See the design spec §3.5.';
+
+/** The gazetteer as the render reads it: entries by place id (data/gazetteer.json, loadGazetteer). */
+export type Places = ReadonlyMap<string, GazetteerEntry>;
+
+/** Whether any of `docs` carries a place: a view shows its Place column only then. */
+export const hasPlaces = (docs: readonly DocumentRecord[]): boolean => docs.some((d) => d.place !== undefined);
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+  'October', 'November', 'December'];
+/** `1979-01-28` as `28 January 1979`; any other shape as it stands. */
+export const longDate = (iso: string): string => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/u.exec(iso);
+  return m ? `${Number(m[3])} ${MONTH_NAMES[Number(m[2]) - 1]} ${m[1]}` : iso;
+};
+/** The act's noun in its citation: a homily is a Homily, a discourse-address an Address. */
+const CITED_AS: Readonly<Record<string, string>> = { homily: 'Homily', 'discourse-address': 'Address' };
+
+/**
+ * The citation of a placed act (places and journeys spec §5.4), with the gazetteer label: *Homily at Puebla,
+ * 28 January 1979*; *near* in place of *at* for a place the line reads after *apud* (*Address near Geneva*);
+ * *in* for a place at a country's or a region's level (`level`: *Address in Malta*).
+ * `label` renders the place (a link in a table cell); plain text by default. `null` for a record with no place.
+ */
+export const placeCitation = (d: DocumentRecord, g: Places, label: (id: string, text: string) => string = (_id, t) => t): string | null => {
+  const p = d.place;
+  if (p === undefined) return null;
+  const e = g.get(p.id);
+  const prep = p.near ? 'near' : e?.level !== undefined ? 'in' : 'at';
+  return `${CITED_AS[d.genre ?? ''] ?? 'Act'} ${prep} ${label(p.id, e?.label ?? p.id)}, ${longDate(d.date)}`;
+};
+
+/**
+ * The Place cell (places and journeys spec §5.4): the act's citation in italics, *Homily at Puebla, 28 January
+ * 1979*, its place linked to the place's page by `href`; the venue after it, as printed; and ‡ where the place
+ * is carried from a line before (PLACE_FOOTNOTE). Empty for a record with no place.
+ */
+export const placeCell = (d: DocumentRecord, g: Places, href: (id: string) => string): string => {
+  const p = d.place;
+  if (p === undefined) return '';
+  const cited = placeCitation(d, g, (id, text) => `[${cell(text)}](${href(id)})`)!;
+  return `*${cited}*${p.venue ? `, ${cell(p.venue)}` : ''}${p.carried ? ' ‡' : ''}`;
+};
+
+/** The link to a place's page from a page of registry/documents/ (by-issuer, by-genre, by-keyword). */
+export const placeHrefFromDocuments = (id: string): string => `../../places/by-place/${id}.md`;
+
+export const PLACE_FOOTNOTE =
+  '‡ A carried place: the record\'s own line in the AAS index prints no place, and the place is carried from '
+  + 'a line before it (the lead of its group of acts, *Mexicopoli habitae allocutiones*, or the line a curated '
+  + 'row names). See the places and journeys spec §7a.';
+
+/** The footnotes of a view: the provisional dagger always, the carried mark where a row carries one. */
+export const footnotes = (docs: readonly DocumentRecord[]): string =>
+  docs.some((d) => d.place?.carried) ? `${FOOTNOTE}\n\n${PLACE_FOOTNOTE}` : FOOTNOTE;

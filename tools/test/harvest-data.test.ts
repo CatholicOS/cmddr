@@ -22,6 +22,8 @@ import { applyActa, applyCuratedEntries, citeRef, loadActaIndexes, ACTA_SOURCES 
 import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
 import { indexPins, loadActaPins, pinKey, pinSuccessor } from '../src/acta/pins.js';
+import { reapplyPlaces } from '../src/places/apply.js';
+import { loadGazetteer } from '../src/places/gazetteer.js';
 import type { DocumentRecord } from '../src/types.js';
 
 /** Every record of one issuer's file, whichever shelf or source it came from. */
@@ -4962,5 +4964,31 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
 
   it('satisfies invariant 25 across both series', () => {
     expect(checkDocuments(everything, genres, keywords, series).filter((v) => v.rule === 25)).toEqual([]);
+  });
+});
+
+describe('the place field (places phase 1 plan, Task 4)', () => {
+  const everything = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+    .flatMap((f) => loadAll(f.replace(/\.json$/, '')));
+  const placed = everything.filter((d) => d.place !== undefined);
+
+  it('is purely additive: the records with their places taken off and applied again are the records on disk', () => {
+    // The Global Constraint, permanently: applyPlaces writes `place` and nothing else, so no id, title, date, genre or
+    // `acta` changes, and every place on disk is the one the reader, the gazetteer and the curated rows give now.
+    const { bare, drift } = reapplyPlaces(everything, [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries), loadGazetteer());
+    expect(drift).toEqual([]);
+    expect(bare).toEqual(everything);
+  });
+
+  it('places as many records as the places report counts (§8)', () => {
+    const report = readFileSync('docs/superpowers/reports/2026-12-26-places.md', 'utf8');
+    const n = /^- \*\*Placed:\*\* (\d+) /mu.exec(report);
+    expect(n).not.toBeNull();
+    expect(placed).toHaveLength(Number(n![1]));
+    expect(placed.length).toBeGreaterThan(800);
+  });
+
+  it('gives no record outside homily and discourse-address a place', () => {
+    expect(placed.filter((d) => d.genre !== 'homily' && d.genre !== 'discourse-address').map((d) => d.id)).toEqual([]);
   });
 });

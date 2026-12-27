@@ -141,6 +141,41 @@
       },
       "description": "Where the act stands in the Acta Apostolicae Sedis (or Acta Sanctae Sedis): the citation of record, 'AAS 115 (2023) 1041' being { series: 'AAS', volume: 115, year: 2023, page: 1041 }. A reference joined to the shelf harvest, not a substitute for it: written by the harvest for the documents an AAS chronological-index entry matches by issuer, date and incipit (the index PDFs of 2012 and 2015-2024, and the in-volume indexes of the sample volumes 1909, 1917-I, 1931, 1958 and 1978 of phase 2b), and carried by the documents created from the index itself for the acts the shelves lack (source.shelf 'aas/{year}', phase 2a), for which the reference is also the source. Purely bibliographic and never authority-bearing, like keywords, series and actKind; the only invariant is 25, uniqueness of (series, volume, part, page), since one page opens one act -- except the curated pages the volume itself prints two short acts on (ACTA_SHARED_PAGES). See #25."
     },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "printed", "source"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "A place id of data/gazetteer.json (invariant 26)."
+        },
+        "printed": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The place as the source prints it: 'Puebla', 'Mexicopoli'."
+        },
+        "source": {
+          "enum": ["aas-index"],
+          "description": "Where the place was read: the chronological index of the Acta Apostolicae Sedis."
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The building or site below the place, as printed ('in aëroportu', 'in cathedrali templo'): text, never a gazetteer place."
+        },
+        "near": {
+          "const": true,
+          "description": "The line reads the place after apud: the act was given near it, not in it. Absent where the line also names the site (In pago « Kehrsatz », apud Bernam), which is then the place."
+        },
+        "carried": {
+          "const": true,
+          "description": "The place is printed once on a group's lead line and carried to the act's ditto line (places and journeys spec §7a)."
+        }
+      },
+      "description": "Where the act was given (places and journeys spec §5.2): one place per act, on genre homily and discourse-address only (invariant 26). Written by the harvest from the AAS index line and data/gazetteer.json; an act whose index lines name two places, or a place the gazetteer does not resolve, carries none. Purely additive and never authority-bearing, like acta: the place does not enter the id."
+    },
     "descriptiveTitle": {
       "enum": ["dogmatic", "pastoral"],
       "description": "Optional descriptive title of a conciliar Constitution (mutually exclusive; omit for a plain constitution such as Sacrosanctum Concilium). Descriptive of purpose only — NOT a claim of authority, and unlike 'dogmatic-definition' it is not backed by any assessment."

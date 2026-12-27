@@ -739,6 +739,11 @@
       "volume": 51,
       "year": 1959,
       "page": 65
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "Patriarchali Basilica Ostiensi",
+      "source": "aas-index"
     }
   },
   {
@@ -931,6 +936,11 @@
       "volume": 51,
       "year": 1959,
       "page": 135
+    },
+    "place": {
+      "id": "st-mary-major",
+      "printed": "Patriarchali Basilica Liberiana",
+      "source": "aas-index"
     }
   },
   {
@@ -1442,6 +1452,11 @@
       "volume": 51,
       "year": 1959,
       "page": 245
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Patriarchali Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -1910,6 +1925,11 @@
       "volume": 51,
       "year": 1959,
       "page": 307
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Patriarchali Archibasilica Lateranensi",
+      "source": "aas-index"
     }
   },
   {
@@ -2137,6 +2157,11 @@
       "volume": 51,
       "year": 1959,
       "page": 355
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -2328,6 +2353,11 @@
       "volume": 51,
       "year": 1959,
       "page": 367
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Sancti Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -2420,6 +2450,11 @@
       "volume": 51,
       "year": 1959,
       "page": 419
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -3130,6 +3165,11 @@
       "volume": 51,
       "year": 1959,
       "page": 476
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -3771,6 +3811,11 @@
       "volume": 51,
       "year": 1959,
       "page": 766
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -4169,6 +4214,11 @@
       "volume": 51,
       "year": 1959,
       "page": 814
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -5408,6 +5458,11 @@
       "volume": 52,
       "year": 1960,
       "page": 91
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -6095,6 +6150,11 @@
       "volume": 52,
       "year": 1960,
       "page": 339
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "Patriarchali Basilica Ostiensi",
+      "source": "aas-index"
     }
   },
   {
@@ -6672,6 +6732,11 @@
       "volume": 52,
       "year": 1960,
       "page": 466
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -6843,6 +6908,11 @@
       "volume": 52,
       "year": 1960,
       "page": 453
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Patriarchali Archibasilica Lateranensi",
+      "source": "aas-index"
     }
   },
   {
@@ -6930,6 +7000,11 @@
       "volume": 52,
       "year": 1960,
       "page": 517
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -6992,6 +7067,11 @@
       "volume": 52,
       "year": 1960,
       "page": 499
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -7215,6 +7295,11 @@
       "volume": 52,
       "year": 1960,
       "page": 563
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -7723,6 +7808,11 @@
       "volume": 52,
       "year": 1960,
       "page": 817
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "Petriano foro",
+      "source": "aas-index"
     }
   },
   {
@@ -8275,6 +8365,11 @@
       "volume": 52,
       "year": 1960,
       "page": 954
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -8318,6 +8413,11 @@
       "volume": 52,
       "year": 1960,
       "page": 958
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -8339,6 +8439,11 @@
       "volume": 52,
       "year": 1960,
       "page": 1004
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -10221,6 +10326,11 @@
       "volume": 53,
       "year": 1961,
       "page": 265
+    },
+    "place": {
+      "id": "sistine-chapel",
+      "printed": "Aede Sixtina",
+      "source": "aas-index"
     }
   },
   {
@@ -10442,6 +10552,11 @@
       "volume": 53,
       "year": 1961,
       "page": 291
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -10581,6 +10696,11 @@
       "volume": 53,
       "year": 1961,
       "page": 358
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -13256,6 +13376,11 @@
       "volume": 54,
       "year": 1962,
       "page": 167
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -14189,6 +14314,11 @@
       "volume": 54,
       "year": 1962,
       "page": 286
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Lateranensi Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -14866,6 +14996,11 @@
       "volume": 54,
       "year": 1962,
       "page": 447
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -15008,6 +15143,11 @@
       "volume": 54,
       "year": 1962,
       "page": 437
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Petriana",
+      "source": "aas-index"
     }
   },
   {
@@ -15681,6 +15821,11 @@
       "volume": 54,
       "year": 1962,
       "page": 572
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -15893,6 +16038,11 @@
       "volume": 54,
       "year": 1962,
       "page": 581
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arcem Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -15958,6 +16108,11 @@
       "volume": 54,
       "year": 1962,
       "page": 589
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arcem Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -15979,6 +16134,11 @@
       "volume": 54,
       "year": 1962,
       "page": 656
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arcem Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -16537,6 +16697,11 @@
       "volume": 54,
       "year": 1962,
       "page": 859
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "Petriano foro",
+      "source": "aas-index"
     }
   },
   {
@@ -16649,6 +16814,11 @@
       "volume": 54,
       "year": 1962,
       "page": 851
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -17077,6 +17247,11 @@
       "volume": 55,
       "year": 1963,
       "page": 33
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -17098,6 +17273,11 @@
       "volume": 55,
       "year": 1963,
       "page": 35
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -17449,6 +17629,11 @@
       "volume": 55,
       "year": 1963,
       "page": 48
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro S. Petri",
+      "source": "aas-index"
     }
   },
   {
@@ -18342,6 +18527,11 @@
       "volume": 55,
       "year": 1963,
       "page": 328
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -18428,6 +18618,11 @@
       "volume": 55,
       "year": 1963,
       "page": 336
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Petriana Basilica",
+      "source": "aas-index"
     }
   },
   {
@@ -18607,6 +18802,11 @@
       "volume": 55,
       "year": 1963,
       "page": 392
+    },
+    "place": {
+      "id": "sistine-chapel",
+      "printed": "Aede Sixtina",
+      "source": "aas-index"
     }
   },
   {
@@ -18849,6 +19049,11 @@
       "volume": 55,
       "year": 1963,
       "page": 448
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "Aula Regia",
+      "source": "aas-index"
     }
   },
   {
@@ -18870,6 +19075,11 @@
       "volume": 55,
       "year": 1963,
       "page": 450
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Vaticana Basilica",
+      "source": "aas-index"
     }
   },
   {

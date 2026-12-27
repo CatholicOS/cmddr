@@ -523,13 +523,13 @@ p();
 // The data carries what the harvest created after the collision and ordinal passes; the
 // report's creator output is pre-pass. Records are paired by (issuer, date, acta page) --
 // the only fields those passes never touch -- and then compared whole, with the id (the one
-// field the passes legitimately rewrite) set aside, so that a creator/data disagreement in
+// field the passes legitimately rewrite) and the place (written by applyPlaces after them) set aside, so that a creator/data disagreement in
 // any other field is reported as a difference rather than hidden behind a matching key.
 const bornKey = (d: DocumentRecord) => `${d.issuerId}|${d.date}|${d.acta!.year}:${d.acta!.page}`;
 const bornByKey = new Map(bornInData.map((d) => [bornKey(d), d]));
 const dataIdOf = (d: DocumentRecord): string => bornByKey.get(bornKey(d))?.id ?? d.id;
 const normalised = (d: DocumentRecord): string => {
-  const { id: _id, ...rest } = d;
+  const { id: _id, place: _place, ...rest } = d;
   return JSON.stringify(rest, Object.keys(rest).sort());
 };
 {
@@ -542,7 +542,7 @@ const normalised = (d: DocumentRecord): string => {
   }).map((d) => d.id);
   p(`The data carries **${bornInData.length}** AAS-only records and the creator, re-run here over the shelf records, produces **${creation.created.length}**`
     + (onlyData.length === 0 && onlyCreator.length === 0 && differing.length === 0
-      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign).'
+      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign, and places, which the places pass writes after them).'
       : ` — **not the same**: only in the data ${onlyData.map((id) => `\`${id}\``).join(', ') || '—'}; only from the creator ${onlyCreator.map((id) => `\`${id}\``).join(', ') || '—'}; differing in a field other than the id ${differing.map((id) => `\`${id}\``).join(', ') || '—'}.`));
 }
 p();

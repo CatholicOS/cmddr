@@ -1280,6 +1280,11 @@
       "volume": 105,
       "year": 2013,
       "page": 697
+    },
+    "place": {
+      "id": "rio-de-janeiro",
+      "printed": "Sumaré",
+      "source": "aas-index"
     }
   },
   {
@@ -1388,6 +1393,11 @@
       "volume": 105,
       "year": 2013,
       "page": 818
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -1736,6 +1746,11 @@
       "volume": 105,
       "year": 2013,
       "page": 916
+    },
+    "place": {
+      "id": "assisi",
+      "printed": "Asisii",
+      "source": "aas-index"
     }
   },
   {
@@ -1757,6 +1772,11 @@
       "volume": 105,
       "year": 2013,
       "page": 920
+    },
+    "place": {
+      "id": "assisi",
+      "printed": "Asisii",
+      "source": "aas-index"
     }
   },
   {
@@ -3760,6 +3780,11 @@
       "volume": 106,
       "year": 2014,
       "page": 370
+    },
+    "place": {
+      "id": "rio-de-janeiro",
+      "printed": "Flumenianuariensi",
+      "source": "aas-index"
     }
   },
   {
@@ -4533,6 +4558,11 @@
       "volume": 106,
       "year": 2014,
       "page": 538
+    },
+    "place": {
+      "id": "vatican-gardens",
+      "printed": "Vaticanos hortos",
+      "source": "aas-index"
     }
   },
   {
@@ -7152,6 +7182,12 @@
       "volume": 107,
       "year": 2015,
       "page": 169
+    },
+    "place": {
+      "id": "colombo",
+      "printed": "Columbi",
+      "source": "aas-index",
+      "venue": "in aëriportu"
     }
   },
   {
@@ -8118,6 +8154,11 @@
       "volume": 107,
       "year": 2015,
       "page": 351
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilicam Petrianam",
+      "source": "aas-index"
     }
   },
   {
@@ -9294,6 +9335,11 @@
       "volume": 107,
       "year": 2015,
       "page": 760
+    },
+    "place": {
+      "id": "caacupe",
+      "printed": "Caacupé",
+      "source": "aas-index"
     }
   },
   {
@@ -11870,6 +11916,11 @@
       "volume": 108,
       "year": 2016,
       "page": 225
+    },
+    "place": {
+      "id": "ecatepec-de-morelos",
+      "printed": "Ecatepec",
+      "source": "aas-index"
     }
   },
   {
@@ -11912,6 +11963,11 @@
       "volume": 108,
       "year": 2016,
       "page": 269
+    },
+    "place": {
+      "id": "tuxtla-gutierrez",
+      "printed": "Tuxtla Gutiérrez",
+      "source": "aas-index"
     }
   },
   {
@@ -11975,6 +12031,11 @@
       "volume": 108,
       "year": 2016,
       "page": 274
+    },
+    "place": {
+      "id": "ciudad-juarez",
+      "printed": "Ciudad Juárez",
+      "source": "aas-index"
     }
   },
   {
@@ -11996,6 +12057,11 @@
       "volume": 108,
       "year": 2016,
       "page": 278
+    },
+    "place": {
+      "id": "ciudad-juarez",
+      "printed": "Ciudad Juárez",
+      "source": "aas-index"
     }
   },
   {
@@ -12342,6 +12408,11 @@
       "volume": 108,
       "year": 2016,
       "page": 478
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilicam Petrianam",
+      "source": "aas-index"
     }
   },
   {
@@ -12363,6 +12434,11 @@
       "volume": 108,
       "year": 2016,
       "page": 483
+    },
+    "place": {
+      "id": "castelnuovo-di-porto",
+      "printed": "Castelnuovo di Porto",
+      "source": "aas-index"
     }
   },
   {
@@ -12515,6 +12591,11 @@
       "volume": 108,
       "year": 2016,
       "page": 551
+    },
+    "place": {
+      "id": "lesbos",
+      "printed": "Lesbo",
+      "source": "aas-index"
     }
   },
   {
@@ -13337,6 +13418,11 @@
       "volume": 108,
       "year": 2016,
       "page": 730
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Arce Gandulfi",
+      "source": "aas-index"
     }
   },
   {
@@ -13613,6 +13699,11 @@
       "volume": 108,
       "year": 2016,
       "page": 773
+    },
+    "place": {
+      "id": "vagharshapat",
+      "printed": "Etchmiadzin",
+      "source": "aas-index"
     }
   },
   {
@@ -13655,6 +13746,11 @@
       "volume": 108,
       "year": 2016,
       "page": 783
+    },
+    "place": {
+      "id": "yerevan",
+      "printed": "Yerevan",
+      "source": "aas-index"
     }
   },
   {
@@ -13697,6 +13793,11 @@
       "volume": 108,
       "year": 2016,
       "page": 787
+    },
+    "place": {
+      "id": "vagharshapat",
+      "printed": "Etchmiadzin",
+      "source": "aas-index"
     }
   },
   {
@@ -14832,6 +14933,11 @@
       "volume": 108,
       "year": 2016,
       "page": 1147
+    },
+    "place": {
+      "id": "baku",
+      "printed": "Bacuënsi",
+      "source": "aas-index"
     }
   },
   {
@@ -14874,6 +14980,11 @@
       "volume": 108,
       "year": 2016,
       "page": 1153
+    },
+    "place": {
+      "id": "baku",
+      "printed": "Bacuënsi",
+      "source": "aas-index"
     }
   },
   {
@@ -14938,6 +15049,11 @@
       "volume": 108,
       "year": 2016,
       "page": 1207
+    },
+    "place": {
+      "id": "baku",
+      "printed": "Bacuënsi",
+      "source": "aas-index"
     }
   },
   {
@@ -17173,6 +17289,11 @@
       "volume": 109,
       "year": 2017,
       "page": 354
+    },
+    "place": {
+      "id": "carpi",
+      "printed": "Carpii",
+      "source": "aas-index"
     }
   },
   {
@@ -17278,6 +17399,11 @@
       "volume": 109,
       "year": 2017,
       "page": 451
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -17717,6 +17843,11 @@
       "volume": 109,
       "year": 2017,
       "page": 605
+    },
+    "place": {
+      "id": "fatima",
+      "printed": "Fatimae",
+      "source": "aas-index"
     }
   },
   {
@@ -17738,6 +17869,11 @@
       "volume": 109,
       "year": 2017,
       "page": 607
+    },
+    "place": {
+      "id": "fatima",
+      "printed": "Fatimae",
+      "source": "aas-index"
     }
   },
   {
@@ -17845,6 +17981,11 @@
       "volume": 109,
       "year": 2017,
       "page": 609
+    },
+    "place": {
+      "id": "genoa",
+      "printed": "Ianuae",
+      "source": "aas-index"
     }
   },
   {
@@ -17866,6 +18007,11 @@
       "volume": 109,
       "year": 2017,
       "page": 619
+    },
+    "place": {
+      "id": "genoa",
+      "printed": "Ianuae",
+      "source": "aas-index"
     }
   },
   {
@@ -17887,6 +18033,11 @@
       "volume": 109,
       "year": 2017,
       "page": 633
+    },
+    "place": {
+      "id": "genoa",
+      "printed": "Ianuae",
+      "source": "aas-index"
     }
   },
   {
@@ -17908,6 +18059,11 @@
       "volume": 109,
       "year": 2017,
       "page": 642
+    },
+    "place": {
+      "id": "genoa",
+      "printed": "Ianuae",
+      "source": "aas-index"
     }
   },
   {
@@ -18194,6 +18350,11 @@
       "volume": 109,
       "year": 2017,
       "page": 729
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Papali Basilica Sanctissimi Salvatoris",
+      "source": "aas-index"
     }
   },
   {
@@ -18591,6 +18752,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1028
+    },
+    "place": {
+      "id": "bogota",
+      "printed": "Bogotae",
+      "source": "aas-index"
     }
   },
   {
@@ -18612,6 +18778,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1032
+    },
+    "place": {
+      "id": "bogota",
+      "printed": "Bogotae",
+      "source": "aas-index"
     }
   },
   {
@@ -18633,6 +18804,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1037
+    },
+    "place": {
+      "id": "bogota",
+      "printed": "Bogotae",
+      "source": "aas-index"
     }
   },
   {
@@ -18654,6 +18830,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1048
+    },
+    "place": {
+      "id": "bogota",
+      "printed": "Bogotae",
+      "source": "aas-index"
     }
   },
   {
@@ -18675,6 +18856,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1057
+    },
+    "place": {
+      "id": "bogota",
+      "printed": "Bogotae",
+      "source": "aas-index"
     }
   },
   {
@@ -18696,6 +18882,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1063
+    },
+    "place": {
+      "id": "villavicencio",
+      "printed": "Vincentiopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -18717,6 +18908,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1060
+    },
+    "place": {
+      "id": "villavicencio",
+      "printed": "Vincentiopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -18738,6 +18934,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1068
+    },
+    "place": {
+      "id": "medellin",
+      "printed": "Metellini",
+      "source": "aas-index"
     }
   },
   {
@@ -18839,6 +19040,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1071
+    },
+    "place": {
+      "id": "medellin",
+      "printed": "Metellini",
+      "source": "aas-index"
     }
   },
   {
@@ -18860,6 +19066,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1073
+    },
+    "place": {
+      "id": "medellin",
+      "printed": "Metellini",
+      "source": "aas-index"
     }
   },
   {
@@ -18881,6 +19092,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1082
+    },
+    "place": {
+      "id": "cartagena",
+      "printed": "Carthagine Columbiae",
+      "source": "aas-index"
     }
   },
   {
@@ -18902,6 +19118,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1085
+    },
+    "place": {
+      "id": "cartagena",
+      "printed": "Carthagini Columbiae",
+      "source": "aas-index"
     }
   },
   {
@@ -19224,6 +19445,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1118
+    },
+    "place": {
+      "id": "bologna",
+      "printed": "Bononiae",
+      "source": "aas-index"
     }
   },
   {
@@ -19245,6 +19471,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1183
+    },
+    "place": {
+      "id": "st-mary-major",
+      "printed": "Basilica Sanctae Mariae Maioris",
+      "source": "aas-index"
     }
   },
   {
@@ -20616,6 +20847,11 @@
       "volume": 109,
       "year": 2017,
       "page": 1380
+    },
+    "place": {
+      "id": "chittagong",
+      "printed": "Chittagongensi",
+      "source": "aas-index"
     }
   },
   {
@@ -21210,6 +21446,11 @@
       "volume": 110,
       "year": 2018,
       "page": 294
+    },
+    "place": {
+      "id": "iquique",
+      "printed": "Iquiquensi",
+      "source": "aas-index"
     }
   },
   {
@@ -22073,6 +22314,11 @@
       "volume": 110,
       "year": 2018,
       "page": 491
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -23155,6 +23401,12 @@
       "volume": 110,
       "year": 2018,
       "page": 1003
+    },
+    "place": {
+      "id": "geneva",
+      "printed": "Palexpo Genevae",
+      "source": "aas-index",
+      "near": true
     }
   },
   {
@@ -23345,6 +23597,11 @@
       "volume": 110,
       "year": 2018,
       "page": 947
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -25209,6 +25466,11 @@
       "volume": 111,
       "year": 2019,
       "page": 172
+    },
+    "place": {
+      "id": "panama-city",
+      "printed": "Panama",
+      "source": "aas-index"
     }
   },
   {
@@ -26185,6 +26447,11 @@
       "volume": 111,
       "year": 2019,
       "page": 577
+    },
+    "place": {
+      "id": "rabat-morocco",
+      "printed": "Rabati",
+      "source": "aas-index"
     }
   },
   {
@@ -26377,6 +26644,11 @@
       "volume": 111,
       "year": 2019,
       "page": 688
+    },
+    "place": {
+      "id": "st-peters-basilica",
+      "printed": "Basilica Vaticana",
+      "source": "aas-index"
     }
   },
   {
@@ -26398,6 +26670,11 @@
       "volume": 111,
       "year": 2019,
       "page": 693
+    },
+    "place": {
+      "id": "velletri",
+      "printed": "Romae",
+      "source": "aas-index"
     }
   },
   {
@@ -26608,6 +26885,11 @@
       "volume": 111,
       "year": 2019,
       "page": 919
+    },
+    "place": {
+      "id": "sofia",
+      "printed": "Sophiae",
+      "source": "aas-index"
     }
   },
   {
@@ -26629,6 +26911,11 @@
       "volume": 111,
       "year": 2019,
       "page": 923
+    },
+    "place": {
+      "id": "sofia",
+      "printed": "Sophiae",
+      "source": "aas-index"
     }
   },
   {
@@ -26650,6 +26937,11 @@
       "volume": 111,
       "year": 2019,
       "page": 927
+    },
+    "place": {
+      "id": "sofia",
+      "printed": "Sophiae",
+      "source": "aas-index"
     }
   },
   {
@@ -26692,6 +26984,11 @@
       "volume": 111,
       "year": 2019,
       "page": 939
+    },
+    "place": {
+      "id": "sofia",
+      "printed": "Sophiae",
+      "source": "aas-index"
     }
   },
   {
@@ -26773,6 +27070,11 @@
       "volume": 111,
       "year": 2019,
       "page": 941
+    },
+    "place": {
+      "id": "skopje",
+      "printed": "Scopiae",
+      "source": "aas-index"
     }
   },
   {
@@ -26794,6 +27096,11 @@
       "volume": 111,
       "year": 2019,
       "page": 947
+    },
+    "place": {
+      "id": "skopje",
+      "printed": "Scopiae",
+      "source": "aas-index"
     }
   },
   {
@@ -26836,6 +27143,11 @@
       "volume": 111,
       "year": 2019,
       "page": 944
+    },
+    "place": {
+      "id": "skopje",
+      "printed": "Scopiae",
+      "source": "aas-index"
     }
   },
   {
@@ -27153,6 +27465,11 @@
       "volume": 111,
       "year": 2019,
       "page": 959
+    },
+    "place": {
+      "id": "bucharest",
+      "printed": "Bucarestiis",
+      "source": "aas-index"
     }
   },
   {
@@ -27174,6 +27491,11 @@
       "volume": 111,
       "year": 2019,
       "page": 963
+    },
+    "place": {
+      "id": "bucharest",
+      "printed": "Bucarestiis",
+      "source": "aas-index"
     }
   },
   {
@@ -27195,6 +27517,11 @@
       "volume": 111,
       "year": 2019,
       "page": 967
+    },
+    "place": {
+      "id": "bucharest",
+      "printed": "Bucarestiis",
+      "source": "aas-index"
     }
   },
   {
@@ -27216,6 +27543,11 @@
       "volume": 111,
       "year": 2019,
       "page": 970
+    },
+    "place": {
+      "id": "bucharest",
+      "printed": "Bucarestiis",
+      "source": "aas-index"
     }
   },
   {
@@ -27237,6 +27569,11 @@
       "volume": 111,
       "year": 2019,
       "page": 975
+    },
+    "place": {
+      "id": "iasi",
+      "printed": "Iasensi",
+      "source": "aas-index"
     }
   },
   {
@@ -27794,6 +28131,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1066
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Romae",
+      "source": "aas-index"
     }
   },
   {
@@ -28240,6 +28582,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1426
+    },
+    "place": {
+      "id": "maputo",
+      "printed": "Maputi",
+      "source": "aas-index"
     }
   },
   {
@@ -28261,6 +28608,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1433
+    },
+    "place": {
+      "id": "maputo",
+      "printed": "Maputi",
+      "source": "aas-index"
     }
   },
   {
@@ -28282,6 +28634,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1436
+    },
+    "place": {
+      "id": "maputo",
+      "printed": "Maputi",
+      "source": "aas-index"
     }
   },
   {
@@ -28303,6 +28660,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1583
+    },
+    "place": {
+      "id": "antananarivo",
+      "printed": "Antananarivi",
+      "source": "aas-index"
     }
   },
   {
@@ -28324,6 +28686,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1594
+    },
+    "place": {
+      "id": "antananarivo",
+      "printed": "Antananarivi",
+      "source": "aas-index"
     }
   },
   {
@@ -28366,6 +28733,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1601
+    },
+    "place": {
+      "id": "antananarivo",
+      "printed": "Antananarivi",
+      "source": "aas-index"
     }
   },
   {
@@ -28387,6 +28759,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1609
+    },
+    "place": {
+      "id": "antananarivo",
+      "printed": "Antananarivi",
+      "source": "aas-index"
     }
   },
   {
@@ -28408,6 +28785,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1611
+    },
+    "place": {
+      "id": "antananarivo",
+      "printed": "Antananarivi",
+      "source": "aas-index"
     }
   },
   {
@@ -28429,6 +28811,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1606
+    },
+    "place": {
+      "id": "antananarivo",
+      "printed": "Antananarivi",
+      "source": "aas-index"
     }
   },
   {
@@ -28450,6 +28837,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1620
+    },
+    "place": {
+      "id": "port-louis",
+      "printed": "Portus Aloisii",
+      "source": "aas-index"
     }
   },
   {
@@ -28471,6 +28863,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1616
+    },
+    "place": {
+      "id": "port-louis",
+      "printed": "Portus Aloisii",
+      "source": "aas-index"
     }
   },
   {
@@ -29686,6 +30083,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1937
+    },
+    "place": {
+      "id": "bangkok",
+      "printed": "Bancokii",
+      "source": "aas-index"
     }
   },
   {
@@ -29707,6 +30109,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1939
+    },
+    "place": {
+      "id": "bangkok",
+      "printed": "Bancokii",
+      "source": "aas-index"
     }
   },
   {
@@ -29770,6 +30177,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1945
+    },
+    "place": {
+      "id": "bangkok",
+      "printed": "Bancokii",
+      "source": "aas-index"
     }
   },
   {
@@ -29791,6 +30203,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1950
+    },
+    "place": {
+      "id": "bangkok",
+      "printed": "Bancokii",
+      "source": "aas-index"
     }
   },
   {
@@ -30023,6 +30440,11 @@
       "volume": 111,
       "year": 2019,
       "page": 1995
+    },
+    "place": {
+      "id": "tokyo",
+      "printed": "Tokii",
+      "source": "aas-index"
     }
   },
   {
@@ -35026,6 +35448,12 @@
       "volume": 113,
       "year": 2021,
       "page": 993
+    },
+    "place": {
+      "id": "budapest",
+      "printed": "Budapestini",
+      "source": "aas-index",
+      "venue": "apud Musaeum Artium Liberalium"
     }
   },
   {
@@ -35047,6 +35475,12 @@
       "volume": 113,
       "year": 2021,
       "page": 999
+    },
+    "place": {
+      "id": "budapest",
+      "printed": "Budapestini",
+      "source": "aas-index",
+      "venue": "apud Musaeum Artium Liberalium"
     }
   },
   {
@@ -35089,6 +35523,12 @@
       "volume": 113,
       "year": 2021,
       "page": 1003
+    },
+    "place": {
+      "id": "budapest",
+      "printed": "Budapestini",
+      "source": "aas-index",
+      "venue": "apud forum Heroum"
     }
   },
   {
@@ -35174,6 +35614,12 @@
       "volume": 113,
       "year": 2021,
       "page": 1027
+    },
+    "place": {
+      "id": "kosice",
+      "printed": "Cassoviae",
+      "source": "aas-index",
+      "venue": "apud vicum Luník IX"
     }
   },
   {
@@ -35195,6 +35641,12 @@
       "volume": 113,
       "year": 2021,
       "page": 1030
+    },
+    "place": {
+      "id": "kosice",
+      "printed": "Cassoviae",
+      "source": "aas-index",
+      "venue": "apud campum institutionis athleticae Luník IX"
     }
   },
   {
@@ -35216,6 +35668,12 @@
       "volume": 113,
       "year": 2021,
       "page": 1024
+    },
+    "place": {
+      "id": "presov",
+      "printed": "Presoviae",
+      "source": "aas-index",
+      "venue": "apud forum Mestská športová hala"
     }
   },
   {
@@ -37762,6 +38220,11 @@
       "volume": 114,
       "year": 2022,
       "page": 643
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "Basilica Sancti Pauli",
+      "source": "aas-index"
     }
   },
   {
@@ -37888,6 +38351,11 @@
       "volume": 114,
       "year": 2022,
       "page": 563
+    },
+    "place": {
+      "id": "civitavecchia",
+      "printed": "Romae",
+      "source": "aas-index"
     }
   },
   {
@@ -39103,6 +39571,11 @@
       "volume": 114,
       "year": 2022,
       "page": 1011
+    },
+    "place": {
+      "id": "maskwacis",
+      "printed": "Maskwacis",
+      "source": "aas-index"
     }
   },
   {
@@ -39124,6 +39597,11 @@
       "volume": 114,
       "year": 2022,
       "page": 1016
+    },
+    "place": {
+      "id": "edmonton",
+      "printed": "Edmundopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -39145,6 +39623,11 @@
       "volume": 114,
       "year": 2022,
       "page": 1021
+    },
+    "place": {
+      "id": "edmonton",
+      "printed": "Edmundopoli",
+      "source": "aas-index"
     }
   },
   {
@@ -39271,6 +39754,11 @@
       "volume": 114,
       "year": 2022,
       "page": 1053
+    },
+    "place": {
+      "id": "iqaluit",
+      "printed": "Iqaluit",
+      "source": "aas-index"
     }
   },
   {
@@ -41944,6 +42432,12 @@
       "volume": 115,
       "year": 2023,
       "page": 352
+    },
+    "place": {
+      "id": "juba",
+      "printed": "Iubae",
+      "source": "aas-index",
+      "venue": "apud Mausoleum John Garang"
     }
   },
   {
@@ -43878,6 +44372,12 @@
       "volume": 115,
       "year": 2023,
       "page": 860
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisipone",
+      "source": "aas-index",
+      "venue": "apud Institutum Culturae de Bethlehem"
     }
   },
   {
@@ -43899,6 +44399,12 @@
       "volume": 115,
       "year": 2023,
       "page": 866
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisipone",
+      "source": "aas-index",
+      "venue": "apud Monasterium Hieronymianorum"
     }
   },
   {
@@ -43920,6 +44426,12 @@
       "volume": 115,
       "year": 2023,
       "page": 874
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisipone",
+      "source": "aas-index",
+      "venue": "apud Universitatem Catholicam Lusitanam"
     }
   },
   {
@@ -43962,6 +44474,12 @@
       "volume": 115,
       "year": 2023,
       "page": 886
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisipone",
+      "source": "aas-index",
+      "venue": "apud Hortos Eduardi VII"
     }
   },
   {
@@ -43983,6 +44501,12 @@
       "volume": 115,
       "year": 2023,
       "page": 890
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisipone",
+      "source": "aas-index",
+      "venue": "apud Institutum paroeciale de Serafina"
     }
   },
   {
@@ -44004,6 +44528,12 @@
       "volume": 115,
       "year": 2023,
       "page": 894
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisipone",
+      "source": "aas-index",
+      "venue": "apud Hortos Eduardi VII"
     }
   },
   {
@@ -44025,6 +44555,12 @@
       "volume": 115,
       "year": 2023,
       "page": 896
+    },
+    "place": {
+      "id": "fatima",
+      "printed": "Fatimae",
+      "source": "aas-index",
+      "venue": "apud Sacellum Apparitionum Sanctuarii Dominae Nostrae de Fatima"
     }
   },
   {
@@ -44046,6 +44582,12 @@
       "volume": 115,
       "year": 2023,
       "page": 898
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisipone",
+      "source": "aas-index",
+      "venue": "apud Hortos Tagi"
     }
   },
   {
@@ -44088,6 +44630,12 @@
       "volume": 115,
       "year": 2023,
       "page": 904
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisipone",
+      "source": "aas-index",
+      "venue": "apud Hortos Tagi"
     }
   },
   {
@@ -44130,6 +44678,12 @@
       "volume": 115,
       "year": 2023,
       "page": 901
+    },
+    "place": {
+      "id": "lisbon",
+      "printed": "Olisipone",
+      "source": "aas-index",
+      "venue": "apud Hortos Tagi"
     }
   },
   {
@@ -44334,6 +44888,11 @@
       "volume": 115,
       "year": 2023,
       "page": 1126
+    },
+    "place": {
+      "id": "ulaanbaatar",
+      "printed": "Ulanbatoriae",
+      "source": "aas-index"
     }
   },
   {
@@ -44461,6 +45020,11 @@
       "volume": 115,
       "year": 2023,
       "page": 1134
+    },
+    "place": {
+      "id": "marseille",
+      "printed": "Massiliae",
+      "source": "aas-index"
     }
   },
   {
@@ -44757,6 +45321,11 @@
       "volume": 115,
       "year": 2023,
       "page": 1242
+    },
+    "place": {
+      "id": "st-peters-square",
+      "printed": "foro Petriano",
+      "source": "aas-index"
     }
   },
   {
@@ -47050,6 +47619,11 @@
       "volume": 116,
       "year": 2024,
       "page": 583
+    },
+    "place": {
+      "id": "venice",
+      "printed": "Venetiis",
+      "source": "aas-index"
     }
   },
   {
@@ -47386,6 +47960,12 @@
       "volume": 116,
       "year": 2024,
       "page": 766
+    },
+    "place": {
+      "id": "verona",
+      "printed": "Veronae",
+      "source": "aas-index",
+      "venue": "apud Domum detentionis in municipio v.d. Montorio"
     }
   },
   {
@@ -47441,6 +48021,11 @@
       "volume": 116,
       "year": 2024,
       "page": 769
+    },
+    "place": {
+      "id": "verona",
+      "printed": "Veronae",
+      "source": "aas-index"
     }
   },
   {
@@ -47800,6 +48385,11 @@
       "volume": 116,
       "year": 2024,
       "page": 724
+    },
+    "place": {
+      "id": "vatican-gardens",
+      "printed": "Hortis Vaticanis",
+      "source": "aas-index"
     }
   },
   {
@@ -48276,6 +48866,11 @@
       "volume": 116,
       "year": 2024,
       "page": 1029
+    },
+    "place": {
+      "id": "trieste",
+      "printed": "Tergesti",
+      "source": "aas-index"
     }
   },
   {
@@ -48528,6 +49123,11 @@
       "volume": 116,
       "year": 2024,
       "page": 1144
+    },
+    "place": {
+      "id": "jakarta",
+      "printed": "Iacartae",
+      "source": "aas-index"
     }
   },
   {
@@ -49143,6 +49743,11 @@
       "volume": 116,
       "year": 2024,
       "page": 1330
+    },
+    "place": {
+      "id": "brussels",
+      "printed": "Bruxellis",
+      "source": "aas-index"
     }
   },
   {
@@ -49279,6 +49884,11 @@
       "volume": 116,
       "year": 2024,
       "page": 1444
+    },
+    "place": {
+      "id": "st-mary-major",
+      "printed": "Papali Basilica S. Mariae Maioris",
+      "source": "aas-index"
     }
   },
   {
@@ -49497,6 +50107,11 @@
       "volume": 116,
       "year": 2024,
       "page": 1458
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Papali Archibasilica S. Ioannis in Laterano",
+      "source": "aas-index"
     }
   },
   {
