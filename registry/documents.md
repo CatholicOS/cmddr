@@ -156,7 +156,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Sri Lanka](places/by-country/LK.md) (`LK`) | 3 | 1 |
 | [Sudan](places/by-country/SD.md) (`SD`) | 1 | 1 |
 | [Sweden](places/by-country/SE.md) (`SE`) | 1 | 1 |
-| [Switzerland](places/by-country/CH.md) (`CH`) | 6 | 2 |
+| [Switzerland](places/by-country/CH.md) (`CH`) | 6 | 3 |
 | [Tanzania](places/by-country/TZ.md) (`TZ`) | 1 | 1 |
 | [Thailand](places/by-country/TH.md) (`TH`) | 5 | 1 |
 | [Timor-Leste](places/by-country/TL.md) (`TL`) | 1 | 1 |

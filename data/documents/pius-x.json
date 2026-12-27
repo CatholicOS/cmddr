@@ -1955,7 +1955,7 @@
     }
   },
   {
-    "id": "mag:pius-x/mi-e-1904",
+    "id": "mag:pius-x/mi-e-ben-grata-1904",
     "title": "Qua Pius PP. X commendat studium Associationis Iuriscon­ sultorum Galliae in iuribus Dei, Ecclesiae et Christifidelium defendendis (i).",
     "idStatus": "minted",
     "genre": "discourse-address",
@@ -1967,7 +1967,7 @@
       "shelf": "ass/1904",
       "retrieved": "2026-09-22"
     },
-    "incipit": "Mi è",
+    "incipit": "Mi è ben grata",
     "sourceGenreLabel": "Allocutiones",
     "acta": {
       "series": "ASS",

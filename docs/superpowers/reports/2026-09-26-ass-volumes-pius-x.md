@@ -270,7 +270,7 @@ Of the 57 rows, 0 are answered by a curated reading at the same page (§5.1).
 
 ### 3.4 Created (ASS-born documents)
 
-59 documents carry an ASS shelf (`source.shelf` `ass/{year}`) in these volumes, 2 of them with an incipit an `ASS_INCIPITS` row quotes (marked †; the rest are the first two words of the opening, run on past a word that cannot end a phrase, spec §4.1). Read from `data/documents/`.
+59 documents carry an ASS shelf (`source.shelf` `ass/{year}`) in these volumes, 3 of them with an incipit an `ASS_INCIPITS` row quotes (marked †; the rest are the first two words of the opening, run on past a word that cannot end a phrase, spec §4.1). Read from `data/documents/`.
 
 | Document | Incipit | Reference | Genre | Characteristics | Opening |
 |---|---|---|---|---|---|
@@ -306,7 +306,7 @@ Of the 57 rows, 0 are answered by a curated reading at the same page (§5.1).
 | `mag:pius-x/martyrum-purpurata-1906` | Martyrum purpurata | ASS 40 (1907) 203 | apostolic-letter | in-forma-brevis | *Martyrum purpurata sanguine vel ab ipsis primordiis Ecclesia* |
 | `mag:pius-x/maximae-sint-1905` | Maximae sint | ASS 37 (1904) 768 | discourse-address | — | *Maximae sint tibi grates, Venerabilis Frater, qui diserta* |
 | `mag:pius-x/mentre-ci-accingiamo-1903` | Mentre Ci accingiamo † | ASS 36 (1903) 285 | apostolic-letter | in-forma-brevis | *Mentre Ci accingiamo a restaurare Turnan genere in* |
-| `mag:pius-x/mi-e-1904` | Mi è | ASS 37 (1904) 359 | discourse-address | — | *Mi è ben grata la vostra presenza, o* |
+| `mag:pius-x/mi-e-ben-grata-1904` | Mi è ben grata † | ASS 37 (1904) 359 | discourse-address | — | *Mi è ben grata la vostra presenza, o* |
 | `mag:pius-x/nobis-cum-animo-1906` | Nobis cum animo | ASS 39 (1906) 582 | discourse-address | — | *Nobis cum animo reputantibus quid hodie potius cum* |
 | `mag:pius-x/non-paghi-1904` | Non paghi | ASS 36 (1903) 711 | letter | — | *Non paghi di tributare per Noi stessi, siccome* |
 | `mag:pius-x/nullo-sane-1906` | Nullo sane | ASS 40 (1907) 457 | apostolic-letter | in-forma-brevis | *Nullo sane tempore in Ecclesia Domini héroes defuere,* |
@@ -426,7 +426,7 @@ All 172 documents citing these volumes: 113 shelf records (matched by the join) 
 | `mag:pius-x/novies-saecularia-1904` | shelf | letter | 1904-09-21 | ASS 37 (1904) 148 |
 | `mag:pius-x/si-nous-1904` | ASS-born | discourse-address | 1904-09-23 | ASS 37 (1904) 231 |
 | `mag:pius-x/reconforte-par-les-nobles-1904` | ASS-born | discourse-address | 1904-09-25 | ASS 37 (1904) 296 |
-| `mag:pius-x/mi-e-1904` | ASS-born | discourse-address | 1904-10-15 | ASS 37 (1904) 359 |
+| `mag:pius-x/mi-e-ben-grata-1904` | ASS-born | discourse-address | 1904-10-15 | ASS 37 (1904) 359 |
 | `mag:pius-x/e-peractis-1904` | shelf | letter | 1904-10-17 | ASS 39 (1906) 199 |
 | `mag:pius-x/africam-terram-1904` | ASS-born | apostolic-letter | 1904-10-23 | ASS 38 (1905) 197 |
 | `mag:pius-x/de-fortissimis-1904` | ASS-born | apostolic-letter | 1904-11-01 | ASS 39 (1906) 145 |

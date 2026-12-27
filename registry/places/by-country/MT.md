@@ -11,15 +11,15 @@ a site taking the country of the place it lies within (places and journeys spec 
 
 | Place | Documents |
 | --- | --- |
+| [Cottonera](../by-place/cottonera.md) | 1 |
 | [Floriana](../by-place/floriana.md) | 1 |
-| [Malta](../by-place/malta.md) | 1 |
 | [Rabat](../by-place/rabat-malta.md) | 2 |
 
 ## Documents
 
 | ID | Title | Genre | Issuer | Date | Place | Acta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1990-05-26` † | Melitae, ad opifices | discourse-address | `rp:ioannes-paulus-ii` | 1990-05-26 | *Address in [Malta](../by-place/malta.md), 26 May 1990* | AAS 83 (1991) 59 |
+| `mag:ioannes-paulus-ii/discourse-address-1990-05-26` † | Melitae, ad opifices | discourse-address | `rp:ioannes-paulus-ii` | 1990-05-26 | *Address at [Cottonera](../by-place/cottonera.md), 26 May 1990* | AAS 83 (1991) 59 |
 | `mag:benedictus-xvi/discourse-address-2010-04-17-2` † | Dum Summus Pontifex invisit Specum sancti Pauli in urbe Rabat | discourse-address | `rp:benedictus-xvi` | 2010-04-17 | *Address at [Rabat](../by-place/rabat-malta.md), 17 April 2010* | AAS 102 (2010) 287 |
 | `mag:benedictus-xvi/homily-2010-04-18` † | Iter Apostolicam in Insulam Melitensem:In eucharistica celebratione Florianae habita | homily | `rp:benedictus-xvi` | 2010-04-18 | *Homily at [Floriana](../by-place/floriana.md), 18 April 2010* | AAS 102 (2010) 281 |
 | `mag:franciscus-i/discourse-address-2022-04-03-1` † | Visitatio cavernae Sancti Pauli (in Basilica Sancti Pauli, Rabati Melitae) | discourse-address | `rp:franciscus-i` | 2022-04-03 | *Address at [Rabat](../by-place/rabat-malta.md), 3 April 2022* | AAS 114 (2022) 643 |

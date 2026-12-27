@@ -14,14 +14,14 @@ a site taking the country of the place it lies within (places and journeys spec 
 | [Ankara](../by-place/ankara.md) | 1 |
 | [Ephesus](../by-place/ephesus.md) | 1 |
 | [Istanbul](../by-place/istanbul.md) | 1 |
-| [İzmir](../by-place/izmir.md) | 1 |
+| [Smyrna](../by-place/izmir.md) | 1 |
 
 ## Documents
 
 | ID | Title | Genre | Issuer | Date | Place | Acta |
 | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1979-11-29-2` † | Constantinopoli, in templo S. Georgii ad Demetrium I, Patriarcham Orthodoxum salutationis verba | discourse-address | `rp:ioannes-paulus-ii` | 1979-11-29 | *Address at [Istanbul](../by-place/istanbul.md), 29 November 1979*, in templo S. Georgii | AAS 71 (1979) 1589 |
-| `mag:ioannes-paulus-ii/discourse-address-1979-11-30-3` † | In urbis Smyrnae aëronavium portu allocutio | discourse-address | `rp:ioannes-paulus-ii` | 1979-11-30 | *Address at [İzmir](../by-place/izmir.md), 30 November 1979*, in aëronavium portu | AAS 71 (1979) 1612 |
+| `mag:ioannes-paulus-ii/discourse-address-1979-11-30-3` † | In urbis Smyrnae aëronavium portu allocutio | discourse-address | `rp:ioannes-paulus-ii` | 1979-11-30 | *Address at [Smyrna](../by-place/izmir.md), 30 November 1979*, in aëronavium portu | AAS 71 (1979) 1612 |
 | `mag:ioannes-paulus-ii/homily-1979-11-30` † | Ephesi, ad domum B.M.V, habita inter Missarum sollemnia homilia | homily | `rp:ioannes-paulus-ii` | 1979-11-30 | *Homily at [Ephesus](../by-place/ephesus.md), 30 November 1979* | AAS 71 (1979) 1608 |
 | `mag:benedictus-xvi/discourse-address-2006-11-28-1` † | Summus Pontifex convenit Praesidem a Religiosis Negotiis apud « Diyanet » Ancyrana in urbe | discourse-address | `rp:benedictus-xvi` | 2006-11-28 | *Address at [Ankara](../by-place/ankara.md), 28 November 2006* | AAS 98 (2006) 902 |
 
