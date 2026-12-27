@@ -11,15 +11,15 @@ a site taking the country of the place it lies within (places and journeys spec 
 
 | Place | Documents |
 | --- | --- |
-| [Vagharshapat](../by-place/vagharshapat.md) | 2 |
+| [Etchmiadzin](../by-place/vagharshapat.md) | 2 |
 | [Yerevan](../by-place/yerevan.md) | 1 |
 
 ## Documents
 
 | ID | Title | Genre | Issuer | Date | Place | Acta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mag:franciscus-i/discourse-address-2016-06-24-1` † | Iter Apostolicum in Armeniam. Dum Summus Pontifex salutat fideles adstantes precantesque apud Apostolicam Armeniam Cathedralem in urbe sancta Etchmiadzin | discourse-address | `rp:franciscus-i` | 2016-06-24 | *Address at [Vagharshapat](../by-place/vagharshapat.md), 24 June 2016* | AAS 108 (2016) 773 |
+| `mag:franciscus-i/discourse-address-2016-06-24-1` † | Iter Apostolicum in Armeniam. Dum Summus Pontifex salutat fideles adstantes precantesque apud Apostolicam Armeniam Cathedralem in urbe sancta Etchmiadzin | discourse-address | `rp:franciscus-i` | 2016-06-24 | *Address at [Etchmiadzin](../by-place/vagharshapat.md), 24 June 2016* | AAS 108 (2016) 773 |
 | `mag:franciscus-i/discourse-address-2016-06-25` † | Iter Apostolicum in Armeniam. Accidente Oecumenico Conventu precationis pro pace fovenda in urbe Yerevan | discourse-address | `rp:franciscus-i` | 2016-06-25 | *Address at [Yerevan](../by-place/yerevan.md), 25 June 2016* | AAS 108 (2016) 783 |
-| `mag:franciscus-i/homily-2016-06-26` † | Iter Apostolicum in Armeniam. Dum Summus Pontifex Episcopos Armenios Catholicos invisit atque Divinam Liturgiam celebrat, in urbe sancta Etchmiadzin | homily | `rp:franciscus-i` | 2016-06-26 | *Homily at [Vagharshapat](../by-place/vagharshapat.md), 26 June 2016* | AAS 108 (2016) 787 |
+| `mag:franciscus-i/homily-2016-06-26` † | Iter Apostolicum in Armeniam. Dum Summus Pontifex Episcopos Armenios Catholicos invisit atque Divinam Liturgiam celebrat, in urbe sancta Etchmiadzin | homily | `rp:franciscus-i` | 2016-06-26 | *Homily at [Etchmiadzin](../by-place/vagharshapat.md), 26 June 2016* | AAS 108 (2016) 787 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

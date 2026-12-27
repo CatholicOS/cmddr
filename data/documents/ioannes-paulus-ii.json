@@ -37035,8 +37035,7 @@
     "place": {
       "id": "ars-sur-formans",
       "printed": "Ars",
-      "source": "aas-index",
-      "near": true
+      "source": "aas-index"
     }
   },
   {
@@ -56962,7 +56961,7 @@
       "page": 59
     },
     "place": {
-      "id": "malta",
+      "id": "cottonera",
       "printed": "Melitae",
       "source": "aas-index"
     }
@@ -61590,10 +61589,9 @@
       "page": 311
     },
     "place": {
-      "id": "mantua",
+      "id": "castiglione-delle-stiviere",
       "printed": "Mantuam",
-      "source": "aas-index",
-      "near": true
+      "source": "aas-index"
     }
   },
   {

@@ -8196,6 +8196,16 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/homily-2006-05-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 98,
+   "year": 2006,
+   "page": 465
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/homily-2006-05-28",
   "idStatus": "provisional",
   "acta": {
@@ -30271,6 +30281,16 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-i/discourse-address-1978-09-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 70,
+   "year": 1978,
+   "page": 746
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-i/discourse-address-1978-09-28",
   "idStatus": "provisional",
   "acta": {
@@ -30278,6 +30298,16 @@
    "volume": 70,
    "year": 1978,
    "page": 768
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-i/homily-1978-09-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 70,
+   "year": 1978,
+   "page": 747
   }
  },
  {
@@ -81745,6 +81775,17 @@
   }
  },
  {
+  "id": "mag:pius-x/i-sentimenti-1906",
+  "idStatus": "minted",
+  "incipit": "I sentimenti",
+  "acta": {
+   "series": "ASS",
+   "volume": 39,
+   "year": 1906,
+   "page": 28
+  }
+ },
+ {
   "id": "mag:pius-x/iamdudum-noveramus-1913",
   "idStatus": "minted",
   "incipit": "Iamdudum noveramus",
@@ -81874,6 +81915,17 @@
    "volume": 2,
    "year": 1910,
    "page": 503
+  }
+ },
+ {
+  "id": "mag:pius-x/io-avrei-voluto-1904",
+  "idStatus": "minted",
+  "incipit": "Io avrei voluto",
+  "acta": {
+   "series": "ASS",
+   "volume": 37,
+   "year": 1904,
+   "page": 433
   }
  },
  {
@@ -82086,9 +82138,9 @@
   }
  },
  {
-  "id": "mag:pius-x/mi-e-1904",
+  "id": "mag:pius-x/mi-e-ben-grata-1904",
   "idStatus": "minted",
-  "incipit": "Mi è",
+  "incipit": "Mi è ben grata",
   "acta": {
    "series": "ASS",
    "volume": 37,

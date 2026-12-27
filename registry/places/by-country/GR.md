@@ -11,12 +11,12 @@ a site taking the country of the place it lies within (places and journeys spec 
 
 | Place | Documents |
 | --- | --- |
-| [Lesbos](../by-place/lesbos.md) | 1 |
+| [Lesvos](../by-place/lesbos.md) | 1 |
 
 ## Documents
 
 | ID | Title | Genre | Issuer | Date | Place | Acta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mag:franciscus-i/discourse-address-2016-04-16-1` † | Ad profugos apud campum receptorium vulgo Maria refugee camp in insula Lesbo | discourse-address | `rp:franciscus-i` | 2016-04-16 | *Address in [Lesbos](../by-place/lesbos.md), 16 April 2016* | AAS 108 (2016) 551 |
+| `mag:franciscus-i/discourse-address-2016-04-16-1` † | Ad profugos apud campum receptorium vulgo Maria refugee camp in insula Lesbo | discourse-address | `rp:franciscus-i` | 2016-04-16 | *Address in [Lesvos](../by-place/lesbos.md), 16 April 2016* | AAS 108 (2016) 551 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

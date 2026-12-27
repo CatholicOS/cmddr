@@ -71,7 +71,16 @@ describe('assIncipit (ASS-born documents spec §4.1)', () => {
     it('takes the owner exception for ASS 36 (1903) 285 from its curated row', () => {
       expect(assIncipit(entry('Mentre Ci accingiamo a restaurare Turnan genere in', 36, 285))).toEqual({ incipit: 'Mentre Ci accingiamo', curated: true });
       expect(ASS_INCIPITS['ASS:36:285']!.citation).toMatch(/^Owner ruling 2026-12-23, following AAS vernacular precedent/);
-      expect(Object.keys(ASS_INCIPITS)).toEqual(['ASS:36:285']);
+      expect(Object.keys(ASS_INCIPITS)).toEqual(['ASS:36:285', 'ASS:37:359', 'ASS:37:433']);
+    });
+    it('runs an Italian copula on to its complement by the curated row for ASS 37 (1904) 359 (owner ruling 2026-12-27)', () => {
+      expect(assIncipit(entry('Mi è ben grata la vostra presenza, o', 37, 358))).toEqual({ incipit: 'Mi è', curated: false });
+      expect(assIncipit(entry('Mi è ben grata la vostra presenza, o', 37, 359))).toEqual({ incipit: 'Mi è ben grata', curated: true });
+      expect(ASS_INCIPITS['ASS:37:359']!.citation).toMatch(/^Owner ruling 2026-12-27/);
+    });
+    it('runs an Italian auxiliary on to its participle by the curated row for ASS 37 (1904) 433, as the AAS index does', () => {
+      expect(assIncipit(entry('Io avrei voluto ricevervi ad uno ad uno,', 37, 432))).toEqual({ incipit: 'Io avrei', curated: false });
+      expect(assIncipit(entry('Io avrei voluto ricevervi ad uno ad uno,', 37, 433))).toEqual({ incipit: 'Io avrei voluto', curated: true });
     });
   });
   it('lets a curated row win', () => {

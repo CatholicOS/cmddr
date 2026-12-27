@@ -23403,10 +23403,9 @@
       "page": 1003
     },
     "place": {
-      "id": "geneva",
+      "id": "le-grand-saconnex",
       "printed": "Palexpo Genevae",
-      "source": "aas-index",
-      "near": true
+      "source": "aas-index"
     }
   },
   {
@@ -38222,7 +38221,7 @@
       "page": 643
     },
     "place": {
-      "id": "st-pauls-outside-the-walls",
+      "id": "rabat-malta",
       "printed": "Basilica Sancti Pauli",
       "source": "aas-index"
     }

@@ -220,8 +220,12 @@ describe('the harvested place field', () => {
     expect(at(83, 652).map((d) => d.place)).toEqual([{ id: 'pagani', printed: 'Luceriam Alfaternam', source: 'aas-index' }]);
   });
 
-  it('keeps Palexpo, outside Geneva, near Geneva (AAS 110 (2018) 1003)', () => {
-    expect(at(110, 1003).map((d) => d.place)).toEqual([{ id: 'geneva', printed: 'Palexpo Genevae', source: 'aas-index', near: true }]);
+  it('gives Palexpo its commune, Le Grand-Saconnex, not near Geneva (AAS 110 (2018) 1003; owner ruling 2026-12-27)', () => {
+    expect(at(110, 1003).map((d) => d.place)).toEqual([{ id: 'le-grand-saconnex', printed: 'Palexpo Genevae', source: 'aas-index' }]);
+  });
+
+  it('gives the address to the workers of Malta Cottonera, where vatican.va places it (AAS 83 (1991) 59; owner ruling 2026-12-27)', () => {
+    expect(at(83, 59).map((d) => d.place)).toEqual([{ id: 'cottonera', printed: 'Melitae', source: 'aas-index' }]);
   });
 
   it('gives AAS 63 (1971) 81, the Mass at the airport, Colombo, from the line before (PLACE_OVERRIDES)', () => {

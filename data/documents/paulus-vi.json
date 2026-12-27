@@ -32750,6 +32750,12 @@
       "volume": 63,
       "year": 1971,
       "page": 51
+    },
+    "place": {
+      "id": "sydney",
+      "printed": "Sydneyensi",
+      "source": "aas-index",
+      "carried": true
     }
   },
   {
@@ -32771,6 +32777,13 @@
       "volume": 63,
       "year": 1971,
       "page": 52
+    },
+    "place": {
+      "id": "sydney",
+      "printed": "Sydneyensi",
+      "source": "aas-index",
+      "venue": "in ecclesia cathedrali",
+      "carried": true
     }
   },
   {

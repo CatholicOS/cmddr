@@ -295,6 +295,53 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-i/discourse-address-1978-09-23",
+    "title": "Ad Romanae Civitatis supremum Moderatorem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-i",
+    "issuerType": "pope",
+    "date": "1978-09-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Allocutiones",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 746
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-i/homily-1978-09-23",
+    "title": "In Lateranensi Basilica, die quo eiusdem possessionem cepit, Romanae dioecesis Episcopus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-i",
+    "issuerType": "pope",
+    "date": "1978-09-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
+      "shelf": "aas/1978",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Homiliae",
+    "acta": {
+      "series": "AAS",
+      "volume": 70,
+      "year": 1978,
+      "page": 747
+    },
+    "place": {
+      "id": "lateran-basilica",
+      "printed": "Lateranensi Basilica",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-i/discourse-address-1978-09-28",
     "title": "Ad quosdam sacros Praesules Insularum Philippinarum, occasione oblata eorum visitationis «Ad limina»",
     "idStatus": "provisional",

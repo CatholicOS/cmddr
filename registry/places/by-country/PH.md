@@ -12,7 +12,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 | Place | Documents |
 | --- | --- |
 | [Cebu City](../by-place/cebu-city.md) | 1 |
-| [Davao City](../by-place/davao-city.md) | 1 |
+| [Davao](../by-place/davao-city.md) | 1 |
 | [Manila](../by-place/manila.md) | 6 |
 
 ## Documents
@@ -26,6 +26,6 @@ a site taking the country of the place it lies within (places and journeys spec 
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-18` † | Manilae, ad nationum Legatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-18 | *Address at [Manila](../by-place/manila.md), 18 February 1981* | AAS 73 (1981) 350 |
 | `mag:ioannes-paulus-ii/homily-1981-02-18` † | In sollemnibus Manilae habitis ob decretos Ven. Dei Servis Laurentio Ruiz et Sociis eius beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1981-02-18 | *Homily at [Manila](../by-place/manila.md), 18 February 1981* | AAS 73 (1981) 340 |
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-19` † | Caebuae, ad Presbyteros et sacrorum alumnos habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-19 | *Address at [Cebu City](../by-place/cebu-city.md), 19 February 1981* | AAS 73 (1981) 356 |
-| `mag:ioannes-paulus-ii/homily-1981-02-19` † | In aëronavium portu, apud urbem « Davao », a Summo Pontifice sacris pro populo litante habita | homily | `rp:ioannes-paulus-ii` | 1981-02-19 | *Homily near [Davao City](../by-place/davao-city.md), 19 February 1981* | AAS 73 (1981) 368 |
+| `mag:ioannes-paulus-ii/homily-1981-02-19` † | In aëronavium portu, apud urbem « Davao », a Summo Pontifice sacris pro populo litante habita | homily | `rp:ioannes-paulus-ii` | 1981-02-19 | *Homily near [Davao](../by-place/davao-city.md), 19 February 1981* | AAS 73 (1981) 368 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.
