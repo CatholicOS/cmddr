@@ -336,6 +336,38 @@ export function readPlaceForms(description: string): { forms: PrintedForm[]; sam
   };
 }
 
+/** The building nouns of the venue rule (readVenueCity), in the ablative, either case. */
+const VENUE_CITY_NOUNS = ['platea', 'plateam', 'foro', 'forum', 'stadio', 'stadium', 'templo', 'aede', 'aedibus', 'basilica', 'ecclesia',
+  'cathedrali', 'sanctuario', 'aëroportu', 'aeroportu', 'aëriportu', 'campo', 'area', 'hortis', 'palatio', 'aula', 'paroecia', 'seminario',
+  'collegio', 'universitate', 'domo', 'centro', 'coemeterio', 'monasterio'].flatMap((n) => [n, n[0]!.toUpperCase() + n.slice(1)]).join('|');
+/** `in <building> (up to four words) <City>`, the city one capitalised word in -ae, -i or -is closing the clause. */
+const VENUE_CITY = new RegExp(String.raw`\b[Ii]n\s+(?:(?![Ii]n\b)\p{L}+\s+){0,2}?(?:${VENUE_CITY_NOUNS})\b(?:\s+(?:«[^»]{1,50}»|[\p{L}.'’-]+)){0,4}?\s+(\p{Lu}[\p{L}'’-]*(?:ae|i|is))(?=\s*(?:$|[,;:.)]|\s(?:ad|habit\w*|fact\w*|ob|occasione|et|atque|dum|a\s+Summo|cum)\b))`, 'gu');
+/** Genitives of saints, persons, titles and countries closing a building phrase: never the city. */
+const VENUE_CITY_NOT = /^(?:Mariae|Virginis|Petri|Pauli|Ioannis|Iosephi|Dei|Domini|Christi|Iesu|Ecclesiae|Sancti|Sanctae|Beati|Beatae|Apostoli|Apostolorum|Italiae|Galliae|Hispaniae|Germaniae|Poloniae|Americae|Africae|Europae|Asiae|Indiae|Urbi|Pontificis|Patris|Cordis|Crucis|Spiritus|Trinitatis|Annae|Francisci|Antonii|Benedicti|Ignatii|Augustini|Dominici|Laurentii|Stephani|Andreae|Iacobi|Nicolai|Martini|Georgii|Michaelis|Gabrielis|Raphaelis|Sebastiani|Agnetis|Ceciliae|Teresiae|Catharinae|Ritae|Luciae|Clarae|Helenae|Monicae|Bernardi|Bonaventurae|Thomae|Lucae|Marci|Matthaei|Philippi|Bartholomaei|Simonis|Iudae|Mattiae|Barnabae|Timothei|Titi|Silvestri|Gregorii|Leonis|Pii|Clementis|Sixti|Innocentii|Bonifatii|Urbani|Callixti|Fabiani|Cornelii|Cypriani|Ambrosii|Hieronymi|Basilii|Athanasii|Chrysostomi|Cyrilli|Methodii|Carmeli|Lauretanae|Pompeianae|Guadalupensis)$/u;
+/** The word before the city that makes it a genitive of a saint, a person or a building, not a city. */
+const VENUE_CITY_AFTER = /^(?:S\.|SS\.|Sancti|Sanctae|Sanctorum|B\.|Beati|Beatae|BMV|Dominae|Nostrae|de|Mariae|Palatii|Praesidis|Archiepiscopi|collis)$/u;
+
+/**
+ * The venue rule (owner, 2026-12-27; venues-and-angelus-marker spec §2): the cities a line prints closing a
+ * building phrase, `in <building> (up to four words) <City>` (*in Platea Maiore Bononiae*, *in Palatio
+ * Gubernationis Limae*), each with the phrase as its venue, in line order. A candidate only: it is read for a
+ * line the reader reads no place for (placesForEntries gives none), and the place is given only where the
+ * gazetteer already knows the form (resolveVenue, gazetteer.ts), so the rule adds no form to the gazetteer and
+ * never sets a reading aside.
+ */
+export function readVenueCity(description: string): Array<{ printed: string; venue: string }> {
+  const t = lineWords(description);
+  const out: Array<{ printed: string; venue: string }> = [];
+  for (const m of t.matchAll(VENUE_CITY)) {
+    const city = m[1]!;
+    const venue = m[0].slice(0, m[0].length - city.length).trim().replace(/^In\b/u, 'in');
+    const prev = venue.split(/\s+/).pop() ?? '';
+    if (VENUE_CITY_NOT.test(city) || VENUE_CITY_AFTER.test(prev)) continue;
+    out.push({ printed: city, venue });
+  }
+  return out;
+}
+
 /**
  * Whether a line names a place in a form not read: travel (*adventus*, *discessus*, *profectio*, *versus*,
  * *iter*), a city, town or island named by its noun, an airport, the departure *ex urbe*. Such a line

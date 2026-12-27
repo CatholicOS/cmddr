@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readPlace, readPlaceForms, placesForEntries, placeKey } from '../src/places/read.js';
+import { readPlace, readPlaceForms, readVenueCity, placesForEntries, placeKey } from '../src/places/read.js';
 import { actaSource, loadActaIndexes } from '../src/acta/join.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import { addressRuled, ITINERA } from '../src/acta/address.js';
@@ -272,5 +272,34 @@ describe('placeKey over every fixture', () => {
       else seen.set(k, at);
     }
     expect(dups).toEqual([]);
+  });
+});
+
+describe('readVenueCity: a city closing a building phrase, read only where the line reads no other form (owner, 2026-12-27)', () => {
+  it('reads the building as the venue and the city word after it (AAS 109 (2017) 1102, 110 (2018) 311)', () => {
+    expect(readVenueCity('Summus Pontifex convenit operarios, opere carentes, Delgatos v. Unindustria, opificum Collegia, v. Confcooperative et Legacoop, et recitat orationem « Angelus » in Platea Maiore Bononiae'))
+      .toEqual([{ printed: 'Bononiae', venue: 'in Platea Maiore' }]);
+    expect(readVenueCity('Summus Pontifex salutat Auctoritates, cum Societate Civili et cum Corpore Legatorum in Palatio Gubernationis Limae'))
+      .toEqual([{ printed: 'Limae', venue: 'in Palatio Gubernationis' }]);
+  });
+
+  it('keeps the venue to the building phrase itself (AAS 112 (2020) 1093) and writes its *in* in lower case (AAS 61 (1969) 503)', () => {
+    expect(readVenueCity('Occasione XXXIV Occursus pro pace a Communitate Sancti Aegidii provecti in « spiritu Assisii » in foro Capitolino Romae'))
+      .toEqual([{ printed: 'Romae', venue: 'in foro Capitolino' }]);
+    expect(readVenueCity('In Aedibus Consilii Oecumenici Ecclesiarum Genavae habita')).toEqual([{ printed: 'Genavae', venue: 'in Aedibus Consilii Oecumenici Ecclesiarum' }]);
+  });
+
+  it("skips a saint's or a person's genitive after the building", () => {
+    expect(readVenueCity('Quam habuit in Ecclesia S. Ludovici, Francorum Regis')).toEqual([]);
+    expect(readVenueCity('Ad Patres in Basilica Sancti Petri')).toEqual([]);
+  });
+
+  it('gives a non-place genitive as a candidate only: the gazetteer gate (resolveVenue) refuses it', () => {
+    expect(readVenueCity('In Aedibus Excellentissimi Viri Ugandensis Reipublicae Praesidis habita').map((c) => c.printed)).toEqual(['Praesidis']);
+  });
+
+  it('leaves the reader itself unchanged: a line it already reads keeps its reading (In aëroportu urbis Puebla)', () => {
+    expect(readPlace('In aëroportu urbis Puebla')).toEqual({ printed: 'Puebla', venue: 'in aëroportu' });
+    expect(readPlace('Summus Pontifex salutat Episcopos in Palatio Archiepiscopali Limae')).toBeNull();
   });
 });

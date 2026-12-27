@@ -12,7 +12,8 @@
  *   acts: there only the entry whose title (actaTitle) is the record's speaks for it, and failing one, no
  *   place is given and the record is listed in `sharedPage`, since one act must not take the other's place.
  * - An entry the reader reads no place for takes the place a curated override gives it (`printed: null`,
- *   resolveUnread: the line before's, AAS 63 (1971) 81 at Colombo's airport).
+ *   resolveUnread: the line before's, AAS 63 (1971) 81 at Colombo's airport); failing one, the city closing
+ *   a building phrase, where the gazetteer already knows its form (resolveVenue: *in Platea Maiore Bononiae*).
  * - One place per act. Its entries naming one place (or one place and a place it lies within, spec §7a:
  *   Fatima against Ourém is no conflict) give it; entries naming two different places, or a place beside a
  *   reading that does not resolve, give none and the record is listed in `conflicting` (plan, Review Focus 4).
@@ -30,7 +31,7 @@ import { ACTA_REPRINTS, ACTA_SHARED_PAGES, overrideKey } from '../acta/curation.
 import type { ActaEntry } from '../acta/index.js';
 import { actaTitle } from '../acta/create.js';
 import { PLACE_GENRES, type DocumentPlace, type DocumentRecord } from '../types.js';
-import { liesWithin, resolveReading, resolveUnread, type GazetteerEntry, type Resolved } from './gazetteer.js';
+import { liesWithin, resolveReading, resolveUnread, resolveVenue, type GazetteerEntry, type Resolved } from './gazetteer.js';
 import { placeKey, placesForEntries } from './read.js';
 
 /** The reference a record or an entry is matched by: `AAS:71:100`, `AAS:9-I:417`. */
@@ -103,7 +104,7 @@ export function applyPlaces(docs: DocumentRecord[], entries: readonly ActaEntry[
     const ref = refOf(d.acta);
     const placeOf = (e: ActaEntry): Resolved | null => {
       const r = readings.get(placeKey(e));
-      return r !== undefined ? resolveReading(gazetteer, r, e) : resolveUnread(gazetteer, e);
+      return r !== undefined ? resolveReading(gazetteer, r, e) : resolveUnread(gazetteer, e) ?? resolveVenue(gazetteer, e);
     };
     let primary = own.get(ref) ?? [];
     if (primary.length > 1 && primary.some((e) => e.date === d.date)) primary = primary.filter((e) => e.date === d.date);

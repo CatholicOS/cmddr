@@ -9,7 +9,7 @@
  * found two or more places for resolves to `'ambiguous'` until a curated row names one (Review Focus 3).
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { readPlaceForms, placeText, type PlaceReading } from './read.js';
+import { readPlaceForms, readVenueCity, placeText, type PlaceReading } from './read.js';
 import { PLACE_OVERRIDES, overrideKeyOf } from './curation.js';
 import type { ActaEntry } from '../acta/index.js';
 
@@ -91,7 +91,7 @@ export function liesWithin(g: Map<string, GazetteerEntry>, a: string, b: string)
 
 /** What an entry's reading resolves to. */
 export type Resolved =
-  | { kind: 'place'; id: string; printed: string; venue?: string; carried?: true; near?: true; override?: string; collapsed?: string[] }
+  | { kind: 'place'; id: string; printed: string; venue?: string; carried?: true; near?: true; override?: string; collapsed?: string[]; venueRule?: true }
   | { kind: 'unresolved'; printed: string }
   | { kind: 'ambiguous'; printed: string }
   | { kind: 'two-places'; printed: string[] };
@@ -154,4 +154,20 @@ export function resolveUnread(
   const o = PLACE_OVERRIDES.find((x) => x.key === overrideKeyOf(entry) && x.printed === null);
   if (o === undefined || !g.has(o.place)) return null;
   return { kind: 'place', id: o.place, printed: o.from!, ...(o.venue ? { venue: o.venue } : {}), carried: true, override: o.key };
+}
+
+/**
+ * The place of an entry the reader reads none for, by the venue rule (readVenueCity, read.ts): the first city
+ * closing a building phrase whose form the gazetteer already resolves to a place, the phrase its venue. `null`
+ * where no candidate resolves: a form the gazetteer lacks (a non-place genitive, *Praesidis*) is never placed.
+ */
+export function resolveVenue(
+  g: Map<string, GazetteerEntry>,
+  entry: Pick<ActaEntry, 'incipit' | 'quoted' | 'description' | 'category' | 'raw'>,
+): Extract<Resolved, { kind: 'place' }> | null {
+  for (const c of readVenueCity(placeText(entry))) {
+    const id = resolveForm(g, c.printed);
+    if (id !== null && id !== 'ambiguous') return { kind: 'place', id, printed: c.printed, venue: c.venue, venueRule: true };
+  }
+  return null;
 }

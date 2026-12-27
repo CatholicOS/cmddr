@@ -19,8 +19,8 @@
 import { citeRef, loadActaIndexes } from './src/acta/join.js';
 import { addressRuled } from './src/acta/address.js';
 import { categoryForHeading } from './src/acta/categories.js';
-import { entryText, lineWords, placeKey, placesForEntries, placeText, readPlaceForms, type PlaceReading } from './src/places/read.js';
-import { formStatus, loadGazetteer, resolveForm, resolveReading, resolveUnread, REVIEW_PATH, type ReviewItem } from './src/places/gazetteer.js';
+import { entryText, lineWords, placeKey, placesForEntries, placeText, readPlaceForms, readVenueCity, type PlaceReading } from './src/places/read.js';
+import { formStatus, loadGazetteer, resolveForm, resolveReading, resolveUnread, resolveVenue, REVIEW_PATH, type ReviewItem } from './src/places/gazetteer.js';
 import { PLACE_OVERRIDES, PLACE_ROWS } from './src/places/curation.js';
 import { readFileSync, readdirSync } from 'node:fs';
 import { reapplyPlaces } from './src/places/apply.js';
@@ -230,6 +230,15 @@ for (const e of entries) {
   const x = resolveUnread(g, e);
   if (x !== null) overridden.push(`- ${sample(e)}: no place read; ${code(x.id)} given, as ${code(x.printed)}${x.venue ? `, ${code(x.venue)}` : ''} (PLACE_OVERRIDES ${code(x.override!)})`);
 }
+// The venue rule (resolveVenue): the city closing a building phrase on a line the reader reads no place for and no override places.
+const byVenue: string[] = [];
+const venueRefused: string[] = [];
+for (const e of entries) {
+  if (reading(e) !== undefined || resolveUnread(g, e) !== null) continue;
+  const x = resolveVenue(g, e);
+  if (x !== null) byVenue.push(`- ${sample(e)}: ${code(x.printed)} gives ${code(x.id)}, venue ${code(x.venue!)}`);
+  else for (const c of readVenueCity(placeText(e))) venueRefused.push(c.printed);
+}
 const status = { auto: 0, reviewed: 0, unresolved: 0 };
 for (const e of g.values()) status[e.status]++;
 p('');
@@ -251,6 +260,12 @@ p('### 7.2 The overrides');
 p();
 if (overridden.length === 0) p('None.');
 for (const l of overridden) p(l);
+p();
+p('### 7.2a The venue rule');
+p();
+p(`A line the reader reads no place for, and no override places, is read once more for a city closing a building phrase, \`in <building> (up to four words) <City>\` (*in Platea Maiore Bononiae*; \`readVenueCity\`, read.ts): the place is given only where the gazetteer already knows the form (\`resolveVenue\`, gazetteer.ts), so the rule adds no form to the gazetteer and never sets a reading aside (owner, 2026-12-27; venues-and-angelus-marker spec §2). ${byVenue.length} ${byVenue.length === 1 ? 'entry is' : 'entries are'} placed so; ${venueRefused.length} candidate ${venueRefused.length === 1 ? 'form' : 'forms'} the gazetteer does not know ${venueRefused.length === 1 ? 'is' : 'are'} refused${venueRefused.length === 0 ? '' : ` (${[...new Set(venueRefused)].sort(cmp).map(code).join(', ')})`}.`);
+p();
+for (const l of byVenue) p(l);
 p();
 p('### 7.3 Resolved readings by country');
 p();
