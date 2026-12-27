@@ -570,7 +570,7 @@ Concrete documents live in [`data/documents/`](data/documents/), rendered as
 `npm run harvest` and checked by `npm run validate`; see
 [SCHEMA.md](SCHEMA.md#identifier-minting).
 
-A homily or an address whose line in the AAS index prints where it was given carries a `place`: a place of the gazetteer,
+A homily, an address or an Angelus address whose line in the AAS index prints where it was given carries a `place`: a place of the gazetteer,
 [`data/gazetteer.json`](data/gazetteer.json), each with its Wikidata item, English label and country, built by
 `npm run gazetteer -- --offline` from the committed Wikidata answers (`tools/fixtures/gazetteer/wikidata/`) and the curated
 rows of `tools/src/places/curation.ts`. Offline, a form missing from that cache is an error; `npm run gazetteer` without

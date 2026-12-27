@@ -174,7 +174,7 @@
           "description": "The place is printed once on a group's lead line and carried to the act's ditto line (places and journeys spec §7a)."
         }
       },
-      "description": "Where the act was given (places and journeys spec §5.2): one place per act, on genre homily and discourse-address only (invariant 26). Written by the harvest from the AAS index line and data/gazetteer.json; an act whose index lines name two places, or a place the gazetteer does not resolve, carries none. Purely additive and never authority-bearing, like acta: the place does not enter the id."
+      "description": "Where the act was given (places and journeys spec §5.2): one place per act, on genre homily, discourse-address and angelus only (invariant 26, PLACE_GENRES). Written by the harvest from the AAS index line and data/gazetteer.json; an act whose index lines name two places, or a place the gazetteer does not resolve, carries none. Purely additive and never authority-bearing, like acta: the place does not enter the id."
     },
     "descriptiveTitle": {
       "enum": ["dogmatic", "pastoral"],
