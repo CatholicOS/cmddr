@@ -7,10 +7,45 @@ import { PLACE_GENRES, type DocumentRecord } from '../types.js';
 export interface Violation { rule: number; id: string; message: string }
 
 /**
- * The genre rows this module needs from `data/genres.json`: id plus its allowed issuerTypes
- * and allowed characteristics.
+ * The genre rows this module needs from `data/genres.json`: id plus its allowed issuerTypes,
+ * allowed characteristics and the broader genre it is a kind of, if any.
  */
-export interface GenreLike { id: string; issuerTypes?: string[]; allowedCharacteristics?: string[] }
+export interface GenreLike { id: string; issuerTypes?: string[]; allowedCharacteristics?: string[]; broader?: string }
+
+/**
+ * Invariant 27: a genre's `broader` names another genre of `data/genres.json`, the chain of
+ * broader genres never returns to where it began, and every issuer type the narrower genre
+ * allows the broader allows too -- a kind of prayer an issuer may give is a prayer that issuer
+ * may give. `broader` is taxonomy only: no document invariant reads it, and it carries no
+ * register, ceiling or scope down to the narrower genre, whose own row states them.
+ */
+export function checkGenres(genres: readonly GenreLike[]): Violation[] {
+  const byId = new Map(genres.map((g) => [g.id, g]));
+  const out: Violation[] = [];
+  for (const g of genres) {
+    if (g.broader === undefined) continue;
+    const broader = byId.get(g.broader);
+    if (broader === undefined) {
+      out.push({ rule: 27, id: g.id, message: `broader '${g.broader}' is not a genre of data/genres.json` });
+      continue;
+    }
+    const path = [g.id];
+    for (let at: GenreLike | undefined = broader; at !== undefined; at = at.broader === undefined ? undefined : byId.get(at.broader)) {
+      path.push(at.id);
+      if (at.id === g.id) {
+        out.push({ rule: 27, id: g.id, message: `broader genres form a cycle: ${path.join(' → ')}` });
+        break;
+      }
+      if (path.indexOf(at.id) < path.length - 1) break;   // a cycle not through g, reported at its own members
+    }
+    for (const t of g.issuerTypes ?? []) {
+      if (!(broader.issuerTypes ?? []).includes(t)) {
+        out.push({ rule: 27, id: g.id, message: `issuerType '${t}' not among ${broader.id}'s issuerTypes (${(broader.issuerTypes ?? []).join(', ')})` });
+      }
+    }
+  }
+  return out;
+}
 
 /** The keyword rows this module needs from `data/keywords.json`. */
 export interface KeywordLike { id: string }

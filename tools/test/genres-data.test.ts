@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import genreSchema from '../../schema/genre.schema.json' with { type: 'json' };
+import { checkGenres, type GenreLike } from '../src/validate/invariants.js';
 
 const genres = JSON.parse(readFileSync('data/genres.json', 'utf8')) as Array<Record<string, unknown>>;
 
@@ -68,6 +69,19 @@ describe('data/genres.json', () => {
     expect(row.ceiling).toBe('authentic-ordinary');
     expect(row.description).toMatch(/blessing/i);
     expect(row.description).toMatch(/indulgence/i);
+  });
+
+  it('resolves every broader genre, with no cycle and no issuer type the broader genre lacks (invariant 27)', () => {
+    expect(checkGenres(genres as unknown as GenreLike[])).toEqual([]);
+  });
+
+  it('takes broader as a genre id and nothing else', () => {
+    const ajv = new Ajv2020({ strict: false });
+    const validate = ajv.compile(genreSchema);
+    const row = genres.find((g) => g.id === 'homily')!;
+    expect(validate({ ...row, broader: 'prayer' })).toBe(true);
+    expect(validate({ ...row, broader: 'Prayer' })).toBe(false);
+    expect(validate({ ...row, broader: ['prayer'] })).toBe(false);
   });
 
   it('has unique ids', () => {

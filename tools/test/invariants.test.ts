@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { acceptedPlaceIds, checkDocuments, checkAssessments, expectedOrdinal, type GenreLike } from '../src/validate/invariants.js';
+import { acceptedPlaceIds, checkDocuments, checkAssessments, checkGenres, expectedOrdinal, type GenreLike } from '../src/validate/invariants.js';
 import type { DocumentRecord } from '../src/types.js';
 
 const GENRES: GenreLike[] = [
@@ -561,5 +561,36 @@ describe('checkDocuments: place (invariant 26)', () => {
   it('fails a place on a genre other than homily and discourse-address', () => {
     const letter = { ...good, place: homily.place };
     expect(rules26([letter], places)).toHaveLength(1);
+  });
+});
+
+describe('checkGenres: broader (invariant 27)', () => {
+  const prayer: GenreLike = { id: 'prayer', issuerTypes: ['pope'] };
+  const angelus: GenreLike = { id: 'angelus', issuerTypes: ['pope'], broader: 'prayer' };
+  const rules27 = (genres: GenreLike[]) => checkGenres(genres).filter((v) => v.rule === 27);
+
+  it('passes a genre whose broader genre exists and shares its issuerTypes, and a genre with no broader', () => {
+    expect(checkGenres([prayer, angelus])).toEqual([]);
+    expect(checkGenres(GENRES)).toEqual([]);
+  });
+
+  it('fails a broader that names no genre', () => {
+    const v = rules27([{ ...angelus, broader: 'devotion' }]);
+    expect(v).toHaveLength(1);
+    expect(v[0]!.id).toBe('angelus');
+    expect(v[0]!.message).toMatch(/broader 'devotion' is not a genre/);
+  });
+
+  it('fails a genre broader than itself, and a cycle through two genres', () => {
+    expect(rules27([{ ...prayer, broader: 'prayer' }]).map((v) => v.message)).toEqual([expect.stringMatching(/cycle: prayer → prayer/)]);
+    const v = rules27([{ ...prayer, broader: 'angelus' }, angelus]);
+    expect(v.map((x) => x.id).sort()).toEqual(['angelus', 'prayer']);
+    expect(v[0]!.message).toMatch(/cycle/);
+  });
+
+  it('fails a narrower genre an issuer type may issue that its broader genre does not allow', () => {
+    const v = rules27([{ id: 'episcopal-homily', issuerTypes: ['bishop'], broader: 'homily' }, { id: 'homily', issuerTypes: ['pope'] }]);
+    expect(v).toHaveLength(1);
+    expect(v[0]!.message).toMatch(/issuerType 'bishop' not among homily's issuerTypes/);
   });
 });

@@ -9,7 +9,7 @@ registry of              individual                 discerned authority of a
 document TYPES           documents                  passage within a document
 ```
 
-- **Genre** — a document / speech *type* (Encyclical, Decree, …). Carries the *default register*, the *ceiling*, the roles that may issue it (`issuerTypes`) and the characteristics its documents may bear (`allowedCharacteristics`). → [`schema/genre.schema.json`](schema/genre.schema.json)
+- **Genre** — a document / speech *type* (Encyclical, Decree, …). Carries the *default register*, the *ceiling*, the roles that may issue it (`issuerTypes`) and the characteristics its documents may bear (`allowedCharacteristics`); optionally the `broader` genre it is a kind of (`angelus` is a kind of `prayer`). `broader` is taxonomy only: the narrower row states its own register, ceiling and scope, and views count its documents under the broader genre too. → [`schema/genre.schema.json`](schema/genre.schema.json)
 - **Document** — one concrete document (e.g. *Evangelium Vitae*). References a `genre`. → [`schema/document.schema.json`](schema/document.schema.json)
 - **Assessment** — the authority actually exercised in a single passage, keyed by a `locus`. References a `document`. → [`schema/assessment.schema.json`](schema/assessment.schema.json)
 
@@ -185,6 +185,11 @@ These are the rules a linter/CI should enforce so the data can never re-collapse
 26. **A place is a gazetteer place, on a homily or an address.** `place`, when present, stands on a document of genre `homily`
     or `discourse-address`, and `place.id` resolves to an id in `data/gazetteer.json` whose `status` is not `unresolved`. This is the only invariant that reads
     `place`, which bears on nothing but where the act was given.
+27. **A broader genre is a genre, and no genre is broader than itself.** A genre's `broader`, when present, names another
+    id in `data/genres.json`; following `broader` from any genre never returns to it; and every one of the genre's
+    `issuerTypes` is one of its broader genre's (a kind of prayer an issuer gives is a prayer that issuer gives). The one
+    invariant on `data/genres.json` rather than on documents: no document rule reads `broader`, which carries no register,
+    ceiling or scope from the broader row to the narrower.
 
 There is deliberately no invariant on `actKind`: the schema enum is its only check, and nothing couples it to a genre, a
 ceiling or an Assessment. A rule that forbade `governance` on an `encyclical` would be re-deriving the act from the genre, and a

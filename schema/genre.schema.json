@@ -38,6 +38,11 @@
       "items": { "enum": ["apostolic-constitution", "dogmatic-definition", "in-forma-brevis", "motu-proprio"] },
       "description": "Characteristics a document of this genre may bear (document.characteristics). A genre without this field allows none. Mirrors how issuerTypes constrains document.issuerType."
     },
+    "broader": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Optional: the id of the broader genre this genre is a kind of (e.g. 'angelus' is a kind of 'prayer'). Taxonomy only: it carries no register, ceiling or scope down to this genre, whose own row states them. Invariant 27 resolves it, forbids a cycle, and requires every issuerType of this genre to be one of the broader genre's."
+    },
     "description": { "type": "string" }
   },
   "allOf": [
