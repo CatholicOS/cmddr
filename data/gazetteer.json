@@ -2518,6 +2518,14 @@
     ],
     "status": "reviewed"
   },
+  "rhemes-saint-georges": {
+    "wikidata": "Q35324",
+    "label": "Rhêmes-Saint-Georges",
+    "country": "IT",
+    "forms": [],
+    "status": "reviewed",
+    "note": "The place of AAS 98 (2006) 594 (PLACE_OVERRIDES), whose line prints *loci v. Rhemes Saint-George (Vallis Augustanae)*."
+  },
   "riese-pio-x": {
     "wikidata": "Q46787",
     "label": "Riese Pio X",

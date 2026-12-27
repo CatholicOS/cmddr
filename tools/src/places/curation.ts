@@ -1468,6 +1468,10 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     id: 'castiglione-delle-stiviere', wikidata: 'Q42890', label: 'Castiglione delle Stiviere', country: 'IT', forms: {},
     note: 'The place of AAS 84 (1992) 311 (PLACE_OVERRIDES), whose line prints *Apud Mantuam*.',
   },
+  {
+    id: 'rhemes-saint-georges', wikidata: 'Q35324', label: 'Rhêmes-Saint-Georges', country: 'IT', forms: {},
+    note: 'The place of AAS 98 (2006) 594 (PLACE_OVERRIDES), whose line prints *loci v. Rhemes Saint-George (Vallis Augustanae)*.',
+  },
 ];
 
 /**
@@ -1546,6 +1550,14 @@ export const PLACE_OVERRIDES: readonly PlaceOverride[] = [
       + 'ragazze di Mantova!* (footnote: *Die 22 m. Iunii a. 1991*), and vatican.va gives the place: "Piazza della Repubblica di '
       + 'Castiglione delle Stiviere - Sabato, 22 giugno 1991" (https://www.vatican.va/content/john-paul-ii/it/homilies/1991/documents/'
       + 'hf_jp-ii_hom_19910622_giovani-stiviere.html). The site, not the city it was near, as at Pagani (1991:652) and Sumaré (2013:697).',
+  },
+  {
+    key: '2006:594', printed: 'Vallis Augustanae', place: 'rhemes-saint-georges',
+    quote: 'AAS 98 (2006) 594: Preces habitae in Ecclesia loci v. Rhemes Saint-George (Vallis Augustanae)',
+    note: 'The line names the village, *loci v. Rhemes Saint-George*, and the region after it, which is all the reader reads: Benedict XVI '
+      + 'prayed in the parish church of Rhêmes-Saint-Georges during his summer stay at Les Combes. vatican.va: "chiesa parrocchiale di '
+      + 'Rhêmes-Saint Georges in Val d\'Aosta", 23 luglio 2006 (https://www.vatican.va/content/benedict-xvi/it/speeches/2006/july/documents/'
+      + 'hf_ben-xvi_spe_20060723_parrocchia-rhemes.html). The village, not the region, as the line itself gives it.',
   },
 ];
 
