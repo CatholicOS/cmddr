@@ -746,6 +746,14 @@
     ],
     "status": "reviewed"
   },
+  "cottonera": {
+    "wikidata": "Q680230",
+    "label": "Cottonera",
+    "country": "MT",
+    "forms": [],
+    "status": "reviewed",
+    "note": "The place of AAS 83 (1991) 59 (PLACE_OVERRIDES), whose line prints *Melitae*. The label is the sources': vatican.va heads the act \"Saint Margherita Square, Cottonera\"; Wikidata's English label is \"Three Cities\" (the three towns of the Cottonera)."
+  },
   "cova-da-iria": {
     "wikidata": "Q3696292",
     "label": "Cova da Iria",
@@ -1538,6 +1546,14 @@
     "status": "reviewed",
     "note": "ruling 2 (spec §7.2). *Apud Lateranum* names the Lateran, which the ruling names: its basilica is given."
   },
+  "le-grand-saconnex": {
+    "wikidata": "Q69714",
+    "label": "Le Grand-Saconnex",
+    "country": "CH",
+    "forms": [],
+    "status": "reviewed",
+    "note": "The place of AAS 110 (2018) 1003 (PLACE_OVERRIDES), whose line prints *apud Palexpo Genevae*: Palexpo stands at Route François-Peyrot 30, 1218 Le Grand-Saconnex (https://www.palexpo.ch/?p=53788)."
+  },
   "legazpi": {
     "wikidata": "Q1696",
     "label": "Legazpi",
@@ -2267,7 +2283,7 @@
       "Panama"
     ],
     "status": "reviewed",
-    "note": "The coordinator's ruling (Task 2 review): a line that names a city (*in urbe Panama*) gives the city, not the country (Q804) the bare form matched. *Panamae* (AAS 75-I (1983) 724) stays at country level, for the owner."
+    "note": "The coordinator's ruling (Task 2 review): a line that names a city (*in urbe Panama*) gives the city, not the country (Q804) the bare form matched. *Panamae* (AAS 75-I (1983) 724) is given Penonomé by PLACE_OVERRIDES."
   },
   "parana": {
     "wikidata": "Q44213",
@@ -2297,6 +2313,14 @@
     ],
     "status": "auto",
     "note": "the evidence bar: the one settlement or country whose Latin name is that of *Papiae* (Wikidata: Italian comune)"
+  },
+  "penonome": {
+    "wikidata": "Q654169",
+    "label": "Penonomé",
+    "country": "PA",
+    "forms": [],
+    "status": "reviewed",
+    "note": "The place of AAS 75-I (1983) 724 (PLACE_OVERRIDES), whose line prints *Panamae*."
   },
   "perugia": {
     "wikidata": "Q3437",

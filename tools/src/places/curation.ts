@@ -1443,7 +1443,7 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     forms: {
       Panama: 'AAS 111 (2019) 172: Summus Pontifex convenit Episcopos Americae Mediae in sacra aede Sancti Francisci Assisiensis in urbe Panama',
     },
-    note: 'The coordinator\'s ruling (Task 2 review): a line that names a city (*in urbe Panama*) gives the city, not the country (Q804) the bare form matched. *Panamae* (AAS 75-I (1983) 724) stays at country level, for the owner.',
+    note: 'The coordinator\'s ruling (Task 2 review): a line that names a city (*in urbe Panama*) gives the city, not the country (Q804) the bare form matched. *Panamae* (AAS 75-I (1983) 724) is given Penonomé by PLACE_OVERRIDES.',
   },
   {
     id: 'pagani', wikidata: 'Q81263', label: 'Pagani', country: 'IT',
@@ -1471,6 +1471,19 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
   {
     id: 'rhemes-saint-georges', wikidata: 'Q35324', label: 'Rhêmes-Saint-Georges', country: 'IT', forms: {},
     note: 'The place of AAS 98 (2006) 594 (PLACE_OVERRIDES), whose line prints *loci v. Rhemes Saint-George (Vallis Augustanae)*.',
+  },
+  {
+    id: 'le-grand-saconnex', wikidata: 'Q69714', label: 'Le Grand-Saconnex', country: 'CH', forms: {},
+    note: 'The place of AAS 110 (2018) 1003 (PLACE_OVERRIDES), whose line prints *apud Palexpo Genevae*: Palexpo stands at Route François-Peyrot 30, 1218 Le Grand-Saconnex (https://www.palexpo.ch/?p=53788).',
+  },
+  {
+    id: 'cottonera', wikidata: 'Q680230', label: 'Cottonera', country: 'MT', forms: {},
+    note: 'The place of AAS 83 (1991) 59 (PLACE_OVERRIDES), whose line prints *Melitae*. The label is the sources\': vatican.va '
+      + 'heads the act "Saint Margherita Square, Cottonera"; Wikidata\'s English label is "Three Cities" (the three towns of the Cottonera).',
+  },
+  {
+    id: 'penonome', wikidata: 'Q654169', label: 'Penonomé', country: 'PA', forms: {},
+    note: 'The place of AAS 75-I (1983) 724 (PLACE_OVERRIDES), whose line prints *Panamae*.',
   },
 ];
 
@@ -1526,6 +1539,30 @@ export const PLACE_OVERRIDES: readonly PlaceOverride[] = [
       + "The act's own page groups it under 'E ceteris allocutionibus a Summo Pontifice habitis in urbe Sydney, hae referuntur:' "
       + '(AAS 63 (1971) 51), and vatican.va titles it "Santa Messa nella Cattedrale di Santa Maria a Sydney, in Australia", 30 novembre 1970 '
       + '(https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701130_australia.html; ACTA_CREATE_AS \'1971:52\').',
+  },
+  {
+    key: '2018:1003', printed: 'Palexpo Genevae', place: 'le-grand-saconnex',
+    quote: 'AAS 110 (2018) 1003: Homilia in Sancta Missa apud Palexpo Genevae',
+    note: 'The Mass at Palexpo, which vatican.va heads "Palexpo (Geneva) / Thursday, 21 June 2018" (https://www.vatican.va/content/francesco/en/'
+      + 'homilies/2018/documents/papa-francesco_20180621_omelia-pellegrinaggio-ginevra.html): the exhibition centre lies in the commune of '
+      + 'Le Grand-Saconnex, not in the city of Geneva (its address: Route François-Peyrot 30, 1218 Le Grand-Saconnex). The site\'s commune, '
+      + 'not the city it was near (owner ruling 2026-12-27, PR #85).',
+  },
+  {
+    key: '1991:59', printed: 'Melitae', place: 'cottonera',
+    quote: 'AAS 83 (1991) 59: Melitae, ad opifices',
+    note: 'The address to the workers of Malta, 26 May 1990 (the act\'s footnote: *Die 26 m. Maii a. 1990*; it greets "the many who work in the '
+      + 'nearby shipyards"). vatican.va gives the place: "To the workers of Malta in Cottonera (May 26, 1990)", headed "Saint Margherita Square, '
+      + 'Cottonera" (https://www.vatican.va/content/john-paul-ii/en/speeches/1990/may/documents/hf_jp-ii_spe_19900526_cottonera.html). '
+      + 'The index prints the country (owner ruling 2026-12-27, PR #85: Cottonera where the sources name it).',
+  },
+  {
+    key: '1983:724', printed: 'Panamae', place: 'penonome',
+    quote: 'AAS 75-I (1983) 724: Panamae, ad agrícolas habita',
+    note: 'The meeting with the campesinos, 5 March 1983 (the act\'s footnote: *Die 5 m. Martii a. 1983*). vatican.va gives the place: '
+      + '"Meeting with campesinos in Penonomé - Panama (March 5, 1983)" (https://www.vatican.va/content/john-paul-ii/en/speeches/1983/march.index.html). '
+      + 'The index prints the country (owner ruling 2026-12-27, PR #85). The entry makes no record yet (held by the journeys\' class rule, '
+      + 'no-act): this row places it when it is released.',
   },
   {
     key: '1991:652', printed: 'Luceriam Alfaternam', place: 'pagani',
