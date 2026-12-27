@@ -81745,6 +81745,17 @@
   }
  },
  {
+  "id": "mag:pius-x/i-sentimenti-1906",
+  "idStatus": "minted",
+  "incipit": "I sentimenti",
+  "acta": {
+   "series": "ASS",
+   "volume": 39,
+   "year": 1906,
+   "page": 28
+  }
+ },
+ {
   "id": "mag:pius-x/iamdudum-noveramus-1913",
   "idStatus": "minted",
   "incipit": "Iamdudum noveramus",
@@ -81874,6 +81885,17 @@
    "volume": 2,
    "year": 1910,
    "page": 503
+  }
+ },
+ {
+  "id": "mag:pius-x/io-avrei-voluto-1904",
+  "idStatus": "minted",
+  "incipit": "Io avrei voluto",
+  "acta": {
+   "series": "ASS",
+   "volume": 37,
+   "year": 1904,
+   "page": 433
   }
  },
  {

@@ -1616,11 +1616,11 @@ describe('Task 9b: the curated rows that release the held ASS acts', () => {
     'ASS:15:49', 'ASS:15:54', 'ASS:15:449', 'ASS:25:8', 'ASS:27:58', 'ASS:27:75', 'ASS:29:753', 'ASS:30:282', 'ASS:35:659', 'ASS:35:661',
     'ASS:37:634', 'ASS:38:133', 'ASS:40:195', 'ASS:40:203', 'ASS:40:325'];
 
-  it('pins the rows: 10 readings added, 24 datelines filled, 6 ASS_DISTINCT, 4 overrides, 1 reprint, 1 brief form', () => {
+  it('pins the rows: 10 readings added, 24 datelines filled, 6 ASS_DISTINCT (8 with PR #83\'s open items), 4 overrides, 1 reprint, 1 brief form', () => {
     for (const k of [...ADDED, ...DATED]) expect(ASS_READINGS[k], k).toBeDefined();
     // 102 then; the deferred addresses (ruling 3) add 39 more.
     expect(Object.keys(ASS_READINGS)).toHaveLength(141);
-    expect(Object.keys(ASS_DISTINCT).sort()).toEqual(['ASS:36:349', 'ASS:36:578', 'ASS:37:16', 'ASS:39:531', 'ASS:40:193', 'ASS:40:195']);
+    expect(Object.keys(ASS_DISTINCT).sort()).toEqual(['ASS:36:349', 'ASS:36:578', 'ASS:37:16', 'ASS:37:433', 'ASS:39:28', 'ASS:39:531', 'ASS:40:193', 'ASS:40:195']);
     for (const k of ['ASS:24:203', 'ASS:26:129', 'ASS:26:449', 'ASS:36:10']) expect(ACTA_MATCH_OVERRIDES[k], k).toBeDefined();
     expect(ACTA_REPRINTS['ASS:23:206']).toMatchObject({ kind: 'reissue', citationOf: 'ASS:23:193' });
     expect(ASS_BRIEF_FORM['ASS:26:449']).toMatchObject({ documentId: 'mag:leo-xiii/illud-est-1894', was: 'letter' });

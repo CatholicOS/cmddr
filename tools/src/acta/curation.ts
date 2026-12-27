@@ -3488,7 +3488,7 @@ export interface AssDistinctRow {
  * record's incipit or genre: the volumes print one act in two languages (ASS 23 (1890) 193 and
  * 206, *Dall'alto dell'Apostolico Seggio* and *Ab Apostolici Solii*), and an opening that
  * differs from the shelf's incipit is no evidence of a second act. A row is written only where
- * a reading of the store shows two acts (Task 9b: six rows), and the data test holds every
+ * a reading of the store shows two acts (Task 9b: six rows; PR #83's open items: two more), and the data test holds every
  * `distinctFrom` id to a registered record of the entry's issuer and date.
  */
 export const ASS_DISTINCT: Readonly<Record<string, AssDistinctRow>> = {
@@ -3509,6 +3509,16 @@ export const ASS_DISTINCT: Readonly<Record<string, AssDistinctRow>> = {
   'ASS:39:531': {
     distinctFrom: ['mag:pius-x/gravissimo-officii-munere-1906'],
     evidence: "ASS 39 (1906) 531-532, ass-39-1906.txt: p. 531 ll. 25-26 'Associatio \"Sacerdotalis Eucharistici Foederis,, in archias- / sociationem primariam erigitur et privilegiis decoratur.', l. 28 'PIUS PP. X', l. 30 'AD PERPETUAM REI MEMORIAM', l. 32 'Romanorum Pontificum Decessorum Nostrorum vestigiis / inhaerentes pias societates'; dated p. 534 ll. 32-33 'Datum Romae apud S. Petrum, sub annulo Piscatoris / die x Augusti MCMVI, Pontificatus Nostri quarto.', countersigned l. 35 'Pro Dno Card. MACCHI' (the dateline at p. 531 ll. 15-16, of 11 July, closes the brief above it). A brief raising the Priests' Eucharistic League to an archconfraternity. `gravissimo-officii-munere-1906` is the encyclical to the bishops of France on the associations of worship, which the shelf already cites at ASS 39 (1906) 385.",
+  },
+  // PR #83's open items (2026-12-27): the two Pius X addresses held `possible-identity`, each read in the
+  // store beside the same-date records it was held against; the addressees, languages and forms differ.
+  'ASS:37:433': {
+    distinctFrom: ['mag:pius-x/ad-suppetias-1904', 'mag:pius-x/descriptum-ornatumque-1904'],
+    evidence: "ASS 37 (1904) 433-434, ass-37-1904.txt (form-feed pages 433-434, read 2026-12-27): p. 433 l. 4 'ALLOCUTIO', ll. 5-6 'Pii PP. X ad Episcopos solemniis quinquagenariis / Immaculatae B. M.V. Conceptionis praesentes in Urbe (i).', l. 7 'Venerabili fratelli,', l. 8 'Io avrei voluto ricevervi ad uno ad uno, in udienza par-', its note l. 26 '(i) SSmus Dominus Noster die 12 Decembris 1904, excipiens Episcopos'; an Italian address to the bishops in Rome, which vatican.va files among the speeches ('Io avrei voluto', 12 dicembre 1904, hf_p-x_spe_19041212_vescovi.html). The two letters of 12 December 1904 are other acts, in Latin, to other addressees: `ad-suppetias-1904`, printed at ASS 39 (1906) 405 ll. 16-29, 'EPISTOLA / Pii X ad Praesidem Sodalitatis Germanicae feminarum puel- / larumque sacris expeditionibus adiuvandis. ... BARONI DE HAXTHAUSEN ... FULDAM ... Ad suppetias expetitionibus sacris ferendas convertere'; and `descriptum-ornatumque-1904`, to the moderator of the Marian sodality of the English Ladies at Burghausen, opening 'Descriptum ornatumque affabre libellum excepimus' and dated 'die XII Decembris MDCCCCIV' (hf_p-x_let_19041212_descriptum-ornatumque.html, read 2026-12-27).",
+  },
+  'ASS:39:28': {
+    distinctFrom: ['mag:pius-x/provida-sapientique-cura-1906'],
+    evidence: "ASS 39 (1906) 28-29, ass-39-1906.txt (form-feed pages 28-29, read 2026-12-27): p. 28 l. 3 'ALLOCUTIO', ll. 4-5 'Pii PP. X ad Patriarcham Ciliciae Armenorum, de unione Ec- / clesiae Orientalis cum Latina pro viribus fovenda.', l. 7 'I sentimenti, che Voi, Venerabile Fratello, mi avete', its note l. 36 '(i) In Audientia diei 18 Ianuarii 1906 Summus Pontifex respondit sermoni / habito a S. E. Revma Paulo Petro XII Sabbaghian, Patriarcha Ciliciae Armeno- / rum'; an Italian address in audience to the Armenian Patriarch, which vatican.va files among the speeches ('Al Patriarca di Cilicia degli Armeni', 18 gennaio 1906, hf_p-x_spe_19060118_patriarca-armeni.html, opening 'I sentimenti, che Voi, Venerabile Fratello', read 2026-12-27). `provida-sapientique-cura-1906` is another act: the apostolic constitution extending the Tridentine law on clandestinity to all Germany, opening 'Provida sapientique cura quavis aetate Sancta Ecclesia legibus latis ea disposuit' and dated 'die XVIII Ianuarii MDCCCCVI' (hf_p-x_apc_19060118_provida-sapientique-cura.html, read 2026-12-27).",
   },
   'ASS:40:193': {
     distinctFrom: ['mag:pius-x/letter-1907-01-20'],

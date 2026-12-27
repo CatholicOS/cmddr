@@ -4568,8 +4568,9 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // 167, and the ten allocutions the homilies and addresses spec creates from the ASS (its report §1.1: Pius IX 3,
     // Leo XIII 1, Pius X 6), the *Allocutiones* being created from the Acta since that spec (categories.ts `createOnly`);
     // and the 24 the deferred addresses spec dates by ASS_READINGS (Pius IX 8, Leo XIII 9, Pius X 7); and the 4 of ASS 37
-    // (pp. 296, 359, 677, 768) PR #83's second review reads by the act's opening, not the editorial footnote.
-    expect(assBorn).toHaveLength(167 + 10 + 24 + 4);
+    // (pp. 296, 359, 677, 768) PR #83's second review reads by the act's opening, not the editorial footnote; and the 2
+    // its open items release by ASS_DISTINCT rows (ASS 37 (1904) 433, ASS 39 (1906) 28).
+    expect(assBorn).toHaveLength(167 + 10 + 24 + 4 + 2);
     // Until 2c-iii every unmatched ASS entry was held `series-not-created`, and the count was
     // the era's gap. Its history, kept for the reader of the reports:
     // 24: the harvest's `series-not-created 24` on 2026-09-25 -- every unmatched entry of the
@@ -4643,11 +4644,12 @@ describe('the ASS reference (ass volumes spec, phase 2c-i: the sample)', () => {
     // PR #83's second review releases the 6 `incipit-suspect`: the five of ASS 37 read by the act's opening, not the
     // editorial footnote (pp. 296, 359, 677, 768 created; p. 433 held `possible-identity`), and *I sentimenti* (ASS 39
     // (1906) 28), the guard reading the Italian article, held `possible-identity` beside the same-date bull.
+    // PR #83's open items (2026-12-27) create those two, ASS_DISTINCT rows reading each beside its same-date records.
     expect(Object.fromEntries([...reasons].sort())).toEqual({
-      'class-mismatch': 25 + 3, curated: 3, 'date-suspect': 1, 'id-collision': 2, 'incipit-suspect': 2, 'page-shared': 2, 'possible-identity': 1 + 1 + 2, reprint: 2,
+      'class-mismatch': 25 + 3, curated: 3, 'date-suspect': 1, 'id-collision': 2, 'incipit-suspect': 2, 'page-shared': 2, 'possible-identity': 1 + 1, reprint: 2,
       'same-incipit-elsewhere': 14 + 2 + 1, 'unresolvable-date': 3,
     });
-    expect(creation.held).toHaveLength(49 + 44 - 39 + 14 - 4);
+    expect(creation.held).toHaveLength(49 + 44 - 39 + 14 - 4 - 2);
   });
 
   it('pins the scan and the summa check per volume as the era report §2 says', () => {
