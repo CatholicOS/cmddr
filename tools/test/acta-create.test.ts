@@ -1626,6 +1626,14 @@ describe('Task 9b: the curated rows that release the held ASS acts', () => {
     expect(ASS_BRIEF_FORM['ASS:26:449']).toMatchObject({ documentId: 'mag:leo-xiii/illud-est-1894', was: 'letter' });
   });
 
+  it('the two acts PR #85 releases as distinct carry clean titles: no soft hyphen, no footnote marker', () => {
+    for (const [k, id] of [['ASS:37:433', 'mag:pius-x/io-avrei-voluto-1904'], ['ASS:39:28', 'mag:pius-x/i-sentimenti-1906']] as const) {
+      expect(ASS_READINGS[k]!.description, k).not.toMatch(/\u00ad|\(i\)/);
+      expect(byId.get(id)?.title, id).not.toMatch(/\u00ad|\(i\)/);
+    }
+    expect(byId.get('mag:pius-x/i-sentimenti-1906')?.title).toContain('de unione Ecclesiae Orientalis');
+  });
+
   it('every reading Task 9b added or dated states its PDF page and the act\'s own dateline, quoted in its evidence', () => {
     for (const k of [...ADDED, ...DATED]) {
       const r = ASS_READINGS[k]!;

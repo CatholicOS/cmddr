@@ -5371,7 +5371,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
     pdfPage: 433,
     pope: "Pius X", category: "ALLOCUTIO", date: "1904-12-12",
     opening: "Io avrei voluto ricevervi ad uno ad uno,",
-    description: "Pii PP. X ad Episcopos solemniis quinquagenariis Immaculatae B. M.V. Conceptionis praesentes in Urbe (i).",
+    description: "Pii PP. X ad Episcopos solemniis quinquagenariis Immaculatae B. M.V. Conceptionis praesentes in Urbe.",
     evidence: "ASS 37 (1904) 433, ass-37-1904.txt (form-feed page 433), read 2026-12-26: l. 26 '(i) SSmus Dominus Noster die 12 Decembris 1904, excipiens Episcopos' -- 12 December 1904; vatican.va agrees ('Io avrei voluto', 12 dicembre 1904). Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope and category kept, and supplies the date. The opening is the act's own words after the salutation (l. 7 'Venerabili fratelli,'), not the scan's, which read the editorial footnote (l. 26 '(i) SSmus Dominus Noster die 12 Decembris 1904, excipiens Episcopos'): the act opens at l. 8 'Io avrei voluto ricevervi ad uno ad uno, in udienza par-' (CodeRabbit, PR #83, second review). The description is the act's heading alone (ll. 5-6, 'Pii PP. X ad Episcopos solemniis quinquagenariis Immaculatae B. M.V. Conceptionis praesentes in Urbe (i).'), without the salutation and address the scan ran on into (the same-kind sweep of PR #83's third review).",
   },
   "ASS:37:768": {
@@ -5385,7 +5385,7 @@ export const ASS_READINGS: Readonly<Record<string, AssReading>> = {
     pdfPage: 28,
     pope: "Pius X", category: "ALLOCUTIO", date: "1906-01-18",
     opening: "I sentimenti, che Voi, Venerabile Fratello, mi avete",
-    description: "Pii PP. X ad Patriarcham Ciliciae Armenorum, de unione Ec­ clesiae Orientalis cum Latina pro viribus fovenda.",
+    description: "Pii PP. X ad Patriarcham Ciliciae Armenorum, de unione Ecclesiae Orientalis cum Latina pro viribus fovenda.",
     evidence: "ASS 39 (1906) 28, ass-39-1906.txt (form-feed page 28), read 2026-12-26: l. 36 '(i) In Audientia diei 18 Ianuarii 1906 Summus Pontifex respondit sermoni' -- 18 January 1906. Why the row stands: the scan reads the act at this page from its heading (`anchor: 'heading'`); the act's date stands in the volume's narrative or footnote, not in the heading, so the scanned entry carries `????-??-??`; the row is a replacement, the scan's pope, category, description and opening kept, and supplies the date.",
   },
   "ASS:39:30": {
