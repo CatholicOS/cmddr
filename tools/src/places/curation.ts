@@ -1517,6 +1517,16 @@ export const PLACE_OVERRIDES: readonly PlaceOverride[] = [
     quote: 'AAS 114 (2022) 563: In Sancta Missa « in Cena Domini » apud Novum Institutum Paenitentiarium Centumcellarum (Romae)',
     note: 'The prison of Civitavecchia (*Institutum Paenitentiarium Centumcellarum*), outside Rome: the index prints *(Romae)* (the coordinator\'s ruling, Task 1 review).',
   },
+  {
+    key: '2022:643', printed: 'Basilica Sancti Pauli', place: 'rabat-malta',
+    quote: 'AAS 114 (2022) 643: Visitatio cavernae Sancti Pauli (in Basilica Sancti Pauli, Rabati Melitae)',
+    note: 'The grotto of St Paul under the collegiate church of St Paul at Rabat, Malta, on the journey of 2-3 April 2022: the line itself '
+      + 'prints *Rabati Melitae*, which the reader does not read, and its *Basilica Sancti Pauli* resolves to St Paul\'s Outside the Walls. '
+      + 'vatican.va, the journey\'s programme for 3 April 2022: "8:30 Visita alla Grotta di San Paolo", at the Basilica of St Paul '
+      + 'in Rabat (https://www.vatican.va/content/francesco/it/travels/2022/outside/documents/malta-2022.html, read 2026-12-27). '
+      + 'Rabat is the town of AAS 102 (2010) 287 (*Specum sancti Pauli in urbe Rabat*), the same grotto.',
+  },
+
 ];
 
 /** The key of an entry in PLACE_OVERRIDES: its year and page. */
