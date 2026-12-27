@@ -609,12 +609,13 @@
   },
   "chennai": {
     "wikidata": "Q1352",
-    "label": "Chennai",
+    "label": "Madras",
     "country": "IN",
     "forms": [
       "Madrasae"
     ],
-    "status": "reviewed"
+    "status": "reviewed",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Chennai\": the AAS prints *Madrasae*, and vatican.va \"Meeting with members of Non-Christian religions in the Rajaji Hall of Madras (February 5, 1986)\" (https://www.vatican.va/content/john-paul-ii/en/speeches/1986/february.index.html)."
   },
   "chicago": {
     "wikidata": "Q1297",
@@ -786,13 +787,13 @@
   },
   "cusco": {
     "wikidata": "Q5582862",
-    "label": "Cusco",
+    "label": "Cuzco",
     "country": "PE",
     "forms": [
       "Cusci"
     ],
-    "status": "auto",
-    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Cusci* (Wikidata: historic city of Peru, capital of the Department of Cusco)"
+    "status": "reviewed",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Cusco\": vatican.va \"Mass in Plaza de Armas in Cuzco - Peru\" (1 February 1985) and \"Liturgy of the Word in Cuzco - Peru\" (3 February 1985) (https://www.vatican.va/content/john-paul-ii/en/homilies/1985.index.html)."
   },
   "czestochowa": {
     "wikidata": "Q103217",
@@ -833,13 +834,13 @@
   },
   "davao-city": {
     "wikidata": "Q1473",
-    "label": "Davao City",
+    "label": "Davao",
     "country": "PH",
     "forms": [
       "Davao"
     ],
-    "status": "auto",
-    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Davao* (Wikidata: city of the Philippines)"
+    "status": "reviewed",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Davao City\": the AAS prints *apud urbem « Davao »*, and vatican.va \"Mass for the Community of Davao, Philippines\" (20 February 1981, https://www.vatican.va/content/john-paul-ii/en/homilies/1981.index.html) and \"Meeting with Muslim representatives at the Airport of Davao (February 20, 1981)\"."
   },
   "delhi": {
     "wikidata": "Q1353",
@@ -932,12 +933,13 @@
   },
   "ecatepec-de-morelos": {
     "wikidata": "Q8972",
-    "label": "Ecatepec de Morelos",
+    "label": "Ecatepec",
     "country": "MX",
     "forms": [
       "Ecatepec"
     ],
-    "status": "reviewed"
+    "status": "reviewed",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Ecatepec de Morelos\": the AAS prints *in urbe Ecatepec*, and vatican.va \"Apostolic Journey to Mexico: Holy Mass in the area of the Study Centre of Ecatepec (14 February 2016)\" (https://www.vatican.va/content/francesco/en/homilies/2016.index.html)."
   },
   "edinburgh": {
     "wikidata": "Q23436",
@@ -1267,13 +1269,13 @@
   },
   "iloilo-city": {
     "wikidata": "Q459787",
-    "label": "Iloilo City",
+    "label": "Iloilo",
     "country": "PH",
     "forms": [
       "Iloilo"
     ],
-    "status": "auto",
-    "note": "the evidence bar: the one settlement or country whose English name is that of *Iloilo* (Wikidata: city of the Philippines and capital of the province of Iloilo)"
+    "status": "reviewed",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Iloilo City\": the AAS prints *In urbe « Iloilo »*, and vatican.va \"Meeting with representatives of Catholic Organizations and Movements in the Cathedral of Jaro in Iloilo (February 20, 1981)\" (https://www.vatican.va/content/john-paul-ii/en/speeches/1981/february.index.html)."
   },
   "imola": {
     "wikidata": "Q50195",
@@ -1344,13 +1346,13 @@
   },
   "izmir": {
     "wikidata": "Q35997",
-    "label": "İzmir",
+    "label": "Smyrna",
     "country": "TR",
     "forms": [
       "Smyrnae"
     ],
-    "status": "auto",
-    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Smyrnae* (Wikidata: city in İzmir Province, Turkey)"
+    "status": "reviewed",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"İzmir\": the AAS prints *Smyrnae*, and vatican.va \"To Turkish authorities in Smyrna (November 30, 1979)\" (https://www.vatican.va/content/john-paul-ii/en/speeches/1979/november.index.html)."
   },
   "jakarta": {
     "wikidata": "Q3630",
@@ -1445,13 +1447,13 @@
   },
   "kolkata": {
     "wikidata": "Q1348",
-    "label": "Kolkata",
+    "label": "Calcutta",
     "country": "IN",
     "forms": [
       "Calcuttae"
     ],
-    "status": "auto",
-    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Calcuttae* (Wikidata: capital city of West Bengal, India)"
+    "status": "reviewed",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Kolkata\": the AAS prints *Calcuttae*, and vatican.va \"Prayer at Nirmal Hriday, place of loving care for the sick and dying of Mother Theresa, in Calcutta (February 3, 1986)\" (https://www.vatican.va/content/john-paul-ii/en/speeches/1986/february.index.html)."
   },
   "kosice": {
     "wikidata": "Q25409",
@@ -1574,13 +1576,14 @@
   },
   "lesbos": {
     "wikidata": "Q128087",
-    "label": "Lesbos",
+    "label": "Lesvos",
     "country": "GR",
     "forms": [
       "Lesbo"
     ],
     "status": "reviewed",
-    "level": "region"
+    "level": "region",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Lesbos\": vatican.va \"Visit to Lesvos (Greece): Meeting with refugees (16 April 2016)\" (https://www.vatican.va/content/francesco/en/speeches/2016/april.index.html)."
   },
   "leuven": {
     "wikidata": "Q118958",
@@ -2009,12 +2012,13 @@
   },
   "mumbai": {
     "wikidata": "Q1156",
-    "label": "Mumbai",
+    "label": "Bombay",
     "country": "IN",
     "forms": [
       "Bombaiae"
     ],
-    "status": "reviewed"
+    "status": "reviewed",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Mumbai\": the AAS prints *Bombaiae*, and vatican.va \"Visit to Holy Name Cathedral in Bombay (February 9, 1986)\" (https://www.vatican.va/content/john-paul-ii/en/speeches/1986/february.index.html)."
   },
   "munich": {
     "wikidata": "Q1726",
@@ -2141,13 +2145,13 @@
   },
   "oaxaca-city": {
     "wikidata": "Q131429",
-    "label": "Oaxaca City",
+    "label": "Oaxaca",
     "country": "MX",
     "forms": [
       "Oaxacae"
     ],
-    "status": "auto",
-    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Oaxacae* (Wikidata: capital of the Mexican state of Oaxaca)"
+    "status": "reviewed",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Oaxaca City\": vatican.va \"Meeting with the Archbishop of Oaxaca, Airport of Oaxaca, Republic of Mexico (January 29, 1979)\" (https://www.vatican.va/content/john-paul-ii/en/speeches/1979/january.index.html)."
   },
   "olomouc": {
     "wikidata": "Q81137",
@@ -2903,7 +2907,7 @@
   },
   "st-mary-major": {
     "wikidata": "Q186282",
-    "label": "Santa Maria Maggiore",
+    "label": "St. Mary Major",
     "country": "IT",
     "within": "rome",
     "forms": [
@@ -2914,11 +2918,11 @@
       "basilica Liberiana"
     ],
     "status": "reviewed",
-    "note": "ruling 2 (spec §7.2)"
+    "note": "ruling 2 (spec §7.2). House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Santa Maria Maggiore\": vatican.va, \"Visit to the Basilica of St. Mary Major (December 8, 1978)\" (https://www.vatican.va/content/john-paul-ii/en/homilies/1978/documents/hf_jp-ii_hom_19781208_s-maria-maggiore.html)."
   },
   "st-pauls-outside-the-walls": {
     "wikidata": "Q231699",
-    "label": "St. Paul's Outside the Walls",
+    "label": "St. Paul Outside the Walls",
     "country": "IT",
     "within": "rome",
     "forms": [
@@ -2930,7 +2934,7 @@
       "basilica Ostiensi"
     ],
     "status": "reviewed",
-    "note": "ruling 2 (spec §7.2)"
+    "note": "ruling 2 (spec §7.2). House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"St. Paul's Outside the Walls\": vatican.va, \"Basilica of St. Paul Outside the Walls / Wednesday, 25 January 2012\" (https://www.vatican.va/content/benedict-xvi/en/homilies/2012/documents/hf_ben-xvi_hom_20120125_week-prayer.html) and \"Basilica of St. Paul Outside-the-Walls / Monday, 25 January 2016\" (https://www.vatican.va/content/francesco/en/homilies/2016/documents/papa-francesco_20160125_vespri-conversione-san-paolo.html)."
   },
   "st-peters-basilica": {
     "wikidata": "Q12512",
@@ -3209,13 +3213,13 @@
   },
   "vagharshapat": {
     "wikidata": "Q183394",
-    "label": "Vagharshapat",
+    "label": "Etchmiadzin",
     "country": "AM",
     "forms": [
       "Etchmiadzin"
     ],
-    "status": "auto",
-    "note": "the evidence bar: the one settlement or country whose English name is that of *Etchmiadzin* (Wikidata: city in Armenia)"
+    "status": "reviewed",
+    "note": "House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is \"Vagharshapat\": the AAS prints *in urbe sancta Etchmiadzin*, and vatican.va \"Apostolic Journey to Armenia: Visit and prayer to the Armenian Apostolic Cathedral (Etchmiadzin, 24 June 2016)\" (https://www.vatican.va/content/francesco/en/speeches/2016/june.index.html)."
   },
   "valencia": {
     "wikidata": "Q8818",

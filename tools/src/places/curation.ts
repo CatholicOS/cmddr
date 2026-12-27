@@ -137,7 +137,7 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     note: `${RULING_2}. *Apud Lateranum* names the Lateran, which the ruling names: its basilica is given.`,
   },
   {
-    id: 'st-mary-major', wikidata: 'Q186282', label: 'Santa Maria Maggiore', country: 'IT', within: 'rome',
+    id: 'st-mary-major', wikidata: 'Q186282', label: 'St. Mary Major', country: 'IT', within: 'rome',
     forms: {
       'Patriarchali Basilica Liberiana': 'AAS 51 (1959) 135: Habita in Patriarchali Basilica Liberiana ad terminanda saecularia sollemnia ob m…',
       'Basilica Liberiana': 'AAS 61 (1969) 723: Habita in Basilica Liberiana, cum coetus haberentur Extraordinariae Episcoporum coactae Synodi',
@@ -145,10 +145,10 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
       'Basilica Sanctae Mariae Maioris': 'AAS 109 (2017) 1183: Concelebratio Eucharistica in Basilica Sanctae Mariae Maioris in occasione Visitationis apud Pontific…',
       'Papali Basilica S. Mariae Maioris': 'AAS 116 (2024) 1444: In Prece sacratissimi Rosarii pro Pace invocanda (in Papali Basilica S. Mariae Maioris)',
     },
-    note: RULING_2,
+    note: `${RULING_2}. House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is "Santa Maria Maggiore": vatican.va, "Visit to the Basilica of St. Mary Major (December 8, 1978)" (https://www.vatican.va/content/john-paul-ii/en/homilies/1978/documents/hf_jp-ii_hom_19781208_s-maria-maggiore.html).`,
   },
   {
-    id: 'st-pauls-outside-the-walls', wikidata: 'Q231699', label: "St. Paul's Outside the Walls", country: 'IT', within: 'rome',
+    id: 'st-pauls-outside-the-walls', wikidata: 'Q231699', label: 'St. Paul Outside the Walls', country: 'IT', within: 'rome',
     forms: {
       'Patriarchali Basilica Ostiensi': 'AAS 51 (1959) 65: …t Missarum sollemnia, quibus Beatissimus Pater in Patriarchali Basilica Ostiensi interfuerat',
       'basilica Ostiensi': 'AAS 78 (1986) 493: In basilica Ostiensi nuntius datur de conventu ad pacem fovendam Asisii habendo',
@@ -157,7 +157,7 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
       'Basilica S. Pauli': 'AAS 67 (1975) 112: In Basilica S. Pauli Apostoli in Via Ostiensi, cum ritus celebraretur ad unitatem Christianorum implorandam',
       'Basilica Patriarchali S. Pauli': 'AAS 70 (1978) 390: In Basilica Patriarchali S. Pauli in Urbe, die festo Corporis et Sanguinis Domini',
     },
-    note: RULING_2,
+    note: `${RULING_2}. House-style label (owner ruling 2026-12-27, PR #85): the sources' name, where Wikidata's English label is "St. Paul's Outside the Walls": vatican.va, "Basilica of St. Paul Outside the Walls / Wednesday, 25 January 2012" (https://www.vatican.va/content/benedict-xvi/en/homilies/2012/documents/hf_ben-xvi_hom_20120125_week-prayer.html) and "Basilica of St. Paul Outside-the-Walls / Monday, 25 January 2016" (https://www.vatican.va/content/francesco/en/homilies/2016/documents/papa-francesco_20160125_vespri-conversione-san-paolo.html).`,
   },
   {
     id: 'castel-gandolfo', wikidata: 'Q242105', label: 'Castel Gandolfo', country: 'IT',
@@ -355,10 +355,11 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     note: 'The evidence bar gave Bar (Ukraine), whose Latin name *Barium* is also Bari\'s: a namesake.',
   },
   {
-    id: 'mumbai', wikidata: 'Q1156', label: 'Mumbai', country: 'IN',
+    id: 'mumbai', wikidata: 'Q1156', label: 'Bombay', country: 'IN',
     forms: {
       Bombaiae: 'AAS 78 (1986) 771: Bombaiae, ad Christifideles',
     },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "Mumbai": the AAS prints *Bombaiae*, and vatican.va "Visit to Holy Name Cathedral in Bombay (February 9, 1986)" (https://www.vatican.va/content/john-paul-ii/en/speeches/1986/february.index.html).',
   },
   {
     id: 'cagliari', wikidata: 'Q1897', label: 'Cagliari', country: 'IT',
@@ -726,10 +727,11 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     },
   },
   {
-    id: 'ecatepec-de-morelos', wikidata: 'Q8972', label: 'Ecatepec de Morelos', country: 'MX',
+    id: 'ecatepec-de-morelos', wikidata: 'Q8972', label: 'Ecatepec', country: 'MX',
     forms: {
       Ecatepec: 'AAS 108 (2016) 225: Iter Apostolicum in Mexicum Occasione celebrationis Eucharisticae in urbe Ecatepec',
     },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "Ecatepec de Morelos": the AAS prints *in urbe Ecatepec*, and vatican.va "Apostolic Journey to Mexico: Holy Mass in the area of the Study Centre of Ecatepec (14 February 2016)" (https://www.vatican.va/content/francesco/en/homilies/2016.index.html).',
   },
   {
     id: 'edinburgh', wikidata: 'Q23436', label: 'Edinburgh', country: 'GB',
@@ -921,10 +923,11 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     },
   },
   {
-    id: 'lesbos', wikidata: 'Q128087', label: 'Lesbos', country: 'GR', level: 'region',
+    id: 'lesbos', wikidata: 'Q128087', label: 'Lesvos', country: 'GR', level: 'region',
     forms: {
       Lesbo: 'AAS 108 (2016) 551: Ad profugos apud campum receptorium vulgo Maria refugee camp in insula Lesbo',
     },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "Lesbos": vatican.va "Visit to Lesvos (Greece): Meeting with refugees (16 April 2016)" (https://www.vatican.va/content/francesco/en/speeches/2016/april.index.html).',
   },
   {
     id: 'lodz', wikidata: 'Q580', label: 'Łódź', country: 'PL',
@@ -951,10 +954,11 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     },
   },
   {
-    id: 'chennai', wikidata: 'Q1352', label: 'Chennai', country: 'IN',
+    id: 'chennai', wikidata: 'Q1352', label: 'Madras', country: 'IN',
     forms: {
       Madrasae: 'AAS 78 (1986) 766: Madrasae, ad quosdam religionum non Christianarum moderatores',
     },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "Chennai": the AAS prints *Madrasae*, and vatican.va "Meeting with members of Non-Christian religions in the Rajaji Hall of Madras (February 5, 1986)" (https://www.vatican.va/content/john-paul-ii/en/speeches/1986/february.index.html).',
   },
   {
     id: 'malabo', wikidata: 'Q3818', label: 'Malabo', country: 'GQ',
@@ -1458,6 +1462,58 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
       'Faleriis in Italia': 'AAS 80 (1988) 1527: Faleriis in Italia ad opifices',
     },
     note: 'Falerii, Civita Castellana: vatican.va lists for 1 May 1988 "Incontro con i lavoratori nella palestra comunale di Civita Castellana" (speeches/1988/may.index.html), the line\'s *ad opifices* of that date. Not the comune of Faleria.',
+  },
+  // ——— House-style labels (owner ruling 2026-12-27, PR #85) ———
+  // Auto entries whose English label the sources (the AAS text, vatican.va's English pages) do not use: a row keeps the
+  // entry's id and Wikidata item, quotes the line that reads its form, and gives the sources' name as its label.
+  {
+    id: 'vagharshapat', wikidata: 'Q183394', label: 'Etchmiadzin', country: 'AM',
+    forms: {
+      Etchmiadzin: 'AAS 108 (2016) 787: Iter Apostolicum in Armeniam Dum Summus Pontifex Episcopos Armenios Catholicos invisit atque Divinam Liturgiam celebrat, in urbe sancta Etchmiadzin',
+    },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "Vagharshapat": the AAS prints *in urbe sancta Etchmiadzin*, and vatican.va "Apostolic Journey to Armenia: Visit and prayer to the Armenian Apostolic Cathedral (Etchmiadzin, 24 June 2016)" (https://www.vatican.va/content/francesco/en/speeches/2016/june.index.html).',
+  },
+  {
+    id: 'davao-city', wikidata: 'Q1473', label: 'Davao', country: 'PH',
+    forms: {
+      Davao: 'AAS 73 (1981) 368: In aëronavium portu, apud urbem « Davao », a Summo Pontifice sacris pro populo litante habita',
+    },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "Davao City": the AAS prints *apud urbem « Davao »*, and vatican.va "Mass for the Community of Davao, Philippines" (20 February 1981, https://www.vatican.va/content/john-paul-ii/en/homilies/1981.index.html) and "Meeting with Muslim representatives at the Airport of Davao (February 20, 1981)".',
+  },
+  {
+    id: 'iloilo-city', wikidata: 'Q459787', label: 'Iloilo', country: 'PH',
+    forms: {
+      Iloilo: 'AAS 73 (1981) 380: In urbe « Iloilo » ad homines in Catholicas consociationes adscitos habita',
+    },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "Iloilo City": the AAS prints *In urbe « Iloilo »*, and vatican.va "Meeting with representatives of Catholic Organizations and Movements in the Cathedral of Jaro in Iloilo (February 20, 1981)" (https://www.vatican.va/content/john-paul-ii/en/speeches/1981/february.index.html).',
+  },
+  {
+    id: 'oaxaca-city', wikidata: 'Q131429', label: 'Oaxaca', country: 'MX',
+    forms: {
+      Oaxacae: 'AAS 71 (1979) 206: Mexicopoli et Oaxacae factae allocutiones',
+    },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "Oaxaca City": vatican.va "Meeting with the Archbishop of Oaxaca, Airport of Oaxaca, Republic of Mexico (January 29, 1979)" (https://www.vatican.va/content/john-paul-ii/en/speeches/1979/january.index.html).',
+  },
+  {
+    id: 'izmir', wikidata: 'Q35997', label: 'Smyrna', country: 'TR',
+    forms: {
+      Smyrnae: 'AAS 71 (1979) 1612: In urbis Smyrnae aëronavium portu allocutio',
+    },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "İzmir": the AAS prints *Smyrnae*, and vatican.va "To Turkish authorities in Smyrna (November 30, 1979)" (https://www.vatican.va/content/john-paul-ii/en/speeches/1979/november.index.html).',
+  },
+  {
+    id: 'kolkata', wikidata: 'Q1348', label: 'Calcutta', country: 'IN',
+    forms: {
+      Calcuttae: 'AAS 78 (1986) 759: Calcuttae, in hospitale pro agonizantibus, vulgo «Nirmal Hriday» cognominato',
+    },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "Kolkata": the AAS prints *Calcuttae*, and vatican.va "Prayer at Nirmal Hriday, place of loving care for the sick and dying of Mother Theresa, in Calcutta (February 3, 1986)" (https://www.vatican.va/content/john-paul-ii/en/speeches/1986/february.index.html).',
+  },
+  {
+    id: 'cusco', wikidata: 'Q5582862', label: 'Cuzco', country: 'PE',
+    forms: {
+      Cusci: 'AAS 77 (1985) 874: Cusci, ad agrícolas habita',
+    },
+    note: 'House-style label (owner ruling 2026-12-27, PR #85): the sources\' name, where Wikidata\'s English label is "Cusco": vatican.va "Mass in Plaza de Armas in Cuzco - Peru" (1 February 1985) and "Liturgy of the Word in Cuzco - Peru" (3 February 1985) (https://www.vatican.va/content/john-paul-ii/en/homilies/1985.index.html).',
   },
   // ——— The places the overrides name ———
   {
