@@ -4,6 +4,7 @@ import { issuerLocalPart } from '../ids.js';
 import { byName, countriesOf, groupByCountry, placesOfCountry } from './placeMd.js';
 import { countryName } from './countries.js';
 import type { Places } from './table.js';
+import { narrowerGenres, type GenreRow } from './genreMd.js';
 import type { DocumentRecord } from '../types.js';
 
 const group = <K>(docs: DocumentRecord[], key: (d: DocumentRecord) => K): Map<K, DocumentRecord[]> => {
@@ -25,7 +26,11 @@ export const genreFile = (genre: string | null): string => genre ?? 'unmapped';
 // identical on every machine and CI runner regardless of ICU data or LANG.
 const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
-export function renderIndexMd(docs: DocumentRecord[], g?: Places): string {
+/**
+ * The index. With the genre rows (data/genres.json), a broader genre's row counts its narrower
+ * genres' documents beside its own, and a narrower genre's row names its broader one (`broader`).
+ */
+export function renderIndexMd(docs: DocumentRecord[], g?: Places, genres: readonly GenreRow[] = []): string {
   // Grouped by the same key run.ts uses to name the file (issuerLocalPart), not the full
   // issuerId, so a row's count and date range can never diverge from the file it links to.
   // Tie-broken on the issuer key itself (review finding, 2026-09-08): two issuers with
@@ -92,9 +97,13 @@ export function renderIndexMd(docs: DocumentRecord[], g?: Places): string {
     ...(occasional.some((d) => isAssShelf(d.source?.shelf)) ? ['the ASS volumes'] : []),
   ].join(' and ');
 
-  const genreRows = byGenre.map(([genre, ds]) =>
-    `| [\`${genre ?? 'unmapped'}\`](documents/by-genre/${genreFile(genre)}.md) `
-    + `| ${ds.length} | ${range(ds)} |`);
+  const genreRows = byGenre.map(([genre, ds]) => {
+    const broader = genre === null ? undefined : genres.find((r) => r.id === genre)?.broader;
+    const narrower = genre === null ? [] : narrowerGenres(genre, genres);
+    const withNarrower = ds.length + docs.filter((d) => d.genre !== null && narrower.includes(d.genre)).length;
+    return `| [\`${genre ?? 'unmapped'}\`](documents/by-genre/${genreFile(genre)}.md)${broader !== undefined ? ` (kind of \`${broader}\`)` : ''} `
+      + `| ${ds.length}${withNarrower > ds.length ? ` (${withNarrower} with narrower genres)` : ''} | ${range(ds)} |`;
+  });
 
   const keywordSection = byKeyword.size === 0 ? '' : `
 ## By keyword

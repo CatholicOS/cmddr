@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { renderIssuerMd } from './issuerMd.js';
-import { renderGenreMd } from './genreMd.js';
+import { renderGenreMd, narrowerGenres, type GenreRow } from './genreMd.js';
 import { renderKeywordMd } from './keywordMd.js';
 import { renderIndexMd, genreFile } from './indexMd.js';
 import { renderCountryMd, renderPlaceMd, groupByCountry, groupByPlace } from './placeMd.js';
@@ -9,6 +9,8 @@ import { issuerLocalPart } from '../ids.js';
 import type { DocumentRecord } from '../types.js';
 
 const g = loadGazetteer();
+// The genre rows, for the views' broader and narrower genres (`broader`, invariant 27).
+const genres = JSON.parse(readFileSync('data/genres.json', 'utf8')) as GenreRow[];
 const docs: DocumentRecord[] = readdirSync('data/documents')
   .filter((f) => f.endsWith('.json'))
   .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
@@ -35,8 +37,12 @@ for (const d of docs) {
 for (const [issuer, ds] of byIssuer) {
   writeFileSync(`registry/documents/by-issuer/${issuer}.md`, renderIssuerMd(issuer, ds, g));
 }
+// A broader genre with documents only in its narrower genres still gets its view, which lists them.
+for (const r of genres) {
+  if (!byGenre.has(r.id) && narrowerGenres(r.id, genres).some((n) => byGenre.has(n))) byGenre.set(r.id, []);
+}
 for (const [genre, ds] of byGenre) {
-  writeFileSync(`registry/documents/by-genre/${genreFile(genre)}.md`, renderGenreMd(genre, ds, g));
+  writeFileSync(`registry/documents/by-genre/${genreFile(genre)}.md`, renderGenreMd(genre, ds, g, genres, docs));
 }
 for (const [keyword, ds] of byKeyword) {
   writeFileSync(`registry/documents/by-keyword/${keyword}.md`, renderKeywordMd(keyword, ds));
@@ -45,7 +51,7 @@ const byCountry = groupByCountry(docs, g);
 const byPlace = groupByPlace(docs, g);
 for (const [cc, ds] of byCountry) writeFileSync(`registry/places/by-country/${cc}.md`, renderCountryMd(cc, ds, g));
 for (const [id, ds] of byPlace) writeFileSync(`registry/places/by-place/${id}.md`, renderPlaceMd(id, ds, g));
-writeFileSync('registry/documents.md', renderIndexMd(docs, g));
+writeFileSync('registry/documents.md', renderIndexMd(docs, g, genres));
 
 console.log(
   `registry/documents.md + ${byIssuer.size} issuer, ${byGenre.size} genre and ${byKeyword.size} `

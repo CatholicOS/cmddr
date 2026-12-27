@@ -36,7 +36,7 @@ Every document appears in both views below; neither is a subset of the other.
 
 | Genre | Documents | Dates |
 | --- | --- | --- |
-| [`angelus`](documents/by-genre/angelus.md) | 8 | 1962-10-28 – 2023-08-06 |
+| [`angelus`](documents/by-genre/angelus.md) (kind of `prayer`) | 8 | 1962-10-28 – 2023-08-06 |
 | [`apostolic-exhortation`](documents/by-genre/apostolic-exhortation.md) | 57 | 1908-08-04 – 2025-10-04 |
 | [`apostolic-letter`](documents/by-genre/apostolic-letter.md) | 3923 | 1741-05-30 – 2026-08-29 |
 | [`constitution`](documents/by-genre/constitution.md) | 6 | 1870-04-24 – 1965-12-07 |
@@ -48,7 +48,7 @@ Every document appears in both views below; neither is a subset of the other.
 | [`letter`](documents/by-genre/letter.md) | 1772 | 1863-12-21 – 2024-11-21 |
 | [`message`](documents/by-genre/message.md) | 619 | 1960-12-22 – 2026-08-15 |
 | [`papal-bull`](documents/by-genre/papal-bull.md) | 2592 | 1749-03-15 – 2026-01-08 |
-| [`prayer`](documents/by-genre/prayer.md) | 1 | 1961-09-29 – 1961-09-29 |
+| [`prayer`](documents/by-genre/prayer.md) | 1 (9 with narrower genres) | 1961-09-29 – 1961-09-29 |
 | [`unmapped`](documents/by-genre/unmapped.md) | 5 | 1846-07-16 – 1849-02-14 |
 | [`urbi-et-orbi`](documents/by-genre/urbi-et-orbi.md) | 145 | 1952-04-13 – 2026-04-05 |
 
