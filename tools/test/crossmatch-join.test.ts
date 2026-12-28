@@ -20,6 +20,8 @@ const g = new Map<string, GazetteerEntry>([
   ['warsaw', { wikidata: 'Q270', label: 'Warsaw', country: 'PL', forms: ['Varsaviae'], shelfNames: ['Varsavia', 'Warsaw'], status: 'reviewed' }],
   ['davao', { wikidata: 'Q1004', label: 'Davao City', country: 'PH', forms: ['Davaoënsi'], shelfNames: ['Davao'], status: 'auto' }],
   ['vatican-city', { wikidata: 'Q237', label: 'Vatican City', country: 'VA', forms: ['Civitate Vaticana'], shelfNames: ['Città del Vaticano'], status: 'reviewed' }],
+  ['valencia', { wikidata: 'Q8818', label: 'Valencia', country: 'ES', forms: ['Valentiae'], shelfNames: ['Valencia'], status: 'reviewed' }],
+  ['madrid', { wikidata: 'Q2807', label: 'Madrid', country: 'ES', forms: ['Matriti'], shelfNames: ['Madrid'], status: 'reviewed' }],
   ['st-peters-basilica', { wikidata: 'Q12512', label: "St. Peter's Basilica", country: 'VA', within: 'vatican-city', forms: ['Basilica Vaticana'], shelfNames: ['Basilica Vaticana', 'Basilica di San Pietro'], status: 'reviewed' }],
 ]);
 
@@ -67,6 +69,31 @@ describe('shelfTitlePlaces', () => {
       'Visita Pastorale a Pavia: Celebrazione della Parola (Basilica di San Pietro in Ciel d’Oro, 20 giugno 2026)',
     ]) expect(shelfTitlePlaces(t, real), t).not.toContain('st-peters-basilica');
     expect(shelfTitlePlaces('Santa Messa nella Basilica di San Pietro', real)).toEqual(['st-peters-basilica']);
+  });
+});
+
+describe("shelfTitlePlaces: the owner's rulings of 2026-12-29 on three misreadings (R5)", () => {
+  const real = loadGazetteer();
+  it("never reads a saint's epithet as the place", () => {
+    expect(shelfTitlePlaces("Proclamazione di Santa Teresa d'Avila Dottore della Chiesa", real)).not.toContain('avila');
+    expect(shelfTitlePlaces("Santa Messa di Canonizzazione del Beato Giovanni d'Avila", real)).not.toContain('avila');
+    expect(shelfTitlePlaces('Canonizzazione del Beato Crispino da Viterbo', real)).not.toContain('viterbo');
+    expect(shelfTitlePlaces('Santa Messa a Viterbo', real)).toEqual(['viterbo']);
+    expect(shelfTitlePlaces('Santa Messa ad Avila', real)).toEqual(['avila']);
+    // After *di* only the curated epithets: the act's own place still reads.
+    expect(shelfTitlePlaces('Festa della Beata Vergine di Lourdes', real)).not.toContain('lourdes');
+    expect(shelfTitlePlaces('Celebrazione delle Lodi nella Chiesa della Missione di San Fernando di Los Angeles', real)).toContain('los-angeles');
+  });
+  it('never reads the prayer of the Rosary as Rosario, Argentina', () => {
+    expect(shelfTitlePlaces('Rosario per la pace (6 ottobre 2024)', real)).not.toContain('rosario');
+    expect(shelfTitlePlaces('Santa Messa a Rosario', real)).toEqual(['rosario']);
+  });
+  it('never reads the Basilica di San Paolo as São Paulo', () => {
+    for (const t of [
+      "Conclusione dell'ottavario di Preghiera per l'Unità dei Cristiani nella Basilica di San Paolo",
+      "Santa Messa nella Basilica di San Paolo a conclusione dell'Ottavario per l'Unità dei Cristiani",
+    ]) expect(shelfTitlePlaces(t, real), t).not.toContain('sao-paulo');
+    expect(shelfTitlePlaces('Santa Messa a San Paolo', real)).toEqual(['sao-paulo']);
   });
 });
 
@@ -299,6 +326,66 @@ describe('joinHomilies', () => {
     const within = joinHomilies([item({ date: '1981-02-17', title: 'Santa Messa nella Basilica Vaticana' })],
       [rec({ id: 'a', date: '1981-02-17', place: place('vatican-city') })], [], g, {});
     expect(within.placeDisagreements).toEqual([]);
+  });
+});
+
+describe("joinHomilies: the owner's rulings of 2026-12-29", () => {
+  it('releases only a held line that names the Mass', () => {
+    const day = '1970-11-28';
+    const lone = () => item({ date: day, title: 'Santa Messa' });
+    const crowd = hold({ date: day, description: 'In aede Studiorum Universitatis, ad iuvenes Athenea frequentantes' });
+    const noAct = hold({ date: day, description: 'In Manilensi aëronavium portu' });
+    const rite = hold({ date: day, description: 'Ordinationis presbyteralis ritu' });
+    const sacrum = hold({ date: day, description: 'In Convalle Iriensi habita, cum Sacrum Beatissimus Pater perageret' });
+    const toTheSick = hold({ date: day, description: 'Infirmis habita in paroeciali ecclesia, Beatissimo Patre Sacrum ibidem peragente' });
+    expect(itineraClass(crowd.entry)).toEqual({ unread: 'crowd' });
+    expect(itineraClass(noAct.entry)).toEqual({ unread: 'no-act' });
+    expect(itineraClass(rite.entry)).toEqual({ unread: 'rite-only' });
+    for (const h of [crowd, noAct, toTheSick]) {
+      const i = lone();
+      const r = joinHomilies([i], [], [h], g, {});
+      expect(r.releasable, h.entry.description!).toEqual([]);
+      expect(r.unmatched).toEqual([i]);
+    }
+    for (const h of [rite, sacrum]) {
+      const i = lone();
+      expect(joinHomilies([i], [], [h], g, {}).releasable, h.entry.description!).toEqual([{ item: i, hold: h }]);
+    }
+  });
+
+  it('never joins an item whose heading and URL dates disagree', () => {
+    const ash = item({ date: '2019-03-26', headingDate: '2019-03-26', slugDate: '2019-03-06', title: 'Santa Messa, benedizione e imposizione delle Ceneri' });
+    const docs = [rec({ id: 'h26', date: '2019-03-26' }), rec({ id: 'h06', date: '2019-03-06' }), rec({ id: 'addr', date: '2019-03-06', genre: 'discourse-address' })];
+    const held = [hold({ date: '2019-03-06' }), hold({ date: '2019-03-26' })];
+    const r = joinHomilies([ash], docs, held, g, {});
+    expect(r.joins).toEqual([]);
+    expect(r.releasable).toEqual([]);
+    expect(r.filedOtherwise).toEqual([]);
+    expect(r.dateConflict.map((c) => [c.item, c.headingRecords.map((d) => d.id), c.slugRecords.map((d) => d.id)])).toEqual([[ash, ['h26'], ['h06']]]);
+    const c = joinHomilies([ash], docs, held, g, { [shelfKey(ash.url)]: { action: 'join', recordId: 'h06', evidence: 'x' } });
+    expect(c.joins.map((j) => [j.record.id, j.by])).toEqual([['h06', 'curated']]);
+    expect(c.dateConflict).toEqual([]);
+    // An impossible heading date still gives way to the URL's: no conflict.
+    const future = item({ date: '2109-06-16', headingDate: '2109-06-16', slugDate: '2019-06-16' });
+    const f = joinHomilies([future], [rec({ id: 'h', date: '2019-06-16' })], [], g, {});
+    expect(f.joins.map((j) => j.record.id)).toEqual(['h']);
+    expect(f.dateConflict).toEqual([]);
+  });
+
+  it("lets the record's place choose among a day's items before the title rule", () => {
+    const madrid = item({ date: '1982-11-08', title: 'Santa Messa con le Religiose, Madrid' });
+    const valencia = item({ date: '1982-11-08', title: 'Ordinazioni Sacerdotali, Valencia' });
+    const docs = [rec({ id: 'ord', date: '1982-11-08', place: place('valencia', 'Valentiae') })];
+    const r = joinHomilies([madrid, valencia], docs, [], g, {});
+    expect(r.joins.map((j) => [j.item, j.record.id])).toEqual([[valencia, 'ord']]);
+    // The item whose place contradicts the record's falls through, as an item with no candidate does.
+    expect(r.notHomily).toEqual([]);
+    expect(r.unmatched).toEqual([madrid]);
+    expect(r.titleGroups.map((t) => [t.chosen, t.by])).toEqual([[valencia, 'place']]);
+    // A placeless record: the title rule decides, as before.
+    const noPlace = joinHomilies([madrid, valencia], [rec({ id: 'ord', date: '1982-11-08' })], [], g, {});
+    expect(noPlace.joins.map((j) => j.item)).toEqual([madrid]);
+    expect(noPlace.notHomily).toEqual([valencia]);
   });
 });
 

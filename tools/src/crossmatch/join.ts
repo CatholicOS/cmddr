@@ -7,6 +7,9 @@
  * The order, per item:
  * 1. a curated row (HOMILY_SHELF_JOINS) decides first: `not-homily`, `join` (even a day off), or
  *    `forbid`, which takes a record out of the item's candidates;
+ * 1a. an item whose heading date and URL date are both present and differ (`dateConflict`; the owner's
+ *    ruling R2 of 2026-12-29) is joined by nothing else: only a curated `join` row joins it. A heading date
+ *    after the shelves' retrieval is an impossible one and gives way to the URL's (joinDate): no conflict;
  * 2. a record whose `source.url` or `source.shelfUrl` is the item's page (by `shelfKey`) joins `by: 'url'`;
  * 3. the same pope's `homily` records on the item's date are its candidates: one joins (`single`);
  *    several are decided by the shelf title's place (`place`), or the item is `ambiguous`;
@@ -14,10 +17,13 @@
  *    a same-day `discourse-address` record or held `listed-twice` line (`filedOtherwise`, §5.3a; no
  *    other genre captures an item, the controller's ruling of 2026-12-28), a homily one day either
  *    side (`dayOff`, never joined automatically), or `unmatched`;
- * 5. several items reaching one record: the one `isHomilyTitle` marks joins, the rest are `notHomily`;
- *    none or several marked, all are `ambiguous`;
- * 6. the release (§5.3): one unjoined item and one held homily-shaped line on the pope's day, their
- *    places not contradicting; several of either, paired by place where the place pairs them one to one;
+ * 5. several items reaching one record: the record's *Acta* place first (the owner's ruling R3 of
+ *    2026-12-29): an item whose title place contradicts it cannot take the record and falls through
+ *    (step 4's order); exactly one item whose title place agrees joins. Where the place cannot decide,
+ *    the one item `isHomilyTitle` marks joins, the rest are `notHomily`; none or several marked, all are `ambiguous`;
+ * 6. the release (§5.3): one unjoined item and one held line naming the Mass (releasableLine, the owner's
+ *    ruling R1 of 2026-12-29) on the pope's day, their places not contradicting; several of either,
+ *    paired by place where the place pairs them one to one;
  * 7. `placeDisagreements`: a join whose record's *Acta* place and the title's one place are unrelated.
  *
  * Records joined by a curated row or by URL (steps 1-2) are taken before step 3 and are no
@@ -27,7 +33,7 @@
 import { HOMILIES_RETRIEVED, type ShelfHomily } from './shelf.js';
 import { HOMILY_SHELF_JOINS, type ShelfJoinRow } from './curation.js';
 import { liesWithin, type GazetteerEntry } from '../places/gazetteer.js';
-import { itineraClass, type ItineraUnread } from '../acta/address.js';
+import { itineraClass } from '../acta/address.js';
 import { popeForLabel } from '../acta/popes.js';
 import type { ActaHoldRow } from '../acta/create.js';
 import type { DocumentPlace, DocumentRecord } from '../types.js';
@@ -47,11 +53,25 @@ export interface HomilyJoin {
   candidates?: DocumentRecord[];
 }
 
-/** Step 5: several items reaching one record; `chosen` is the one item `isHomilyTitle` marks, absent where none or several are (all then ambiguous). */
+/**
+ * Step 5: several items reaching one record. `chosen` is the item that joins, `by` what chose it: the
+ * record's place (the one item agreeing with it), or `isHomilyTitle` where the place could not decide;
+ * both absent where nothing chose (the items then ambiguous). `contradicting`: the items whose title
+ * place contradicts the record's, which fell through.
+ */
 export interface TitleGroup {
   record: DocumentRecord;
   items: ShelfHomily[];
   chosen?: ShelfHomily;
+  by?: 'place' | 'title';
+  contradicting: ShelfHomily[];
+}
+
+/** R2: an item whose heading and URL print two dates, with the pope's homily records on each. */
+export interface DateConflict {
+  item: ShelfHomily;
+  headingRecords: DocumentRecord[];
+  slugRecords: DocumentRecord[];
 }
 
 export interface HomilyJoinResult {
@@ -70,6 +90,8 @@ export interface HomilyJoinResult {
   sameDocument: { item: ShelfHomily; as: ShelfHomily }[];
   /** Every step-5 group, decided or not: the measure of `isHomilyTitle` (for the report). */
   titleGroups: TitleGroup[];
+  /** R2: an item whose heading and URL dates differ, joined only by a curated row. */
+  dateConflict: DateConflict[];
 }
 
 const CONTENT_URL = /^https?:\/\/[^/]+\/content\/[^/]+\/[^/]+\/(.+)$/;
@@ -89,6 +111,16 @@ export function shelfKey(url: string): string {
  */
 export function joinDate(item: ShelfHomily): string | null {
   return item.headingDate !== null && item.headingDate > HOMILIES_RETRIEVED ? item.slugDate : item.date;
+}
+
+/**
+ * Whether the item prints two dates (the owner's ruling R2 of 2026-12-29): a heading date and a URL
+ * date, both present and different, the heading's not an impossible one (joinDate). Such an item is
+ * never joined, released or paired automatically.
+ */
+export function hasDateConflict(item: ShelfHomily): boolean {
+  return item.headingDate !== null && item.slugDate !== null && item.headingDate !== item.slugDate
+    && item.headingDate <= HOMILIES_RETRIEVED;
 }
 
 /** Case, accents and apostrophes folded, with each folded unit's index in the original. */
@@ -111,6 +143,48 @@ function fold(s: string): { text: string; at: number[] } {
  * inside one is dropped as a name inside a longer matched name. Kept small; each quotes the title.
  */
 const NOT_THE_PLACE: readonly { name: string; evidence: string }[] = [
+  {
+    name: 'Beata Vergine di Lourdes',
+    evidence: "a saint's epithet after *di* (EPITHET_BEFORE takes only *d'* and *da*), the owner's ruling R5 of 2026-12-29: "
+      + "Our Lady's title, not Lourdes: 'Festa della Beata Vergine di Lourdes' (1979-02-11) and 'Vigilia della Festa della Beata Vergine di Lourdes' (1979-02-10), John Paul II's homilies shelf.",
+  },
+  {
+    name: 'San Carlo di Nancy',
+    evidence: "a saint's epithet after *di* (EPITHET_BEFORE takes only *d'* and *da*), the owner's ruling R5 of 2026-12-29: "
+      + "the Roman hospital's patron: 'Visita ai degenti dell'Ospedale romano San Carlo di Nancy' (1986-03-16).",
+  },
+  {
+    name: "Sant'Antonio di Padova",
+    evidence: "a saint's epithet after *di* (EPITHET_BEFORE takes only *d'* and *da*), the owner's ruling R5 of 2026-12-29: "
+      + "the Roman parish's patron: 'Visita pastorale alla Parrocchia romana di Sant'Antonio di Padova a Settebagni' (1993-01-24).",
+  },
+  {
+    name: 'San Nicola di Bari',
+    evidence: "a saint's epithet after *di* (EPITHET_BEFORE takes only *d'* and *da*), the owner's ruling R5 of 2026-12-29: "
+      + "the Roman parish's patron: 'Visita pastorale alla Parrocchia romana di San Nicola di Bari' (1998-06-07).",
+  },
+  {
+    name: "Sant'Agostino di Canterbury",
+    evidence: "a saint's epithet after *di* (EPITHET_BEFORE takes only *d'* and *da*), the owner's ruling R5 of 2026-12-29: "
+      + "the Roman parish's patron: 'Visita pastorale alla Parrocchia romana di Nostra Signora del Suffragio e Sant’Agostino di Canterbury' (2001-04-01).",
+  },
+  {
+    name: 'Teresa di Calcutta',
+    evidence: "a saint's epithet after *di* (EPITHET_BEFORE takes only *d'* and *da*), the owner's ruling R5 of 2026-12-29: "
+      + "the saint beatified and canonised in Rome: 'Beatificazione di Madre Teresa di Calcutta' (2003-10-19) and 'Santa Messa e Canonizzazione della Beata Teresa di Calcutta (4 settembre 2016)'.",
+  },
+  {
+    name: 'Rosario per la pace',
+    evidence: "the prayer, not Rosario (Argentina): 'Rosario per la pace (6 ottobre 2024)' (Francis's homilies shelf), "
+      + 'at St Mary Major (the record mag:franciscus-i/homily-2024-10-06, *Acta* place st-mary-major); the owner, 2026-12-29 (R5).',
+  },
+  {
+    name: 'Basilica di San Paolo',
+    evidence: "St Paul's Outside the Walls, not São Paulo: 'Conclusione dell'ottavario di Preghiera per l'Unità dei Cristiani nella "
+      + "Basilica di San Paolo' (1986-01-25) and 'Santa Messa nella Basilica di San Paolo a conclusione dell'Ottavario per l'Unità "
+      + "dei Cristiani' (1988-01-25), whose records' *Acta* place is basilica Ostiensi; the owner, 2026-12-29 (R5). "
+      + "The gazetteer's 'basilica di San Paolo fuori le mura' is longer and still reads.",
+  },
   {
     name: "Basilica di San Pietro in Ciel d'Oro",
     evidence: "Pavia's basilica, not St Peter's: 'Celebrazione dei Vespri nella Basilica di San Pietro in Ciel d'Oro' and "
@@ -141,6 +215,20 @@ function namesOf(g: Map<string, GazetteerEntry>): { name: string; id: string | n
 }
 
 const WORD = /[\p{L}\p{N}]/u;
+
+/**
+ * A saint's or a beatus's epithet just before a name: `Santa Teresa d'`, `Beato Giovanni d'`, `Beato
+ * Crispino da ` (folded). A place name directly after one is the saint's, not the act's place (the
+ * owner's ruling R5 of 2026-12-29): `Proclamazione di Santa Teresa d'Avila Dottore della Chiesa`
+ * (1970-09-27, at St Peter's), `Canonizzazione del Beato Crispino da Viterbo` (1982-06-20, at St Peter's).
+ *
+ * Only *d'* and *da*: measured on the shelves' titles, in all 15 titles with a place name after `San … d'`
+ * or `San … da` it is the saint's (Siena, Avila, Padova, Viterbo, Assisi), while after `San … di` 5 of 12 are
+ * the act's own place (`Chiesa della Missione di San Fernando di Los Angeles`, `Chiesa del Santo Sepolcro di
+ * Gerusalemme`, `Piazza San Francesco di Assisi`, `Cattedrale di Santa Maria Assunta e San Gottardo di Asti`,
+ * `Cattedrale di San Michele e San Floriano di Varsavia-Praga`). The *di* epithets are NOT_THE_PLACE rows.
+ */
+const EPITHET_BEFORE = /(?:^|[^\p{L}])(?:(?:san|santa|santo|santi|beato|beata|beati)\s+|sant')\p{L}+\s+(?:d'\s*|da\s+)$/u;
 interface TitleMatch { id: string; printed: string }
 
 /** Every gazetteer name the title prints as whole words, longest first, a name inside a longer matched name dropped. */
@@ -150,7 +238,9 @@ function titleMatches(title: string, g: Map<string, GazetteerEntry>): TitleMatch
   for (const { name, id } of namesOf(g)) {
     for (let i = text.indexOf(name); i >= 0; i = text.indexOf(name, i + 1)) {
       const end = i + name.length;
-      if ((i === 0 || !WORD.test(text[i - 1]!)) && (end === text.length || !WORD.test(text[end]!))) found.push({ id, start: i, end });
+      if ((i === 0 || !WORD.test(text[i - 1]!)) && (end === text.length || !WORD.test(text[end]!))) {
+        found.push({ id: id !== null && EPITHET_BEFORE.test(text.slice(0, i)) ? null : id, start: i, end });
+      }
     }
   }
   found.sort((a, b) => (b.end - b.start) - (a.end - a.start) || a.start - b.start);
@@ -166,7 +256,8 @@ function titleMatches(title: string, g: Map<string, GazetteerEntry>): TitleMatch
 
 /**
  * The gazetteer ids whose `shelfNames`, `label` or `forms` the title prints as whole words (case
- * and accents folded), longest first, a name inside a longer matched name dropped.
+ * and accents folded), longest first, a name inside a longer matched name dropped; a name of
+ * NOT_THE_PLACE, or a name directly after a saint's epithet (EPITHET_BEFORE), reads as no place.
  */
 export function shelfTitlePlaces(title: string, g: Map<string, GazetteerEntry>): string[] {
   return [...new Set(titleMatches(title, g).map((m) => m.id))];
@@ -202,12 +293,29 @@ export function isHomilyTitle(title: string): boolean {
   return HOMILY_TITLE.test(fold(title).text);
 }
 
-/** The held lines that may be released as a homily (§5.3): an *Itinera* line naming only the rite, a crowd, or no act. */
-const HOMILY_SHAPED: ReadonlySet<ItineraUnread> = new Set(['rite-only', 'crowd', 'no-act']);
-function homilyShaped(h: ActaHoldRow): boolean {
+/**
+ * The Mass named by *Sacrum* (*Sacro*), capitalised as the index prints it: `cum Sacrum Beatissimus Pater
+ * perageret` (AAS 59 (1967) 593, Fátima), `ad omnes qui Sacro a Summo Pontifice peracto intererant` (AAS 63
+ * (1971) 78, Hong Kong). The journeys' class rule reads it as no act word (ITINERA_WORDS: it names the
+ * setting); the release reads it as naming the rite.
+ */
+const SACRUM = /\bSacr(?:um|o)\b/u;
+/** A line opening on its addressee in the dative, before `habita`: `Infirmis habita …, Beatissimo Patre Sacrum ibidem peragente` (AAS 60 (1968) 635, an address to the sick; the owner, 2026-12-26). */
+const ADDRESSEE_FIRST = /^\p{L}+(?:is|ibus)\s+habit/u;
+
+/**
+ * The held lines that may be released as a homily (§5.3; the owner's ruling R1 of 2026-12-29: "release
+ * only a line that names the Mass"): an *Itinera* line naming the rite (`rite-only`), or one naming no act
+ * whose words name the Mass by *Sacrum* and no addressee (SACRUM, ADDRESSEE_FIRST). A line naming a crowd
+ * (`crowd`) or no act at all (`no-act`: an airport arrival or departure) is never released.
+ */
+export function releasableLine(h: ActaHoldRow): boolean {
   if (h.reason !== 'itinera-rule') return false;
   const c = itineraClass(h.entry);
-  return 'unread' in c && HOMILY_SHAPED.has(c.unread);
+  if (!('unread' in c)) return false;
+  if (c.unread === 'rite-only') return true;
+  const t = [h.entry.incipit, h.entry.description].filter((x): x is string => x !== null && x !== '').join(' ').replace(/\s+/g, ' ').trim();
+  return c.unread === 'no-act' && SACRUM.test(t) && !ADDRESSEE_FIRST.test(t);
 }
 
 function addDays(iso: string, n: number): string {
@@ -227,7 +335,7 @@ export function joinHomilies(
 ): HomilyJoinResult {
   const r: HomilyJoinResult = {
     joins: [], ambiguous: [], dayOff: [], filedOtherwise: [], notHomily: [], undated: [], unmatched: [],
-    releasable: [], placeDisagreements: [], sameDocument: [], titleGroups: [],
+    releasable: [], placeDisagreements: [], sameDocument: [], titleGroups: [], dateConflict: [],
   };
   const byId = new Map(docs.map((d) => [d.id, d]));
   const byKey = new Map<string, DocumentRecord[]>();
@@ -273,7 +381,14 @@ export function joinHomilies(
     }
     afterRows.push(item);
   }
+  const homiliesOn = (issuerId: string, date: string | null) =>
+    date === null ? [] : (byDay.get(`${issuerId}|${date}`) ?? []).filter((d) => d.genre === 'homily');
   for (const item of afterRows) {
+    // R2: two dates, no automatic join; only a curated `join` row (above) joins it.
+    if (hasDateConflict(item)) {
+      r.dateConflict.push({ item, headingRecords: homiliesOn(item.issuerId, item.headingDate), slugRecords: homiliesOn(item.issuerId, item.slugDate) });
+      continue;
+    }
     const key = shelfKey(item.url);
     const row = rows[key];
     const forbidden = new Set(row?.action === 'forbid' ? [row.recordId] : []);
@@ -289,32 +404,50 @@ export function joinHomilies(
   const open = (item: ShelfHomily, date: string, forbidden: ReadonlySet<string>) =>
     (byDay.get(`${item.issuerId}|${date}`) ?? []).filter((d) => !forbidden.has(d.id) && !claimed.has(d.id));
   type Pending = (typeof rest)[number];
-  const tentative = new Map<string, { item: ShelfHomily; by: 'single' | 'place'; candidates: DocumentRecord[] }[]>();
+  const tentative = new Map<string, { p: Pending; item: ShelfHomily; by: 'single' | 'place'; candidates: DocumentRecord[] }[]>();
   const noCandidate = new Map<string, Pending[]>();
   for (const p of rest) {
     const { item, date, forbidden } = p;
     const homilies = open(item, date, forbidden).filter((d) => d.genre === 'homily');
-    if (homilies.length === 1) { push(tentative, homilies[0]!.id, { item, by: 'single', candidates: homilies }); continue; }
+    if (homilies.length === 1) { push(tentative, homilies[0]!.id, { p, item, by: 'single', candidates: homilies }); continue; }
     if (homilies.length > 1) {
       const ids = specificPlaces(item.title, g).map((m) => m.id);
       const agree = homilies.filter((d) => d.place !== undefined && ids.some((p) => related(g, p, d.place!.id)));
-      if (agree.length === 1) push(tentative, agree[0]!.id, { item, by: 'place', candidates: homilies });
+      if (agree.length === 1) push(tentative, agree[0]!.id, { p, item, by: 'place', candidates: homilies });
       else r.ambiguous.push({ item, candidates: homilies });
       continue;
     }
     push(noCandidate, `${item.issuerId}|${date}`, p);
   }
 
-  // Step 5: several items reaching one record.
+  // Step 5: several items reaching one record. The record's place first (R3): an item whose title
+  // place contradicts it falls through with the items that have no candidate (steps 4 and 6, below);
+  // exactly one item agreeing joins (the others not contradicting are notHomily). Otherwise isHomilyTitle
+  // chooses among the items that agree (or, none agreeing, among those that do not contradict): the one it
+  // marks joins and the others not contradicting are notHomily; none or several marked, they are ambiguous.
   for (const [id, group] of tentative) {
     const record = byId.get(id)!;
     if (group.length === 1) { join(group[0]!.item, record, group[0]!.by, group[0]!.candidates); continue; }
-    const marked = group.filter((t) => isHomilyTitle(t.item.title));
-    r.titleGroups.push({ record, items: group.map((t) => t.item), ...(marked.length === 1 ? { chosen: marked[0]!.item } : {}) });
+    const own = record.place;
+    const idsOf = (t: (typeof group)[number]) => specificPlaces(t.item.title, g).map((m) => m.id);
+    const agrees = own === undefined ? [] : group.filter((t) => idsOf(t).some((x) => related(g, x, own.id)));
+    const contradicts = own === undefined ? [] : group.filter((t) => !agrees.includes(t) && idsOf(t).length > 0);
+    for (const t of contradicts) push(noCandidate, `${t.item.issuerId}|${t.p.date}`, t.p);
+    const base = { record, items: group.map((t) => t.item), contradicting: contradicts.map((t) => t.item) };
+    if (agrees.length === 1) {
+      const t = agrees[0]!;
+      r.titleGroups.push({ ...base, chosen: t.item, by: 'place' });
+      join(t.item, record, t.by, t.candidates);
+      for (const x of group) if (x !== t && !contradicts.includes(x)) r.notHomily.push(x.item);
+      continue;
+    }
+    const pool = agrees.length > 0 ? agrees : group.filter((t) => !contradicts.includes(t));
+    const marked = pool.filter((t) => isHomilyTitle(t.item.title));
+    r.titleGroups.push({ ...base, ...(marked.length === 1 ? { chosen: marked[0]!.item, by: 'title' as const } : {}) });
     if (marked.length === 1) {
       join(marked[0]!.item, record, marked[0]!.by, marked[0]!.candidates);
-      for (const t of group) if (t !== marked[0]) r.notHomily.push(t.item);
-    } else for (const t of group) r.ambiguous.push({ item: t.item, candidates: t.candidates });
+      for (const t of group) if (t !== marked[0] && !contradicts.includes(t)) r.notHomily.push(t.item);
+    } else for (const t of group) if (!contradicts.includes(t)) r.ambiguous.push({ item: t.item, candidates: t.candidates });
   }
 
   // Steps 4 and 6: an item with no candidate is first offered to the held homily-shaped lines of
@@ -324,7 +457,7 @@ export function joinHomilies(
   for (const h of held) {
     const issuer = popeForLabel(h.entry.pope)?.issuerId;
     if (issuer === undefined) continue;
-    if (homilyShaped(h)) push(holdsByDay, `${issuer}|${h.entry.date}`, h);
+    if (releasableLine(h)) push(holdsByDay, `${issuer}|${h.entry.date}`, h);
     if (h.reason === 'listed-twice') push(listedTwiceByDay, `${issuer}|${h.entry.date}`, h);
   }
   /**
@@ -387,6 +520,7 @@ export function joinHomilies(
   r.unmatched.sort(byItem((x) => x));
   r.releasable.sort(byItem((x) => x.item));
   r.titleGroups.sort(byItem((x) => x.items[0]!));
+  r.dateConflict.sort(byItem((x) => x.item));
 
   // Step 7: an Acta place the shelf title's one place does not agree with.
   for (const j of r.joins) {
