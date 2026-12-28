@@ -18,6 +18,23 @@ export interface HarvestItem {
   pageSlug: string;             // the vatican.va pope slug the page belonged to
 }
 
+/**
+ * A party who signs a `common-declaration` beside the Pope (the owner's ruling of 2026-12-28): never an
+ * issuer, so no namespace or registry id; a Wikidata QID where one resolves.
+ */
+export interface CoSignatory {
+  /** The name as the source prints it: the signature under the text where the volume prints one, else the name its heading or text gives. */
+  name: string;
+  /** The English label. */
+  label: string;
+  /** The office the co-signatory signs in, in English. */
+  office: string;
+  /** The Church, ecclesial communion or body the co-signatory signs for. */
+  body: string;
+  /** The Wikidata item of the person, where it resolves. */
+  wikidata?: string;
+}
+
 export interface DocumentRecord {
   id: string;
   title: string;
@@ -29,6 +46,11 @@ export interface DocumentRecord {
   issuerId: string;
   issuerType: IssuerType;
   promulgatedBy?: string;
+  /**
+   * The other signatories of a `common-declaration` (invariant 28): the Pope is the issuer, as the
+   * Catholic signatory; each co-signatory is named here, and adds no magisterial weight.
+   */
+  coSignatories?: CoSignatory[];
   date: string;
   scope?: 'universal' | 'local';
   characteristics?: string[];

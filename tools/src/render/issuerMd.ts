@@ -1,4 +1,4 @@
-import { cell, byDateThenId, idCell, genreCell, actaCell, footnotes, hasPlaces, placeCell, placeHrefFromDocuments, type Places } from './table.js';
+import { cell, byDateThenId, idCell, genreCell, actaCell, footnotes, hasPlaces, placeCell, placeHrefFromDocuments, type Places, titleCell } from './table.js';
 import type { DocumentRecord } from '../types.js';
 
 const GENERATED =
@@ -32,7 +32,7 @@ ${rows.length} documents.
 | --- | --- | --- | --- | --- | --- | --- |${places ? ' --- |' : ''}`;
 
   const body = rows.map((d) =>
-    `| ${idCell(d)} | ${cell(d.title)} | ${d.incipit ? cell(d.incipit) : ''} `
+    `| ${idCell(d)} | ${titleCell(d)} | ${d.incipit ? cell(d.incipit) : ''} `
     + `| ${genreCell(d)} | ${d.date} | ${d.promulgatedBy ? `\`${d.promulgatedBy}\`` : ''} | ${actaCell(d)} |`
     + (places ? ` ${placeCell(d, places, placeHrefFromDocuments)} |` : ''));
 

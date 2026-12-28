@@ -13,6 +13,8 @@
  * a held entry is never created whatever the rules would otherwise do.
  */
 
+import type { CoSignatory } from '../types.js';
+
 export interface IndexCorrection {
   /** The date the index prints, ISO, after ditto resolution -- what the parser reads. */
   printed: string;
@@ -43,6 +45,17 @@ export interface IndexCorrection {
  * and neither needs a row here.
  */
 export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> = {
+  // Tawadros II (the owner's ruling of 2026-12-28 on common declarations): the index and the editor's note print the
+  // day after the act's own dating line.
+  '2017:508': {
+    printed: '2017-04-29',
+    date: '2017-04-28',
+    indexLine: '29 Apr. 2017 Common Declaration of His Holiness Francis and His Holi - / ness Tawadros II . . . . . . . . . . . . . . . . 508',
+    evidence: "aas-indice-2017.txt ll. 295-296 under l. 294 'VII – DECLARATIO COMMUNIS' print 29 April; the journeys' lines (ll. 683-684) date the same act 28 April. The act (acta-maggio2017.pdf, "
+      + "p. 508, read 2026-12-28) opens 'IV / DECLARATIO COMMUNIS.* / COMMON DECLARATION OF HIS HOLINESS FRANCIS AND HIS HOLINESS TAWADROS II', its note reads '* Die 29 Aprilis 2017.', and its "
+      + "own dating line, above the signatures, reads 'Cairo, 28th April 2017' (p. 511). vatican.va dates it 28 April, printing it within the speech page of the visit to Pope Tawadros II "
+      + "(https://www.vatican.va/content/francesco/en/speeches/2017/april/documents/papa-francesco_20170428_egitto-tawadros-ii.html, read 2026-12-28). Dated by its dating line: 28 April 2017.",
+  },
   // The synod's final document of 2018 (the owner's ruling of 2026-12-28 on synod issuers; docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md):
   // the index prints ` 7 Oct.`, the day's first digit lost.
   '2018:1583': {
@@ -2809,6 +2822,22 @@ export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
       + "SINODO DEI VESCOVI AL SANTO PADRE FRANCESCO / Città del Vaticano 24 ottobre 2015' (https://www.vatican.va/roman_curia/synod/documents/rc_synod_doc_20151026_relazione-finale-xiv-assemblea_it.html, "
       + "read 2026-12-28). Dated 24 October 2015 as vatican.va dates it; created under syn:synodus-episcoporum-2015 by its ACTA_SYNOD_ACTS row.",
   },
+  // The owner's ruling of 2026-12-28 on common declarations (docs/superpowers/specs/2026-12-28-common-declarations-design.md): the Phanar declaration of 2014,
+  // whose line prints no date and whose page runs into the running head of the index's next page.
+  '2014:967': {
+    file: 'tools/fixtures/acta/aas-indice-2014.txt',
+    lines: [207, 208],
+    indexLine: 'Francisci Papae et Bartholomaei I Patriarchae Oecumenici apud Sedem Patriar- / chatus in Constantinopolitana urbe . . . . . . . . . 967 1084 Acta Apostolicæ Sedis – Commentarium Officiale',
+    category: 'DECLARATIO COMMUNIS',
+    pope: 'Franciscus',
+    date: '2014-11-30',
+    page: 967,
+    description: 'Francisci Papae et Bartholomaei I Patriarchae Oecumenici apud Sedem Patriarchatus in Constantinopolitana urbe',
+    evidence: "aas-indice-2014.txt l. 206 'VI – DECLARATIO COMMUNIS', ll. 207-208: the section's one line prints no date, and its page `967` runs into the next page's running head "
+      + "('9671084 Acta Apostolicæ Sedis – Commentarium Officiale', a form feed between), so the parser opens no entry. The act (acta-dicembre2014.pdf, p. 967, read 2026-12-28) opens 'DECLARATIO COMMUNIS / "
+      + "Francisci Papae et Bartholomaei I Patriarchae Oecumenici apud Sedem Patriarchatus in Constantinopolitana urbe. / We, Pope Francis and Ecumenical Patriarch Bartholomew I, express our "
+      + "profound gratitude to God for the gift of this new encounter' and is dated 'From the Phanar, 30 November 2014' (p. 969). Created as a common declaration by its ACTA_COMMON_DECLARATIONS row.",
+  },
   // The owner's ruling of 2026-12-26 (PR #80): the Lenten address of 1945, dated from vatican.va.
   '1945:33': {
     file: 'tools/fixtures/acta/aas-37-1945.txt',
@@ -4086,6 +4115,332 @@ export const ACTA_SYNOD_ACTS: Readonly<Record<string, SynodActRow>> = {
   },
 };
 
+/** One joint declaration the Pope signed with another party, created as a `common-declaration` (ACTA_COMMON_DECLARATIONS). */
+export interface CommonDeclarationRow {
+  /** The index line, quoted as extracted (its lines trimmed, joined by ` / `); the entry's own line must carry it. */
+  indexLine: string;
+  /** The heading the volume prints over the act (its Latin title, with the vernacular one where the Latin names no party). */
+  title: string;
+  /** The page the volume opens the act at, where the parser reads another (the Lesbos declaration's Greek text, p. 534). */
+  page?: number;
+  /** The act's page on vatican.va, where it has one -- evidence only: `source.url` stays the Acta's. */
+  vatican?: string;
+  /** The other signatories, as the volume prints their names (data/genres.json `common-declaration`, invariant 28). */
+  coSignatories: readonly CoSignatory[];
+  /** The act's heading, opening, dating formula and signatures as the volume prints them, and vatican.va's shelving. */
+  evidence: string;
+}
+
+/**
+ * The joint declarations the Acta print, created as `common-declaration` under the Pope who signed them, the other
+ * parties in `coSignatories` -- the owner's ruling of 2026-12-28: "Yes add a common-declaration genre, filed under
+ * the Pope with a co-signatory field, and create all 29 under it" (docs/superpowers/specs/2026-12-28-common-declarations-design.md,
+ * from the inventory of the journeys' sub-heading spec §11.4). Keyed by curationKey; a row applies to the entry
+ * whose line carries its `indexLine`, under any heading -- the index's four (`DECLARATIO COMMUNIS`, `DECLARATIONES
+ * COMMUNES`, `DECLARATIONES CONIUNCTAE`, `DECLARATIO`) or a journey's line (1979, 1982). The co-signatories are named
+ * by hand because the index names them in Latin cases and some lines name none (`De modo unionis Verbi incarnati`);
+ * a line of the declarations' headings with no row is held, so no declaration is created without them. Every id is
+ * provisional: the index cites none of them by an incipit.
+ */
+export const ACTA_COMMON_DECLARATIONS: Readonly<Record<string, CommonDeclarationRow>> = {
+  '1966:20': {
+    indexLine: '1965 Dec. 7 Pauli Papae VI et Athenagorae Patriarchae Constantinopolitani . 20',
+    title: 'Declaratio communis Pauli Papae VI et Athenagorae Patriarchae Constantinopolitani',
+    vatican: 'https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html',
+    coSignatories: [
+      { name: 'Athénagoras Ier', label: 'Athenagoras I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q68359' },
+    ],
+    evidence: 'AAS 58 (1966) p. 20 (AAS-58-1966-ocr.pdf, read 2026-12-28) prints \'Pauli Papae VI et Áthenagorae Patriarchae Constantinopolitani / Declaratio communis / In ultima Oecumenicae Synodi publica Sessione lecta ab Exc.mo P. D. Ioanne Willebrands, ab actis Secretariatus ad unitatem Christianorum fovendam.\' and the text, \'1. Pénétrés de reconnaissance envers Dieu ... le pape Paul VI et le patriarche Athénagoras Ier ...\', the two declaring \'d\'un commun accord\' (p. 21) the sentences of excommunication of 1054 removed from memory; dated \'7 décembre 1965.\' (p. 21); the volume prints no signatures, the declaration being read at once in Rome and at the Phanar. The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html (read 2026-12-28).',
+  },
+  '1966:286': {
+    indexLine: '1966 Mart. 24 Pauli Papae VI et Michaelis Ramsey, Archiepiscopi Cantuariensis, / Communionis Anglicanae personam gerentis 286',
+    title: 'Declaratio communis Pauli Papae VI et Michaelis Ramsey, Archiepiscopi Cantuariensis, Communionis Anglicanae personam gerentis',
+    vatican: 'https://www.vatican.va/content/paul-vi/en/speeches/1966/documents/hf_p-vi_spe_19660324_anglicani-cattolici.html',
+    coSignatories: [
+      { name: 'MICHAEL, CANTUARENSIS', label: 'Michael Ramsey', office: 'Archbishop of Canterbury', body: 'Anglican Communion', wikidata: 'Q336569' },
+    ],
+    evidence: 'AAS 58 (1966) p. 286 (AAS-58-1966-ocr.pdf, read 2026-12-28) prints after the close of a letter, \'DECLARATIO COMMUNIS / Pauli Papae VI et Michaelis Ramsey, Archiepiscopi Cantuariensis, Communionis Anglicanae personam gerentis, linguis latina et anglica exarata, in monasterio S. Pauli extra moenia obsignata et in Patriarchali Basilica Ostiensi publice lecta\' and the Latin text, \'Hac in Urbe Roma, unde a Sancto Gregorio Pp. I missus est in Angliam Sanctus Augustinus ...\', then the English; the English text dated \'Rome, from Saint Paul Without the Walls, March 24, 1966.\' and signed \'MICHAEL, CANTUARENSIS / PAULUS PP. VI\' (p. 288). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/paul-vi/en/speeches/1966/documents/hf_p-vi_spe_19660324_anglicani-cattolici.html (read 2026-12-28).',
+  },
+  '1967:1054': {
+    indexLine: '1967 Oct. 28 Pauli Papae VI et Athenagorae I Patriarchae 1054',
+    title: 'Declaratio communis Pauli Papae VI et Athenagorae I Patriarchae Oecumenici',
+    coSignatories: [
+      { name: 'Athénagoras I', label: 'Athenagoras I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q68359' },
+    ],
+    evidence: 'AAS 59 (1967) p. 1054 (AAS-59-1967-ocr.pdf, read 2026-12-28) prints \'DECLARATIO COMMUNIS / Pauli Papae VI et Athenagorae I Patriarchae Oecumenici, ab Exc.mo P. D. Ioanne Willebrands, ab actis Secretariatus ad unitatem Christianorum fovendam, publice lecta.*\' and the text, \'Le Pape Paul VI et le Patriarche Oecuménique Athénagoras I rendent grâce dans l\'Esprit Saint à Dieu ...\'; the note \'* Die 28 mensis octobris a. 1967.\'; no signatures printed. The index cites it by no incipit (provisional id). vatican.va shelves no text of the declaration: its speeches shelf has only the farewell greeting of the same day (hf_p-vi_spe_19671028_saluto-athenagoras), which the Acta print before it (p. 1053, its own record) (read 2026-12-28).',
+  },
+  '1970:416': {
+    indexLine: '1970 Maii 12 A Summo Pontifice Paulo Pp. VI et Vasken I Catholicos, / Patriarcha Supremo Armeniorum, subscripta . ... 416',
+    title: 'Declaratio communis a Summo Pontifice Paulo Pp. VI et Vasken I Catholicos, Patriarcha Supremo Armeniorum, subscripta',
+    vatican: 'https://www.vatican.va/content/paul-vi/fr/speeches/1970/documents/hf_p-vi_spe_19700512_vasken-i-dichiarazione.html',
+    coSignatories: [
+      { name: 'Vasken I', label: 'Vazgen I', office: 'Supreme Patriarch and Catholicos of All Armenians', body: 'Armenian Apostolic Church', wikidata: 'Q739349' },
+    ],
+    evidence: 'AAS 62 (1970) p. 416 (AAS-62-1970-ocr.pdf, read 2026-12-28) prints \'DECLARATIO COMMUNIS / a Summo Pontifice Paulo Pp. VI et Vasken I Catholicos, Patriarcha Supremo Armeniorum, subscripta.\' and the text, \'Paul VI, Evêque de Rome, Pape de l\'Eglise catholique, et Vasken I, Catholicos-Patriarche Suprême de tous les Arméniens, rendent grâces au Seigneur ...\'; dated \'Du Vatican, le 12 Mai 1970.\' (p. 417); no signatures printed. The index cites it by no incipit (provisional id). vatican.va files it among the speeches (the French page): https://www.vatican.va/content/paul-vi/fr/speeches/1970/documents/hf_p-vi_spe_19700512_vasken-i-dichiarazione.html (read 2026-12-28).',
+  },
+  '1971:814': {
+    indexLine: '1971 Oct. 27 Pauli Papae VI et Mar Ignatii Iacobi III Patriarchae seiunctae / Ecclesiae Antiochiae Syrorum 814',
+    title: 'Declaratio communis a Summo Pontifice Paulo Pp. VI et a Sanctitate Sua Mar Ignatio Iacobo III, Patriarcha seiunctae Ecclesiae Antiochiae Syrorum, subscripta',
+    vatican: 'https://www.vatican.va/content/paul-vi/en/speeches/1971/october/documents/hf_p-vi_spe_19711027_dichiarazione-comune.html',
+    coSignatories: [
+      { name: 'Mar Ignatius Jacob III', label: 'Ignatius Jacob III', office: 'Syriac Orthodox Patriarch of Antioch', body: 'Syriac Orthodox Church', wikidata: 'Q3141753' },
+    ],
+    evidence: 'AAS 63 (1971) p. 814 (AAS-63-1971-ocr.pdf, read 2026-12-28) prints \'DECLARATIO COMMUNIS / a Summo Pontifice Paulo Pp. VI et a Sanctitate Sua Mar Ignatio Iacobo III, Patriarcha seiunctae Ecclesiae Antiochiae Syrorum, subscripta.\' and the text, \'As they conclude their solemn meeting ... His Holiness Pope Paul VI and His Holiness Mar Ignatius Jacob III humbly render thanks to Almighty God ...\'; dated \'From the Vatican, 27 October, 1971.\' (p. 815); no signatures printed. The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/paul-vi/en/speeches/1971/october/documents/hf_p-vi_spe_19711027_dichiarazione-comune.html (read 2026-12-28).',
+  },
+  '1973:299': {
+    indexLine: '1973 Maii 10 A Summo Pontifice Paulo Pp. VI et a S. S. Shenouda III, Pa­ / triarcha Sedis Sancti Marci Alexandriae, subscripta . . 299',
+    title: 'Declaratio communis a Summo Pontifice Paulo Pp. VI et a S. S. Shenouda III, Patriarcha Sedis Sancti Marci Alexandriae, subscripta',
+    vatican: 'https://www.vatican.va/content/paul-vi/en/speeches/1973/may/documents/hf_p-vi_spe_19730510_dichiarazione-comune.html',
+    coSignatories: [
+      { name: 'Shenouda III', label: 'Shenouda III', office: 'Pope of Alexandria and Patriarch of the See of Saint Mark', body: 'Coptic Orthodox Church', wikidata: 'Q87455' },
+    ],
+    evidence: 'AAS 65 (1973) p. 299 (AAS-65-1973-ocr.pdf, read 2026-12-28) prints after the close of an apostolic letter, \'DECLARATIO COMMUNIS / A Summo Pontifice Paulo Pp. VI et a S. S. Shenouda III, Patriarcha Sedis Sancti Marci Alexandriae, subscripta.\' and the text, \'Paul VI, Bishop of Rome and Pope of the Catholic Church, and Shenouda III, Pope of Alexandria and Patriarch of the See of St. Mark, give thanks in the Holy Spirit to God ...\'; dated \'From the Vatican, 10 May 1973.\' (p. 301); no signatures printed. The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/paul-vi/en/speeches/1973/may/documents/hf_p-vi_spe_19730510_dichiarazione-comune.html (read 2026-12-28).',
+  },
+  '1977:286': {
+    indexLine: '1977 Apr. 29 A Summo Pont. Paulo VI atque a Sua Gratia Friderico Donaldo / Coggan, Archiepiscopo Cantuariensi, in sacra Paulina aede / signata 286',
+    title: 'Declaratio communis a Paulo VI Pont. Max. atque a S. G. Friderico Donaldo Coggan, Archiepiscopo Cantuariensi et Anglicanae Communionis Praeside, in sacra Aede Paulina signata',
+    vatican: 'https://www.vatican.va/content/paul-vi/en/speeches/1977/april/documents/hf_p-vi_spe_19770429_dichiarazione-comune.html',
+    coSignatories: [
+      { name: 'DONALD CANTUAR:', label: 'Donald Coggan', office: 'Archbishop of Canterbury', body: 'Anglican Communion', wikidata: 'Q336389' },
+    ],
+    evidence: 'AAS 69 (1977) p. 286 (AAS-69-1977-ocr.pdf, read 2026-12-28) prints after the close of the address before it, \'DECLARATIO COMMUNIS / A Paulo VI Pont. Max. atque a S. G. Friderico Donaldo Coggan, Archiepiscopo Cantuariensi et Anglicanae Communionis Praeside in sacra Aede Paulina signata declaratio, post communiter effusas in sacra Aede Xystina Deo preces.\' and the text, \'1. After four hundred years of estrangement, it is now the third time in seventeen years that an Archbishop of Canterbury and the Pope embrace in Christian friendship ...\'; dated \'From the Vatican, 29 April 1977.\' and signed \'DONALD CANTUAR: / PAULUS PP. VI\' (p. 289). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/paul-vi/en/speeches/1977/april/documents/hf_p-vi_spe_19770429_dichiarazione-comune.html (read 2026-12-28).',
+  },
+  '1979:1603': {
+    indexLine: '» » » Declaratio communis publici iuris facta 1603',
+    title: 'Declaratio communis in aedibus Patriarchatus Oecumenici signata et publici iuris facta',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/es/speeches/1979/november/documents/hf_jp-ii_spe_19791130_dichiarazione-jpii-dimitrios.html',
+    coSignatories: [
+      { name: 'Dimitrios Ier', label: 'Demetrios I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q342360' },
+    ],
+    evidence: 'AAS 71 (1979) p. 1603 (AAS-71-1979-ocr.pdf, read 2026-12-28) prints after the close of John Paul II\'s address, \'Hanc Ioannis Pauli II allocutio secuta est Demetrii I. In aedibus deinde Patriarchatus Oecumenici « Declaratio » haec communis signata est et publici iuris facta: / Leurs Saintetés Jean-Paul II et Dimitrios Ier, / Nous, le Pape Jean-Paul II et le Patriarche oecuménique Dimitrios Ier, nous rendons grâce à Dieu ...\' (pp. 1603-1604); dated \'Phanar, en la fête de Saint André 1979.\' (p. 1604); no signatures printed. The index cites it by no incipit (provisional id). vatican.va files it among the speeches of 30 November 1979 (the Spanish page): https://www.vatican.va/content/john-paul-ii/es/speeches/1979/november/documents/hf_jp-ii_spe_19791130_dichiarazione-jpii-dimitrios.html (read 2026-12-28).',
+  },
+  '1982:924': {
+    indexLine: '» » » Communis « Declaratio » Summi Pontificis et Cantuariensis Ar­ / chiepiscopi, publici iuris facta in eodem cathedrali templo . 924',
+    title: 'Communis « Declaratio » Summi Pontificis et Cantuariensis Archiepiscopi, publici iuris facta in eodem cathedrali templo',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/1982/may/documents/hf_jp-ii_spe_19820529_dichiarazione-comune.html',
+    coSignatories: [
+      { name: 'Cantuariensis Archiepiscopi', label: 'Robert Runcie', office: 'Archbishop of Canterbury', body: 'Anglican Communion', wikidata: 'Q335465' },
+    ],
+    evidence: 'AAS 74 (1982) p. 924 (AAS-74-1982-ocr.pdf, read 2026-12-28) prints after the close of the address in Canterbury Cathedral (\'* * *\'), \'Communis « Declaratio » Summi Pontificis et Cantuariensis Archiepiscopi, publici iuris facta in eodem cathedrali templo.*\' and the text, \'1. In the Cathedral Church of Christ at Canterbury the Pope and the Archbishop of Canterbury have met on the eve of Pentecost ...\'; the note \'* Die 29 m. Maii a. 1982.\'; no signatures printed, and the volume names the Archbishop by his see alone. The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/john-paul-ii/en/speeches/1982/may/documents/hf_jp-ii_spe_19820529_dichiarazione-comune.html (read 2026-12-28).',
+  },
+  '1988:252': {
+    indexLine: '1987 Dec. 7 A S. P. Ioanne Paulo II et ab Oecumenico Patriarcha Deme­ / trio I pariter subscripta 252',
+    title: 'Declaratio a Summo Pontifice Ioanne Paulo II et ab oecumenico Patriarcha Demetrio I pariter subscripta',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/1987/december/documents/hf_jp-ii_spe_19871207_dichiarazione-comune.html',
+    coSignatories: [
+      { name: 'DIMITRIOS I', label: 'Demetrios I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q342360' },
+    ],
+    evidence: 'AAS 80 (1988) p. 252 (AAS-80-1988-ocr.pdf, read 2026-12-28) prints after the close of an apostolic letter, \'DECLARATIO / a Summo Pontifice Ioanne Paulo II et ab oecumenico Patriarcha Demetrio I pariter subscripta.\' and the text, \'Nous, le Pape Jean-Paul II et le Patriarche œcuménique Dimitrios Ier, nous rendons grâce à Dieu ...\'; dated \'Au Vatican, le 7 décembre 1987.\' and signed \'DIMITRIOS I / IOANNES PAULUS PP. II\' (p. 255). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/john-paul-ii/en/speeches/1987/december/documents/hf_jp-ii_spe_19871207_dichiarazione-comune.html (read 2026-12-28).',
+  },
+  '1990:323': {
+    indexLine: '1989 Oct.              2     A S. P. et ab Archiepiscopo Cantuariensi subsignata .... 323',
+    title: 'Declaratio a Summo Pontifice et ab Archiepiscopo Cantuariensi die II m. Octobris a. MCMLXXXIX in Vaticanis aedibus subsignata',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/1989/october/documents/hf_jp-ii_spe_19891002_dichiaraz-comune.html',
+    coSignatories: [
+      { name: 'ROBERT CANTUAR.', label: 'Robert Runcie', office: 'Archbishop of Canterbury', body: 'Anglican Communion', wikidata: 'Q335465' },
+    ],
+    evidence: 'AAS 82 (1990) p. 323 (AAS-82-1990-ocr.pdf, read 2026-12-28) prints after the close of an apostolic letter, \'DECLARATIO / a Summo Pontifice et ab Archiepiscopo Cantuariensi die II m. Octobris a. MCMLXXXIX in Vaticanis aedibus subsignata.\' and the text, \'After worshipping together in the Basilica of Saint Peter and in the Church of Saint Gregory ... Pope John Paul II, Bishop of Rome, and His Grace Robert Runcie, Archbishop of Canterbury, now meet again ...\'; signed \'ROBERT CANTUAR. / IOANNES PAULUS PP. II\' (p. 326). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/john-paul-ii/en/speeches/1989/october/documents/hf_jp-ii_spe_19891002_dichiaraz-comune.html (read 2026-12-28).',
+  },
+  '1995:685': {
+    indexLine: '1994 Nov. 11 De mysterio Incarnationis Domini nostri Iesu Christi . . 685',
+    title: 'Declaratio de mysterio Incarnationis Domini nostri Iesu Christi. Common Christological Declaration between the Catholic Church and the Assyrian Church of the East',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html',
+    coSignatories: [
+      { name: 'K. MARDINKHA', label: 'Dinkha IV', office: 'Catholicos-Patriarch of the Assyrian Church of the East', body: 'Assyrian Church of the East', wikidata: 'Q559914' },
+    ],
+    evidence: 'AAS 87 (1995) p. 685 (AAS-87-1995-ocr.pdf, read 2026-12-28) prints after the close of an apostolic letter, \'DECLARATIO / De mysterio Incarnationis Domini nostri Iesu Christi. / COMMON CHRISTOLOGICAL DECLARATION BETWEEN THE CATHOLIC CHURCH AND THE ASSYRIAN CHURCH OF THE EAST / His Holiness John Paul II, Bishop of Rome and Pope of the Catholic Church, and His Holiness Mar Dinkha IV, Catholicos-Patriarch of the Assyrian Church of the East, give thanks to God ...\'; dated \'Given at Saint Peter\'s, on 11 November 1994\' and signed \'K. MARDINKHA / IOANNES PAULUS PP. II\' (p. 687). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html (read 2026-12-28).',
+  },
+  '1996:240': {
+    indexLine: '1995 Iun. 29 Inter Dominum Apostolicum et Dominum Patriarcham / Constantinopolitanum 240',
+    title: 'Declaratio communis inter Dominum Apostolicum et Dominum Patriarcham Constantinopolitanum',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/it/speeches/1995/june/documents/hf_jp-ii_spe_19950629_dichiaraz-comune.html',
+    coSignatories: [
+      { name: 'BARTHOLOMAIOS I', label: 'Bartholomew I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q44501' },
+    ],
+    evidence: 'AAS 88 (1996) p. 240 (AAS-88-1996-ocr.pdf, read 2026-12-28) prints \'DECLARATIO COMMUNIS / Inter Dominum Apostolicum et Dominum Patriarcham Constantinopolitanum.\' and the text, \'« Benedetto sia Iddio e Padre del Signore Nostro Gesù Cristo ... » 1. Ringraziamo Dio anche per questo nostro fraterno incontro ...\'; dated \'29 giugno 1995.\' and signed \'BARTHOLOMAIOS I / IOANNES PAULUS PP. II\' (p. 242). The index cites it by no incipit (provisional id). vatican.va files it among the speeches (the Italian page): https://www.vatican.va/content/john-paul-ii/it/speeches/1995/june/documents/hf_jp-ii_spe_19950629_dichiaraz-comune.html (read 2026-12-28).',
+  },
+  '1997:90': {
+    indexLine: '1996 Dec. 13 De modo unionis Verbi incarnati 90',
+    title: 'Declaratio de modo unionis Verbi incarnati. Common Declaration by Pope John Paul II and Catholicos Karekin I',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/1996/december/documents/hf_jp-ii_spe_19961213_dichiarazione-comune.html',
+    coSignatories: [
+      { name: 'KAREKIN I', label: 'Karekin I', office: 'Supreme Patriarch and Catholicos of All Armenians', body: 'Armenian Apostolic Church', wikidata: 'Q573494' },
+    ],
+    evidence: 'AAS 89 (1997) p. 90 (AAS-89-1997-ocr.pdf, read 2026-12-28) prints \'DECLARATIO / De modo unionis Verbi incarnati. / COMMON DECLARATION BY POPE JOHN PAUL II AND CATHOLICOS KAREKIN I / As they bring to a close their solemn meeting ... His Holiness John Paul II, Bishop of Rome and Pope of the Catholic Church, and His Holiness Karekin I, Supreme Patriarch and Catholicos of all Armenians, give humble thanks ...\'; dated \'Rome, 13 December 1996.\' and signed \'IOANNES PAULUS PP. II / KAREKIN I\' (p. 92). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/john-paul-ii/en/speeches/1996/december/documents/hf_jp-ii_spe_19961213_dichiarazione-comune.html (read 2026-12-28).',
+  },
+  // Not under a declarations' heading: `VIII - NOTIFICATIO CONIUNCTA` (aas-93-2001.txt l. 192), a joint text the Pope and the Catholicos
+  // sign as the declarations are signed -- found by the inventory's sweep of the indices (2026-12-28), beyond the 29.
+  '2001:85': {
+    indexLine: '2000 Nov. 9 Ioannis Pauli II et Karekin II . , 85',
+    title: 'Notificatio coniuncta Ioannis Pauli II et Karekin II',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/2000/oct-dec/documents/hf_jp-ii_spe_20001109_john-paul-ii-karekin-ii.html',
+    coSignatories: [
+      { name: 'KAREKIN II', label: 'Karekin II', office: 'Supreme Patriarch and Catholicos of All Armenians', body: 'Armenian Apostolic Church', wikidata: 'Q270978' },
+    ],
+    evidence: "AAS 93 (2001) p. 85 (AAS-93-2001-ocr.pdf, read 2026-12-28) prints, after the close of an apostolic letter, 'NOTIFICATIO CONIUNCTA * / His Holiness Pope John Paul II, Bishop of Rome, "
+      + "and His Holiness Karekin II, Supreme Patriarch and Catholicos of All Armenians, give thanks to the Lord ... On the présent occasion, they wish to state together the following. / Together we "
+      + "confess our faith in the Triune God', the note '* Die 9 Novembris 2000.', and on p. 87 the signatures 'IOANNES PAULUS PP. II / KAREKIN II'. The index cites it by no incipit (provisional id). "
+      + "vatican.va files it among the speeches as 'Joint communiqué of Pope John Paul II and Catholicos Karekin II (November 9, 2000)': "
+      + "https://www.vatican.va/content/john-paul-ii/en/speeches/2000/oct-dec/documents/hf_jp-ii_spe_20001109_john-paul-ii-karekin-ii.html (read 2026-12-28).",
+  },
+  '2001:511': {
+    indexLine: '2001 Maii 4 Ioannis Pauli II et Christódoulos . 511',
+    title: 'Declaratio coniuncta Ioannis Pauli II et Christódoulos',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/2001/may/documents/hf_jp-ii_spe_20010504_joint-declaration.html',
+    coSignatories: [
+      { name: 'CHRISTÓDOULOS', label: 'Christodoulos', office: 'Archbishop of Athens and All Greece', body: 'Church of Greece', wikidata: 'Q703525' },
+    ],
+    evidence: 'AAS 93 (2001) p. 511 (AAS-93-2001-ocr.pdf, read 2026-12-28) prints after the close of a decretal letter, \'DECLARATIO CONIUNCTA / We, Pope John Paul II, Bishop of Rome, and Christódoulos, Archbishop of Athens and All Greece, standing before the bema of the Areopagus ...\'; dated \'Athens, at the Areopagus, 4 May 2001\' and signed \'IOANNES PAULUS PP. II / CHRISTÓDOULOS\' (p. 513). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/john-paul-ii/en/speeches/2001/may/documents/hf_jp-ii_spe_20010504_joint-declaration.html (read 2026-12-28).',
+  },
+  '2001:837': {
+    indexLine: '» Sept. 27 Ioannis Pauli II et Karekin II 837',
+    title: 'Declaratio coniuncta Ioannis Pauli II et Karekin II',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/2001/september/documents/hf_jp-ii_spe_20010927_decl-jp-ii-karekin-ii.html',
+    coSignatories: [
+      { name: 'KAREKIN II', label: 'Karekin II', office: 'Supreme Patriarch and Catholicos of All Armenians', body: 'Armenian Apostolic Church', wikidata: 'Q270978' },
+    ],
+    evidence: 'AAS 93 (2001) p. 837 (AAS-93-2001-ocr.pdf, read 2026-12-28) prints after the close of a decretal letter, \'DECLARATIO CONIUNCTA / The celebration of the 1700th anniversary of the proclamation of Christianity as the religion of Armenia has brought us together -- John Paul II, Bishop of Rome and Pastor of the Catholic Church, and Karekin II, the Supreme Patriarch and Catholicos of All Armenians ...\'; dated \'Holy Etchmiadzin, 27 September 2001.\' and signed \'IOANNES PAULUS PP. II / KAREKIN II\' (p. 839). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/john-paul-ii/en/speeches/2001/september/documents/hf_jp-ii_spe_20010927_decl-jp-ii-karekin-ii.html (read 2026-12-28).',
+  },
+  '2002:656': {
+    indexLine: '2002     Iun.         10    Ioannis Pauli II et Bartholomaiou I                                                         656',
+    title: 'Declaratio coniuncta Ioannis Pauli II et Bartholomaiou I',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/2002/june/documents/hf_jp-ii_spe_20020610_venice-declaration.html',
+    coSignatories: [
+      { name: 'BARTHOLOMAIOS I', label: 'Bartholomew I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q44501' },
+    ],
+    evidence: 'AAS 94 (2002) p. 656 (AAS-94-2002-ocr.pdf, read 2026-12-28) prints after the close of a decretal letter, \'DECLARATIO CONIUNCTA / We are gathered here today in the spirit of peace for the good of all human beings and for the care of creation ...\'; dated \'Rome - Venice, 10 June 2002.\' and signed \'IOANNES PAULUS PP. II / BARTHOLOMAIOS I\' (p. 659). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/john-paul-ii/en/speeches/2002/june/documents/hf_jp-ii_spe_20020610_venice-declaration.html (read 2026-12-28).',
+  },
+  '2002:716': {
+    indexLine: '»     Oct.         12    A Summo Pontifice et a Teoctisto Patriarcha Romenorum / subsignata                                                                           716',
+    title: 'Declaratio coniuncta a Summo Pontifice et a Teoctisto Patriarcha Romenorum subsignata',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/2002/october/documents/hf_jp-ii_spe_20021012_john-paul-ii-teoctist.html',
+    coSignatories: [
+      { name: 'TEOCTIST', label: 'Teoctist', office: 'Patriarch of the Romanian Orthodox Church', body: 'Romanian Orthodox Church', wikidata: 'Q472516' },
+    ],
+    evidence: 'AAS 94 (2002) p. 716 (AAS-94-2002-ocr.pdf, read 2026-12-28) prints \'DECLARATIO CONIUNCTA / « Et moi, je leur ai donné la gloire que tu m\'as donnée, pour qu\'ils soient un comme nous sommes un ... » Dans la joie profonde de nous retrouver ensemble dans la ville de Rome ...\'; dated \'Au Vatican, le 12 octobre 2002.\' and signed \'IOANNES PAULUS PP. II / TEOCTIST\' (p. 718). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/john-paul-ii/en/speeches/2002/october/documents/hf_jp-ii_spe_20021012_john-paul-ii-teoctist.html (read 2026-12-28).',
+  },
+  '2004:737': {
+    indexLine: '2004 Iun. 29 Ioannis Pauli II et Bartholomaei I ......... 737',
+    title: 'Declaratio communis Ioannis Pauli II et Bartholomaei I',
+    vatican: 'https://www.vatican.va/content/john-paul-ii/en/speeches/2004/july/documents/hf_jp-ii_spe_20040701_jp-ii-bartholomew-i.html',
+    coSignatories: [
+      { name: 'BARTHOLOMAIOS I', label: 'Bartholomew I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q44501' },
+    ],
+    evidence: 'AAS 96 (2004) p. 737 (novembre-2004.pdf, read 2026-12-28) prints after the close of a decretal letter, \'DECLARATIO COMMUNIS / « Vigilate, state saldi nella fede, comportatevi da uomini, siate forti. Tutto si faccia tra voi nella carità » (1 Cor 16, 13-14). 1. Nello spirito di fede in Cristo e di carità reciproca che ci unisce, ringraziamo Dio per il dono di questo nostro nuovo incontro, che si svolge nella festa dei Santi Apostoli Pietro e Paolo ...\'; dated \'Dal Vaticano, 29 Giugno 2004.\' and signed \'IOANNES PAULUS PP. II / BARTHOLOMAIOS I\' (p. 740); vatican.va dates its page 1 July 2004, the page\'s date is the act\'s. The index cites it by no incipit (provisional id). vatican.va dates its page 1 July 2004 (the day the Patriarch left Rome); the act\'s own date is the page\'s, 29 June 2004: https://www.vatican.va/content/john-paul-ii/en/speeches/2004/july/documents/hf_jp-ii_spe_20040701_jp-ii-bartholomew-i.html (read 2026-12-28).',
+  },
+  '2006:919': {
+    indexLine: '2006 Nov. 23 Inter Summum Pontificem Benedictum XVI et Archiepi- / scopum Cantuariensem, Rowan Williams ..... 919',
+    title: 'Declaratio communis inter Summum Pontificem Benedictum XVI et Archiepiscopum Cantuariensem, Rowan Williams',
+    vatican: 'https://www.vatican.va/content/benedict-xvi/en/speeches/2006/november/documents/hf_ben-xvi_spe_20061123_common-decl.html',
+    coSignatories: [
+      { name: 'Rowan Cantuar:', label: 'Rowan Williams', office: 'Archbishop of Canterbury', body: 'Anglican Communion', wikidata: 'Q49615' },
+    ],
+    evidence: 'AAS 98 (2006) p. 919 (dicembre-2006.pdf, read 2026-12-28) prints \'DECLARATIONES COMMUNES / I / Inter Summum Pontificem Benedictum XVI et Archiepiscopum Cantuariensem, Rowan Williams.* / Forty years ago, our predecessors, Pope Paul VI and Archbishop Michael Ramsey, met together in this city ...\'; the note \'* Die 23 Novembris 2006.\', dated \'From the Vatican, 23 November 2006.\' and signed \'Benedictus PP. XVI / Rowan Cantuar:\' (p. 921). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/benedict-xvi/en/speeches/2006/november/documents/hf_ben-xvi_spe_20061123_common-decl.html (read 2026-12-28).',
+  },
+  '2006:921': {
+    indexLine: '» » 30 Inter Beatissimum Patrem Benedictum XVI et Patriar- / cham Bartholomaeum I ........... 921',
+    title: 'Declaratio communis inter Beatissimum Patrem Benedictum XVI et Patriarcham Bartholomaeum I',
+    vatican: 'https://www.vatican.va/content/benedict-xvi/en/speeches/2006/november/documents/hf_ben-xvi_spe_20061130_dichiarazione-comune.html',
+    coSignatories: [
+      { name: 'Bartholomaios I', label: 'Bartholomew I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q44501' },
+    ],
+    evidence: 'AAS 98 (2006) p. 921 (dicembre-2006.pdf, read 2026-12-28) prints after the close of the declaration before it, \'II / Inter Beatissimum Patrem Benedictum XVI et Patriarcham Bartholomaeum I.* / « Voici le jour que le Seigneur a fait, qu\'il soit notre bonheur et notre joie »! La rencontre fraternelle que nous avons eue, nous, Benoît XVI, Pape de Rome, et Bartholomaios I, Patriarche œcuménique ...\'; the note \'* Die 30 Novembris 2006.\', dated \'Phanar, le 30 Novembre 2006.\' and signed \'Benoît XVI / Bartholomaios I\'. The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/benedict-xvi/en/speeches/2006/november/documents/hf_ben-xvi_spe_20061130_dichiarazione-comune.html (read 2026-12-28).',
+  },
+  '2007:48': {
+    indexLine: '2006 Dec. 14 Domini Papae Benedicti XVI et Archiepiscopi Christodou- / los Atheniensis et totius Hellades ........ 48',
+    title: 'Declaratio communis Domini Papae Benedicti XVI et Archiepiscopi Christodoulos Atheniensis et totius Hellades',
+    vatican: 'https://www.vatican.va/content/benedict-xvi/en/speeches/2006/december/documents/hf_ben_xvi_spe_20061214_common-declaration.html',
+    coSignatories: [
+      { name: 'CHRISTODOULOS', label: 'Christodoulos', office: 'Archbishop of Athens and All Greece', body: 'Church of Greece', wikidata: 'Q703525' },
+    ],
+    evidence: 'AAS 99 (2007) p. 48 (gennaio-2007.pdf, read 2026-12-28) prints \'DECLARATIO COMMUNIS / Domini Papae Benedicti XVI et Archiepiscopi Christodoulos Atheniensis et totius Hellades.* / 1. Nous, Benoît XVI, Pape et Évêque de Rome, et Christodoulos, Archevêque d\'Athènes et de toute la Grèce ...\'; the note \'* Die 14 Decembris 2006.\', dated \'Au Vatican, le 14 décembre 2006.\' and signed \'BENEDICTUS PP. XVI / CHRISTODOULOS\' (p. 50). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/benedict-xvi/en/speeches/2006/december/documents/hf_ben_xvi_spe_20061214_common-declaration.html (read 2026-12-28).',
+  },
+  '2007:591': {
+    indexLine: '2007 Iun. 16 Inter Summum Pontificem Benedictum XVI et Chrysosto- / mum II, Archiepiscopum Novae Iustinianae totiusque / Cypri .................. 591',
+    title: 'Declaratio communis inter Summum Pontificem Benedictum XVI et Chrysostomum II, Archiepiscopum Novae Iustinianae totiusque Cypri',
+    vatican: 'https://www.vatican.va/content/benedict-xvi/en/speeches/2007/june/documents/hf_ben-xvi_spe_20070616_chrysostomos-ii.html',
+    coSignatories: [
+      { name: 'CHRYSOSTOMOS II', label: 'Chrysostomos II', office: 'Archbishop of Nova Justiniana and All Cyprus', body: 'Church of Cyprus', wikidata: 'Q2617902' },
+    ],
+    evidence: 'AAS 99 (2007) p. 591 (luglio-2007.pdf, read 2026-12-28) prints after the close of the chirograph *Quoniam Venerabilis Frater Noster* (4 April 2007), \'DECLARATIO COMMUNIS / inter Summum Pontificem Benedictum XVI et Chrysostomum II, Archiepiscopum Novae Iustinianae totiusque Cypri. / « Benedetto sia Dio Padre del Signore nostro Gesù Cristo ... » 1. Noi, Benedetto XVI, Papa e Vescovo di Roma, e Chrysostomos II, Arcivescovo di Nuova Giustiniana e di tutta Cipro ...\'; dated \'Dal Vaticano, 16 giugno 2007.\' and signed \'CHRYSOSTOMOS II / BENEDICTUS XVI\'. The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/benedict-xvi/en/speeches/2007/june/documents/hf_ben-xvi_spe_20070616_chrysostomos-ii.html (read 2026-12-28).',
+  },
+  '2014:967': {
+    indexLine: 'Francisci Papae et Bartholomaei I Patriarchae Oecumenici apud Sedem Patriar- / chatus in Constantinopolitana urbe . . . . . . . . . 967 1084 Acta Apostolicæ Sedis – Commentarium Officiale',
+    title: 'Declaratio communis Francisci Papae et Bartholomaei I Patriarchae Oecumenici apud Sedem Patriarchatus in Constantinopolitana urbe',
+    vatican: 'https://www.vatican.va/content/francesco/en/speeches/2014/november/documents/papa-francesco_20141130_turchia-firma-dichiarazione.html',
+    coSignatories: [
+      { name: 'BARTHOLOMAEUS', label: 'Bartholomew I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q44501' },
+    ],
+    evidence: 'AAS 106 (2014) p. 967 (acta-dicembre2014.pdf, read 2026-12-28) prints \'DECLARATIO COMMUNIS / Francisci Papae et Bartholomaei I Patriarchae Oecumenici apud Sedem Patriarchatus in Constantinopolitana urbe. / We, Pope Francis and Ecumenical Patriarch Bartholomew I, express our profound gratitude to God for the gift of this new encounter ...\'; dated \'From the Phanar, 30 November 2014\' and signed \'FRANCISCUS / BARTHOLOMAEUS\' (p. 969). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/francesco/en/speeches/2014/november/documents/papa-francesco_20141130_turchia-firma-dichiarazione.html (read 2026-12-28).',
+  },
+  '2016:209': {
+    indexLine: '2016 Febr. 12 Summo Pontifice Francisco cum Sua Beatitudine Cyrillo, Pa- / triarcha Orthodoxo Moscuensi totiusque Russiae, apud / internationalem aeroportum José Martí Habanae in / Cuba conveniente  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 209',
+    title: 'Declaratio communis Summo Pontifice Francisco cum Sua Beatitudine Cyrillo, Patriarcha Orthodoxo Moscuensi totiusque Russiae, apud internationalem aeroportum José Martí Habanae in Cuba conveniente',
+    vatican: 'https://www.vatican.va/content/francesco/en/speeches/2016/february/documents/papa-francesco_20160212_dichiarazione-comune-kirill.html',
+    coSignatories: [
+      { name: 'KIRILL', label: 'Kirill', office: 'Patriarch of Moscow and All Russia', body: 'Russian Orthodox Church', wikidata: 'Q44187' },
+    ],
+    evidence: 'AAS 108 (2016) p. 209 (acta-marzo2016.pdf, read 2026-12-28) prints \'DECLARATIO COMMUNIS / Summo Pontifice Francisco cum Sua Beatitudine Cyrillo, Patriarcha Orthodoxo Moscuensi totiusque Russiae, apud internationalem aeroportum José Martí Habanae in Cuba conveniente.* / « La grazia del Signore Gesù Cristo ... » 1. ... noi, Papa Francesco e Kirill, Patriarca di Mosca e di tutta la Russia, ci siamo incontrati oggi a L\'Avana.\'; dated \'12 febbraio 2016, L\'Avana (Cuba)\' and signed \'FRANCESCO / KIRILL\' (p. 216). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/francesco/en/speeches/2016/february/documents/papa-francesco_20160212_dichiarazione-comune-kirill.html (read 2026-12-28).',
+  },
+  '2016:534': {
+    indexLine: '»  Apr. 16 Francisci Summi Pontificis, Bartholomaei Patriarchae Cons - / tantinopolitani et Hieronymi, Archiepiscopi Athenarum / totiusque Graeciae de profugis in Europa accipiendis et / curandis .  .  .  .  .  .  .  .  .  .  .  .  .  textus anglicus 531 / .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . textus graecus 534',
+    title: 'Declaratio communis Francisci Summi Pontificis, Bartholomaei Patriarchae Constantinopolitani et Hieronymi, Archiepiscopi Athenarum totiusque Graeciae de profugis in Europa accipiendis et curandis',
+    page: 531,
+    vatican: 'https://www.vatican.va/content/francesco/en/speeches/2016/april/documents/papa-francesco_20160416_lesvos-dichiarazione-congiunta.html',
+    coSignatories: [
+      { name: 'BARTHOLOMEW', label: 'Bartholomew I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q44501' },
+      { name: 'IERONYMOS II', label: 'Ieronymos II', office: 'Archbishop of Athens and All Greece', body: 'Church of Greece', wikidata: 'Q442703' },
+    ],
+    evidence: 'AAS 108 (2016) p. 531 (acta-maggio2016.pdf, read 2026-12-28) prints \'DECLARATIO COMMUNIS / Francisci Summi Pontificis, Bartholomaei Patriarchae Constantinopolitani et Hieronymi, Archiepiscopi Athenarum totiusque Graeciae de profugis in Europa accipiendis et curandis. / JOINT DECLARATION / We, Pope Francis, Ecumenical Patriarch Bartholomew and Archbishop Ieronymos of Athens and All Greece, have met on the Greek island of Lesvos ...\', the Greek text following at p. 534 (\'ΚΟΙΝΗ ΔΗΛΩΣΗ\'); the English text dated \'Lesvos, 16 April 2016\' and signed \'IERONYMOS II / FRANCIS / BARTHOLOMEW\' (p. 533). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/francesco/en/speeches/2016/april/documents/papa-francesco_20160416_lesvos-dichiarazione-congiunta.html (read 2026-12-28).',
+  },
+  '2016:789': {
+    indexLine: '»  Iun. 26 Karekin II, qui Catholicos appellatur, Summoque Pontifice / Francisco communem Declarationem subscribentibus / durante itinere Apostolico in Armeniam .  .  .  .  .  .  .  789',
+    title: 'Declaratio communis Karekin II, qui Catholicos appellatur, Summoque Pontifice Francisco communem Declarationem subscribentibus',
+    vatican: 'https://www.vatican.va/content/francesco/en/speeches/2016/june/documents/papa-francesco_20160626_armenia-dichiarazione-congiunta.html',
+    coSignatories: [
+      { name: 'His Holiness Karekin II', label: 'Karekin II', office: 'Supreme Patriarch and Catholicos of All Armenians', body: 'Armenian Apostolic Church', wikidata: 'Q270978' },
+    ],
+    evidence: 'AAS 108 (2016) p. 789 (acta-luglio2016.pdf, read 2026-12-28) prints \'VI / Karekin II, qui Catholicos appellatur, Summoque Pontifice Francisco communem Declarationem subscribentibus.* / COMMON DECLARATION OF HIS HOLINESS FRANCIS AND HIS HOLINESS KAREKIN II AT HOLY ETCHMIADZIN, REPUBLIC OF ARMENIA / Today in Holy Etchmiadzin ... we, Pope Francis and Catholicos of All Armenians Karekin II ...\'; the note \'* Die 26 Iunii 2016.\', dated \'Holy Etchmiadzin, 26 June 2016\' and signed \'His Holiness Francis / His Holiness Karekin II\' (p. 791). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/francesco/en/speeches/2016/june/documents/papa-francesco_20160626_armenia-dichiarazione-congiunta.html (read 2026-12-28).',
+  },
+  '2016:1260': {
+    indexLine: '»  Oct. 31 Declaratio una simul acta Catholica-Lutherana occasione / Commemorationis Reformationis durante itinere Apos - / tolico in Suetiam   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  1260',
+    title: 'Declaratio una simul acta Catholica-Lutherana occasione Commemorationis Reformationis',
+    coSignatories: [
+      { name: 'MUNIB A. YOUNAN', label: 'Munib Younan', office: 'President of the Lutheran World Federation', body: 'Lutheran World Federation', wikidata: 'Q968737' },
+    ],
+    evidence: 'AAS 108 (2016) p. 1260 (acta-novembre2016.pdf, read 2026-12-28) prints \'DECLARATIO / Declaratio una simul acta Catholica-Lutherana occasione Commemorationis Reformationis.* / "Abide in me as I abide in you ..." (John 15:4). With thankful hearts / With this Joint Statement, we express joyful gratitude to God for this moment of common prayer in the Cathedral of Lund ...\'; the note \'* Die 31 Octobris 2016.\' and the signatures \'MUNIB A. YOUNAN / FRANCESCO\' (p. 1262). The index cites it by no incipit (provisional id). vatican.va shelves no papal page of the statement: the journey\'s page links the Holy See Press Office\'s text of the Joint Statement, so the Acta are its only papal printing (read 2026-12-28).',
+  },
+  '2017:508': {
+    indexLine: '29 Apr. 2017 Common Declaration of His Holiness Francis and His Holi - / ness Tawadros II   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  508',
+    title: 'Declaratio communis. Common Declaration of His Holiness Francis and His Holiness Tawadros II',
+    vatican: 'https://www.vatican.va/content/francesco/en/speeches/2017/april/documents/papa-francesco_20170428_egitto-tawadros-ii.html',
+    coSignatories: [
+      { name: 'HIS HOLINESS TAWADROS II', label: 'Tawadros II', office: 'Pope of Alexandria and Patriarch of the See of Saint Mark', body: 'Coptic Orthodox Church', wikidata: 'Q11823' },
+    ],
+    evidence: 'AAS 109 (2017) p. 508 (acta-maggio2017.pdf, read 2026-12-28) prints \'IV / DECLARATIO COMMUNIS.* / COMMON DECLARATION OF HIS HOLINESS FRANCIS AND HIS HOLINESS TAWADROS II / 1. We, Francis, Bishop of Rome and Pope of the Catholic Church, and Tawadros II, Pope of Alexandria and Patriarch of the See of Saint Mark, give thanks to God ...\'; dated \'Cairo, 28th April 2017\' and signed \'HIS HOLINESS FRANCIS / HIS HOLINESS TAWADROS II\' (p. 511), the editor\'s note \'* Die 29 Aprilis 2017.\' notwithstanding (ACTA_INDEX_CORRECTIONS \'2017:508\'). The index cites it by no incipit (provisional id). vatican.va prints the declaration within the speech page of the visit to Pope Tawadros II, 28 April 2017: https://www.vatican.va/content/francesco/en/speeches/2017/april/documents/papa-francesco_20170428_egitto-tawadros-ii.html (read 2026-12-28).',
+  },
+  '2024:1139': {
+    indexLine: '5 Sep. 2024 Declaratio communis « Concordiam religiosam pro bono hu - / mani generis promovere » a Papa Francisco et Magno / Imano Nasaruddin Umar subsignata (in meschita Isti- / qlal, Iacartae).  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  1139',
+    title: 'Declaratio communis « Concordiam religiosam pro bono humani generis promovere » a Papa Francisco et Magno Imano Nasaruddin Umar subsignata (in meschita Istiqlal, Iacartae)',
+    vatican: 'https://www.vatican.va/content/francesco/en/speeches/2024/september/documents/20240905-indonesia-incontro-interreligioso.html',
+    coSignatories: [
+      { name: 'KH. Nasaruddin Umar', label: 'Nasaruddin Umar', office: 'Grand Imam of the Istiqlal Mosque', body: 'Istiqlal Mosque, Jakarta', wikidata: 'Q6966619' },
+    ],
+    evidence: 'AAS 116 (2024) p. 1139 (acta-settembre2024.pdf, read 2026-12-28) prints \'IV / Declaratio communis « Concordiam religiosam pro bono humani generis promovere » a Papa Francisco et Magno Imano Nasaruddin Umar subsignata (in meschita Istiqlal, Iacartae). / Deklarasi Bersama Istiqlal 2024 / Meneguhkan Kerukunan Umat Beragama Untuk Kemanusiaan\', the Indonesian text, then the English (\'Joint Declaration of Istiqlal 2024 / Fostering Religious Harmony for the Sake of Humanity\'); dated \'Jakarta, September 5, 2024\' and signed \'His Holiness Pope Francis / The Grand Imam of Istiqlal Mosque KH. Nasaruddin Umar\'. The index cites it by no incipit (provisional id). vatican.va prints the declaration within the speech page of the interreligious meeting at the Istiqlal Mosque, 5 September 2024: https://www.vatican.va/content/francesco/en/speeches/2024/september/documents/20240905-indonesia-incontro-interreligioso.html (read 2026-12-28).',
+  },
+};
+
+/**
+ * The ACTA_COMMON_DECLARATIONS row an index line enters, its quoted line standing in the entry's raw text (as
+ * dossierRow and synodActRow read theirs). Here, not in create.ts, because the matcher reads it too.
+ */
+export function commonDeclarationRow(entry: { series?: string; volume?: number; year: number; page: number; raw: string }): CommonDeclarationRow | undefined {
+  const row = ACTA_COMMON_DECLARATIONS[curationKey(entry)];
+  const flat = (t: string): string => t.replace(/\s+/g, ' ').trim();
+  return row !== undefined && flat(entry.raw).includes(flat(row.indexLine.replace(/ \/ /g, ' '))) ? row : undefined;
+}
+
+
 export interface CreateAsRow {
   /** The index line, quoted as extracted (whitespace run together). */
   indexLine: string;
@@ -4179,7 +4534,8 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
   // shows (`litterarum studio`, AAS 72 (1980) 533, a homily by its Mass; `compendiariis litteris UNESCO`, 735, and
   // `in aedibus Apostolici Nuntii`, 834, are no longer held since PR #88's review and need no row), and two it holds rightly
   // that the taxonomy has a class for: the act of entrustment at Fatima (a prayer) and the message to the native
-  // peoples of America (2026-12-28). The joint declaration at Canterbury (AAS 74 (1982) 924) stays held: no genre fits.
+  // peoples of America (2026-12-28). The joint declaration at Canterbury (AAS 74 (1982) 924) is created
+  // as a common declaration by its ACTA_COMMON_DECLARATIONS row (the owner's ruling of 2026-12-28).
   '1980:533': {
     indexLine: 'Ad iuventam litterarum studio deditam, in urbe v. d. Ya- moussoukro congregatam, habita: Fides, progrediente aeta\u00ad te, perspicienda et pertentanda est 533',
     genre: 'homily',

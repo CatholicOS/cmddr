@@ -6,6 +6,9 @@ import { PLACE_GENRES, type DocumentRecord } from '../types.js';
 
 export interface Violation { rule: number; id: string; message: string }
 
+/** The genre invariant 28 couples to `coSignatories`. */
+export const COMMON_DECLARATION = 'common-declaration';
+
 /**
  * The genre rows this module needs from `data/genres.json`: id plus its allowed issuerTypes,
  * allowed characteristics and the broader genre it is a kind of, if any.
@@ -110,7 +113,7 @@ export function acceptedPlaceIds(gazetteer: Readonly<Record<string, { status: st
 }
 
 /**
- * Invariants 8-13, 15-26 of the design specs. (14 lives in the assessment checker.) `places`,
+ * Invariants 8-13, 15-26 and 28 of the design specs. (14 lives in the assessment checker.) `places`,
  * the accepted ids of data/gazetteer.json (acceptedPlaceIds), is what invariant 26 resolves
  * `place.id` against; without it only the genre half of 26 is checked.
  */
@@ -357,6 +360,18 @@ export function checkDocuments(
       if (places !== undefined && !places.has(d.place.id)) {
         out.push({ rule: 26, id: d.id, message: `place.id '${d.place.id}' is not a resolved place of data/gazetteer.json` });
       }
+    }
+
+    // Rule 28 (the owner's ruling of 2026-12-28: "Yes add a common-declaration genre, filed under the Pope with a
+    // co-signatory field"): a common declaration names at least one co-signatory, and only a common declaration
+    // names one. The Pope is the issuer; the co-signatories are the other parties, never issuers. The only
+    // invariant that reads `coSignatories`, which bears on no register, ceiling or scope.
+    const coSigned = Array.isArray(d.coSignatories) && d.coSignatories.length > 0;
+    if (d.genre === COMMON_DECLARATION && !coSigned) {
+      out.push({ rule: 28, id: d.id, message: 'a common-declaration names no co-signatory' });
+    }
+    if (d.coSignatories !== undefined && d.genre !== COMMON_DECLARATION) {
+      out.push({ rule: 28, id: d.id, message: `coSignatories on genre ${d.genre ?? 'null'}: only a common-declaration takes them` });
     }
 
     // Rule 25 (acta reference spec §3): one page of the Acta opens one act, so no two

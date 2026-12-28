@@ -15,6 +15,15 @@ const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 export const byDateThenId = (a: DocumentRecord, b: DocumentRecord): number =>
   a.date === b.date ? cmp(a.id, b.id) : cmp(a.date, b.date);
 
+/** The labels of a list, English-joined: `A`, `A and B`, `A, B and C`. */
+const joinAnd = (xs: readonly string[]): string => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+
+/** The title cell: a common declaration's co-signatories follow its title, `(with Bartholomew I)` (invariant 28). */
+export const titleCell = (d: DocumentRecord): string =>
+  cell(d.coSignatories !== undefined && d.coSignatories.length > 0
+    ? `${d.title} (with ${joinAnd(d.coSignatories.map((c) => c.label))})`
+    : d.title);
+
 /** A provisional id is daggered so the distinction is visible without consulting idStatus. */
 export const idCell = (d: DocumentRecord): string =>
   d.idStatus === 'provisional' ? `\`${d.id}\` †` : `\`${d.id}\``;

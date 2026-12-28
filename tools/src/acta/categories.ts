@@ -542,8 +542,12 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
     classes: [{ genre: 'apostolic-letter', requires: 'motu-proprio' }], harvested: 'partly' },
   // AAS 93 (2001) 898 and 94 (2002) 779 head the joint declarations with Christodoulos,
   // Karekin II, Bartholomew I and Teoctist `DECLARATIONES CONIUNCTAE`.
+  // The owner's ruling of 2026-12-28: a genre `common-declaration`, the Pope its issuer and the other parties its
+  // co-signatories. Create-only, by the curated rows (curation.ts ACTA_COMMON_DECLARATIONS), which name the
+  // co-signatories; the same rows create the declarations the index enters under `DECLARATIO`, `NOTIFICATIO
+  // CONIUNCTA` or a journey's line.
   { id: 'Declarationes communes', headings: ['DECLARATIONES COMMUNES', 'DECLARATIO COMMUNIS', 'DECLARATIONES CONIUNCTAE'],
-    classes: [], harvested: 'no' },
+    classes: [{ genre: 'common-declaration' }], harvested: 'no', createOnly: true },
   // AAS 93 (2001) 899: `VIII - NOTIFICATIO CONIUNCTA`, the joint notification of John Paul II
   // and Karekin II of 9 November 2000 (p. 85); no row.
   { id: 'Notificatio coniuncta', headings: ['NOTIFICATIO CONIUNCTA'], classes: [], harvested: 'no' },

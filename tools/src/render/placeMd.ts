@@ -9,7 +9,7 @@
  * null`, `countries`: Jerusalem, `IL` and `PS`, spec §7a) is listed on the page of each of its countries,
  * and each such page says so. A place's page lists the acts at the place and at every site within it.
  */
-import { cell, byDateThenId, idCell, genreCell, actaCell, footnotes, placeCell, type Places } from './table.js';
+import { cell, byDateThenId, idCell, genreCell, actaCell, footnotes, placeCell, type Places, titleCell } from './table.js';
 import { countryName } from './countries.js';
 import type { DocumentRecord } from '../types.js';
 
@@ -109,7 +109,7 @@ export function renderCountryMd(cc: string, docs: readonly DocumentRecord[], g: 
     return `| [${cell(label(g, id))}](../by-place/${id}.md) |${sited ? ` ${within ? `[${cell(label(g, within))}](../by-place/${within}.md)` : ''} |` : ''} ${n} |`;
   });
   const body = rows.map((d) =>
-    `| ${idCell(d)} | ${cell(d.title)} | ${genreCell(d)} | \`${d.issuerId}\` | ${d.date} `
+    `| ${idCell(d)} | ${titleCell(d)} | ${genreCell(d)} | \`${d.issuerId}\` | ${d.date} `
     + `| ${placeCell(d, g, (id) => `../by-place/${id}.md`)} | ${actaCell(d)} |`);
 
   return `# Homilies and addresses given in ${countryName(cc)} (\`${cc}\`)
@@ -156,7 +156,7 @@ export function renderPlaceMd(id: string, docs: readonly DocumentRecord[], g: Pl
     ...(printed.length > 0 ? [`- Printed in the AAS index as: ${printed.map((f) => `*${cell(f)}*`).join(', ')}`] : []),
   ];
   const body = rows.map((d) =>
-    `| ${idCell(d)} | ${cell(d.title)} | ${genreCell(d)} | \`${d.issuerId}\` | ${d.date} `
+    `| ${idCell(d)} | ${titleCell(d)} | ${genreCell(d)} | \`${d.issuerId}\` | ${d.date} `
     + `| ${placeCell(d, g, (p) => `${p}.md`)} | *${cell(d.place!.printed)}* | ${actaCell(d)} |`);
 
   return `# Homilies and addresses given at ${label(g, id)}

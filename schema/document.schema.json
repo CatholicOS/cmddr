@@ -31,6 +31,23 @@
       "pattern": "^rp:[a-z0-9-]+$",
       "description": "Optional prefixed id of the pope who promulgated the document, when distinct from the issuer. Does not change issuerType."
     },
+    "coSignatories": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The other signatories of a common-declaration, the Pope being its issuer as the Catholic signatory (the owner's ruling of 2026-12-28). Present on a common-declaration and on no other genre, with at least one entry (invariant 28). A co-signatory is never an issuer: no namespace, no registry id, and no magisterial weight.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "label", "office", "body"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "description": "The name as the source prints it: the signature under the text where the volume prints one, else the name its heading or text gives." },
+          "label": { "type": "string", "minLength": 1, "description": "The English label, e.g. 'Athenagoras I'." },
+          "office": { "type": "string", "minLength": 1, "description": "The office the co-signatory signs in, in English, e.g. 'Ecumenical Patriarch of Constantinople', 'Archbishop of Canterbury', 'President of the Lutheran World Federation', 'Grand Imam of the Istiqlal Mosque'." },
+          "body": { "type": "string", "minLength": 1, "description": "The Church, ecclesial communion or body the co-signatory signs for, e.g. 'Ecumenical Patriarchate of Constantinople', 'Anglican Communion', 'Lutheran World Federation'." },
+          "wikidata": { "type": "string", "pattern": "^Q[1-9][0-9]*$", "description": "The Wikidata item of the person, where it resolves." }
+        }
+      }
+    },
     "incipit": { "type": "string", "description": "The incipit as printed by the source, unnormalised (e.g. 'Adiutricem populi')." },
     "incipitLang": { "type": "string", "pattern": "^[a-z]{2}$", "description": "ISO 639-1 language of the incipit; vernacular incipits are first-class." },
     "idStatus": { "enum": ["minted", "provisional"], "description": "'minted' ids are permanent; 'provisional' ids may be re-minted." },

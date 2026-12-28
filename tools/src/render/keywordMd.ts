@@ -1,4 +1,4 @@
-import { cell, byDateThenId, idCell, genreCell, FOOTNOTE } from './table.js';
+import { cell, byDateThenId, idCell, genreCell, FOOTNOTE, titleCell } from './table.js';
 import type { DocumentRecord } from '../types.js';
 
 const GENERATED =
@@ -19,7 +19,7 @@ ${rows.length} documents.
 | --- | --- | --- | --- | --- | --- |`;
 
   const body = rows.map((d) =>
-    `| ${idCell(d)} | ${cell(d.title)} | ${d.incipit ? cell(d.incipit) : ''} `
+    `| ${idCell(d)} | ${titleCell(d)} | ${d.incipit ? cell(d.incipit) : ''} `
     + `| ${genreCell(d)} | \`${d.issuerId}\` | ${d.date} |`);
 
   return `${head}\n${body.join('\n')}\n\n${FOOTNOTE}\n`;
