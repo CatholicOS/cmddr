@@ -1660,6 +1660,8 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       category = normaliseHeading(headingText(line));
       lastCategoryNumeral = numeralOf(line) ?? lastCategoryNumeral;
       headingOpen = true;
+      // A journey's sub-heading belongs to its journeys' lines, not to the next category's (PR #89's review).
+      subHeadingLines = [];
       continue;
     }
     // An all-capitals line between entries is a heading too: the second line of a

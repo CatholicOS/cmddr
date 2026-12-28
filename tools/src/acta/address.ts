@@ -84,11 +84,13 @@ export const ITINERA_UNREAD: Readonly<Record<ItineraUnread, string>> = {
 export const ALLOCUTIONES_SUB_HEADING = /\bDE[LT]ECTA[ES] ALLOCUTIONES\b/;
 
 /**
- * The class of an *Itinera Apostolica* line, read from its own words only (the owner's ruling 4 of
+ * The class of an *Itinera Apostolica* line, read from its own words (the owner's ruling 4 of
  * 2026-12-26: "create only where the line names the act"): `homily` where it names a homily or the Mass,
  * `discourse-address` where it names an address or a named addressee (ITINERA_WORDS), and otherwise why
  * not. A line of the journey list, a summary, one naming an act of another kind, one naming both kinds,
- * a rite, or a crowd only is not read: held.
+ * a rite, or a crowd only is not read: held -- except that a line whose words name neither a homily nor an
+ * address is an address where its journey's sub-heading (or the category it continues) names the
+ * addresses, `DELECTAE ALLOCUTIONES` (ALLOCUTIONES_SUB_HEADING; the owner's ruling 2 of 2026-12-28).
  */
 export function itineraClass(entry: Pick<ActaEntry, 'category' | 'incipit' | 'description'> & { subHeading?: string }): { genre: 'homily' | 'discourse-address' } | { unread: ItineraUnread } {
   if (/HAS NATIONES INVISIT/.test(entry.category)) return { unread: 'journey-list' };

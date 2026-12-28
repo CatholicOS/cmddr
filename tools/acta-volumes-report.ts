@@ -44,6 +44,7 @@ import { ACTA_POPES } from './src/acta/popes.js';
 import { ACTA_CREATE_AS, ACTA_CURATED_REFERENCES, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey } from './src/acta/curation.js';
 import { pagelessKey, sidecarPath, type PagesSidecar } from './src/acta/recover.js';
 import { withoutPostCreationEnrichment } from './src/acta/with-angelus.js';
+import { itineraClass } from './src/acta/address.js';
 import { parseRate, harvestedParseRate, normalisePopeHeading, NESTED_TOC_HEADINGS, type ActaEntry, type ActaParseResult } from './src/acta/index.js';
 import { POPES } from './src/mappings/pontiffs.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
@@ -61,15 +62,15 @@ const isAddressEntry = (e: ActaEntry): boolean => ADDRESS_CATEGORIES.has(catId(e
 /** A created record of the address rule: a synod's own act, created under the synod from a synod heading of ADDRESS_CATEGORIES, is no address (PR #88's review). */
 const isAddressCreated = (c: { entry: ActaEntry; record: { issuerType: string } }): boolean => isAddressEntry(c.entry) && c.record.issuerType !== 'synod';
 interface CreatedAddress { entry: ActaEntry; provisional: boolean; title: string }
-/** `9 homilies, sermons and allocutions (*Allocutiones* 7, *Sermones* 2)`: the created address entries by category. */
+/** `9 acts of the homily and address categories (*Allocutiones* 7, *Sermones* 2)`: the created address entries by category -- acts, not only homilies and addresses, since those categories carry other genres too (the synod dossier's letter and bull; PR #89's review). */
 const addressText = (xs: readonly CreatedAddress[]): string => {
   const by = new Map<string, number>();
   for (const x of xs) by.set(catId(x.entry), (by.get(catId(x.entry)) ?? 0) + 1);
-  return `${nOf(xs.length, 'homily, sermon or allocution', 'homilies, sermons and allocutions')} (${[...by].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, n]) => `*${k}* ${n}`).join(', ')})`;
+  return `${nOf(xs.length, 'act', 'acts')} of the homily and address categories (${[...by].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, n]) => `*${k}* ${n}`).join(', ')})`;
 };
 /** The sentence closing an era's finding on its creations, for the address entries; '' where the era has none. */
 const addressesSentence = (xs: readonly CreatedAddress[]): string => xs.length === 0 ? ''
-  : ` Since the homilies and addresses spec (the owner's rulings of 2026-12-26) the creator also makes the era's ${addressText(xs)}, ${xs.filter((x) => x.provisional).length} of them provisional: an address takes the provisional id unless \`ACTA_ADDRESS_INCIPITS\` names its incipit (the owner's ruling 1).`;
+  : ` Since the homilies and addresses spec (the owner's rulings of 2026-12-26) the creator also makes the era's ${addressText(xs)}, ${xs.filter((x) => x.provisional).length} of them provisional: an act takes the provisional id unless \`ACTA_ADDRESS_INCIPITS\` names its incipit (the owner's ruling 1).`;
 
 // The ASS have their own report (tools/ass-volumes-report.ts); this one reads the AAS.
 const AAS_SOURCES: readonly ActaSource[] = ACTA_SOURCES.filter((s) => s.kind !== 'ass');
@@ -396,7 +397,11 @@ function journeyOutcomes(): string {
   for (const h of held) byReason.set(h.reason, (byReason.get(h.reason) ?? 0) + 1);
   const cite1 = (e: ActaEntry) => `AAS ${e.volume} (${e.year}) ${e.page}`;
   const fused = held.filter((h) => h.reason === 'fused-entry');
-  return `the creator makes ${created.length - curatedRows.length} records where the line names its act`
+  // A line the journey's ALLOCUTIONES sub-heading names, its own words naming no act (address.ts itineraClass; PR #89's review).
+  const bySubHeading = created.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)] === undefined
+    && !('genre' in itineraClass({ ...c.entry, category: 'ITINERA APOSTOLICA', subHeading: undefined })));
+  return `the creator makes ${created.length - curatedRows.length - bySubHeading.length} records where the line names its act`
+    + (bySubHeading.length ? `, ${bySubHeading.length} where the journey's sub-heading names the address the line's words do not (the owner's ruling 2 of 2026-12-28; as ${cite1(bySubHeading[0]!.entry)})` : '')
     + (curatedRows.length ? ` and ${curatedRows.length} where a curated \`ACTA_CREATE_AS\` row gives the class the line's words do not, as for the homilies whose line names only the rite (${curatedHomilies.slice(0, 2).map((c) => cite1(c.entry)).join(', ')}${curatedHomilies.length > 2 ? ', among others' : ''})` : '')
     + `, and holds ${held.length} (${[...byReason].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${n} \`${r}\``).join(', ')}${fused.length ? `; the \`fused-entry\` holds are lines that combine two entries, as ${cite1(fused[0]!.entry)}` : ''}) (§8, §9)`;
 }

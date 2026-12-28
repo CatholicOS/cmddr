@@ -234,10 +234,9 @@ names another class. Each row quotes the page.
     https://www.vatican.va/content/john-paul-ii/fr/homilies/1980/documents/hf_jp-ii_hom_19800511_students-africa.html,
     which the row now quotes;
   - 96 more lines, from the vatican.va cross-check (§11).
-- **discourse-address:**
-  - 1980:735 (UNESCO; the guard's `litteris` names the organisation's initials, not a letter);
-  - (1980:834, the diplomats at the nunciature, needs no row: PR #88's review reads *Apostolici Nuntii* as the place, and
-    the line is created as an address.)
+- **discourse-address:** none. 1980:735 (UNESCO, where `compendiariis litteris` names the organisation's initials) and
+  1980:834 (the diplomats at the nunciature, *in aedibus Apostolici Nuntii*) need no row: since PR #88's review the
+  guard reads neither as an act of another kind, and both lines are created as addresses.
 - **message:** 1993:832, the *Nuntius* to the native peoples of America.
 
 ## 9. Taxonomy findings and the owner's rulings on them
