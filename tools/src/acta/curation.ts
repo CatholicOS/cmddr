@@ -1438,6 +1438,44 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
     indexLine: "» » 27 Ad christifideles qui e Lituania Romam petierunt, VI expleto / saeculo ab Evangelio illic nuntiato 34",
     evidence: "AAS 80 (1988) 34, PDF page 34 of AAS-80-1988-ocr.pdf, read 2026-12-26, pdftotext l. 18 'Evangelio illic nuntiato.*', l. 43 '* Die 27 in. Iunii a. 1987.' -- 27 June 1987. The entry before it in the index is the Reagan address's second line (`sept. Foed. Civ 15`, aas-80-1988.txt l. 330; ACTA_INDEX_CORRECTIONS '1988:15'), whose `sept.` the parser reads as a month, so the dittos after it (pp. 17-34) inherit September until `» Iul. 6` (l. 337).",
   },
+  // The journeys' sub-heading (2026-12-28; spec docs/superpowers/specs/2026-12-28-journeys-subheadings-design.md §11.6): the
+  // acts it creates whose own page dates them otherwise than the index, each read in the volume, vatican.va as corroboration.
+  "1988:193": {
+    printed: "1987-04-05",
+    date: "1987-04-08",
+    indexLine: "» » 5 Saltae, V imminente saeculo ab Evangelio in America nun­ / tiato 193",
+    evidence: "AAS 80 (1988) 193, PDF page 193 of AAS-80-1988-ocr.pdf, read 2026-12-28, pdftotext: the heading 'Saltae, V imminente saeculo ab Evangelio nuntiato.*' and its note '* Die 8 m. Aprilis a. 1987.' -- 8 April 1987. The index prints the day `5` (aas-80-1988.txt l. 582, the journey to Uruguay, Chile and Argentina) after Temuco's `7` (l. 579) and Viedma's `8` (l. 580): the days of Temuco and Salta are not the acts'. vatican.va agrees with the page: '8 April 1987, Liturgy of the Word in Salta, Argentina', hf_jp-ii_hom_19870408_celebraz-salta (https://www.vatican.va/content/john-paul-ii/es/homilies/1987/documents/hf_jp-ii_hom_19870408_celebraz-salta.html, read 2026-12-28).",
+  },
+  "1988:178": {
+    printed: "1987-04-07",
+    date: "1987-04-05",
+    indexLine: "» » 7 Temuci, in Chilia, autocthonibus et agricolis . ; 178",
+    evidence: "AAS 80 (1988) 178, PDF page 178 of AAS-80-1988-ocr.pdf, read 2026-12-28, pdftotext: after '* * *', the heading 'Temuci, ad autochtones et agrícolas habita.*' and its note '* Die 5 m. Aprilis a. 1987.' -- 5 April 1987. The index prints the day `7` (aas-80-1988.txt l. 579), and `5` on the Salta line (l. 582): the days of Temuco and Salta are not the acts'. vatican.va agrees with the page: '5 April 1987, Liturgy of the Word with the rural workers and aboriginals in Temuco, Chile', hf_jp-ii_hom_19870405_campesinos-indigeni (https://www.vatican.va/content/john-paul-ii/es/homilies/1987/documents/hf_jp-ii_hom_19870405_campesinos-indigeni.html, read 2026-12-28).",
+  },
+  "1989:222": {
+    printed: "1988-06-23",
+    date: "1988-06-24",
+    indexLine: "» » » In aëronavium portu Trausford, christifidelibus ex Austria, / Hungaria et Croatia 222",
+    evidence: "AAS 81 (1989) 222, PDF page 222 of AAS-81-1989-ocr.pdf, read 2026-12-28, pdftotext: the heading 'In aëronavium portu Trausdorf ad Christifideles ex Austria, Hungaria et Croatia simul congregatos habita.*' and its note '* Die 24 m. Iunii a. 1988.' -- 24 June 1988, the feast of St John the Baptist, whose Gospel the homily reads ('Die besonderen Umstände der Geburt des Johannes'). The index prints no day (`» » »`, aas-81-1989.txt l. 512), and the line inherits the 23rd from `1988 Iun. 23 Vindobonae, christifidelibus 211` (l. 510). vatican.va agrees with the page: '24 June 1988, Holy Mass on the feast of Saint John the Baptist in Eisenstadt-Trausdorf', hf_jp-ii_hom_19880624_eisenstadt-trausdorf (https://www.vatican.va/content/john-paul-ii/de/homilies/1988/documents/hf_jp-ii_hom_19880624_eisenstadt-trausdorf.html, read 2026-12-28).",
+  },
+  "1983:928": {
+    printed: "1983-06-18",
+    date: "1983-06-19",
+    indexLine: "» » » Cestochoviae, VI expleto saeculo ab insigni mariali sacrario / Jasnagorensi condito 928",
+    evidence: "AAS 75-I (1983) 928, PDF page 928 of AAS-75-1983-I-ocr.pdf, read 2026-12-28, pdftotext: after '* * *', the heading 'Cestochoviae, VI expleto saeculo ab insigni mariali sacrario Jasnagorensi condito.*' and its note '* Die 19 m. Iunii a. 1983.' -- 19 June 1983. The index prints no day (`» » »`, aas-75-1983-I.txt l. 611), and the line inherits the 18th from Niepokalanów (l. 606, `» » 18`). vatican.va agrees with the page: '19 June 1983, Eucharistic liturgy in Jasna Góra for the closing of jubilee celebrations', hf_jp-ii_hom_19830619_jasna-gora (https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830619_jasna-gora.html, read 2026-12-28).",
+  },
+  "1983:935": {
+    printed: "1983-06-18",
+    date: "1983-06-19",
+    indexLine: "» » » Cestochoviae, occasione oblata coronationis quattuor Imagi­ / num Beatae Mariae Virginis 935",
+    evidence: "AAS 75-I (1983) 935, PDF page 935 of AAS-75-1983-I-ocr.pdf, read 2026-12-28, pdftotext: after '* * *', the heading 'Cestochoviae, occasione oblata coronationis quattuor Imaginum Beatae Mariae Virginis.*' and its note '* Die 19 m. Iunii a. 1983.' -- 19 June 1983. The index prints no day (`» » »`, aas-75-1983-I.txt l. 613), and the line inherits the 18th from Niepokalanów (l. 606, `» » 18`). vatican.va agrees with the page: 'Ceremony of coronation of four Marian images in Jasna Gora (June 19, 1983)', hf_jp-ii_spe_19830619_incoronazione-czestochowa (https://www.vatican.va/content/john-paul-ii/it/speeches/1983/june/documents/hf_jp-ii_spe_19830619_incoronazione-czestochowa.html, read 2026-12-28).",
+  },
+  "1983:948": {
+    printed: "1983-06-18",
+    date: "1983-06-19",
+    indexLine: "» » » Cestochoviae, sollemnis Summi Pontificis precatio ad Beatam / Virginem Mariam 948",
+    evidence: "AAS 75-I (1983) 948, PDF page 948 of AAS-75-1983-I-ocr.pdf, read 2026-12-28, pdftotext: the heading 'Cestochoviae, sollemnis Summi Pontificis precatio ad Beatam Virginem Mariam.*', the text 'W godzinie Apelu Jasnogórskiego pragnę naprzód podziękować', and its note '* Die 19 m. Iunii a. 1983.' -- 19 June 1983. The index prints no day (`» » »`, aas-75-1983-I.txt l. 617), and the line inherits the 18th from Niepokalanów (l. 606, `» » 18`). vatican.va agrees with the page: 'Appeal to Our Lady of Jasna Gora (June 19, 1983)', hf_jp-ii_spe_19830619_appello-jasna-gora (https://www.vatican.va/content/john-paul-ii/it/speeches/1983/june/documents/hf_jp-ii_spe_19830619_appello-jasna-gora.html, read 2026-12-28).",
+  },
 };
 
 export interface MatchOverride {
@@ -2239,7 +2277,8 @@ export interface PageCorrection {
  * the volume text on 2026-09-21. The nineteen after them are the deferred addresses' (ruling 2): sixteen
  * from the shared pages, three from the shifted page column of AAS 80 (1988); read on 2026-12-26.
  * Then the journeys' Mass at Mount Hagen, AAS 76 (1984) 1007 (Task 4b review, 2026-12-26), and the address to the
- * sick at Vienna, AAS 76 (1984) 160, which the sub-heading rule creates beside the Hofburg address (2026-12-28).
+ * sick at Vienna, AAS 76 (1984) 160, which the sub-heading rule creates beside the Hofburg address (2026-12-28), and the Lyon
+ * amphitheatre, AAS 79 (1987) 295 (the same, §11.6).
  */
 export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
   // AAS 17 (1925): the index gives *Ex Apostolico officio* (Valença, 27 March 1925) the page
@@ -2463,6 +2502,13 @@ export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
     page: 160,
     indexLine: "   »          »         »     Vindobonae, ad aegrotos in domo a Misericordia degentes habita                                                 163",
     evidence: "AAS 76 (1984) p. 160 (AAS-76-1984-ocr.pdf, read 2026-12-28) prints, after the close of the homily before it ('Laßt uns aufbrechen und zu Ihm gehen ! Das ist unsere Hoffnung ! Amen. / * * *'), 'Vindobonae, ad aegrotos in domo a Misericordia degentes habita.* / Liebe Kranke! / Liebe pflegebedürftige Brüder und Schwestern hier im Haus der Barmherzigkeit', its footnote '* Die 11 m. Septembris a. 1983.' P. 163 prints the end of that address ('segne Euch alle in seiner reichen Barmherzigkeit und Liebe ! / * * *') and then 'Vindobonae, in Palatio « Hofburg » ad civiles Auctoritates habita.* / Sehr verehrter Herr Bundespräsident!': the act of the index's line above (aas-76-1984.txt l. 522), which keeps its page and its record, mag:ioannes-paulus-ii/discourse-address-1983-09-11.",
+  },
+  // AAS 79 (1987): the index's `294` for the prayer meeting in the Roman amphitheatre at Lyon (4 October 1986), which opens at 295 (the journeys' sub-heading, 2026-12-28).
+  "1987|1986-10-04|EX HABITIS DUM SUMMUS PONTIFEX GALLIAM PERAGRAT DELECTAE ALLOCUTIONES||Lugduni, in romano amphitheatro": {
+    printed: 294,
+    page: 295,
+    indexLine: "1986 Oct. 4 Lugduni, in romano amphitheatro 294",
+    evidence: "AAS 79 (1987) p. 295 (PDF page 295 of AAS-79-1987-ocr.pdf, read 2026-12-28, pdftotext) prints, after the close of an Italian address to bishops ('Maria Santissima, nostra Madre celeste, vi illumini sempre, vi conforti, vi accompagni. È il voto che faccio, e che accompagno con la mia Benedizione.'), 'ITINERA APOSTOLICA / EX HABITIS DUM SUMMUS PONTIFEX GALLIAM LUGDUNENSEM PERAGRAT DELECTAS ALLOCUTIONES. / Lugduni, in romano amphiteatro habita.* / Chers Frères et Sœurs dans le Christ, / 1. Vous avez voulu que ma visite pastorale dans cette région de France commence par cette rencontre de prière', and the note '* Die 4 m. Octobris a. 1986.'. P. 294 (read the same day) holds the body of that Italian address ('È in questa realtà complessa e contraddittoria che deve dispiegarsi la vostra azione pastorale … Nel mio discorso a Loreto'), no heading of an act. The index prints 294 (aas-79-1987.txt l. 480, `1986 Oct. 4 Lugduni, in romano amphitheatro 294`). vatican.va files the act among the speeches: 'Ecumenical meeting in Lyon (October 4, 1986)', hf_jp-ii_spe_19861004_incontro-ecumenico-lione-francia (https://www.vatican.va/content/john-paul-ii/fr/speeches/1986/october/documents/hf_jp-ii_spe_19861004_incontro-ecumenico-lione-francia.html). The journeys' sub-heading spec, 2026-12-28 (§11.6).",
   },
 };
 

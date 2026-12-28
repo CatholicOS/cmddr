@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { ALLOCUTIONES_SUB_HEADING, itineraClass } from '../src/acta/address.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
-import { ACTA_CREATE_AS, ACTA_DOSSIER_ACTS, ACTA_HOLDS, ACTA_PAGE_CORRECTIONS } from '../src/acta/curation.js';
+import { ACTA_CREATE_AS, ACTA_DOSSIER_ACTS, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_PAGE_CORRECTIONS } from '../src/acta/curation.js';
 import { dossierRow } from '../src/acta/create.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import type { DocumentRecord } from '../src/types.js';
@@ -116,5 +116,39 @@ describe('the journeys\' lines cross-checked with the vatican.va shelving (the o
     expect(at(72, 937).map((d) => d.genre)).toEqual(['homily']);
     expect(at(72, 836).map((d) => d.genre)).toEqual(['homily']);
     expect(at(81, 689).map((d) => [d.id, d.genre])).toEqual([['mag:ioannes-paulus-ii/discourse-address-1988-10-10', 'discourse-address']]);
+  });
+});
+
+describe('the dates and the page the journeys\' own pages correct (spec §11.6)', () => {
+  const CORRECTED: [string, number, number, string][] = [
+    ['1988:193', 80, 193, 'mag:ioannes-paulus-ii/homily-1987-04-08'],
+    ['1988:178', 80, 178, 'mag:ioannes-paulus-ii/homily-1987-04-05'],
+    ['1989:222', 81, 222, 'mag:ioannes-paulus-ii/homily-1988-06-24'],
+    ['1983:928', 75, 928, 'mag:ioannes-paulus-ii/homily-1983-06-19'],
+    ['1983:935', 75, 935, 'mag:ioannes-paulus-ii/discourse-address-1983-06-19'],
+    ['1983:948', 75, 948, 'mag:ioannes-paulus-ii/prayer-1983-06-19'],
+  ];
+
+  it('dates each act by its page\'s note, quoted, with vatican.va agreeing', () => {
+    for (const [key, volume, page, id] of CORRECTED) {
+      const row = ACTA_INDEX_CORRECTIONS[key]!;
+      expect(row.evidence, key).toContain(`'* Die ${Number(row.date.slice(8))} m. `);
+      expect(row.evidence, key).toMatch(/vatican\.va agrees with the page: .*https:\/\/www\.vatican\.va\//);
+      expect(at(volume, page).map((d) => [d.id, d.date]), key).toEqual([[id, row.date]]);
+    }
+  });
+
+  it('leaves the dates only vatican.va contradicts as the index prints them, the page agreeing', () => {
+    expect(at(72, 937).map((d) => d.date)).toEqual(['1980-07-08']);
+    expect(at(75, 729).map((d) => d.date)).toEqual(['1983-03-05']);
+    expect(at(78, 28).map((d) => d.date)).toEqual(['1985-08-09']);
+    for (const key of ['1980:937', '1983:729', '1986:28', '1980:847']) expect(ACTA_INDEX_CORRECTIONS[key], key).toBeUndefined();
+  });
+
+  it('opens the Lyon amphitheatre at 295, where the volume prints it, not at the index\'s 294', () => {
+    const row = Object.entries(ACTA_PAGE_CORRECTIONS).find(([k]) => k.startsWith('1987|1986-10-04|') && k.endsWith('|Lugduni, in romano amphitheatro'))![1];
+    expect([row.printed, row.page]).toEqual([294, 295]);
+    expect(at(79, 294)).toHaveLength(0);
+    expect(at(79, 295).map((d) => [d.id, d.date])).toEqual([['mag:ioannes-paulus-ii/discourse-address-1986-10-04', '1986-10-04']]);
   });
 });

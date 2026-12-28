@@ -674,22 +674,77 @@ leaving or joining the sequence. Each is the same act at the same page; the pins
 | `discourse-address-1993-02-10-2` | `homily-1993-02-10` | AAS 85 959 | genre |
 | `discourse-address-1993-06-14` | `homily-1993-06-14` | AAS 86 270 | genre |
 
-### 11.6 Dates the cross-check put in doubt (reported, not changed)
+### 11.6 The dates and the page the acts' own pages correct
 
-The record's date is the index's. In these, the AAS's own date note or vatican.va disagrees; none is changed here.
+The record's date is the index's unless the act's own page dates it otherwise. Where the page's date note contradicts
+the index, an `ACTA_INDEX_CORRECTIONS` row quotes the page and dates the act by it, and vatican.va is cited as
+corroboration (it agrees in all six). This is the precedent of the 2018 synod's final document and of the June 1983 chain
+(`1983:953`). Read in the volume PDFs with pdftotext, 2026-12-28:
 
-| AAS | Record | Id | The page's note | vatican.va |
-|---|---|---|---|---|
-| 80 (1988) 193, Salta | 1987-04-05 | `homily-1987-04-05` | *Die 8 m. Aprilis a. 1987* | 8 April 1987 |
-| 80 (1988) 178, Temuco | 1987-04-07 | `homily-1987-04-07` | *Die 5 m. Aprilis a. 1987* | 5 April 1987 |
-| 81 (1989) 222, Trausdorf | 1988-06-23 | `homily-1988-06-23-2` | *Die 24 m. Iunii a. 1988* | 24 June 1988 |
-| 75 (1983) 928, Jasna Góra Mass | 1983-06-18 | `homily-1983-06-18-2` | *Die 19 m. Iunii a. 1983* | 19 June 1983 |
-| 75 (1983) 935, the coronation | 1983-06-18 | `discourse-address-1983-06-18-3` | *Die 19 m. Iunii a. 1983* | 19 June 1983 |
-| 75 (1983) 948, the Appeal | 1983-06-18 | `prayer-1983-06-18` | *Die 19 m. Iunii a. 1983* | 19 June 1983 |
-| 72 (1980) 847, Rio, the men of culture | 1980-07-01 | `discourse-address-1980-07-01` | *Die 2 m. Iulii a. 1980* | 1 July 1980 |
-| 72 (1980) 937, Fortaleza | 1980-07-08 | `homily-1980-07-08-2` | *Die 8 m. Iulii a. 1980* | 9 July 1980 |
-| 75 (1983) 729, San Salvador | 1983-03-05 | `homily-1983-03-05` | *Die 5 m. Martii a. 1983* | 6 March 1983 |
-| 78 (1986) 28, Lomé | 1985-08-09 | `homily-1985-08-09` | none read | 8 August 1985 |
+| AAS | Index date | The page's note | Corrected | Old id | New id | vatican.va |
+|---|---|---|---|---|---|---|
+| 80 (1988) 193, Salta | 1987-04-05 (`» » 5`) | *Die 8 m. Aprilis a. 1987* | 1987-04-08 | `homily-1987-04-05` | `homily-1987-04-08` | 8 April 1987 |
+| 80 (1988) 178, Temuco | 1987-04-07 (`» » 7`) | *Die 5 m. Aprilis a. 1987* | 1987-04-05 | `homily-1987-04-07` | `homily-1987-04-05` | 5 April 1987 |
+| 81 (1989) 222, Trausdorf | 1988-06-23 (ditto) | *Die 24 m. Iunii a. 1988* | 1988-06-24 | `homily-1988-06-23-2` | `homily-1988-06-24` | 24 June 1988 |
+| 75-I (1983) 928, the Jasna Góra Mass | 1983-06-18 (ditto) | *Die 19 m. Iunii a. 1983* | 1983-06-19 | `homily-1983-06-18-2` | `homily-1983-06-19` | 19 June 1983 |
+| 75-I (1983) 935, the coronation | 1983-06-18 (ditto) | *Die 19 m. Iunii a. 1983* | 1983-06-19 | `discourse-address-1983-06-18-3` | `discourse-address-1983-06-19` | 19 June 1983 |
+| 75-I (1983) 948, the Appeal | 1983-06-18 (ditto) | *Die 19 m. Iunii a. 1983* | 1983-06-19 | `prayer-1983-06-18` | `prayer-1983-06-19` | 19 June 1983 |
 
-Also, AAS 79 (1987) 294 (Lyon, the Roman amphitheatre, an address, vatican.va 'Ecumenical meeting in Lyon'): the index
-prints 294, but the act opens at p. 295.
+The ordinals of the same days shift with them (drafts):
+
+| Old id | New id | Acta |
+|---|---|---|
+| `homily-1983-06-18-1` | `homily-1983-06-18` | AAS 75-I 913, Niepokalanów |
+| `discourse-address-1983-06-18-4` | `discourse-address-1983-06-18-3` | AAS 75-I 940, the Polish bishops |
+| `homily-1988-06-23-1` | `homily-1988-06-23` | AAS 81 211, Vienna |
+
+Not changed. vatican.va gives a different date from the record, but the page agrees with the record:
+
+| AAS | Record | The page's note | vatican.va |
+|---|---|---|---|
+| 72 (1980) 937, Fortaleza | 1980-07-08 | *Die 8 m. Iulii a. 1980* | 9 July 1980 |
+| 75-I (1983) 729, San Salvador | 1983-03-05 | *Die 5 m. Martii a. 1983* | 6 March 1983 |
+| 78 (1986) 28, Lomé | 1985-08-09 | *Die 9 m. Augusti a. 1985* | 8 August 1985 |
+
+The earlier draft of this table listed two readings that a second reading corrects:
+
+- Rio, the men of culture (72 (1980) 847), was listed with *Die 2 m. Iulii*. The page prints *Die 1 m. Iulii a. 1980*,
+  which agrees with the record and with vatican.va (`hf_jp-ii_spe_19800701_cultura-brasile`).
+- Lomé was listed with no note read. The note, *Die 9 m. Augusti a. 1985*, is printed in the text column on p. 28.
+
+Neither record changes.
+
+Outside this PR's scope, and left as they are: two records this PR did not create carry the same chain's dates. Under
+the phase-2 cross-match (`docs/superpowers/specs/2026-12-27-homilies-cross-match-design.md`) they should be looked at:
+
+- AAS 75-I (1983) 940, the address to the Polish bishops at Jasna Góra. The page prints *Die 19 m. Iunii a. 1983*; the
+  record is dated 1983-06-18 (`discourse-address-1983-06-18-3`).
+- AAS 81 (1989) 218, the address to the Jews at Vienna. The page prints *Die 24 m. Iunii a. 1988*, and vatican.va agrees
+  (`hf_jp-ii_spe_19880624_comunita-ebraica`); the record is dated 1988-06-23 (`discourse-address-1988-06-23-1`).
+
+The page. Lyon, the Roman amphitheatre (AAS 79 (1987)) is moved from 294 to 295 by an `ACTA_PAGE_CORRECTIONS` row,
+with both pages quoted:
+
+- The index prints 294 (aas-79-1987.txt l. 480).
+- P. 294 holds the body of an Italian address to bishops.
+- P. 295 closes that address and then prints the journey's sub-heading, *Lugduni, in romano amphiteatro habita.**,
+  *Chers Frères et Sœurs dans le Christ*, and *Die 4 m. Octobris a. 1986*.
+
+The id `discourse-address-1986-10-04` is unchanged.
+
+### 11.7 Rebased onto PR #88's review (eade774)
+
+PR #88's review (aec067d) reads *Apostolici Nuntii* as the Nuncio's residence, not as a message. It therefore creates AAS 72
+(1980) 834, the address to the diplomatic corps, as `discourse-address-1980-06-30-2`, and the Figueiredo address (829)
+takes `-1`.
+
+This branch's `ACTA_CREATE_AS` row `1980:834` did the same and is dropped as redundant. The sub-heading rule also reads the
+line as an address, so the two agree, and there is exactly one record at 834.
+
+The `otherKind` pattern keeps both changes:
+
+- this branch's lower-case *precatio*;
+- #88's `(?<!Apostolici )` look-behind.
+
+The rename tables of §5 and §11.5 above are relative to 10b02e4. Against eade774, 829 and 834 do not change (`-1`, `-2`).
+
