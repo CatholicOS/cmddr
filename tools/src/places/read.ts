@@ -352,7 +352,7 @@ const VENUE_CITY_AFTER = /^(?:S\.|SS\.|Sancti|Sanctae|Sanctorum|B\.|Beati|Beatae
  * building phrase, `in <building> (up to four words) <City>` (*in Platea Maiore Bononiae*, *in Palatio
  * Gubernationis Limae*), each with the phrase as its venue, in line order. A candidate only: it is read for a
  * line the reader reads no place for (placesForEntries gives none), and the place is given only where the
- * gazetteer already knows the form (resolveVenue, gazetteer.ts), so the rule adds no form to the gazetteer and
+ * gazetteer already knows the form (resolveVenues, gazetteer.ts), so the rule adds no form to the gazetteer and
  * never sets a reading aside.
  */
 export function readVenueCity(description: string): Array<{ printed: string; venue: string }> {

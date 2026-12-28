@@ -19,11 +19,11 @@
 import { citeRef, loadActaIndexes } from './src/acta/join.js';
 import { addressRuled } from './src/acta/address.js';
 import { categoryForHeading } from './src/acta/categories.js';
-import { entryText, lineWords, placeKey, placesForEntries, placeText, readPlaceForms, readVenueCity, type PlaceReading } from './src/places/read.js';
-import { formStatus, loadGazetteer, resolveForm, resolveReading, resolveUnread, resolveVenue, REVIEW_PATH, type ReviewItem } from './src/places/gazetteer.js';
+import { entryText, lineWords, placeKey, placesForEntries, placeText, readPlaceForms, type PlaceReading } from './src/places/read.js';
+import { formStatus, loadGazetteer, resolveForm, resolveReading, resolveUnread, resolveVenues, venueCandidates, REVIEW_PATH, type ReviewItem } from './src/places/gazetteer.js';
 import { PLACE_OVERRIDES, PLACE_ROWS } from './src/places/curation.js';
 import { readFileSync, readdirSync } from 'node:fs';
-import { reapplyPlaces } from './src/places/apply.js';
+import { decide, reapplyPlaces } from './src/places/apply.js';
 import { ACTA_REPRINTS, overrideKey } from './src/acta/curation.js';
 import { PLACE_GENRES, type DocumentRecord } from './src/types.js';
 import type { ActaEntry } from './src/acta/index.js';
@@ -230,16 +230,29 @@ for (const e of entries) {
   const x = resolveUnread(g, e);
   if (x !== null) overridden.push(`- ${sample(e)}: no place read; ${code(x.id)} given, as ${code(x.printed)}${x.venue ? `, ${code(x.venue)}` : ''} (PLACE_OVERRIDES ${code(x.override!)})`);
 }
-// The venue rule (resolveVenue): the city closing a building phrase on a line the reader reads no place for and no override places.
+// The venue rule (resolveVenues): the cities closing a building phrase on a line the reader reads no place for and no
+// override places. Every candidate of such a line is counted, whether or not another candidate of the line resolves:
+// those the gazetteer does not know are refused, those it holds as ambiguous are withheld, and the resolved ones go to
+// the conflict check (decide), which places the line or, naming two different places, leaves it unplaced.
 const byVenue: string[] = [];
+const venueConflicting: string[] = [];
 const venueRefused: string[] = [];
+const venueAmbiguous: string[] = [];
 for (const e of entries) {
   if (reading(e) !== undefined || resolveUnread(g, e) !== null) continue;
-  const x = resolveVenue(g, e);
-  if (x !== null) byVenue.push(`- ${sample(e)}: ${code(x.printed)} gives ${code(x.id)}, venue ${code(x.venue!)}`);
-  else for (const c of readVenueCity(placeText(e))) venueRefused.push(c.printed);
+  for (const c of venueCandidates(g, e)) {
+    if (c.resolves === null) venueRefused.push(c.printed);
+    else if (c.resolves === 'ambiguous') venueAmbiguous.push(c.printed);
+  }
+  const resolved = resolveVenues(g, e);
+  const x = decide(g, resolved);
+  if (x.kind === 'place') byVenue.push(`- ${sample(e)}: ${code(x.place.printed)} gives ${code(x.place.id)}, venue ${code(x.place.venue!)}`);
+  else if (x.kind === 'conflicting') venueConflicting.push(`- ${sample(e)}: ${resolved.map((r) => `${code(r.printed)} (${code(r.id)})`).join(' and ')} name different places; none given`);
 }
 const venueRefusedForms = [...new Set(venueRefused)].sort(cmp);
+const venueAmbiguousForms = [...new Set(venueAmbiguous)].sort(cmp);
+const occurrences = (n: number, forms: string[], what: string, verb: string): string =>
+  `${n} candidate ${n === 1 ? 'occurrence' : 'occurrences'}, of ${forms.length} distinct ${forms.length === 1 ? 'form' : 'forms'} ${what}, ${n === 1 ? 'is' : 'are'} ${verb}${forms.length === 0 ? '' : ` (${forms.map(code).join(', ')})`}`;
 const status = { auto: 0, reviewed: 0, unresolved: 0 };
 for (const e of g.values()) status[e.status]++;
 p('');
@@ -264,9 +277,10 @@ for (const l of overridden) p(l);
 p();
 p('### 7.2a The venue rule');
 p();
-p(`A line the reader reads no place for, and no override places, is read once more for a city closing a building phrase, \`in <building> (up to four words) <City>\` (*in Platea Maiore Bononiae*; \`readVenueCity\`, read.ts): the place is given only where the gazetteer already knows the form (\`resolveVenue\`, gazetteer.ts), so the rule adds no form to the gazetteer and never sets a reading aside (owner, 2026-12-27; venues-and-angelus-marker spec §2). ${byVenue.length} ${byVenue.length === 1 ? 'entry is' : 'entries are'} placed so; ${venueRefused.length} candidate ${venueRefused.length === 1 ? 'occurrence' : 'occurrences'}, of ${venueRefusedForms.length} distinct ${venueRefusedForms.length === 1 ? 'form' : 'forms'} the gazetteer does not know, ${venueRefused.length === 1 ? 'is' : 'are'} refused${venueRefusedForms.length === 0 ? '' : ` (${venueRefusedForms.map(code).join(', ')})`}.`);
+p(`A line the reader reads no place for, and no override places, is read once more for a city closing a building phrase, \`in <building> (up to four words) <City>\` (*in Platea Maiore Bononiae*; \`readVenueCity\`, read.ts): the place is given only where the gazetteer already knows the form (\`resolveVenues\`, gazetteer.ts), so the rule adds no form to the gazetteer and never sets a reading aside (owner, 2026-12-27; venues-and-angelus-marker spec §2). ${byVenue.length} ${byVenue.length === 1 ? 'entry is' : 'entries are'} placed so; ${venueConflicting.length} ${venueConflicting.length === 1 ? 'entry names' : 'entries name'} two different places so and ${venueConflicting.length === 1 ? 'is' : 'are'} left unplaced; ${occurrences(venueRefused.length, venueRefusedForms, 'the gazetteer does not know', 'refused')}; ${occurrences(venueAmbiguous.length, venueAmbiguousForms, 'the gazetteer holds as ambiguous', 'withheld')}. Every candidate of a line is counted, also those before or after the one that places it.`);
 p();
 for (const l of byVenue) p(l);
+for (const l of venueConflicting) p(l);
 p();
 p('### 7.3 Resolved readings by country');
 p();

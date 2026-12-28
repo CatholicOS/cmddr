@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { applyPlaces, decide } from '../src/places/apply.js';
-import { Gazetteer, loadGazetteer, resolveVenue, type GazetteerEntry } from '../src/places/gazetteer.js';
+import { Gazetteer, loadGazetteer, resolveVenues, venueCandidates, type GazetteerEntry } from '../src/places/gazetteer.js';
 import { ACTA_REPRINTS, ACTA_SHARED_PAGES } from '../src/acta/curation.js';
 import { actaTitle } from '../src/acta/create.js';
 import type { ActaEntry } from '../src/acta/index.js';
@@ -199,6 +199,35 @@ describe('applyPlaces: the withheld paths', () => {
   });
 });
 
+describe('applyPlaces: the venue rule beside the conflict check (review, PR #87 round 3)', () => {
+  const vg = new Gazetteer([
+    ['bologna', place('Q1891', 'Bologna', 'IT', ['Bononiae'])],
+    ['lima', place('Q2868', 'Lima', 'PE', ['Limae'])],
+  ], new Set(['Laci']));
+  const address = (description: string): ActaEntry => entry(100, description, { category: 'ALLOCUTIONES' });
+
+  it('gives every candidate of a line to resolveVenues, not the first', () => {
+    const e = address('Ad Auctoritates in Palatio Gubernationis Limae et in Platea Maiore Bononiae');
+    expect(resolveVenues(vg, e).map((r) => r.id)).toEqual(['lima', 'bologna']);
+    expect(venueCandidates(vg, address('Ad Auctoritates in Palatio Gubernationis Laci et in Platea Maiore Bononiae')).map((c) => [c.printed, c.resolves]))
+      .toEqual([['Laci', 'ambiguous'], ['Bononiae', 'bologna']]);
+  });
+
+  it('leaves unplaced, as conflicting, a line whose venue candidates resolve to two different places', () => {
+    const d = doc(100, 'discourse-address');
+    const r = applyPlaces([d], [address('Ad Auctoritates in Palatio Gubernationis Limae et in Platea Maiore Bononiae')], vg);
+    expect(d.place).toBeUndefined();
+    expect(r.conflicting).toEqual([d.id]);
+    expect(r.placed).toBe(0);
+  });
+
+  it('places a line by a later candidate where the earlier is a form the gazetteer does not resolve', () => {
+    const d = doc(100, 'discourse-address');
+    applyPlaces([d], [address('Ad Auctoritates in Palatio Gubernationis Laci et in Platea Maiore Bononiae')], vg);
+    expect(d.place).toEqual({ id: 'bologna', printed: 'Bononiae', source: 'aas-index', venue: 'in Platea Maiore' });
+  });
+});
+
 describe('the harvested place field', () => {
   const real = loadGazetteer();
   const docs = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
@@ -228,7 +257,7 @@ describe('the harvested place field', () => {
     expect(at(83, 59).map((d) => d.place)).toEqual([{ id: 'cottonera', printed: 'Melitae', source: 'aas-index' }]);
   });
 
-  it('places the city closing a building phrase where the line reads no other form and the city is a gazetteer form (resolveVenue)', () => {
+  it('places the city closing a building phrase where the line reads no other form and the city is a gazetteer form (resolveVenues)', () => {
     expect(at(109, 1102).map((d) => [d.id, d.place])).toEqual([[
       'mag:franciscus-i/angelus-2017-10-01', { id: 'bologna', printed: 'Bononiae', source: 'aas-index', venue: 'in Platea Maiore' },
     ]]);
@@ -250,7 +279,7 @@ describe('the harvested place field', () => {
   it('gives a non-place genitive no place (AAS 61 (1969) 578, *… Reipublicae Praesidis habita*)', () => {
     expect(docs.filter((d) => d.acta?.series === 'AAS' && d.acta.volume === 61 && d.acta.page === 578).map((d) => d.place)).toEqual(
       docs.filter((d) => d.acta?.series === 'AAS' && d.acta.volume === 61 && d.acta.page === 578).map(() => undefined));
-    expect(resolveVenue(real, { incipit: null, quoted: false, description: 'In Aedibus Excellentissimi Viri Ugandensis Reipublicae Praesidis habita', category: 'ALLOCUTIONES', raw: '' })).toBeNull();
+    expect(resolveVenues(real, { incipit: null, quoted: false, description: 'In Aedibus Excellentissimi Viri Ugandensis Reipublicae Praesidis habita', category: 'ALLOCUTIONES', raw: '' })).toEqual([]);
   });
 
   it('gives AAS 63 (1971) 81, the Mass at the airport, Colombo, from the line before (PLACE_OVERRIDES)', () => {

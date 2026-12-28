@@ -156,18 +156,28 @@ export function resolveUnread(
   return { kind: 'place', id: o.place, printed: o.from!, ...(o.venue ? { venue: o.venue } : {}), carried: true, override: o.key };
 }
 
-/**
- * The place of an entry the reader reads none for, by the venue rule (readVenueCity, read.ts): the first city
- * closing a building phrase whose form the gazetteer already resolves to a place, the phrase its venue. `null`
- * where no candidate resolves: a form the gazetteer lacks (a non-place genitive, *Praesidis*) is never placed.
- */
-export function resolveVenue(
+/** One candidate of the venue rule (readVenueCity) and what the gazetteer makes of its form. */
+export type VenueCandidate = { printed: string; venue: string; resolves: string | null | 'ambiguous' };
+
+/** Every candidate of the venue rule on an entry's line, in line order, each with what its form resolves to (resolveForm). */
+export function venueCandidates(
   g: Map<string, GazetteerEntry>,
   entry: Pick<ActaEntry, 'incipit' | 'quoted' | 'description' | 'category' | 'raw'>,
-): Extract<Resolved, { kind: 'place' }> | null {
-  for (const c of readVenueCity(placeText(entry))) {
-    const id = resolveForm(g, c.printed);
-    if (id !== null && id !== 'ambiguous') return { kind: 'place', id, printed: c.printed, venue: c.venue, venueRule: true };
-  }
-  return null;
+): VenueCandidate[] {
+  return readVenueCity(placeText(entry)).map((c) => ({ ...c, resolves: resolveForm(g, c.printed) }));
+}
+
+/**
+ * The places of an entry the reader reads none for, by the venue rule (readVenueCity, read.ts): every city
+ * closing a building phrase whose form the gazetteer already resolves to a place, the phrase its venue, in line
+ * order. Empty where no candidate resolves: a form the gazetteer lacks (a non-place genitive, *Praesidis*) or
+ * holds as ambiguous is never placed. All are returned, not the first, so that a line whose candidates name two
+ * different places reaches applyPlaces' conflict check (decide) and is left unplaced.
+ */
+export function resolveVenues(
+  g: Map<string, GazetteerEntry>,
+  entry: Pick<ActaEntry, 'incipit' | 'quoted' | 'description' | 'category' | 'raw'>,
+): Array<Extract<Resolved, { kind: 'place' }>> {
+  return venueCandidates(g, entry).flatMap((c) => c.resolves === null || c.resolves === 'ambiguous'
+    ? [] : [{ kind: 'place' as const, id: c.resolves, printed: c.printed, venue: c.venue, venueRule: true as const }]);
 }
