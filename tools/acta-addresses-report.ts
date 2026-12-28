@@ -65,9 +65,9 @@ const run = (comparison: boolean, extra: { withoutRuleA?: boolean } = {}, runPin
   const docs = loadAll().filter((d) => !isActaShelf(d.source?.shelf));
   const committedId = new Map(docs.map((d) => [d, d.id]));
   const pinIndex = indexPins(runPins);
-  const acta = applyActa(docs, { successor: pinSuccessor(pinIndex), noCreateOnly: comparison });
+  const acta = applyActa(docs, { successor: pinSuccessor(pinIndex), noCreateOnly: comparison, withoutDeclarations: true });  // the declarations' route off in both runs: §0 sets them aside
   applyPins(acta.result.matches, docs, pinIndex);
-  const creation = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { withoutAddresses: comparison, ...extra });
+  const creation = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { withoutAddresses: comparison, withoutDeclarations: true, ...extra });
   const merged = [...docs, ...creation.created.map((c) => c.record)];
   const idsBefore = new Map(merged.map((d) => [d, d.id]));
   const byCandidateKey = new Map(merged.map((d) => [candidateKey(d), d]));
@@ -92,7 +92,9 @@ const now = run(false);
  */
 const comparisonPinned = new Set(before.creation.created.map((c) => `${c.record.id}|${pinKey(c.record.acta!)}`));
 const noRuleA = run(false, { withoutRuleA: true }, pins.filter((p) => comparisonPinned.has(`${p.id}|${pinKey(p.acta)}`)));
-const committedBorn = loadAll().filter((d) => isActaShelf(d.source?.shelf));
+// The common declarations aside: both runs read the index without their route (\`withoutDeclarations\`), the report
+// measuring the addresses alone (PR #90's review); tools/test/common-declarations.test.ts holds them to their rows.
+const committedBorn = loadAll().filter((d) => isActaShelf(d.source?.shelf) && d.genre !== 'common-declaration');
 
 const md = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' / ');
 const code = (s: string) => `\`${s}\``;

@@ -39,15 +39,16 @@ const pinIndex = indexPins(pins);
 // that spec (the join skips them, `noCreateOnly`; the creator holds the Lenten addresses,
 // `withoutAddresses`), so the output stands as committed. tools/acta-addresses-report.ts measures them.
 // Both runs stand as #72 measured them (PR #79): without the curated entries the homilies and
-// addresses spec later adds to the index (ACTA_CURATED_ENTRIES), which no run of #72 could read.
-const acta = applyActa(docs, { successor: pinSuccessor(pinIndex), noCreateOnly: true }, { withoutCuratedEntries: true });
+// addresses spec later adds to the index (ACTA_CURATED_ENTRIES), which no run of #72 could read, and without the
+// common declarations spec's route (`withoutDeclarations`, PR #90's review), which neither run of #72 took.
+const acta = applyActa(docs, { successor: pinSuccessor(pinIndex), noCreateOnly: true, withoutDeclarations: true }, { withoutCuratedEntries: true });
 // The harvest's pin transfer (run.ts), with its throws: a pin the harvest would refuse to carry
 // (a shelf record of another day, a series record) fails the report as it fails the harvest (PR #79).
 // Idempotent on the committed records, which the last harvest already carried.
 applyPins(acta.result.matches, docs, pinIndex);
 // The comparison first: the creator with the shelf gate restored, over the same join.
-const legacy = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { legacyGate: true, withoutAddresses: true });
-const now = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { withoutAddresses: true });
+const legacy = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { legacyGate: true, withoutAddresses: true, withoutDeclarations: true });
+const now = createFromActa(acta.result, docs, undefined, undefined, pinIndex, { withoutAddresses: true, withoutDeclarations: true });
 
 // The ids the harvest would write: the collision and ordinal passes over the merged set, as
 // run.ts runs them. A candidate's id was captured before them, so it is printed as final.
@@ -121,25 +122,27 @@ const NEW_CATEGORIES = ['Epistulae Apostolicae', 'Litterae pastorales', 'Nuntii 
 // Holds: an entry held now is *newly held* when the legacy run did not hold it, or held it
 // only by the restored gate (it was the gate, not a guard, that kept it out).
 const isGateHold = (h: ActaHoldRow) => h.legacyGate === true;
-const legacyHeldBy = new Map<ActaEntry, ActaHoldRow[]>();
-for (const h of legacy.held) legacyHeldBy.set(h.entry, [...(legacyHeldBy.get(h.entry) ?? []), h]);
-const legacyCreated = new Set(legacy.created.map((c) => c.entry));
+// Keyed by runKey, not by the entry object: the creator returns a copy of an entry whose page curation corrects
+// (the Lesbos declaration, indexed at 534 and created at 531), a distinct object in each run (PR #90's review).
+const legacyHeldBy = new Map<string, ActaHoldRow[]>();
+for (const h of legacy.held) legacyHeldBy.set(runKey(h.entry), [...(legacyHeldBy.get(runKey(h.entry)) ?? []), h]);
+const legacyCreated = new Set(legacy.created.map((c) => runKey(c.entry)));
 const before = (e: ActaEntry): 'created' | 'gate' | 'guard' | 'none' => {
-  const hs = legacyHeldBy.get(e);
+  const hs = legacyHeldBy.get(runKey(e));
   if (hs !== undefined) return hs.every(isGateHold) ? 'gate' : 'guard';
-  return legacyCreated.has(e) ? 'created' : 'none';
+  return legacyCreated.has(runKey(e)) ? 'created' : 'none';
 };
 const newlyHeld = now.held.filter((h) => before(h.entry) === 'gate' || before(h.entry) === 'created' || before(h.entry) === 'none')
   .sort((a, b) => refOrder(a.entry, b.entry) || (a.reason < b.reason ? -1 : a.reason > b.reason ? 1 : 0));
-const nowHeld = new Set(now.held.map((h) => h.entry));
-const nowCreated = new Set(now.created.map((c) => c.entry));
+const nowHeld = new Set(now.held.map((h) => runKey(h.entry)));
+const nowCreated = new Set(now.created.map((c) => runKey(c.entry)));
 /** Held before by a guard (not the gate) and no longer held: expected none. */
-const released = legacy.held.filter((h) => !isGateHold(h) && !nowHeld.has(h.entry));
+const released = legacy.held.filter((h) => !isGateHold(h) && !nowHeld.has(runKey(h.entry)));
 /** Created before and not created now. */
-const lostCreated = legacy.created.filter((c) => !nowCreated.has(c.entry));
+const lostCreated = legacy.created.filter((c) => !nowCreated.has(runKey(c.entry)));
 const legacyGateHolds = legacy.held.filter(isGateHold);
-const gateFreedCreated = legacyGateHolds.filter((h) => nowCreated.has(h.entry)).length;
-const gateFreedHeld = legacyGateHolds.filter((h) => nowHeld.has(h.entry)).length;
+const gateFreedCreated = legacyGateHolds.filter((h) => nowCreated.has(runKey(h.entry))).length;
+const gateFreedHeld = legacyGateHolds.filter((h) => nowHeld.has(runKey(h.entry))).length;
 
 p('# The ungated AAS creator, measured before it is applied (#72)');
 p();
@@ -285,8 +288,8 @@ if (released.length || lostCreated.length) {
   p();
   p('| Reference | With the gate | Now |');
   p('|---|---|---|');
-  for (const h of [...released].sort((a, b) => refOrder(a.entry, b.entry))) p(`| ${citeRef(h.entry)} | held: ${h.reason} | ${nowCreated.has(h.entry) ? 'created' : 'not reached'} |`);
-  for (const c of [...lostCreated].sort((a, b) => refOrder(a.entry, b.entry))) p(`| ${citeRef(c.entry)} | created ${code(c.record.id)} | ${nowHeld.has(c.entry) ? 'held' : 'not reached'} |`);
+  for (const h of [...released].sort((a, b) => refOrder(a.entry, b.entry))) p(`| ${citeRef(h.entry)} | held: ${h.reason} | ${nowCreated.has(runKey(h.entry)) ? 'created' : 'not reached'} |`);
+  for (const c of [...lostCreated].sort((a, b) => refOrder(a.entry, b.entry))) p(`| ${citeRef(c.entry)} | created ${code(c.record.id)} | ${nowHeld.has(runKey(c.entry)) ? 'held' : 'not reached'} |`);
   p();
 }
 
@@ -296,9 +299,9 @@ p(`One row per flag (${now.flagged.length} flags on ${new Set(now.flagged.map((f
 p();
 // By entry and reason (the entries are the join's, shared by both runs): the ids of `now`
 // are final, the comparison run's are not.
-const legacyFlags = new Map<ActaEntry, Set<string>>();
-for (const f of legacy.flagged) legacyFlags.set(f.entry, new Set([...(legacyFlags.get(f.entry) ?? []), f.reason]));
-const flaggedBefore = (f: { entry: ActaEntry; reason: string }) => legacyFlags.get(f.entry)?.has(f.reason) ?? false;
+const legacyFlags = new Map<string, Set<string>>();
+for (const f of legacy.flagged) legacyFlags.set(runKey(f.entry), new Set([...(legacyFlags.get(runKey(f.entry)) ?? []), f.reason]));
+const flaggedBefore = (f: { entry: ActaEntry; reason: string }) => legacyFlags.get(runKey(f.entry))?.has(f.reason) ?? false;
 p(`The *with the gate* column says whether the same check fired on the comparison run (the shelf gate restored): *flagged* where it did, *new flag* where it fires only now, on the records the gate's fall adds — ${now.flagged.filter((f) => !flaggedBefore(f)).length} of the ${now.flagged.length} (${reviewFirst.filter((f) => !flaggedBefore(f)).length} in §4.1, ${audit.filter((f) => !flaggedBefore(f)).length} in §4.2).`);
 p();
 const flagTable = (fs: ActaFlag[]) => {

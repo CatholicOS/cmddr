@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { loadActaIndexes } from '../src/acta/join.js';
-import { ACTA_COMMON_DECLARATIONS, ACTA_INDEX_CORRECTIONS, commonDeclarationRow, curationKey } from '../src/acta/curation.js';
+import { ACTA_COMMON_DECLARATIONS, ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, commonDeclarationRow, curationKey } from '../src/acta/curation.js';
 import { CREATED_CATEGORIES } from '../src/acta/create.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import { checkDocuments } from '../src/validate/invariants.js';
@@ -164,6 +164,16 @@ describe('the joint texts the index heads otherwise (the owner\'s ruling of 2026
     const rabat = at(111, 587);
     expect(rabat.map((d) => [d.id, d.genre, d.date])).toEqual([['mag:franciscus-i/common-declaration-2019-03-30', 'common-declaration', '2019-03-30']]);
     expect(rabat[0]!.coSignatories!.map((c) => [c.label, c.office, c.wikidata])).toEqual([['Mohammed VI', 'King of Morocco', 'Q57553']]);
+  });
+});
+
+describe('the declarations and the match overrides (PR #90\'s review)', () => {
+  it('gives no declaration\'s line a match override: the matcher sends a declaration to the creator before it reads one', () => {
+    // A declaration's key is the index year and page (curationKey); an override's the series, volume and page (overrideKey).
+    const asOverrideKey = (key: string) => { const [year, page] = key.split(':'); return `AAS:${Number(year) - 1908}:${page}`; };
+    const keys = Object.keys(ACTA_COMMON_DECLARATIONS).map(asOverrideKey);
+    expect(keys).toHaveLength(33);
+    expect(keys.filter((k) => ACTA_MATCH_OVERRIDES[k] !== undefined)).toEqual([]);
   });
 });
 

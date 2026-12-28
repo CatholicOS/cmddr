@@ -315,6 +315,11 @@ export interface MatchOptions {
    * so its entries are skipped as before Task 2 of that spec. Never passed by the harvest.
    */
   noCreateOnly?: boolean;
+  /**
+   * For comparison only (the reports' runs that measure an earlier change alone): read a joint declaration's entry
+   * as before the common declarations spec, its heading's own rule deciding it. Never passed by the harvest (PR #90's review).
+   */
+  withoutDeclarations?: boolean;
 }
 
 export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], opts: MatchOptions = {}): ActaMatchResult {
@@ -352,7 +357,7 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], 
     // A joint declaration (ACTA_COMMON_DECLARATIONS, the owner's ruling of 2026-12-28) is created by its row
     // under whichever heading the index enters it -- `Declaratio`, which is not harvested, or a journey's line --
     // and no shelf record of the genre exists to join: the entry reaches the creator unmatched.
-    if (category !== null && commonDeclarationRow(raw) !== undefined) {
+    if (category !== null && opts.withoutDeclarations !== true && commonDeclarationRow(raw) !== undefined) {
       const cited = citedAt(raw);
       if (cited.reprint) { result.reprints.push(raw); continue; }
       const issuer = POPE_ISSUERS[cited.entry.pope];
@@ -364,7 +369,9 @@ export function matchActa(rawEntries: ActaEntry[], harvested: DocumentRecord[], 
     // though not harvested: a curated override joins its entry, and nothing else does -- the
     // class rule is not run for it, so the entry reaches the creator as unmatched, with the
     // same-date records its guards read (controller ruling on Task 2, 2026-12-26).
-    if (category === null || (category.harvested === 'no' && (!category.createOnly || opts.noCreateOnly === true)) || category.classes.length === 0) {
+    // Without the declarations' route, their heading is the not-harvested heading it was before that spec (PR #90's review).
+    const declarationsOff = opts.withoutDeclarations === true && category !== null && category.classes.some((k) => k.genre === 'common-declaration');
+    if (category === null || (category.harvested === 'no' && (!category.createOnly || opts.noCreateOnly === true || declarationsOff)) || category.classes.length === 0) {
       result.skipped.push(raw);
       continue;
     }

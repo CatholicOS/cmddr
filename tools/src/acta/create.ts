@@ -347,6 +347,8 @@ export interface ActaCreateOptions {
   addressIncipits?: Readonly<Record<string, AddressIncipitRow>>;
   /** Read the possible-identity rules as before the owner's rule A (spec §5.7), for tools/acta-addresses-report.ts's measure of what the rule releases. */
   withoutRuleA?: boolean;
+  /** Read the joint declarations as before the common declarations spec (no ACTA_COMMON_DECLARATIONS route), for the reports that measure an earlier change alone (PR #90's review). */
+  withoutDeclarations?: boolean;
 }
 
 /** The Acta reference of an Acta-born record (`AAS:56:903`), carried by its candidates; none for a shelf record. */
@@ -994,7 +996,7 @@ export function createFromActa(
     // A joint declaration (ACTA_COMMON_DECLARATIONS, the owner's ruling of 2026-12-28): created by its row, under
     // whichever heading the index enters it, the row naming the co-signatories; the same act's other line at the
     // row's page (the journeys' twin of AAS 109 (2017) 508) is held, and a declarations' line with no row is held.
-    const declared = commonDeclarationRow(entry);
+    const declared = options.withoutDeclarations ? undefined : commonDeclarationRow(entry);
     if (declared !== undefined) {
       if (!isCalendarDate(entry.date) || (entry.dateNote !== undefined && ACTA_INDEX_CORRECTIONS[key]?.date !== entry.date)) {
         hold(entry, 'unresolvable-date', `${entry.date}: a common declaration needs the day (${entry.dateNote ?? 'not a calendar date'})`, u.sameDate);
@@ -1012,7 +1014,7 @@ export function createFromActa(
       created.push({ entry: declared.page !== undefined ? { ...entry, page: declared.page } : entry, record: toCommonDeclarationDocument(entry, issuerId, declared, category, retrieved), notes: [] });
       continue;
     }
-    if (ACTA_COMMON_DECLARATIONS[key] !== undefined && /declarati/i.test(entry.raw)) {
+    if (!options.withoutDeclarations && ACTA_COMMON_DECLARATIONS[key] !== undefined && /declarati/i.test(entry.raw)) {
       hold(entry, 'listed-twice', `the index lists the joint declaration at ${citeRef(entry)} under another heading too; its ACTA_COMMON_DECLARATIONS row's line is the act's`, u.sameDate);
       continue;
     }

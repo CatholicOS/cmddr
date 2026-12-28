@@ -60,7 +60,15 @@ const nOf = (n: number, one: string, many: string): string => `${n} ${n === 1 ? 
  */
 const isAddressEntry = (e: ActaEntry): boolean => ADDRESS_CATEGORIES.has(catId(e)) || (e.series !== 'ASS' && ACTA_CREATE_AS[curationKey(e)] !== undefined);
 /** A created record of the address rule: a synod's own act, created under the synod from a synod heading of ADDRESS_CATEGORIES, is no address (PR #88's review). */
-const isAddressCreated = (c: { entry: ActaEntry; record: { issuerType: string } }): boolean => isAddressEntry(c.entry) && c.record.issuerType !== 'synod';
+const isAddressCreated = (c: { entry: ActaEntry; record: { issuerType: string; genre: string | null } }): boolean =>
+  isAddressEntry(c.entry) && c.record.issuerType !== 'synod' && c.record.genre !== 'common-declaration';
+/** JSON with every object's keys sorted, at every depth: a key whitelist (JSON.stringify's array replacer) would drop nested fields such as coSignatories' (PR #90's review). */
+const sortedJson = (v: unknown): string => JSON.stringify(v, (_k, x: unknown) => (x !== null && typeof x === 'object' && !Array.isArray(x)
+  ? Object.fromEntries(Object.entries(x as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : x));
+/** A common declaration, created from its ACTA_COMMON_DECLARATIONS row under any heading (the journeys' too), counted apart from the addresses (PR #90's review). */
+const isDeclarationCreated = (c: { record: { genre: string | null } }): boolean => c.record.genre === 'common-declaration';
+/** `, and 7 common declarations` (each from its curated row, provisional): '' where the era has none. */
+const declarationsPhrase = (n: number, lead = ', '): string => n === 0 ? '' : `${lead}${nOf(n, 'common declaration', 'common declarations')} (each created from its \`ACTA_COMMON_DECLARATIONS\` row)`;
 interface CreatedAddress { entry: ActaEntry; provisional: boolean; title: string }
 /** `9 acts of the homily and address categories (*Allocutiones* 7, *Sermones* 2)`: the created address entries by category -- acts, not only homilies and addresses, since those categories carry other genres too (the synod dossier's letter and bull; PR #89's review). */
 const addressText = (xs: readonly CreatedAddress[]): string => {
@@ -109,6 +117,8 @@ interface Era {
     createdAddresses: CreatedAddress[];
     /** The provisional records created under a synod (issuerType `synod`, ACTA_SYNOD_ACTS): neither a see nor an address. */
     synodProvisional: number;
+    /** The era's common declarations with a provisional id (isDeclarationCreated). */
+    declarationProvisional: number;
     /** Created in the era of the category (its ACTA_CATEGORIES id), of one issuer if given. */
     createdIn: (category: string, issuerId?: string) => number;
     /** Held in the era of the category, for one reason and of one issuer if given. */
@@ -394,7 +404,9 @@ const ERAS: Record<string, Era> = {
  */
 function journeyOutcomes(): string {
   const isJourney = (e: ActaEntry) => categoryForHeading(e.category)?.id === 'Itinera Apostolica';
-  const created = creation.created.filter((c) => isJourney(c.entry));
+  // A declaration under the journeys' heading is created from its own row, counted apart (PR #90's review).
+  const declarations = creation.created.filter((c) => isJourney(c.entry) && isDeclarationCreated(c));
+  const created = creation.created.filter((c) => isJourney(c.entry) && !isDeclarationCreated(c));
   const curatedRows = created.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)] !== undefined);
   // The examples are homilies only: since PR #86 an angelus row also gives a journey entry its class.
   const curatedHomilies = curatedRows.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)]?.genre === 'homily');
@@ -409,7 +421,9 @@ function journeyOutcomes(): string {
   return `the creator makes ${created.length - curatedRows.length - bySubHeading.length} records where the line names its act`
     + (bySubHeading.length ? `, ${bySubHeading.length} where the journey's sub-heading names the address the line's words do not (the owner's ruling 2 of 2026-12-28; as ${cite1(bySubHeading[0]!.entry)})` : '')
     + (curatedRows.length ? ` and ${curatedRows.length} where a curated \`ACTA_CREATE_AS\` row gives the class the line's words do not, as for the homilies whose line names only the rite (${curatedHomilies.slice(0, 2).map((c) => cite1(c.entry)).join(', ')}${curatedHomilies.length > 2 ? ', among others' : ''})` : '')
-    + `, and holds ${held.length} (${[...byReason].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${n} \`${r}\``).join(', ')}${fused.length ? `; the \`fused-entry\` holds are lines that combine two entries, as ${cite1(fused[0]!.entry)}` : ''}) (§8, §9)`;
+    + `, and holds ${held.length} (${[...byReason].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${n} \`${r}\``).join(', ')}${fused.length ? `; the \`fused-entry\` holds are lines that combine two entries, as ${cite1(fused[0]!.entry)}` : ''})`
+    + (declarations.length ? `; ${nOf(declarations.length, 'common declaration is', 'common declarations are')} created from ${declarations.length === 1 ? 'its' : 'their'} \`ACTA_COMMON_DECLARATIONS\` row${declarations.length === 1 ? '' : 's'} (${declarations.map((c) => cite1(c.entry)).join(', ')})` : '')
+    + ' (§8, §9)';
 }
 /** The ACTA_SHARED_PAGES keys of the AAS volumes of the years lo-hi (the volume's year is its number + 1908, its part dropped). */
 const sharedPagesOfYears = (lo: number, hi: number): string[] => Object.keys(ACTA_SHARED_PAGES).filter((k) => k.startsWith('AAS:'))
@@ -562,7 +576,7 @@ ERAS['1959-1977'] = {
     `   shelf carries no act of 1973, 1974 or 1976 and two of 1975 against the 40, 15, 2, 18 and 34 the index prints, and its`,
     `   apost_letters shelf one or two a year against 22–30; John XXIII's from 1959–1963, where his year-partitioned shelves`,
     `   carry roughly half of what the index prints. ${c.toponymIncipit} entries print toponym and incipit both, so the provisional ids of the`,
-    `   era are ${c.provisional} (${c.createdAddresses.some((x) => x.provisional) ? `${c.provisional - c.createdAddresses.filter((x) => x.provisional).length - c.synodProvisional} ` : ''}the sees the index names without an incipit${c.synodProvisional ? `, ${c.synodProvisional} synod documents the index names by their title` : ''}${c.createdAddresses.some((x) => x.provisional) ? `, and ${c.createdAddresses.filter((x) => x.provisional).length} homilies and allocutions, below` : ''}). The *Epistulae* (${c.epistulae} entries) and *Litterae*`,
+    `   era are ${c.provisional} (${c.createdAddresses.some((x) => x.provisional) ? `${c.provisional - c.createdAddresses.filter((x) => x.provisional).length - c.synodProvisional - c.declarationProvisional} ` : ''}the sees the index names without an incipit${c.synodProvisional ? `, ${c.synodProvisional} synod documents the index names by their title` : ''}${declarationsPhrase(c.declarationProvisional)}${c.createdAddresses.some((x) => x.provisional) ? `, and ${c.createdAddresses.filter((x) => x.provisional).length} homilies and allocutions, below` : ''}). The *Epistulae* (${c.epistulae} entries) and *Litterae*`,
     `   *Decretales* of both popes, whose letters and bulls shelves are not harvested, are created all the same, no shelf gating`,
     `   creation since #72: ${c.createdIn('Epistulae', 'rp:ioannes-xxiii') + c.createdIn('Epistulae', 'rp:paulus-vi')} letters and ${c.createdIn('Litterae Decretales', 'rp:ioannes-xxiii') + c.createdIn('Litterae Decretales', 'rp:paulus-vi')} decretals of theirs, the rest held by the guard and the`,
     `   rules (§9). Pius XII's last ${c.createdOf('rp:pius-xii')} acts (AAS 51 and 52) are created for him. ${c.heldBy.get('curated') === 1 ? 'One curated hold' : `${c.heldBy.get('curated') ?? 0} curated holds`} (§9), among them the`,
@@ -722,7 +736,7 @@ ERAS['1979-2014'] = {
     `   apost_letters as *Lettera Decretale*, the discussion #30 shape), Benedict XVI's beatification letters of 2007–2012 that the 2010–2014`,
     `   indexes print and his apost_letters shelf lacks, and, from the 2013 index, Francis's *Lumen fidei* (matched by a curated row`,
     `   correcting the index's \`Iun. 28\`). ${c.toponymIncipit} constitutions print toponym and incipit both; the provisional ids of the era are`,
-    `   ${c.provisional}${c.createdAddresses.some((x) => x.provisional) ? ` (${c.createdAddresses.filter((x) => x.provisional).length} of them homilies and allocutions, below)` : ''}. The *Epistulae* (${c.epistulae} entries) are created for every pope of the era although no letters shelf of theirs`,
+    `   ${c.provisional}${c.createdAddresses.some((x) => x.provisional) ? ` (${c.createdAddresses.filter((x) => x.provisional).length} of them homilies and allocutions, below${declarationsPhrase(c.declarationProvisional)})` : ''}. The *Epistulae* (${c.epistulae} entries) are created for every pope of the era although no letters shelf of theirs`,
     `   is harvested, no shelf gating creation since #72: ${c.createdIn('Epistulae')} created, ${c.heldIn('Epistulae')} held by the guard and the rules (§9); and Benedict`,
     `   XVI's decretals with them, his bulls shelf not harvested (${c.createdIn('Litterae Decretales', 'rp:benedictus-xvi')} created, ${c.heldIn('Litterae Decretales', undefined, 'rp:benedictus-xvi')} held). The *Nuntii televisifici*, a category`,
     `   created from the *Acta* since #72, give ${c.createdIn('Nuntii televisifici')} messages (${c.heldIn('Nuntii televisifici')} held by the guard and the rules, §9).${addressesSentence(c.createdAddresses)}`,
@@ -1319,7 +1333,7 @@ ERAS['2003-2009'] = {
     `   provisional id, for want of an incipit the parser reads (§8): among them the`,
     `   two *Opera del Pane dei Poveri* motu proprio of 1 November 2008, entered in Italian (AAS 101 (2009) 7 and 9), the letter to`,
     `   the priests of the Church of 16 June 2009, entered by its addressee (569), and the letters and messages the index enters by`,
-    `   their addressee or occasion${c.createdAddresses.some((x) => x.provisional) ? `, and ${c.createdAddresses.filter((x) => x.provisional).length} homilies and allocutions` : ''}. No shelf id was re-minted (§8).${addressesSentence(c.createdAddresses)}`,
+    `   their addressee or occasion${c.createdAddresses.some((x) => x.provisional) ? `, ${c.createdAddresses.filter((x) => x.provisional).length} homilies and allocutions` : ''}${declarationsPhrase(c.declarationProvisional, c.createdAddresses.some((x) => x.provisional) ? ' and ' : ', and ')}. No shelf id was re-minted (§8).${addressesSentence(c.createdAddresses)}`,
     `4. **The era's ambiguity is one shape, and it is the index and the shelf naming the same act differently.** ${c.heldBy.get('ambiguous') ?? 0} entries are held`,
     `   \`ambiguous\` (§5) and 45 of them are circumscription constitutions of a single day: the index prints the act's Latin incipit`,
     `   (*Ad aptius*, *Dilecta in Indiae*) and vatican.va files the record under the see (\`gandhinagarensis-2002\`,`,
@@ -1709,6 +1723,7 @@ p();
     createdPageRead: created.filter((c) => c.entry.pageSource === 'reading').map((c) => c.entry),
     createdAddresses: created.filter(isAddressCreated).map((c) => ({ entry: c.entry, provisional: c.record.idStatus === 'provisional', title: c.record.title })),
     synodProvisional: created.filter((c) => c.record.issuerType === 'synod' && c.record.idStatus === 'provisional').length,
+    declarationProvisional: created.filter((c) => isDeclarationCreated(c) && c.record.idStatus === 'provisional').length,
     createdIn: (category, issuerId) => created.filter((c) => catId(c.entry) === category && (issuerId === undefined || c.record.issuerId === issuerId)).length,
     heldIn: (category, reason, issuerId) => creation.held.filter((h) => catId(h.entry) === category && (reason === undefined || h.reason === reason)
       && (issuerId === undefined || POPE_ISSUERS[h.entry.pope] === issuerId)).length,
@@ -1803,7 +1818,9 @@ p('|---|---|---|---|---|---|');
   for (const e of entries) seen.set(e.category, (seen.get(e.category) ?? new Set()).add(sourceKeyOf(e)));
   for (const [h, ks] of [...seen].sort()) {
     const c = categoryForHeading(h);
-    const createdFrom = c === null ? '—' : c.createOnly === true && c.id in CREATED_CATEGORIES ? 'yes (every pope, create-only: the homilies and addresses spec; a curated row alone matches one)'
+    const createdFrom = c === null ? '—' : c.createOnly === true && c.classes.some((k) => k.genre === 'common-declaration')
+      ? 'yes (create-only: the common declarations spec; an `ACTA_COMMON_DECLARATIONS` row supplies the co-signatories, and an entry without one is held)'
+      : c.createOnly === true && c.id in CREATED_CATEGORIES ? 'yes (every pope, create-only: the homilies and addresses spec; a curated row alone matches one)'
       : c.id in CREATED_CATEGORIES ? `yes (every pope: the ${CREATED_CATEGORIES[c.id]!.shelves.join('/')} shelf gates nothing, #72)` : c.id in NOT_CREATED ? `no: ${md(NOT_CREATED[c.id]!)}` : 'no (not harvested)';
     p(`| ${md(h)} | ${[...ks].join(', ')} | ${c?.id ?? '**unknown**'} | ${c === null || c.classes.length === 0 ? '—' : c.classes.map((k) => `\`${k.genre}\`${k.requires ? `+${k.requires}` : ''}${k.excludes ? ` (not ${k.excludes})` : ''}`).join(', ')} | ${c === null ? 'unknown' : c.createOnly === true ? `${c.harvested} (create-only)` : c.harvested} | ${createdFrom} |`);
   }
@@ -1994,7 +2011,7 @@ p();
 {
   // The id, the place and, on the records whose reference WITH_ANGELUS names, the `with-angelus` characteristic are set
   // aside: the passes after creation write them. A marker on any other record stays a field difference.
-  const normalised = (d: DocumentRecord, enriched = false): string => { const { id: _id, place: _place, ...rest } = enriched ? d : withoutPostCreationEnrichment(d); return JSON.stringify(rest, Object.keys(rest).sort()); };
+  const normalised = (d: DocumentRecord, enriched = false): string => { const { id: _id, place: _place, ...rest } = enriched ? d : withoutPostCreationEnrichment(d); return sortedJson(rest); };
   const fromCreator = new Map(creation.created.map((c) => [bornKey(c.record), c.record]));
   const onlyData = bornInData.filter((d) => !fromCreator.has(bornKey(d))).map((d) => d.id);
   const onlyCreator = creation.created.filter((c) => !bornByKey.has(bornKey(c.record))).map((c) => c.record.id);

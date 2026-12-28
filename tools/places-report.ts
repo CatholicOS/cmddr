@@ -24,7 +24,7 @@ import { formStatus, loadGazetteer, resolveForm, resolveReading, resolveUnread, 
 import { PLACE_OVERRIDES, PLACE_ROWS } from './src/places/curation.js';
 import { readFileSync, readdirSync } from 'node:fs';
 import { decide, reapplyPlaces } from './src/places/apply.js';
-import { ACTA_REPRINTS, overrideKey } from './src/acta/curation.js';
+import { ACTA_COMMON_DECLARATIONS, ACTA_REPRINTS, overrideKey } from './src/acta/curation.js';
 import { PLACE_GENRES, type DocumentRecord } from './src/types.js';
 import type { ActaEntry } from './src/acta/index.js';
 
@@ -305,18 +305,31 @@ const docs = readdirSync('data/documents').filter((f) => f.endsWith('.json')).so
   .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
 const { applied, drift } = reapplyPlaces(docs, all, g);
 const placedDocs = docs.filter((d) => d.place !== undefined);
+// The places a common declaration's own text gives (place.source `acta-text`): reapplyPlaces carries them as written and the
+// index reader never reads them, so they are verified here against their ACTA_COMMON_DECLARATIONS rows (PR #90's review).
+const textPlaced = placedDocs.filter((d) => d.place!.source === 'acta-text');
+const declarationAt = new Map(docs.filter((d) => d.genre === 'common-declaration' && d.acta?.series === 'AAS')
+  .map((d) => [`${d.acta!.volume + 1908}:${d.acta!.page}`, d]));
+const textDrift = Object.entries(ACTA_COMMON_DECLARATIONS).flatMap(([key, row]) => {
+  const [year, page] = key.split(':');
+  const d = declarationAt.get(`${year}:${row.page ?? page}`);
+  const want = row.place === undefined ? undefined : JSON.stringify({ id: row.place.id, printed: row.place.printed, source: 'acta-text', ...(row.place.venue !== undefined ? { venue: row.place.venue } : {}) });
+  const got = d?.place === undefined ? undefined : JSON.stringify({ id: d.place.id, printed: d.place.printed, source: d.place.source, ...(d.place.venue !== undefined ? { venue: d.place.venue } : {}) });
+  return d === undefined || want !== got ? [key] : [];
+});
 const placedBy = new Map<string, number>();
 for (const d of placedDocs) placedBy.set(d.genre!, (placedBy.get(d.genre!) ?? 0) + 1);
 const eligible = docs.filter((d) => d.genre !== null && PLACE_GENRES.has(d.genre));
 p();
 p('## 8. The records');
 p();
-p('The `place` field the harvest writes (`tools/src/places/apply.ts`, places phase 1 plan, Task 3), read from `data/documents/`: on homilies and addresses only, matched to the index entries each record cites by its `acta` reference (the page\'s own entries, an entry citing it among its further pages, a later printing `ACTA_REPRINTS` ties to it), and resolved as §7. A record whose entries read different places, or a place beside a reading that does not resolve, is **conflicting** (plan, Review Focus 4); a record on a page `ACTA_SHARED_PAGES` curates as opening two acts, whose own entry of the day its title does not tell apart, takes neither act\'s place (two entries of one page and day elsewhere are one act the index lists twice, and both are read); a reading unresolved, ambiguous or naming two places gives no place. The withheld are recomputed here on a copy of the records with their places taken off; a record whose recomputed place differs from the one written is listed as drift (expected none).');
+p('The `place` field the harvest writes (`tools/src/places/apply.ts`, places phase 1 plan, Task 3), read from `data/documents/`: from the index, on homilies and addresses only (a common declaration\'s place is its own text\'s, below), matched to the index entries each record cites by its `acta` reference (the page\'s own entries, an entry citing it among its further pages, a later printing `ACTA_REPRINTS` ties to it), and resolved as §7. A record whose entries read different places, or a place beside a reading that does not resolve, is **conflicting** (plan, Review Focus 4); a record on a page `ACTA_SHARED_PAGES` curates as opening two acts, whose own entry of the day its title does not tell apart, takes neither act\'s place (two entries of one page and day elsewhere are one act the index lists twice, and both are read); a reading unresolved, ambiguous or naming two places gives no place. The withheld are recomputed here on a copy of the records with their places taken off; a record whose recomputed place differs from the one written is listed as drift (expected none).');
 p();
 p(`- Homilies, addresses and Angelus addresses (PLACE_GENRES): ${eligible.length}; with an \`acta\` reference: ${eligible.filter((d) => d.acta !== undefined).length}.`);
 p(`- **Placed:** ${placedDocs.length} (${[...placedBy].sort((a, b) => cmp(a[0], b[0])).map(([k, n]) => `${k} ${n}`).join(', ')}); carried: ${placedDocs.filter((d) => d.place!.carried).length}; near (*apud*): ${placedDocs.filter((d) => d.place!.near).length}; with a venue: ${placedDocs.filter((d) => d.place!.venue !== undefined).length}.`);
 p(`- **Withheld:** unresolved ${applied.unresolved.length}, ambiguous ${applied.ambiguous.length}, two places ${applied.twoPlaces.length}, conflicting ${applied.conflicting.length}, on a page another act of the day shares ${applied.sharedPage.length}.`);
-p(`- Drift between the written places and applyPlaces: ${drift.length === 0 ? 'none' : drift.join(', ')}.`);
+p(`- Drift between the written index places (\`aas-index\`) and applyPlaces: ${drift.length === 0 ? 'none' : drift.join(', ')}.`);
+p(`- The common declarations' places, read from the act's own text (\`acta-text\`; ${textPlaced.length} placed): not recomputed by applyPlaces, which carries them as written; their drift from the \`ACTA_COMMON_DECLARATIONS\` rows: ${textDrift.length === 0 ? 'none' : textDrift.map(code).join(', ')}.`);
 p();
 p('### 8.1 The withheld records');
 p();

@@ -191,8 +191,10 @@ These are the rules a linter/CI should enforce so the data can never re-collapse
     held instead (`page-shared`, `create.ts`), since the OCR of a volume misreads page numbers onto another act's. Well-formedness of the reference is the schema's; this is the only invariant that reads `acta`, which bears on
     nothing but the citation — the harvest withholds a reference two index entries claim for one document rather than let
     this rule catch it.
-26. **A place is a gazetteer place, on a homily or an address.** `place`, when present, stands on a document of genre `homily`,
-    `discourse-address` or `angelus` (the address given with the Angelus, where the Pope prays it), and `place.id` resolves to an id in `data/gazetteer.json` whose `status` is not `unresolved`. This is the only invariant that reads
+26. **A place is a gazetteer place, on a homily, an address or a common declaration.** `place`, when present, stands, read
+    from the index (`place.source: "aas-index"`), on a document of genre `homily`, `discourse-address` or `angelus` (the
+    address given with the Angelus, where the Pope prays it), or, read from the act's own text (`"acta-text"`), on a
+    `common-declaration`; neither source on the other's genres (`PLACE_GENRES`, `TEXT_PLACE_GENRES`); and `place.id` resolves to an id in `data/gazetteer.json` whose `status` is not `unresolved`. This is the only invariant that reads
     `place`, which bears on nothing but where the act was given.
 27. **A broader genre is a genre, and no genre is broader than itself.** A genre's `broader`, when present, names another
     id in `data/genres.json`; following `broader` from any genre never returns to it; and every one of the genre's
