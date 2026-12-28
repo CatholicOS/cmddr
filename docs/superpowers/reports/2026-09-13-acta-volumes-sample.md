@@ -2137,11 +2137,11 @@ era and in total; the AAS-only records of every other era are in the *after* col
 | `rp:ioannes-xxiii` | 193 | 617 | 0 | 810 |
 | `rp:paulus-vi` | 777 | 1709 | 92 | 2486 |
 | `rp:ioannes-paulus-i` | 7 | 10 | 10 | 17 |
-| `rp:ioannes-paulus-ii` | 2105 | 2487 | 9 | 4592 |
+| `rp:ioannes-paulus-ii` | 2105 | 2488 | 9 | 4593 |
 | `rp:benedictus-xvi` | 301 | 856 | 90 | 1157 |
 | `rp:franciscus-i` | 366 | 1823 | 0 | 2189 |
-| **Popes of the AAS** | **4536** | **10623** | **393** | **15159** |
-| **Registry** | **4975** | **10635** | **393** | **15817** |
+| **Popes of the AAS** | **4536** | **10624** | **393** | **15160** |
+| **Registry** | **4975** | **10636** | **393** | **15818** |
 
 The registry total also counts the 207 documents created from the *Acta Sanctae Sedis* (`ass/{year}`), which no AAS source prints.
 
