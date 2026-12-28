@@ -10,6 +10,7 @@ import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
 import { SYNOD, SYNOD_POPE_AUTHOR, synodActRow, synodClass } from '../src/acta/address.js';
 import { ACTA_HOLDS, ACTA_SYNOD_ACTS, curationKey } from '../src/acta/curation.js';
 import { checkDocuments, checkSynods } from '../src/validate/invariants.js';
+import { synodIdsOf } from '../src/mappings/pontiffs.js';
 import { renderIssuerMd, synodLine, type SynodRow } from '../src/render/issuerMd.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { DocumentRecord } from '../src/types.js';
@@ -170,6 +171,13 @@ describe('the synod issuer (the owner\'s ruling of 2026-12-28 on synod issuers)'
     expect(checkSynods(synods)).toEqual([]);
     const v = checkSynods([...synods, { id: synods[0]!.id, convokedBy: 'rp:nemo' }]);
     expect(v.map((x) => x.message)).toEqual(['synod id is not unique in data/synods.json', 'convokedBy not in CRPDR: rp:nemo']);
+  });
+
+  it('leaves a malformed synod row to the schema check, instead of failing at load (PR #88 review)', () => {
+    expect(() => checkSynods([null as unknown as SynodRow, { convokedBy: 'rp:paulus-vi' } as unknown as SynodRow])).not.toThrow();
+    expect(checkSynods([null as unknown as SynodRow, ...synods])).toEqual([]);
+    expect([...synodIdsOf([null, 7, { id: 3 }, { id: 'syn:synodus-episcoporum-2005' }])]).toEqual(['syn:synodus-episcoporum-2005']);
+    expect([...synodIdsOf({ id: 'syn:x' })]).toEqual([]);
   });
 
   it('files every synod act under a synod of data/synods.json, below the papal acts', () => {

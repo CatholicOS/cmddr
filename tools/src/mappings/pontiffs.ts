@@ -6,7 +6,17 @@ import { COUNCILS } from './councils.js';
 export const KNOWN_PONTIFF_IDS = new Set<string>(pontiffs as string[]);
 export const KNOWN_COUNCIL_IDS = new Set<string>(councils as string[]);
 /** The synods of data/synods.json (`syn:`), the registry's own vocabulary: no vendored list carries them (the owner's ruling of 2026-12-28). */
-export const KNOWN_SYNOD_IDS = new Set<string>((synods as { id: string }[]).map((s) => s.id));
+export const KNOWN_SYNOD_IDS = synodIdsOf(synods);
+/**
+ * The ids of the structurally valid rows of data/synods.json: a malformed row (`null`, a row
+ * without a string id) is left to the validator's schema check, which reports it, rather than
+ * failing every module that imports this one at load (PR #88's review).
+ */
+export function synodIdsOf(rows: unknown): Set<string> {
+  return new Set((Array.isArray(rows) ? rows : [])
+    .filter((r): r is { id: string } => typeof r === 'object' && r !== null && typeof (r as { id?: unknown }).id === 'string')
+    .map((r) => r.id));
+}
 
 export interface PopeSource {
   /** The vatican.va URL slug, e.g. 'benedictus-xiv'. Not the CRPDR id. */

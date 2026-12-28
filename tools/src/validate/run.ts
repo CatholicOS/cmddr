@@ -20,13 +20,20 @@ const validateSynod = ajv.compile(JSON.parse(readFileSync('schema/synod.schema.j
 
 const docs: DocumentRecord[] = [];
 let failures = 0;
-const synods = JSON.parse(readFileSync('data/synods.json', 'utf8')) as SynodLike[];
-for (const r of synods) {
-  if (!validateSynod(r as unknown)) {
-    failures++;
-    console.error(`schema  data/synods.json ${(r as SynodLike).id}: ${ajv.errorsText(validateSynod.errors)}`);
-  }
+const synodsRoot: unknown = JSON.parse(readFileSync('data/synods.json', 'utf8'));
+if (!Array.isArray(synodsRoot)) {
+  failures++;
+  console.error(`schema  data/synods.json: expected the file's JSON root to be an array, got ${typeof synodsRoot}`);
 }
+const synods = (Array.isArray(synodsRoot) ? synodsRoot : []) as SynodLike[];
+// A malformed row (`null`, no string id) is named by its position, and reaches the schema check (PR #88's review).
+synods.forEach((r: unknown, i) => {
+  if (!validateSynod(r)) {
+    failures++;
+    const id = typeof r === 'object' && r !== null && typeof (r as { id?: unknown }).id === 'string' ? (r as { id: string }).id : `row ${i}`;
+    console.error(`schema  data/synods.json ${id}: ${ajv.errorsText(validateSynod.errors)}`);
+  }
+});
 
 const docFiles = existsSync('data/documents')
   ? readdirSync('data/documents').filter((f) => f.endsWith('.json'))

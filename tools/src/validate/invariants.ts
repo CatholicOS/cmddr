@@ -66,6 +66,8 @@ export function checkSynods(synods: readonly SynodLike[]): Violation[] {
   const out: Violation[] = [];
   const seen = new Set<string>();
   for (const r of synods) {
+    // A row without a string id is the schema's to report (run.ts), not a reason to stop here (PR #88's review).
+    if (typeof r !== 'object' || r === null || typeof (r as { id?: unknown }).id !== 'string') continue;
     if (seen.has(r.id)) out.push({ rule: 13, id: r.id, message: 'synod id is not unique in data/synods.json' });
     seen.add(r.id);
     if (!KNOWN_PONTIFF_IDS.has(r.convokedBy)) out.push({ rule: 13, id: r.id, message: `convokedBy not in CRPDR: ${r.convokedBy}` });
