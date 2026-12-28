@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { HOMILY_SHELVES, loadHomilyShelves, parseHomilyShelf } from '../src/crossmatch/shelf.js';
+import { HOMILY_SHELVES, loadHomilyShelves, parseHomilyShelf, type SkippedShelfItem } from '../src/crossmatch/shelf.js';
 import { POPES } from '../src/mappings/index.js';
 
 const jp1980 = () => parseHomilyShelf(
@@ -13,6 +13,23 @@ const one = (heading: string, href = 'hf_x.html') => parseHomilyShelf(
   'x', 'x', '1980')[0]!;
 
 describe('parseHomilyShelf', () => {
+  it('records an unlinked heading and an h2-less item in the skipped sink, silently', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const skipped: SkippedShelfItem[] = [];
+    const items = parseHomilyShelf(
+      '<div class="item"><h2>Preghiera per i defunti (2 novembre 1987)</h2></div>'
+      + '<div class="item"><p>Senza titolo</p></div>'
+      + '<div class="item"><h2><a href="/content/x/it/homilies/documents/hf_x.html">Santa Messa</a></h2></div>',
+      'x', 'x', '1987', skipped);
+    expect(items.map((i) => i.title)).toEqual(['Santa Messa']);
+    expect(skipped).toEqual([
+      { pageSlug: 'x', year: '1987', reason: 'unlinked', text: 'Preghiera per i defunti (2 novembre 1987)' },
+      { pageSlug: 'x', year: '1987', reason: 'no-heading', text: 'Senza titolo' },
+    ]);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
   it('reads the leading date of a heading', () => {
     const item = jp1980().find((i) => i.title.startsWith('Santa Messa per i giovani a Belo Horizonte'))!;
     expect(item.headingDate).toBe('1980-07-01');
