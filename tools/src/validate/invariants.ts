@@ -2,9 +2,12 @@ import { slugify } from '../slug.js';
 import { MINTED_ID_RE, PROVISIONAL_ID_RE, parseId, issuerLocalPart } from '../ids.js';
 import { KNOWN_PONTIFF_IDS, KNOWN_COUNCIL_IDS, KNOWN_SYNOD_IDS } from '../mappings/index.js';
 import { ACTA_SHARED_PAGES } from '../acta/curation.js';
-import { PLACE_GENRES, type DocumentRecord } from '../types.js';
+import { PLACE_GENRES, TEXT_PLACE_GENRES, type DocumentRecord } from '../types.js';
 
 export interface Violation { rule: number; id: string; message: string }
+
+/** The genre invariant 28 couples to `coSignatories`. */
+export const COMMON_DECLARATION = 'common-declaration';
 
 /**
  * The genre rows this module needs from `data/genres.json`: id plus its allowed issuerTypes,
@@ -110,7 +113,7 @@ export function acceptedPlaceIds(gazetteer: Readonly<Record<string, { status: st
 }
 
 /**
- * Invariants 8-13, 15-26 of the design specs. (14 lives in the assessment checker.) `places`,
+ * Invariants 8-13, 15-26 and 28 of the design specs. (14 lives in the assessment checker.) `places`,
  * the accepted ids of data/gazetteer.json (acceptedPlaceIds), is what invariant 26 resolves
  * `place.id` against; without it only the genre half of 26 is checked.
  */
@@ -347,16 +350,33 @@ export function checkDocuments(
     }
 
     // Rule 26 (places and journeys spec §2, §5.2): a place stands on a homily, an address or an
-    // Angelus address (PLACE_GENRES) only, and names a gazetteer place. Like rule 25's for `acta`, this is the only invariant
+    // Angelus address (PLACE_GENRES), or, read from its text, a common declaration (TEXT_PLACE_GENRES), and names a gazetteer place. Like rule 25's for `acta`, this is the only invariant
     // that reads `place`, which bears on nothing but where the act was given. A `place` of
     // null is malformed: the schema reports it, and the record's other checks go on.
     if (d.place !== undefined && d.place !== null) {
-      if (d.genre === null || !PLACE_GENRES.has(d.genre)) {
-        out.push({ rule: 26, id: d.id, message: `place on genre ${d.genre ?? 'null'}: only homily, discourse-address and angelus take one` });
+      // A common declaration's place is read from its own text (TEXT_PLACE_GENRES, source `acta-text`), the
+      // others' from the index (`aas-index`): each source on its own genres only.
+      const fromText = d.place.source === 'acta-text';
+      if (d.genre === null || !(fromText ? TEXT_PLACE_GENRES : PLACE_GENRES).has(d.genre)) {
+        out.push({ rule: 26, id: d.id, message: fromText
+          ? `place read from the act's text on genre ${d.genre ?? 'null'}: only common-declaration takes one`
+          : `place on genre ${d.genre ?? 'null'}: only homily, discourse-address and angelus take one from the index` });
       }
       if (places !== undefined && !places.has(d.place.id)) {
         out.push({ rule: 26, id: d.id, message: `place.id '${d.place.id}' is not a resolved place of data/gazetteer.json` });
       }
+    }
+
+    // Rule 28 (the owner's ruling of 2026-12-28: "Yes add a common-declaration genre, filed under the Pope with a
+    // co-signatory field"): a common declaration names at least one co-signatory, and only a common declaration
+    // names one. The Pope is the issuer; the co-signatories are the other parties, never issuers. The only
+    // invariant that reads `coSignatories`, which bears on no register, ceiling or scope.
+    const coSigned = Array.isArray(d.coSignatories) && d.coSignatories.length > 0;
+    if (d.genre === COMMON_DECLARATION && !coSigned) {
+      out.push({ rule: 28, id: d.id, message: 'a common-declaration names no co-signatory' });
+    }
+    if (d.coSignatories !== undefined && d.genre !== COMMON_DECLARATION) {
+      out.push({ rule: 28, id: d.id, message: `coSignatories on genre ${d.genre ?? 'null'}: only a common-declaration takes them` });
     }
 
     // Rule 25 (acta reference spec §3): one page of the Acta opens one act, so no two

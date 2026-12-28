@@ -31,6 +31,23 @@
       "pattern": "^rp:[a-z0-9-]+$",
       "description": "Optional prefixed id of the pope who promulgated the document, when distinct from the issuer. Does not change issuerType."
     },
+    "coSignatories": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The other signatories of a common-declaration, the Pope being its issuer as the Catholic signatory (the owner's ruling of 2026-12-28). Present on a common-declaration and on no other genre, with at least one entry (invariant 28). A co-signatory is never an issuer: no namespace, no registry id, and no magisterial weight.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "label", "office", "body"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "description": "The name as the source prints it: the signature under the text where the volume prints one, else the name its heading or text gives." },
+          "label": { "type": "string", "minLength": 1, "description": "The English label, e.g. 'Athenagoras I'." },
+          "office": { "type": "string", "minLength": 1, "description": "The office the co-signatory signs in, in English, e.g. 'Ecumenical Patriarch of Constantinople', 'Archbishop of Canterbury', 'President of the Lutheran World Federation', 'Grand Imam of the Istiqlal Mosque'." },
+          "body": { "type": "string", "minLength": 1, "description": "The Church, ecclesial communion or body the co-signatory signs for, e.g. 'Ecumenical Patriarchate of Constantinople', 'Anglican Communion', 'Lutheran World Federation'." },
+          "wikidata": { "type": "string", "pattern": "^Q[1-9][0-9]*$", "description": "The Wikidata item of the person, where it resolves." }
+        }
+      }
+    },
     "incipit": { "type": "string", "description": "The incipit as printed by the source, unnormalised (e.g. 'Adiutricem populi')." },
     "incipitLang": { "type": "string", "pattern": "^[a-z]{2}$", "description": "ISO 639-1 language of the incipit; vernacular incipits are first-class." },
     "idStatus": { "enum": ["minted", "provisional"], "description": "'minted' ids are permanent; 'provisional' ids may be re-minted." },
@@ -157,8 +174,8 @@
           "description": "The place as the source prints it: 'Puebla', 'Mexicopoli'."
         },
         "source": {
-          "enum": ["aas-index"],
-          "description": "Where the place was read: the chronological index of the Acta Apostolicae Sedis."
+          "enum": ["aas-index", "acta-text"],
+          "description": "Where the place was read: aas-index, the chronological index of the Acta Apostolicae Sedis (homily, discourse-address, angelus); acta-text, the act's own text in the Acta, a common declaration's dating line, from its curated row (common-declaration)."
         },
         "venue": {
           "type": "string",
@@ -174,7 +191,7 @@
           "description": "The place is printed once on a group's lead line and carried to the act's ditto line (places and journeys spec §7a)."
         }
       },
-      "description": "Where the act was given (places and journeys spec §5.2): one place per act, on genre homily, discourse-address and angelus only (invariant 26, PLACE_GENRES). Written by the harvest from the AAS index line and data/gazetteer.json; an act whose index lines name two places, or a place the gazetteer does not resolve, carries none. Purely additive and never authority-bearing, like acta: the place does not enter the id."
+      "description": "Where the act was given (places and journeys spec §5.2): one place per act, on genre homily, discourse-address and angelus from the index (PLACE_GENRES), and on common-declaration from its own dating line (TEXT_PLACE_GENRES, source acta-text; invariant 26). Written by the harvest from the AAS index line, or a common declaration's curated row, and data/gazetteer.json; an act whose index lines name two places, or a place the gazetteer does not resolve, carries none. Purely additive and never authority-bearing, like acta: the place does not enter the id."
     },
     "descriptiveTitle": {
       "enum": ["dogmatic", "pastoral"],

@@ -5257,6 +5257,41 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/common-declaration-1979-11-30",
+    "title": "Declaratio communis in aedibus Patriarchatus Oecumenici signata et publici iuris facta",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1979-11-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-71-1979-ocr.pdf",
+      "shelf": "aas/1979",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 71,
+      "year": 1979,
+      "page": 1603
+    },
+    "coSignatories": [
+      {
+        "name": "Dimitrios Ier",
+        "label": "Demetrios I",
+        "office": "Ecumenical Patriarch of Constantinople",
+        "body": "Ecumenical Patriarchate of Constantinople",
+        "wikidata": "Q342360"
+      }
+    ],
+    "place": {
+      "id": "istanbul",
+      "printed": "Phanar",
+      "source": "acta-text"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1979-11-30-1",
     "title": "In aedibus Delegationis Apostolicae ad polonos facta allocutio",
     "idStatus": "provisional",
@@ -18416,6 +18451,42 @@
       "volume": 74,
       "year": 1982,
       "page": 915
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/common-declaration-1982-05-29",
+    "title": "Communis « Declaratio » Summi Pontificis et Cantuariensis Archiepiscopi, publici iuris facta in eodem cathedrali templo",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-05-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 924
+    },
+    "coSignatories": [
+      {
+        "name": "Cantuariensis Archiepiscopi",
+        "label": "Robert Runcie",
+        "office": "Archbishop of Canterbury",
+        "body": "Anglican Communion",
+        "wikidata": "Q335465"
+      }
+    ],
+    "place": {
+      "id": "canterbury",
+      "printed": "Canterbury",
+      "source": "acta-text",
+      "venue": "In the Cathedral Church of Christ"
     }
   },
   {
@@ -48041,6 +48112,41 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/common-declaration-1987-12-07",
+    "title": "Declaratio a Summo Pontifice Ioanne Paulo II et ab oecumenico Patriarcha Demetrio I pariter subscripta",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-12-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declaratio",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 252
+    },
+    "coSignatories": [
+      {
+        "name": "DIMITRIOS I",
+        "label": "Demetrios I",
+        "office": "Ecumenical Patriarch of Constantinople",
+        "body": "Ecumenical Patriarchate of Constantinople",
+        "wikidata": "Q342360"
+      }
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "Au Vatican",
+      "source": "acta-text"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1987-12-07",
     "title": "Ad Gabonis episcopos",
     "idStatus": "provisional",
@@ -58501,6 +58607,41 @@
       "volume": 82,
       "year": 1990,
       "page": 317
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/common-declaration-1989-10-02",
+    "title": "Declaratio a Summo Pontifice et ab Archiepiscopo Cantuariensi die II m. Octobris a. MCMLXXXIX in Vaticanis aedibus subsignata",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1989-10-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declaratio",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 323
+    },
+    "coSignatories": [
+      {
+        "name": "ROBERT CANTUAR.",
+        "label": "Robert Runcie",
+        "office": "Archbishop of Canterbury",
+        "body": "Anglican Communion",
+        "wikidata": "Q335465"
+      }
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "in Vaticanis aedibus",
+      "source": "acta-text"
     }
   },
   {
@@ -80795,6 +80936,41 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/common-declaration-1994-11-11",
+    "title": "Declaratio de mysterio Incarnationis Domini nostri Iesu Christi. Common Christological Declaration between the Catholic Church and the Assyrian Church of the East",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1994-11-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-87-1995-ocr.pdf",
+      "shelf": "aas/1995",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declaratio",
+    "acta": {
+      "series": "AAS",
+      "volume": 87,
+      "year": 1995,
+      "page": 685
+    },
+    "coSignatories": [
+      {
+        "name": "K. MARDINKHA",
+        "label": "Dinkha IV",
+        "office": "Catholicos-Patriarch of the Assyrian Church of the East",
+        "body": "Assyrian Church of the East",
+        "wikidata": "Q559914"
+      }
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "Saint Peter's",
+      "source": "acta-text"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1994-11-14",
     "title": "Ad Synodi Ecclesiae Chaldaeorum sodales coram admissos",
     "idStatus": "provisional",
@@ -83291,6 +83467,36 @@
       "year": 1995,
       "page": 1079
     }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/common-declaration-1995-06-29",
+    "title": "Declaratio communis inter Dominum Apostolicum et Dominum Patriarcham Constantinopolitanum",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1995-06-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-88-1996-ocr.pdf",
+      "shelf": "aas/1996",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 88,
+      "year": 1996,
+      "page": 240
+    },
+    "coSignatories": [
+      {
+        "name": "BARTHOLOMAIOS I",
+        "label": "Bartholomew I",
+        "office": "Ecumenical Patriarch of Constantinople",
+        "body": "Ecumenical Patriarchate of Constantinople",
+        "wikidata": "Q44501"
+      }
+    ]
   },
   {
     "id": "mag:ioannes-paulus-ii/homily-1995-07-02",
@@ -88298,6 +88504,41 @@
       "volume": 89,
       "year": 1997,
       "page": 191
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/common-declaration-1996-12-13",
+    "title": "Declaratio de modo unionis Verbi incarnati. Common Declaration by Pope John Paul II and Catholicos Karekin I",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1996-12-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-89-1997-ocr.pdf",
+      "shelf": "aas/1997",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 89,
+      "year": 1997,
+      "page": 90
+    },
+    "coSignatories": [
+      {
+        "name": "KAREKIN I",
+        "label": "Karekin I",
+        "office": "Supreme Patriarch and Catholicos of All Armenians",
+        "body": "Armenian Apostolic Church",
+        "wikidata": "Q573494"
+      }
+    ],
+    "place": {
+      "id": "rome",
+      "printed": "Rome",
+      "source": "acta-text"
     }
   },
   {
@@ -101214,6 +101455,36 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/common-declaration-2000-11-09",
+    "title": "Notificatio coniuncta Ioannis Pauli II et Karekin II",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "2000-11-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-93-2001-ocr.pdf",
+      "shelf": "aas/2001",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Notificatio coniuncta",
+    "acta": {
+      "series": "AAS",
+      "volume": 93,
+      "year": 2001,
+      "page": 85
+    },
+    "coSignatories": [
+      {
+        "name": "KAREKIN II",
+        "label": "Karekin II",
+        "office": "Supreme Patriarch and Catholicos of All Armenians",
+        "body": "Armenian Apostolic Church",
+        "wikidata": "Q270978"
+      }
+    ]
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-2000-11-09",
     "title": "Ad docentes et alumnos Catholicae Universitatis a Sacro Corde Iesu",
     "idStatus": "provisional",
@@ -103400,6 +103671,42 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/common-declaration-2001-05-04",
+    "title": "Declaratio coniuncta Ioannis Pauli II et Christódoulos",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "2001-05-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-93-2001-ocr.pdf",
+      "shelf": "aas/2001",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 93,
+      "year": 2001,
+      "page": 511
+    },
+    "coSignatories": [
+      {
+        "name": "CHRISTÓDOULOS",
+        "label": "Christodoulos",
+        "office": "Archbishop of Athens and All Greece",
+        "body": "Church of Greece",
+        "wikidata": "Q703525"
+      }
+    ],
+    "place": {
+      "id": "athens",
+      "printed": "Athens",
+      "source": "acta-text",
+      "venue": "at the Areopagus"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/homily-2001-05-09",
     "title": "Melitae in beatificatione trium servorum Dei",
     "idStatus": "provisional",
@@ -104420,6 +104727,41 @@
       "volume": 94,
       "year": 2002,
       "page": 46
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/common-declaration-2001-09-27",
+    "title": "Declaratio coniuncta Ioannis Pauli II et Karekin II",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "2001-09-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-93-2001-ocr.pdf",
+      "shelf": "aas/2001",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 93,
+      "year": 2001,
+      "page": 837
+    },
+    "coSignatories": [
+      {
+        "name": "KAREKIN II",
+        "label": "Karekin II",
+        "office": "Supreme Patriarch and Catholicos of All Armenians",
+        "body": "Armenian Apostolic Church",
+        "wikidata": "Q270978"
+      }
+    ],
+    "place": {
+      "id": "vagharshapat",
+      "printed": "Holy Etchmiadzin",
+      "source": "acta-text"
     }
   },
   {
@@ -106954,6 +107296,36 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/common-declaration-2002-06-10",
+    "title": "Declaratio coniuncta Ioannis Pauli II et Bartholomaiou I",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "2002-06-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-94-2002-ocr.pdf",
+      "shelf": "aas/2002",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 94,
+      "year": 2002,
+      "page": 656
+    },
+    "coSignatories": [
+      {
+        "name": "BARTHOLOMAIOS I",
+        "label": "Bartholomew I",
+        "office": "Ecumenical Patriarch of Constantinople",
+        "body": "Ecumenical Patriarchate of Constantinople",
+        "wikidata": "Q44501"
+      }
+    ]
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-2002-06-11",
     "title": "Ad episcopos Venetiolae",
     "idStatus": "provisional",
@@ -107589,6 +107961,41 @@
     ],
     "actKind": "governance",
     "sourceGenreLabel": "apost_constitutions"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/common-declaration-2002-10-12",
+    "title": "Declaratio coniuncta a Summo Pontifice et a Teoctisto Patriarcha Romenorum subsignata",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "2002-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-94-2002-ocr.pdf",
+      "shelf": "aas/2002",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 94,
+      "year": 2002,
+      "page": 716
+    },
+    "coSignatories": [
+      {
+        "name": "TEOCTIST",
+        "label": "Teoctist",
+        "office": "Patriarch of the Romanian Orthodox Church",
+        "body": "Romanian Orthodox Church",
+        "wikidata": "Q472516"
+      }
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "Au Vatican",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-2002-10-15",
@@ -113377,6 +113784,41 @@
       "volume": 96,
       "year": 2004,
       "page": 717
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/common-declaration-2004-06-29",
+    "title": "Declaratio communis Ioannis Pauli II et Bartholomaei I",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "2004-06-29",
+    "source": {
+      "url": null,
+      "shelf": "aas/2004",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 96,
+      "year": 2004,
+      "page": 737
+    },
+    "coSignatories": [
+      {
+        "name": "BARTHOLOMAIOS I",
+        "label": "Bartholomew I",
+        "office": "Ecumenical Patriarch of Constantinople",
+        "body": "Ecumenical Patriarchate of Constantinople",
+        "wikidata": "Q44501"
+      }
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "Dal Vaticano",
+      "source": "acta-text"
     }
   },
   {

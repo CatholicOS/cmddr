@@ -161,7 +161,13 @@ export function applyPlaces(docs: DocumentRecord[], entries: readonly ActaEntry[
 export function reapplyPlaces(
   docs: readonly DocumentRecord[], entries: readonly ActaEntry[], gazetteer: Map<string, GazetteerEntry>,
 ): { bare: DocumentRecord[]; applied: PlacesApplied; drift: string[] } {
-  const bare = docs.map((d) => { const { place: _p, ...rest } = structuredClone(d); return rest as DocumentRecord; });
+  // Only the index's places come off: a common declaration's, read from its text by its curated row, is no reader's.
+  const bare = docs.map((d) => {
+    const c = structuredClone(d);
+    if (c.place?.source !== 'aas-index') return c;
+    const { place: _p, ...rest } = c;
+    return rest as DocumentRecord;
+  });
   const applied = applyPlaces(bare, entries, gazetteer);
   const drift = docs.filter((d, i) => JSON.stringify(d.place) !== JSON.stringify(bare[i]!.place)).map((d) => d.id)
     .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));

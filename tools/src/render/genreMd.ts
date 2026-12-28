@@ -1,4 +1,4 @@
-import { cell, byDateThenId, idCell, actaCell, footnotes, hasPlaces, placeCell, placeHrefFromDocuments, type Places } from './table.js';
+import { cell, byDateThenId, idCell, actaCell, footnotes, hasPlaces, placeCell, placeHrefFromDocuments, type Places, titleCell } from './table.js';
 import type { DocumentRecord } from '../types.js';
 
 /** The genre rows the views read: an id and the broader genre it is a kind of (data/genres.json). */
@@ -66,7 +66,7 @@ ${genreId === null ? '' : taxonomyLines(genreId, genres, all, rows.length)}
 | --- | --- | --- | --- | --- | --- | --- |${places ? ' --- |' : ''}${genreId === null ? ' --- |' : ''}`;
 
   const body = rows.map((d) =>
-    `| ${idCell(d)} | ${cell(d.title)} | ${d.incipit ? cell(d.incipit) : ''} `
+    `| ${idCell(d)} | ${titleCell(d)} | ${d.incipit ? cell(d.incipit) : ''} `
     + `| \`${d.issuerId}\` | ${d.date} | ${d.promulgatedBy ? `\`${d.promulgatedBy}\`` : ''} | ${actaCell(d)} |`
     + (places ? ` ${placeCell(d, places, placeHrefFromDocuments)} |` : '')
     + (genreId === null ? ` ${cell(d.sourceGenreLabel ?? '')} |` : ''));

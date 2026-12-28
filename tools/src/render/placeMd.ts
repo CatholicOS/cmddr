@@ -9,7 +9,7 @@
  * null`, `countries`: Jerusalem, `IL` and `PS`, spec §7a) is listed on the page of each of its countries,
  * and each such page says so. A place's page lists the acts at the place and at every site within it.
  */
-import { cell, byDateThenId, idCell, genreCell, actaCell, footnotes, placeCell, type Places } from './table.js';
+import { cell, byDateThenId, idCell, genreCell, actaCell, footnotes, placeCell, type Places, titleCell } from './table.js';
 import { countryName } from './countries.js';
 import type { DocumentRecord } from '../types.js';
 
@@ -95,7 +95,8 @@ const sharedNote = (g: Places, ids: Iterable<string>, prefix: string): string =>
 const HOW = 'The place is the `place` the harvest reads from the act\'s line in the AAS index, mapped to '
   + '`data/gazetteer.json`; the Place column cites the act with the gazetteer label (*Homily at Puebla, '
   + '28 January 1979*), *near* where the line reads the place after *apud*, *in* for a country or a region (*Address in Malta*), and the venue, where the line prints '
-  + 'one, follows it as printed.';
+  + 'one, follows it as printed. A common declaration\'s place is read instead from the act\'s own dating line, as its text prints it '
+  + '(`place.source: "acta-text"`): its index line names the signatories, not the place.';
 
 /** A country's page: its places, then every homily and address given there, at a place or a site within one. */
 export function renderCountryMd(cc: string, docs: readonly DocumentRecord[], g: Places): string {
@@ -109,7 +110,7 @@ export function renderCountryMd(cc: string, docs: readonly DocumentRecord[], g: 
     return `| [${cell(label(g, id))}](../by-place/${id}.md) |${sited ? ` ${within ? `[${cell(label(g, within))}](../by-place/${within}.md)` : ''} |` : ''} ${n} |`;
   });
   const body = rows.map((d) =>
-    `| ${idCell(d)} | ${cell(d.title)} | ${genreCell(d)} | \`${d.issuerId}\` | ${d.date} `
+    `| ${idCell(d)} | ${titleCell(d)} | ${genreCell(d)} | \`${d.issuerId}\` | ${d.date} `
     + `| ${placeCell(d, g, (id) => `../by-place/${id}.md`)} | ${actaCell(d)} |`);
 
   return `# Homilies and addresses given in ${countryName(cc)} (\`${cc}\`)
@@ -145,7 +146,11 @@ export function renderPlaceMd(id: string, docs: readonly DocumentRecord[], g: Pl
   const countries = countriesOf(g, id);
   const sites = [...new Set(rows.map((d) => d.place!.id).filter((p) => p !== id))]
     .sort((a, b) => byName(label(g, a), label(g, b)) || cmp(a, b));
-  const printed = [...new Set(rows.filter((d) => d.place!.id === id).map((d) => d.place!.printed))].sort(byName);
+  // The printed forms by source (PR #90's review): the index line's, and the act's own text's for a common declaration.
+  const printedFrom = (source: 'aas-index' | 'acta-text') =>
+    [...new Set(rows.filter((d) => d.place!.id === id && d.place!.source === source).map((d) => d.place!.printed))].sort(byName);
+  const printed = printedFrom('aas-index');
+  const printedInText = printedFrom('acta-text');
 
   const facts = [
     `- Wikidata: ${e ? `[${e.wikidata}](https://www.wikidata.org/wiki/${e.wikidata})` : '—'}`,
@@ -154,9 +159,10 @@ export function renderPlaceMd(id: string, docs: readonly DocumentRecord[], g: Pl
     ...(e?.level ? [`- Level: ${e.level} (the line names only the ${e.level}; places and journeys spec §7a)`] : []),
     ...(sites.length > 0 ? [`- Sites within it: ${sites.map((p) => `[${cell(label(g, p))}](${p}.md)`).join(', ')}`] : []),
     ...(printed.length > 0 ? [`- Printed in the AAS index as: ${printed.map((f) => `*${cell(f)}*`).join(', ')}`] : []),
+    ...(printedInText.length > 0 ? [`- Printed in the act's text as: ${printedInText.map((f) => `*${cell(f)}*`).join(', ')}`] : []),
   ];
   const body = rows.map((d) =>
-    `| ${idCell(d)} | ${cell(d.title)} | ${genreCell(d)} | \`${d.issuerId}\` | ${d.date} `
+    `| ${idCell(d)} | ${titleCell(d)} | ${genreCell(d)} | \`${d.issuerId}\` | ${d.date} `
     + `| ${placeCell(d, g, (p) => `${p}.md`)} | *${cell(d.place!.printed)}* | ${actaCell(d)} |`);
 
   return `# Homilies and addresses given at ${label(g, id)}
@@ -164,7 +170,7 @@ export function renderPlaceMd(id: string, docs: readonly DocumentRecord[], g: Pl
 ${GENERATED}
 
 Every homily and address given at ${label(g, id)}${sites.length > 0 ? ' or at a site within it' : ''}. ${HOW}
-The Printed column gives the place as the line prints it (\`place.printed\`).
+The Printed column gives the place as its source prints it (\`place.printed\`): the index line, or a common declaration's own text.
 
 ${facts.join('\n')}
 

@@ -6,12 +6,12 @@
  * Príncipe*). The render test checks that every code the gazetteer names is here.
  */
 export const COUNTRY_NAMES: Readonly<Record<string, string>> = {
-  AL: 'Albania', AM: 'Armenia', AO: 'Angola', AR: 'Argentina', AT: 'Austria', AU: 'Australia', AZ: 'Azerbaijan',
+  AE: 'United Arab Emirates', AL: 'Albania', AM: 'Armenia', AO: 'Angola', AR: 'Argentina', AT: 'Austria', AU: 'Australia', AZ: 'Azerbaijan',
   BD: 'Bangladesh', BE: 'Belgium', BF: 'Burkina Faso', BG: 'Bulgaria', BI: 'Burundi', BJ: 'Benin', BO: 'Bolivia',
   BR: 'Brazil', BS: 'Bahamas', BZ: 'Belize', CA: 'Canada', CD: 'Democratic Republic of the Congo',
   CF: 'Central African Republic', CG: 'Republic of the Congo', CH: 'Switzerland', CI: 'Ivory Coast', CL: 'Chile', CM: 'Cameroon', CO: 'Colombia',
   CR: 'Costa Rica', CU: 'Cuba', CV: 'Cape Verde', CY: 'Cyprus', CZ: 'Czech Republic', DE: 'Germany', DK: 'Denmark',
-  DO: 'Dominican Republic', EC: 'Ecuador', ES: 'Spain', FI: 'Finland', FJ: 'Fiji', FR: 'France', GA: 'Gabon',
+  DO: 'Dominican Republic', EC: 'Ecuador', EG: 'Egypt', ES: 'Spain', FI: 'Finland', FJ: 'Fiji', FR: 'France', GA: 'Gabon',
   GB: 'United Kingdom', GH: 'Ghana', GM: 'Gambia', GN: 'Guinea', GQ: 'Equatorial Guinea', GR: 'Greece', GT: 'Guatemala',
   GU: 'Guam', HK: 'Hong Kong', HN: 'Honduras', HR: 'Croatia', HT: 'Haiti', HU: 'Hungary', ID: 'Indonesia',
   IE: 'Ireland', IL: 'Israel', IN: 'India', IR: 'Iran', IT: 'Italy', JO: 'Jordan', JP: 'Japan', KE: 'Kenya',

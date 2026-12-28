@@ -6647,6 +6647,41 @@
     }
   },
   {
+    "id": "mag:franciscus-i/common-declaration-2014-11-30",
+    "title": "Declaratio communis Francisci Papae et Bartholomaei I Patriarchae Oecumenici apud Sedem Patriarchatus in Constantinopolitana urbe",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2014-11-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 967
+    },
+    "coSignatories": [
+      {
+        "name": "BARTHOLOMAEUS",
+        "label": "Bartholomew I",
+        "office": "Ecumenical Patriarch of Constantinople",
+        "body": "Ecumenical Patriarchate of Constantinople",
+        "wikidata": "Q44501"
+      }
+    ],
+    "place": {
+      "id": "istanbul",
+      "printed": "Phanar",
+      "source": "acta-text"
+    }
+  },
+  {
     "id": "mag:franciscus-i/world-day-of-the-sick-2015",
     "title": "XXIII Giornata Mondiale del Malato, 2015",
     "idStatus": "minted",
@@ -11820,6 +11855,41 @@
     }
   },
   {
+    "id": "mag:franciscus-i/common-declaration-2016-02-12",
+    "title": "Declaratio communis Summo Pontifice Francisco cum Sua Beatitudine Cyrillo, Patriarcha Orthodoxo Moscuensi totiusque Russiae, apud internationalem aeroportum José Martí Habanae in Cuba conveniente",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-02-12",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 209
+    },
+    "coSignatories": [
+      {
+        "name": "KIRILL",
+        "label": "Kirill",
+        "office": "Patriarch of Moscow and All Russia",
+        "body": "Russian Orthodox Church",
+        "wikidata": "Q44187"
+      }
+    ],
+    "place": {
+      "id": "havana",
+      "printed": "L'Avana",
+      "source": "acta-text"
+    }
+  },
+  {
     "id": "mag:franciscus-i/discourse-address-2016-02-13-1",
     "title": "Iter Apostolicum in Mexicum. Ad Publicas Auctoritates, Repraesentantes Societatis Civilis et Legatos Nationum, Mexicopoli",
     "idStatus": "provisional",
@@ -12576,6 +12646,48 @@
       "volume": 108,
       "year": 2016,
       "page": 451
+    }
+  },
+  {
+    "id": "mag:franciscus-i/common-declaration-2016-04-16",
+    "title": "Declaratio communis Francisci Summi Pontificis, Bartholomaei Patriarchae Constantinopolitani et Hieronymi, Archiepiscopi Athenarum totiusque Graeciae de profugis in Europa accipiendis et curandis",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-04-16",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 531
+    },
+    "coSignatories": [
+      {
+        "name": "BARTHOLOMEW",
+        "label": "Bartholomew I",
+        "office": "Ecumenical Patriarch of Constantinople",
+        "body": "Ecumenical Patriarchate of Constantinople",
+        "wikidata": "Q44501"
+      },
+      {
+        "name": "IERONYMOS II",
+        "label": "Ieronymos II",
+        "office": "Archbishop of Athens and All Greece",
+        "body": "Church of Greece",
+        "wikidata": "Q442703"
+      }
+    ],
+    "place": {
+      "id": "lesbos",
+      "printed": "Lesvos",
+      "source": "acta-text"
     }
   },
   {
@@ -13781,6 +13893,41 @@
       "volume": 108,
       "year": 2016,
       "page": 779
+    }
+  },
+  {
+    "id": "mag:franciscus-i/common-declaration-2016-06-26",
+    "title": "Declaratio communis Karekin II, qui Catholicos appellatur, Summoque Pontifice Francisco communem Declarationem subscribentibus",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-06-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 789
+    },
+    "coSignatories": [
+      {
+        "name": "His Holiness Karekin II",
+        "label": "Karekin II",
+        "office": "Supreme Patriarch and Catholicos of All Armenians",
+        "body": "Armenian Apostolic Church",
+        "wikidata": "Q270978"
+      }
+    ],
+    "place": {
+      "id": "vagharshapat",
+      "printed": "Holy Etchmiadzin",
+      "source": "acta-text"
     }
   },
   {
@@ -15442,6 +15589,42 @@
       "volume": 111,
       "year": 2019,
       "page": 1273
+    }
+  },
+  {
+    "id": "mag:franciscus-i/common-declaration-2016-10-31",
+    "title": "Declaratio una simul acta Catholica-Lutherana occasione Commemorationis Reformationis",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2016-10-31",
+    "source": {
+      "url": null,
+      "shelf": "aas/2016",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 108,
+      "year": 2016,
+      "page": 1260
+    },
+    "coSignatories": [
+      {
+        "name": "MUNIB A. YOUNAN",
+        "label": "Munib Younan",
+        "office": "President of the Lutheran World Federation",
+        "body": "Lutheran World Federation",
+        "wikidata": "Q968737"
+      }
+    ],
+    "place": {
+      "id": "lund",
+      "printed": "Lund",
+      "source": "acta-text",
+      "venue": "in the Cathedral"
     }
   },
   {
@@ -17582,6 +17765,41 @@
       "volume": 109,
       "year": 2017,
       "page": 467
+    }
+  },
+  {
+    "id": "mag:franciscus-i/common-declaration-2017-04-28",
+    "title": "Declaratio communis. Common Declaration of His Holiness Francis and His Holiness Tawadros II",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2017-04-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2017",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 109,
+      "year": 2017,
+      "page": 508
+    },
+    "coSignatories": [
+      {
+        "name": "HIS HOLINESS TAWADROS II",
+        "label": "Tawadros II",
+        "office": "Pope of Alexandria and Patriarch of the See of Saint Mark",
+        "body": "Coptic Orthodox Church",
+        "wikidata": "Q11823"
+      }
+    ],
+    "place": {
+      "id": "cairo",
+      "printed": "Cairo",
+      "source": "acta-text"
     }
   },
   {
@@ -25808,6 +26026,41 @@
     }
   },
   {
+    "id": "mag:franciscus-i/common-declaration-2019-02-04",
+    "title": "Documentum « De Humana Fraternitate pro Pace Mundiali et communi convictu » subsignatum a Summo Pontifice Francisco et Magno Imam al-Azhar Ahamad al-Tayyib (Abu Dabi)",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-02-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Documentum",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 349
+    },
+    "coSignatories": [
+      {
+        "name": "AHMAD AL-TAYYIB",
+        "label": "Ahmad al-Tayyeb",
+        "office": "Grand Imam of Al-Azhar",
+        "body": "Al-Azhar",
+        "wikidata": "Q338708"
+      }
+    ],
+    "place": {
+      "id": "abu-dhabi",
+      "printed": "Abu Dhabi",
+      "source": "acta-text"
+    }
+  },
+  {
     "id": "mag:franciscus-i/homily-2019-02-05",
     "title": "In Missa apud « Zayed Sports City » Abu Dabi",
     "idStatus": "provisional",
@@ -26479,6 +26732,41 @@
       "volume": 111,
       "year": 2019,
       "page": 539
+    }
+  },
+  {
+    "id": "mag:franciscus-i/common-declaration-2019-03-30",
+    "title": "Adhortatio Regiae Maiestatis Mahometi VI et Summi Pontificis Francisci de Ierusalem / Al Quods Urbe Sancta et loco occursus",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-03-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Adhortatio",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 587
+    },
+    "coSignatories": [
+      {
+        "name": "S.M. il Re Mohammed VI",
+        "label": "Mohammed VI",
+        "office": "King of Morocco",
+        "body": "Kingdom of Morocco",
+        "wikidata": "Q57553"
+      }
+    ],
+    "place": {
+      "id": "rabat-morocco",
+      "printed": "Rabat",
+      "source": "acta-text"
     }
   },
   {
@@ -49173,6 +49461,41 @@
       "volume": 116,
       "year": 2024,
       "page": 1130
+    }
+  },
+  {
+    "id": "mag:franciscus-i/common-declaration-2024-09-05",
+    "title": "Declaratio communis « Concordiam religiosam pro bono humani generis promovere » a Papa Francisco et Magno Imano Nasaruddin Umar subsignata (in meschita Istiqlal, Iacartae)",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-09-05",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1139
+    },
+    "coSignatories": [
+      {
+        "name": "KH. Nasaruddin Umar",
+        "label": "Nasaruddin Umar",
+        "office": "Grand Imam of the Istiqlal Mosque",
+        "body": "Istiqlal Mosque, Jakarta",
+        "wikidata": "Q6966619"
+      }
+    ],
+    "place": {
+      "id": "jakarta",
+      "printed": "Jakarta",
+      "source": "acta-text"
     }
   },
   {

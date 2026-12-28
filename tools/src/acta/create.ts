@@ -34,7 +34,7 @@ import { categoryForHeading, type ActaCategory, type GenreClass } from './catego
 import {
   ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
   curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow, type SynodActRow,
-  ACTA_DOSSIER_ACTS, type DossierRow,
+  ACTA_DOSSIER_ACTS, ACTA_COMMON_DECLARATIONS, type DossierRow, commonDeclarationRow, type CommonDeclarationRow,
 } from './curation.js';
 import { assIncipit, openingLanguage } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
@@ -125,6 +125,9 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
   },
   // The owner's ruling of 2026-12-28 (a genre `note`): the one NOTA heading, AAS 116 (2024) 1683.
   'Nota': { shelves: [], note: "the Pope's note on another document, one entry (AAS 116 (2024) 1683, XVII – NOTA); the owner's ruling of 2026-12-28 creating the genre `note`" },
+  // The owner's ruling of 2026-12-28 (a genre `common-declaration`): the joint declarations' headings, created by their
+  // ACTA_COMMON_DECLARATIONS rows only, since a row names the co-signatories (invariant 28); a line with none is held.
+  'Declarationes communes': { shelves: [], note: "the joint declarations the Pope signs with the head of another Church or another body (DECLARATIO COMMUNIS, DECLARATIONES COMMUNES, DECLARATIONES CONIUNCTAE), created by their ACTA_COMMON_DECLARATIONS rows; vatican.va files them among the speeches; the owner's ruling of 2026-12-28 creating the genre `common-declaration`" },
   'Nuntii televisifici': {
     shelves: ['pont-messages'],
     note: `created without a shelf gate (#72, owner 2026-12-26): the video messages stand on the year-partitioned pont-messages shelf, not harvested (#4); measured in ${UNGATED_REPORT}`,
@@ -344,6 +347,8 @@ export interface ActaCreateOptions {
   addressIncipits?: Readonly<Record<string, AddressIncipitRow>>;
   /** Read the possible-identity rules as before the owner's rule A (spec §5.7), for tools/acta-addresses-report.ts's measure of what the rule releases. */
   withoutRuleA?: boolean;
+  /** Read the joint declarations as before the common declarations spec (no ACTA_COMMON_DECLARATIONS route), for the reports that measure an earlier change alone (PR #90's review). */
+  withoutDeclarations?: boolean;
 }
 
 /** The Acta reference of an Acta-born record (`AAS:56:903`), carried by its candidates; none for a shelf record. */
@@ -747,6 +752,26 @@ export function toSynodDocument(entry: ActaEntry, row: SynodActRow, category: Ac
   return record;
 }
 
+/** The genre of the joint declarations (data/genres.json; invariant 28 couples it to `coSignatories`). */
+const COMMON_DECLARATION = 'common-declaration';
+
+/**
+ * The record for a joint declaration (ACTA_COMMON_DECLARATIONS; the owner's ruling of 2026-12-28): toActaDocument's,
+ * under the Pope who signed it, at the row's page where it gives one, titled by the heading the volume prints, the
+ * other parties in `coSignatories`, and provisional, since the index cites none by an incipit.
+ */
+export function toCommonDeclarationDocument(entry: ActaEntry, issuerId: string, row: CommonDeclarationRow, category: ActaCategory, retrieved?: string): DocumentRecord {
+  const at: ActaEntry = { ...entry, incipit: null, ...(row.page !== undefined ? { page: row.page } : {}) };
+  const record = toActaDocument(at, issuerId, { genre: COMMON_DECLARATION }, category, retrieved, {});
+  record.id = mintProvisionalId(issuerId, COMMON_DECLARATION, entry.date);
+  record.idStatus = 'provisional';
+  delete record.incipit;
+  record.title = row.title;
+  record.coSignatories = row.coSignatories.map((c) => ({ ...c }));
+  if (row.place !== undefined) record.place = { id: row.place.id, printed: row.place.printed, source: 'acta-text', ...(row.place.venue !== undefined ? { venue: row.place.venue } : {}) };
+  return record;
+}
+
 /** The dossier row an index line enters (ACTA_DOSSIER_ACTS), its quoted line standing in the entry's raw text. */
 export function dossierRow(entry: ActaEntry): DossierRow | undefined {
   const row = ACTA_DOSSIER_ACTS[curationKey(entry)];
@@ -966,6 +991,35 @@ export function createFromActa(
       for (const act of dossier.acts) {
         created.push({ entry: { ...entry, page: act.page, date: act.date }, record: toDossierDocument(entry, dossier, act, category, retrieved), notes: [] });
       }
+      continue;
+    }
+    // A joint declaration (ACTA_COMMON_DECLARATIONS, the owner's ruling of 2026-12-28): created by its row, under
+    // whichever heading the index enters it, the row naming the co-signatories; the same act's other line at the
+    // row's page (the journeys' twin of AAS 109 (2017) 508) is held, and a declarations' line with no row is held.
+    const declared = options.withoutDeclarations ? undefined : commonDeclarationRow(entry);
+    if (declared !== undefined) {
+      if (!isCalendarDate(entry.date) || (entry.dateNote !== undefined && ACTA_INDEX_CORRECTIONS[key]?.date !== entry.date)) {
+        hold(entry, 'unresolvable-date', `${entry.date}: a common declaration needs the day (${entry.dateNote ?? 'not a calendar date'})`, u.sameDate);
+        continue;
+      }
+      if (!reprintSettled(entry)) {
+        hold(entry, 'reprint', reprintNote(entry));
+        continue;
+      }
+      const issuerId = POPE_ISSUERS[entry.pope];
+      if (issuerId === undefined) {
+        hold(entry, 'pope-not-harvested', `${entry.pope} is not a pope the registry harvests`, u.sameDate);
+        continue;
+      }
+      created.push({ entry: declared.page !== undefined ? { ...entry, page: declared.page } : entry, record: toCommonDeclarationDocument(entry, issuerId, declared, category, retrieved), notes: [] });
+      continue;
+    }
+    if (!options.withoutDeclarations && ACTA_COMMON_DECLARATIONS[key] !== undefined && /declarati/i.test(entry.raw)) {
+      hold(entry, 'listed-twice', `the index lists the joint declaration at ${citeRef(entry)} under another heading too; its ACTA_COMMON_DECLARATIONS row's line is the act's`, u.sameDate);
+      continue;
+    }
+    if (category.id === 'Declarationes communes') {
+      hold(entry, 'not-created-category', 'a joint declaration with no ACTA_COMMON_DECLARATIONS row naming its co-signatories (invariant 28)', u.sameDate);
       continue;
     }
     if (synod !== undefined && 'synodIssued' in synod && createAs === undefined) {

@@ -8,6 +8,15 @@
     ],
     "status": "reviewed"
   },
+  "abu-dhabi": {
+    "wikidata": "Q1519",
+    "label": "Abu Dhabi",
+    "country": "AE",
+    "forms": [
+      "Abu Dhabi"
+    ],
+    "status": "reviewed"
+  },
   "accra": {
     "wikidata": "Q3761",
     "label": "Accra",
@@ -180,6 +189,15 @@
     "country": "PY",
     "forms": [
       "Assumptionopoli"
+    ],
+    "status": "reviewed"
+  },
+  "athens": {
+    "wikidata": "Q1524",
+    "label": "Athens",
+    "country": "GR",
+    "forms": [
+      "Athens"
     ],
     "status": "reviewed"
   },
@@ -505,6 +523,15 @@
     "country": "IT",
     "forms": [
       "Calari"
+    ],
+    "status": "reviewed"
+  },
+  "cairo": {
+    "wikidata": "Q85",
+    "label": "Cairo",
+    "country": "EG",
+    "forms": [
+      "Cairo"
     ],
     "status": "reviewed"
   },
@@ -1801,6 +1828,15 @@
     ],
     "status": "reviewed",
     "note": "*Lucani* (AAS 77 (1985) 16) opens the Swiss journey of June 1984: Lugano, not the Serbian town the evidence bar gave."
+  },
+  "lund": {
+    "wikidata": "Q2167",
+    "label": "Lund",
+    "country": "SE",
+    "forms": [
+      "Lund"
+    ],
+    "status": "reviewed"
   },
   "lusaka": {
     "wikidata": "Q3881",

@@ -5,6 +5,7 @@ import { PLACE_OVERRIDES, PLACE_QUALIFIERS, PLACE_ROWS, overrideKeyOf } from '..
 import { decide, nominatives, type Candidate } from '../src/places/wikidata.js';
 import { entryText, placeKey, placesForEntries, placeText, readPlaceForms, type PlaceReading } from '../src/places/read.js';
 import { citeRef, loadActaIndexes } from '../src/acta/join.js';
+import { ACTA_COMMON_DECLARATIONS } from '../src/acta/curation.js';
 import type { ActaEntry } from '../src/acta/index.js';
 
 const g = loadGazetteer();
@@ -178,8 +179,15 @@ describe('the review queue', () => {
 });
 
 describe('the curated rows (liveness)', () => {
-  it('quote, for every form, a line the reader reads that form from', () => {
+  it('quote, for every form, a line the reader reads that form from, or the dating line of a common declaration that prints it', () => {
+    // A common declaration's place is read from its own text (TEXT_PLACE_GENRES): its row names the place and quotes the form.
+    const declared = Object.values(ACTA_COMMON_DECLARATIONS).filter((r) => r.place !== undefined);
     for (const row of PLACE_ROWS) for (const [form, quote] of Object.entries(row.forms)) {
+      const fromText = declared.filter((r) => r.place!.id === row.id && r.place!.printed === form);
+      if (fromText.length > 0 && !readForms.has(form)) {
+        for (const r of fromText) expect(r.evidence, `${row.id}: ${form}`).toContain(form);
+        continue;
+      }
       expect(readForms.has(form), `${row.id}: ${form} is read nowhere`).toBe(true);
       const ref = /^(\S+ [\dI-]+ \(\d{4}\) \d+):/u.exec(quote)?.[1];
       expect(ref, `${row.id}: ${form}: ${quote}`).toBeDefined();
