@@ -241,9 +241,12 @@ export function joinHomilies(
     else { firstOf.set(k, item); reps.push(item); }
   }
 
-  // Steps 1-2: the curated rows and the URL, decisive.
+  // Steps 1-2: the curated rows, then the URL, decisive. A record joins once: two curated rows on
+  // one record, or a curated row on a record that is not a homily, is a curation error; an item whose
+  // URL record is already taken (by a curated row, or another item's URL) is ambiguous.
   const claimed = new Set<string>();
   const rest: { item: ShelfHomily; date: string; forbidden: ReadonlySet<string> }[] = [];
+  const afterRows: ShelfHomily[] = [];
   for (const item of reps) {
     const key = shelfKey(item.url);
     const row = rows[key];
@@ -251,14 +254,21 @@ export function joinHomilies(
     if (row?.action === 'join') {
       const record = byId.get(row.recordId);
       if (!record) throw new Error(`HOMILY_SHELF_JOINS '${key}' names no record: ${row.recordId}`);
+      if (record.genre !== 'homily') throw new Error(`HOMILY_SHELF_JOINS '${key}' joins ${row.recordId}, a ${record.genre ?? 'genre-less'} record: joins are to homily records only`);
+      if (claimed.has(record.id)) throw new Error(`HOMILY_SHELF_JOINS '${key}' joins ${row.recordId}, which another row already joins`);
       join(item, record, 'curated');
       claimed.add(record.id);
       continue;
     }
+    afterRows.push(item);
+  }
+  for (const item of afterRows) {
+    const key = shelfKey(item.url);
+    const row = rows[key];
     const forbidden = new Set(row?.action === 'forbid' ? [row.recordId] : []);
     const byUrl = (byKey.get(key) ?? []).filter((d) => !forbidden.has(d.id));
-    if (byUrl.length === 1) { join(item, byUrl[0]!, 'url'); claimed.add(byUrl[0]!.id); continue; }
-    if (byUrl.length > 1) { r.ambiguous.push({ item, candidates: byUrl }); continue; }
+    if (byUrl.length === 1 && !claimed.has(byUrl[0]!.id)) { join(item, byUrl[0]!, 'url'); claimed.add(byUrl[0]!.id); continue; }
+    if (byUrl.length > 0) { r.ambiguous.push({ item, candidates: byUrl }); continue; }
     const date = joinDate(item);
     if (date === null) { r.undated.push(item); continue; }
     rest.push({ item, date, forbidden });
@@ -345,7 +355,12 @@ export function joinHomilies(
       }
     }
     const left = holds.filter((h) => !paired.has(h));
-    for (const { item } of pending) if (!released.has(item)) r.ambiguous.push({ item, candidates: [], holds: left });
+    // An item left over once every line is paired has no line to be ambiguous between: it falls through.
+    for (const p of pending) {
+      if (released.has(p.item)) continue;
+      if (left.length > 0) r.ambiguous.push({ item: p.item, candidates: [], holds: left });
+      else fallThrough(p);
+    }
   }
 
   // Every list in the shelves' own order.

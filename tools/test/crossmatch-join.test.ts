@@ -230,10 +230,46 @@ describe('joinHomilies', () => {
     const pair = joinHomilies([k, w], [], [hw, hk], g, {});
     expect(pair.releasable).toEqual([{ item: k, hold: hk }, { item: w, hold: hw }]);
 
+    // An item left over once every line is paired falls through, never ambiguous with nothing to choose.
+    const extra = item({ date: '1981-02-17', title: 'Santa Messa' });
+    const left = joinHomilies([k, w, extra], [rec({ id: 'addr', date: '1981-02-17', genre: 'discourse-address' })], [hw, hk], g, {});
+    expect(left.releasable).toHaveLength(2);
+    expect(left.ambiguous).toEqual([]);
+    expect(left.filedOtherwise.map((f) => f.item)).toEqual([extra]);
+    const leftU = joinHomilies([k, w, extra], [], [hw, hk], g, {});
+    expect(leftU.unmatched).toEqual([extra]);
+
     // A held line of another reason, or a line naming an address, is not homily-shaped.
     const addr = joinHomilies([i1], [], [hold({ description: 'Allocutio ad episcopos' })], g, {});
     expect(addr.releasable).toEqual([]);
     expect(addr.unmatched).toEqual([i1]);
+  });
+
+  it('joins a record once through the curated rows and the URL', () => {
+    const a = item({ date: '1981-02-17' });
+    const b = item({ date: '1981-02-17' });
+    const docs = [rec({ id: 'r', date: '1981-02-17' })];
+    const row = (recordId: string): ShelfJoinRow => ({ action: 'join', recordId, evidence: 'x' });
+    // Two curated rows on one record: a curation error.
+    expect(() => joinHomilies([a, b], docs, [], g, { [shelfKey(a.url)]: row('r'), [shelfKey(b.url)]: row('r') })).toThrow(/already joins/);
+    // A curated row on a record whose shelfUrl is another item's page: that item is ambiguous, whatever the order.
+    const withShelfUrl = [rec({ id: 'r', date: '1981-02-17', source: { url: null, shelf: 'aas/1981', retrieved: '2026-12-20', shelfUrl: a.url } as DocumentRecord['source'] })];
+    for (const order of [[a, b], [b, a]]) {
+      const res = joinHomilies(order, withShelfUrl, [], g, { [shelfKey(b.url)]: row('r') });
+      expect(res.joins.map((j) => [j.item.url, j.by])).toEqual([[b.url, 'curated']]);
+      expect(res.ambiguous.map((x) => [x.item.url, x.candidates.map((d) => d.id)])).toEqual([[a.url, ['r']]]);
+    }
+    // Two items whose pages one record carries (url and shelfUrl): the first joins, the second is ambiguous.
+    const both = [rec({ id: 'r', date: '1981-02-17', source: { url: a.url, shelf: 'homilies', retrieved: '2026-12-20', shelfUrl: b.url } as DocumentRecord['source'] })];
+    const two = joinHomilies([a, b], both, [], g, {});
+    expect(two.joins.map((j) => [j.item.url, j.by])).toEqual([[a.url, 'url']]);
+    expect(two.ambiguous.map((x) => x.item.url)).toEqual([b.url]);
+  });
+
+  it('joins a curated row to a homily record only', () => {
+    const a = item({ date: '1981-02-17' });
+    expect(() => joinHomilies([a], [rec({ id: 'addr', date: '1981-02-17', genre: 'discourse-address' })], [], g,
+      { [shelfKey(a.url)]: { action: 'join', recordId: 'addr', evidence: 'x' } })).toThrow(/homily records only/);
   });
 
   it('chooses the homily among a homily and its greeting', () => {
@@ -271,12 +307,15 @@ describe('HOMILY_SHELF_JOINS', () => {
     const rows = Object.entries(HOMILY_SHELF_JOINS);
     if (rows.length === 0) return;
     const keys = new Set(loadHomilyShelves().map((i) => shelfKey(i.url)));
-    const ids = new Set(readdirSync('data/documents').filter((f) => f.endsWith('.json'))
-      .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]).map((d) => d.id));
+    const genreOf = new Map(readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+      .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]).map((d) => [d.id, d.genre]));
     for (const [key, row] of rows) {
       expect(keys.has(key), key).toBe(true);
       expect(row.evidence.length, key).toBeGreaterThan(0);
-      if (row.action !== 'not-homily') expect(ids.has(row.recordId), `${key} -> ${row.recordId}`).toBe(true);
+      if (row.action !== 'not-homily') expect(genreOf.has(row.recordId), `${key} -> ${row.recordId}`).toBe(true);
+      if (row.action === 'join') expect(genreOf.get(row.recordId), `${key} -> ${row.recordId} must be a homily`).toBe('homily');
     }
+    const joined = rows.flatMap(([, row]) => (row.action === 'join' ? [row.recordId] : []));
+    expect(joined.filter((id, i) => joined.indexOf(id) !== i), 'join rows naming one record twice').toEqual([]);
   });
 });
