@@ -9,12 +9,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Germany](../by-country/DE.md) (`DE`)
 - Printed in the AAS index as: *Coloniae Agrippinae*, *Coloniensi*
 
-3 documents.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1980-11-15-1` † | Ad professores et alumnos publicarum Universitatum in Coloniensi metropolitano templo habita: Ecclesia rectum rationis humanae exercitium, scientificas investigationes, libertatem progressionemque fovet | discourse-address | `rp:ioannes-paulus-ii` | 1980-11-15 | *Address at [Cologne](cologne.md), 15 November 1980*, in metropolitano templo | *Coloniensi* | AAS 73 (1981) 49 |
-| `mag:ioannes-paulus-ii/discourse-address-1987-04-30` † | Coloniae Agrippinae, episcopis | discourse-address | `rp:ioannes-paulus-ii` | 1987-04-30 | *Address at [Cologne](cologne.md), 30 April 1987* | *Coloniae Agrippinae* | AAS 80 (1988) 289 |
-| `mag:ioannes-paulus-ii/homily-1987-05-01` † | Coloniae Agrippinae, ob decretos Editae Stein Beatorum honores | homily | `rp:ioannes-paulus-ii` | 1987-05-01 | *Homily at [Cologne](cologne.md), 1 May 1987* | *Coloniae Agrippinae* | AAS 80 (1988) 297 |
+| `mag:ioannes-paulus-ii/homily-1980-11-15` † | Coloniae Agrippinae, in aëronavium portu «Butzweiler Hof», ad Christianos sponsos habita: matrimonii indissolubilitas collaudatur | homily | `rp:ioannes-paulus-ii` | 1980-11-15 | *Homily at [Cologne](cologne.md), 15 November 1980*, in aëronavium portu « Butzweiler Hof » | *Coloniae Agrippinae* | AAS 73 (1981) 42 |
+| `mag:ioannes-paulus-ii/discourse-address-1987-04-30-2` † | Coloniae Agrippinae, episcopis | discourse-address | `rp:ioannes-paulus-ii` | 1987-04-30 | *Address at [Cologne](cologne.md), 30 April 1987* | *Coloniae Agrippinae* | AAS 80 (1988) 289 |
+| `mag:ioannes-paulus-ii/homily-1987-05-01-1` † | Coloniae Agrippinae, ob decretos Editae Stein Beatorum honores | homily | `rp:ioannes-paulus-ii` | 1987-05-01 | *Homily at [Cologne](cologne.md), 1 May 1987* | *Coloniae Agrippinae* | AAS 80 (1988) 297 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

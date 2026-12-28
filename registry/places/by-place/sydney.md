@@ -9,15 +9,16 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Australia](../by-country/AU.md) (`AU`)
 - Printed in the AAS index as: *Sydneii*, *Sydneyensi*
 
-7 documents.
+8 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:paulus-vi/discourse-address-1970-11-30-1` † | In aëroportu Sydneyensi ad Exc.mos Viros Paulum Hasluck, Reipublicae Moderatorem, Ioannem Gorton, Primum Administrum, ceterasque civiles et ecclesiasticas Auctoritates | discourse-address | `rp:paulus-vi` | 1970-11-30 | *Address at [Sydney](sydney.md), 30 November 1970*, in aëroportu | *Sydneyensi* | AAS 63 (1971) 50 |
 | `mag:paulus-vi/discourse-address-1970-11-30-2` † | Sydneyensis urbis Magistro | discourse-address | `rp:paulus-vi` | 1970-11-30 | *Address at [Sydney](sydney.md), 30 November 1970* ‡ | *Sydneyensi* | AAS 63 (1971) 51 |
 | `mag:paulus-vi/homily-1970-11-30` † | Clero et Christifidelibus habita in ecclesia cathedrali, B. Mariae Virgini dicata, Beatissimo Patre Sacrum ibidem peragente | homily | `rp:paulus-vi` | 1970-11-30 | *Homily at [Sydney](sydney.md), 30 November 1970*, in ecclesia cathedrali ‡ | *Sydneyensi* | AAS 63 (1971) 52 |
-| `mag:ioannes-paulus-ii/discourse-address-1986-11-26-1` † | Sydneii, ad Australiae episcopos | discourse-address | `rp:ioannes-paulus-ii` | 1986-11-26 | *Address at [Sydney](sydney.md), 26 November 1986* | *Sydneii* | AAS 79 (1987) 954 |
-| `mag:ioannes-paulus-ii/discourse-address-1986-11-26-2` † | Sydneii, academicis auctoritatibus et alumnis Universitatis necnon quibusdam professoribus lyceorum maiorum | discourse-address | `rp:ioannes-paulus-ii` | 1986-11-26 | *Address at [Sydney](sydney.md), 26 November 1986* | *Sydneii* | AAS 79 (1987) 962 |
+| `mag:ioannes-paulus-ii/discourse-address-1986-11-26-1` † | Sydneii, ad opifices | discourse-address | `rp:ioannes-paulus-ii` | 1986-11-26 | *Address at [Sydney](sydney.md), 26 November 1986* | *Sydneii* | AAS 79 (1987) 949 |
+| `mag:ioannes-paulus-ii/discourse-address-1986-11-26-2` † | Sydneii, ad Australiae episcopos | discourse-address | `rp:ioannes-paulus-ii` | 1986-11-26 | *Address at [Sydney](sydney.md), 26 November 1986* | *Sydneii* | AAS 79 (1987) 954 |
+| `mag:ioannes-paulus-ii/discourse-address-1986-11-26-3` † | Sydneii, academicis auctoritatibus et alumnis Universitatis necnon quibusdam professoribus lyceorum maiorum | discourse-address | `rp:ioannes-paulus-ii` | 1986-11-26 | *Address at [Sydney](sydney.md), 26 November 1986* | *Sydneii* | AAS 79 (1987) 962 |
 | `mag:benedictus-xvi/discourse-address-2008-07-17` † | Sydneii ad iuvenes in Internationali eorum Die | discourse-address | `rp:benedictus-xvi` | 2008-07-17 | *Address at [Sydney](sydney.md), 17 July 2008* | *Sydneii* | AAS 100 (2008) 551 |
 | `mag:benedictus-xvi/homily-2008-07-19` † | Sydneii habita ad episcopos, presbyteros, diaconos, sacrorum alumnos, novitios et novitias in Cathedrali templo Sanctae Mariae dicato | homily | `rp:benedictus-xvi` | 2008-07-19 | *Homily at [Sydney](sydney.md), 19 July 2008* | *Sydneii* | AAS 100 (2008) 539 |
 

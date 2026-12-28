@@ -9,10 +9,11 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Guinea](../by-country/GN.md) (`GN`)
 - Printed in the AAS index as: *Konakriae*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/discourse-address-1992-02-25` † | Konakriae, ad Christianae doctrinae institutores habita | discourse-address | `rp:ioannes-paulus-ii` | 1992-02-25 | *Address at [Conakry](conakry.md), 25 February 1992* | *Konakriae* | AAS 85 (1993) 175 |
 | `mag:ioannes-paulus-ii/homily-1992-02-25` † | Konakriae, occasione oblata sacrorum Ordinum collationis habita | homily | `rp:ioannes-paulus-ii` | 1992-02-25 | *Homily at [Conakry](conakry.md), 25 February 1992* | *Konakriae* | AAS 85 (1993) 171 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

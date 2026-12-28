@@ -7,12 +7,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q3929](https://www.wikidata.org/wiki/Q3929)
 - Country: [Mauritius](../by-country/MU.md) (`MU`)
-- Printed in the AAS index as: *Portus Aloisii*
+- Printed in the AAS index as: *Ludoviciano Portu*, *Portus Aloisii*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/homily-1989-10-14` † | In Ludoviciano Portu, Christifidelibus | homily | `rp:ioannes-paulus-ii` | 1989-10-14 | *Homily at [Port Louis](port-louis.md), 14 October 1989* | *Ludoviciano Portu* | AAS 82 (1990) 181 |
 | `mag:franciscus-i/discourse-address-2019-09-09` † | Occursus cum Auctoritatibus, Societate Civili et Corpore Legatorum in Palatio Praesidiali (Portus Aloisii) | discourse-address | `rp:franciscus-i` | 2019-09-09 | *Address at [Port Louis](port-louis.md), 9 September 2019* | *Portus Aloisii* | AAS 111 (2019) 1620 |
 | `mag:franciscus-i/homily-2019-09-09` † | Missa apud Monumentum Mariae Reginae Pacis (Portus Aloisii) | homily | `rp:franciscus-i` | 2019-09-09 | *Homily at [Port Louis](port-louis.md), 9 September 2019* | *Portus Aloisii* | AAS 111 (2019) 1616 |
 

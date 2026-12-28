@@ -7,12 +7,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q207429](https://www.wikidata.org/wiki/Q207429)
 - Country: [Mexico](../by-country/MX.md) (`MX`)
-- Printed in the AAS index as: *Tuxtla Gutiérrez*
+- Printed in the AAS index as: *Tuxtla Gutiérrez*, *Tuxtlae*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/homily-1990-05-11` † | Tuxtlae, ad autochthones vulgo Trotzil et Zoque cognominatos | homily | `rp:ioannes-paulus-ii` | 1990-05-11 | *Homily at [Tuxtla Gutiérrez](tuxtla-gutierrez.md), 11 May 1990* | *Tuxtlae* | AAS 82 (1990) 1434 |
 | `mag:franciscus-i/discourse-address-2016-02-15` † | Iter Apostolicum in Mexicum. Ad familias in urbe Tuxtla Gutiérrez | discourse-address | `rp:franciscus-i` | 2016-02-15 | *Address at [Tuxtla Gutiérrez](tuxtla-gutierrez.md), 15 February 2016* | *Tuxtla Gutiérrez* | AAS 108 (2016) 269 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

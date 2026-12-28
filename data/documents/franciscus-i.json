@@ -50704,6 +50704,27 @@
     }
   },
   {
+    "id": "mag:franciscus-i/note-2024-11-24",
+    "title": "Nota comitatus Documenti finalis XVI Coetus Generalis Ordinarii Synodi Episcoporum",
+    "idStatus": "provisional",
+    "genre": "note",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2024-11-24",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Nota",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1683
+    }
+  },
+  {
     "id": "mag:franciscus-i/discourse-address-2024-11-25-1",
     "title": "Occasione XL anniversariae memoriae Pactionis pro Pace et Amicitia inter Argentinam et Chiliam",
     "idStatus": "provisional",

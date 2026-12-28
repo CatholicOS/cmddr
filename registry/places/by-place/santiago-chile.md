@@ -7,13 +7,16 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q2887](https://www.wikidata.org/wiki/Q2887)
 - Country: [Chile](../by-country/CL.md) (`CL`)
-- Printed in the AAS index as: *Iacobopoli*
+- Printed in the AAS index as: *Iacabapoli*, *Iacobopoli*, *Iacobopoli Chiliae*
 
-2 documents.
+5 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1987-04-02` † | Iacobopoli, episcopis | discourse-address | `rp:ioannes-paulus-ii` | 1987-04-02 | *Address at [Santiago](santiago-chile.md), 2 April 1987* | *Iacobopoli* | AAS 80 (1988) 147 |
+| `mag:ioannes-paulus-ii/homily-1987-04-02` † | Iacobopoli Chiliae, suburbanis | homily | `rp:ioannes-paulus-ii` | 1987-04-02 | *Homily at [Santiago](santiago-chile.md), 2 April 1987* | *Iacobopoli Chiliae* | AAS 80 (1988) 140 |
+| `mag:ioannes-paulus-ii/discourse-address-1987-04-03-1` † | Iacobopoli, ad homines cultura excultos | discourse-address | `rp:ioannes-paulus-ii` | 1987-04-03 | *Address at [Santiago](santiago-chile.md), 3 April 1987* | *Iacobopoli* | AAS 80 (1988) 157 |
+| `mag:ioannes-paulus-ii/discourse-address-1987-04-03-2` † | Iacabapoli, ad sodales oeconomici coetus pro America Latina et Insulis Caraibicis | discourse-address | `rp:ioannes-paulus-ii` | 1987-04-03 | *Address at [Santiago](santiago-chile.md), 3 April 1987* | *Iacabapoli* | AAS 80 (1988) 172 |
 | `mag:ioannes-paulus-ii/homily-1987-04-03` † | Iacobopoli, ob decretos Teresiae de los Andes Beatorum honores | homily | `rp:ioannes-paulus-ii` | 1987-04-03 | *Homily at [Santiago](santiago-chile.md), 3 April 1987* | *Iacobopoli* | AAS 80 (1988) 163 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

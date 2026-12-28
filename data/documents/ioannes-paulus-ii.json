@@ -6381,6 +6381,28 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/probe-nostis-1980",
+    "title": "Probe nostis. Epistula qua Synodus Extraordinaria convocatur. Venerabili Fratri Nostro Archiepiscopo Maiori Leopolitano et dilectis filiis Archiepiscopis et Episcopis Catholicae Ucrainorum Ecclesiae",
+    "idStatus": "minted",
+    "genre": "letter",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-03-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 674
+    },
+    "incipit": "Probe nostis"
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-day-of-prayer-for-vocations-1980",
     "title": "XVII Giornata Mondiale per le Vocazioni, 1980",
     "idStatus": "minted",
@@ -6935,7 +6957,71 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1980-03-27",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-03-24",
+    "title": "Allocutio lingua ucraina a Summo Pontifice in Vaticanis aedibus habita ineunte synodali sessione in qua Episcopi, adstante Sanctitate Sua ianuis clausis suffragia dederunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-03-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 680
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-03-24",
+    "title": "Homilia a Summo Pontifice lingua ucraina in Xystino sacello habita sacris simul Archiepiscopo Maiore aliisque synodalibus Episcopis ritu byzantino-ucraino litantibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-03-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 675
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/cum-synodus-1980",
+    "title": "Cum Synodus. Litterae Apostolicae sub plumbo datae quibus Exc.mus Coadiutor nominatur. Leopolitana Ucrainorum",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-03-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 685
+    },
+    "incipit": "Cum Synodus"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-03-27-1",
     "title": "Ad Exc.mum Virum Richardum Augustinum Peters Silva, apud Sanctam Sedem Nicaraguensis Rei publicae constitutum Legatum, crediti sibi muneris testes Litteras Summo Pontifici tradentem",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -6953,6 +7039,27 @@
       "volume": 72,
       "year": 1980,
       "page": 301
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-03-27-2",
+    "title": "Allocutio lingua ucraina a Summo Pontifice habita, exeunte Synodo Extraordinaria, ad Archiepiscopum Maiorem et reliquos Episcopos Ucrainos coram admissos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-03-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 684
     }
   },
   {
@@ -7497,6 +7604,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1980-05-03",
+    "title": "Ad Christianos sponsos, Kinsasae in ecclesia Sancti Petri Ap. congregatos, habita: de charactere monogamico primi matrimonii divinitus instituti",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 424
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-04-1",
     "title": "Ad academicas auctoritates, professores et alumnos Publicae Zairensis Universitatis Kinsasae habita: doctrinae studium idem ac veritas valet",
     "idStatus": "provisional",
@@ -7536,6 +7664,32 @@
       "volume": 72,
       "year": 1980,
       "page": 460
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-05-04",
+    "title": "Kinsasae habita. de episcoporum officiis in Christi Ecclesia",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 448
+    },
+    "place": {
+      "id": "kinshasa",
+      "printed": "Kinsasae",
+      "source": "aas-index"
     }
   },
   {
@@ -7617,6 +7771,53 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1980-05-06",
+    "title": "Kisanganiae, ante cathedrale templum B.M.V, a Rosario dicatum, habita: agricolarum in humana consortione momentum exprimitur",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 475
+    },
+    "place": {
+      "id": "kisangani",
+      "printed": "Kisanganiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/prayer-1980-05-06",
+    "title": "Summi Pontificis ad Deum ardens precatio, Kisanganiae, prope sepulcrum missionariorum anno MCMLXIV interfectorum, habita",
+    "idStatus": "provisional",
+    "genre": "prayer",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 480
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-07-1",
     "title": "Ad Kenianos episcopos, in Apostolicae nuntiaturae sacello congregatos, habita: cura pastoralis erga familiam principem locum obtinere debet",
     "idStatus": "provisional",
@@ -7664,6 +7865,33 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1980-05-07",
+    "title": "Nairobiae, in magnis hortis v. d. TJhuru Park, habita: ad omnia in Christo instauranda Christifideles excitantur",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 488
+    },
+    "place": {
+      "id": "nairobi",
+      "printed": "Nairobiae",
+      "source": "aas-index",
+      "venue": "in magnis hortis v. d. TJhuru Park"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-08",
     "title": "Ad Exc.mum Virum Hilla Limann, Ganae Praesidem, Accrae habita: cultura Afrorum propria, ad bonum spirituale spectans, accurate tuenda aliisque hominibus offerenda",
     "idStatus": "provisional",
@@ -7687,6 +7915,27 @@
       "id": "accra",
       "printed": "Accrae",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/prayer-1980-05-08",
+    "title": "Accrae in Gana, habita precatio ad Beatam Virginem Mariam",
+    "idStatus": "provisional",
+    "genre": "prayer",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 506
     }
   },
   {
@@ -7717,6 +7966,32 @@
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-09-2",
+    "title": "Cumasiae ad sacrorum alumnos habita. adulescentes omnes vitam eorum, qui Christo Domino sese devovent, in exemplum intuentur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 518
+    },
+    "place": {
+      "id": "kumasi",
+      "printed": "Cumasiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-09-3",
     "title": "Accrae ad exterarum nationum Legatos habita adhortatio. inaequalitates inter homines sunt tollendae",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -7742,6 +8017,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1980-05-09",
+    "title": "Ad Christianae doctrinae institutores Cumasiae in Gana habita. eorum munus pressius definitur",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 508
+    },
+    "place": {
+      "id": "kumasi",
+      "printed": "Cumasiae in Gana",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-10",
     "title": "Ad Exc.mum Virum Felicem Houphouët-Boigny, Eburnei Litoris Praesidem: cultus atque humanitas aliorum populorum non sunt serviliter imitandi",
     "idStatus": "provisional",
@@ -7760,6 +8061,69 @@
       "volume": 72,
       "year": 1980,
       "page": 530
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-05-10",
+    "title": "Vehemens Summi Pontificis incitamentum ad homines aquarum penuria afflictos sublevandos, in urbe Uagaduguensi ante cathedrale templum elatum",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 524
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-05-11",
+    "title": "Ad iuventam litterarum studio deditam, in urbe v. d. Yamoussoukro congregatam, habita: Fides, progrediente aetate, perspicienda et pertentanda est",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 533
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-12",
+    "title": "Ad leprosos in valetudinario apud pagum v. d. Adzopé degentes habita: omnes homines, tempore quo summis angustiis premuntur, ad Deum sese convertere debent",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 539
     }
   },
   {
@@ -8103,6 +8467,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1980-05-30",
+    "title": "Lutetiae Parisiorum in area metropolitanae Basilicae habita. de Petri ministerio in Ecclesia",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 690
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-31",
     "title": "Lutetiae Parisiorum ad Christianos fratres a Sede Apostolica seiunctos",
     "idStatus": "provisional",
@@ -8124,7 +8509,28 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-01",
+    "id": "mag:ioannes-paulus-ii/homily-1980-05-31",
+    "title": "Extra Lutetiam Parisiorum ad Christifideles in Basilica Sancti Dionysii congregatos habita: hominum iura amore non odio tutantur",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 706
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-01-1",
     "title": "Ad Galliae sacros Praesules in sacello Seminarii Parisiensis regionis congregatos: Concilium Vaticanum II in praxim sine glossa deducendum",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -8142,6 +8548,90 @@
       "volume": 72,
       "year": 1980,
       "page": 723
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-01-2",
+    "title": "Ad sacrorum alumnos in Seminario « Issy-les-Moulineaux » habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-06-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 731
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-06-01",
+    "title": "In aëronaviuin portu « Le Bourget » prope Lutetiam Parisiorum ad Christifideles ibidem congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-06-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 716
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-02-1",
+    "title": "Lutetiae Parisiorum ad eos qui conventui Consilii ab exsecutione internationalis organismi compendiariis litteris UNESCO nuncupati affuere",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-06-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 735
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-02-2",
+    "title": "Noviomagi Lexoviorum ad sanctimoniales in Carmelitarum monasterio congregatas habita: peculiares mores probataeque consuetudines uniuscuiusque Ordinis propriae in claustrali vita accurate servanda",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-06-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 752
     }
   },
   {
@@ -8736,6 +9226,147 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1980-06-30",
+    "title": "Brasiliopoli ante cathedrale templum habita. Brasiliae cultura in Fide catholica penitus defigitur",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-06-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 825
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-01",
+    "title": "In urbe Flumenianuariensi ad homines doctrina excultos habita. libertas culturam auget",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 847
+    },
+    "place": {
+      "id": "rio-de-janeiro",
+      "printed": "Flumenianuariensi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-07-01-1",
+    "title": "In Bellohorizontina urbe ad iuventam habita. vera iustitia socialis in uniuscuiusque iurium tutela nititur",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 836
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-07-01-2",
+    "title": "In urbe Flumenianuariensi ad Christianos sponsos habita. familiae tuitio legum quoque civilium ope obtinenda",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 841
+    },
+    "place": {
+      "id": "rio-de-janeiro",
+      "printed": "Flumenianuariensi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-02-1",
+    "title": "Apud casas « Vidigal » extra urbem Flumenianuariensem ad homines ibi commorantes habita : in pudenda quoque inopia dignitas humana non est amittenda",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 852
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-02-2",
+    "title": "In urbe Flumenianuariensi ad Consilium episcopale Latinum americanum habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 858
+    },
+    "place": {
+      "id": "rio-de-janeiro",
+      "printed": "Flumenianuariensi",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/homily-1980-07-02",
     "title": "In collatione sacri ordinis Presbyteralis habita. ex divina institutione laici pro clericis in muneribus ipsorum propriis substitui nequeunt",
     "idStatus": "provisional",
@@ -8754,6 +9385,162 @@
       "volume": 72,
       "year": 1980,
       "page": 873
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-03",
+    "title": "Ad Religiosarum instituta Paulopoli habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 881
+    },
+    "place": {
+      "id": "sao-paulo",
+      "printed": "Paulopoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-04-1",
+    "title": "Ad opifices Paulopoli habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 887
+    },
+    "place": {
+      "id": "sao-paulo",
+      "printed": "Paulopoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-04-2",
+    "title": "Ad Religiosorum instituta Paulopoli habita. vita regularis utique renovanda non autem relaxanda",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 896
+    },
+    "place": {
+      "id": "sao-paulo",
+      "printed": "Paulopoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-05",
+    "title": "Ad sacrorum alumnos in urbe Portalegrensi habita. Seminaria ad sacerdotalem institutionem necessaria sunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 901
+    },
+    "place": {
+      "id": "porto-alegre",
+      "printed": "Portalegrensi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-06",
+    "title": "Soteropoli habita. in societate hominum nova locum Christi Ecclesiae servandum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 916
+    },
+    "place": {
+      "id": "salvador",
+      "printed": "Soteropoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-07-06",
+    "title": "Ad migrantes Curitibae habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 909
+    },
+    "place": {
+      "id": "curitiba",
+      "printed": "Curitibae",
+      "source": "aas-index"
     }
   },
   {
@@ -8785,7 +9572,80 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-10",
+    "id": "mag:ioannes-paulus-ii/homily-1980-07-07",
+    "title": "In Urbe Cautensi ad agrícolas habita. iustae leges agrariae ferendae *",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 924
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-07-08-1",
+    "title": "In urbe Bethléem habita. grata in populum pietas, praesertim erga Beatam Virginem Mariam, fovenda",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 932
+    },
+    "place": {
+      "id": "belem",
+      "printed": "Bethléem",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-07-08-2",
+    "title": "In urbe Fortalexiensi occasione oblata Eucharistici ex universa natione conventus habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 937
+    },
+    "place": {
+      "id": "fortaleza",
+      "printed": "Fortalexiensi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-10-1",
     "title": "Ad Brasilienses sacros Praesules in urbe Fortalexiensi habita",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -8807,6 +9667,32 @@
     "place": {
       "id": "fortaleza",
       "printed": "Fortalexiensi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-10-2",
+    "title": "Ad autochthonos homines, Indios quos vocant, Manausii habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 960
+    },
+    "place": {
+      "id": "manaus",
+      "printed": "Manausii",
       "source": "aas-index"
     }
   },
@@ -10236,7 +11122,60 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1980-11-15",
+    "title": "Coloniae Agrippinae, in aëronavium portu «Butzweiler Hof», ad Christianos sponsos habita: matrimonii indissolubilitas collaudatur",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-11-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 42
+    },
+    "place": {
+      "id": "cologne",
+      "printed": "Coloniae Agrippinae",
+      "source": "aas-index",
+      "venue": "in aëronavium portu « Butzweiler Hof »"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1980-11-17-1",
+    "title": "Mogontiaci ad reverendos Viros adscitos in consilium Ecclesiae Evangelicae Germaniae habita: communis fides in D. N. Iesum Christum ad dissensiones vincendas atque ad unitatis testimonium dandum impellit",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-11-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 71
+    },
+    "place": {
+      "id": "mainz",
+      "printed": "Mogontiaci",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-11-17-2",
     "title": "Mogontiaci ad Christianos fratres a Sede Apostolica seiunctos habita",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -10262,7 +11201,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1980-11-17-2",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-11-17-3",
     "title": "Mogontiaci ad Iudaeos habita. Veteris Testamenti haereditas ad pacem et iustitiam fovendas trahit",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -10342,7 +11281,61 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1980-11-19",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-11-18-3",
+    "title": "Ottingae, in coenobio Fratrum Minorum Capuccinorum, ad sacrae theologiae tradendae munere fungentes habita: mutuae rationes inter scientiam theologicam et Sacrum Magisterium explicantur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-11-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 100
+    },
+    "place": {
+      "id": "altotting",
+      "printed": "Ottingae",
+      "source": "aas-index",
+      "venue": "in coenobio Fratrum Minorum Capuccinorum"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-11-19-1",
+    "title": "Monachii, in regio palatio Wittelsbach, ad auctores, scaenicos artifices, musicae artis nec non formae et figurae peritos atque diurnarios habita '",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-11-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 112
+    },
+    "place": {
+      "id": "munich",
+      "printed": "Monachii",
+      "source": "aas-index",
+      "venue": "in regio palatio Wittelsbach"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-11-19-2",
     "title": "Extra Monachium, in aëronavium portu «Riem», ad Auctoritates ibi adstantes habita",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -10360,6 +11353,32 @@
       "volume": 73,
       "year": 1981,
       "page": 122
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-11-19",
+    "title": "Monachii, in « Theresienwiese » foro, ad iuventam habita : qui hominem in loco Dei ponit veritatem salvificam numquam agnoscet",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-11-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 105
+    },
+    "place": {
+      "id": "munich",
+      "printed": "Monachii",
+      "source": "aas-index"
     }
   },
   {
@@ -11416,7 +12435,107 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-18",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-18-1",
+    "title": "Manilae, ad nomines liberales artes exercentes nec non ad Christianae doctrinae institutores habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 325
+    },
+    "place": {
+      "id": "manila",
+      "printed": "Manilae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-18-2",
+    "title": "Manilae, in aedibus publicae Universitatis, ad studiosam iuventam habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 329
+    },
+    "place": {
+      "id": "manila",
+      "printed": "Manilae",
+      "source": "aas-index",
+      "venue": "in aedibus publicae Universitatis"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-18-3",
+    "title": "Ad incolas vici urbis Manilae Tondo vulgo nuncupati habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 335
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-18-4",
+    "title": "Manilae, ad Sinenses habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 345
+    },
+    "place": {
+      "id": "manila",
+      "printed": "Manilae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-18-5",
     "title": "Manilae, ad nationum Legatos habita",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -11519,7 +12638,33 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1981-02-19",
+    "id": "mag:ioannes-paulus-ii/homily-1981-02-19-1",
+    "title": "Caebuae, ad Christianos sponsos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 362
+    },
+    "place": {
+      "id": "cebu-city",
+      "printed": "Caebuae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1981-02-19-2",
     "title": "In aëronavium portu, apud urbem « Davao », a Summo Pontifice sacris pro populo litante habita",
     "idStatus": "provisional",
     "genre": "homily",
@@ -11543,6 +12688,152 @@
       "printed": "Davao",
       "source": "aas-index",
       "near": true
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-20-1",
+    "title": "In urbe «Bacolod» ad sacchariferae arundinis cultores habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 373
+    },
+    "place": {
+      "id": "bacolod",
+      "printed": "Bacolod",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-20-2",
+    "title": "In urbe « Iloilo » ad homines in Catholicas consociationes adscitos habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 380
+    },
+    "place": {
+      "id": "iloilo-city",
+      "printed": "Iloilo",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-21-1",
+    "title": "Ad exsules et prófugos in loco «Morong» commorantes habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 388
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-21-2",
+    "title": "Ad universae Asiae incolas e Manilensi radiophonica statione «Radio Veritas»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 391
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1981-02-21",
+    "title": "Legaspiae ad agrícolas et opifices habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 384
+    },
+    "place": {
+      "id": "legazpi",
+      "printed": "Legaspiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1981-02-22",
+    "title": "In urbe « Baguio » ad autochthonas homines habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 398
+    },
+    "place": {
+      "id": "baguio",
+      "printed": "Baguio",
+      "source": "aas-index"
     }
   },
   {
@@ -11664,6 +12955,59 @@
     "place": {
       "id": "tokyo",
       "printed": "Tokii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-25-1",
+    "title": "Hirosimae, in viridario « Peace Memorial » habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 415
+    },
+    "place": {
+      "id": "hiroshima",
+      "printed": "Hirosimae",
+      "source": "aas-index",
+      "venue": "in viridario « Peace Memorial »"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1981-02-25-2",
+    "title": "Hirosimae, ad mathematicarum et naturalium scientiarum cultores habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1981-02-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-73-1981-ocr.pdf",
+      "shelf": "aas/1981",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 73,
+      "year": 1981,
+      "page": 420
+    },
+    "place": {
+      "id": "hiroshima",
+      "printed": "Hirosimae",
       "source": "aas-index"
     }
   },
@@ -16772,6 +18116,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/prayer-1982-05-13",
+    "title": "Post Missae celebrationem Summus Pontifex totum mundum Beatae Mariae Virgini concredidit et consecravit",
+    "idStatus": "provisional",
+    "genre": "prayer",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 910
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1982-05-21",
     "title": "Ad Madagascariae sacros praesules occasione oblata « ad Limina » visitationis coram admissos",
     "idStatus": "provisional",
@@ -17012,7 +18377,28 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1982-05-28",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1982-05-28-1",
+    "title": "In aëronavium portu « Gatwick » vulgo cognominato habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-05-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 914
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1982-05-28-2",
     "title": "Ad episcopos Angliae et Cambriae in aedibus Curiae metropolitanae Vestmonasteriensis coram admissos",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -17030,6 +18416,33 @@
       "volume": 74,
       "year": 1982,
       "page": 915
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1982-05-29",
+    "title": "In Cathedrali templo Cantuariensi habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-05-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 919
+    },
+    "place": {
+      "id": "canterbury",
+      "printed": "Cantuariensi",
+      "source": "aas-index",
+      "venue": "in Cathedrali templo"
     }
   },
   {
@@ -17185,7 +18598,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1982-06-02",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1982-06-02-1",
     "title": "Cardiffae, ad Christianos fratres ab Apostolica Sede seiunctos habita",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -17208,6 +18621,33 @@
       "id": "cardiff",
       "printed": "Cardiffae",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1982-06-02-2",
+    "title": "In hortis «Ninian Park», apud Cardiffam, ad iuvenes Anglicos et Cambrienses ibi congregatos habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-06-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-74-1982-ocr.pdf",
+      "shelf": "aas/1982",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 74,
+      "year": 1982,
+      "page": 944
+    },
+    "place": {
+      "id": "cardiff",
+      "printed": "Cardiffam",
+      "source": "aas-index",
+      "near": true
     }
   },
   {
@@ -19626,7 +21066,35 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1982-10-31",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1982-10-31-1",
+    "title": "Matriti, in aëronavium portu vulgo Barajas cognominato habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-10-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 238
+    },
+    "place": {
+      "id": "madrid",
+      "printed": "Matriti",
+      "source": "aas-index",
+      "venue": "in aëronavium portu vulgo Barajas cognominato"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1982-10-31-2",
     "title": "Matriti, ad Hispaniae episcopos habita",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -19676,6 +21144,33 @@
     "place": {
       "id": "st-peters-basilica",
       "printed": "Petriana basilica",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1982-11-01",
+    "title": "Salmanticae, ad sacrae Theologiae tradendae munere fungentes habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-11-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 259
+    },
+    "place": {
+      "id": "salamanca",
+      "printed": "Salmanticae",
       "source": "aas-index"
     }
   },
@@ -19788,6 +21283,56 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1982-11-03",
+    "title": "Matriti, in stadio «Bernabéu», ad iuventam habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-11-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 287
+    },
+    "place": {
+      "id": "madrid",
+      "printed": "Matriti",
+      "source": "aas-index",
+      "venue": "in stadio « Bernabéu »"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1982-11-04",
+    "title": "Sego viae, in honorem Sancti Ioannis a Cruce habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-11-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 293
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/homily-1982-11-05",
     "title": "In sollemnibus Hispali habitis ob decretos Ven. Dei Servae Angelae a Cruce beatorum caelitum honores",
     "idStatus": "provisional",
@@ -19838,6 +21383,33 @@
     "place": {
       "id": "zaragoza",
       "printed": "Caesaraugustae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1982-11-07",
+    "title": "Barcinonae, ad opifices et operum conductores habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1982-11-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 312
+    },
+    "place": {
+      "id": "barcelona",
+      "printed": "Barcinonae",
       "source": "aas-index"
     }
   },
@@ -21511,6 +23083,114 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-03-03",
+    "title": "Iosephopoli, ad iuventam habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 707
+    },
+    "place": {
+      "id": "san-jose",
+      "printed": "Iosephopoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-03-03",
+    "title": "Iosephopoli in Ora Divite, ad Christifideles in magnis hortis «de la Sabana» congregatos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 703
+    },
+    "place": {
+      "id": "san-jose",
+      "printed": "Iosephopoli in Ora Divite",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-03-04",
+    "title": "Leone in Nicaragua, ad Laicos institutores",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 713
+    },
+    "place": {
+      "id": "leon",
+      "printed": "Leone in Nicaragua",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-03-04",
+    "title": "Managuae, ad Christifideles in foro «XIX Julio» congregatos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 718
+    },
+    "place": {
+      "id": "managua",
+      "printed": "Managuae",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/singulari-veneratione-1983",
     "title": "Singulari veneratione",
     "idStatus": "minted",
@@ -21537,7 +23217,117 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1983-03-08",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-03-05",
+    "title": "Panamae, ad agrícolas habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 724
+    },
+    "place": {
+      "id": "penonome",
+      "printed": "Panamae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-03-05",
+    "title": "Salvatoriae, ad Christifideles in «Metro Centro» congregatos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 729
+    },
+    "place": {
+      "id": "san-salvador",
+      "printed": "Salvatoriae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-03-07",
+    "title": "Guatimalopoli, in foro « Campo di Marte » habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 734
+    },
+    "place": {
+      "id": "guatemala-city",
+      "printed": "Guatimalopoli",
+      "source": "aas-index",
+      "venue": "in foro « Campo di Marte »"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-03-08-1",
+    "title": "Apud Quezaltenangum, ad autochthonas habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 740
+    },
+    "place": {
+      "id": "quetzaltenango",
+      "printed": "Quezaltenangum",
+      "source": "aas-index",
+      "near": true
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-03-08-2",
     "title": "Guatimalopoli, in templo Sanctuario SS.mi Cordis Iesu, ad religiosos habita",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -21562,6 +23352,61 @@
       "printed": "Guatimalopoli",
       "source": "aas-index",
       "venue": "in templo Sanctuario SS.mi Cordis Iesu"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-03-08-1",
+    "title": "Tegucigalpae, in templo Sanctuario B.M.V, «de Suyapa»",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 750
+    },
+    "place": {
+      "id": "tegucigalpa",
+      "printed": "Tegucigalpae",
+      "source": "aas-index",
+      "venue": "in templo Sanctuario B.M.V"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-03-08-2",
+    "title": "Petropoli Sulensi, ad Christianae doctrinae institutores",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 756
+    },
+    "place": {
+      "id": "san-pedro-sula",
+      "printed": "Petropoli Sulensi",
+      "source": "aas-index"
     }
   },
   {
@@ -21592,7 +23437,35 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1983-03-09",
+    "id": "mag:ioannes-paulus-ii/homily-1983-03-09-1",
+    "title": "In aëronavium portu Belizensi ad Christifideles ibidem congregatos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-03-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 760
+    },
+    "place": {
+      "id": "belize-city",
+      "printed": "Belizensi",
+      "source": "aas-index",
+      "venue": "in aëronavium portu"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-03-09-2",
     "title": "In Portu Principis, occasione oblata Eucharistici conventus",
     "idStatus": "provisional",
     "genre": "homily",
@@ -23017,6 +24890,34 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1983-06-16",
+    "title": "In cathedrali templo Varsaviensi habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-06-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 891
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviensi",
+      "source": "aas-index",
+      "venue": "in cathedrali templo"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-17-1",
     "title": "Varsaviae, ad civiles Auctoritates in palatio «del Belvedere» habita",
     "idStatus": "provisional",
@@ -23098,7 +24999,88 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-18",
+    "id": "mag:ioannes-paulus-ii/homily-1983-06-17",
+    "title": "Varsaviae, ad Christifideles in stadio «X Anno» congregatos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-06-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 906
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-18-1",
+    "title": "Cestochoviae, ad opifices peregrinos e dioecesi Sedinensi-Caminensi",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-06-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 920
+    },
+    "place": {
+      "id": "czestochowa",
+      "printed": "Cestochoviae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-18-2",
+    "title": "Cestochoviae, ad iuventam habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-06-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 923
+    },
+    "place": {
+      "id": "czestochowa",
+      "printed": "Cestochoviae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-18-3",
     "title": "Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -23122,6 +25104,109 @@
       "id": "czestochowa",
       "printed": "Cestochoviae",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-06-18",
+    "title": "In oppido Immaculatae Conceptionis, seu « Niepokalanow » a S. Maximiliano Kolbe condito",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-06-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 913
+    },
+    "place": {
+      "id": "niepokalanow",
+      "printed": "Immaculatae Conceptionis",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-19",
+    "title": "Cestochoviae, occasione oblata coronationis quattuor Imaginum Beatae Mariae Virginis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-06-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 935
+    },
+    "place": {
+      "id": "czestochowa",
+      "printed": "Cestochoviae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-06-19",
+    "title": "Cestochoviae, VI expleto saeculo ab insigni mariali sacrario Jasnagorensi condito",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-06-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 928
+    },
+    "place": {
+      "id": "czestochowa",
+      "printed": "Cestochoviae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/prayer-1983-06-19",
+    "title": "Cestochoviae, sollemnis Summi Pontificis precatio ad Beatam Virginem Mariam",
+    "idStatus": "provisional",
+    "genre": "prayer",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-06-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 948
     }
   },
   {
@@ -23204,7 +25289,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1983-06-21",
+    "id": "mag:ioannes-paulus-ii/homily-1983-06-21-1",
     "title": "Vratislaviae, a Summo Pontifice in honorem S. Edvigis sacris litante habita",
     "idStatus": "provisional",
     "genre": "homily",
@@ -23228,6 +25313,34 @@
       "id": "wroclaw",
       "printed": "Vratislaviae",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-06-21-2",
+    "title": "In templo Sanctuario S. Annae apud Opolium habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-06-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 974
+    },
+    "place": {
+      "id": "opole",
+      "printed": "Opolium",
+      "source": "aas-index",
+      "near": true
     }
   },
   {
@@ -23813,6 +25926,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1983-09-10",
+    "title": "Vindobonae, ad Christifideles in foro «Heldenplatz» cognomi-",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-09-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 139
+    },
+    "place": {
+      "id": "vienna",
+      "printed": "Vindobonae",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/qui-dei-consilio-1983",
     "title": "Qui Dei consilio",
     "idStatus": "minted",
@@ -23838,7 +25977,33 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1983-09-11",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-09-11-1",
+    "title": "Vindobonae, ad aegrotos in domo a Misericordia degentes habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-09-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 160
+    },
+    "place": {
+      "id": "vienna",
+      "printed": "Vindobonae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-09-11-2",
     "title": "Vindobonae, in Palatio « Hofburg » ad civiles Auctoritates habita",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -23888,6 +26053,33 @@
       "id": "vienna",
       "printed": "Vindobonae",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1983-09-12",
+    "title": "Vindobonae, in Cathedrali templo S. Stephani ad homines in",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-09-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 167
+    },
+    "place": {
+      "id": "vienna",
+      "printed": "Vindobonae",
+      "source": "aas-index",
+      "venue": "in Cathedrali templo S. Stephani"
     }
   },
   {
@@ -27073,6 +29265,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1984-05-04",
+    "title": "Cuanginae, ad catechumenos et ad Christifideles congregatos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-05-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 967
+    },
+    "place": {
+      "id": "gwangju",
+      "printed": "Cuanginae",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/homily-1984-05-05",
     "title": "Taeguae, in collatione sacri ordinis Presbyteralis habita",
     "idStatus": "provisional",
@@ -27099,7 +29317,33 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1984-05-06",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1984-05-06",
+    "title": "Seuli, ad iuventam habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 998
+    },
+    "place": {
+      "id": "seoul",
+      "printed": "Seuli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1984-05-06-1",
     "title": "Seuli, ob decretos Coreanis martyribus Sanctorum caelitum ho-",
     "idStatus": "provisional",
     "genre": "homily",
@@ -27122,6 +29366,53 @@
       "id": "seoul",
       "printed": "Seuli",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1984-05-06-2",
+    "title": "Seuli, ad eos qui conventui pastorali ex universa Corea inter-",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 994
+    },
+    "place": {
+      "id": "seoul",
+      "printed": "Seuli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/prayer-1984-05-06",
+    "title": "Seuil, precatio habita ad B. M. V. Immaculatam",
+    "idStatus": "provisional",
+    "genre": "prayer",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 988
     }
   },
   {
@@ -27217,6 +29508,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1984-05-09",
+    "title": "Honiarae, ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 1015
+    },
+    "place": {
+      "id": "honiara",
+      "printed": "Honiarae",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1984-05-10",
     "title": "Bancokii, ad Thailandiae Regem, qui S. P. humaniter recepit",
     "idStatus": "provisional",
@@ -27235,6 +29552,32 @@
       "volume": 76,
       "year": 1984,
       "page": 1021
+    },
+    "place": {
+      "id": "bangkok",
+      "printed": "Bancokii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1984-05-10",
+    "title": "Bancokii, ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-05-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-76-1984-ocr.pdf",
+      "shelf": "aas/1984",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 76,
+      "year": 1984,
+      "page": 1022
     },
     "place": {
       "id": "bangkok",
@@ -27596,6 +29939,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1984-06-12",
+    "title": "Lucani, ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 16
+    },
+    "place": {
+      "id": "lugano",
+      "printed": "Lucani",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/sacra-illa-in-gallia-1984",
     "title": "Sacra illa (In Gallia)",
     "idStatus": "minted",
@@ -27621,7 +29990,59 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1984-06-14",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1984-06-13",
+    "title": "Friburgi, ad sacrae theologiae tradendae munere fungentes habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-06-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 31
+    },
+    "place": {
+      "id": "fribourg",
+      "printed": "Friburgi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1984-06-14-1",
+    "title": "In pago vulgo «Kehrsatz», apud Bernam, ad homines adscitos in Consilium Communitatum seiunctarum Helvetiae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-06-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 37
+    },
+    "place": {
+      "id": "kehrsatz",
+      "printed": "Kehrsatz",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1984-06-14-2",
     "title": "Extra Bernam, ad Praesidem et Sodales Consilii Civitatum Foederatarum Helvetiae habita",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -27639,6 +30060,27 @@
       "volume": 77,
       "year": 1985,
       "page": 41
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1984-06-14",
+    "title": "In area ante domum S. Nicolai a Flüe, Helvetiae Patroni, ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-06-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 45
     }
   },
   {
@@ -27686,6 +30128,32 @@
       "volume": 77,
       "year": 1985,
       "page": 60
+    },
+    "place": {
+      "id": "einsiedeln",
+      "printed": "Eremo S. Mariae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1984-06-15-3",
+    "title": "In Eremo S. Mariae ad homines in Catholicas associationes adscitos habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-06-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 71
     },
     "place": {
       "id": "einsiedeln",
@@ -28424,6 +30892,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1984-09-09",
+    "title": "Quebeci, ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-09-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 383
+    },
+    "place": {
+      "id": "quebec-city",
+      "printed": "Quebeci",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1984-09-11",
     "title": "Marianopoli, in templo sanctuario S. Ioseph, ad presbyteros habita",
     "idStatus": "provisional",
@@ -28499,6 +30993,80 @@
       "volume": 78,
       "year": 1986,
       "page": 13
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1984-09-12",
+    "title": "Terrae Novae, in templo sanctuario S. Ioannis Baptistae, ad institutores catholicos habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-09-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 405
+    },
+    "place": {
+      "id": "newfoundland",
+      "printed": "Terrae Novae",
+      "source": "aas-index",
+      "venue": "in templo sanctuario S. Ioannis Baptistae"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1984-09-15",
+    "title": "Toronti, ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-09-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 411
+    },
+    "place": {
+      "id": "toronto",
+      "printed": "Toronti",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1984-09-18",
+    "title": "Ad auctochthones Simpsoniae Arcis habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1984-09-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 417
     }
   },
   {
@@ -30213,6 +32781,188 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1985-01-27",
+    "title": "Caracis, ad Christifideles congregatos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-01-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 828
+    },
+    "place": {
+      "id": "caracas",
+      "printed": "Caracis",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-01-28-1",
+    "title": "Caracis, ad homines in consociationes catholicas adscitos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-01-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 834
+    },
+    "place": {
+      "id": "caracas",
+      "printed": "Caracis",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-01-28-2",
+    "title": "Caracis, ad iuventam habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-01-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 840
+    },
+    "place": {
+      "id": "caracas",
+      "printed": "Caracis",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-01-30",
+    "title": "Quiti, ad homines doctrina excultos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-01-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 851
+    },
+    "place": {
+      "id": "quito",
+      "printed": "Quiti",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1985-01-30",
+    "title": "Quiti, quarto expleto cum dimidio saeculo ab Evangelio nuntiato",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-01-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 846
+    },
+    "place": {
+      "id": "quito",
+      "printed": "Quiti",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-01-31",
+    "title": "Latacungae in Aequatoria, ad autochthones",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-01-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 859
+    },
+    "place": {
+      "id": "latacunga",
+      "printed": "Latacungae in Aequatoria",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-02-01",
+    "title": "Guayaquilli, ad Christifideles regionis «Guasmo»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-02-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 866
+    },
+    "place": {
+      "id": "guayaquil",
+      "printed": "Guayaquilli",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/quamdiu-fecistis-mercedi-a-iesu-molina-1985",
     "title": "Quamdiu fecistis (Mercedi a Iesu Molina)",
     "idStatus": "minted",
@@ -30286,6 +33036,110 @@
       "volume": 78,
       "year": 1986,
       "page": 909
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-02-03",
+    "title": "Aiacutzi, ad Christifideles congregatos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-02-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 882
+    },
+    "place": {
+      "id": "ayacucho",
+      "printed": "Aiacutzi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1985-02-03",
+    "title": "Cusci, ad agrícolas habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-02-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 874
+    },
+    "place": {
+      "id": "cusco",
+      "printed": "Cusci",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-02-05-1",
+    "title": "Limae, ad incolas regionis «S. Salvatoris»",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-02-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 889
+    },
+    "place": {
+      "id": "lima",
+      "printed": "Limae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-02-05-2",
+    "title": "Iquiti, ad autochthones",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-02-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-77-1985-ocr.pdf",
+      "shelf": "aas/1985",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 77,
+      "year": 1985,
+      "page": 895
+    },
+    "place": {
+      "id": "iquitos",
+      "printed": "Iquiti",
+      "source": "aas-index"
     }
   },
   {
@@ -31210,6 +34064,152 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-05-13",
+    "title": "Haga e, ad iudices tribunalis internationalis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 517
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-05-14",
+    "title": "Amersfordiae, ad iuventam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-05-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 524
+    },
+    "place": {
+      "id": "amersfoort",
+      "printed": "Amersfordiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-05-15",
+    "title": "Luxemburgi, ad organismos ab omni Europa ibi exstantes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-05-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 531
+    },
+    "place": {
+      "id": "luxembourg",
+      "printed": "Luxemburgi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1985-05-16",
+    "title": "Luxemburgi, die festo Ascensionis Domini, ad fideles",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-05-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 536
+    },
+    "place": {
+      "id": "luxembourg",
+      "printed": "Luxemburgi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1985-05-17",
+    "title": "Iprae, occasione celebrationis pro pace",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-05-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 545
+    },
+    "place": {
+      "id": "ypres",
+      "printed": "Iprae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-05-19",
+    "title": "Laci, ad opifices in consociationem Catholicam adscitos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-05-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 553
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1985-05-20",
     "title": "Bruxellis, ad Auctoritates Communitatis ab universa Europa",
     "idStatus": "provisional",
@@ -31228,6 +34228,32 @@
       "volume": 78,
       "year": 1986,
       "page": 571
+    },
+    "place": {
+      "id": "brussels",
+      "printed": "Bruxellis",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1985-05-20",
+    "title": "Bruxellis, ad artium cultores",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-05-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 562
     },
     "place": {
       "id": "brussels",
@@ -31988,6 +35014,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1985-08-09",
+    "title": "In Urbe Lomensi, ad Christifideles congregatos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-08-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 28
+    },
+    "place": {
+      "id": "lome",
+      "printed": "Lomensi",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/homily-1985-08-10",
     "title": "Abidiani, occasione oblata dedicationis novae ecclesiae cathedralis",
     "idStatus": "provisional",
@@ -32036,6 +35088,58 @@
     "place": {
       "id": "yaounde",
       "printed": "Iaundensi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-08-13",
+    "title": "In urbe Iaundensi ad homines cultura excultos Universitatis alumnosque",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-08-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 52
+    },
+    "place": {
+      "id": "yaounde",
+      "printed": "Iaundensi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1985-08-14",
+    "title": "Banguiae, ad Christifideles",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-08-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 62
+    },
+    "place": {
+      "id": "bangui",
+      "printed": "Banguiae",
       "source": "aas-index"
     }
   },
@@ -32091,6 +35195,58 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1985-08-17",
+    "title": "Nairobiae, ad iu venta m Christianosque sponsos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-08-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 77
+    },
+    "place": {
+      "id": "nairobi",
+      "printed": "Nairobiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-08-18",
+    "title": "Nairobiae, ad organismos ab omnibus nationibus ibi exstantes",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-08-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 89
+    },
+    "place": {
+      "id": "nairobi",
+      "printed": "Nairobiae",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/homily-1985-08-18",
     "title": "Nairobiae, exeunte XLIII Eucharistico ab omnibus nationibus conventu",
     "idStatus": "provisional",
@@ -32114,6 +35270,27 @@
       "id": "nairobi",
       "printed": "Nairobiae",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1985-08-19",
+    "title": "Albae domi, in Marochio, ad iuvenes muslimos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1985-08-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 95
     }
   },
   {
@@ -34231,7 +37408,33 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1986-02-01",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-02-01-1",
+    "title": "Delii, prope monumentum Gandhi vulgo «Raj Ghat» cognominatami",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-02-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 737
+    },
+    "place": {
+      "id": "delhi",
+      "printed": "Delii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-02-01-2",
     "title": "Delii, ad Indiae sacros praesules",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -34253,6 +37456,136 @@
     "place": {
       "id": "delhi",
       "printed": "Delii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1986-02-01",
+    "title": "Delii, ad Christifideles",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-02-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 740
+    },
+    "place": {
+      "id": "delhi",
+      "printed": "Delii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-02-02",
+    "title": "Delii, ad homines cultura excultos atque in re sociali, oeconomica et politica peritos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-02-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 753
+    },
+    "place": {
+      "id": "delhi",
+      "printed": "Delii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-02-03-1",
+    "title": "Calcuttae, in hospitale pro agonizantibus, vulgo «Nirmal Hriday» cognominato",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-02-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 759
+    },
+    "place": {
+      "id": "kolkata",
+      "printed": "Calcuttae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-02-03-2",
+    "title": "Calcuttae, ad homines cultura excultos et ad quosdam religionum non Christianarum asseclas",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-02-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 761
+    },
+    "place": {
+      "id": "kolkata",
+      "printed": "Calcuttae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-02-05",
+    "title": "Madrasae, ad quosdam religionum non Christianarum moderatores",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-02-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 766
+    },
+    "place": {
+      "id": "chennai",
+      "printed": "Madrasae",
       "source": "aas-index"
     }
   },
@@ -34298,6 +37631,58 @@
       "volume": 83,
       "year": 1991,
       "page": 457
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1986-02-09",
+    "title": "Bombaiae, ad Christifideles",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-02-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 771
+    },
+    "place": {
+      "id": "mumbai",
+      "printed": "Bombaiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-02-10",
+    "title": "Bombaiae, ad iuventam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-02-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-78-1986-ocr.pdf",
+      "shelf": "aas/1986",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 78,
+      "year": 1986,
+      "page": 777
+    },
+    "place": {
+      "id": "mumbai",
+      "printed": "Bombaiae",
+      "source": "aas-index"
     }
   },
   {
@@ -36857,7 +40242,60 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1986-07-05",
+    "id": "mag:ioannes-paulus-ii/homily-1986-07-03",
+    "title": "Chiquinquirae, in templo sanctuario B. M. V",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-07-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 73
+    },
+    "place": {
+      "id": "chiquinquira",
+      "printed": "Chiquinquirae",
+      "source": "aas-index",
+      "venue": "in templo sanctuario B. M. V"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-07-05-1",
+    "title": "Medellii, iis qui humanam pauperum fovent dignitatem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-07-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 87
+    },
+    "place": {
+      "id": "medellin",
+      "printed": "Medellii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-07-05-2",
     "title": "Medellii, ad ecclesiasticas, civiles et academicas auctoritates necnon ad homines cultura excultos Universitatisque alumnos",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -36905,6 +40343,58 @@
     "place": {
       "id": "medellin",
       "printed": "Medellii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1986-07-06",
+    "title": "Carthagenae, v expleto saeculo ab Evangelio D. N. I. C. in Columbia nuntiato",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-07-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 101
+    },
+    "place": {
+      "id": "cartagena",
+      "printed": "Carthagenae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-07-07",
+    "title": "Barranquillae, ad pacem et concordiam fovendam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-07-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 108
+    },
+    "place": {
+      "id": "barranquilla",
+      "printed": "Barranquillae",
       "source": "aas-index"
     }
   },
@@ -37490,6 +40980,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-10-04",
+    "title": "Lugduni, in romano amphitheatro",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-10-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 295
+    },
+    "place": {
+      "id": "lyon",
+      "printed": "Lugduni",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/homily-1986-10-04",
     "title": "Lugduni, ob decretos Antonio Chevrier Beatorum honores",
     "idStatus": "provisional",
@@ -37564,6 +41080,33 @@
       "id": "ars-sur-formans",
       "printed": "Ars",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1986-10-05",
+    "title": "Apud Paray-le-Monial",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-10-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 310
+    },
+    "place": {
+      "id": "paray-le-monial",
+      "printed": "Paray-le-Monial",
+      "source": "aas-index",
+      "near": true
     }
   },
   {
@@ -38375,6 +41918,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1986-11-20",
+    "title": "Singapurae, ad christifideles",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-11-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 922
+    },
+    "place": {
+      "id": "singapore",
+      "printed": "Singapurae",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1986-11-21",
     "title": "Suvae, in Insulis Fisiensibus, episcopis regionis Oceani Pasifici",
     "idStatus": "provisional",
@@ -38480,6 +42049,32 @@
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-1986-11-26-1",
+    "title": "Sydneii, ad opifices",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-11-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 949
+    },
+    "place": {
+      "id": "sydney",
+      "printed": "Sydneii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-11-26-2",
     "title": "Sydneii, ad Australiae episcopos",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -38505,7 +42100,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1986-11-26-2",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-11-26-3",
     "title": "Sydneii, academicis auctoritatibus et alumnis Universitatis necnon quibusdam professoribus lyceorum maiorum",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -38527,6 +42122,84 @@
     "place": {
       "id": "sydney",
       "printed": "Sydneii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-11-28",
+    "title": "Melburni, iis qui operam dant in scholis magnarum disciplinarum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-11-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 968
+    },
+    "place": {
+      "id": "melbourne",
+      "printed": "Melburni",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-11-29",
+    "title": "Alexiae, autochthonibus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-11-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 973
+    },
+    "place": {
+      "id": "alice-springs",
+      "printed": "Alexiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1986-11-30",
+    "title": "Adelaidopoli, ad agrícolas",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-11-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 979
+    },
+    "place": {
+      "id": "adelaide",
+      "printed": "Adelaidopoli",
       "source": "aas-index"
     }
   },
@@ -38556,6 +42229,32 @@
       "ordinal": 2
     },
     "sourceGenreLabel": "messages/youth"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1986-12-01",
+    "title": "In Insulis Seisellensibus, ad christifideles",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1986-12-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-79-1987-ocr.pdf",
+      "shelf": "aas/1987",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 79,
+      "year": 1987,
+      "page": 983
+    },
+    "place": {
+      "id": "seychelles",
+      "printed": "Insulis Seisellensibus",
+      "source": "aas-index"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-1986-12-06",
@@ -39962,6 +43661,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1987-04-01",
+    "title": "Montisvidei, christifidelibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 134
+    },
+    "place": {
+      "id": "montevideo",
+      "printed": "Montisvidei",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1987-04-02",
     "title": "Iacobopoli, episcopis",
     "idStatus": "provisional",
@@ -39984,6 +43709,84 @@
     "place": {
       "id": "santiago-chile",
       "printed": "Iacobopoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1987-04-02",
+    "title": "Iacobopoli Chiliae, suburbanis",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 140
+    },
+    "place": {
+      "id": "santiago-chile",
+      "printed": "Iacobopoli Chiliae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-04-03-1",
+    "title": "Iacobopoli, ad homines cultura excultos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 157
+    },
+    "place": {
+      "id": "santiago-chile",
+      "printed": "Iacobopoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-04-03-2",
+    "title": "Iacabapoli, ad sodales oeconomici coetus pro America Latina et Insulis Caraibicis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 172
+    },
+    "place": {
+      "id": "santiago-chile",
+      "printed": "Iacabapoli",
       "source": "aas-index"
     }
   },
@@ -40039,6 +43842,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1987-04-05",
+    "title": "Temuci, in Chilia, autocthonibus et agricolis",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 178
+    },
+    "place": {
+      "id": "temuco",
+      "printed": "Temuci, in Chilia",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/compertum-habetur-1987",
     "title": "Compertum habetur",
     "idStatus": "minted",
@@ -40090,6 +43919,84 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1987-04-08",
+    "title": "Saltae, V imminente saeculo ab Evangelio in America nuntiato",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 193
+    },
+    "place": {
+      "id": "salta",
+      "printed": "Saltae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1987-04-09",
+    "title": "Paranae, ad mîgratores temporis elapsi et praesentis",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 200
+    },
+    "place": {
+      "id": "parana",
+      "printed": "Paranae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-04-10",
+    "title": "Bonaëropoli, ad opifices",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 215
+    },
+    "place": {
+      "id": "buenos-aires",
+      "printed": "Bonaëropoli",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/homily-1987-04-10",
     "title": "Bonaëropoli, in collatione Presbyteratus Ordinis",
     "idStatus": "provisional",
@@ -40112,6 +44019,32 @@
     "place": {
       "id": "buenos-aires",
       "printed": "Bonaëropoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1987-04-11",
+    "title": "Rosarii, christifidelibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 221
+    },
+    "place": {
+      "id": "rosario",
+      "printed": "Rosarii",
       "source": "aas-index"
     }
   },
@@ -40298,7 +44231,28 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1987-04-30",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-04-30-1",
+    "title": "In aëronavium portu inter Bonnam et Coloniam Agrippinam",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-04-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 287
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-04-30-2",
     "title": "Coloniae Agrippinae, episcopis",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -40324,7 +44278,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1987-05-01",
+    "id": "mag:ioannes-paulus-ii/homily-1987-05-01-1",
     "title": "Coloniae Agrippinae, ob decretos Editae Stein Beatorum honores",
     "idStatus": "provisional",
     "genre": "homily",
@@ -40346,6 +44300,32 @@
     "place": {
       "id": "cologne",
       "printed": "Coloniae Agrippinae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1987-05-01-2",
+    "title": "Monasterii, christifidelibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-05-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 305
+    },
+    "place": {
+      "id": "munster",
+      "printed": "Monasterii",
       "source": "aas-index"
     }
   },
@@ -40372,6 +44352,33 @@
       "volume": 82,
       "year": 1990,
       "page": 645
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-05-02",
+    "title": "Apud Essendiam, ad opifices",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-05-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 311
+    },
+    "place": {
+      "id": "essen",
+      "printed": "Essendiam",
+      "source": "aas-index",
+      "near": true
     }
   },
   {
@@ -40423,6 +44430,27 @@
       "volume": 83,
       "year": 1991,
       "page": 172
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1987-05-04",
+    "title": "Noviomagi seu Spirae, christifidelibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-05-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 327
     }
   },
   {
@@ -41052,7 +45080,34 @@
     "sourceGenreLabel": "messages/missions"
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1987-06-08",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-06-08-1",
+    "title": "In aëronavium portu « Okeeie », apud Varsaviani",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-06-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 384
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviani",
+      "source": "aas-index",
+      "near": true
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-06-08-2",
     "title": "Varsaviae, ad Exc.mum Praesidem supremi Consilii rei publicae administrandae et civiles Auctoritates",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -41104,7 +45159,33 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/homily-1987-06-09",
+    "id": "mag:ioannes-paulus-ii/homily-1987-06-09-1",
+    "title": "Lublini, ad docentes alumnosque catholicae Universitatis",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-06-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 398
+    },
+    "place": {
+      "id": "lublin",
+      "printed": "Lublini",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1987-06-09-2",
     "title": "Lublini, in collatione Presbyteralis Ordinis",
     "idStatus": "provisional",
     "genre": "homily",
@@ -41234,6 +45315,184 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1987-06-11-1",
+    "title": "Stettini, ad christianos coniuges",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-06-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 424
+    },
+    "place": {
+      "id": "szczecin",
+      "printed": "Stettini",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1987-06-11-2",
+    "title": "Gedani, nautis",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-06-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 441
+    },
+    "place": {
+      "id": "gdansk",
+      "printed": "Gedani",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-06-12",
+    "title": "In sanctuario Claromontano",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 463
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1987-06-12-1",
+    "title": "Gedani, ad iuventam",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 448
+    },
+    "place": {
+      "id": "gdansk",
+      "printed": "Gedani",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1987-06-12-2",
+    "title": "Gedani, ad opifices",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-06-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 456
+    },
+    "place": {
+      "id": "gdansk",
+      "printed": "Gedani",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-06-13",
+    "title": "Lodzae, ad opifices",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-06-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 469
+    },
+    "place": {
+      "id": "lodz",
+      "printed": "Lodzae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1987-06-13",
+    "title": "Varsaviae, in templo S. Crucis, ad homines studiis et artibus liberalibus excultos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-06-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 476
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviae",
+      "source": "aas-index",
+      "venue": "in templo S. Crucis"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/cum-iesus-1987",
     "title": "Cum Iesus",
     "idStatus": "minted",
@@ -41259,7 +45518,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1987-06-14",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-06-14-1",
     "title": "Varsaviae, episcopis",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -41282,6 +45541,33 @@
       "id": "warsaw",
       "printed": "Varsaviae",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-06-14-2",
+    "title": "In Varsaviensi aëronavium portu ad Urbem reversurus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-06-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 493
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsaviensi",
+      "source": "aas-index",
+      "venue": "in aëronavium portu"
     }
   },
   {
@@ -41995,6 +46281,136 @@
     "place": {
       "id": "castel-gandolfo",
       "printed": "Arcem Gandulfi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-09-11",
+    "title": "Miamiae, quibusdam sodalibus Iudaeorum consociationum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-09-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 749
+    },
+    "place": {
+      "id": "miami",
+      "printed": "Miamiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-09-12",
+    "title": "Novae Aureliae, ad magnorum lycaeorum catholicorum profes-",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-09-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 761
+    },
+    "place": {
+      "id": "new-orleans",
+      "printed": "Novae Aureliae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-09-13",
+    "title": "Antoniopoli, ad sodales consociationum ad opera misericordiae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-09-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 768
+    },
+    "place": {
+      "id": "san-antonio",
+      "printed": "Antoniopoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-09-15",
+    "title": "Angelopoli, ad eos qui operam dant instrumentis communica-",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-09-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 781
+    },
+    "place": {
+      "id": "los-angeles",
+      "printed": "Angelopoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1987-09-19",
+    "title": "Detroiti, super populorum progressione et incremento",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1987-09-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 820
+    },
+    "place": {
+      "id": "detroit",
+      "printed": "Detroiti",
       "source": "aas-index"
     }
   },
@@ -46384,6 +50800,58 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-05-11",
+    "title": "Oruri, ad agrícolas, fossores metallarios, opifices et suburbanos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-05-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 1566
+    },
+    "place": {
+      "id": "oruro",
+      "printed": "Oruri",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-05-13",
+    "title": "Stauropoli in Bolivia, ad christianae doctrinae institutores et",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 1580
+    },
+    "place": {
+      "id": "santa-cruz-de-la-sierra",
+      "printed": "Stauropoli in Bolivia",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/nashikensis-1988",
     "title": "Nashikensis",
     "idStatus": "minted",
@@ -46434,6 +50902,32 @@
       "volume": 80,
       "year": 1988,
       "page": 1603
+    },
+    "place": {
+      "id": "asuncion",
+      "printed": "Assumptionopoli",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-05-17",
+    "title": "Assumptionopoli, ad homines cultura excultos, operum conduc-",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-05-17",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-80-1988-ocr.pdf",
+      "shelf": "aas/1988",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 80,
+      "year": 1988,
+      "page": 1612
     },
     "place": {
       "id": "asuncion",
@@ -47079,6 +51573,79 @@
       "volume": 81,
       "year": 1989,
       "page": 231
+    },
+    "place": {
+      "id": "salzburg",
+      "printed": "Salisburgi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1988-06-23",
+    "title": "Vindobonae, christifidelibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-06-23",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 211
+    },
+    "place": {
+      "id": "vienna",
+      "printed": "Vindobonae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1988-06-24",
+    "title": "In aëronavium portu Trausford, christifidelibus ex Austria, Hungaria et Croatia",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-06-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 222
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-06-26",
+    "title": "Salisburgi, ad homines cultura excultos, diurnarios, artium cultores",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-06-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 240
     },
     "place": {
       "id": "salzburg",
@@ -48205,6 +52772,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1988-09-18",
+    "title": "Ad christifideles",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-09-18",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 350
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1988-09-23",
     "title": "Ad exc.mum virum Ioannem B. Raimond, Galliae apud Sedem Ap. legatum",
     "idStatus": "provisional",
@@ -48573,6 +53161,53 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-10-08-1",
+    "title": "Argentorati, ad plenarium coetum supremi Consilii rebus Europaeis procurandis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-10-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 675
+    },
+    "place": {
+      "id": "strasbourg",
+      "printed": "Argentorati",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-10-08-2",
+    "title": "Ad cognitores iudiciorum quae, secundum normas Europeae conventionis, de hominum iuribus tuendis sunt habenda . . .*",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-10-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 683
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1988-10-09",
     "title": "Ad magistrum et cives, XX expleto saeculo ab urbe Argentoratensi condita",
     "idStatus": "provisional",
@@ -48591,6 +53226,53 @@
       "volume": 81,
       "year": 1989,
       "page": 686
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-10-10",
+    "title": "Nanceii, iis qui ad synodum dioecesanam celebrandam sunt vocati",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-10-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 689
+    },
+    "place": {
+      "id": "nancy",
+      "printed": "Nanceii",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-10-11",
+    "title": "Sodalibus publici legumlatorum coetus ex quibusdam Europae civitatibus Argentorati congregatis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-10-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 694
     }
   },
   {
@@ -51969,6 +56651,27 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1989-04-30",
+    "title": "Ob decretos Victoriae Rosoamanarivo Beatorum honores",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1989-04-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 1231
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/novissimam-suis-1989",
     "title": "Novissimam suis",
     "idStatus": "minted",
@@ -52404,6 +57107,53 @@
     "place": {
       "id": "oslo",
       "printed": "Osloae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1989-06-03",
+    "title": "In magnis hortis Islandensium regionibus, vulgo Thingvellir cognominati^, christifidelibus et seiunctis fratribus",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1989-06-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 1339
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1989-06-05",
+    "title": "Helsinkii, sodalibus consociationis vulgo «Paasikivi» cognominatae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1989-06-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 1345
+    },
+    "place": {
+      "id": "helsinki",
+      "printed": "Helsinkii",
       "source": "aas-index"
     }
   },
@@ -53927,6 +58677,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1989-10-10",
+    "title": "Iogiacartae, Christifidelibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1989-10-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 164
+    },
+    "place": {
+      "id": "yogyakarta",
+      "printed": "Iogiacartae",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/world-food-day-1989",
     "title": "IX Giornata Mondiale dell'Alimentazione, 1989",
     "idStatus": "minted",
@@ -53998,6 +58774,32 @@
     "place": {
       "id": "jakarta",
       "printed": "Iacartae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1989-10-14",
+    "title": "In Ludoviciano Portu, Christifidelibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1989-10-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 181
+    },
+    "place": {
+      "id": "port-louis",
+      "printed": "Ludoviciano Portu",
       "source": "aas-index"
     }
   },
@@ -55615,6 +60417,58 @@
     "sourceGenreLabel": "messages/communications"
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1990-01-26",
+    "title": "Praiae, in Fortunatis Insulis, Christifidelibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-01-26",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 804
+    },
+    "place": {
+      "id": "praia",
+      "printed": "Praiae, in Fortunatis Insulis",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1990-01-28",
+    "title": "Bamaci, in Malia, Christifidelibus",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-01-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 811
+    },
+    "place": {
+      "id": "bamako",
+      "printed": "Bamaci, in Malia",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1990-01-29",
     "title": "Uagadugi, in aedibus Consilii CEAO nuncupati, ad civiles auctoritates",
     "idStatus": "provisional",
@@ -57100,6 +61954,136 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1990-05-07",
+    "title": "Vera Cruce, V exeunte saeculo ab Evangelio in Mexico nuntiato",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-05-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 1408
+    },
+    "place": {
+      "id": "veracruz",
+      "printed": "Vera Cruce",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1990-05-08",
+    "title": "Ioannopoli a Lacubus, ad iuventam",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-05-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 1415
+    },
+    "place": {
+      "id": "san-juan-de-los-lagos",
+      "printed": "Ioannopoli a Lacubus",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1990-05-09",
+    "title": "Durangi, ad moderatores machinariarum bonis gignendis societatum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 1421
+    },
+    "place": {
+      "id": "durango",
+      "printed": "Durangi",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1990-05-10",
+    "title": "Chihuahuae, ad coniuges Christianos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-05-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 1428
+    },
+    "place": {
+      "id": "chihuahua",
+      "printed": "Chihuahuae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1990-05-11",
+    "title": "Tuxtlae, ad autochthones vulgo Trotzil et Zoque cognominatos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-05-11",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-82-1990-ocr.pdf",
+      "shelf": "aas/1990",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 82,
+      "year": 1990,
+      "page": 1434
+    },
+    "place": {
+      "id": "tuxtla-gutierrez",
+      "printed": "Tuxtlae",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1990-05-12",
     "title": "Mexicopoli, ad episcopos",
     "idStatus": "provisional",
@@ -58435,6 +63419,58 @@
     "place": {
       "id": "kigali",
       "printed": "Kigaliae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1990-09-10",
+    "title": "In Litore Eburneo, ad eos qui specialem coetum pro Africae Synodo episcoporum parant",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-09-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-83-1991-ocr.pdf",
+      "shelf": "aas/1991",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 83,
+      "year": 1991,
+      "page": 224
+    },
+    "place": {
+      "id": "ivory-coast",
+      "printed": "Litore Eburneo",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1990-09-10",
+    "title": "In Litore Eburneo, dum novum templum D. N. a Pace dedicat",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1990-09-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-83-1991-ocr.pdf",
+      "shelf": "aas/1991",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 83,
+      "year": 1991,
+      "page": 230
+    },
+    "place": {
+      "id": "ivory-coast",
+      "printed": "Litore Eburneo",
       "source": "aas-index"
     }
   },
@@ -62573,6 +67609,75 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1991-08-15",
+    "title": "In coenobio Claromontano ad eos qui conventui de Sacra Theologia ab omnibus nationibus interfuerunt habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1991-08-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-84-1992-ocr.pdf",
+      "shelf": "aas/1992",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 84,
+      "year": 1992,
+      "page": 885
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1991-08-15",
+    "title": "In area templi sanctuarii Beatae Mariae Virginis Claromontanae ad iuventam ex omnibus nationibus congregatami habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1991-08-15",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-84-1992-ocr.pdf",
+      "shelf": "aas/1992",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 84,
+      "year": 1992,
+      "page": 878
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1991-08-16",
+    "title": "Strigoniae, in area metropolitam templi ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1991-08-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-84-1992-ocr.pdf",
+      "shelf": "aas/1992",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 84,
+      "year": 1992,
+      "page": 892
+    },
+    "place": {
+      "id": "esztergom",
+      "printed": "Strigoniae",
+      "source": "aas-index",
+      "venue": "in area metropolitam templi"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1991-08-20",
     "title": "Budapestini, ad Hungariae episcopos habita",
     "idStatus": "provisional",
@@ -62591,6 +67696,32 @@
       "volume": 84,
       "year": 1992,
       "page": 903
+    },
+    "place": {
+      "id": "budapest",
+      "printed": "Budapestini",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1991-08-20",
+    "title": "Budapestini, in festo sancti Stephani Hungariae regis, ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1991-08-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-84-1992-ocr.pdf",
+      "shelf": "aas/1992",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 84,
+      "year": 1992,
+      "page": 897
     },
     "place": {
       "id": "budapest",
@@ -63290,6 +68421,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1991-10-14",
+    "title": "Sancti Ludovici in Maragnano ad Christifideles congregatos",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1991-10-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-84-1992-ocr.pdf",
+      "shelf": "aas/1992",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 84,
+      "year": 1992,
+      "page": 620
+    },
+    "place": {
+      "id": "sao-luis",
+      "printed": "Sancti Ludovici in Maragnano",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/constat-sanctum-patricium-1991",
     "title": "Constat Sanctum Patricium",
     "idStatus": "minted",
@@ -63312,6 +68469,32 @@
       "volume": 84,
       "year": 1992,
       "page": 197
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1991-10-16",
+    "title": "Cuiabae ad autochthones habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1991-10-16",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-84-1992-ocr.pdf",
+      "shelf": "aas/1992",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 84,
+      "year": 1992,
+      "page": 626
+    },
+    "place": {
+      "id": "cuiaba",
+      "printed": "Cuiabae",
+      "source": "aas-index"
     }
   },
   {
@@ -63387,6 +68570,32 @@
       "volume": 84,
       "year": 1992,
       "page": 949
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1991-10-20",
+    "title": "Salvatore in Brasilia ad pueros habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1991-10-20",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-84-1992-ocr.pdf",
+      "shelf": "aas/1992",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 84,
+      "year": 1992,
+      "page": 634
+    },
+    "place": {
+      "id": "salvador",
+      "printed": "Salvatore in Brasilia",
+      "source": "aas-index"
     }
   },
   {
@@ -64937,6 +70146,59 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-22-1",
+    "title": "Apud Dacariam, in Goreana insula habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-02-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 157
+    },
+    "place": {
+      "id": "dakar",
+      "printed": "Dacariam",
+      "source": "aas-index",
+      "near": true
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-22-2",
+    "title": "Dacariae, ad Muslimos habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-02-22",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 161
+    },
+    "place": {
+      "id": "dakar",
+      "printed": "Dacariae",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-23",
     "title": "Baniulae, ad Clericos, Religiososque habita",
     "idStatus": "provisional",
@@ -64959,6 +70221,32 @@
     "place": {
       "id": "banjul",
       "printed": "Baniulae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-02-25",
+    "title": "Konakriae, ad Christianae doctrinae institutores habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-02-25",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 175
+    },
+    "place": {
+      "id": "conakry",
+      "printed": "Konakriae",
       "source": "aas-index"
     }
   },
@@ -66453,6 +71741,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/homily-1992-06-06",
+    "title": "In Insula S. Thomae et Principis ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-06-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 500
+    },
+    "place": {
+      "id": "sao-tome-and-principe",
+      "printed": "Insula S. Thomae et Principis",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1992-06-07",
     "title": "Luandae, ad episcopos habita",
     "idStatus": "provisional",
@@ -66471,6 +71785,32 @@
       "volume": 85,
       "year": 1993,
       "page": 504
+    },
+    "place": {
+      "id": "luanda",
+      "printed": "Luandae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1992-06-07",
+    "title": "Luandae, V expleto saeculo ab Evangelio ibi nuntiato habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-06-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 510
     },
     "place": {
       "id": "luanda",
@@ -66501,6 +71841,79 @@
       "year": 1992
     },
     "sourceGenreLabel": "messages/missions"
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-06-08",
+    "title": "Intra fines dioecesis Mbanzacongensis ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-06-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 515
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-06-09-1",
+    "title": "Luandae, ad sodales Consilii ad parandum specialem coetum Synodi Episcoporum pro Africa habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-06-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 521
+    },
+    "place": {
+      "id": "luanda",
+      "printed": "Luandae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-06-09-2",
+    "title": "Benguelae, ad Christianae doctrinae institutores habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-06-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 525
+    },
+    "place": {
+      "id": "benguela",
+      "printed": "Benguelae",
+      "source": "aas-index"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/cum-dilexisset-1992",
@@ -67433,6 +72846,80 @@
       "id": "santo-domingo",
       "printed": "Sancti Dominici",
       "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1992-10-12",
+    "title": "Sancti Dominici, ineunte IV generali coetu episcoporum Americae Latinae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 808
+    },
+    "place": {
+      "id": "santo-domingo",
+      "printed": "Sancti Dominici",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1992-10-12",
+    "title": "Sancti Dominici, in templo sanctuario « de Altagracia » habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 802
+    },
+    "place": {
+      "id": "santo-domingo",
+      "printed": "Sancti Dominici",
+      "source": "aas-index",
+      "venue": "in templo sanctuario « de Altagracia »"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/message-1992-10-12",
+    "title": "Nuntius ad totius Americae autochthones",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1992-10-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 832
     }
   },
   {
@@ -68576,6 +74063,32 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1993-02-09",
+    "title": "Kampalae, ad sodales Secretariae Synodi pro Africa habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1993-02-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 947
+    },
+    "place": {
+      "id": "kampala",
+      "printed": "Kampalae",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/discourse-address-1993-02-10",
     "title": "Khartumiae, ad Reipublicae praesidem habita",
     "idStatus": "provisional",
@@ -68594,6 +74107,32 @@
       "volume": 85,
       "year": 1993,
       "page": 956
+    },
+    "place": {
+      "id": "khartoum",
+      "printed": "Khartumiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1993-02-10",
+    "title": "Khartumiae, ad Christifideles congregatos habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1993-02-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-85-1993-ocr.pdf",
+      "shelf": "aas/1993",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 85,
+      "year": 1993,
+      "page": 959
     },
     "place": {
       "id": "khartoum",
@@ -70087,6 +75626,32 @@
     "place": {
       "id": "seville",
       "printed": "Hispali",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1993-06-14",
+    "title": "Onobae, v expleto saeculo ab Evangelio in novo mundo nuntiato",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1993-06-14",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-86-1994-ocr.pdf",
+      "shelf": "aas/1994",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 86,
+      "year": 1994,
+      "page": 270
+    },
+    "place": {
+      "id": "huelva",
+      "printed": "Onobae",
       "source": "aas-index"
     }
   },

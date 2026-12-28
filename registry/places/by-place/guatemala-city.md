@@ -9,10 +9,11 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Guatemala](../by-country/GT.md) (`GT`)
 - Printed in the AAS index as: *Guatimalopoli*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1983-03-08` † | Guatimalopoli, in templo Sanctuario SS.mi Cordis Iesu, ad religiosos habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-03-08 | *Address at [Guatemala City](guatemala-city.md), 8 March 1983*, in templo Sanctuario SS.mi Cordis Iesu | *Guatimalopoli* | AAS 75/I (1983) 744 |
+| `mag:ioannes-paulus-ii/homily-1983-03-07` † | Guatimalopoli, in foro « Campo di Marte » habita | homily | `rp:ioannes-paulus-ii` | 1983-03-07 | *Homily at [Guatemala City](guatemala-city.md), 7 March 1983*, in foro « Campo di Marte » | *Guatimalopoli* | AAS 75/I (1983) 734 |
+| `mag:ioannes-paulus-ii/discourse-address-1983-03-08-2` † | Guatimalopoli, in templo Sanctuario SS.mi Cordis Iesu, ad religiosos habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-03-08 | *Address at [Guatemala City](guatemala-city.md), 8 March 1983*, in templo Sanctuario SS.mi Cordis Iesu | *Guatimalopoli* | AAS 75/I (1983) 744 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

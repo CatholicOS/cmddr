@@ -9,11 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Democratic Republic of the Congo](../by-country/CD.md) (`CD`)
 - Printed in the AAS index as: *Kinsasae*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1980-05-03-2` † | Kinsasae ad Carmelitas sanctimoniales aliasque religiosas habita. oblatio suipsius ad Christum Sponsum extollitur | discourse-address | `rp:ioannes-paulus-ii` | 1980-05-03 | *Address at [Kinshasa](kinshasa.md), 3 May 1980* | *Kinsasae* | AAS 72 (1980) 440 |
+| `mag:ioannes-paulus-ii/homily-1980-05-04` † | Kinsasae habita. de episcoporum officiis in Christi Ecclesia | homily | `rp:ioannes-paulus-ii` | 1980-05-04 | *Homily at [Kinshasa](kinshasa.md), 4 May 1980* | *Kinsasae* | AAS 72 (1980) 448 |
 | `mag:ioannes-paulus-ii/homily-1985-08-15` † | Kinsasae, ob decretos Mariae Clementinae, in saeculo Nengapeta A. Anwarite, Beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1985-08-15 | *Homily at [Kinshasa](kinshasa.md), 15 August 1985* | *Kinsasae* | AAS 78 (1986) 71 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

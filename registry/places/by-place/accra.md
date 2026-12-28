@@ -14,6 +14,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1980-05-08` † | Ad Exc.mum Virum Hilla Limann, Ganae Praesidem, Accrae habita: cultura Afrorum propria, ad bonum spirituale spectans, accurate tuenda aliisque hominibus offerenda | discourse-address | `rp:ioannes-paulus-ii` | 1980-05-08 | *Address at [Accra](accra.md), 8 May 1980* | *Accrae* | AAS 72 (1980) 502 |
-| `mag:ioannes-paulus-ii/discourse-address-1980-05-09-2` † | Accrae ad exterarum nationum Legatos habita adhortatio. inaequalitates inter homines sunt tollendae | discourse-address | `rp:ioannes-paulus-ii` | 1980-05-09 | *Address at [Accra](accra.md), 9 May 1980* | *Accrae* | AAS 72 (1980) 520 |
+| `mag:ioannes-paulus-ii/discourse-address-1980-05-09-3` † | Accrae ad exterarum nationum Legatos habita adhortatio. inaequalitates inter homines sunt tollendae | discourse-address | `rp:ioannes-paulus-ii` | 1980-05-09 | *Address at [Accra](accra.md), 9 May 1980* | *Accrae* | AAS 72 (1980) 520 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,11 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Austria](../by-country/AT.md) (`AT`)
 - Printed in the AAS index as: *Salisburgi*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1988-06-23-2` † | Salisburgi, Austriae episcopis | discourse-address | `rp:ioannes-paulus-ii` | 1988-06-23 | *Address at [Salzburg](salzburg.md), 23 June 1988* | *Salisburgi* | AAS 81 (1989) 231 |
+| `mag:ioannes-paulus-ii/discourse-address-1988-06-26` † | Salisburgi, ad homines cultura excultos, diurnarios, artium cultores | discourse-address | `rp:ioannes-paulus-ii` | 1988-06-26 | *Address at [Salzburg](salzburg.md), 26 June 1988* | *Salisburgi* | AAS 81 (1989) 240 |
 | `mag:ioannes-paulus-ii/discourse-address-1988-06-27` † | Salisburgi, christianis fratribus seiunctis | discourse-address | `rp:ioannes-paulus-ii` | 1988-06-27 | *Address at [Salzburg](salzburg.md), 27 June 1988* | *Salisburgi* | AAS 81 (1989) 246 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

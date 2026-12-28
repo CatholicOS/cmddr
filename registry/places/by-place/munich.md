@@ -9,10 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Germany](../by-country/DE.md) (`DE`)
 - Printed in the AAS index as: *Monacensi*, *Monachii*
 
-3 documents.
+5 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/discourse-address-1980-11-19-1` † | Monachii, in regio palatio Wittelsbach, ad auctores, scaenicos artifices, musicae artis nec non formae et figurae peritos atque diurnarios habita ' | discourse-address | `rp:ioannes-paulus-ii` | 1980-11-19 | *Address at [Munich](munich.md), 19 November 1980*, in regio palatio Wittelsbach | *Monachii* | AAS 73 (1981) 112 |
+| `mag:ioannes-paulus-ii/homily-1980-11-19` † | Monachii, in « Theresienwiese » foro, ad iuventam habita : qui hominem in loco Dei ponit veritatem salvificam numquam agnoscet | homily | `rp:ioannes-paulus-ii` | 1980-11-19 | *Homily at [Munich](munich.md), 19 November 1980* | *Monachii* | AAS 73 (1981) 105 |
 | `mag:ioannes-paulus-ii/homily-1987-05-03` † | Monachii, ob decretos Ruperto Mayer Beatorum honores | homily | `rp:ioannes-paulus-ii` | 1987-05-03 | *Homily at [Munich](munich.md), 3 May 1987* | *Monachii* | AAS 80 (1988) 319 |
 | `mag:benedictus-xvi/homily-2006-09-10-1` † | Homilia in celebratione eucharistica Monachii habita apud « Neuen Messe » | homily | `rp:benedictus-xvi` | 2006-09-10 | *Homily at [Munich](munich.md), 10 September 2006* | *Monachii* | AAS 98 (2006) 707 |
 | `mag:benedictus-xvi/homily-2006-09-10-2` † | Vesperarum celebratione in cathedrali templo Monacensi | homily | `rp:benedictus-xvi` | 2006-09-10 | *Homily at [Munich](munich.md), 10 September 2006*, in cathedrali templo | *Monacensi* | AAS 98 (2006) 712 |

@@ -7,17 +7,22 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q270](https://www.wikidata.org/wiki/Q270)
 - Country: [Poland](../by-country/PL.md) (`PL`)
-- Printed in the AAS index as: *Varsaviae*
+- Printed in the AAS index as: *Varsaviae*, *Varsaviani*, *Varsaviensi*
 
-10 documents.
+15 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/homily-1983-06-16` † | In cathedrali templo Varsaviensi habita | homily | `rp:ioannes-paulus-ii` | 1983-06-16 | *Homily at [Warsaw](warsaw.md), 16 June 1983*, in cathedrali templo | *Varsaviensi* | AAS 75/I (1983) 891 |
 | `mag:ioannes-paulus-ii/discourse-address-1983-06-17-1` † | Varsaviae, ad civiles Auctoritates in palatio «del Belvedere» habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-06-17 | *Address at [Warsaw](warsaw.md), 17 June 1983* | *Varsaviae* | AAS 75/I (1983) 896 |
 | `mag:ioannes-paulus-ii/discourse-address-1983-06-17-2` † | Varsaviae, ad Christianos fratres a Sede Apostolica seiunctos | discourse-address | `rp:ioannes-paulus-ii` | 1983-06-17 | *Address at [Warsaw](warsaw.md), 17 June 1983* | *Varsaviae* | AAS 75/I (1983) 900 |
 | `mag:ioannes-paulus-ii/discourse-address-1983-06-17-3` † | Varsaviae, ad academicas Auctoritates Universitatis Catholicae Lublinensis | discourse-address | `rp:ioannes-paulus-ii` | 1983-06-17 | *Address at [Warsaw](warsaw.md), 17 June 1983* | *Varsaviae* | AAS 75/I (1983) 904 |
-| `mag:ioannes-paulus-ii/discourse-address-1987-06-08` † | Varsaviae, ad Exc.mum Praesidem supremi Consilii rei publicae administrandae et civiles Auctoritates | discourse-address | `rp:ioannes-paulus-ii` | 1987-06-08 | *Address at [Warsaw](warsaw.md), 8 June 1987* | *Varsaviae* | AAS 80 (1988) 386 |
-| `mag:ioannes-paulus-ii/discourse-address-1987-06-14` † | Varsaviae, episcopis | discourse-address | `rp:ioannes-paulus-ii` | 1987-06-14 | *Address at [Warsaw](warsaw.md), 14 June 1987* | *Varsaviae* | AAS 80 (1988) 488 |
+| `mag:ioannes-paulus-ii/homily-1983-06-17` † | Varsaviae, ad Christifideles in stadio «X Anno» congregatos | homily | `rp:ioannes-paulus-ii` | 1983-06-17 | *Homily at [Warsaw](warsaw.md), 17 June 1983* | *Varsaviae* | AAS 75/I (1983) 906 |
+| `mag:ioannes-paulus-ii/discourse-address-1987-06-08-1` † | In aëronavium portu « Okeeie », apud Varsaviani | discourse-address | `rp:ioannes-paulus-ii` | 1987-06-08 | *Address near [Warsaw](warsaw.md), 8 June 1987* | *Varsaviani* | AAS 80 (1988) 384 |
+| `mag:ioannes-paulus-ii/discourse-address-1987-06-08-2` † | Varsaviae, ad Exc.mum Praesidem supremi Consilii rei publicae administrandae et civiles Auctoritates | discourse-address | `rp:ioannes-paulus-ii` | 1987-06-08 | *Address at [Warsaw](warsaw.md), 8 June 1987* | *Varsaviae* | AAS 80 (1988) 386 |
+| `mag:ioannes-paulus-ii/homily-1987-06-13` † | Varsaviae, in templo S. Crucis, ad homines studiis et artibus liberalibus excultos | homily | `rp:ioannes-paulus-ii` | 1987-06-13 | *Homily at [Warsaw](warsaw.md), 13 June 1987*, in templo S. Crucis | *Varsaviae* | AAS 80 (1988) 476 |
+| `mag:ioannes-paulus-ii/discourse-address-1987-06-14-1` † | Varsaviae, episcopis | discourse-address | `rp:ioannes-paulus-ii` | 1987-06-14 | *Address at [Warsaw](warsaw.md), 14 June 1987* | *Varsaviae* | AAS 80 (1988) 488 |
+| `mag:ioannes-paulus-ii/discourse-address-1987-06-14-2` † | In Varsaviensi aëronavium portu ad Urbem reversurus | discourse-address | `rp:ioannes-paulus-ii` | 1987-06-14 | *Address at [Warsaw](warsaw.md), 14 June 1987*, in aëronavium portu | *Varsaviensi* | AAS 80 (1988) 493 |
 | `mag:ioannes-paulus-ii/homily-1987-06-14` † | Varsaviae, ob decretos Michaeli Kozal Beatorum honores, exeunte Eucharistico ex universa Polonia conventu | homily | `rp:ioannes-paulus-ii` | 1987-06-14 | *Homily at [Warsaw](warsaw.md), 14 June 1987* | *Varsaviae* | AAS 80 (1988) 482 |
 | `mag:ioannes-paulus-ii/discourse-address-1991-06-08-1` † | Varsaviae, ad Reipublicae Praesidem et civiles Auctoritates habita | discourse-address | `rp:ioannes-paulus-ii` | 1991-06-08 | *Address at [Warsaw](warsaw.md), 8 June 1991* | *Varsaviae* | AAS 84 (1992) 367 |
 | `mag:ioannes-paulus-ii/discourse-address-1991-06-08-2` † | Varsaviae, ad nationum Legatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1991-06-08 | *Address at [Warsaw](warsaw.md), 8 June 1991* | *Varsaviae* | AAS 84 (1992) 371 |

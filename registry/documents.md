@@ -7,7 +7,7 @@ for a document in an annual series (`series.id` and `series.year`; the occasion 
 signed). The issuer segment is always the local part of `issuerId`, so conciliar documents namespace under
 their council and record the promulgating pope separately. See the design specs for the minting rules.
 
-**15818 documents**, of which 7267 carry a provisional identifier — the source prints no incipit for them, so their id is genre-and-date based and may be re-minted.
+**16040 documents**, of which 7487 carry a provisional identifier — the source prints no incipit for them, so their id is genre-and-date based and may be re-minted.
 
 Every document appears in both views below; neither is a subset of the other.
 
@@ -28,11 +28,11 @@ Every document appears in both views below; neither is a subset of the other.
 | [`oec:vatican-ii`](documents/by-issuer/vatican-ii.md) | 16 | 1963-12-04 – 1965-12-07 | — (conciliar) |
 | [`syn:synodus-episcoporum-1971`](documents/by-issuer/synodus-episcoporum-1971.md) | 2 | 1971-11-30 – 1971-11-30 | — (synod); AAS index 1971–1971 (2 AAS-only) |
 | [`rp:ioannes-paulus-i`](documents/by-issuer/ioannes-paulus-i.md) | 17 | 1978-08-27 – 1978-09-28 | apost_letters, letters; AAS index 1978–1978 (10 AAS-only) |
-| [`rp:ioannes-paulus-ii`](documents/by-issuer/ioannes-paulus-ii.md) | 4593 | 1978-10-17 – 2005-04-01 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/tourism, messages/literacy, messages/urbi; AAS index 1978–2006 (2488 AAS-only) |
+| [`rp:ioannes-paulus-ii`](documents/by-issuer/ioannes-paulus-ii.md) | 4814 | 1978-10-17 – 2005-04-01 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/tourism, messages/literacy, messages/urbi; AAS index 1978–2006 (2709 AAS-only) |
 | [`syn:synodus-nederlandiae-1980`](documents/by-issuer/synodus-nederlandiae-1980.md) | 1 | 1980-01-31 – 1980-01-31 | — (synod); AAS index 1980–1980 (1 AAS-only) |
 | [`rp:benedictus-xvi`](documents/by-issuer/benedictus-xvi.md) | 1157 | 2005-04-20 – 2013-02-28 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/urbi; AAS index 2005–2021 (856 AAS-only) |
 | [`syn:synodus-episcoporum-2005`](documents/by-issuer/synodus-episcoporum-2005.md) | 2 | 2005-10-22 – 2005-10-22 | — (synod); AAS index 2005–2005 (2 AAS-only) |
-| [`rp:franciscus-i`](documents/by-issuer/franciscus-i.md) | 2189 | 2013-03-13 – 2025-04-20 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/poveri, messages/nonni, messages/bambini, messages/cura-creato, messages/urbi; AAS index 2013–2024 (1823 AAS-only) |
+| [`rp:franciscus-i`](documents/by-issuer/franciscus-i.md) | 2190 | 2013-03-13 – 2025-04-20 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/poveri, messages/nonni, messages/bambini, messages/cura-creato, messages/urbi; AAS index 2013–2024 (1824 AAS-only) |
 | [`syn:synodus-episcoporum-2014`](documents/by-issuer/synodus-episcoporum-2014.md) | 1 | 2014-10-18 – 2014-10-18 | — (synod); AAS index 2014–2014 (1 AAS-only) |
 | [`syn:synodus-episcoporum-2015`](documents/by-issuer/synodus-episcoporum-2015.md) | 1 | 2015-10-24 – 2015-10-24 | — (synod); AAS index 2015–2015 (1 AAS-only) |
 | [`syn:synodus-episcoporum-2018`](documents/by-issuer/synodus-episcoporum-2018.md) | 1 | 2018-10-27 – 2018-10-27 | — (synod); AAS index 2018–2018 (1 AAS-only) |
@@ -50,13 +50,14 @@ Every document appears in both views below; neither is a subset of the other.
 | [`constitution`](documents/by-genre/constitution.md) | 6 | 1870-04-24 – 1965-12-07 |
 | [`declaration`](documents/by-genre/declaration.md) | 3 | 1965-10-28 – 1965-12-07 |
 | [`decree`](documents/by-genre/decree.md) | 9 | 1963-12-04 – 1965-12-07 |
-| [`discourse-address`](documents/by-genre/discourse-address.md) | 5243 | 1848-04-29 – 2024-11-28 |
+| [`discourse-address`](documents/by-genre/discourse-address.md) | 5356 | 1848-04-29 – 2024-11-28 |
 | [`encyclical`](documents/by-genre/encyclical.md) | 287 | 1740-12-03 – 2026-05-15 |
-| [`homily`](documents/by-genre/homily.md) | 1132 | 1920-05-13 – 2025-02-01 |
-| [`letter`](documents/by-genre/letter.md) | 1774 | 1863-12-21 – 2024-11-21 |
-| [`message`](documents/by-genre/message.md) | 620 | 1960-12-22 – 2026-08-15 |
-| [`papal-bull`](documents/by-genre/papal-bull.md) | 2593 | 1749-03-15 – 2026-01-08 |
-| [`prayer`](documents/by-genre/prayer.md) | 1 (12 with narrower genres) | 1961-09-29 – 1961-09-29 |
+| [`homily`](documents/by-genre/homily.md) | 1232 | 1920-05-13 – 2025-02-01 |
+| [`letter`](documents/by-genre/letter.md) | 1775 | 1863-12-21 – 2024-11-21 |
+| [`message`](documents/by-genre/message.md) | 621 | 1960-12-22 – 2026-08-15 |
+| [`note`](documents/by-genre/note.md) | 1 | 2024-11-24 – 2024-11-24 |
+| [`papal-bull`](documents/by-genre/papal-bull.md) | 2594 | 1749-03-15 – 2026-01-08 |
+| [`prayer`](documents/by-genre/prayer.md) | 6 (17 with narrower genres) | 1961-09-29 – 1984-05-06 |
 | [`synodal-document`](documents/by-genre/synodal-document.md) | 9 | 1971-11-30 – 2024-10-26 |
 | [`unmapped`](documents/by-genre/unmapped.md) | 5 | 1846-07-16 – 1849-02-14 |
 | [`urbi-et-orbi`](documents/by-genre/urbi-et-orbi.md) | 145 | 1952-04-13 – 2026-04-05 |
@@ -73,7 +74,7 @@ A keyword is a descriptive subject tag and carries no claim about authority.
 
 ## By country
 
-The homilies and addresses whose line in the AAS index prints where they were given: 852 documents,
+The homilies and addresses whose line in the AAS index prints where they were given: 1015 documents,
 each with a `place` mapped to `data/gazetteer.json`. A country's page lists its places, each linking to the
 page of the place, and the acts at a site appear under the country of the place it lies within (St Peter's
 Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). Jerusalem lies in no single country and is counted under each of `IL` and `PS`.
@@ -81,103 +82,121 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | Country | Documents | Places |
 | --- | --- | --- |
 | [Albania](places/by-country/AL.md) (`AL`) | 2 | 2 |
-| [Angola](places/by-country/AO.md) (`AO`) | 3 | 1 |
-| [Argentina](places/by-country/AR.md) (`AR`) | 4 | 2 |
+| [Angola](places/by-country/AO.md) (`AO`) | 6 | 2 |
+| [Argentina](places/by-country/AR.md) (`AR`) | 8 | 5 |
 | [Armenia](places/by-country/AM.md) (`AM`) | 3 | 2 |
-| [Australia](places/by-country/AU.md) (`AU`) | 9 | 2 |
-| [Austria](places/by-country/AT.md) (`AT`) | 6 | 2 |
+| [Australia](places/by-country/AU.md) (`AU`) | 13 | 5 |
+| [Austria](places/by-country/AT.md) (`AT`) | 11 | 2 |
 | [Azerbaijan](places/by-country/AZ.md) (`AZ`) | 3 | 1 |
 | [Bahamas](places/by-country/BS.md) (`BS`) | 1 | 1 |
 | [Bangladesh](places/by-country/BD.md) (`BD`) | 1 | 1 |
-| [Belgium](places/by-country/BE.md) (`BE`) | 3 | 2 |
+| [Belgium](places/by-country/BE.md) (`BE`) | 5 | 3 |
+| [Belize](places/by-country/BZ.md) (`BZ`) | 1 | 1 |
 | [Benin](places/by-country/BJ.md) (`BJ`) | 3 | 1 |
-| [Brazil](places/by-country/BR.md) (`BR`) | 6 | 4 |
+| [Bolivia](places/by-country/BO.md) (`BO`) | 2 | 2 |
+| [Brazil](places/by-country/BR.md) (`BR`) | 21 | 12 |
 | [Bulgaria](places/by-country/BG.md) (`BG`) | 4 | 1 |
 | [Burkina Faso](places/by-country/BF.md) (`BF`) | 1 | 1 |
 | [Burundi](places/by-country/BI.md) (`BI`) | 1 | 1 |
-| [Cameroon](places/by-country/CM.md) (`CM`) | 2 | 1 |
-| [Canada](places/by-country/CA.md) (`CA`) | 7 | 5 |
+| [Cameroon](places/by-country/CM.md) (`CM`) | 3 | 1 |
+| [Canada](places/by-country/CA.md) (`CA`) | 10 | 8 |
+| [Cape Verde](places/by-country/CV.md) (`CV`) | 1 | 1 |
+| [Central African Republic](places/by-country/CF.md) (`CF`) | 1 | 1 |
 | [Chad](places/by-country/TD.md) (`TD`) | 1 | 1 |
-| [Chile](places/by-country/CL.md) (`CL`) | 3 | 2 |
-| [Colombia](places/by-country/CO.md) (`CO`) | 15 | 4 |
-| [Costa Rica](places/by-country/CR.md) (`CR`) | 1 | 1 |
+| [Chile](places/by-country/CL.md) (`CL`) | 7 | 3 |
+| [Colombia](places/by-country/CO.md) (`CO`) | 19 | 6 |
+| [Costa Rica](places/by-country/CR.md) (`CR`) | 3 | 1 |
 | [Croatia](places/by-country/HR.md) (`HR`) | 1 | 1 |
 | [Cuba](places/by-country/CU.md) (`CU`) | 1 | 1 |
 | [Cyprus](places/by-country/CY.md) (`CY`) | 1 | 1 |
 | [Czech Republic](places/by-country/CZ.md) (`CZ`) | 4 | 3 |
-| [Democratic Republic of the Congo](places/by-country/CD.md) (`CD`) | 2 | 1 |
+| [Democratic Republic of the Congo](places/by-country/CD.md) (`CD`) | 4 | 2 |
 | [Denmark](places/by-country/DK.md) (`DK`) | 2 | 2 |
-| [Dominican Republic](places/by-country/DO.md) (`DO`) | 2 | 1 |
+| [Dominican Republic](places/by-country/DO.md) (`DO`) | 4 | 1 |
+| [Ecuador](places/by-country/EC.md) (`EC`) | 4 | 3 |
+| [El Salvador](places/by-country/SV.md) (`SV`) | 1 | 1 |
 | [Equatorial Guinea](places/by-country/GQ.md) (`GQ`) | 1 | 1 |
 | [Fiji](places/by-country/FJ.md) (`FJ`) | 1 | 1 |
-| [France](places/by-country/FR.md) (`FR`) | 8 | 4 |
+| [Finland](places/by-country/FI.md) (`FI`) | 1 | 1 |
+| [France](places/by-country/FR.md) (`FR`) | 12 | 7 |
 | [Gabon](places/by-country/GA.md) (`GA`) | 1 | 1 |
 | [Gambia](places/by-country/GM.md) (`GM`) | 1 | 1 |
-| [Germany](places/by-country/DE.md) (`DE`) | 15 | 9 |
-| [Ghana](places/by-country/GH.md) (`GH`) | 3 | 2 |
+| [Germany](places/by-country/DE.md) (`DE`) | 22 | 11 |
+| [Ghana](places/by-country/GH.md) (`GH`) | 5 | 2 |
 | [Greece](places/by-country/GR.md) (`GR`) | 1 | 1 |
 | [Guam](places/by-country/GU.md) (`GU`) | 1 | 1 |
-| [Guatemala](places/by-country/GT.md) (`GT`) | 1 | 1 |
-| [Guinea](places/by-country/GN.md) (`GN`) | 1 | 1 |
+| [Guatemala](places/by-country/GT.md) (`GT`) | 3 | 2 |
+| [Guinea](places/by-country/GN.md) (`GN`) | 2 | 1 |
 | [Haiti](places/by-country/HT.md) (`HT`) | 2 | 1 |
-| [Hungary](places/by-country/HU.md) (`HU`) | 4 | 1 |
-| [India](places/by-country/IN.md) (`IN`) | 1 | 1 |
-| [Indonesia](places/by-country/ID.md) (`ID`) | 2 | 1 |
+| [Honduras](places/by-country/HN.md) (`HN`) | 2 | 2 |
+| [Hungary](places/by-country/HU.md) (`HU`) | 6 | 2 |
+| [India](places/by-country/IN.md) (`IN`) | 9 | 4 |
+| [Indonesia](places/by-country/ID.md) (`ID`) | 3 | 2 |
 | [Israel](places/by-country/IL.md) (`IL`) | 1 | 1 |
-| [Italy](places/by-country/IT.md) (`IT`) | 174 | 69 |
-| [Ivory Coast](places/by-country/CI.md) (`CI`) | 1 | 1 |
-| [Japan](places/by-country/JP.md) (`JP`) | 4 | 1 |
+| [Italy](places/by-country/IT.md) (`IT`) | 171 | 69 |
+| [Ivory Coast](places/by-country/CI.md) (`CI`) | 3 | 2 |
+| [Japan](places/by-country/JP.md) (`JP`) | 5 | 2 |
 | [Jordan](places/by-country/JO.md) (`JO`) | 2 | 2 |
-| [Kenya](places/by-country/KE.md) (`KE`) | 3 | 1 |
+| [Kenya](places/by-country/KE.md) (`KE`) | 6 | 1 |
 | [Latvia](places/by-country/LV.md) (`LV`) | 1 | 1 |
 | [Lebanon](places/by-country/LB.md) (`LB`) | 1 | 1 |
 | [Lesotho](places/by-country/LS.md) (`LS`) | 1 | 1 |
 | [Liechtenstein](places/by-country/LI.md) (`LI`) | 1 | 1 |
 | [Lithuania](places/by-country/LT.md) (`LT`) | 2 | 1 |
-| [Madagascar](places/by-country/MG.md) (`MG`) | 8 | 1 |
+| [Luxembourg](places/by-country/LU.md) (`LU`) | 2 | 1 |
+| [Madagascar](places/by-country/MG.md) (`MG`) | 7 | 1 |
 | [Malawi](places/by-country/MW.md) (`MW`) | 1 | 1 |
+| [Mali](places/by-country/ML.md) (`ML`) | 1 | 1 |
 | [Malta](places/by-country/MT.md) (`MT`) | 4 | 3 |
-| [Mauritius](places/by-country/MU.md) (`MU`) | 2 | 1 |
-| [Mexico](places/by-country/MX.md) (`MX`) | 6 | 4 |
+| [Mauritius](places/by-country/MU.md) (`MU`) | 3 | 1 |
+| [Mexico](places/by-country/MX.md) (`MX`) | 11 | 8 |
 | [Mongolia](places/by-country/MN.md) (`MN`) | 1 | 1 |
 | [Morocco](places/by-country/MA.md) (`MA`) | 1 | 1 |
-| [Mozambique](places/by-country/MZ.md) (`MZ`) | 5 | 1 |
-| [Netherlands](places/by-country/NL.md) (`NL`) | 1 | 1 |
+| [Mozambique](places/by-country/MZ.md) (`MZ`) | 4 | 1 |
+| [Netherlands](places/by-country/NL.md) (`NL`) | 2 | 2 |
 | [New Zealand](places/by-country/NZ.md) (`NZ`) | 1 | 1 |
+| [Nicaragua](places/by-country/NI.md) (`NI`) | 2 | 2 |
 | [Nigeria](places/by-country/NG.md) (`NG`) | 3 | 2 |
-| [North Macedonia](places/by-country/MK.md) (`MK`) | 4 | 1 |
+| [North Macedonia](places/by-country/MK.md) (`MK`) | 3 | 1 |
 | [Norway](places/by-country/NO.md) (`NO`) | 1 | 1 |
 | [Palestine](places/by-country/PS.md) (`PS`) | 1 | 1 |
-| [Panama](places/by-country/PA.md) (`PA`) | 1 | 1 |
+| [Panama](places/by-country/PA.md) (`PA`) | 2 | 2 |
 | [Papua New Guinea](places/by-country/PG.md) (`PG`) | 3 | 2 |
-| [Paraguay](places/by-country/PY.md) (`PY`) | 2 | 2 |
-| [Peru](places/by-country/PE.md) (`PE`) | 3 | 1 |
-| [Philippines](places/by-country/PH.md) (`PH`) | 8 | 3 |
-| [Poland](places/by-country/PL.md) (`PL`) | 27 | 12 |
+| [Paraguay](places/by-country/PY.md) (`PY`) | 3 | 2 |
+| [Peru](places/by-country/PE.md) (`PE`) | 5 | 4 |
+| [Philippines](places/by-country/PH.md) (`PH`) | 16 | 7 |
+| [Poland](places/by-country/PL.md) (`PL`) | 44 | 16 |
 | [Portugal](places/by-country/PT.md) (`PT`) | 17 | 3 |
 | [Republic of the Congo](places/by-country/CG.md) (`CG`) | 2 | 1 |
 | [Réunion](places/by-country/RE.md) (`RE`) | 1 | 1 |
 | [Romania](places/by-country/RO.md) (`RO`) | 5 | 2 |
 | [Rwanda](places/by-country/RW.md) (`RW`) | 1 | 1 |
-| [Senegal](places/by-country/SN.md) (`SN`) | 2 | 2 |
+| [São Tomé and Príncipe](places/by-country/ST.md) (`ST`) | 1 | 1 |
+| [Senegal](places/by-country/SN.md) (`SN`) | 4 | 2 |
+| [Seychelles](places/by-country/SC.md) (`SC`) | 1 | 1 |
+| [Singapore](places/by-country/SG.md) (`SG`) | 1 | 1 |
 | [Slovakia](places/by-country/SK.md) (`SK`) | 4 | 3 |
 | [Slovenia](places/by-country/SI.md) (`SI`) | 1 | 1 |
-| [South Korea](places/by-country/KR.md) (`KR`) | 3 | 2 |
+| [Solomon Islands](places/by-country/SB.md) (`SB`) | 1 | 1 |
+| [South Korea](places/by-country/KR.md) (`KR`) | 6 | 3 |
 | [South Sudan](places/by-country/SS.md) (`SS`) | 1 | 1 |
-| [Spain](places/by-country/ES.md) (`ES`) | 13 | 6 |
+| [Spain](places/by-country/ES.md) (`ES`) | 18 | 9 |
 | [Sri Lanka](places/by-country/LK.md) (`LK`) | 3 | 1 |
-| [Sudan](places/by-country/SD.md) (`SD`) | 1 | 1 |
+| [Sudan](places/by-country/SD.md) (`SD`) | 2 | 1 |
 | [Sweden](places/by-country/SE.md) (`SE`) | 1 | 1 |
-| [Switzerland](places/by-country/CH.md) (`CH`) | 7 | 3 |
+| [Switzerland](places/by-country/CH.md) (`CH`) | 10 | 6 |
 | [Tanzania](places/by-country/TZ.md) (`TZ`) | 1 | 1 |
 | [Thailand](places/by-country/TH.md) (`TH`) | 6 | 1 |
 | [Timor-Leste](places/by-country/TL.md) (`TL`) | 1 | 1 |
+| [Togo](places/by-country/TG.md) (`TG`) | 1 | 1 |
 | [Tunisia](places/by-country/TN.md) (`TN`) | 1 | 1 |
 | [Turkey](places/by-country/TR.md) (`TR`) | 4 | 4 |
-| [Uganda](places/by-country/UG.md) (`UG`) | 2 | 1 |
-| [United Kingdom](places/by-country/GB.md) (`GB`) | 8 | 5 |
-| [United States](places/by-country/US.md) (`US`) | 3 | 2 |
+| [Uganda](places/by-country/UG.md) (`UG`) | 3 | 1 |
+| [United Kingdom](places/by-country/GB.md) (`GB`) | 10 | 6 |
+| [United States](places/by-country/US.md) (`US`) | 8 | 7 |
+| [Uruguay](places/by-country/UY.md) (`UY`) | 1 | 1 |
 | [Vatican City](places/by-country/VA.md) (`VA`) | 354 | 6 |
+| [Venezuela](places/by-country/VE.md) (`VE`) | 3 | 1 |
 | [Zambia](places/by-country/ZM.md) (`ZM`) | 1 | 1 |
 | [Zimbabwe](places/by-country/ZW.md) (`ZW`) | 1 | 1 |
 
@@ -189,8 +208,8 @@ can evidence them. Deliberately absent:
 - **Occasional acts on vatican.va's own shelves** — speeches (after Leo XIII, whose are genuine Latin allocutions),
   homilies, general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly 99% of the
   archive by volume, and those shelves are not harvested. The homilies and addresses the *Acta* print
-  are in the registry nonetheless, wherever the creator can evidence them: 6334 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
-  that prints no incipit taking a provisional genre-and-date id; 852 homilies and addresses carry the `place` their
+  are in the registry nonetheless, wherever the creator can evidence them: 6547 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
+  that prints no incipit taking a provisional genre-and-date id; 1015 homilies and addresses carry the `place` their
   index line prints (By country above); an entry the creator holds is listed in the join reports. The acts of those shelves the *Acta* do not print remain absent.
 - **Occasional messages** — the year-partitioned `pont-messages` / `pont_messages` shelf under
   *Messaggi*, and John Paul I's three messages, which sit directly on his *Messaggi* landing page.
@@ -198,8 +217,8 @@ can evidence them. Deliberately absent:
   harvested; the occasional residue is not yet.
 - **Year-partitioned `letters` shelves** — John XXIII, Benedict XV, and Paul VI onward. The
   `letters` shelf is harvested only where the aggregate index carries its items.
-- **The shelves are selections, and the *Acta Apostolicae Sedis* fill what they lack.** 10636 documents are created from the annual *Acta Apostolicae Sedis* index (1909–2024) for acts the
-  harvested shelves lack — 5173 `discourse-address`, 1614 `apostolic-letter`, 1319 `letter`, 1300 `papal-bull`, 1121 `homily`, 86 `message`, 11 `angelus`, 9 `synodal-document`, 3 `apostolic-exhortation`; `source.shelf` is
+- **The shelves are selections, and the *Acta Apostolicae Sedis* fill what they lack.** 10858 documents are created from the annual *Acta Apostolicae Sedis* index (1909–2024) for acts the
+  harvested shelves lack — 5286 `discourse-address`, 1614 `apostolic-letter`, 1320 `letter`, 1301 `papal-bull`, 1221 `homily`, 87 `message`, 11 `angelus`, 9 `synodal-document`, 5 `prayer`, 3 `apostolic-exhortation`, 1 `note`; `source.shelf` is
   `aas/{year}`, the AAS column is their source as well as their citation, and their titles are the index's
   Latin entries. An entry the creator cannot evidence (an act a shelf may already hold, a line it cannot date or
   name) is held, not created; the join reports list every entry held and why.

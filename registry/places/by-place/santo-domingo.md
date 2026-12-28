@@ -9,11 +9,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Dominican Republic](../by-country/DO.md) (`DO`)
 - Printed in the AAS index as: *Dominicopoli*, *Sancti Dominici*
 
-2 documents.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1984-10-11` † | Dominicopoli, ad Christifideles congregatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1984-10-11 | *Address at [Santo Domingo](santo-domingo.md), 11 October 1984* | *Dominicopoli* | AAS 77 (1985) 354 |
 | `mag:ioannes-paulus-ii/homily-1992-10-11` † | Sancti Dominici, ob decretos beato Ezechieli Moreno Sanctorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1992-10-11 | *Homily at [Santo Domingo](santo-domingo.md), 11 October 1992* | *Sancti Dominici* | AAS 85 (1993) 795 |
+| `mag:ioannes-paulus-ii/discourse-address-1992-10-12` † | Sancti Dominici, ineunte IV generali coetu episcoporum Americae Latinae | discourse-address | `rp:ioannes-paulus-ii` | 1992-10-12 | *Address at [Santo Domingo](santo-domingo.md), 12 October 1992* | *Sancti Dominici* | AAS 85 (1993) 808 |
+| `mag:ioannes-paulus-ii/homily-1992-10-12` † | Sancti Dominici, in templo sanctuario « de Altagracia » habita | homily | `rp:ioannes-paulus-ii` | 1992-10-12 | *Homily at [Santo Domingo](santo-domingo.md), 12 October 1992*, in templo sanctuario « de Altagracia » | *Sancti Dominici* | AAS 85 (1993) 802 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

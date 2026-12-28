@@ -7,12 +7,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q10690](https://www.wikidata.org/wiki/Q10690)
 - Country: [United Kingdom](../by-country/GB.md) (`GB`)
-- Printed in the AAS index as: *Cardiffae*
+- Printed in the AAS index as: *Cardiffae*, *Cardiffam*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1982-06-02` † | Cardiffae, ad Christianos fratres ab Apostolica Sede seiunctos habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-06-02 | *Address at [Cardiff](cardiff.md), 2 June 1982* | *Cardiffae* | AAS 74 (1982) 943 |
+| `mag:ioannes-paulus-ii/discourse-address-1982-06-02-1` † | Cardiffae, ad Christianos fratres ab Apostolica Sede seiunctos habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-06-02 | *Address at [Cardiff](cardiff.md), 2 June 1982* | *Cardiffae* | AAS 74 (1982) 943 |
+| `mag:ioannes-paulus-ii/discourse-address-1982-06-02-2` † | In hortis «Ninian Park», apud Cardiffam, ad iuvenes Anglicos et Cambrienses ibi congregatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-06-02 | *Address near [Cardiff](cardiff.md), 2 June 1982* | *Cardiffam* | AAS 74 (1982) 944 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.
