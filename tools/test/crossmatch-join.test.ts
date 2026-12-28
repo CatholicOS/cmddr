@@ -1,0 +1,257 @@
+import { describe, it, expect } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
+import {
+  joinHomilies, shelfKey, shelfTitlePlaces, isHomilyTitle, joinDate, type PlacedHold,
+} from '../src/crossmatch/join.js';
+import { HOMILY_SHELF_JOINS, type ShelfJoinRow } from '../src/crossmatch/curation.js';
+import { loadHomilyShelves, type ShelfHomily } from '../src/crossmatch/shelf.js';
+import { loadGazetteer, type GazetteerEntry } from '../src/places/gazetteer.js';
+import { itineraClass } from '../src/acta/address.js';
+import type { ActaEntry } from '../src/acta/index.js';
+import type { DocumentRecord, DocumentPlace } from '../src/types.js';
+
+const JP2 = 'rp:ioannes-paulus-ii';
+const BASE = 'https://www.vatican.va/content/john-paul-ii';
+
+const place = (id: string, printed = id): DocumentPlace => ({ id, printed, source: 'aas-index' });
+
+const g = new Map<string, GazetteerEntry>([
+  ['krakow', { wikidata: 'Q31487', label: 'Kraków', country: 'PL', forms: ['Cracoviae'], shelfNames: ['Cracovia', 'Kraków'], status: 'reviewed' }],
+  ['warsaw', { wikidata: 'Q270', label: 'Warsaw', country: 'PL', forms: ['Varsaviae'], shelfNames: ['Varsavia', 'Warsaw'], status: 'reviewed' }],
+  ['davao', { wikidata: 'Q1004', label: 'Davao City', country: 'PH', forms: ['Davaoënsi'], shelfNames: ['Davao'], status: 'auto' }],
+  ['vatican-city', { wikidata: 'Q237', label: 'Vatican City', country: 'VA', forms: ['Civitate Vaticana'], shelfNames: ['Città del Vaticano'], status: 'reviewed' }],
+  ['st-peters-basilica', { wikidata: 'Q12512', label: "St. Peter's Basilica", country: 'VA', within: 'vatican-city', forms: ['Basilica Vaticana'], shelfNames: ['Basilica Vaticana', 'Basilica di San Pietro'], status: 'reviewed' }],
+]);
+
+let n = 0;
+const item = (over: Partial<ShelfHomily> & { date: string }): ShelfHomily => {
+  n += 1;
+  const slug = over.date.replace(/-/g, '');
+  return {
+    pageSlug: 'john-paul-ii', issuerId: JP2, year: over.date.slice(0, 4), title: 'Santa Messa',
+    headingDate: over.date, slugDate: over.date,
+    url: `${BASE}/it/homilies/${over.date.slice(0, 4)}/documents/hf_jp-ii_hom_${slug}_item-${n}.html`,
+    languages: ['IT'], ...over,
+  };
+};
+const rec = (over: Partial<DocumentRecord> & { id: string; date: string }): DocumentRecord => ({
+  title: over.id, idStatus: 'minted', genre: 'homily', issuerId: JP2, issuerType: 'pope',
+  source: { url: null, shelf: `aas/${over.date.slice(0, 4)}`, retrieved: '2026-12-20' }, ...over,
+});
+const entry = (over: Partial<ActaEntry>): ActaEntry => ({
+  series: 'AAS', volume: 73, year: 1981, page: 100, pope: 'Ioannes Paulus II',
+  category: 'ITINERA APOSTOLICA', date: '1981-02-17',
+  incipit: null, quoted: false, toponym: null, description: 'Beatificationis ritu',
+  raw: '17 Feb. Beatificationis ritu . . . 100', ...over,
+});
+const hold = (over: Partial<ActaEntry>, p?: DocumentPlace): PlacedHold => ({
+  entry: entry(over), reason: 'itinera-rule', candidates: [], note: 'rite-only', ...(p ? { place: p } : {}),
+});
+
+describe('shelfTitlePlaces', () => {
+  it('reads a place in the title, folding case and accents, whole words only', () => {
+    expect(shelfTitlePlaces('Santa Messa a Cracovia', g)).toEqual(['krakow']);
+    expect(shelfTitlePlaces('SANTA MESSA A CRACOVIA', g)).toEqual(['krakow']);
+    expect(shelfTitlePlaces('Visita alla Citta del Vaticano', g)).toEqual(['vatican-city']);
+    expect(shelfTitlePlaces('Santa Messa a Cracoviana', g)).toEqual([]);
+  });
+  it('takes the longest name first and drops a name inside it', () => {
+    const g2 = new Map(g);
+    g2.set('pietro', { wikidata: 'Q0', label: 'Pietro', country: 'IT', forms: [], shelfNames: ['San Pietro'], status: 'auto' });
+    expect(shelfTitlePlaces('Santa Messa nella Basilica di San Pietro', g2)).toEqual(['st-peters-basilica']);
+  });
+  it("never reads Pavia's Basilica di San Pietro in Ciel d'Oro as St Peter's", () => {
+    const real = loadGazetteer();
+    for (const t of [
+      "Celebrazione dei Vespri nella Basilica di San Pietro in Ciel d'Oro",
+      'Visita Pastorale a Pavia: Celebrazione della Parola (Basilica di San Pietro in Ciel d’Oro, 20 giugno 2026)',
+    ]) expect(shelfTitlePlaces(t, real), t).not.toContain('st-peters-basilica');
+    expect(shelfTitlePlaces('Santa Messa nella Basilica di San Pietro', real)).toEqual(['st-peters-basilica']);
+  });
+});
+
+describe('isHomilyTitle', () => {
+  it('marks the Mass and the homily, not the greeting', () => {
+    for (const t of ['Omelia del Santo Padre', 'Santa Messa per i giovani', 'Celebrazione eucaristica', 'Concelebrazione Eucaristica', 'Divina Liturgia', 'Celebrazione dei Vespri'])
+      expect(isHomilyTitle(t), t).toBe(true);
+    expect(isHomilyTitle('Saluto ai fedeli in piazza')).toBe(false);
+  });
+});
+
+describe('shelfKey and the join date', () => {
+  it('drops the pope and language so every language link shares a key', () => {
+    const a = `${BASE}/it/homilies/1980/documents/hf_jp-ii_hom_19800701_giovani.html`;
+    const b = `${BASE}/pt/homilies/1980/documents/hf_jp-ii_hom_19800701_giovani.html`;
+    expect(shelfKey(a)).toBe('homilies/1980/documents/hf_jp-ii_hom_19800701_giovani.html');
+    expect(shelfKey(b)).toBe(shelfKey(a));
+  });
+  it('takes the URL date where the heading prints an impossible (future) one', () => {
+    expect(joinDate(item({ date: '2109-06-16', headingDate: '2109-06-16', slugDate: '2019-06-16' }))).toBe('2019-06-16');
+    expect(joinDate(item({ date: '2019-06-15', headingDate: '2019-06-15', slugDate: '2019-06-16' }))).toBe('2019-06-15');
+  });
+});
+
+describe('joinHomilies', () => {
+  it('joins the one homily of the day', () => {
+    const r = joinHomilies([item({ date: '1981-02-17' })], [rec({ id: 'a', date: '1981-02-17' })], [], g, {});
+    expect(r.joins.map((j) => [j.record.id, j.by])).toEqual([['a', 'single']]);
+  });
+
+  it('decides two homilies of one day by place, never swaps them', () => {
+    const docs = [
+      rec({ id: 'mass-krakow', date: '1979-06-10', place: place('krakow', 'Cracoviae') }),
+      rec({ id: 'mass-warsaw', date: '1979-06-10', place: place('warsaw', 'Varsaviae') }),
+    ];
+    const w = item({ date: '1979-06-10', title: 'Santa Messa a Varsavia' });
+    const k = item({ date: '1979-06-10', title: 'Santa Messa a Cracovia' });
+    const r = joinHomilies([w, k], docs, [], g, {});
+    expect(r.joins.map((j) => [j.item.title, j.record.id, j.by])).toEqual([
+      ['Santa Messa a Varsavia', 'mass-warsaw', 'place'],
+      ['Santa Messa a Cracovia', 'mass-krakow', 'place'],
+    ]);
+    expect(r.joins[0]!.place).toEqual({ id: 'warsaw', printed: 'Varsavia' });
+    expect(r.ambiguous).toEqual([]);
+
+    const none = joinHomilies([item({ date: '1979-06-10', title: 'Santa Messa' }), item({ date: '1979-06-10', title: 'Omelia' })], docs, [], g, {});
+    expect(none.joins).toEqual([]);
+    expect(none.ambiguous).toHaveLength(2);
+    expect(none.ambiguous[0]!.candidates.map((d) => d.id)).toEqual(['mass-krakow', 'mass-warsaw']);
+
+    // A journey title naming the country as well: the city decides, the country matches no one candidate.
+    const gp = new Map(g);
+    gp.set('poland', { wikidata: 'Q36', label: 'Poland', country: 'PL', forms: [], shelfNames: ['Polonia'], status: 'reviewed', level: 'country' });
+    const j = joinHomilies([item({ date: '1979-06-10', title: 'Viaggio Apostolico in Polonia: Santa Messa a Cracovia' })], docs, [], gp, {});
+    expect(j.joins.map((x) => [x.record.id, x.place?.id])).toEqual([['mass-krakow', 'krakow']]);
+    const only = joinHomilies([item({ date: '1979-06-10', title: 'Viaggio Apostolico in Polonia: Santa Messa' })], docs, [], gp, {});
+    expect(only.joins).toEqual([]);
+    expect(only.ambiguous).toHaveLength(1);
+  });
+
+  it('never joins a day off by itself', () => {
+    const docs = [rec({ id: 'davao', date: '1981-02-19' })];
+    const it20 = item({ date: '1981-02-20', title: 'Santa Messa a Davao' });
+    const r = joinHomilies([it20], docs, [], g, {});
+    expect(r.joins).toEqual([]);
+    expect(r.dayOff.map((d) => [d.item.url, d.records.map((x) => x.id)])).toEqual([[it20.url, ['davao']]]);
+
+    const rows: Record<string, ShelfJoinRow> = { [shelfKey(it20.url)]: { action: 'join', recordId: 'davao', evidence: 'both sides quoted' } };
+    const c = joinHomilies([it20], docs, [], g, rows);
+    expect(c.joins.map((j) => [j.record.id, j.by])).toEqual([['davao', 'curated']]);
+    expect(c.joins[0]!.record.date).toBe('1981-02-19');
+    expect(c.dayOff).toEqual([]);
+  });
+
+  it('removes a forbidden record from the candidates, and marks a not-homily item', () => {
+    const docs = [rec({ id: 'a', date: '1981-02-17' })];
+    const i1 = item({ date: '1981-02-17' });
+    const forbid = joinHomilies([i1], docs, [], g, { [shelfKey(i1.url)]: { action: 'forbid', recordId: 'a', evidence: 'x' } });
+    expect(forbid.joins).toEqual([]);
+    expect(forbid.unmatched).toEqual([i1]);
+    const nh = joinHomilies([i1], docs, [], g, { [shelfKey(i1.url)]: { action: 'not-homily', evidence: 'x' } });
+    expect(nh.joins).toEqual([]);
+    expect(nh.notHomily).toEqual([i1]);
+  });
+
+  it("files another genre's same-day record as filed otherwise", () => {
+    const docs = [rec({ id: 'addr', date: '1981-02-17', genre: 'discourse-address' })];
+    const r = joinHomilies([item({ date: '1981-02-17' })], docs, [], g, {});
+    expect(r.joins).toEqual([]);
+    expect(r.filedOtherwise.map((f) => f.records.map((d) => d.id))).toEqual([['addr']]);
+  });
+
+  it('joins one document listed twice once (Review Focus 2)', () => {
+    const it1 = item({ date: '1981-02-17' });
+    const pt = { ...it1, url: it1.url.replace('/it/', '/pt/'), languages: ['PT'] };
+    const r = joinHomilies([it1, pt], [rec({ id: 'a', date: '1981-02-17' })], [], g, {});
+    expect(r.joins).toHaveLength(1);
+    expect(r.ambiguous).toEqual([]);
+    expect(r.notHomily).toEqual([]);
+    expect(r.sameDocument).toEqual([{ item: pt, as: it1 }]);
+  });
+
+  it('joins a shelf record by its URL and keeps its url (Review Focus 3)', () => {
+    const i1 = item({ date: '1981-02-17' });
+    const shelfRec = rec({ id: 'shelf', date: '1981-02-18', source: { url: i1.url, shelf: 'homilies', retrieved: '2026-01-01', languages: ['IT'] } });
+    const r = joinHomilies([i1], [shelfRec, rec({ id: 'other', date: '1981-02-17' })], [], g, {});
+    expect(r.joins.map((j) => [j.record.id, j.by])).toEqual([['shelf', 'url']]);
+    expect(r.joins[0]!.record.source!.url).toBe(i1.url);
+  });
+
+  it('releases a held line only on one-to-one corroboration', () => {
+    const h = hold({});
+    expect(itineraClass(h.entry)).toEqual({ unread: 'rite-only' });
+    const i1 = item({ date: '1981-02-17', title: 'Santa Messa a Cracovia' });
+    const one = joinHomilies([i1], [], [h], g, {});
+    expect(one.releasable).toEqual([{ item: i1, hold: h }]);
+    expect(one.unmatched).toEqual([]);
+
+    const two = joinHomilies([item({ date: '1981-02-17' })], [], [hold({ page: 100 }), hold({ page: 101 })], g, {});
+    expect(two.releasable).toEqual([]);
+    expect(two.ambiguous).toHaveLength(1);
+    expect(two.ambiguous[0]!.holds).toHaveLength(2);
+
+    const contra = joinHomilies([i1], [], [hold({}, place('warsaw', 'Varsaviae'))], g, {});
+    expect(contra.releasable).toEqual([]);
+    expect(contra.joins).toEqual([]);
+
+    const agree = joinHomilies([i1], [], [hold({}, place('krakow', 'Cracoviae'))], g, {});
+    expect(agree.releasable).toHaveLength(1);
+
+    // Several on the day: the place decides each pair it can.
+    const k = item({ date: '1981-02-17', title: 'Santa Messa a Cracovia' });
+    const w = item({ date: '1981-02-17', title: 'Santa Messa a Varsavia' });
+    const hk = hold({ page: 100 }, place('krakow'));
+    const hw = hold({ page: 101 }, place('warsaw'));
+    const pair = joinHomilies([k, w], [], [hw, hk], g, {});
+    expect(pair.releasable).toEqual([{ item: k, hold: hk }, { item: w, hold: hw }]);
+
+    // A held line of another reason, or a line naming an address, is not homily-shaped.
+    const addr = joinHomilies([i1], [], [hold({ description: 'Allocutio ad episcopos' })], g, {});
+    expect(addr.releasable).toEqual([]);
+    expect(addr.unmatched).toEqual([i1]);
+  });
+
+  it('chooses the homily among a homily and its greeting', () => {
+    const greet = item({ date: '1981-02-17', title: 'Saluto ai fedeli in piazza' });
+    const mass = item({ date: '1981-02-17', title: 'Santa Messa nella cattedrale' });
+    const r = joinHomilies([greet, mass], [rec({ id: 'a', date: '1981-02-17' })], [], g, {});
+    expect(r.joins.map((j) => [j.item.title, j.record.id])).toEqual([['Santa Messa nella cattedrale', 'a']]);
+    expect(r.notHomily).toEqual([greet]);
+
+    const both = joinHomilies([item({ date: '1981-02-17', title: 'Santa Messa I' }), item({ date: '1981-02-17', title: 'Santa Messa II' })],
+      [rec({ id: 'a', date: '1981-02-17' })], [], g, {});
+    expect(both.joins).toEqual([]);
+    expect(both.ambiguous).toHaveLength(2);
+  });
+
+  it('reports an undated item, and reports a place disagreement on a join', () => {
+    const u = item({ date: '1981-02-17' });
+    const undated = { ...u, date: null, headingDate: null, slugDate: null };
+    const r = joinHomilies([undated], [], [], g, {});
+    expect(r.undated).toEqual([undated]);
+
+    const d = joinHomilies([item({ date: '1981-02-17', title: 'Santa Messa a Varsavia' })],
+      [rec({ id: 'a', date: '1981-02-17', place: place('krakow') })], [], g, {});
+    expect(d.joins).toHaveLength(1);
+    expect(d.placeDisagreements.map((p) => [p.record.id, p.shelfPlace])).toEqual([['a', 'warsaw']]);
+
+    const within = joinHomilies([item({ date: '1981-02-17', title: 'Santa Messa nella Basilica Vaticana' })],
+      [rec({ id: 'a', date: '1981-02-17', place: place('vatican-city') })], [], g, {});
+    expect(within.placeDisagreements).toEqual([]);
+  });
+});
+
+describe('HOMILY_SHELF_JOINS', () => {
+  it('keeps HOMILY_SHELF_JOINS live', () => {
+    const rows = Object.entries(HOMILY_SHELF_JOINS);
+    if (rows.length === 0) return;
+    const keys = new Set(loadHomilyShelves().map((i) => shelfKey(i.url)));
+    const ids = new Set(readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+      .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]).map((d) => d.id));
+    for (const [key, row] of rows) {
+      expect(keys.has(key), key).toBe(true);
+      expect(row.evidence.length, key).toBeGreaterThan(0);
+      if (row.action !== 'not-homily') expect(ids.has(row.recordId), `${key} -> ${row.recordId}`).toBe(true);
+    }
+  });
+});
