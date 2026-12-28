@@ -2135,13 +2135,13 @@ era and in total; the AAS-only records of every other era are in the *after* col
 | `rp:pius-xi` | 158 | 1016 | 61 | 1174 |
 | `rp:pius-xii` | 260 | 1663 | 74 | 1923 |
 | `rp:ioannes-xxiii` | 193 | 617 | 0 | 810 |
-| `rp:paulus-vi` | 777 | 1709 | 92 | 2486 |
+| `rp:paulus-vi` | 777 | 1716 | 92 | 2493 |
 | `rp:ioannes-paulus-i` | 7 | 10 | 10 | 17 |
-| `rp:ioannes-paulus-ii` | 2105 | 2709 | 9 | 4814 |
-| `rp:benedictus-xvi` | 301 | 856 | 90 | 1157 |
-| `rp:franciscus-i` | 366 | 1824 | 0 | 2190 |
-| **Popes of the AAS** | **4536** | **10846** | **393** | **15382** |
-| **Registry** | **4975** | **10858** | **393** | **16040** |
+| `rp:ioannes-paulus-ii` | 2105 | 2722 | 9 | 4827 |
+| `rp:benedictus-xvi` | 301 | 860 | 90 | 1161 |
+| `rp:franciscus-i` | 366 | 1831 | 0 | 2197 |
+| **Popes of the AAS** | **4536** | **10877** | **393** | **15413** |
+| **Registry** | **4975** | **10889** | **393** | **16071** |
 
 The registry row also counts the 12 AAS-only records of the synods (`syn:`, 8 synods), issued by no pope.
 

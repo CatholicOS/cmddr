@@ -3408,6 +3408,46 @@
   }
  },
  {
+  "id": "mag:benedictus-xvi/common-declaration-2006-11-23",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 98,
+   "year": 2006,
+   "page": 919
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/common-declaration-2006-11-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 98,
+   "year": 2006,
+   "page": 921
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/common-declaration-2006-12-14",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 99,
+   "year": 2007,
+   "page": 48
+  }
+ },
+ {
+  "id": "mag:benedictus-xvi/common-declaration-2007-06-16",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 99,
+   "year": 2007,
+   "page": 591
+  }
+ },
+ {
   "id": "mag:benedictus-xvi/coniuges-christiani-2008",
   "idStatus": "minted",
   "incipit": "Coniuges christiani",
@@ -12197,6 +12237,76 @@
    "volume": 115,
    "year": 2023,
    "page": 748
+  }
+ },
+ {
+  "id": "mag:franciscus-i/common-declaration-2014-11-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 967
+  }
+ },
+ {
+  "id": "mag:franciscus-i/common-declaration-2016-02-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 209
+  }
+ },
+ {
+  "id": "mag:franciscus-i/common-declaration-2016-04-16",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 531
+  }
+ },
+ {
+  "id": "mag:franciscus-i/common-declaration-2016-06-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 789
+  }
+ },
+ {
+  "id": "mag:franciscus-i/common-declaration-2016-10-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 108,
+   "year": 2016,
+   "page": 1260
+  }
+ },
+ {
+  "id": "mag:franciscus-i/common-declaration-2017-04-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 109,
+   "year": 2017,
+   "page": 508
+  }
+ },
+ {
+  "id": "mag:franciscus-i/common-declaration-2024-09-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1139
   }
  },
  {
@@ -30470,6 +30580,136 @@
    "year": 1983,
    "part": "I",
    "page": 77
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-1979-11-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 71,
+   "year": 1979,
+   "page": 1603
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-1982-05-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 74,
+   "year": 1982,
+   "page": 924
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-1987-12-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 80,
+   "year": 1988,
+   "page": 252
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-1989-10-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 82,
+   "year": 1990,
+   "page": 323
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-1994-11-11",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 87,
+   "year": 1995,
+   "page": 685
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-1995-06-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 88,
+   "year": 1996,
+   "page": 240
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-1996-12-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 89,
+   "year": 1997,
+   "page": 90
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-2000-11-09",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 93,
+   "year": 2001,
+   "page": 85
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-2001-05-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 93,
+   "year": 2001,
+   "page": 511
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-2001-09-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 93,
+   "year": 2001,
+   "page": 837
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-2002-06-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 94,
+   "year": 2002,
+   "page": 656
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-2002-10-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 94,
+   "year": 2002,
+   "page": 716
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/common-declaration-2004-06-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 96,
+   "year": 2004,
+   "page": 737
   }
  },
  {
@@ -66235,6 +66475,76 @@
    "volume": 58,
    "year": 1966,
    "page": 50
+  }
+ },
+ {
+  "id": "mag:paulus-vi/common-declaration-1965-12-07",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 20
+  }
+ },
+ {
+  "id": "mag:paulus-vi/common-declaration-1966-03-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 58,
+   "year": 1966,
+   "page": 286
+  }
+ },
+ {
+  "id": "mag:paulus-vi/common-declaration-1967-10-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 1054
+  }
+ },
+ {
+  "id": "mag:paulus-vi/common-declaration-1970-05-12",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 62,
+   "year": 1970,
+   "page": 416
+  }
+ },
+ {
+  "id": "mag:paulus-vi/common-declaration-1971-10-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 814
+  }
+ },
+ {
+  "id": "mag:paulus-vi/common-declaration-1973-05-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 65,
+   "year": 1973,
+   "page": 299
+  }
+ },
+ {
+  "id": "mag:paulus-vi/common-declaration-1977-04-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 286
   }
  },
  {

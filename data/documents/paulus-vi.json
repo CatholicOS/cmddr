@@ -11970,6 +11970,36 @@
     "sourceGenreLabel": "apost_letters"
   },
   {
+    "id": "mag:paulus-vi/common-declaration-1965-12-07",
+    "title": "Declaratio communis Pauli Papae VI et Athenagorae Patriarchae Constantinopolitani",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1965-12-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 20
+    },
+    "coSignatories": [
+      {
+        "name": "Athénagoras Ier",
+        "label": "Athenagoras I",
+        "office": "Ecumenical Patriarch of Constantinople",
+        "body": "Ecumenical Patriarchate of Constantinople",
+        "wikidata": "Q68359"
+      }
+    ]
+  },
+  {
     "id": "mag:paulus-vi/discourse-address-1965-12-07",
     "title": "In Aede Sixtina a Beatissimo Patre habita ad Celsissimos Principes, et ad Excellentissimus Viros extra Ordinem Legatos a Guberniis et a Consiliis Internationalibus missos, ut concedendi Concilii Oecumenici Vaticani Secundi sollemnitati interessent",
     "idStatus": "provisional",
@@ -13689,6 +13719,36 @@
       "printed": "Aede Sixtina",
       "source": "aas-index"
     }
+  },
+  {
+    "id": "mag:paulus-vi/common-declaration-1966-03-24",
+    "title": "Declaratio communis Pauli Papae VI et Michaelis Ramsey, Archiepiscopi Cantuariensis, Communionis Anglicanae personam gerentis",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1966-03-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
+      "shelf": "aas/1966",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 58,
+      "year": 1966,
+      "page": 286
+    },
+    "coSignatories": [
+      {
+        "name": "MICHAEL, CANTUARENSIS",
+        "label": "Michael Ramsey",
+        "office": "Archbishop of Canterbury",
+        "body": "Anglican Communion",
+        "wikidata": "Q336569"
+      }
+    ]
   },
   {
     "id": "mag:paulus-vi/amicae-necessitudinis-1966",
@@ -21361,6 +21421,36 @@
       "printed": "Vaticana Basilica",
       "source": "aas-index"
     }
+  },
+  {
+    "id": "mag:paulus-vi/common-declaration-1967-10-28",
+    "title": "Declaratio communis Pauli Papae VI et Athenagorae I Patriarchae Oecumenici",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-10-28",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 1054
+    },
+    "coSignatories": [
+      {
+        "name": "Athénagoras I",
+        "label": "Athenagoras I",
+        "office": "Ecumenical Patriarch of Constantinople",
+        "body": "Ecumenical Patriarchate of Constantinople",
+        "wikidata": "Q68359"
+      }
+    ]
   },
   {
     "id": "mag:paulus-vi/discourse-address-1967-10-28",
@@ -30933,6 +31023,36 @@
     }
   },
   {
+    "id": "mag:paulus-vi/common-declaration-1970-05-12",
+    "title": "Declaratio communis a Summo Pontifice Paulo Pp. VI et Vasken I Catholicos, Patriarcha Supremo Armeniorum, subscripta",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-05-12",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
+      "shelf": "aas/1970",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 62,
+      "year": 1970,
+      "page": 416
+    },
+    "coSignatories": [
+      {
+        "name": "Vasken I",
+        "label": "Vazgen I",
+        "office": "Supreme Patriarch and Catholicos of All Armenians",
+        "body": "Armenian Apostolic Church",
+        "wikidata": "Q739349"
+      }
+    ]
+  },
+  {
     "id": "mag:paulus-vi/discourse-address-1970-05-15-1",
     "title": "Emis Patribus Cardinalibus et Excmis Praesulibus e Consilio Secretariae generalis Synodi Episcoporum, qui Romae primo Coetui interfuerunt",
     "idStatus": "provisional",
@@ -35805,6 +35925,36 @@
       "year": 1971,
       "page": 828
     }
+  },
+  {
+    "id": "mag:paulus-vi/common-declaration-1971-10-27",
+    "title": "Declaratio communis a Summo Pontifice Paulo Pp. VI et a Sanctitate Sua Mar Ignatio Iacobo III, Patriarcha seiunctae Ecclesiae Antiochiae Syrorum, subscripta",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1971-10-27",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 814
+    },
+    "coSignatories": [
+      {
+        "name": "Mar Ignatius Jacob III",
+        "label": "Ignatius Jacob III",
+        "office": "Syriac Orthodox Patriarch of Antioch",
+        "body": "Syriac Orthodox Church",
+        "wikidata": "Q3141753"
+      }
+    ]
   },
   {
     "id": "mag:paulus-vi/discourse-address-1971-10-27",
@@ -41250,6 +41400,36 @@
       "printed": "Basilica Vaticana",
       "source": "aas-index"
     }
+  },
+  {
+    "id": "mag:paulus-vi/common-declaration-1973-05-10",
+    "title": "Declaratio communis a Summo Pontifice Paulo Pp. VI et a S. S. Shenouda III, Patriarcha Sedis Sancti Marci Alexandriae, subscripta",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1973-05-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
+      "shelf": "aas/1973",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 65,
+      "year": 1973,
+      "page": 299
+    },
+    "coSignatories": [
+      {
+        "name": "Shenouda III",
+        "label": "Shenouda III",
+        "office": "Pope of Alexandria and Patriarch of the See of Saint Mark",
+        "body": "Coptic Orthodox Church",
+        "wikidata": "Q87455"
+      }
+    ]
   },
   {
     "id": "mag:paulus-vi/discourse-address-1973-05-11",
@@ -54773,6 +54953,36 @@
       "year": 1977,
       "page": 439
     }
+  },
+  {
+    "id": "mag:paulus-vi/common-declaration-1977-04-29",
+    "title": "Declaratio communis a Paulo VI Pont. Max. atque a S. G. Friderico Donaldo Coggan, Archiepiscopo Cantuariensi et Anglicanae Communionis Praeside, in sacra Aede Paulina signata",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-04-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Declarationes communes",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 286
+    },
+    "coSignatories": [
+      {
+        "name": "DONALD CANTUAR:",
+        "label": "Donald Coggan",
+        "office": "Archbishop of Canterbury",
+        "body": "Anglican Communion",
+        "wikidata": "Q336389"
+      }
+    ]
   },
   {
     "id": "mag:paulus-vi/discourse-address-1977-04-29",
