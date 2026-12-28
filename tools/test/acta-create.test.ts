@@ -1198,7 +1198,8 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
     createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, new Map(), options);
 
   it('creates the three categories, the two sibling headings (owner 2026-12-26, ruling D) and the journeys (ruling 4 of the deferred addresses), and no other new one', () => {
-    expect([...ADDRESS_CATEGORIES].sort()).toEqual(['Allocutiones', 'Concilium Vaticanum II (ritus)', 'Homiliae', 'Itinera Apostolica', 'Sermones', 'Sollemnes canonizationes']);
+    // The synod's sections join them (the owner's ruling 1 of 2026-12-28): the Pope's acts there, read as the journeys are.
+    expect([...ADDRESS_CATEGORIES].sort()).toEqual(['Allocutiones', 'Concilium Vaticanum II (ritus)', 'Homiliae', 'Itinera Apostolica', 'Sermones', 'Sollemnes canonizationes', 'Synodus Episcoporum']);
     expect(CREATED_CATEGORIES['Homiliae']!.shelves).toEqual(['homilies']);
     expect(CREATED_CATEGORIES['Sermones']!.shelves).toEqual(['speeches']);
     expect(CREATED_CATEGORIES['Allocutiones']!.shelves).toEqual(['speeches']);
@@ -1682,8 +1683,8 @@ describe('the created-category table', () => {
     for (const id of Object.keys(CREATED_CATEGORIES)) {
       const c = ACTA_CATEGORIES.find((x) => x.id === id);
       expect(c, id).toBeDefined();
-      // The journeys name two classes, each line's read from its own words (address.ts, itineraClass).
-      expect(c!.classes, id).toHaveLength(id === 'Itinera Apostolica' ? 2 : 1);
+      // The journeys and the synod's sections name two classes, each line's read from its own words (address.ts, itineraClass, synodClass).
+      expect(c!.classes, id).toHaveLength(id === 'Itinera Apostolica' || id === 'Synodus Episcoporum' ? 2 : 1);
       // Harvested, or a create-only category (categories.ts: the homilies, sermons and allocutions).
       expect(c!.harvested !== 'no' || c!.createOnly === true, id).toBe(true);
     }
@@ -1894,6 +1895,8 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       '2016:228': 'angelus', '2017:1082': 'angelus', '2023:904': 'angelus',
       // The owner's second rulings (PR #86): the act's own text shows the Angelus, whatever the shelf.
       '2017:1102': 'angelus', '2019:558': 'angelus', '2022:1423': 'angelus',
+      // The lost sections (2026-12-28): Paul VI's homily opening the 1977 synod, and the Rio ordination of 1980 (ruling 4).
+      '1977:625': 'homily', '1980:873': 'homily',
     };
     expect(Object.fromEntries(Object.entries(ACTA_CREATE_AS).map(([k, r]) => [k, r.genre]))).toEqual(PINNED);
     const created: (string | null)[] = [];
@@ -1908,7 +1911,7 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       created.push(...r.created.map((c) => c.record.genre));
     }
     // Counted from the created records, not the literal: 45 homilies, 4 addresses, 11 Angelus addresses.
-    expect(created.filter((g) => g === 'homily')).toHaveLength(45);
+    expect(created.filter((g) => g === 'homily')).toHaveLength(47);
     expect(created.filter((g) => g === 'discourse-address')).toHaveLength(4);
     expect(created.filter((g) => g === 'angelus')).toHaveLength(11);
   });

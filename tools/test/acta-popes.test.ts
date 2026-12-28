@@ -80,9 +80,12 @@ describe('the pope headings of the AAS index (acta volumes spec §2)', () => {
     expect(parsed.get('1963')!.skippedParts).toContain('II - ACTA IN MORTE IOANNIS PP. XXIII');
     expect(parsed.get('1963')!.skippedParts).toContain('III - ACTA CONCLAVIS');
     expect(parsed.get('1975')!.popeHeadings).toEqual(['I - ACTA. PAULI PP. VI']);
-    for (const [key, part] of [['1962', 'ACTA PATRUM S. CONCILII OECUMENICI VATICANI II'], ['1964', 'III - ACTA Ss. OECUMENICI CONCILII'], ['1965', 'II - ACTA SS. OECUMENICI CONCILII'], ['1966', 'II - ACTA SS. OECUMENICI CONCILII'], ['1977', 'II - SYNODUS EPISCOPORUM']]) {
+    for (const [key, part] of [['1962', 'ACTA PATRUM S. CONCILII OECUMENICI VATICANI II'], ['1964', 'III - ACTA Ss. OECUMENICI CONCILII'], ['1965', 'II - ACTA SS. OECUMENICI CONCILII'], ['1966', 'II - ACTA SS. OECUMENICI CONCILII']]) {
       expect(parsed.get(key!)!.skippedParts, key).toContain(part);
     }
+    // The synod's part is read under the volume's pope, not skipped (the owner's ruling 1 of 2026-12-28).
+    expect(parsed.get('1977')!.skippedParts).not.toContain('II - SYNODUS EPISCOPORUM');
+    expect(parsed.get('1977')!.synodParts).toEqual(['II - SYNODUS EPISCOPORUM']);
     void readFileSync;
   });
 });

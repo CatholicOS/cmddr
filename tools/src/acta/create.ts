@@ -33,7 +33,7 @@ import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
 import {
   ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
-  curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow,
+  curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow, type SynodActRow,
 } from './curation.js';
 import { assIncipit, openingLanguage } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
@@ -48,7 +48,7 @@ import { pagelessKey } from './recover.js';
 import type { ActaEntry } from './index.js';
 import type { DocumentRecord } from '../types.js';
 import { indexPins, loadActaPins, pinKey, type ActaPin } from './pins.js';
-import { ADDRESS_CATEGORIES, addressIncipit, addressRuled, createAsRow, ITINERA, ITINERA_UNREAD, itineraClass } from './address.js';
+import { ADDRESS_CATEGORIES, addressIncipit, addressRuled, createAsRow, ITINERA, ITINERA_UNREAD, itineraClass, SYNOD, synodActRow, synodClass } from './address.js';
 
 import { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
 export { ACTA_SHELF_PREFIX, ASS_SHELF_PREFIX, actaShelf, assShelf, isAasShelf, isAssShelf, isActaShelf } from './shelves.js';
@@ -165,6 +165,13 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
     shelves: ['homilies', 'speeches'],
     note: `the homilies and addresses of the journeys, created where the line names the act (owner 2026-12-26, ruling 4 of the deferred addresses), provisional by default; measured in ${ADDRESSES_REPORT}`,
   },
+  // The synod's sections (the owner's ruling 1 of 2026-12-28): the Pope's acts at the synod, read as
+  // the journeys are where the line names him as the act's author (address.ts, synodClass); the
+  // synod's own acts are created under the synod from ACTA_SYNOD_ACTS (toSynodDocument), held `synod-issued` where no row names them.
+  'Synodus Episcoporum': {
+    shelves: ['homilies', 'speeches'],
+    note: `the Pope's homilies and addresses at the synod, created where the line names him and the act (owner 2026-12-28, ruling 1), provisional by default, as the journeys are (measured in ${ADDRESSES_REPORT}); the synod's own acts created under the synod by ACTA_SYNOD_ACTS (owner 2026-12-28, the synod issuer)`,
+  },
 };
 
 // The address rule's categories and incipit (ADDRESS_CATEGORIES, addressRuled, addressIncipit)
@@ -254,8 +261,12 @@ export type HoldReason =
   | 'date-suspect'
   /** An *Itinera Apostolica* line whose own words name no act of one class (address.ts, itineraClass; ruling 4 of the deferred addresses). */
   | 'itinera-rule'
-  /** An *Itinera Apostolica* line that an entry of the address categories lists at its date and page: one act indexed twice, its entry there kept. */
-  | 'listed-twice';
+  /** An *Itinera Apostolica* or synod line that an entry of the address categories lists at its date and page: one act indexed twice, its entry there kept. */
+  | 'listed-twice'
+  /** A synod line naming the Pope as the act's author whose words name no act of one class (address.ts, synodClass; the owner's ruling 1 of 2026-12-28). */
+  | 'synod-rule'
+  /** An act the synod issued, not the Pope (address.ts, synodClass), that no ACTA_SYNOD_ACTS row creates under its synod (the owner's ruling of 2026-12-28 on synod issuers). */
+  | 'synod-issued';
 
 export interface ActaHoldRow {
   entry: ActaEntry;
@@ -720,6 +731,20 @@ export function toActaDocument(
 }
 
 /**
+ * The record for an act a synod issued (ACTA_SYNOD_ACTS; the owner's ruling of 2026-12-28 on synod
+ * issuers): toActaDocument's, under the synod (issuerType `synod`), its genre the row's, the pope who
+ * approved it in `promulgatedBy`, and the title the row prints where the line's words carry a numeral.
+ */
+export function toSynodDocument(entry: ActaEntry, row: SynodActRow, category: ActaCategory, retrieved?: string): DocumentRecord {
+  const record = toActaDocument(entry, row.issuerId, { genre: row.genre }, category, retrieved);
+  record.issuerType = 'synod';
+  if (row.title !== undefined) record.title = row.title;
+  if (row.promulgatedBy !== undefined) record.promulgatedBy = row.promulgatedBy;
+  if (row.scope !== undefined) record.scope = row.scope;
+  return record;
+}
+
+/**
  * Entries -> candidate records, applying §2-§5 to the join's result (whose entries carry
  * the curated date corrections already). `docs` are the shelf documents the guard looks
  * at; the created records are not among them. Deterministic: the output follows the
@@ -845,7 +870,7 @@ export function createFromActa(
   for (const e of [...result.matches.map((m) => m.entry), ...result.unmatched.map((u) => u.entry), ...result.ambiguous.map((a) => a.entry),
     ...result.conflicts.flatMap((c) => c.entries), ...result.reprints, ...result.unknownPope]) {
     const id = categoryForHeading(e.category)?.id;
-    if (e.series === 'ASS' || id === undefined || id === ITINERA || !ADDRESS_CATEGORIES.has(id)) continue;
+    if (e.series === 'ASS' || id === undefined || id === ITINERA || id === SYNOD || !ADDRESS_CATEGORIES.has(id)) continue;
     const k = `${pageKey(e)}|${e.date}`;
     listedUnder.set(k, [...(listedUnder.get(k) ?? []), { entry: e, category: id }]);
   }
@@ -888,8 +913,31 @@ export function createFromActa(
     // An entry created as another class than its heading's (ACTA_CREATE_AS: Pius XII's Lenten
     // addresses under *Hortationes*, owner 2026-12-26); the heading's other entries stay held.
     const createAs = createAsRow(entry);
-    // A journeys line's class is its own words' (itineraClass), the heading naming two.
-    const journey = !ass && category.id === ITINERA ? itineraClass(entry) : undefined;
+    // A journeys line's class is its own words' (itineraClass), the heading naming two; a synod
+    // line's too, where it names the Pope as the act's author (synodClass).
+    const synod = !ass && category.id === SYNOD ? synodClass(entry) : undefined;
+    if (synod !== undefined && 'synodIssued' in synod && createAs === undefined) {
+      // An act of the synod's (the owner's ruling of 2026-12-28 on synod issuers): created under the
+      // synod by its ACTA_SYNOD_ACTS row; a line that is no act is held by an ACTA_HOLDS row; a line with
+      // neither is held, so that no synod section is created or dropped silently.
+      const holdRow = entry.pageSource === 'curated' ? undefined : ACTA_HOLDS[key];
+      if (holdRow !== undefined && (holdRow.entry === undefined || holdRow.entry === pagelessKey(entry))) {
+        hold(entry, 'curated', holdRow.reason);
+        continue;
+      }
+      const synRow = synodActRow(entry);
+      if (synRow === undefined) {
+        hold(entry, 'synod-issued', "a line of a synod section naming no act of the Pope's (synodClass), with no ACTA_SYNOD_ACTS row creating it under its synod nor an ACTA_HOLDS row holding it (the owner's ruling of 2026-12-28 on synod issuers)", u.sameDate);
+        continue;
+      }
+      if (!isCalendarDate(entry.date) || (entry.dateNote !== undefined && ACTA_INDEX_CORRECTIONS[key]?.date !== entry.date)) {
+        hold(entry, 'unresolvable-date', `${entry.date}: a synod act needs the day (${entry.dateNote ?? 'not a calendar date'})`, u.sameDate);
+        continue;
+      }
+      created.push({ entry, record: toSynodDocument(entry, synRow, category, retrieved), notes: [] });
+      continue;
+    }
+    const journey = !ass && category.id === ITINERA ? itineraClass(entry) : synod !== undefined && !('synodIssued' in synod) ? synod : undefined;
     const headingClass = journey !== undefined ? ('genre' in journey ? { genre: journey.genre } : null) : classOf(category);
     const cls: GenreClass | null = createAs !== undefined ? { genre: createAs.genre }
       : headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
@@ -907,6 +955,10 @@ export function createFromActa(
       const twice = listedUnder.get(`${pageKey(entry)}|${entry.date}`);
       if (twice !== undefined) {
         hold(entry, 'listed-twice', `the index lists the act under ${twice.map((t) => `*${t.category}* (${citeRef(t.entry)}, ${t.entry.date})`).join(' and ')} too, at the same date and page; that entry is the act's`);
+        continue;
+      }
+      if ('unread' in journey && synod !== undefined) {
+        hold(entry, 'synod-rule', `the synod's class rule creates only where the line names the Pope's act of one class (synodClass, as itineraClass reads a journeys line): ${ITINERA_UNREAD[journey.unread]} (${journey.unread})`, u.sameDate);
         continue;
       }
       if ('unread' in journey) {

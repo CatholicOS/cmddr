@@ -436,14 +436,26 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   // Rescripts and notes of the Secretariat of State; no row, and dated sub-lists whose
   // entries can lack a page number.
   { id: 'Secretaria Status', headings: ['SECRETARIA STATUS'], classes: [], harvested: 'no' },
-  // The synod as a numbered category of the pope's part -- `XV - SYNODUS EPISCOPORUM` after
-  // `XIV - ITINERA APOSTOLICA` in AAS 93 (2001), `VIII – SYNODUS EPISCOPORUM` after Benedict
-  // XVI's `VII – ITINERA APOSTOLICA` in the 2005 index PDF (a nuntius and a letter to the
-  // Chinese bishops absent from the synod hall), `XIV – SYNODUS EPISCOPORUM` in 2008 -- where
-  // the volumes of 1967-1977 print `SYNODUS EPISCOPORUM` as a part of its own after the pope's
-  // (AAS 69 (1977): `II - SYNODUS EPISCOPORUM` after the pope's twelve categories). index.ts
-  // tells them apart by the numeral (spec §11.2). Papal acts at the synod; not harvested.
-  { id: 'Synodus Episcoporum', headings: ['SYNODUS EPISCOPORUM'], classes: [], harvested: 'no' },
+  // The synod's sections (index.ts SYNOD_HEADING_RE). As a numbered category of the pope's part:
+  // `XV - SYNODUS EPISCOPORUM` after `XIV - ITINERA APOSTOLICA` in AAS 93 (2001), `VIII – SYNODUS
+  // EPISCOPORUM` after Benedict XVI's `VII – ITINERA APOSTOLICA` in the 2005 index PDF (a nuntius
+  // and a letter to the Chinese bishops absent from the synod hall), `XIV – SYNODUS EPISCOPORUM`
+  // in 2008, and AAS 72 (1980)'s `XIII - DOCUMENTA SYNODI EPISCOPORUM` and `XIV - ACTA SYNODALIA`
+  // (the Dutch particular synod's conclusions; the Ukrainian synod of March 1980). As a part of its
+  // own after the pope's: `IV - DOCUMENTA SYNODI EPISCOPORUM` (AAS 63 (1971), the 1971 synod's two
+  // documents), `II - SYNODUS EPISCOPORUM` (AAS 69 (1977): Paul VI's three allocutions at the
+  // synod), and `II – ACTA SYNODI EPISCOPORUM` (2014-2024: the synods' final documents, and in
+  // 2023-2024 the Pope's homilies and allocutions at the synod). index.ts tells category from part
+  // by the numeral (spec §11.2) and reads a part under the volume's first pope.
+  // Harvested by the owner's ruling 1 of 2026-12-28 ("whether acts are attributed to a Pope or to a
+  // synod, we should still harvest them"): created as the journeys are, a line's class read from its
+  // own words, where the line names the Pope as the act's author (address.ts, synodClass). An act the
+  // synod issued is created under the synod's `syn:` id from its curated row (curation.ts,
+  // ACTA_SYNOD_ACTS; the owner's ruling of 2026-12-28 on synod issuers), and held `synod-issued`
+  // where no row names it. AAS 72 (1980) numbers its two synod headings in turn, as categories.
+  { id: 'Synodus Episcoporum',
+    headings: ['SYNODUS EPISCOPORUM', 'ACTA SYNODI EPISCOPORUM', 'DOCUMENTA SYNODI EPISCOPORUM', 'ACTA SYNODALIA'],
+    classes: [{ genre: 'homily' }, { genre: 'discourse-address' }], harvested: 'no', createOnly: true },
   // The journeys section re-lists the homilies and addresses of each journey under
   // "Dies N." lines that carry no date of their own; nothing to parse, nothing to match.
   // Paul VI's journeys are headed one by one in the volumes: `PEREGRINATIO SUMMI PONTIFICIS

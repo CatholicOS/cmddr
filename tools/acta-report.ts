@@ -679,7 +679,9 @@ const HOLD_LABELS: Record<HoldReason, string> = {
   'incipit-suspect': 'An Acta Sanctae Sedis entry whose two-word incipit fails the sanity guard, or is held by name (ASS_INCIPIT_HOLDS): a reading of the store must settle the text',
   'date-suspect': 'An Acta Sanctae Sedis entry whose date falls outside the pontifical year its own dateline names: a reading of the store must settle it',
   'itinera-rule': 'An *Itinera Apostolica* line whose own words name no act of one class (itineraClass): awaits a curated row',
-  'listed-twice': 'An *Itinera Apostolica* line an address category lists at its date and page: the act indexed twice, its entry there kept',
+  'listed-twice': 'An *Itinera Apostolica* or synod line an address category lists at its date and page: the act indexed twice, its entry there kept',
+  'synod-rule': "A synod line naming the Pope as the act's author whose words name no act of one class (synodClass; the owner's ruling 1 of 2026-12-28)",
+  'synod-issued': 'An act the synod issued, not the Pope (synodClass), that no ACTA_SYNOD_ACTS row creates under its synod (the owner\'s ruling of 2026-12-28 on synod issuers)',
 };
 {
   const byReason = new Map<HoldReason, ActaHoldRow[]>();

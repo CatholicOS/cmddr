@@ -12,11 +12,11 @@ import { readOrdinal, readOccasionYear } from '../src/harvest/seriesTitle.js';
 import { easterSunday } from '../src/dates.js';
 import { slugify } from '../src/slug.js';
 import { isActaShelf, isAasShelf, isAssShelf, createFromActa, ADDRESS_CATEGORIES, CREATED_CATEGORIES, PONTIFICATE_BEGAN } from '../src/acta/create.js';
-import { ITINERA, itineraClass } from '../src/acta/address.js';
+import { ITINERA, itineraClass, SYNOD, synodClass } from '../src/acta/address.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import { incipitSlug, matchActa } from '../src/acta/match.js';
 import { parseActaIndex } from '../src/acta/index.js';
-import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_DISTINCT, ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, curationKey as actaCurationKey, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
+import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_DISTINCT, ACTA_INDEX_CORRECTIONS, ACTA_HOLDS, ACTA_MATCH_OVERRIDES, ACTA_SYNOD_ACTS, curationKey as actaCurationKey, ASS_BRIEF_FORM, ASS_READINGS, ASS_PAGE_OFFSETS, overrideKey } from '../src/acta/curation.js';
 import { pagelessKey } from '../src/acta/recover.js';
 import { applyActa, applyCuratedEntries, citeRef, loadActaIndexes, ACTA_SOURCES } from '../src/acta/join.js';
 import { ACTA_POPES } from '../src/acta/popes.js';
@@ -2455,7 +2455,8 @@ describe('the recovered-incipit shelf', () => {
     expect(formal.filter((d) => d.idStatus === 'provisional')).toHaveLength(299);
     // Issue #81 settled (2026-12-27): +3, the Lateran pair of 23 September 1978 and the Warsaw Mass of 26 May 2006.
     // PR #86's rulings: +1, the Bologna Angelus of 1 October 2017 (AAS 109 (2017) 1102, ACTA_CREATE_AS).
-    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The lost sections (2026-12-28): +37 provisional, 25 of the Pope (1977, 1980) and 12 of the synods (ACTA_SYNOD_ACTS).
+    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('keeps the two Leo XIV 2025 letters provisional, which AAS confirms have no incipit', () => {
@@ -2635,10 +2636,11 @@ describe('the Messaggi shelves (messages spec)', () => {
     // filed on his urbi_et_orbi shelf but are messages, not blessings (SERIES_EXCLUSIONS).
     // Each takes the provisional form, as every pont-messages item will. The *Nuntii
     // televisifici* the ungated creator makes from the AAS index (#72, owner ruling
-    // 2026-12-26) are messages of no series and of no shelf, counted apart: 85.
+    // 2026-12-26) are messages of no series and of no shelf, counted apart: 85, and the synod's message of
+    // 2005 (AAS 97 (2005) 988; the owner's ruling of 2026-12-28 on synod issuers): 86.
     const plain = everything.filter((d) => d.genre === 'message' && !isActaShelf(d.source?.shelf));
     expect(plain).toHaveLength(538 - 11 + 7);
-    expect(everything.filter((d) => d.genre === 'message' && isActaShelf(d.source?.shelf))).toHaveLength(85);
+    expect(everything.filter((d) => d.genre === 'message' && isActaShelf(d.source?.shelf))).toHaveLength(86);
     const excluded = plain.filter((d) => !d.series);
     expect(excluded.map((d) => d.id).sort()).toEqual([
       'mag:ioannes-xxiii/message-1960-12-22', 'mag:ioannes-xxiii/message-1961-09-10',
@@ -3251,6 +3253,10 @@ describe('the AAS reference (acta reference spec)', () => {
       if (categoryForHeading(e.category)!.id === ITINERA) {
         const read = itineraClass(e);
         expect('genre' in read ? read.genre : read.unread, key).not.toBe(row.genre);
+      } else if (categoryForHeading(e.category)!.id === SYNOD) {
+        // A synod line, read as a journeys line is (synodClass; 1977:625, an allocution at the Mass, both kinds).
+        const read = synodClass(e);
+        expect('genre' in read ? read.genre : 'unread' in read ? read.unread : 'synod-issued', key).not.toBe(row.genre);
       } else {
         // An address category's line whose words and page print another class (1920:223, the canonisation *Homilia*
         // read under *Allocutiones*): the heading's one class is not the row's. Any other heading creates nothing.
@@ -3269,7 +3275,9 @@ describe('the AAS reference (acta reference spec)', () => {
     const joined = [...loadActaIndexes().parsed.values()].flatMap((p) => p.entries);
     const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
     expect(Object.keys(ACTA_CURATED_ENTRIES).sort()).toEqual(['1920:585', '1945:33', '1947:282', '1949:182', '1950:370', '1950:580', '1960:499', '1961:291',
-      '1964:903', '1967:1018', '1970:386', '1970:395', '1970:482', '1970:489', '1970:746', '1970:82']);
+      '1964:903', '1967:1018', '1970:386', '1970:395', '1970:482', '1970:489', '1970:746', '1970:82',
+      // The lost sections (2026-12-28): two synod acts the OCR set where the parser reads no entry.
+      '1980:215', '2015:1161']);
     for (const [key, row] of Object.entries(ACTA_CURATED_ENTRIES)) {
       const source = ACTA_SOURCES.find((s) => s.file === row.file);
       expect(source, key).toBeDefined();
@@ -3492,25 +3500,27 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // 1967, 1971 and 1989 +1 each (the journeys' addresses to a city's officials: *Praefectum*, *Magistro*, *magistrum*).
     // Its second review: 1979 +1 (AAS 71 (1979) 1028, an allocutio *ante recitatas preces « Angelus Domini »*); 1977 -1 (AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)).
     // Issue #81 settled (2026-12-27): 1978 +2 (the Lateran homily and the greeting at the Capitol, 23 September), 2006 +1 (the Warsaw Mass, 26 May).
+    // The lost sections (2026-12-28): 1928 +1 (Benedict XV's part), 1977 +3 (Paul VI at the synod), 1980 +23 (22 journeys' acts
+    // and the Dutch synod), and the synods' own acts: 1971 +2, 2005 +2, 2014 +1, 2015 +1, 2018 +1, 2019 +1, 2023 +2, 2024 +1.
     const bySource = new Map<string, number>();
     for (const d of born) bySource.set(sourceOf(d), (bySource.get(sourceOf(d)) ?? 0) + 1);
     expect(Object.fromEntries([...bySource].sort())).toEqual({
       '1909': 2, '1910': 26, '1911': 59, '1912': 43, '1913': 31, '1914': 13, '1915': 31, '1916': 16, '1917-I': 55, '1918': 47, '1919': 36, '1920': 23, '1921': 53, '1922': 39, '1923': 58, '1924': 54, '1925': 45,
-      '1926': 61, '1927': 94, '1928': 49, '1929': 22, '1930': 64, '1931': 61,
+      '1926': 61, '1927': 94, '1928': 50, '1929': 22, '1930': 64, '1931': 61,
       '1932': 85, '1933': 61, '1934': 39, '1935': 81, '1936': 68, '1937': 57, '1938': 71, '1939': 59, '1940': 72, '1941': 39, '1942': 42,
       '1943': 24, '1944': 33, '1945': 48, '1946': 46, '1947': 82, '1948': 73, '1949': 96, '1950': 101, '1951': 120, '1952': 152, '1953': 115,
       '1954': 100, '1955': 120, '1956': 127, '1957': 119,
       '1958': 74,
       '1959': 112, '1960': 107, '1961': 116, '1962': 149, '1963': 187, '1964': 122, '1965': 116, '1966': 110, '1967': 97, '1968': 85,
-      '1969': 91, '1970': 81, '1971': 109, '1972': 91,
-      '1973': 135, '1974': 126, '1975': 133, '1976': 137, '1977': 161,
+      '1969': 91, '1970': 81, '1971': 111, '1972': 91,
+      '1973': 135, '1974': 126, '1975': 133, '1976': 137, '1977': 164,
       '1978': 111,
-      '1979': 153, '1980': 86, '1981': 63, '1982': 160, '1983-I': 127, '1984': 113, '1985': 88, '1986': 147, '1987': 119, '1988': 164, '1989': 150,
+      '1979': 153, '1980': 109, '1981': 63, '1982': 160, '1983-I': 127, '1984': 113, '1985': 88, '1986': 147, '1987': 119, '1988': 164, '1989': 150,
       '1990': 113, '1991': 100, '1992': 90, '1993': 96, '1994': 71, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 52,
-      '2003': 57, '2004': 74, '2005': 72, '2006': 112, '2007': 97, '2008': 126, '2009': 122,
-      '2010': 115, '2011': 92, '2012': 90, '2013': 122, '2014': 138,
+      '2003': 57, '2004': 74, '2005': 74, '2006': 112, '2007': 97, '2008': 126, '2009': 122,
+      '2010': 115, '2011': 92, '2012': 90, '2013': 122, '2014': 139,
       // 2017: +1, the Bologna Angelus (AAS 109 (2017) 1102; PR #86's rulings).
-      '2015': 124, '2016': 182, '2017': 180, '2018': 160, '2019': 254, '2020': 82, '2021': 131, '2022': 160, '2023': 162, '2024': 184,
+      '2015': 125, '2016': 182, '2017': 180, '2018': 161, '2019': 255, '2020': 82, '2021': 131, '2022': 160, '2023': 164, '2024': 185,
     });
     // Phase 2b' (spec §11) adds 79 from the seven index PDFs of 2003-2009, few while John
     // Paul II's shelves hold what the index prints and many once Benedict XVI's thin out
@@ -3531,7 +3541,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #83's review: +3 (the journeys' addresses to a city's officials); its second review +1 (AAS 71 (1979) 1028).
     // Issue #81 settled (2026-12-27): +3 (AAS 70 (1978) 746 and 747, 23 September 1978; AAS 98 (2006) 465, 26 May 2006).
     // PR #86's rulings: +1, the Bologna Angelus (AAS 109 (2017) 1102, ACTA_CREATE_AS).
-    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1 + 3 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The lost sections (2026-12-28): +38, 26 of the Pope (1928, 1977, 1980) and 12 of the synods (ACTA_SYNOD_ACTS).
+    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1  + 3 + 1 + 38); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
     const byClass = new Map<string, number>();
     for (const d of born) byClass.set(cls(d), (byClass.get(cls(d)) ?? 0) + 1);
     expect(Object.fromEntries([...byClass].sort())).toEqual({
@@ -3573,7 +3584,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // Issue #81 settled: the Lateran homily and the Warsaw Mass, 2 homilies more; the greeting at the Capitol, 1 address more.
     // The Angelus genre (owner, 2026-12-27): 7 addresses and 1 homily (Ecatepec, AAS 108 (2016) 228) are re-filed as angelus (ACTA_CREATE_AS);
     // PR #86's rulings re-file 2 more addresses (Loreto 2019, Manama 2022) and create the Bologna Angelus of 2017.
-      angelus: 11, 'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1, letter: 1317, message: 85, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166,
+    // The lost sections (2026-12-28): 22 addresses and 3 homilies of the Pope (1977, 1980), *Suprema, quam gerimus* (1928), and
+    // the synods' own acts: 2 letters, 1 message, 9 synodal documents.
+      angelus: 11, 'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3, letter: 1317 + 2, message: 85 + 1, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3612,9 +3625,15 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // Issue #81 settled (2026-12-27): John Paul I +2 (the Lateran pair), Benedict XVI +1 (the Warsaw Mass).
     // PR #86's rulings: Francis +1 (the Bologna Angelus, AAS 109 (2017) 1102).
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 271 + 5, 'rp:benedictus-xvi': 841 + 13 + 1 + 1, 'rp:franciscus-i': 1735 + 77 + 10 + 1, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
+      'rp:benedictus-xv': 271 + 5 + 1, 'rp:benedictus-xvi': 841 + 13 + 1 + 1, 'rp:franciscus-i': 1735 + 77 + 10 + 1, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1 + 22, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1 + 3, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
+      // The lost sections (2026-12-28): Benedict XV +1 (1928), Paul VI +3 (1977), John Paul II +22 (1980), and the synods' own acts.
+      'syn:synodus-episcoporum-1971': 2, 'syn:synodus-episcoporum-2005': 2, 'syn:synodus-episcoporum-2014': 1, 'syn:synodus-episcoporum-2015': 1,
+      'syn:synodus-episcoporum-2018': 1, 'syn:synodus-episcoporum-2019': 1, 'syn:synodus-episcoporum-2023': 3, 'syn:synodus-nederlandiae-1980': 1,
     });
-    expect(born.every((d) => d.issuerId in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.issuerId]!)).toBe(true);
+    // A synod's act is dated within the pontificate of the pope who promulgated it, where one did (ACTA_SYNOD_ACTS).
+    expect(born.filter((d) => d.issuerType === 'pope').every((d) => d.issuerId in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.issuerId]!)).toBe(true);
+    expect(born.filter((d) => d.issuerType === 'synod').every((d) => d.issuerId.startsWith('syn:')
+      && (d.promulgatedBy === undefined || (d.promulgatedBy in PONTIFICATE_BEGAN && d.date >= PONTIFICATE_BEGAN[d.promulgatedBy]!)))).toBe(true);
     // The *Epistulae* were created only where the letters shelf is harvested (Pius X, Pius XI,
     // Pius XII from phase 2b-iii-b) until the shelf gate fell (#72): now for every pope of the
     // AAS, as the ungated report measured (Benedict XVI's eleven count his *Litterae pastorales*).
@@ -3623,6 +3642,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     expect(Object.fromEntries([...letters].sort())).toEqual({
       'rp:benedictus-xv': 153, 'rp:benedictus-xvi': 11, 'rp:franciscus-i': 60, 'rp:ioannes-paulus-ii': 70, 'rp:ioannes-xxiii': 92,
       'rp:paulus-vi': 199, 'rp:pius-x': 95, 'rp:pius-xi': 305, 'rp:pius-xii': 332,
+      // Two synods' letters (AAS 97 (2005) 998; 115 (2023) 1254; the owner's ruling of 2026-12-28).
+      'syn:synodus-episcoporum-2005': 1, 'syn:synodus-episcoporum-2023': 1,
     });
   });
 
@@ -3644,7 +3665,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       }
       expect(d.acta!.series, d.id).toBe('AAS');
       expect(d.acta!.volume, d.id).toBe(d.acta!.year - 1908);
-      expect(d.issuerType, d.id).toBe('pope');
+      // A synod's act is created under the synod (ACTA_SYNOD_ACTS; the owner's ruling of 2026-12-28 on synod issuers).
+      expect(d.issuerType, d.id).toBe(ACTA_SYNOD_ACTS[`${d.acta!.year}:${d.acta!.page}`] !== undefined ? 'synod' : 'pope');
       expect(d.keywords, d.id).toBeUndefined();
       expect(d.actKind, d.id).toBeUndefined();
       expect(d.series, d.id).toBeUndefined();
@@ -3691,7 +3713,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // the provisional records among its 435 (five minted by ACTA_ADDRESS_INCIPITS). PR #83's review: +3 (a city's officials);
     // its second review +1 (AAS 71 (1979) 1028, the allocutio before the Angelus). Issue #81 settled: +3 (AAS 70 (1978) 746, 747; 98 (2006) 465).
     // PR #86's rulings: +1, the Bologna Angelus (AAS 109 (2017) 1102).
-    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The lost sections (2026-12-28): +37 provisional, 25 of the Pope (1977, 1980) and 12 of the synods (ACTA_SYNOD_ACTS).
+    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('creates the examples the sample report names (acta volumes spec §5)', () => {
@@ -3848,7 +3871,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // -1 AAS 55 (1963) 641, whose title's beginning the index sets on another entry's line (ACTA_HOLDS; CodeRabbit, PR #83).
     // +2 the journeys' addresses to a city's officials (AAS 59 (1967) 847, 63 (1971) 51; PR #83's review).
     // -1 AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS); PR #83's second review.
-    expect(era).toHaveLength(952 + 1161 + 1 - 3 + 154 - 1 + 2 - 1);
+    // +5 the lost sections (2026-12-28): the 1971 synod's two documents (898, 923) and Paul VI's three acts at the 1977 synod.
+    expect(era).toHaveLength(952 + 1161 + 1 - 3 + 154 - 1 + 2 - 1 + 5);
     expect(era.find((d) => d.id === 'mag:paulus-vi/quo-gravius-1975')).toBeUndefined();
     // Every AAS-born record of the era cites the whole-volume PDF of its volume, whose
     // number the year implies, and belongs to Pius XII (his last acts, AAS 51-52), John XXIII or Paul VI.
@@ -3858,6 +3882,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(d.source!.url, d.id).toBe(`https://www.vatican.va/archive/aas/documents/AAS-${d.acta!.volume}-${d.acta!.year}-ocr.pdf`);
       expect(d.source!.shelf, d.id).toBe(`aas/${d.acta!.year}`);
       expect(d.source!.retrieved, d.id).toBe('2026-09-13');
+      // A synod's own act (ACTA_SYNOD_ACTS; the owner's ruling of 2026-12-28): the synod issues it, the Pope at most promulgates it.
+      if (d.issuerType === 'synod') { expect(d.issuerId, d.id).toMatch(/^syn:synodus-/); continue; }
       expect(['rp:pius-xii', 'rp:ioannes-xxiii', 'rp:paulus-vi'].includes(d.issuerId), d.id).toBe(true);
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
     }
@@ -3892,7 +3918,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // the store.
     const isAddress = (d: DocumentRecord) => ADDRESS_CATEGORIES.has(d.sourceGenreLabel ?? '');
     // -1 AAS 69 (1977) 575 held, its title the OCR's (PR #83's second review).
-    expect(era.filter((d) => d.issuerId === 'rp:paulus-vi' && d.acta!.year >= 1973)).toHaveLength(334 + 352 - 2 + 9 - 1);
+    // +3 the lost sections (2026-12-28): his homily and two addresses at the 1977 synod (AAS 69 (1977) 625, 629, 631).
+    expect(era.filter((d) => d.issuerId === 'rp:paulus-vi' && d.acta!.year >= 1973)).toHaveLength(334 + 352 - 2 + 9 - 1 + 3);
     expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970 && d.genre !== 'letter' && !isAddress(d))).toEqual([]);
     // The deferred addresses spec (owner, 2026-12-26) adds 24 of 1967-1970: the shared pages read from the store, the
     // journeys' lines by their own words and the canonisation homilies of 1967 and 1970; +1 the address to Smyrna's
@@ -3925,7 +3952,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // with the shared pages, dates and fused entries of 1980-2014 a curated row settles.
     // +1 the Strasbourg address to the mayor and citizens (AAS 81 (1989) 686, *magistrum*; PR #83's review).
     // +1 the Marmolada allocutio before the Angelus (AAS 71 (1979) 1028; PR #83's second review).
-    expect(era).toHaveLength(201 + 2327 + 1 - 5 + 1 + 239 + 1 + 1);
+    // +24 the lost sections (2026-12-28): the 22 journeys' acts of 1980 after its ACTA SYNODALIA, the Dutch synod's
+    // conclusions (AAS 72 (1980) 215) and the 2014 synod's *Relatio Synodi* (AAS 106 (2014) 887).
+    expect(era).toHaveLength(201 + 2327 + 1 - 5 + 1 + 239 + 1 + 1 + 24);
     // Every AAS-born record of a volume cites the whole-volume PDF (1983's part I by the name the index page gives
     // it), every one of an index PDF cites null; every 1983 reference carries part I; the popes are John Paul II and
     // Benedict XVI, and Francis since #72 (two letters and nine *Nuntii televisifici* of the 2013 and 2014 indexes;
@@ -3943,6 +3972,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
         expect(d.source!.url, d.id).toBeNull();
         expect(d.acta!.part, d.id).toBeUndefined();
       }
+      // A synod's own act (ACTA_SYNOD_ACTS; the owner's ruling of 2026-12-28): the synod issues it, the Pope at most promulgates it.
+      if (d.issuerType === 'synod') { expect(d.issuerId, d.id).toMatch(/^syn:synodus-/); continue; }
       // Francis since #72: two letters and nine *Nuntii televisifici* of the 2013 and 2014 indexes.
       expect(['rp:ioannes-paulus-ii', 'rp:benedictus-xvi', 'rp:franciscus-i'].includes(d.issuerId), d.id).toBe(true);
       expect(d.date >= PONTIFICATE_BEGAN[d.issuerId]!, d.id).toBe(true);
@@ -4010,7 +4041,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // 277 on PR #40; +7 with ACTA_PAGE_CORRECTIONS (2026-09-21): the six acts of the three shared pages the index gave one
     // wrong page (AAS 19 205/268, AAS 22 323) and the motu proprio *In allocutione* (337), all created at their pages.
     // The homilies and addresses spec (owner, 2026-12-26) adds the era's homilies, sermons and allocutions: +6.
-    expect(era).toHaveLength(284 + 6);
+    // +1 the 1928 heading `I. - ACTA BENEDICTI XV. P. M.` read (2026-12-28): *Suprema, quam gerimus* (AAS 20 (1928) 297).
+    expect(era).toHaveLength(284 + 6 + 1);
     // Every AAS-born record of the era cites the whole-volume PDF of its volume and is Pius XI's; his letters shelf is
     // harvested, so *Epistulae* are created for him where they are held for Francis and Benedict XVI.
     for (const d of era) {
@@ -4019,6 +4051,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(d.source!.shelf, d.id).toBe(`aas/${d.acta!.year}`);
       expect(d.source!.retrieved, d.id).toBe('2026-09-18');
       expect(d.source!.url, d.id).toBe(`https://www.vatican.va/archive/aas/documents/AAS-${d.acta!.volume}-${d.acta!.year}-ocr.pdf`);
+      // AAS 20 (1928) prints Benedict XV's constitution *Suprema, quam gerimus* of 1921 in a part of his own (p. 297).
+      if (d.id === 'mag:benedictus-xv/suprema-quam-gerimus-1921') { expect([d.issuerId, d.date], d.id).toEqual(['rp:benedictus-xv', '1921-07-21']); continue; }
       expect(d.issuerId, d.id).toBe('rp:pius-xi');
       expect(d.date >= PONTIFICATE_BEGAN['rp:pius-xi']!, d.id).toBe(true);
     }
@@ -4070,7 +4104,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // +13 the deferred addresses spec (owner, 2026-12-26): the 2006 journey's lines created by their own words.
     // +1 the Kraków Mass (AAS 98 (2006) 475), the class rule reading *eucaristica*; the Warsaw Mass (465) held, its date
     // disputed (ACTA_HOLDS; CodeRabbit, PR #83). +1 the Warsaw Mass, dated 26 May 2006 once issue #81 was settled.
-    expect(era).toHaveLength(106 + 539 + 13 + 1 + 1);
+    // +2 the 2005 synod's message and letter (AAS 97 (2005) 988, 998; the owner's ruling of 2026-12-28 on synod issuers).
+    expect(era).toHaveLength(106 + 539 + 13 + 1 + 1 + 2);
     for (const d of era) {
       expect(d.acta!.volume, d.id).toBe(d.acta!.year - 1908);
       expect(d.acta!.part, d.id).toBeUndefined();
@@ -4078,11 +4113,15 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       expect(d.source!.retrieved, d.id).toBe('2026-09-21');
       // An index PDF names no fascicle: no URL (spec §11.3).
       expect(d.source!.url, d.id).toBeNull();
+        // A synod's own act (ACTA_SYNOD_ACTS; the owner's ruling of 2026-12-28): the synod issues it, the Pope at most promulgates it.
+        if (d.issuerType === 'synod') { expect(d.issuerId, d.id).toMatch(/^syn:synodus-/); continue; }
       expect(['rp:ioannes-paulus-ii', 'rp:benedictus-xvi'], d.id).toContain(d.issuerId);
     }
     // Neither pope's *Epistulae* shelf is harvested, which gates nothing since #72: 13 letters are created from
     // these seven (the era report §8), the Coimbra letter of 14 February 2005 among them.
-    expect(era.filter((d) => d.genre === 'letter')).toHaveLength(13);
+    // And the 2005 synod's letter (AAS 97 (2005) 998), issued by the synod (the owner's ruling of 2026-12-28).
+    expect(era.filter((d) => d.genre === 'letter' && d.issuerType === 'pope')).toHaveLength(13);
+    expect(era.filter((d) => d.genre === 'letter' && d.issuerType === 'synod').map((d) => d.id)).toEqual(['mag:synodus-episcoporum-2005/letter-2005-10-22']);
     expect(era.find((d) => d.acta!.volume === 97 && d.acta!.page === 313)?.genre).toBe('letter');
     expect(era.filter((d) => d.genre === 'encyclical')).toEqual([]);
     const refs = everything.filter((d) => d.acta && d.acta.year >= 2003 && d.acta.year <= 2009);
@@ -4092,8 +4131,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // continuation line the whole-line reading would not close (join.ts). 832 = 187 + 645 since the homilies and
     // addresses spec creates the era's 539 homilies and allocutions; 845 since the deferred addresses spec creates the
     // 2006 journey's 13 lines by their own words; 846 since PR #83's review creates the Kraków Mass; 847 since issue #81's
-    // settlement dates the Warsaw Mass.
-    expect(refs).toHaveLength(293 + 539 + 13 + 1 + 1);
+    // settlement dates the Warsaw Mass; 849 since the 2005 synod's message and letter are created under the synod (2026-12-28).
+    expect(refs).toHaveLength(293 + 539 + 13 + 1 + 1 + 2);
     // Spot checks read in the fixtures: the encyclicals cite their pages, each verified against
     // the line the index prints -- `2003 Apr. 17 « Ecclesia de Eucharistia » … 433` (2003 fixture
     // l. 128-131), `2005 Dec. 25Deus Caritas est … 217` (2006, l. 132-134), `2007 Nov. 30 « Spe

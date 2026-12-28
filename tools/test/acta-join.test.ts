@@ -60,7 +60,8 @@ describe('loadActaIndexes with the sidecars (spec §10.3)', () => {
   });
   it('applies every curated index split: the merged entry ends at the cut, and the second entry stands with the row\'s incipit, date and page', () => {
     const { parsed } = loadActaIndexes();
-    expect(Object.keys(ACTA_INDEX_SPLITS).length).toBe(20);
+    // Two more on AAS 63 (1971) 897-923: the synod's documents and the rescript publishing them (2026-12-28).
+    expect(Object.keys(ACTA_INDEX_SPLITS).length).toBe(22);
     const rows = Object.entries(ACTA_INDEX_SPLITS);
     for (const [key, row] of rows) {
       const [source] = key.split('|');

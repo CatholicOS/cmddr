@@ -13,8 +13,10 @@ const byTitle = (a: DocumentRecord, b: DocumentRecord): number =>
 const isActaBorn = (d: DocumentRecord): boolean => isActaShelf(d.source?.shelf) && d.acta !== undefined;
 
 /** Genres whose ordinal groups follow the Acta page. Every other genre keeps title order,
- *  so no existing id moves (owner ruling 2026-12-26; rule for other genres pending). */
-export const PAGE_ORDERED_GENRES: ReadonlySet<string> = new Set(['homily', 'discourse-address']);
+ *  so no existing id moves (owner ruling 2026-12-26; rule for other genres pending). The synod's
+ *  documents, a genre new with the synod issuer (2026-12-28), had no id to move: they follow the page,
+ *  as the volume numbers them (AAS 63 (1971) 898 'I / DE SACERDOTIO MINISTERIALI', 923 'II / DE IUSTITIA IN MUNDO'). */
+export const PAGE_ORDERED_GENRES: ReadonlySet<string> = new Set(['homily', 'discourse-address', 'synodal-document']);
 
 const PART_RANK = { I: 1, II: 2 } as const;
 
