@@ -1826,6 +1826,20 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     ]) expect(itineraClass(journey(d)), d).toEqual({ unread: 'other-kind' });
   });
 
+  it('holds a synod act the index cites at two pages until ACTA_REPRINTS names the citation of record (PR #88 review)', () => {
+    // 2005:988, an ACTA_SYNOD_ACTS row: the row names the issuer, never which printing is cited.
+    const synodAct = entry({
+      volume: 97, year: 2005, page: 988, pope: 'Benedictus XVI', category: 'SYNODUS EPISCOPORUM', date: '2005-10-22',
+      incipit: null, description: 'Nuntius datus ab XI Coetu Generali Ordinario Synodi Episcoporum',
+      raw: '2005 Oct. 22 Nuntius datus ab XI Coetu Generali Ordinario Synodi Episcoporum............... 988',
+    });
+    const once = run([synodAct], []);
+    expect(once.created.map((c) => [c.record.issuerId, c.record.issuerType, c.record.acta?.page])).toEqual([['syn:synodus-episcoporum-2005', 'synod', 988]]);
+    const twice = run([{ ...synodAct, alsoPages: [1010] }], []);
+    expect(twice.created).toEqual([]);
+    expect(twice.held.map((h) => [h.reason, h.note])).toEqual([['reprint', 'the index cites the act at pages 988, 1010; the citation of record needs an ACTA_REPRINTS row']]);
+  });
+
   it('holds AAS 73 (1981) 64 by its curated row, the summary after *habita* naming the addressee the class rule reads', () => {
     const osnabrueck = journey('Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad benevolentiam in spe unitatis erga Christianos fratres a Sede Apostolica seiunctos omnes Summus Pontifex hortatur', { volume: 73, year: 1981, date: '1980-11-16', page: 64 });
     expect(itineraClass(osnabrueck)).toEqual({ genre: 'discourse-address' });

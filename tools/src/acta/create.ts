@@ -750,6 +750,16 @@ export function toSynodDocument(entry: ActaEntry, row: SynodActRow, category: Ac
  * at; the created records are not among them. Deterministic: the output follows the
  * entries' order, and every decision is a rule or a curated row.
  */
+/**
+ * An act the index cites at two pages (`138, 261`): one page is the citation, and only a curated
+ * row (ACTA_REPRINTS) says which. Settled when every other page's row names this entry's page as
+ * the citation of record; read by every creation path, whatever row names the act's issuer or class.
+ */
+export const reprintSettled = (entry: ActaEntry): boolean => entry.alsoPages === undefined
+  || entry.alsoPages.every((pg) => ACTA_REPRINTS[`${entry.series}:${entry.volume}:${pg}`]?.citationOf === overrideKey(entry));
+const reprintNote = (entry: ActaEntry): string =>
+  `the index cites the act at pages ${[entry.page, ...(entry.alsoPages ?? [])].join(', ')}; the citation of record needs an ACTA_REPRINTS row`;
+
 export function createFromActa(
   result: ActaMatchResult, docs: DocumentRecord[], retrieved?: string,
   assDistinct: Readonly<Record<string, AssDistinctRow>> = ASS_DISTINCT,
@@ -934,6 +944,12 @@ export function createFromActa(
         hold(entry, 'unresolvable-date', `${entry.date}: a synod act needs the day (${entry.dateNote ?? 'not a calendar date'})`, u.sameDate);
         continue;
       }
+      // The row names the issuer, not the printing: an entry the index cites at two pages is held
+      // until ACTA_REPRINTS names the citation of record, as on the Pope's path (PR #88's review).
+      if (!reprintSettled(entry)) {
+        hold(entry, 'reprint', reprintNote(entry));
+        continue;
+      }
       created.push({ entry, record: toSynodDocument(entry, synRow, category, retrieved), notes: [] });
       continue;
     }
@@ -1068,12 +1084,9 @@ export function createFromActa(
     }
     // An act the index cites at two pages (`138, 261`): one page is the citation, and only
     // a curated row (ACTA_REPRINTS) says which; without one, held.
-    if (entry.alsoPages !== undefined) {
-      const settled = entry.alsoPages.every((pg) => ACTA_REPRINTS[`${entry.series}:${entry.volume}:${pg}`]?.citationOf === overrideKey(entry));
-      if (!settled) {
-        hold(entry, 'reprint', `the index cites the act at pages ${[entry.page, ...entry.alsoPages].join(', ')}; the citation of record needs an ACTA_REPRINTS row`);
-        continue;
-      }
+    if (!reprintSettled(entry)) {
+      hold(entry, 'reprint', reprintNote(entry));
+      continue;
     }
     // §5 -- the owner's holds.
     // A curated entry is the ruling that adds it: a hold at its key holds the parsed line
