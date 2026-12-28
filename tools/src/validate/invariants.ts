@@ -264,10 +264,13 @@ export function checkDocuments(
     // and a row with no allowedCharacteristics at all allows none. Only checked when the
     // genre resolves -- an unknown genre is already reported by rule 15, and a null genre
     // has no row to consult.
+    // A `characteristics` that is not an array is malformed: the schema validator reports it, and rule 22 reads
+    // none rather than throw on it (review, PR #87 round 3).
+    const characteristics: unknown[] = Array.isArray(d.characteristics) ? d.characteristics : [];
     if (d.genre !== null && genreIds.has(d.genre)) {
       const allowedCharacteristics = characteristicsByGenre.get(d.genre) ?? [];
-      for (const c of d.characteristics ?? []) {
-        if (!allowedCharacteristics.includes(c)) {
+      for (const c of characteristics) {
+        if (typeof c !== 'string' || !allowedCharacteristics.includes(c)) {
           out.push({
             rule: 22, id: d.id,
             message: `characteristic '${c}' not among ${d.genre}'s allowedCharacteristics `
@@ -280,8 +283,8 @@ export function checkDocuments(
     // genres (GENRE_BOUND_CHARACTERISTICS): `with-angelus` marks an address or a homily, and a record whose
     // genre is null is neither.
     if (d.genre === null) {
-      for (const c of d.characteristics ?? []) {
-        const allowing = genresAllowing.get(c);
+      for (const c of characteristics) {
+        const allowing = typeof c === 'string' ? genresAllowing.get(c) : undefined;
         if (allowing !== undefined) {
           out.push({
             rule: 22, id: d.id,

@@ -20,7 +20,7 @@ export const idCell = (d: DocumentRecord): string =>
   d.idStatus === 'provisional' ? `\`${d.id}\` †` : `\`${d.id}\``;
 
 /** A record marked `with-angelus` (an address or a homily given with the Angelus or the Regina Caeli). */
-const withAngelus = (d: DocumentRecord): boolean => d.characteristics?.includes('with-angelus') === true;
+const withAngelus = (d: DocumentRecord): boolean => Array.isArray(d.characteristics) && d.characteristics.includes('with-angelus');
 
 export const genreCell = (d: DocumentRecord): string =>
   d.genre === null ? `— (${cell(d.sourceGenreLabel ?? 'unmapped')})` : `${d.genre}${withAngelus(d) ? ' (with the Angelus)' : ''}`;

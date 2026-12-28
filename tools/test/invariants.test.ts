@@ -348,6 +348,15 @@ describe('invariant 22: characteristics are allowed by the genre', () => {
     it('still leaves the other characteristics unread on a null genre', () => {
       expect(rw({ ...d, genre: null, sourceGenreLabel: 'Protesta', characteristics: ['motu-proprio', 'in-forma-brevis'] })).toEqual([]);
     });
+
+    it('leaves a characteristics field that is not an array to the schema validator, on a null genre or any other (review, PR #87 round 3)', () => {
+      const malformed = (genre: string | null) =>
+        ({ ...d, genre, sourceGenreLabel: 'Allocutio', characteristics: {} as unknown as string[] }) as DocumentRecord;
+      for (const genre of [null, 'homily', 'papal-bull']) {
+        expect(() => checkDocuments([malformed(genre)], withAngelusGenres), String(genre)).not.toThrow();
+        expect(rw(malformed(genre)), String(genre)).toEqual([]);
+      }
+    });
   });
 });
 
