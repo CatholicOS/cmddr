@@ -15,6 +15,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1985-05-20` † | Bruxellis, ad Auctoritates Communitatis ab universa Europa | discourse-address | `rp:ioannes-paulus-ii` | 1985-05-20 | *Address at [Brussels](brussels.md), 20 May 1985* | *Bruxellis* | AAS 78 (1986) 571 |
 | `mag:ioannes-paulus-ii/homily-1985-05-20` † | Bruxellis, ad artium cultores | homily | `rp:ioannes-paulus-ii` | 1985-05-20 | *Homily at [Brussels](brussels.md), 20 May 1985* | *Bruxellis* | AAS 78 (1986) 562 |
-| `mag:franciscus-i/homily-2024-09-29` † | In Sancta Missa in Stadio Re Baldovino (Bruxellis) | homily | `rp:franciscus-i` | 2024-09-29 | *Homily at [Brussels](brussels.md), 29 September 2024* | *Bruxellis* | AAS 116 (2024) 1330 |
+| `mag:franciscus-i/homily-2024-09-29` † | In Sancta Missa in Stadio Re Baldovino (Bruxellis) | homily (with the Angelus) | `rp:franciscus-i` | 2024-09-29 | *Homily with the Angelus at [Brussels](brussels.md), 29 September 2024* | *Bruxellis* | AAS 116 (2024) 1330 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

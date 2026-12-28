@@ -9,7 +9,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Thailand](../by-country/TH.md) (`TH`)
 - Printed in the AAS index as: *Bancokii*
 
-6 documents.
+7 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |

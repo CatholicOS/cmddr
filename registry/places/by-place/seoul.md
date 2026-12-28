@@ -16,6 +16,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | `mag:ioannes-paulus-ii/discourse-address-1984-05-06` † | Seuli, ad iuventam habita | discourse-address | `rp:ioannes-paulus-ii` | 1984-05-06 | *Address at [Seoul](seoul.md), 6 May 1984* | *Seuli* | AAS 76 (1984) 998 |
 | `mag:ioannes-paulus-ii/homily-1984-05-06-1` † | Seuli, ob decretos Coreanis martyribus Sanctorum caelitum ho- | homily | `rp:ioannes-paulus-ii` | 1984-05-06 | *Homily at [Seoul](seoul.md), 6 May 1984* | *Seuli* | AAS 76 (1984) 990 |
 | `mag:ioannes-paulus-ii/homily-1984-05-06-2` † | Seuli, ad eos qui conventui pastorali ex universa Corea inter- | homily | `rp:ioannes-paulus-ii` | 1984-05-06 | *Homily at [Seoul](seoul.md), 6 May 1984* | *Seuli* | AAS 76 (1984) 994 |
-| `mag:ioannes-paulus-ii/homily-1989-10-08` † | Seuli, exeunte XLIV Eucharistico ab omnibus nationibus conventu | homily | `rp:ioannes-paulus-ii` | 1989-10-08 | *Homily at [Seoul](seoul.md), 8 October 1989* | *Seuli* | AAS 82 (1990) 157 |
+| `mag:ioannes-paulus-ii/homily-1989-10-08` † | Seuli, exeunte XLIV Eucharistico ab omnibus nationibus conventu | homily (with the Angelus) | `rp:ioannes-paulus-ii` | 1989-10-08 | *Homily with the Angelus at [Seoul](seoul.md), 8 October 1989* | *Seuli* | AAS 82 (1990) 157 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.
