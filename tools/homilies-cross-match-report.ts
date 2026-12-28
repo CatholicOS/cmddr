@@ -27,7 +27,7 @@ import {
 } from './src/crossmatch/shelf.js';
 import { HOMILY_SHELF_JOINS } from './src/crossmatch/curation.js';
 import {
-  hasDateConflict, isHomilyTitle, joinDate, joinHomilies, releasableLine, shelfKey, type HomilyJoinResult, type PlacedHold,
+  hasDateConflict, isHomilyTitle, shelfTitlePlaces, joinDate, joinHomilies, releasableLine, shelfKey, type HomilyJoinResult, type PlacedHold,
 } from './src/crossmatch/join.js';
 import type { DocumentRecord } from './src/types.js';
 
@@ -147,7 +147,7 @@ const COLUMN: Record<Category, string> = {
 };
 
 export function render(m: Measurement): string {
-  const { items, skipped, docs, held, result: r, perPope } = m;
+  const { items, skipped, docs, held, g, result: r, perPope } = m;
   const out: string[] = [];
   const p = (s = '') => out.push(s);
   const total = (c: Category) => [...perPope.values()].reduce((n, row) => n + row[c], 0);
@@ -230,6 +230,17 @@ export function render(m: Measurement): string {
     for (const t of decided) {
       p(`| ${joinDate(t.chosen!)} | ${code(t.record.id)} | ${placeOf(t.record)} | ${t.by} | ${md(t.chosen!.title)} | ${setAside(t).map((i) => md(i.title)).join('<br>') || '—'} | ${t.contradicting.map((i) => `${md(i.title)} (${COLUMN[m.outcome.get(i)!].toLowerCase()})`).join('<br>') || '—'} |`);
     }
+    p();
+  }
+  // A Mass item the place set aside only because no place is read from its own title.
+  const unreadMass = byPlace.flatMap((t) => setAside(t).filter((i) => isHomilyTitle(i.title) && shelfTitlePlaces(i.title, g).length === 0)
+    .map((i) => ({ t, i })));
+  p(`**A Mass set aside for want of a place.** In ${plural(new Set(unreadMass.map((x) => x.t)).size, 'group')} decided by place, ${plural(unreadMass.length, 'item')} whose title names the Mass ${unreadMass.length === 1 ? 'was' : 'were'} set aside as *not a homily* only because no place is read from ${unreadMass.length === 1 ? 'its' : 'their'} own title (a place the gazetteer lacks, or none printed): had ${unreadMass.length === 1 ? 'it' : 'they'} been read, ${unreadMass.length === 1 ? 'it' : 'each'} would have agreed with the record or fallen through.${unreadMass.length > 0 ? ' Listed in full (§13).' : ''}`);
+  p();
+  if (unreadMass.length > 0) {
+    p('| Date | Record | *Acta* place | Title chosen by place | Mass item set aside |');
+    p('|---|---|---|---|---|');
+    for (const { t, i } of unreadMass) p(`| ${joinDate(t.chosen!)} | ${code(t.record.id)} | ${placeOf(t.record)} | ${md(t.chosen!.title)} | ${md(i.title)} |`);
     p();
   }
   if (undecided.length > 0) {
@@ -432,7 +443,7 @@ export function render(m: Measurement): string {
   p(`- **The releasable lines.** Only a held line whose own words name the Mass (its rite, or *Sacrum*) is released; a line naming a crowd or no act never is (§3: ${plural(r.releasable.length, 'line')} now).`);
   p(`- **The dates.** An item whose heading and URL print two dates is never joined automatically; only a curated row joins it (§8: ${plural(dc.length, 'date conflict')}).`);
   p(`- **\`isHomilyTitle\` and place.** Among several items reaching one record, the record's place decides first, and the title rule only where it cannot (§2: ${byPlace.length} groups decided by place, ${byTitle.length} by title).`);
-  p(`- **The place rule.** A candidate record with no place counts as not agreeing, as before (§2: ${placeNoPlace.length} of ${placeJoins.length} place-decided joins).`);
+  p(`- **The place rule.** A candidate record with no place counts as not agreeing, as before: of the ${plural(placeJoins.length, 'join')} the title's place decided among several homily records of the day (step 3, *by place*), ${placeNoPlace.length} chose over a placeless record. (The ${byPlace.length} groups of several items for one record that the record's place decided, step 5, are the ruling above.)`);
   p(`- **Three title misreadings.** A place name after a saint's epithet (\`Santa Teresa d'Avila\`), \`Rosario per la pace\` and \`Basilica di San Paolo\` are not read as places (§9: ${plural(r.placeDisagreements.length, 'disagreement')} now).`);
   p();
   p('These questions remain. None is answered here; each awaits your ruling, recorded as a `HOMILY_SHELF_JOINS` row or a changed rule, before anything is applied.');
@@ -443,6 +454,10 @@ export function render(m: Measurement): string {
   qs.push({ q: `**A day off (§6, ${r.dayOff.length}).** Where the *Acta* and vatican.va differ by a day, is it the same homily, to be joined by a row?` });
   qs.push({ q: `**Filed otherwise (§4, ${fo.length}).** Are these addresses the shelf files among the homilies, or homilies the *Acta* print as addresses? Should any join the address record?` });
   qs.push({ q: `**The place disagreements (§9, ${r.placeDisagreements.length}).** Which are title misreadings for the gazetteer to correct, and which wrong joins to forbid?` });
+  qs.push({
+    q: `**A Mass set aside for want of a place (§2, ${unreadMass.length}).** Place-first set these Mass items aside only because no place is read from their own titles. Should the gazetteer read their places, or a curated row decide?`,
+    sub: unreadMass.map(({ t, i }) => `${t.record.date} ${code(t.record.id)}, *Acta* place ${placeOf(t.record)}: chosen ${md(t.chosen!.title)}; set aside ${md(i.title)}`),
+  });
   qs.push({ q: `**The items set aside (§2, ${decided.reduce((n, t) => n + setAside(t).length, 0)}).** Are the items set aside as *not a homily* truly not the homily of the record, and how should the ${undecided.length} undecided groups be settled?` });
   qs.push({ q: `**The headings without a link (§1.1, ${skipped.length}).** Is there anything to do with them?` });
   qs.push({ q: `**The unmatched items (§11, ${r.unmatched.length}) and the records left without a shelf page (§10, ${left.length}).** Do any point to an *Acta* line misread?` });

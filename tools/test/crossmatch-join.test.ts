@@ -22,6 +22,8 @@ const g = new Map<string, GazetteerEntry>([
   ['vatican-city', { wikidata: 'Q237', label: 'Vatican City', country: 'VA', forms: ['Civitate Vaticana'], shelfNames: ['Città del Vaticano'], status: 'reviewed' }],
   ['valencia', { wikidata: 'Q8818', label: 'Valencia', country: 'ES', forms: ['Valentiae'], shelfNames: ['Valencia'], status: 'reviewed' }],
   ['madrid', { wikidata: 'Q2807', label: 'Madrid', country: 'ES', forms: ['Matriti'], shelfNames: ['Madrid'], status: 'reviewed' }],
+  ['czestochowa', { wikidata: 'Q132', label: 'Częstochowa', country: 'PL', forms: [], shelfNames: ['Czestochowa', 'Częstochowa'], status: 'reviewed' }],
+  ['lodz', { wikidata: 'Q580', label: 'Łódź', country: 'PL', forms: [], shelfNames: ['Łódź'], status: 'reviewed' }],
   ['st-peters-basilica', { wikidata: 'Q12512', label: "St. Peter's Basilica", country: 'VA', within: 'vatican-city', forms: ['Basilica Vaticana'], shelfNames: ['Basilica Vaticana', 'Basilica di San Pietro'], status: 'reviewed' }],
 ]);
 
@@ -87,6 +89,13 @@ describe("shelfTitlePlaces: the owner's rulings of 2026-12-29 on three misreadin
   it('never reads the prayer of the Rosary as Rosario, Argentina', () => {
     expect(shelfTitlePlaces('Rosario per la pace (6 ottobre 2024)', real)).not.toContain('rosario');
     expect(shelfTitlePlaces('Santa Messa a Rosario', real)).toEqual(['rosario']);
+  });
+  it('never reads the Mexican colonia «Patria Nueva» as Cologne', () => {
+    expect(shelfTitlePlaces('Liturgia della Parola nella Colonia «Patria Nueva» a Tuxtla Gutiérrez (Messico)', real)).toEqual(['tuxtla-gutierrez']);
+    expect(shelfTitlePlaces('Viaggio Apostolico a Colonia in occasione della XX Giornata Mondiale della Gioventù', real)).toEqual(['cologne']);
+  });
+  it('folds the letters NFD leaves alone: Lodz is Łódź', () => {
+    expect(shelfTitlePlaces('Viaggio Apostolico in Polonia: Messa a Lodz con la prima comunione di molti bambini', real)).toContain('lodz');
   });
   it('never reads the Basilica di San Paolo as São Paulo', () => {
     for (const t of [
@@ -341,7 +350,13 @@ describe("joinHomilies: the owner's rulings of 2026-12-29", () => {
     expect(itineraClass(crowd.entry)).toEqual({ unread: 'crowd' });
     expect(itineraClass(noAct.entry)).toEqual({ unread: 'no-act' });
     expect(itineraClass(rite.entry)).toEqual({ unread: 'rite-only' });
-    for (const h of [crowd, noAct, toTheSick]) {
+    // A capitalised adjective is no Mass: the Sacred Heart, the Sacred College, a military order.
+    const cor = hold({ date: day, description: 'In templo Sacro Cordi Iesu dicato' });
+    const collegium = hold({ date: day, description: 'In aula, Sacro Collegio adstante' });
+    const militar = hold({ date: day, description: 'In aedibus, Sacro Militari Ordini Hierosolymitano' });
+    const corN = hold({ date: day, description: 'Ante Sacrum Cor Iesu' });
+    for (const h of [cor, collegium, militar, corN]) expect(itineraClass(h.entry), h.entry.description!).toEqual({ unread: 'no-act' });
+    for (const h of [crowd, noAct, toTheSick, cor, collegium, militar, corN]) {
       const i = lone();
       const r = joinHomilies([i], [], [h], g, {});
       expect(r.releasable, h.entry.description!).toEqual([]);
@@ -370,6 +385,26 @@ describe("joinHomilies: the owner's rulings of 2026-12-29", () => {
     const f = joinHomilies([future], [rec({ id: 'h', date: '2019-06-16' })], [], g, {});
     expect(f.joins.map((j) => j.record.id)).toEqual(['h']);
     expect(f.dateConflict).toEqual([]);
+  });
+
+  it('never lets the place turn an undecided title group into a join', () => {
+    const czest = item({ date: '1987-06-13', title: 'Messa nella Cappella della Madonna, Czestochowa' });
+    const lodzA = item({ date: '1987-06-13', title: 'Messa a Lodz con la prima comunione' });
+    const culture = item({ date: '1987-06-13', title: 'Celebrazione della Parola con il mondo della cultura' });
+    const docs = [rec({ id: 'warsaw-culture', date: '1987-06-13', place: place('warsaw', 'Varsaviae') })];
+    const r = joinHomilies([czest, lodzA, culture], docs, [], g, {});
+    expect(r.joins).toEqual([]);
+    expect(r.notHomily).toEqual([]);
+    // Łódź is read from the ASCII "Lodz" (fold maps ł to l), so it contradicts Warsaw too and falls through.
+    expect(shelfTitlePlaces('Messa a Lodz', g)).toEqual(['lodz']);
+    expect(r.unmatched).toEqual([czest, lodzA]);
+    expect(r.ambiguous.map((a) => a.item)).toEqual([culture]);
+    // Unread places: the title rule over the whole group marks two, and nothing joins.
+    const g2 = new Map(g); g2.delete('lodz');
+    const u = joinHomilies([czest, lodzA, culture], docs, [], g2, {});
+    expect(u.joins).toEqual([]);
+    expect(u.ambiguous.map((a) => a.item)).toEqual([lodzA, culture]);
+    expect(u.unmatched).toEqual([czest]);
   });
 
   it("lets the record's place choose among a day's items before the title rule", () => {

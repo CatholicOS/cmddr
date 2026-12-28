@@ -14,13 +14,13 @@ Every shelf item has exactly one outcome. **By URL**: a record already carries t
 | Ioannes XXIII | 51 | 0 | 13 | 0 | 0 | 0 | 0 | 1 | 0 | 19 | 0 | 0 | 18 | 0 |
 | Paulus VI | 403 | 0 | 56 | 0 | 0 | 2 | 2 | 5 | 6 | 118 | 1 | 0 | 213 | 0 |
 | Ioannes Paulus I | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| Ioannes Paulus II | 2307 | 0 | 331 | 16 | 0 | 0 | 40 | 26 | 127 | 379 | 32 | 1 | 1355 | 0 |
+| Ioannes Paulus II | 2307 | 0 | 330 | 16 | 0 | 0 | 41 | 26 | 127 | 380 | 31 | 1 | 1355 | 0 |
 | Benedictus XVI | 352 | 0 | 219 | 3 | 0 | 0 | 32 | 0 | 16 | 16 | 1 | 0 | 65 | 0 |
 | Franciscus | 580 | 0 | 379 | 2 | 0 | 0 | 38 | 3 | 23 | 20 | 0 | 0 | 115 | 0 |
 | Leo XIV | 133 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 133 | 0 |
-| **All** | 3858 | 0 | 1019 | 21 | 0 | 2 | 112 | 36 | 172 | 553 | 34 | 1 | 1908 | 0 |
+| **All** | 3858 | 0 | 1018 | 21 | 0 | 2 | 113 | 36 | 172 | 554 | 33 | 1 | 1908 | 0 |
 
-The 3858 items read join 1040 records (0 by URL, 1019 single, 21 by place, 0 curated), and corroborate 2 held lines for release. Every item has exactly one outcome (the generator stops on an item with two or none), so each pope's outcomes sum to the items read.
+The 3858 items read join 1039 records (0 by URL, 1018 single, 21 by place, 0 curated), and corroborate 2 held lines for release. Every item has exactly one outcome (the generator stops on an item with two or none), so each pope's outcomes sum to the items read.
 
 ### 1.1 Listed on the shelf without a link
 
@@ -65,7 +65,7 @@ The 3858 items read join 1040 records (0 by URL, 1019 single, 21 by place, 0 cur
 | Franciscus | 580 | 422 | 158 |
 | Leo XIV | 133 | 107 | 26 |
 
-**Several items, one record.** 48 groups of items reach one record. The record's *Acta* place decides first: an item whose title names a place unrelated to it cannot take the record, and falls through as an item with no candidate does (8 items: 1 releasable, 3 day off, 3 filed otherwise, 1 unmatched); where exactly one item's title place agrees with it, that item joins (20 groups). Where the place cannot decide (the record has none, or no item or several agree), `isHomilyTitle` chooses: it decided 15. In the 35 decided, 34 items are set aside as *not a homily*. 13 groups were not decided; their items are ambiguous (§5).
+**Several items, one record.** 48 groups of items reach one record. The record's *Acta* place decides first: an item whose title names a place unrelated to it cannot take the record, and falls through as an item with no candidate does (9 items: 1 releasable, 3 day off, 4 filed otherwise, 1 unmatched); where exactly one item's title place agrees with it, that item joins (20 groups). Where the place cannot decide (the record has none, or no item or several agree), `isHomilyTitle` chooses: it decided 14. In the 34 decided, 33 items are set aside as *not a homily*. 14 groups were not decided; their items are ambiguous (§5).
 
 | Date | Record | *Acta* place | Chosen by | Title chosen | Titles set aside | Titles whose place contradicts (fell through) |
 |---|---|---|---|---|---|---|
@@ -86,7 +86,6 @@ The 3858 items read join 1040 records (0 by URL, 1019 single, 21 by place, 0 cur
 | 1985-01-30 | `mag:ioannes-paulus-ii/homily-1985-01-30` | quito (Quiti) | title | Santa Messa per il 450° anniversario dell'evangelizzazione dell'Ecuador | Incontro con i giovani nello stadio olimpico «Atahualpa» | — |
 | 1985-01-27 | `mag:ioannes-paulus-ii/homily-1985-01-27` | caracas (Caracis) | place | Celebrazione Eucaristica a Caracas (Venezuela) | Santa Messa a Maracaibo | — |
 | 1986-07-06 | `mag:ioannes-paulus-ii/homily-1986-07-06` | cartagena (Carthagenae) | place | Incoronazione dell'effigie di «Nostra Signora della Candelora» nel campo di Cambacù a Cartagena | Messa per il laicato cattolico nella «Ciudadela Real de Minas» a Bucaramanga | — |
-| 1987-06-13 | `mag:ioannes-paulus-ii/homily-1987-06-13` | warsaw (Varsaviae) | title | Viaggio Apostolico in Polonia: Messa a Lodz con la prima comunione di molti bambini (13 giugno 1987) | Viaggio Apostolico in Polonia: Celebrazione della Parola con il mondo della cultura e dell'arte (13 giugno 1987) | Viaggio Apostolico in Polonia: Messa nella Cappella della miracolosa immagine della Madonna a Czestochowa (13 giugno 1987) (filed otherwise) |
 | 1987-06-10 | `mag:ioannes-paulus-ii/homily-1987-06-10-2` | krakow (Cracoviensi) | title | Viaggio Apostolico in Polonia: Celebrazione eucaristica nella Cattedrale di Cracovia (10 giugno 1987) | Viaggio Apostolico in Polonia: Incontro di preghiera con i fedeli di Cracovia (10 giugno 1987) | — |
 | 1987-05-04 | `mag:ioannes-paulus-ii/homily-1987-05-04` | none | title | Concelebrazione Eucaristica davanti alla Cattedrale di Spira | Celebrazione Ecumenica della Parola ad Augusta | — |
 | 1987-05-03 | `mag:ioannes-paulus-ii/homily-1987-05-03` | munich (Monachii) | title | Santa Messa nella Cattedrale di Augusta | Rito di Beatificazione del sacerdote gesuita P. Rupert Mayer | — |
@@ -105,6 +104,22 @@ The 3858 items read join 1040 records (0 by URL, 1019 single, 21 by place, 0 cur
 | 1995-05-21 | `mag:ioannes-paulus-ii/homily-1995-05-21` | olomouc (Olomucii) | title | Viaggio Apostolico nella Repubblica Ceca: Santa Messa per i giovani davanti al Santuario mariano di Svatý Kopečék ad Olomouc (21 maggio 1995) | Viaggio Apostolico nella Repubblica Ceca: Canonizzazione di Zdislava di Lemberk e di Jan Sarkander all'Aeroporto Nerědìn di Olomouc (21 maggio 1995) | — |
 | 2008-09-13 | `mag:benedictus-xvi/homily-2008-09-13` | none | title | Santa Messa all'Esplanade des Invalides (Parigi) | Processione Eucaristica "aux flambeaux" nel piazzale del Rosario (Lourdes) | — |
 
+**A Mass set aside for want of a place.** In 11 groups decided by place, 11 items whose title names the Mass were set aside as *not a homily* only because no place is read from their own title (a place the gazetteer lacks, or none printed): had they been read, each would have agreed with the record or fallen through. Listed in full (§13).
+
+| Date | Record | *Acta* place | Title chosen by place | Mass item set aside |
+|---|---|---|---|---|
+| 1970-11-30 | `mag:paulus-vi/homily-1970-11-30` | sydney (Sydneyensi) | Santa Messa nella Cattedrale di Santa Maria a Sydney, in Australia | Santa Messa nel villaggio di Leulumoega |
+| 1982-11-06 | `mag:ioannes-paulus-ii/homily-1982-11-06` | zaragoza (Caesaraugustae) | Preghiera alla Vergine del Pilar (Saragozza, 6 novembre 1982) | Santa Messa per gli Istituti religiosi fondati da spagnoli, Loyola |
+| 1982-05-30 | `mag:ioannes-paulus-ii/homily-1982-05-30` | coventry (Coventriam) | Solennità di Pentecoste, Coventry | Santa Messa nella Cattedrale di Liverpool |
+| 1982-05-29 | `mag:ioannes-paulus-ii/homily-1982-05-29` | canterbury (Cantuariensi) | Celebrazione Ecumenica nella Cattedrale di Canterbury | Santa Messa per il rinnovo delle Promesse Battesimali, Wembley |
+| 1985-02-03 | `mag:ioannes-paulus-ii/homily-1985-02-03` | cusco (Cusci) | Liturgia della Parola a Cuzco in Perù | Santa Messa per le famiglie nell'Ippodromo Monterrico in Perù |
+| 1985-01-27 | `mag:ioannes-paulus-ii/homily-1985-01-27` | caracas (Caracis) | Celebrazione Eucaristica a Caracas (Venezuela) | Santa Messa a Maracaibo |
+| 1986-07-06 | `mag:ioannes-paulus-ii/homily-1986-07-06` | cartagena (Carthagenae) | Incoronazione dell'effigie di «Nostra Signora della Candelora» nel campo di Cambacù a Cartagena | Messa per il laicato cattolico nella «Ciudadela Real de Minas» a Bucaramanga |
+| 1987-04-09 | `mag:ioannes-paulus-ii/homily-1987-04-09` | parana (Paranae) | Celebrazione della Parola sul tema dell'immigrazione a Paraná (Argentina) | Santa Messa a Corrientes (Argentina) |
+| 1987-04-08 | `mag:ioannes-paulus-ii/homily-1987-04-08` | salta (Saltae) | Celebrazione della Parola a Salta (Argentina) | Santa Messa per le famiglie a Córdoba (Argentina) |
+| 1987-04-05 | `mag:ioannes-paulus-ii/homily-1987-04-05` | temuco (Temuci, in Chilia) | Celebrazione della Parola con i «campesinos» e gli indigeni a Temuco (Cile) | Messa per il mondo del lavoro (Cile) |
+| 1990-05-11 | `mag:ioannes-paulus-ii/homily-1990-05-11` | tuxtla-gutierrez (Tuxtlae) | Liturgia della Parola nella Colonia «Patria Nueva» a Tuxtla Gutiérrez (Messico) | Santa Messa per i fedeli della diocesi di Tabasco nella «Unidad Deportiva» a Villahermosa (Messico) |
+
 Groups not decided:
 
 | Date | Record | Titles (marked ones in bold) | Titles whose place contradicts (fell through) |
@@ -115,6 +130,7 @@ Groups not decided:
 | 1982-11-04 | `mag:ioannes-paulus-ii/homily-1982-11-04` | **Santa Messa al Santuario di N.S. di Guadalupe**<br>**Santa Messa per i laici, Toledo**<br>Celebrazione della Parola in onore di S. Giovanni della Croce, Segovia | — |
 | 1982-11-02 | `mag:ioannes-paulus-ii/homily-1982-11-02` | **Santa Messa per i defunti, Madrid**<br>**Santa Messa per le famiglie, Madrid** | — |
 | 1985-08-15 | `mag:ioannes-paulus-ii/homily-1985-08-15` | Beatificazione di Maria Clementina Anuarite nella Solennità dell'Assunzione della Beata Vergine Maria a Kinshasa (Zaire)<br>Incontro con la comunità diocesana nella Cattedrale di Kinshasa nella Solennità dell'Assunzione della Beata Vergine Maria (Zaire) | — |
+| 1987-06-13 | `mag:ioannes-paulus-ii/homily-1987-06-13` | Viaggio Apostolico in Polonia: Celebrazione della Parola con il mondo della cultura e dell'arte (13 giugno 1987) | Viaggio Apostolico in Polonia: Messa nella Cappella della miracolosa immagine della Madonna a Czestochowa (13 giugno 1987) (filed otherwise)<br>Viaggio Apostolico in Polonia: Messa a Lodz con la prima comunione di molti bambini (13 giugno 1987) (filed otherwise) |
 | 1987-04-02 | `mag:ioannes-paulus-ii/homily-1987-04-02` | **Santa Messa per le famiglie nell'Aeroporto di Valparaiso (Cile)**<br>Celebrazione della Parola con gli abitanti delle borgate di Santiago (Cile)<br>Incontro con gli abitanti delle borgate di Santiago, 2 aprile 1987 | — |
 | 1993-06-16 | `mag:ioannes-paulus-ii/homily-1993-06-16` | Viaggio Apostolico in Spagna: Canonizzazione del sacerdote spagnolo Enrique de Ossó y Cervelló nella «Plaza de Colón» a Madrid (16 giugno 1993)<br>Viaggio Apostolico in Spagna: Celebrazione delle Lodi con i seminaristi ed i sacerdoti nel Seminario Maggiore di Madrid (16 giugno 1993) | — |
 | 1995-06-04 | `mag:ioannes-paulus-ii/homily-1995-06-04` | Viaggio Apostolico in Belgio: Incontro con il ramo maschile e il ramo femminile della Congregazione dei Sacri Cuori nella Cattedrale di Bruxelles nella Solennità di Pentecoste (4 giugno 1995)<br>Viaggio Apostolico in Belgio: Beatificazione del Servo di Dio Damiano De Veuster, Missionario della Congregazione dei Sacri Cuori, nella Solennità di Pentecoste a Bruxelles (4 giugno 1995) | — |
@@ -134,24 +150,24 @@ The creator holds 2878 lines in this run (53 with a place read). Only a held lin
 
 ## 4. Filed otherwise
 
-553 items have no homily record on their day but are not unmatched: 553 have an address record of the day, and 1 an *Acta* line held as listed twice (1 both). The shelf may file an address among the homilies, or the *Acta* may print the homily as an address; the join does not decide which. By the genre of the records of the day:
+554 items have no homily record on their day but are not unmatched: 554 have an address record of the day, and 1 an *Acta* line held as listed twice (1 both). The shelf may file an address among the homilies, or the *Acta* may print the homily as an address; the join does not decide which. By the genre of the records of the day:
 
 | Genre | Records |
 |---|---:|
-| discourse-address | 658 |
+| discourse-address | 659 |
 
 | Pope | Items filed otherwise |
 |---|---:|
 | Pius XII | 1 |
 | Ioannes XXIII | 19 |
 | Paulus VI | 118 |
-| Ioannes Paulus II | 379 |
+| Ioannes Paulus II | 380 |
 | Benedictus XVI | 16 |
 | Franciscus | 20 |
 
 ## 5. Ambiguous
 
-112 items the join cannot decide: 112 between records (several homilies of the day that the title's place does not tell apart, or a group `isHomilyTitle` did not decide), and 0 between held lines (several of the day that the place does not pair one to one). Listed in full.
+113 items the join cannot decide: 113 between records (several homilies of the day that the title's place does not tell apart, or a group `isHomilyTitle` did not decide), and 0 between held lines (several of the day that the place does not pair one to one). Listed in full.
 
 ### Paulus VI (2)
 
@@ -160,7 +176,7 @@ The creator holds 2878 lines in this run (53 with a place read). Only a held lin
 | 1967-10-29 | Synodus Episcoporum - Cerimonia di chiusura | [homilies/1967/documents/hf_p-vi_hom_19671029.html](https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19671029.html) | `mag:paulus-vi/homily-1967-10-29`, st-peters-basilica (Patriarchali Basilica Vaticana) |
 | 1967-10-29 | Canonizzazione del Beato Benildo nella solennità di Cristo Re | [homilies/1967/documents/hf_p-vi_hom_19671029_san-benildo.html](https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19671029_san-benildo.html) | `mag:paulus-vi/homily-1967-10-29`, st-peters-basilica (Patriarchali Basilica Vaticana) |
 
-### Ioannes Paulus II (40)
+### Ioannes Paulus II (41)
 
 | Date | Shelf title | Shelf page | Candidates |
 |---|---|---|---|
@@ -188,6 +204,7 @@ The creator holds 2878 lines in this run (53 with a place read). Only a held lin
 | 1984-05-06 | Santa Messa per la Canonizzazione di 103 martiri coreani | [homilies/1984/documents/hf_jp-ii_hom_19840506_martiri-coreani.html](https://www.vatican.va/content/john-paul-ii/it/homilies/1984/documents/hf_jp-ii_hom_19840506_martiri-coreani.html) | `mag:ioannes-paulus-ii/homily-1984-05-06-1`, seoul (Seuli)<br>`mag:ioannes-paulus-ii/homily-1984-05-06-2`, seoul (Seuli) |
 | 1985-08-15 | Beatificazione di Maria Clementina Anuarite nella Solennità dell'Assunzione della Beata Vergine Maria a Kinshasa (Zaire) | [homilies/1985/documents/hf_jp-ii_hom_19850815_beatificazione-kinshasa.html](https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850815_beatificazione-kinshasa.html) | `mag:ioannes-paulus-ii/homily-1985-08-15`, kinshasa (Kinsasae) |
 | 1985-08-15 | Incontro con la comunità diocesana nella Cattedrale di Kinshasa nella Solennità dell'Assunzione della Beata Vergine Maria (Zaire) | [homilies/1985/documents/hf_jp-ii_hom_19850815_cattedrale-kinshasa.html](https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850815_cattedrale-kinshasa.html) | `mag:ioannes-paulus-ii/homily-1985-08-15`, kinshasa (Kinsasae) |
+| 1987-06-13 | Viaggio Apostolico in Polonia: Celebrazione della Parola con il mondo della cultura e dell'arte (13 giugno 1987) | [homilies/1987/documents/hf_jp-ii_hom_19870613_mondo-cultura-varsavia.html](https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870613_mondo-cultura-varsavia.html) | `mag:ioannes-paulus-ii/homily-1987-06-13`, warsaw (Varsaviae) |
 | 1987-06-12 | Viaggio Apostolico in Polonia: Celebrazione della Parola con i giovani nella penisola di Westerplatte di Danzica (12 giugno 1987) | [homilies/1987/documents/hf_jp-ii_hom_19870612_giovani-danzica.html](https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870612_giovani-danzica.html) | `mag:ioannes-paulus-ii/homily-1987-06-12-1`, gdansk (Gedani)<br>`mag:ioannes-paulus-ii/homily-1987-06-12-2`, gdansk (Gedani) |
 | 1987-06-12 | Rito dell'unzione degli infermi nella Basilica Mariana di Danzica | [homilies/1987/documents/hf_jp-ii_hom_19870612_infermi-danzica.html](https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870612_infermi-danzica.html) | `mag:ioannes-paulus-ii/homily-1987-06-12-1`, gdansk (Gedani)<br>`mag:ioannes-paulus-ii/homily-1987-06-12-2`, gdansk (Gedani) |
 | 1987-06-12 | Viaggio Apostolico in Polonia: Messa per il mondo del lavoro a Danzica (12 giugno 1987) | [homilies/1987/documents/hf_jp-ii_hom_19870612_mondo-lavoro-danzica.html](https://www.vatican.va/content/john-paul-ii/it/homilies/1987/documents/hf_jp-ii_hom_19870612_mondo-lavoro-danzica.html) | `mag:ioannes-paulus-ii/homily-1987-06-12-1`, gdansk (Gedani)<br>`mag:ioannes-paulus-ii/homily-1987-06-12-2`, gdansk (Gedani) |
@@ -483,7 +500,7 @@ The creator holds 2878 lines in this run (53 with a place read). Only a held lin
 
 ## 7. Not a homily, undated, the same document twice
 
-34 items are counted *not a homily*: 0 by a curated row, 34 set aside by `isHomilyTitle` (§2).
+33 items are counted *not a homily*: 0 by a curated row, 33 set aside by `isHomilyTitle` (§2).
 
 1 item has no date in the heading or the URL:
 
@@ -558,7 +575,7 @@ The creator holds 2878 lines in this run (53 with a place read). Only a held lin
 
 ## 9. Places
 
-Of the 1040 joins, 306 carry one place read from the shelf title. 127 joined records have no place of their own, and would gain the shelf's (spec §5.5: added where the record has none, never replacing the *Acta*'s).
+Of the 1039 joins, 307 carry one place read from the shelf title. 127 joined records have no place of their own, and would gain the shelf's (spec §5.5: added where the record has none, never replacing the *Acta*'s).
 
 | Pope | Places that would be added |
 |---|---:|
@@ -713,7 +730,7 @@ Of the 1040 joins, 306 carry one place read from the shelf title. 127 joined rec
 
 ## 10. *Acta* homily records left without a shelf page
 
-Of the 1221 *Acta*-born homily records of these popes, 192 join no shelf item.
+Of the 1221 *Acta*-born homily records of these popes, 193 join no shelf item.
 
 | Pope | *Acta* homily records | Joined | Left without a shelf page |
 |---|---:|---:|---:|
@@ -723,7 +740,7 @@ Of the 1221 *Acta*-born homily records of these popes, 192 join no shelf item.
 | Ioannes XXIII | 13 | 13 | 0 |
 | Paulus VI | 65 | 56 | 9 |
 | Ioannes Paulus I | 1 | 1 | 0 |
-| Ioannes Paulus II | 386 | 347 | 39 |
+| Ioannes Paulus II | 386 | 346 | 40 |
 | Benedictus XVI | 282 | 222 | 60 |
 | Franciscus | 446 | 370 | 76 |
 | Leo XIV | 0 | 0 | 0 |
@@ -780,6 +797,7 @@ Of the 1221 *Acta*-born homily records of these popes, 192 join no shelf item.
 | 1987-06-11 | `mag:ioannes-paulus-ii/homily-1987-06-11-2` | gdansk (Gedani) | Gedani, nautis |
 | 1987-06-12 | `mag:ioannes-paulus-ii/homily-1987-06-12-1` | gdansk (Gedani) | Gedani, ad iuventam |
 | 1987-06-12 | `mag:ioannes-paulus-ii/homily-1987-06-12-2` | gdansk (Gedani) | Gedani, ad opifices |
+| 1987-06-13 | `mag:ioannes-paulus-ii/homily-1987-06-13` | warsaw (Varsaviae) | Varsaviae, in templo S. Crucis, ad homines studiis et artibus liberalibus excultos |
 | 1987-11-23 | `mag:ioannes-paulus-ii/homily-1987-11-23` | st-peters-basilica (Petriana basilica) | In Petriana basilica habita, ob decretos Georgio Haydock et LXXXIV eius sociis e Magna Britannia Beatorum caelitum honores |
 | 1988-11-29 | `mag:ioannes-paulus-ii/homily-1988-11-29` | st-peters-basilica (Vaticana basilica) | In Vaticana basilica, ob decretos Beatorum caelitum honores Liberato Weiss, Samueli Marzorati, Michaeli Pio Fasoli et Catharinae Drexel |
 | 1991-06-02 | `mag:ioannes-paulus-ii/homily-1991-06-02` | none | Intra fines dioecesis Premisliensis habita ob decretos Dei servo Iosepho Sebastiano Pelczar Beatorum caelitum honores |
@@ -2904,17 +2922,29 @@ Ruled on 2026-12-29, and applied above:
 
 - **The releasable lines.** Only a held line whose own words name the Mass (its rite, or *Sacrum*) is released; a line naming a crowd or no act never is (§3: 2 lines now).
 - **The dates.** An item whose heading and URL print two dates is never joined automatically; only a curated row joins it (§8: 36 date conflicts).
-- **`isHomilyTitle` and place.** Among several items reaching one record, the record's place decides first, and the title rule only where it cannot (§2: 20 groups decided by place, 15 by title).
-- **The place rule.** A candidate record with no place counts as not agreeing, as before (§2: 7 of 21 place-decided joins).
+- **`isHomilyTitle` and place.** Among several items reaching one record, the record's place decides first, and the title rule only where it cannot (§2: 20 groups decided by place, 14 by title).
+- **The place rule.** A candidate record with no place counts as not agreeing, as before: of the 21 joins the title's place decided among several homily records of the day (step 3, *by place*), 7 chose over a placeless record. (The 20 groups of several items for one record that the record's place decided, step 5, are the ruling above.)
 - **Three title misreadings.** A place name after a saint's epithet (`Santa Teresa d'Avila`), `Rosario per la pace` and `Basilica di San Paolo` are not read as places (§9: 4 disagreements now).
 
 These questions remain. None is answered here; each awaits your ruling, recorded as a `HOMILY_SHELF_JOINS` row or a changed rule, before anything is applied.
 
 1. **The date conflicts (§8, 36).** Which, if any, should a curated row join, and to the record of which date?
-2. **The ambiguous items (§5, 112).** Which, if any, should a curated row join, forbid, or mark not a homily?
+2. **The ambiguous items (§5, 113).** Which, if any, should a curated row join, forbid, or mark not a homily?
 3. **A day off (§6, 172).** Where the *Acta* and vatican.va differ by a day, is it the same homily, to be joined by a row?
-4. **Filed otherwise (§4, 553).** Are these addresses the shelf files among the homilies, or homilies the *Acta* print as addresses? Should any join the address record?
+4. **Filed otherwise (§4, 554).** Are these addresses the shelf files among the homilies, or homilies the *Acta* print as addresses? Should any join the address record?
 5. **The place disagreements (§9, 4).** Which are title misreadings for the gazetteer to correct, and which wrong joins to forbid?
-6. **The items set aside (§2, 34).** Are the items set aside as *not a homily* truly not the homily of the record, and how should the 13 undecided groups be settled?
-7. **The headings without a link (§1.1, 5).** Is there anything to do with them?
-8. **The unmatched items (§11, 1908) and the records left without a shelf page (§10, 192).** Do any point to an *Acta* line misread?
+6. **A Mass set aside for want of a place (§2, 11).** Place-first set these Mass items aside only because no place is read from their own titles. Should the gazetteer read their places, or a curated row decide?
+   - 1970-11-30 `mag:paulus-vi/homily-1970-11-30`, *Acta* place sydney (Sydneyensi): chosen Santa Messa nella Cattedrale di Santa Maria a Sydney, in Australia; set aside Santa Messa nel villaggio di Leulumoega
+   - 1982-11-06 `mag:ioannes-paulus-ii/homily-1982-11-06`, *Acta* place zaragoza (Caesaraugustae): chosen Preghiera alla Vergine del Pilar (Saragozza, 6 novembre 1982); set aside Santa Messa per gli Istituti religiosi fondati da spagnoli, Loyola
+   - 1982-05-30 `mag:ioannes-paulus-ii/homily-1982-05-30`, *Acta* place coventry (Coventriam): chosen Solennità di Pentecoste, Coventry; set aside Santa Messa nella Cattedrale di Liverpool
+   - 1982-05-29 `mag:ioannes-paulus-ii/homily-1982-05-29`, *Acta* place canterbury (Cantuariensi): chosen Celebrazione Ecumenica nella Cattedrale di Canterbury; set aside Santa Messa per il rinnovo delle Promesse Battesimali, Wembley
+   - 1985-02-03 `mag:ioannes-paulus-ii/homily-1985-02-03`, *Acta* place cusco (Cusci): chosen Liturgia della Parola a Cuzco in Perù; set aside Santa Messa per le famiglie nell'Ippodromo Monterrico in Perù
+   - 1985-01-27 `mag:ioannes-paulus-ii/homily-1985-01-27`, *Acta* place caracas (Caracis): chosen Celebrazione Eucaristica a Caracas (Venezuela); set aside Santa Messa a Maracaibo
+   - 1986-07-06 `mag:ioannes-paulus-ii/homily-1986-07-06`, *Acta* place cartagena (Carthagenae): chosen Incoronazione dell'effigie di «Nostra Signora della Candelora» nel campo di Cambacù a Cartagena; set aside Messa per il laicato cattolico nella «Ciudadela Real de Minas» a Bucaramanga
+   - 1987-04-09 `mag:ioannes-paulus-ii/homily-1987-04-09`, *Acta* place parana (Paranae): chosen Celebrazione della Parola sul tema dell'immigrazione a Paraná (Argentina); set aside Santa Messa a Corrientes (Argentina)
+   - 1987-04-08 `mag:ioannes-paulus-ii/homily-1987-04-08`, *Acta* place salta (Saltae): chosen Celebrazione della Parola a Salta (Argentina); set aside Santa Messa per le famiglie a Córdoba (Argentina)
+   - 1987-04-05 `mag:ioannes-paulus-ii/homily-1987-04-05`, *Acta* place temuco (Temuci, in Chilia): chosen Celebrazione della Parola con i «campesinos» e gli indigeni a Temuco (Cile); set aside Messa per il mondo del lavoro (Cile)
+   - 1990-05-11 `mag:ioannes-paulus-ii/homily-1990-05-11`, *Acta* place tuxtla-gutierrez (Tuxtlae): chosen Liturgia della Parola nella Colonia «Patria Nueva» a Tuxtla Gutiérrez (Messico); set aside Santa Messa per i fedeli della diocesi di Tabasco nella «Unidad Deportiva» a Villahermosa (Messico)
+7. **The items set aside (§2, 33).** Are the items set aside as *not a homily* truly not the homily of the record, and how should the 14 undecided groups be settled?
+8. **The headings without a link (§1.1, 5).** Is there anything to do with them?
+9. **The unmatched items (§11, 1908) and the records left without a shelf page (§10, 193).** Do any point to an *Acta* line misread?

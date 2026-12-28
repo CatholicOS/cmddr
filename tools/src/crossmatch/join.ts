@@ -123,13 +123,17 @@ export function hasDateConflict(item: ShelfHomily): boolean {
     && item.headingDate <= HOMILIES_RETRIEVED;
 }
 
-/** Case, accents and apostrophes folded, with each folded unit's index in the original. */
+/** Letters NFD does not decompose, folded as a title printed without them spells them: `Lodz` for Łódź. */
+const LETTERS: Readonly<Record<string, string>> = { 'ł': 'l', 'ø': 'o', 'đ': 'd', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ı': 'i' };
+
+/** Case, accents and apostrophes folded (and the LETTERS), with each folded unit's index in the original. */
 function fold(s: string): { text: string; at: number[] } {
   let text = '';
   const at: number[] = [];
   for (let i = 0; i < s.length;) {
     const ch = String.fromCodePoint(s.codePointAt(i)!);
     let f = ch.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[\u2018\u2019\u02bc`\u00b4]/gu, "'");
+    f = LETTERS[f] ?? f;
     if (/^\s+$/u.test(f)) f = ' ';
     for (let k = 0; k < f.length; k += 1) at.push(i);
     text += f;
@@ -172,6 +176,12 @@ const NOT_THE_PLACE: readonly { name: string; evidence: string }[] = [
     name: 'Teresa di Calcutta',
     evidence: "a saint's epithet after *di* (EPITHET_BEFORE takes only *d'* and *da*), the owner's ruling R5 of 2026-12-29: "
       + "the saint beatified and canonised in Rome: 'Beatificazione di Madre Teresa di Calcutta' (2003-10-19) and 'Santa Messa e Canonizzazione della Beata Teresa di Calcutta (4 settembre 2016)'.",
+  },
+  {
+    name: 'Colonia «Patria Nueva»',
+    evidence: "a Mexican colonia (a neighbourhood), not Cologne: 'Liturgia della Parola nella Colonia «Patria Nueva» a Tuxtla Gutiérrez "
+      + "(Messico)' (1990-05-11). The narrowest form: of the 5 shelf titles printing 'Colonia', the other 4 are Cologne "
+      + "('Colonia', 1980-11-15; 'visita a Colonia', 1982-11-24; 'sacerdote di Colonia Adolph Kolping', 1991-10-27; 'Viaggio Apostolico a Colonia', 2005-08-21).",
   },
   {
     name: 'Rosario per la pace',
@@ -297,9 +307,10 @@ export function isHomilyTitle(title: string): boolean {
  * The Mass named by *Sacrum* (*Sacro*), capitalised as the index prints it: `cum Sacrum Beatissimus Pater
  * perageret` (AAS 59 (1967) 593, Fátima), `ad omnes qui Sacro a Summo Pontifice peracto intererant` (AAS 63
  * (1971) 78, Hong Kong). The journeys' class rule reads it as no act word (ITINERA_WORDS: it names the
- * setting); the release reads it as naming the rite.
+ * setting); the release reads it as naming the rite. Not a capitalised adjective: `Sacrum Cor`, `Sacro
+ * Cordi`, `Sacro Collegio`, `Sacro Militari Ordini`. The report's test pins the lines it releases.
  */
-const SACRUM = /\bSacr(?:um|o)\b/u;
+const SACRUM = /\bSacr(?:um|o)\b(?!\s+(?:Cor\b|Cordi|Collegi|Militar))/u;
 /** A line opening on its addressee in the dative, before `habita`: `Infirmis habita …, Beatissimo Patre Sacrum ibidem peragente` (AAS 60 (1968) 635, an address to the sick; the owner, 2026-12-26). */
 const ADDRESSEE_FIRST = /^\p{L}+(?:is|ibus)\s+habit/u;
 
@@ -422,9 +433,11 @@ export function joinHomilies(
 
   // Step 5: several items reaching one record. The record's place first (R3): an item whose title
   // place contradicts it falls through with the items that have no candidate (steps 4 and 6, below);
-  // exactly one item agreeing joins (the others not contradicting are notHomily). Otherwise isHomilyTitle
-  // chooses among the items that agree (or, none agreeing, among those that do not contradict): the one it
-  // marks joins and the others not contradicting are notHomily; none or several marked, they are ambiguous.
+  // exactly one item agreeing joins (the others not contradicting are notHomily). Several agreeing,
+  // isHomilyTitle chooses among them. None agreeing, isHomilyTitle reads the whole group, as before the
+  // ruling, so that taking out a contradicting item never turns an undecided group into a join: the one
+  // item it marks joins only if it does not contradict. The rest not contradicting are notHomily where
+  // one joins, ambiguous where none does.
   for (const [id, group] of tentative) {
     const record = byId.get(id)!;
     if (group.length === 1) { join(group[0]!.item, record, group[0]!.by, group[0]!.candidates); continue; }
@@ -441,10 +454,11 @@ export function joinHomilies(
       for (const x of group) if (x !== t && !contradicts.includes(x)) r.notHomily.push(x.item);
       continue;
     }
-    const pool = agrees.length > 0 ? agrees : group.filter((t) => !contradicts.includes(t));
+    const pool = agrees.length > 0 ? agrees : group;
     const marked = pool.filter((t) => isHomilyTitle(t.item.title));
-    r.titleGroups.push({ ...base, ...(marked.length === 1 ? { chosen: marked[0]!.item, by: 'title' as const } : {}) });
-    if (marked.length === 1) {
+    const ok = marked.length === 1 && !contradicts.includes(marked[0]!);
+    r.titleGroups.push({ ...base, ...(ok ? { chosen: marked[0]!.item, by: 'title' as const } : {}) });
+    if (ok) {
       join(marked[0]!.item, record, marked[0]!.by, marked[0]!.candidates);
       for (const t of group) if (t !== marked[0] && !contradicts.includes(t)) r.notHomily.push(t.item);
     } else for (const t of group) if (!contradicts.includes(t)) r.ambiguous.push({ item: t.item, candidates: t.candidates });
