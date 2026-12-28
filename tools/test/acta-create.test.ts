@@ -1922,7 +1922,7 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     const keyOf = (e: ActaEntry) => `${e.year}:${e.page}`;
     // Each row's genre, pinned as a literal (the Task 4b review): a row whose genre changes, or two
     // rows whose genres are swapped, fails here and not only in the created record.
-    const PINNED: Readonly<Record<string, 'discourse-address' | 'homily' | 'angelus'>> = {
+    const PINNED: Readonly<Record<string, 'discourse-address' | 'homily' | 'angelus' | 'prayer' | 'message'>> = {
       '1920:223': 'homily', '1945:33': 'discourse-address', '1946:182': 'discourse-address', '1948:315': 'discourse-address',
       '1949:182': 'discourse-address', '1967:844': 'homily', '1971:32': 'homily', '1971:52': 'homily',
       '1971:63': 'homily', '1971:81': 'homily', '1981:340': 'homily', '1983:300': 'homily', '1983:320': 'homily',
@@ -1941,6 +1941,10 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       '2017:1102': 'angelus', '2019:558': 'angelus', '2022:1423': 'angelus',
       // The lost sections (2026-12-28): Paul VI's homily opening the 1977 synod, and the Rio ordination of 1980 (ruling 4).
       '1977:625': 'homily', '1980:873': 'homily',
+      // The journeys' sub-heading (owner's ruling 2, 2026-12-28): lines whose volume heading names another class than the address.
+      '1980:480': 'prayer', '1980:506': 'prayer', '1983:948': 'prayer', '1984:988': 'prayer', '1982:910': 'prayer',
+      '1986:740': 'homily', '1986:771': 'homily', '1980:533': 'homily',
+      '1980:735': 'discourse-address', '1993:832': 'message',
     };
     expect(Object.fromEntries(Object.entries(ACTA_CREATE_AS).map(([k, r]) => [k, r.genre]))).toEqual(PINNED);
     const created: (string | null)[] = [];
@@ -1955,9 +1959,11 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       created.push(...r.created.map((c) => c.record.genre));
     }
     // Counted from the created records, not the literal: 45 homilies, 4 addresses, 11 Angelus addresses.
-    expect(created.filter((g) => g === 'homily')).toHaveLength(47);
-    expect(created.filter((g) => g === 'discourse-address')).toHaveLength(4);
+    expect(created.filter((g) => g === 'homily')).toHaveLength(50);
+    expect(created.filter((g) => g === 'discourse-address')).toHaveLength(5);
     expect(created.filter((g) => g === 'angelus')).toHaveLength(11);
+    expect(created.filter((g) => g === 'prayer')).toHaveLength(5);
+    expect(created.filter((g) => g === 'message')).toHaveLength(1);
   });
 
   it('creates the line an ACTA_CREATE_AS row quotes, not its journeys twin at the same page (AAS 109 (2017) 1082, the Cartagena Angelus)', () => {

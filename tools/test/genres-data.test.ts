@@ -17,17 +17,18 @@ describe('data/genres.json', () => {
     }
   });
 
-  it('transcribes all eighteen rows of README Table 1', () => {
+  it('transcribes all nineteen rows of README Table 1', () => {
     // #10: motu proprio is a characteristic of apostolic-letter, not a row; #15 adds
     // urbi-et-orbi; #4 adds message, placed after audience-catechesis and before urbi-et-orbi.
     // The brief, likewise, is a characteristic of apostolic-letter (in-forma-brevis), not a row.
     // The owner's ruling of 2026-12-27 adds angelus, a kind of prayer, after prayer.
-    // The owner's ruling of 2026-12-28 on synod issuers adds synodal-document, before the bishop's rows.
-    expect(genres).toHaveLength(18);
+    // The owner's ruling of 2026-12-28 on synod issuers adds synodal-document, before the bishop's rows; the
+    // owner's ruling of the same day adds note (the Pope's *Nota* on another document), after urbi-et-orbi.
+    expect(genres).toHaveLength(19);
     expect(genres.map((g) => g.id)).toEqual([
       'constitution', 'decree', 'declaration', 'papal-bull', 'encyclical',
       'apostolic-exhortation', 'apostolic-letter', 'letter',
-      'discourse-address', 'homily', 'prayer', 'angelus', 'audience-catechesis', 'message', 'urbi-et-orbi',
+      'discourse-address', 'homily', 'prayer', 'angelus', 'audience-catechesis', 'message', 'urbi-et-orbi', 'note',
       'synodal-document', 'episcopal-pastoral-letter', 'episcopal-homily',
     ]);
   });

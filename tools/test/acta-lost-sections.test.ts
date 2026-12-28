@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { parseActaIndex, PART_HEADING_RE, SYNOD_HEADING_RE } from '../src/acta/index.js';
 import { categoryForHeading, normaliseHeading } from '../src/acta/categories.js';
-import { CREATED_CATEGORIES } from '../src/acta/create.js';
+import { CREATED_CATEGORIES, dossierRow } from '../src/acta/create.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
 import { SYNOD, SYNOD_POPE_AUTHOR, synodActRow, synodClass } from '../src/acta/address.js';
 import { ACTA_HOLDS, ACTA_SYNOD_ACTS, curationKey } from '../src/acta/curation.js';
@@ -133,7 +133,8 @@ describe('the synod\'s class rule (address.ts, synodClass)', () => {
       expect(synodActRow(e!), key).toBe(row);
       expect(synodClass(e!), key).toEqual({ synodIssued: true });
     }
-    const unread = synodEntries.filter((e) => 'synodIssued' in synodClass(e) && synodActRow(e) === undefined && ACTA_HOLDS[curationKey(e)] === undefined);
+    // A dossier of the Pope's acts on a synod's pages is created act by act (ACTA_DOSSIER_ACTS: AAS 72 (1980) 674).
+    const unread = synodEntries.filter((e) => 'synodIssued' in synodClass(e) && synodActRow(e) === undefined && ACTA_HOLDS[curationKey(e)] === undefined && dossierRow(e) === undefined);
     expect(unread.map(curationKey)).toEqual([]);
   });
 });

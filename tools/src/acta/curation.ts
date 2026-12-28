@@ -1811,14 +1811,6 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
       + "Sanctitas Sua iam nunc probat atque confirmat omnes conclusiones, quae in praedictis documentis cum vigentibus normis congruunt' ... 'I. Cardinalis VILLOT / a publicis Ecclesiae negotiis' "
       + "(AAS 63 (1971) 897). An act of the Secretariat of State, as the dicasteries' parts are, not created; its approval is recorded as promulgatedBy rp:paulus-vi on the two documents.",
   },
-  '1980:674': {
-    indexLine: '1980 Mart. 24 Acta Synodi extraordinariae hierarchiae ecclesiae catholicae / Ucrainorum ad indicandos candidatos relate ad nomina\u00ad / tionem coadiutoris cum iure successionis Em.mi P. D. Io\u00ad / sephi S.R.E. Cardinalis Slipyj Archiepiscopi Maioris Leopo\u00ad / litani Ucrainorum a Summo Pontifice convocatae diebus a / quarto et vicesimo ad septimum et vicesimum mensis martii / anni MCMLXXX 674',
-    reason: "The dossier of the Ukrainian bishops' extraordinary synod (AAS 72 (1980) 674-686) prints no act of the synod's: its five pieces are the Pope's -- 'I / Epistula qua Synodus "
-      + "Extraordinaria convocatur' (p. 674, 'IOANNES PAULUS PP. II', dated 1 March 1980), 'II / Homilia a Summo Pontifice lingua ucraina in Xystino sacello habita' (p. 675), 'III / Allocutio "
-      + "lingua ucraina a Summo Pontifice ... ineunte synodali sessione' (p. 680), 'IV / Allocutio lingua ucraina a Summo Pontifice habita, exeunte Synodo Extraordinaria' (p. 684), 'V / Litterae "
-      + "Apostolicae sub plumbo datae quibus Exc.mus Coadiutor nominatur' (p. 685, 'IOANNES PAULUS EPISCOPUS / SERVUS SERVORUM DEI'). vatican.va files the first as 'Letter of notification to attend "
-      + "the Extraordinary Synod of the Ukrainian Bishops (March 1, 1980)'. Not a synod act; the five papal acts, which the index enters nowhere else, await the owner's ruling.",
-  },
   '2001:804': {
     indexLine: '2001 Sept. 30 - Oct. 27 Coetus generalis ordinarius 804',
     reason: "No act: p. 804 is the Diarium Romanae Curiae, whose notice reads 'Dal 30 settembre al 27 ottobre 2001 il Santo Padre ha presieduto la X Assemblea generale ordinaria del "
@@ -1846,7 +1838,7 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
     entry: '2024-11-24|ACTA SYNODI EPISCOPORUM||Nota comitatus Documenti finalis XVI Coetus Generalis Ordina',
     reason: "The Pope's own note, not the synod's: the page is headed 'Acta Francisci Pp. 1683 / NOTA' and speaks in his person ('Nei diversi momenti del cammino del Sinodo da me avviato', "
       + "AAS 116 (2024) 1683, acta-dicembre2024.pdf, read 2026-12-28), and the index enters it in the Pope's part under 'XVII – NOTA' at the same date and page (aas-indice-2024.txt ll. 822-824): "
-      + "one act listed twice. The *Nota* heading is not harvested (categories.ts), so that entry is skipped too and the note stays outside the registry (PR #88's review).",
+      + "one act listed twice, its entry there kept and created as a note (the owner's ruling of 2026-12-28 creating the genre `note`).",
   },
   // Phase 2b-ii-a: the vernacular text of an encyclical the volume prints beside the
   // Latin, which the index enters as a second act under the same date (four in 1933 and
@@ -2246,7 +2238,8 @@ export interface PageCorrection {
  * 2b-iii-a and 2b-iii-b named for this table (PR #37, #40, #41); every page was read in
  * the volume text on 2026-09-21. The nineteen after them are the deferred addresses' (ruling 2): sixteen
  * from the shared pages, three from the shifted page column of AAS 80 (1988); read on 2026-12-26.
- * The last is the journeys' Mass at Mount Hagen, AAS 76 (1984) 1007 (Task 4b review, 2026-12-26).
+ * Then the journeys' Mass at Mount Hagen, AAS 76 (1984) 1007 (Task 4b review, 2026-12-26), and the address to the
+ * sick at Vienna, AAS 76 (1984) 160, which the sub-heading rule creates beside the Hofburg address (2026-12-28).
  */
 export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
   // AAS 17 (1925): the index gives *Ex Apostolico officio* (Valença, 27 March 1925) the page
@@ -2462,6 +2455,14 @@ export const ACTA_PAGE_CORRECTIONS: Readonly<Record<string, PageCorrection>> = {
     page: 1007,
     indexLine: "» » 8 In Monte Haganone, occasione oblata Missae ad Fidem catho- / 1022",
     evidence: "AAS 76 (1984) p. 1007 (PDF page 1007 of AAS-76-1984-ocr.pdf, read 2026-12-26, pdftotext) prints, after the close of the address at Port Moresby ('Trinity: Father, Son and Holy Spirit. Amen.', l. 22; '* * *', l. 27), l. 28 'In Monte Haganone, occasione oblata Missae ad Fidem catholicam propagandam habita.*', l. 32 'I greet you, people of the Highlands and Citizens of Papua New', and the footnote l. 50 '* Die 8 m. Maii a. 1984.' -- the Mass of 8 May 1984 at Mount Hagen. P. 1022 (same reading) closes the address to the King of Thailand (l. 18 'TJpon Your Majesty and Her Majesty the Queen'), then l. 21 'Bancokii, ad Christifideles congregatos habita.*', l. 23 'Dear brothers and sisters in Christ,', l. 40 '* Die 10 m. Maii a. 1984.': the act of the index's next line, `» » » Bancokii, ad Christifideles congregatos habita 1022` (aas-76-1984.txt l. 549), which keeps its page. No record of the data cites AAS 76 (1984) 1007, and no index line but this one is read there.",
+  },
+  // AAS 76 (1984): the index sets `163` on both lines of 11 September 1983 at Vienna; the address to the sick opens at 160,
+  // the Hofburg address at 163 (the journeys' sub-heading, 2026-12-28: once both lines are created, the shared page held both).
+  "1984|1983-09-11|ITINERA APOSTOLICA||Vindobonae, ad aegrotos in domo a Misericordia degentes habi": {
+    printed: 163,
+    page: 160,
+    indexLine: "   »          »         »     Vindobonae, ad aegrotos in domo a Misericordia degentes habita                                                 163",
+    evidence: "AAS 76 (1984) p. 160 (AAS-76-1984-ocr.pdf, read 2026-12-28) prints, after the close of the homily before it ('Laßt uns aufbrechen und zu Ihm gehen ! Das ist unsere Hoffnung ! Amen. / * * *'), 'Vindobonae, ad aegrotos in domo a Misericordia degentes habita.* / Liebe Kranke! / Liebe pflegebedürftige Brüder und Schwestern hier im Haus der Barmherzigkeit', its footnote '* Die 11 m. Septembris a. 1983.' P. 163 prints the end of that address ('segne Euch alle in seiner reichen Barmherzigkeit und Liebe ! / * * *') and then 'Vindobonae, in Palatio « Hofburg » ad civiles Auctoritates habita.* / Sehr verehrter Herr Bundespräsident!': the act of the index's line above (aas-76-1984.txt l. 522), which keeps its page and its record, mag:ioannes-paulus-ii/discourse-address-1983-09-11.",
   },
 };
 
@@ -3878,6 +3879,61 @@ const ANGELUS_RULING = "The owner's rulings of 2026-12-27: 'Yes let's create an 
   + "it is `angelus`, whatever the vatican.va shelf; the shelf, where it agrees, corroborates.";
 
 /** An entry created under another class than its heading's. */
+
+/** One act of a dossier the index enters as a single line (ACTA_DOSSIER_ACTS). */
+export interface DossierAct {
+  /** The page the act opens at, read in the volume. */
+  page: number;
+  /** The act's date, from its dating formula or its footnote. */
+  date: string;
+  genre: 'letter' | 'homily' | 'discourse-address' | 'papal-bull';
+  /** The act's incipit, where the act opens with one (a letter, a bull); none for an address or homily, as the index's practice is. */
+  incipit?: string;
+  /** The heading the volume prints over the act. */
+  title: string;
+  /** What the volume prints at the page, quoted. */
+  evidence: string;
+}
+
+export interface DossierRow {
+  /** The index line, quoted as extracted (lines joined by ' / '). */
+  indexLine: string;
+  /** Who issues the acts: the pope of the index's part. */
+  issuerId: string;
+  acts: readonly DossierAct[];
+  /** Why the line is a dossier and not one act. */
+  note: string;
+}
+
+/**
+ * Index lines that enter a dossier of several acts under one heading and one page, each act created
+ * at its own page from a quoted reading (create.ts). The one row is the Ukrainian bishops'
+ * extraordinary synod of March 1980 (AAS 72 (1980) 674-686, index `XIV - ACTA SYNODALIA`): its five
+ * pieces are John Paul II's, which the index enters nowhere else (the owner's ruling of 2026-12-28:
+ * "Create John Paul II's five acts printed on the Ukrainian synod's pages"). The synod's own act --
+ * the list of three candidates the bishops voted -- is not printed: the dossier records no act the
+ * synod issued, so no `syn:` issuer is created for it. Read in AAS-72-1980-ocr.pdf on 2026-12-28.
+ */
+export const ACTA_DOSSIER_ACTS: Readonly<Record<string, DossierRow>> = {
+  '1980:674': {
+    indexLine: '1980 Mart. 24 Acta Synodi extraordinariae hierarchiae ecclesiae catholicae / Ucrainorum ad indicandos candidatos relate ad nomina\u00ad / tionem coadiutoris cum iure successionis Em.mi P. D. Io\u00ad / sephi S.R.E. Cardinalis Slipyj Archiepiscopi Maioris Leopo\u00ad / litani Ucrainorum a Summo Pontifice convocatae diebus a / quarto et vicesimo ad septimum et vicesimum mensis martii / anni MCMLXXX 674',
+    issuerId: 'rp:ioannes-paulus-ii',
+    note: "the heading 'ACTA SYNODI EXTRAORDINARIAE HIERARCHIAE ECCLESIAE CATHOLICAE UCRAINORUM ... A SUMMO PONTIFICE CONVOCATAE' (p. 674) over five numbered pieces, each the Pope's",
+    acts: [
+      { page: 674, date: '1980-03-01', genre: 'letter', incipit: 'Probe nostis', title: 'Epistula qua Synodus Extraordinaria convocatur. Venerabili Fratri Nostro Archiepiscopo Maiori Leopolitano et dilectis filiis Archiepiscopis et Episcopis Catholicae Ucrainorum Ecclesiae',
+        evidence: "p. 674: 'I / Epistula qua Synodus Extraordinaria convocatur. / VENERABILI FRATRI NOSTRO ARCHIEPISCOPO MAIORI LEOPOLITANO ET DILECTIS FILIIS ARCHIEPISCOPIS ET EPISCOPIS CATHOLICAE UCRAINORUM ECCLESIAE. / IOANNES PAULUS PP. II / Venerabiles Fratres, salutem et Apostolicam Benedictionem, / Probe nostis, Venerabiles Fratres, quanta benignitate Romani Pontifices ...'; p. 675: 'Datum Romae, apud Sanctum Petrum, die i mensis Martii, anno MCMLXXX, Pontificatus Nostri secundo.' The allocution of p. 680 calls it 'Epistula Nostra « Probe nostis » inscripta'; the bull of p. 685 'Apostolicas Nostras Litteras « Probe nostis »'." },
+      { page: 675, date: '1980-03-24', genre: 'homily', title: 'Homilia a Summo Pontifice lingua ucraina in Xystino sacello habita sacris simul Archiepiscopo Maiore aliisque synodalibus Episcopis ritu byzantino-ucraino litantibus',
+        evidence: "p. 675: 'II / Homilia a Summo Pontifice lingua ucraina in Xystino sacello habita sacris simul Archiepiscopo Maiore aliisque synodalibus Episcopis ritu byzantino-ucraino litantibus.* / Venerabiles Fratres, dilecti Filii, / Summo cum gaudio in hac Actione sanctissima ...', footnote '* Die 24 m. Martii a. 1980.'" },
+      { page: 680, date: '1980-03-24', genre: 'discourse-address', title: 'Allocutio lingua ucraina a Summo Pontifice in Vaticanis aedibus habita ineunte synodali sessione in qua Episcopi, adstante Sanctitate Sua ianuis clausis suffragia dederunt',
+        evidence: "p. 680: 'III / Allocutio lingua ucraina a Summo Pontifice in Vaticanis aedibus habita ineunte synodali sessione in qua Episcopi, adstante Sanctitate Sua ianuis clausis suffragia dederunt.* / Venerabilis Frater Noster, Venerabiles Fratres, / Epistula Nostra « Probe nostis » inscripta ...', footnote '* Die 24 m. Martii a. 1980.'" },
+      { page: 684, date: '1980-03-27', genre: 'discourse-address', title: 'Allocutio lingua ucraina a Summo Pontifice habita, exeunte Synodo Extraordinaria, ad Archiepiscopum Maiorem et reliquos Episcopos Ucrainos coram admissos',
+        evidence: "p. 684: 'IV / Allocutio lingua ucraina a Summo Pontifice habita, exeunte Synodo Extraordinaria, ad Archiepiscopum Maiorem et reliquos Episcopos Ucrainos coram admissos. Beatissimus Pater nominationem Exc.mi P. D. Miroslai Ivani Lubachivsky ... publici iuris facit.* / Venerabiles Fratres in Episcopatu, / En feliciter, Deo adiuvante, ad metam pervenimus ...', footnote '* Die 27 m. Martii a. 1980.'" },
+      { page: 685, date: '1980-03-27', genre: 'papal-bull', incipit: 'Cum Synodus', title: 'Litterae Apostolicae sub plumbo datae quibus Exc.mus Coadiutor nominatur. Leopolitana Ucrainorum',
+        evidence: "p. 685: 'V / Litterae Apostolicae sub plumbo datae quibus Exc.mus Coadiutor nominatur. / LEOPOLITANA UCRAINORUM / IOANNES PAULUS EPISCOPUS / SERVUS SERVORUM DEI / Venerabili Fratri Miroslao Ivano Lubachivsky ... salutem et Apostolicam Benedictionem. / Cum Synodus Extraordinaria Episcoporum ritus byzantini Ucrainorum ...'; p. 686: 'Datum Romae, apud S. Petrum, die vicesimo septimo mensis Martii, anno Domini millesimo nongentesimo octogesimo, Pontificatus Nostri secundo. ... Loco Plumbi'." },
+    ],
+  },
+};
+
 /** One act a synod issued, created under its `syn:` issuer (ACTA_SYNOD_ACTS). */
 export interface SynodActRow {
   /** The index line, quoted as extracted (its words joined by single spaces); the entry's own line must carry it. */
@@ -3987,7 +4043,7 @@ export const ACTA_SYNOD_ACTS: Readonly<Record<string, SynodActRow>> = {
 export interface CreateAsRow {
   /** The index line, quoted as extracted (whitespace run together). */
   indexLine: string;
-  genre: 'discourse-address' | 'homily' | 'angelus';
+  genre: 'discourse-address' | 'homily' | 'angelus' | 'prayer' | 'message';
   /** Why the entry is of the class, quoted. */
   evidence: string;
 }
@@ -4037,6 +4093,67 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
   // The owner's ruling 4 of 2026-12-28 (the lost-sections spec, docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md):
   // the Rio ordination of 2 July 1980, which the journeys' rule reads as an address (`Presbyteralis`), "file it as a
   // homily by a curated row, considering it is an ordination Mass".
+  // The journeys' lines the sub-heading rule (the owner's ruling 2 of 2026-12-28) would read as addresses, whose own volume heading names
+  // another class: four lines naming a prayer (*precatio*),
+  // which the other-kind guard now reads in lower case too, and the volume prints the prayer itself (2026-12-28). Filed as `prayer` from the heading the volume prints.
+  '1980:480': {
+    indexLine: 'Summi Pontificis ad Deum ardens precatio, Kisanganiae, prope sepulcrum missionariorum anno MCMLXIV interfectorum, habita 480',
+    genre: 'prayer',
+    evidence: "AAS 72 (1980) p. 480 (AAS-72-1980-ocr.pdf, read 2026-12-28): 'Summi Pontificis ad Deum ardens precatio, Kisanganiae, prope sepulcrum missionariorum anno MCMLXIV interiectorum, habita.* / Agenouillés en ce cimetière sur la tombe des missionnaires venus de loin, Seigneur, nous te prions. / Béni sois-tu, Seigneur'. The text is a prayer addressed to God.",
+  },
+  '1980:506': {
+    indexLine: 'Accrae in Gana, habita precatio ad Beatam Virginem Mariam 506',
+    genre: 'prayer',
+    evidence: "AAS 72 (1980) p. 506 (AAS-72-1980-ocr.pdf, read 2026-12-28): 'Accrae in Gana, habita precatio ad Beatam Virginem Mariam.* / On this day of joy as we gather in your présence, O Mary, Mother of Jesus and Mother of his Church'. The text is a prayer addressed to Mary.",
+  },
+  '1983:948': {
+    indexLine: 'Cestochoviae, sollemnis Summi Pontificis precatio ad Beatam Virginem Mariam 948',
+    genre: 'prayer',
+    evidence: "AAS 75 (1983) p. 948 (AAS-75-1983-I-ocr.pdf, read 2026-12-28): 'Cestochoviae, sollemnis Summi Pontificis precatio ad Beatam Virginem Mariam.* / Niech będzie pochwalony Jezus Chrystus! / 1. W godzinie Apelu Jasnogórskiego pragnę naprzód podziękować Ci, Matko mojego Narodu'. The Jasna Góra Appeal, a prayer addressed to Mary.",
+  },
+  '1984:988': {
+    indexLine: 'Seuil, precatio habita ad B. M. V. Immaculatam 988',
+    genre: 'prayer',
+    evidence: "AAS 76 (1984) p. 988 (AAS-76-1984-ocr.pdf, read 2026-12-28): 'Seuli, precatio habita ad B. Mariam V. Immaculatam.* / We are gathered here this morning in this Cathedral of the Immaculate Conception ... to renew once more the age-old prayer of the faithful'. A prayer to Mary; the index's OCR reads the place `Seuil`.",
+  },
+  // Two journeys' lines the index enters by place and addressee alone (`Delii, ad Christifideles`), which the
+  // sub-heading rule reads as addresses: the volume heads each with the homily rule's own words, *a Summo Pontifice
+  // sacris litante habita* (ITINERA_WORDS.homily), the Mass the Pope celebrated (2026-12-28).
+  '1986:740': {
+    indexLine: 'Delii, ad Christifideles 740',
+    genre: 'homily',
+    evidence: "AAS 78 (1986) p. 740 (AAS-78-1986-ocr.pdf, read 2026-12-28): 'Delii, ad Christifideles congregatos a Summo Pontifice sacris litante habita.* / Dear Brothers and Sisters, / 1. This afternoon, Jesus Christ repeats to us the words of the Gospel: \"I am the way, and the truth, and the life\"'.",
+  },
+  '1986:771': {
+    indexLine: 'Bombaiae, ad Christifideles 771',
+    genre: 'homily',
+    evidence: "AAS 78 (1986) p. 771 (AAS-78-1986-ocr.pdf, read 2026-12-28): 'Bombaiae, ad Christifideles congregatos a Summo Pontifice sacris litante habita.* / \"I will put my spirit within you\". / Dear Brothers and Sisters, / 1. These words of the Prophet Ezekiel find their fulfilment'.",
+  },
+  // Journeys' lines under the sub-heading the other-kind guard holds on a word that names no other act here
+  // (`litterarum studio`, `compendiariis litteris UNESCO`; `in aedibus Apostolici Nuntii`, AAS 72 (1980) 834, is no longer held since PR #88's review and needs no row), and two it holds rightly
+  // that the taxonomy has a class for: the act of entrustment at Fatima (a prayer) and the message to the native
+  // peoples of America (2026-12-28). The joint declaration at Canterbury (AAS 74 (1982) 924) stays held: no genre fits.
+  '1980:533': {
+    indexLine: 'Ad iuventam litterarum studio deditam, in urbe v. d. Ya- moussoukro congregatam, habita: Fides, progrediente aeta\u00ad te, perspicienda et pertentanda est 533',
+    genre: 'homily',
+    evidence: "AAS 72 (1980) p. 533 (AAS-72-1980-ocr.pdf, read 2026-12-28): 'Ad iuventam litterarum studio deditam, in urbe v. d. Yamoussoukro congregatam, habita: Fides, progrediente aetate, perspicienda et pertentanda est.* / Chers étudiants et étudiantes, / Chers jeunes prêtres, qui concélébrez avec moi ce soir': given at a Mass the Pope concelebrated, like the ordination Mass of 1980:873 the owner had filed as a homily (2026-12-28); a call for the owner to confirm.",
+  },
+  '1980:735': {
+    indexLine: 'Lutetiae Parisiorum ad eos qui conventui Consilii ab exsecu\u00ad tione internationalis organismi compendiariis litteris UNESCO nuncupati affuere . . .735',
+    genre: 'discourse-address',
+    evidence: "AAS 72 (1980) p. 735 (AAS-72-1980-ocr.pdf, read 2026-12-28): 'Lutetiae Parisiorum ad eos qui conventui Consilii ab exsecutione internationalis organismi compendiariis litteris UNESCO nuncupati affuere.* / Monsieur le Président de la Conférence générale, / Monsieur le Président du Conseil exécutif': an address; `litteris` names the acronym, not a letter.",
+  },
+
+  '1982:910': {
+    indexLine: 'Post Missae celebrationem Summus Pontifex totum mundum Beatae Mariae Virgini concredidit et consecravit .... 910',
+    genre: 'prayer',
+    evidence: "AAS 74 (1982) p. 910 (AAS-74-1982-ocr.pdf, read 2026-12-28): 'Post Missae celebrationem Summus Pontifex, totum mundum Beatae Mariae Virgini concredidit et consecravit. / « À vossa protecção nos acolhemos, Santa Mãe de Deus » ! / Ao pronunciar estas palavras da antífona ... encontro-me hoje neste lugar escolhido por Vós, ó Mãe': the act of entrustment of 13 May 1982 at Fatima, a prayer addressed to Mary.",
+  },
+  '1993:832': {
+    indexLine: 'Nuntius ad totius Americae autochthones 832',
+    genre: 'message',
+    evidence: "AAS 85 (1993) p. 832 (AAS-85-1993-ocr.pdf, read 2026-12-28): 'Nuntius ad totius Americae autochthones.* / Amadísimos hermanos y hermanas indígenas del Continente americano: / 1. En el marco de la conmemoración del V Centenario del inicio de la evangelización del Nuevo Mundo'. A message (*Nuntius*), printed among the journey's addresses.",
+  },
   '1980:873': {
     indexLine: 'In collatione sacri ordinis Presbyteralis habita: ex divina institutione laici pro clericis in muneribus ipsorum propriis substitui nequeunt 873',
     genre: 'homily',

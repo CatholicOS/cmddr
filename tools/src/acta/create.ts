@@ -34,6 +34,7 @@ import { categoryForHeading, type ActaCategory, type GenreClass } from './catego
 import {
   ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
   curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow, type SynodActRow,
+  ACTA_DOSSIER_ACTS, type DossierRow,
 } from './curation.js';
 import { assIncipit, openingLanguage } from './ass-incipit.js';
 import { briefEvidence } from './ass-rulings.js';
@@ -122,6 +123,8 @@ export const CREATED_CATEGORIES: Readonly<Record<string, { shelves: readonly str
     shelves: ['letters'],
     note: `created without a shelf gate (#72, owner 2026-12-26): the 2010 pastoral letter to the Catholics of Ireland stands on Benedict XVI's year-partitioned letters shelf, not harvested; measured in ${UNGATED_REPORT}`,
   },
+  // The owner's ruling of 2026-12-28 (a genre `note`): the one NOTA heading, AAS 116 (2024) 1683.
+  'Nota': { shelves: [], note: "the Pope's note on another document, one entry (AAS 116 (2024) 1683, XVII – NOTA); the owner's ruling of 2026-12-28 creating the genre `note`" },
   'Nuntii televisifici': {
     shelves: ['pont-messages'],
     note: `created without a shelf gate (#72, owner 2026-12-26): the video messages stand on the year-partitioned pont-messages shelf, not harvested (#4); measured in ${UNGATED_REPORT}`,
@@ -744,6 +747,30 @@ export function toSynodDocument(entry: ActaEntry, row: SynodActRow, category: Ac
   return record;
 }
 
+/** The dossier row an index line enters (ACTA_DOSSIER_ACTS), its quoted line standing in the entry's raw text. */
+export function dossierRow(entry: ActaEntry): DossierRow | undefined {
+  const row = ACTA_DOSSIER_ACTS[curationKey(entry)];
+  const flat = (t: string): string => t.replace(/\s+/g, ' ').trim();
+  return row !== undefined && flat(entry.raw).includes(flat(row.indexLine.replace(/ \/ /g, ' '))) ? row : undefined;
+}
+
+/**
+ * The record for one act of a dossier (ACTA_DOSSIER_ACTS): at its own page and date, titled by the
+ * heading the volume prints over it, minted where it opens with an incipit, provisional otherwise.
+ */
+export function toDossierDocument(entry: ActaEntry, row: DossierRow, act: DossierRow['acts'][number], category: ActaCategory, retrieved?: string): DocumentRecord {
+  const at: ActaEntry = { ...entry, page: act.page, date: act.date, incipit: null, description: act.title };
+  const record = toActaDocument(at, row.issuerId, { genre: act.genre }, category, retrieved);
+  record.title = act.title;
+  if (act.incipit !== undefined) {
+    record.id = mintId(row.issuerId, act.incipit, act.date);
+    record.idStatus = 'minted';
+    record.incipit = act.incipit;
+    record.title = `${act.incipit}. ${act.title}`;
+  }
+  return record;
+}
+
 /**
  * Entries -> candidate records, applying §2-§5 to the join's result (whose entries carry
  * the curated date corrections already). `docs` are the shelf documents the guard looks
@@ -932,6 +959,15 @@ export function createFromActa(
       continue;
     }
     const synod = !ass && category.id === SYNOD ? synodClass(entry) : undefined;
+    // A dossier of several acts the index enters as one line (ACTA_DOSSIER_ACTS: the Pope's five acts
+    // on the Ukrainian synod's pages, AAS 72 (1980) 674-686): each act created at its own page.
+    const dossier = dossierRow(entry);
+    if (dossier !== undefined) {
+      for (const act of dossier.acts) {
+        created.push({ entry: { ...entry, page: act.page, date: act.date }, record: toDossierDocument(entry, dossier, act, category, retrieved), notes: [] });
+      }
+      continue;
+    }
     if (synod !== undefined && 'synodIssued' in synod && createAs === undefined) {
       // An act of the synod's (the owner's ruling of 2026-12-28 on synod issuers): created under the
       // synod by its ACTA_SYNOD_ACTS row; a line that is no act is held by an ACTA_HOLDS row; a line with

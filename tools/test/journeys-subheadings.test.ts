@@ -1,0 +1,97 @@
+// The journeys' sub-heading read as the address word (the owner's ruling 2 of 2026-12-28), the Ukrainian
+// synod's dossier of papal acts, and the genre `note` (docs/superpowers/specs/2026-12-28-journeys-subheadings-design.md).
+import { describe, it, expect } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
+import { ALLOCUTIONES_SUB_HEADING, itineraClass } from '../src/acta/address.js';
+import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
+import { ACTA_DOSSIER_ACTS, ACTA_HOLDS, ACTA_PAGE_CORRECTIONS } from '../src/acta/curation.js';
+import { dossierRow } from '../src/acta/create.js';
+import { categoryForHeading } from '../src/acta/categories.js';
+import type { DocumentRecord } from '../src/types.js';
+
+const docs = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+  .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
+const byId = new Map(docs.map((d) => [d.id, d]));
+const at = (volume: number, page: number) => docs.filter((d) => d.acta?.series === 'AAS' && d.acta.volume === volume && d.acta.page === page);
+
+describe('the journeys\' sub-heading as the address word (the owner\'s ruling 2 of 2026-12-28)', () => {
+  const line = (description: string, extra: { category?: string; subHeading?: string } = {}) =>
+    ({ category: extra.category ?? 'ITINERA APOSTOLICA', incipit: null, description, ...(extra.subHeading ? { subHeading: extra.subHeading } : {}) });
+  const SUB = 'EX HABITIS DUM SUMMUS PONTIFEX IN AFRICAM PERAGRAT DELECTAE ALLOCUTIONES';
+
+  it('names the sub-heading in its printed forms, the OCR\'s DETECTAE among them', () => {
+    expect(ALLOCUTIONES_SUB_HEADING.test(SUB)).toBe(true);
+    expect(ALLOCUTIONES_SUB_HEADING.test('EX HABITIS DUM SUMMUS PONTIFEX UBUQUABIAM, CHILIAM ET ABGENTINAM PEBAGBAT DETECTAE ALLOCUTIONES')).toBe(true);
+    expect(ALLOCUTIONES_SUB_HEADING.test('ITINERA APOSTOLICA')).toBe(false);
+  });
+
+  it('reads a line under it that names no act as an address, as a category or a consumed sub-heading', () => {
+    expect(itineraClass(line('Cumasiae ad sacrorum alumnos habita'))).toEqual({ unread: 'no-act' });
+    expect(itineraClass(line('Cumasiae ad sacrorum alumnos habita', { subHeading: SUB }))).toEqual({ genre: 'discourse-address' });
+    expect(itineraClass(line('Vindobonae, ad aegrotos in domo a Misericordia degentes habita', { category: 'EX HABITIS DUM SUMMUS PONTIFEX AUSTRIAM PERAGRAT DELECTAE ALLOCUTIONES' })))
+      .toEqual({ genre: 'discourse-address' });
+  });
+
+  it('keeps a homily a homily, and holds a summary or a prayer, the sub-heading notwithstanding', () => {
+    expect(itineraClass(line('Missa in urbe celebrata', { subHeading: SUB }))).toEqual({ genre: 'homily' });
+    expect(itineraClass(line('Delectae allocutiones', { subHeading: SUB }))).toEqual({ unread: 'summary' });
+    // The other-kind guard reads *precatio* in lower case too (AAS 72 (1980) 506).
+    expect(itineraClass(line('Accrae in Gana, habita precatio ad Beatam Virginem Mariam', { subHeading: SUB }))).toEqual({ unread: 'other-kind' });
+  });
+
+  it('carries the sub-heading consumed under the journeys\' heading to the first journey\'s lines (AAS 72 (1980), Africa)', () => {
+    const r = loadActaIndexes(ACTA_SOURCES.filter((s) => s.key === '1980')).parsed.get('1980')!;
+    const africa = r.entries.filter((e) => e.subHeading !== undefined);
+    expect(africa.length).toBe(26);
+    expect(new Set(africa.map((e) => e.subHeading))).toEqual(new Set([SUB]));
+    expect(new Set(africa.map((e) => e.category))).toEqual(new Set(['ITINERA APOSTOLICA']));
+  });
+
+  it('creates the Kumasi seminarians\' address the sub-heading alone names (AAS 72 (1980) 518)', () => {
+    expect(at(72, 518).map((d) => [d.id, d.genre, d.place?.id])).toEqual([['mag:ioannes-paulus-ii/discourse-address-1980-05-09-3', 'discourse-address', 'kumasi']]);
+  });
+
+  it('keeps the Hofburg address at 163 and creates the address to the sick at 160, the index\'s page corrected (AAS 76 (1984))', () => {
+    const row = Object.entries(ACTA_PAGE_CORRECTIONS).find(([k]) => k.startsWith('1984|1983-09-11|'))!;
+    expect([row[1].printed, row[1].page]).toEqual([163, 160]);
+    expect(at(76, 163).map((d) => [d.id, d.title])).toEqual([['mag:ioannes-paulus-ii/discourse-address-1983-09-11-2', 'Vindobonae, in Palatio « Hofburg » ad civiles Auctoritates habita']]);
+    expect(at(76, 160).map((d) => [d.id, d.title])).toEqual([['mag:ioannes-paulus-ii/discourse-address-1983-09-11-1', 'Vindobonae, ad aegrotos in domo a Misericordia degentes habita']]);
+  });
+});
+
+describe('the Ukrainian synod\'s dossier of papal acts (AAS 72 (1980) 674-686)', () => {
+  it('releases the hold and creates the five acts at their own pages, the letter and the bull minted', () => {
+    expect(ACTA_HOLDS['1980:674']).toBeUndefined();
+    const row = ACTA_DOSSIER_ACTS['1980:674']!;
+    expect(row.acts.map((a) => [a.page, a.genre])).toEqual([[674, 'letter'], [675, 'homily'], [680, 'discourse-address'], [684, 'discourse-address'], [685, 'papal-bull']]);
+    const r = loadActaIndexes(ACTA_SOURCES.filter((s) => s.key === '1980')).parsed.get('1980')!;
+    const entry = r.entries.find((e) => e.page === 674 && categoryForHeading(e.category)?.id === 'Synodus Episcoporum')!;
+    expect(dossierRow(entry)).toBe(row);
+    const ids = row.acts.map((a) => at(72, a.page).map((d) => [d.id, d.genre, d.date, d.issuerId]));
+    expect(ids).toEqual([
+      [['mag:ioannes-paulus-ii/probe-nostis-1980', 'letter', '1980-03-01', 'rp:ioannes-paulus-ii']],
+      [['mag:ioannes-paulus-ii/homily-1980-03-24', 'homily', '1980-03-24', 'rp:ioannes-paulus-ii']],
+      [['mag:ioannes-paulus-ii/discourse-address-1980-03-24', 'discourse-address', '1980-03-24', 'rp:ioannes-paulus-ii']],
+      [['mag:ioannes-paulus-ii/discourse-address-1980-03-27-2', 'discourse-address', '1980-03-27', 'rp:ioannes-paulus-ii']],
+      [['mag:ioannes-paulus-ii/cum-synodus-1980', 'papal-bull', '1980-03-27', 'rp:ioannes-paulus-ii']],
+    ]);
+    // The synod's own act (the bishops' list of three candidates) is not printed: no synod issuer for it.
+    expect(docs.filter((d) => d.issuerId.startsWith('syn:') && d.acta?.volume === 72 && d.acta.page >= 674 && d.acta.page <= 686)).toEqual([]);
+  });
+});
+
+describe('the genre `note` (the owner\'s ruling of 2026-12-28)', () => {
+  const genres = JSON.parse(readFileSync('data/genres.json', 'utf8')) as { id: string; label: string; issuerTypes: string[]; defaultRegister: string; ceiling: string; defaultScope: string }[];
+
+  it('is a papal genre at the authentic ordinary register and ceiling', () => {
+    const g = genres.find((x) => x.id === 'note')!;
+    expect([g.label, g.issuerTypes, g.defaultScope, g.defaultRegister, g.ceiling]).toEqual(['Note', ['pope'], 'universal', 'authentic-ordinary', 'authentic-ordinary']);
+  });
+
+  it('files Francis\'s Nota on the synod\'s final document from the index\'s XVII – NOTA, its synod-section twin held', () => {
+    const d = byId.get('mag:franciscus-i/note-2024-11-24')!;
+    expect([d.genre, d.issuerId, d.date, d.acta?.page, d.sourceGenreLabel]).toEqual(['note', 'rp:franciscus-i', '2024-11-24', 1683, 'Nota']);
+    expect(ACTA_HOLDS['2024:1683']!.reason).toContain('created as a note');
+    expect(at(116, 1683)).toHaveLength(1);
+  });
+});

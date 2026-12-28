@@ -2457,7 +2457,9 @@ describe('the recovered-incipit shelf', () => {
     // PR #86's rulings: +1, the Bologna Angelus of 1 October 2017 (AAS 109 (2017) 1102, ACTA_CREATE_AS).
     // The lost sections (2026-12-28): +37 provisional, 25 of the Pope (1977, 1980) and 12 of the synods (ACTA_SYNOD_ACTS).
     // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
-    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: +221 provisional -- 216 journeys' acts of 1980-1994, the Vienna address to the
+    // sick, three of the Ukrainian dossier (the letter and the bull are minted) and Francis's Nota.
+    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1 + 220); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('keeps the two Leo XIV 2025 letters provisional, which AAS confirms have no incipit', () => {
@@ -2641,7 +2643,8 @@ describe('the Messaggi shelves (messages spec)', () => {
     // 2005 (AAS 97 (2005) 988; the owner's ruling of 2026-12-28 on synod issuers): 86.
     const plain = everything.filter((d) => d.genre === 'message' && !isActaShelf(d.source?.shelf));
     expect(plain).toHaveLength(538 - 11 + 7);
-    expect(everything.filter((d) => d.genre === 'message' && isActaShelf(d.source?.shelf))).toHaveLength(86);
+    // And the message to the native peoples of America (AAS 85 (1993) 832; the journeys' sub-heading, 2026-12-28): 87.
+    expect(everything.filter((d) => d.genre === 'message' && isActaShelf(d.source?.shelf))).toHaveLength(87);
     const excluded = plain.filter((d) => !d.series);
     expect(excluded.map((d) => d.id).sort()).toEqual([
       'mag:ioannes-xxiii/message-1960-12-22', 'mag:ioannes-xxiii/message-1961-09-10',
@@ -3039,7 +3042,8 @@ describe('the AAS reference (acta reference spec)', () => {
     // one more in AAS 9-I, the Lenten sermon *Ai dilettissimi nostri figli* (p. 108), and 77 in AAS 75-I; the deferred
     // addresses spec (owner, 2026-12-26) 25 more in AAS 75-I (the journeys of 1982-1983 created by their own words).
     expect(everything.filter((d) => d.acta?.year === 1917)).toHaveLength(6 + 55 + 1);
-    expect(everything.filter((d) => d.acta?.year === 1983)).toHaveLength(35 + 25 + 77 + 25);
+    // The journeys' sub-heading (the owner's ruling 2 of 2026-12-28): 25 more of the 1983 journeys.
+    expect(everything.filter((d) => d.acta?.year === 1983)).toHaveLength(35 + 25 + 77 + 25 + 25);
     // The examples the sample report names.
     const by = Object.fromEntries(cited.map((d) => [d.id, d.acta!]));
     expect(by['mag:pius-xi/quadragesimo-anno-1931']).toEqual({ series: 'AAS', volume: 23, year: 1931, page: 177 });
@@ -3505,6 +3509,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // and the Dutch synod; +1 PR #88's review, the Nunciature address of AAS 72 (1980) 834), and the synods' own acts: 1971 +2, 2005 +2, 2014 +1, 2015 +1, 2018 +1, 2019 +1, 2023 +2, 2024 +1.
     const bySource = new Map<string, number>();
     for (const d of born) bySource.set(sourceOf(d), (bySource.get(sourceOf(d)) ?? 0) + 1);
+    // The journeys' sub-heading (the owner's ruling 2 of 2026-12-28) creates the journeys' lines of 1980-1994 it names as
+    // addresses (+217 with the Vienna address to the sick, AAS 76 (1984) 160), the five papal acts of the Ukrainian synod's
+    // dossier (AAS 72 (1980) 674-686) and Francis's Nota (AAS 116 (2024) 1683): 1980 +39, 1981 +18, 1982 +4, 1983-I +25,
+    // 1984 +9, 1985 +20, 1986 +21, 1987 +12, 1988 +31, 1989 +11, 1990 +9, 1991 +2, 1992 +7, 1993 +13, 1994 +1, 2024 +1.
     expect(Object.fromEntries([...bySource].sort())).toEqual({
       '1909': 2, '1910': 26, '1911': 59, '1912': 43, '1913': 31, '1914': 13, '1915': 31, '1916': 16, '1917-I': 55, '1918': 47, '1919': 36, '1920': 23, '1921': 53, '1922': 39, '1923': 58, '1924': 54, '1925': 45,
       '1926': 61, '1927': 94, '1928': 50, '1929': 22, '1930': 64, '1931': 61,
@@ -3516,12 +3524,12 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       '1969': 91, '1970': 81, '1971': 111, '1972': 91,
       '1973': 135, '1974': 126, '1975': 133, '1976': 137, '1977': 164,
       '1978': 111,
-      '1979': 153, '1980': 110, '1981': 63, '1982': 160, '1983-I': 127, '1984': 113, '1985': 88, '1986': 147, '1987': 119, '1988': 164, '1989': 150,
-      '1990': 113, '1991': 100, '1992': 90, '1993': 96, '1994': 71, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 52,
+      '1979': 153, '1980': 148, '1981': 81, '1982': 164, '1983-I': 152, '1984': 122, '1985': 108, '1986': 168, '1987': 131, '1988': 195, '1989': 161,
+      '1990': 122, '1991': 102, '1992': 97, '1993': 109, '1994': 72, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 52,
       '2003': 57, '2004': 74, '2005': 74, '2006': 112, '2007': 97, '2008': 126, '2009': 122,
       '2010': 115, '2011': 92, '2012': 90, '2013': 122, '2014': 139,
       // 2017: +1, the Bologna Angelus (AAS 109 (2017) 1102; PR #86's rulings).
-      '2015': 125, '2016': 182, '2017': 180, '2018': 161, '2019': 255, '2020': 82, '2021': 131, '2022': 160, '2023': 164, '2024': 185,
+      '2015': 125, '2016': 182, '2017': 180, '2018': 161, '2019': 255, '2020': 82, '2021': 131, '2022': 160, '2023': 164, '2024': 186,
     });
     // Phase 2b' (spec §11) adds 79 from the seven index PDFs of 2003-2009, few while John
     // Paul II's shelves hold what the index prints and many once Benedict XVI's thin out
@@ -3544,7 +3552,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #86's rulings: +1, the Bologna Angelus (AAS 109 (2017) 1102, ACTA_CREATE_AS).
     // The lost sections (2026-12-28): +38, 26 of the Pope (1928, 1977, 1980) and 12 of the synods (ACTA_SYNOD_ACTS).
     // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
-    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1  + 3 + 1 + 38 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: +223 -- 217 journeys' acts of 1980-1994 (the Vienna address to the sick among them), the Ukrainian dossier's five, Francis's Nota.
+    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1  + 3 + 1 + 38 + 1 + 222); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
     const byClass = new Map<string, number>();
     for (const d of born) byClass.set(cls(d), (byClass.get(cls(d)) ?? 0) + 1);
     expect(Object.fromEntries([...byClass].sort())).toEqual({
@@ -3589,7 +3598,10 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The lost sections (2026-12-28): 22 addresses and 3 homilies of the Pope (1977, 1980), *Suprema, quam gerimus* (1928), and
     // the synods' own acts: 2 letters, 1 message, 9 synodal documents.
     // PR #88's review: 1 address more, to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834).
-      angelus: 11, 'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22 + 1, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3, letter: 1317 + 2, message: 85 + 1, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
+    // the synods' own acts: 2 letters, 1 message, 9 synodal documents. The journeys' sub-heading (2026-12-28): 210 addresses,
+    // 4 homilies, 5 prayers, 1 message; the Ukrainian dossier's letter and bull (its homily and two addresses among those);
+    // Francis's Nota, the genre `note`.
+      angelus: 11, 'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22 + 1 + 209, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3 + 4, letter: 1317 + 2 + 1, message: 85 + 1 + 1, note: 1, 'papal-bull': 133 + 1, prayer: 5, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3628,8 +3640,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // Issue #81 settled (2026-12-27): John Paul I +2 (the Lateran pair), Benedict XVI +1 (the Warsaw Mass).
     // PR #86's rulings: Francis +1 (the Bologna Angelus, AAS 109 (2017) 1102).
     // PR #88's review: John Paul II +1 (the Nunciature address, AAS 72 (1980) 834).
+    // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: John Paul II +222 (217 journeys' acts, the Ukrainian dossier's five), Francis +1 (the Nota).
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 271 + 5 + 1, 'rp:benedictus-xvi': 841 + 13 + 1 + 1, 'rp:franciscus-i': 1735 + 77 + 10 + 1, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1 + 22 + 1, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1 + 3, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
+      'rp:benedictus-xv': 271 + 5 + 1, 'rp:benedictus-xvi': 841 + 13 + 1 + 1, 'rp:franciscus-i': 1735 + 77 + 10 + 1 + 1, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1 + 22 + 1 + 221, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1 + 3, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
       // The lost sections (2026-12-28): Benedict XV +1 (1928), Paul VI +3 (1977), John Paul II +22 (1980), and the synods' own acts.
       'syn:synodus-episcoporum-1971': 2, 'syn:synodus-episcoporum-2005': 2, 'syn:synodus-episcoporum-2014': 1, 'syn:synodus-episcoporum-2015': 1,
       'syn:synodus-episcoporum-2018': 1, 'syn:synodus-episcoporum-2019': 1, 'syn:synodus-episcoporum-2023': 3, 'syn:synodus-nederlandiae-1980': 1,
@@ -3644,7 +3657,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     const letters = new Map<string, number>();
     for (const d of born.filter((x) => x.genre === 'letter')) letters.set(d.issuerId, (letters.get(d.issuerId) ?? 0) + 1);
     expect(Object.fromEntries([...letters].sort())).toEqual({
-      'rp:benedictus-xv': 153, 'rp:benedictus-xvi': 11, 'rp:franciscus-i': 60, 'rp:ioannes-paulus-ii': 70, 'rp:ioannes-xxiii': 92,
+      'rp:benedictus-xv': 153, 'rp:benedictus-xvi': 11, 'rp:franciscus-i': 60, 'rp:ioannes-paulus-ii': 70 + 1, 'rp:ioannes-xxiii': 92,
       'rp:paulus-vi': 199, 'rp:pius-x': 95, 'rp:pius-xi': 305, 'rp:pius-xii': 332,
       // Two synods' letters (AAS 97 (2005) 998; 115 (2023) 1254; the owner's ruling of 2026-12-28).
       'syn:synodus-episcoporum-2005': 1, 'syn:synodus-episcoporum-2023': 1,
@@ -3719,7 +3732,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #86's rulings: +1, the Bologna Angelus (AAS 109 (2017) 1102).
     // The lost sections (2026-12-28): +37 provisional, 25 of the Pope (1977, 1980) and 12 of the synods (ACTA_SYNOD_ACTS).
     // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
-    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: +221 provisional -- 216 journeys' acts of 1980-1994, the Vienna address to the
+    // sick, three of the Ukrainian dossier (the letter and the bull are minted) and Francis's Nota.
+    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1 + 220); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('creates the examples the sample report names (acta volumes spec §5)', () => {
@@ -3960,7 +3975,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // +24 the lost sections (2026-12-28): the 22 journeys' acts of 1980 after its ACTA SYNODALIA, the Dutch synod's
     // conclusions (AAS 72 (1980) 215) and the 2014 synod's *Relatio Synodi* (AAS 106 (2014) 887).
     // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
-    expect(era).toHaveLength(201 + 2327 + 1 - 5 + 1 + 239 + 1 + 1 + 24 + 1);
+    // +222 the journeys' sub-heading (the owner's ruling 2 of 2026-12-28): 216 journeys' acts of 1980-1994 it names as
+    // addresses or a curated row files, the Vienna address to the sick (AAS 76 (1984) 160) and the Ukrainian dossier's five acts.
+    expect(era).toHaveLength(201 + 2327 + 1 - 5 + 1 + 239 + 1 + 1 + 24 + 222);
     // Every AAS-born record of a volume cites the whole-volume PDF (1983's part I by the name the index page gives
     // it), every one of an index PDF cites null; every 1983 reference carries part I; the popes are John Paul II and
     // Benedict XVI, and Francis since #72 (two letters and nine *Nuntii televisifici* of the 2013 and 2014 indexes;
@@ -3993,9 +4010,11 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The *Epistulae* were held for both popes (no letters shelf), Benedict XVI's decretals too (no bulls shelf), until
     // the shelf gate fell (#72): 70 letters (the era report §8) and 7 of his decretals are created now. John Paul
     // II's decretals are created where the guard does not hold them (vatican.va files most on apost_letters, #30).
-    expect(era.filter((d) => d.genre === 'letter')).toHaveLength(70);
+    // +1 *Probe nostis* (AAS 72 (1980) 674, the Ukrainian dossier; 2026-12-28).
+    expect(era.filter((d) => d.genre === 'letter')).toHaveLength(71);
     expect(era.filter((d) => d.issuerId === 'rp:benedictus-xvi' && d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toHaveLength(7);
-    expect(era.filter((d) => d.issuerId === 'rp:ioannes-paulus-ii' && d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toHaveLength(6);
+    // +1 the bull naming the Ukrainian coadjutor, *Cum Synodus* (AAS 72 (1980) 685; 2026-12-28).
+    expect(era.filter((d) => d.issuerId === 'rp:ioannes-paulus-ii' && d.genre === 'papal-bull' && !d.characteristics?.includes('apostolic-constitution'))).toHaveLength(7);
     const by = Object.fromEntries(everything.map((d) => [d.id, d]));
     // John Paul II's constitutions of 1982-1983 (AAS 75, part I) and 1989, minted from the incipit beside the toponym.
     expect(by['mag:ioannes-paulus-ii/studiose-quidem-1982']).toMatchObject({ date: '1982-09-10', acta: { series: 'AAS', volume: 75, year: 1983, part: 'I', page: 5 }, title: expect.stringMatching(/^Samoa-Pagopagensis\. Studiose quidem\. /) });

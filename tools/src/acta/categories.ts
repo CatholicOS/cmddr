@@ -585,7 +585,10 @@ export const ACTA_CATEGORIES: readonly ActaCategory[] = [
   { id: 'Adhortatio', headings: ['ADHORTATIO'], classes: [{ genre: 'apostolic-exhortation' }], harvested: 'partly' },
   { id: 'Statuta', headings: ['STATUTA'], classes: [], harvested: 'no' },
   { id: 'Lex S.C.V.', headings: ['LEX S.C.V'], classes: [], harvested: 'no' },
-  { id: 'Nota', headings: ['NOTA'], classes: [], harvested: 'no' },
+  // The Pope's note on another document: AAS 116 (2024) 1683, `XVII – NOTA`, the *Nota comitatus* to the
+  // synod's final document (the owner's ruling of 2026-12-28: "Yes", a genre `note`). The only NOTA heading
+  // of the fixtures; created as the address categories are (createOnly).
+  { id: 'Nota', headings: ['NOTA'], classes: [{ genre: 'note' }], harvested: 'no', createOnly: true },
   { id: 'Vicariatus', headings: ['VICARIATUS URBIS', 'VICARIATUS CIVITATIS VATICANAE'],
     classes: [], harvested: 'no' },
 ];

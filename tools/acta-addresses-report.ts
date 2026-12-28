@@ -526,8 +526,9 @@ p('|---|---|---:|---:|---:|---:|---:|');
     if (set.size !== es.length) throw new Error(`two index entries of ${label} share a volume and a printed line`);
     const created = now.creation.created.filter((c) => set.has(lineKey(c.entry)));
     const r = {
-      entries: es.length, matched: es.filter((e) => matched.has(lineKey(e))).length, fresh: created.filter(isNew).length,
-      recreated: created.filter((c) => !isNew(c)).length, held: es.filter((e) => heldLines.has(lineKey(e))).length,
+      // A dossier line (ACTA_DOSSIER_ACTS) creates several acts from one entry: the row counts the entry once.
+      entries: es.length, matched: es.filter((e) => matched.has(lineKey(e))).length, fresh: new Set(created.filter(isNew).map((c) => lineKey(c.entry))).size,
+      recreated: new Set(created.filter((c) => !isNew(c)).map((c) => lineKey(c.entry))).size, held: es.filter((e) => heldLines.has(lineKey(e))).length,
     };
     if (r.matched + r.fresh + r.recreated + r.held !== r.entries) {
       throw new Error(`${label} does not reconcile: ${r.matched} + ${r.fresh} + ${r.recreated} + ${r.held} != ${r.entries}`);
