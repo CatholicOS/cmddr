@@ -13748,7 +13748,12 @@
         "body": "Anglican Communion",
         "wikidata": "Q336569"
       }
-    ]
+    ],
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "Rome, from Saint Paul Without the Walls",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:paulus-vi/amicae-necessitudinis-1966",
@@ -31050,7 +31055,12 @@
         "body": "Armenian Apostolic Church",
         "wikidata": "Q739349"
       }
-    ]
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "Du Vatican",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:paulus-vi/discourse-address-1970-05-15-1",
@@ -35954,7 +35964,12 @@
         "body": "Syriac Orthodox Church",
         "wikidata": "Q3141753"
       }
-    ]
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "From the Vatican",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:paulus-vi/discourse-address-1971-10-27",
@@ -41429,7 +41444,12 @@
         "body": "Coptic Orthodox Church",
         "wikidata": "Q87455"
       }
-    ]
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "From the Vatican",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:paulus-vi/discourse-address-1973-05-11",
@@ -54982,7 +55002,12 @@
         "body": "Anglican Communion",
         "wikidata": "Q336389"
       }
-    ]
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "From the Vatican",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:paulus-vi/discourse-address-1977-04-29",

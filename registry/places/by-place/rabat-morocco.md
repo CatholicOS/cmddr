@@ -7,12 +7,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q3551](https://www.wikidata.org/wiki/Q3551)
 - Country: [Morocco](../by-country/MA.md) (`MA`)
-- Printed in the AAS index as: *Rabati*
+- Printed in the AAS index as: *Rabat*, *Rabati*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:franciscus-i/common-declaration-2019-03-30` † | Adhortatio Regiae Maiestatis Mahometi VI et Summi Pontificis Francisci de Ierusalem / Al Quods Urbe Sancta et loco occursus (with Mohammed VI) | common-declaration | `rp:franciscus-i` | 2019-03-30 | *Common declaration at [Rabat](rabat-morocco.md), 30 March 2019* | *Rabat* | AAS 111 (2019) 587 |
 | `mag:franciscus-i/discourse-address-2019-03-30-1` † | Allocutio ad Populum Marochii, Auctoritates, Legatos Societatis Civilis et membra Corporis Diplomatici (Rabati) | discourse-address | `rp:franciscus-i` | 2019-03-30 | *Address at [Rabat](rabat-morocco.md), 30 March 2019* | *Rabati* | AAS 111 (2019) 577 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

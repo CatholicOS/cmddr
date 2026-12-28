@@ -5284,7 +5284,12 @@
         "body": "Ecumenical Patriarchate of Constantinople",
         "wikidata": "Q342360"
       }
-    ]
+    ],
+    "place": {
+      "id": "istanbul",
+      "printed": "Phanar",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-1979-11-30-1",
@@ -18476,7 +18481,13 @@
         "body": "Anglican Communion",
         "wikidata": "Q335465"
       }
-    ]
+    ],
+    "place": {
+      "id": "canterbury",
+      "printed": "Canterbury",
+      "source": "acta-text",
+      "venue": "In the Cathedral Church of Christ"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/homily-1982-05-29",
@@ -48128,7 +48139,12 @@
         "body": "Ecumenical Patriarchate of Constantinople",
         "wikidata": "Q342360"
       }
-    ]
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "Au Vatican",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-1987-12-07",
@@ -58621,7 +58637,12 @@
         "body": "Anglican Communion",
         "wikidata": "Q335465"
       }
-    ]
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "in Vaticanis aedibus",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-1989-10-03",
@@ -80942,7 +80963,12 @@
         "body": "Assyrian Church of the East",
         "wikidata": "Q559914"
       }
-    ]
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "Saint Peter's",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-1994-11-14",
@@ -88508,7 +88534,12 @@
         "body": "Armenian Apostolic Church",
         "wikidata": "Q573494"
       }
-    ]
+    ],
+    "place": {
+      "id": "rome",
+      "printed": "Rome",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-1996-12-14",
@@ -103667,7 +103698,13 @@
         "body": "Church of Greece",
         "wikidata": "Q703525"
       }
-    ]
+    ],
+    "place": {
+      "id": "athens",
+      "printed": "Athens",
+      "source": "acta-text",
+      "venue": "at the Areopagus"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/homily-2001-05-09",
@@ -104720,7 +104757,12 @@
         "body": "Armenian Apostolic Church",
         "wikidata": "Q270978"
       }
-    ]
+    ],
+    "place": {
+      "id": "vagharshapat",
+      "printed": "Holy Etchmiadzin",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-2001-09-30",
@@ -107948,7 +107990,12 @@
         "body": "Romanian Orthodox Church",
         "wikidata": "Q472516"
       }
-    ]
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "Au Vatican",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-2002-10-15",
@@ -113767,7 +113814,12 @@
         "body": "Ecumenical Patriarchate of Constantinople",
         "wikidata": "Q44501"
       }
-    ]
+    ],
+    "place": {
+      "id": "vatican-city",
+      "printed": "Dal Vaticano",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/villavicentiensis-2004",

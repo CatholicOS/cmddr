@@ -766,6 +766,7 @@ export function toCommonDeclarationDocument(entry: ActaEntry, issuerId: string, 
   delete record.incipit;
   record.title = row.title;
   record.coSignatories = row.coSignatories.map((c) => ({ ...c }));
+  if (row.place !== undefined) record.place = { id: row.place.id, printed: row.place.printed, source: 'acta-text', ...(row.place.venue !== undefined ? { venue: row.place.venue } : {}) };
   return record;
 }
 

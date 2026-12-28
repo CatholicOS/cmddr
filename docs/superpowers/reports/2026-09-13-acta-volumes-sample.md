@@ -2139,9 +2139,9 @@ era and in total; the AAS-only records of every other era are in the *after* col
 | `rp:ioannes-paulus-i` | 7 | 10 | 10 | 17 |
 | `rp:ioannes-paulus-ii` | 2105 | 2722 | 9 | 4827 |
 | `rp:benedictus-xvi` | 301 | 860 | 90 | 1161 |
-| `rp:franciscus-i` | 366 | 1831 | 0 | 2197 |
-| **Popes of the AAS** | **4536** | **10877** | **393** | **15413** |
-| **Registry** | **4975** | **10889** | **393** | **16071** |
+| `rp:franciscus-i` | 366 | 1833 | 0 | 2199 |
+| **Popes of the AAS** | **4536** | **10879** | **393** | **15415** |
+| **Registry** | **4975** | **10891** | **393** | **16073** |
 
 The registry row also counts the 12 AAS-only records of the synods (`syn:`, 8 synods), issued by no pope.
 

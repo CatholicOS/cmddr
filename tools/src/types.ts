@@ -111,13 +111,22 @@ export interface DocumentRecord {
  */
 export const PLACE_GENRES: ReadonlySet<string> = new Set(['homily', 'discourse-address', 'angelus']);
 
+/**
+ * The genres whose place is read from the act's own text in the Acta, not from the index (invariant 26): a
+ * common declaration's dating line (*Cairo, 28th April 2017*), curated on its ACTA_COMMON_DECLARATIONS row --
+ * the owner's ruling of 2026-12-28 ("place on common declarations: Yes"). The index's reader never places them:
+ * their lines name the signatories (*Cantuariensis* for a declaration signed in Rome), not where they signed.
+ */
+export const TEXT_PLACE_GENRES: ReadonlySet<string> = new Set(['common-declaration']);
+
 /** The place of an act (places and journeys spec §5.2, §7a). */
 export interface DocumentPlace {
   /** A data/gazetteer.json place id. */
   id: string;
   /** The place as the source prints it (`Puebla`, `Mexicopoli`). */
   printed: string;
-  source: 'aas-index';
+  /** `aas-index`, the index line (PLACE_GENRES); `acta-text`, the act's own text in the Acta, its dating line (TEXT_PLACE_GENRES). */
+  source: 'aas-index' | 'acta-text';
   /** The building or site below the place the line names, as printed (`in aëroportu`). */
   venue?: string;
   /** The line reads the place after *apud*: the act was given near it (the owner's ruling). */

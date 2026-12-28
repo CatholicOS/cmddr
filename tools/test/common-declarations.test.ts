@@ -94,9 +94,9 @@ describe('the co-signatories (invariant 28)', () => {
 describe('the joint declarations the Acta print', () => {
   const rows = Object.entries(ACTA_COMMON_DECLARATIONS);
 
-  it('creates all 29 of the inventory, and the joint notification of 2000 beside them', () => {
-    expect(rows).toHaveLength(31);
-    expect(declarations).toHaveLength(31);
+  it('creates all 29 of the inventory, and the joint notification of 2000, the Abu Dhabi Document and the Rabat Appeal beside them', () => {
+    expect(rows).toHaveLength(33);
+    expect(declarations).toHaveLength(33);
     expect(declarations.every((d) => d.idStatus === 'provisional' && d.incipit === undefined && d.issuerType === 'pope')).toBe(true);
     expect(declarations.filter((d) => d.acta?.volume === 93 && d.acta.page === 85)[0]!.sourceGenreLabel).toBe('Notificatio coniuncta');
   });
@@ -153,5 +153,47 @@ describe('the joint declarations the Acta print', () => {
   it('leaves no line of the declarations\' headings without a row', () => {
     const rowless = entries.filter((e) => categoryForHeading(e.category)?.id === 'Declarationes communes' && commonDeclarationRow(e) === undefined);
     expect(rowless.map((e) => curationKey(e))).toEqual([]);
+  });
+});
+
+describe('the joint texts the index heads otherwise (the owner\'s ruling of 2026-12-28)', () => {
+  it('creates the Abu Dhabi Document and the Rabat Appeal as common declarations, with their co-signatories', () => {
+    const abuDhabi = at(111, 349);
+    expect(abuDhabi.map((d) => [d.id, d.genre, d.date])).toEqual([['mag:franciscus-i/common-declaration-2019-02-04', 'common-declaration', '2019-02-04']]);
+    expect(abuDhabi[0]!.coSignatories!.map((c) => [c.label, c.wikidata])).toEqual([['Ahmad al-Tayyeb', 'Q338708']]);
+    const rabat = at(111, 587);
+    expect(rabat.map((d) => [d.id, d.genre, d.date])).toEqual([['mag:franciscus-i/common-declaration-2019-03-30', 'common-declaration', '2019-03-30']]);
+    expect(rabat[0]!.coSignatories!.map((c) => [c.label, c.office, c.wikidata])).toEqual([['Mohammed VI', 'King of Morocco', 'Q57553']]);
+  });
+});
+
+describe('the place of a common declaration (the owner\'s ruling of 2026-12-28: "Yes")', () => {
+  const placed = declarations.filter((d) => d.place !== undefined);
+
+  it('is read from the act\'s own dating line, never from the index, on 28 of the 33', () => {
+    expect(placed).toHaveLength(28);
+    for (const d of placed) expect(d.place!.source, d.id).toBe('acta-text');
+    expect(at(109, 508)[0]!.place).toEqual({ id: 'cairo', printed: 'Cairo', source: 'acta-text' });
+    expect(at(93, 511)[0]!.place).toEqual({ id: 'athens', printed: 'Athens', source: 'acta-text', venue: 'at the Areopagus' });
+  });
+
+  it('quotes in each row\'s evidence the place it prints', () => {
+    for (const [key, row] of Object.entries(ACTA_COMMON_DECLARATIONS)) if (row.place !== undefined) expect(row.evidence, key).toContain(row.place.printed);
+  });
+
+  it('places none where the text names no place, or two (Rome - Venice, 2002; the 1965 declaration read in Rome and at the Phanar)', () => {
+    expect(declarations.filter((d) => d.place === undefined).map((d) => d.date).sort()).toEqual(['1965-12-07', '1967-10-28', '1995-06-29', '2000-11-09', '2002-06-10']);
+  });
+
+  it('places the 1966 declaration at St Paul\'s Outside the Walls, where it was signed, though its index line names Canterbury\'s Archbishop', () => {
+    expect(at(58, 286)[0]!.place).toEqual({ id: 'st-pauls-outside-the-walls', printed: 'Rome, from Saint Paul Without the Walls', source: 'acta-text' });
+  });
+
+  it('is refused by invariant 26 on another genre, and an index place on a common declaration', () => {
+    const decl = at(109, 508)[0]!;
+    const homily = docs.find((d) => d.genre === 'homily' && d.place !== undefined)!;
+    const rule26 = (d: DocumentRecord) => checkDocuments([d], genres as never).filter((f) => f.rule === 26).map((f) => f.message);
+    expect(rule26({ ...homily, place: { ...homily.place!, source: 'acta-text' } })[0]).toMatch(/only common-declaration takes one/);
+    expect(rule26({ ...decl, place: { ...decl.place!, source: 'aas-index' } })[0]).toMatch(/from the index/);
   });
 });

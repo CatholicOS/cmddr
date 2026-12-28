@@ -7,12 +7,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q1563](https://www.wikidata.org/wiki/Q1563)
 - Country: [Cuba](../by-country/CU.md) (`CU`)
-- Printed in the AAS index as: *S. Christophori de Habana*
+- Printed in the AAS index as: *L'Avana*, *S. Christophori de Habana*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:benedictus-xvi/discourse-address-2012-03-28` † | Iter apostolicum in Mexicum et Cubam. Postquam Summus Pontifex salutatus est apud internationalem aëroportum «José Martí» in urbe S. Christophori de Habana | discourse-address | `rp:benedictus-xvi` | 2012-03-28 | *Address at [Havana](havana.md), 28 March 2012* | *S. Christophori de Habana* | AAS 104 (2012) 346 |
+| `mag:franciscus-i/common-declaration-2016-02-12` † | Declaratio communis Summo Pontifice Francisco cum Sua Beatitudine Cyrillo, Patriarcha Orthodoxo Moscuensi totiusque Russiae, apud internationalem aeroportum José Martí Habanae in Cuba conveniente (with Kirill) | common-declaration | `rp:franciscus-i` | 2016-02-12 | *Common declaration at [Havana](havana.md), 12 February 2016* | *L'Avana* | AAS 108 (2016) 209 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

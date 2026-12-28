@@ -8,9 +8,9 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Wikidata: [Q231699](https://www.wikidata.org/wiki/Q231699)
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Within: [Rome](rome.md)
-- Printed in the AAS index as: *Basilica Ostiensi*, *basilica Ostiensi*, *Basilica Patriarchali S. Pauli*, *Basilica S. Pauli*, *Basilica Sancti Pauli*, *Patriarchali Basilica Ostiensi*
+- Printed in the AAS index as: *Basilica Ostiensi*, *basilica Ostiensi*, *Basilica Patriarchali S. Pauli*, *Basilica S. Pauli*, *Basilica Sancti Pauli*, *Patriarchali Basilica Ostiensi*, *Rome, from Saint Paul Without the Walls*
 
-14 documents.
+15 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | `mag:ioannes-xxiii/homily-1960-04-10` † | In Patriarchali Basilica Ostiensi habita, die Dominica in Palmis, ad E mos Patres S. R. E. Cardinales, Sacros Praesules, ceterumque Clerum et christifideles adstantes | homily | `rp:ioannes-xxiii` | 1960-04-10 | *Homily at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 10 April 1960* | *Patriarchali Basilica Ostiensi* | AAS 52 (1960) 339 |
 | `mag:paulus-vi/discourse-address-1965-02-26` † | Habita in Patriarchali Basilica Ostiensi, ubi Beatissimus Pater, Eucharisticum sacrificium peragens, aliquot catechumenos Congolenses sacro fonte lustra vit, sacro chrismate inunxit ac divina dape reiecit | discourse-address | `rp:paulus-vi` | 1965-02-26 | *Address at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 26 February 1965* | *Patriarchali Basilica Ostiensi* | AAS 57 (1965) 320 |
 | `mag:paulus-vi/discourse-address-1965-12-04-2` † | In Patriarchali Basilica Ostiensi habita ad Revmos Observatores Delegatos Oecumenicae Synodi, missos ab Ecclesiis ab Apostolica Sede seiunctis, qui ad beati Pauli Apostoli sepulcrum convenerunt, ut preces ad Deum cum Concilii Patribus effunderent ad unitatem christianorum impetrandam | discourse-address | `rp:paulus-vi` | 1965-12-04 | *Address at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 4 December 1965* | *Patriarchali Basilica Ostiensi* | AAS 58 (1966) 60 |
+| `mag:paulus-vi/common-declaration-1966-03-24` † | Declaratio communis Pauli Papae VI et Michaelis Ramsey, Archiepiscopi Cantuariensis, Communionis Anglicanae personam gerentis (with Michael Ramsey) | common-declaration | `rp:paulus-vi` | 1966-03-24 | *Common declaration at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 24 March 1966* | *Rome, from Saint Paul Without the Walls* | AAS 58 (1966) 286 |
 | `mag:paulus-vi/discourse-address-1975-01-25` † | In Basilica S. Pauli Apostoli in Via Ostiensi, cum ritus celebraretur ad unitatem Christianorum implorandam | discourse-address | `rp:paulus-vi` | 1975-01-25 | *Address at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 25 January 1975* | *Basilica S. Pauli* | AAS 67 (1975) 112 |
 | `mag:paulus-vi/homily-1978-05-28` † | In Basilica Patriarchali S. Pauli in Urbe, die festo Corporis et Sanguinis Domini | homily | `rp:paulus-vi` | 1978-05-28 | *Homily at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 28 May 1978* | *Basilica Patriarchali S. Pauli* | AAS 70 (1978) 390 |
 | `mag:ioannes-paulus-ii/homily-1978-12-18` † | In Basilica Sancti Pauli | homily | `rp:ioannes-paulus-ii` | 1978-12-18 | *Homily at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 18 December 1978* | *Basilica Sancti Pauli* | AAS 71 (1979) 14 |

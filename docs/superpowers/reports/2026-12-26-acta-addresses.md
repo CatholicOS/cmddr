@@ -6,15 +6,15 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 
 ## 0. The committed data is reproduced
 
-- *Acta*-born records in the committed `data/documents/`: 11096. Created by the comparison run: 4515; by the plain run: 11096.
+- *Acta*-born records in the committed `data/documents/`: 11098. Created by the comparison run: 4517; by the plain run: 11098.
 - **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned. Every id the comparison run creates is committed, and the committed ids it does not create are exactly the plain run's new records (the generator throws where neither run reproduces them, or where either of these fails).
-- Shelf records read: 4975. Pins: 11096.
+- Shelf records read: 4975. Pins: 11098.
 
 ## 1. Totals
 
-- Created by the plain run: 11096 — 4515 re-created (created by both runs), **6581 new** (71 minted, 6510 provisional). Of the new, 6580 are entries of the seven address categories or ACTA_CREATE_AS, 1 other entries.
+- Created by the plain run: 11098 — 4517 re-created (created by both runs), **6581 new** (71 minted, 6510 provisional). Of the new, 6580 are entries of the seven address categories or ACTA_CREATE_AS, 1 other entries.
 - Records the comparison run creates and the plain run does not: 0.
-- Held by the plain run: 2879 rows on 2879 entries; of these, 238 rows on 238 entries of the seven address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2647 rows.
+- Held by the plain run: 2878 rows on 2878 entries; of these, 238 rows on 238 entries of the seven address categories or ACTA_CREATE_AS (§2). Holds of other entries the comparison run did not make: 0. Held by the comparison run: 2646 rows.
 - Flags on pinned records: 777 by the plain run (50 §4.1, 727 §4.2 of the ungated report's split), 775 by the comparison run; new flags: 2 (§1.4).
 - ACTA_CREATE_AS rows: 168; created by the plain run: 168 (§10).
 
@@ -114,14 +114,14 @@ Every row reconciles: matched + new + re-created + held = index entries (the gen
 | itinera-rule | 50 | 0 | 50 |
 | listed-twice | 46 | 0 | 46 |
 | near-miss | 4 | 4 | 0 |
-| not-created-category | 879 | 885 | 0 |
+| not-created-category | 878 | 884 | 0 |
 | ocr-damaged | 191 | 133 | 58 |
 | page-shared | 54 | 49 | 5 |
 | possible-identity | 203 | 202 | 1 |
 | reprint | 8 | 7 | 1 |
 | same-incipit-elsewhere | 170 | 164 | 6 |
 | unresolvable-date | 484 | 481 | 3 |
-| **Total** | 2879 | 2647 | 238 |
+| **Total** | 2878 | 2646 | 238 |
 
 | Flag reason | Plain §4.1 | Plain §4.2 | Comparison §4.1 | Comparison §4.2 |
 |---|---:|---:|---:|---:|
@@ -222,7 +222,7 @@ Ruling 1 gives an AAS entry of the seven address categories a provisional id; a 
 
 ### 1.7 What rule A releases (2451)
 
-The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2451, of which 2450 of the seven address categories or ACTA_CREATE_AS and **1 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 509.
+The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2451, of which 2450 of the seven address categories or ACTA_CREATE_AS and **1 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 510.
 
 The released entries of other categories, with the holds the run without the rule made:
 

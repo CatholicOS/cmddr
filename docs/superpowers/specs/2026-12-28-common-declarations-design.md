@@ -147,8 +147,6 @@ It is created as one; the owner may rule otherwise.
 
 | AAS | Text | Why not |
 |---|---|---|
-| 111 (2019) 349 | *Document on Human Fraternity*, Abu Dhabi, 4 February 2019, with Ahmad al-Tayyeb (`X – DOCUMENTUM`) | The volume heads it a document, not a declaration; it is a joint text and a candidate for the genre if the owner so rules. |
-| 111 (2019) | The Rabat Appeal on Jerusalem, 30 March 2019, with Mohammed VI (`XI – ADHORTATIO`) | Headed an appeal; likewise a candidate. |
 | 114 (2022) 733 | The joint Easter message for South Sudan, with Justin Welby and Jim Wallace (`NUNTII`) | A message, already filed as such by its heading. |
 | 113 (2021) 1114 | The COP26 joint declaration of the British and Italian embassies with the Holy See | Subject index only; not an act of the Pope. |
 | 111 (2019) 2003 | *Declaratio communis de universali valetudine* | The Secretariat of State's, not the Pope's. |
@@ -173,3 +171,41 @@ additional intelligence if the owner extends `PLACE_GENRES`.
   documents and 4 assessments checked, 0 failure(s).
 - Against `5edcf61`: 16040 records → 16071, no `(series, volume, part, page)` key loses a record, no id gone; every
   existing record byte-identical (`data/` gains only insertions).
+
+## The owner's second rulings (2026-12-28)
+
+Asked whether the joint communiqué of 2000 stays a common declaration, whether the Abu Dhabi Document and the Rabat
+Appeal join the genre, and whether common declarations carry a place, the owner answered: "1. Yes … 2. Yes … 3. Yes".
+
+**The joint communiqué** (AAS 93 (2001) 85, *Notificatio coniuncta*) stays a common declaration.
+
+**Two more records**, both under Francis, provisional, created by their `ACTA_COMMON_DECLARATIONS` rows under the
+headings the index prints over them (the creator reads a row's line under any heading):
+
+| id | AAS | Heading | Co-signatory | vatican.va |
+|---|---|---|---|---|
+| `mag:franciscus-i/common-declaration-2019-02-04` | 111 (2019) 349 | `X – DOCUMENTUM` | Ahmad al-Tayyeb, Grand Imam of Al-Azhar (Q338708) | the journey's shelf: [papa-francesco_20190204_documento-fratellanza-umana](https://www.vatican.va/content/francesco/en/travels/2019/outside/documents/papa-francesco_20190204_documento-fratellanza-umana.html) |
+| `mag:franciscus-i/common-declaration-2019-03-30` | 111 (2019) 587 | `XI – ADHORTATIO` | Mohammed VI, King of Morocco (Q57553) | the speeches: [papa-francesco_20190330_appello-marocco](https://www.vatican.va/content/francesco/en/speeches/2019/march/documents/papa-francesco_20190330_appello-marocco.html) |
+
+Both texts state what both signatories hold (*abbiamo condiviso*; *condividono il seguente appello*) and are signed
+by both (AAS 111 (2019) 356, 587). The Rabat Appeal's co-signatory is a head of state, not the head of a Church or a
+religious body; it is signed as *Amir al Mouminine*, Commander of the Faithful, as well as King, and the genre's
+description already admits "the representative of another body or religion".
+
+**The place.** A common declaration's place is read from its own text, never from the index: the index line names
+the signatories, not where they signed (the 1966 declaration with Michael Ramsey, signed at St Paul's Outside the
+Walls, is entered under *Cantuariensis*). The row's `place` names the gazetteer place, the form the text prints, and
+a venue below it; the record carries `place.source: "acta-text"` (schema; `TEXT_PLACE_GENRES`, `tools/src/types.ts`),
+and invariant 26 takes an `acta-text` place on `common-declaration` only and an `aas-index` place on the index's
+genres only. The index's reader and its additivity check (`reapplyPlaces`) leave the text's places alone. 28 of the
+33 are placed: Vatican City 12 (*From the Vatican*, *Au Vatican*, *Dal Vaticano*, *in Vaticanis aedibus*, *Given at
+Saint Peter's*), Istanbul 3 (*Phanar*), Vagharshapat 2 (*Holy Etchmiadzin*), and Rome, St Paul's Outside the Walls,
+Canterbury, Athens, Havana, Lesbos, Lund, Cairo, Abu Dhabi, Rabat and Jakarta one each. Four places are new to the
+gazetteer, curated rows of `tools/src/places/curation.ts` quoting the dating line: Athens (Q1524), Cairo (Q85),
+Abu Dhabi (Q1519), Lund (Q2167). None of the index's readings moves.
+
+Unplaced, the text naming no place or two: the declaration of 7 December 1965 (read at once in Rome and at the
+Phanar), that of 28 October 1967 and of 29 June 1995 (no place printed), the communiqué of 9 November 2000, and the
+Venice declaration of 10 June 2002 (*Rome - Venice*). vatican.va may place some of them; that waits for the
+cross-match, which adds where the Acta are silent.
+

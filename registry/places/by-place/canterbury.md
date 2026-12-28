@@ -7,12 +7,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q29303](https://www.wikidata.org/wiki/Q29303)
 - Country: [United Kingdom](../by-country/GB.md) (`GB`)
-- Printed in the AAS index as: *Cantuariensi*
+- Printed in the AAS index as: *Canterbury*, *Cantuariensi*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/common-declaration-1982-05-29` † | Communis « Declaratio » Summi Pontificis et Cantuariensis Archiepiscopi, publici iuris facta in eodem cathedrali templo (with Robert Runcie) | common-declaration | `rp:ioannes-paulus-ii` | 1982-05-29 | *Common declaration at [Canterbury](canterbury.md), 29 May 1982*, In the Cathedral Church of Christ | *Canterbury* | AAS 74 (1982) 924 |
 | `mag:ioannes-paulus-ii/homily-1982-05-29` † | In Cathedrali templo Cantuariensi habita | homily | `rp:ioannes-paulus-ii` | 1982-05-29 | *Homily at [Canterbury](canterbury.md), 29 May 1982*, in Cathedrali templo | *Cantuariensi* | AAS 74 (1982) 919 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -7,13 +7,14 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q3630](https://www.wikidata.org/wiki/Q3630)
 - Country: [Indonesia](../by-country/ID.md) (`ID`)
-- Printed in the AAS index as: *Iacartae*
+- Printed in the AAS index as: *Iacartae*, *Jakarta*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1989-10-13` † | Iacartae, Indonesiae episcopis | discourse-address | `rp:ioannes-paulus-ii` | 1989-10-13 | *Address at [Jakarta](jakarta.md), 13 October 1989* | *Iacartae* | AAS 82 (1990) 175 |
+| `mag:franciscus-i/common-declaration-2024-09-05` † | Declaratio communis « Concordiam religiosam pro bono humani generis promovere » a Papa Francisco et Magno Imano Nasaruddin Umar subsignata (in meschita Istiqlal, Iacartae) (with Nasaruddin Umar) | common-declaration | `rp:franciscus-i` | 2024-09-05 | *Common declaration at [Jakarta](jakarta.md), 5 September 2024* | *Jakarta* | AAS 116 (2024) 1139 |
 | `mag:franciscus-i/homily-2024-09-05` † | In Sancta Missa in Stadio Gelora Bung Karno (Iacartae) | homily | `rp:franciscus-i` | 2024-09-05 | *Homily at [Jakarta](jakarta.md), 5 September 2024* | *Iacartae* | AAS 116 (2024) 1144 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -38,6 +38,25 @@ export interface PlaceRow {
 const RULING_2 = 'ruling 2 (spec §7.2)';
 
 export const PLACE_ROWS: readonly PlaceRow[] = [
+  // ——— The common declarations' places, read from their dating lines (the owner's ruling of 2026-12-28: "place on
+  // common declarations: Yes"; tools/src/acta/curation.ts ACTA_COMMON_DECLARATIONS) ———
+  // The four places no index line had named. Each item read on Wikidata 2026-12-28.
+  {
+    id: 'athens', wikidata: 'Q1524', label: 'Athens', country: 'GR',
+    forms: { Athens: "AAS 93 (2001) 513: the joint declaration with Christódoulos, dated 'Athens, at the Areopagus, 4 May 2001'" },
+  },
+  {
+    id: 'cairo', wikidata: 'Q85', label: 'Cairo', country: 'EG',
+    forms: { Cairo: "AAS 109 (2017) 511: the common declaration with Tawadros II, dated 'Cairo, 28th April 2017'" },
+  },
+  {
+    id: 'abu-dhabi', wikidata: 'Q1519', label: 'Abu Dhabi', country: 'AE',
+    forms: { 'Abu Dhabi': "AAS 111 (2019) 356: the Document on Human Fraternity, dated 'Abu Dhabi, 4 febbraio 2019'" },
+  },
+  {
+    id: 'lund', wikidata: 'Q2167', label: 'Lund', country: 'SE',
+    forms: { Lund: "AAS 108 (2016) 1260: the joint statement with the Lutheran World Federation, 'this moment of common prayer in the Cathedral of Lund'" },
+  },
   // ——— The journeys of AAS 72 (1980), read since the lost-sections fix (docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md) ———
   // Africa (May 1980) and Brazil (June-July 1980): curated, the evidence bar finding no candidate for the Latin forms, and taking
   // *Bethléem* for a hamlet of Quebec. Each item read on Wikidata 2026-12-28.

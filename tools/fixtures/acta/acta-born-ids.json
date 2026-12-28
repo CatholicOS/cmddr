@@ -12300,6 +12300,26 @@
   }
  },
  {
+  "id": "mag:franciscus-i/common-declaration-2019-02-04",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 349
+  }
+ },
+ {
+  "id": "mag:franciscus-i/common-declaration-2019-03-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 587
+  }
+ },
+ {
   "id": "mag:franciscus-i/common-declaration-2024-09-05",
   "idStatus": "provisional",
   "acta": {

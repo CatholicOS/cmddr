@@ -2459,8 +2459,8 @@ describe('the recovered-incipit shelf', () => {
     // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
     // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: +221 provisional -- 216 journeys' acts of 1980-1994, the Vienna address to the
     // sick, three of the Ukrainian dossier (the letter and the bull are minted) and Francis's Nota.
-    // The common declarations (the owner's ruling of 2026-12-28): +31, every one provisional (ACTA_COMMON_DECLARATIONS).
-    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1 + 220 + 31); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The common declarations (the owner's ruling of 2026-12-28): +31, every one provisional (ACTA_COMMON_DECLARATIONS); +2, the Abu Dhabi Document and the Rabat Appeal.
+    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1 + 220 + 31 + 2); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('keeps the two Leo XIV 2025 letters provisional, which AAS confirms have no incipit', () => {
@@ -3514,7 +3514,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // addresses (+217 with the Vienna address to the sick, AAS 76 (1984) 160), the five papal acts of the Ukrainian synod's
     // dossier (AAS 72 (1980) 674-686) and Francis's Nota (AAS 116 (2024) 1683): 1980 +39, 1981 +18, 1982 +4, 1983-I +25,
     // 1984 +9, 1985 +20, 1986 +21, 1987 +12, 1988 +31, 1989 +11, 1990 +9, 1991 +2, 1992 +7, 1993 +13, 1994 +1, 2024 +1.
-    // The common declarations (the owner's ruling of 2026-12-28): +31, 1966 +2, 1967 +1, 1970 +1, 1971 +1, 1973 +1, 1977 +1, 1979 +1, 1982 +1, 1988 +1, 1990 +1, 1995 +1, 1996 +1, 1997 +1, 2001 +3, 2002 +2, 2004 +1, 2006 +2, 2007 +2, 2014 +1, 2016 +4, 2017 +1, 2024 +1.
+    // The common declarations (the owner's ruling of 2026-12-28): +31, 1966 +2, 1967 +1, 1970 +1, 1971 +1, 1973 +1, 1977 +1, 1979 +1, 1982 +1, 1988 +1, 1990 +1, 1995 +1, 1996 +1, 1997 +1, 2001 +3, 2002 +2, 2004 +1, 2006 +2, 2007 +2, 2014 +1, 2016 +4, 2017 +1, 2024 +1; and the owner's second ruling, 2019 +2 (the Abu Dhabi Document and the Rabat Appeal).
     expect(Object.fromEntries([...bySource].sort())).toEqual({
       '1909': 2, '1910': 26, '1911': 59, '1912': 43, '1913': 31, '1914': 13, '1915': 31, '1916': 16, '1917-I': 55, '1918': 47, '1919': 36, '1920': 23, '1921': 53, '1922': 39, '1923': 58, '1924': 54, '1925': 45,
       '1926': 61, '1927': 94, '1928': 50, '1929': 22, '1930': 64, '1931': 61,
@@ -3531,7 +3531,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       '2003': 57, '2004': 75, '2005': 74, '2006': 114, '2007': 99, '2008': 126, '2009': 122,
       '2010': 115, '2011': 92, '2012': 90, '2013': 122, '2014': 140,
       // 2017: +1, the Bologna Angelus (AAS 109 (2017) 1102; PR #86's rulings).
-      '2015': 125, '2016': 186, '2017': 181, '2018': 161, '2019': 255, '2020': 82, '2021': 131, '2022': 160, '2023': 164, '2024': 187,
+      '2015': 125, '2016': 186, '2017': 181, '2018': 161, '2019': 257, '2020': 82, '2021': 131, '2022': 160, '2023': 164, '2024': 187,
     });
     // Phase 2b' (spec §11) adds 79 from the seven index PDFs of 2003-2009, few while John
     // Paul II's shelves hold what the index prints and many once Benedict XVI's thin out
@@ -3554,9 +3554,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #86's rulings: +1, the Bologna Angelus (AAS 109 (2017) 1102, ACTA_CREATE_AS).
     // The lost sections (2026-12-28): +38, 26 of the Pope (1928, 1977, 1980) and 12 of the synods (ACTA_SYNOD_ACTS).
     // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
-    // The common declarations (the owner's ruling of 2026-12-28): +31 (ACTA_COMMON_DECLARATIONS).
+    // The common declarations (the owner's ruling of 2026-12-28): +31 (ACTA_COMMON_DECLARATIONS); +2, the Abu Dhabi Document and the Rabat Appeal.
     // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: +223 -- 217 journeys' acts of 1980-1994 (the Vienna address to the sick among them), the Ukrainian dossier's five, Francis's Nota.
-    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1  + 3 + 1 + 38 + 1 + 222 + 31); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1  + 3 + 1 + 38 + 1 + 222 + 31 + 2); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
     const byClass = new Map<string, number>();
     for (const d of born) byClass.set(cls(d), (byClass.get(cls(d)) ?? 0) + 1);
     expect(Object.fromEntries([...byClass].sort())).toEqual({
@@ -3605,7 +3605,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // 4 homilies, 5 prayers, 1 message; the Ukrainian dossier's letter and bull (its homily and two addresses among those);
     // Francis's Nota, the genre `note`. The vatican.va cross-check (owner's ruling 2, 2026-12-28): 96 of those addresses are homilies.
     // The common declarations (the owner's ruling of 2026-12-28): 31, the genre `common-declaration`.
-      angelus: 11, 'apostolic-exhortation': 3, 'common-declaration': 31, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22 + 1 + 209 - 96, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3 + 4 + 96, letter: 1317 + 2 + 1, message: 85 + 1 + 1, note: 1, 'papal-bull': 133 + 1, prayer: 5, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
+      angelus: 11, 'apostolic-exhortation': 3, 'common-declaration': 31 + 2, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22 + 1 + 209 - 96, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3 + 4 + 96, letter: 1317 + 2 + 1, message: 85 + 1 + 1, note: 1, 'papal-bull': 133 + 1, prayer: 5, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3645,9 +3645,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #86's rulings: Francis +1 (the Bologna Angelus, AAS 109 (2017) 1102).
     // PR #88's review: John Paul II +1 (the Nunciature address, AAS 72 (1980) 834).
     // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: John Paul II +222 (217 journeys' acts, the Ukrainian dossier's five), Francis +1 (the Nota).
-    // The common declarations (the owner's ruling of 2026-12-28): Paul VI +7, John Paul II +13, Benedict XVI +4, Francis +7.
+    // The common declarations (the owner's ruling of 2026-12-28): Paul VI +7, John Paul II +13, Benedict XVI +4, Francis +7, and +2 by the owner's second ruling (the Abu Dhabi Document and the Rabat Appeal).
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 271 + 5 + 1, 'rp:benedictus-xvi': 841 + 13 + 1 + 1 + 4, 'rp:franciscus-i': 1735 + 77 + 10 + 1 + 1 + 7, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1 + 22 + 1 + 221 + 13, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1 + 3 + 7, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
+      'rp:benedictus-xv': 271 + 5 + 1, 'rp:benedictus-xvi': 841 + 13 + 1 + 1 + 4, 'rp:franciscus-i': 1735 + 77 + 10 + 1 + 1 + 7 + 2, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1 + 22 + 1 + 221 + 13, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1 + 3 + 7, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
       // The lost sections (2026-12-28): Benedict XV +1 (1928), Paul VI +3 (1977), John Paul II +22 (1980), and the synods' own acts.
       'syn:synodus-episcoporum-1971': 2, 'syn:synodus-episcoporum-2005': 2, 'syn:synodus-episcoporum-2014': 1, 'syn:synodus-episcoporum-2015': 1,
       'syn:synodus-episcoporum-2018': 1, 'syn:synodus-episcoporum-2019': 1, 'syn:synodus-episcoporum-2023': 3, 'syn:synodus-nederlandiae-1980': 1,
@@ -3741,8 +3741,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
     // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: +221 provisional -- 216 journeys' acts of 1980-1994, the Vienna address to the
     // sick, three of the Ukrainian dossier (the letter and the bull are minted) and Francis's Nota.
-    // The common declarations (the owner's ruling of 2026-12-28): +31, every one provisional.
-    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1 + 220 + 31); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The common declarations (the owner's ruling of 2026-12-28): +31, every one provisional; +2, the Abu Dhabi Document and the Rabat Appeal (the owner's second ruling).
+    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1 + 220 + 31 + 2); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('creates the examples the sample report names (acta volumes spec §5)', () => {
@@ -5094,7 +5094,8 @@ describe('the place field (places phase 1 plan, Task 4)', () => {
     expect(placed.length).toBeGreaterThan(800);
   });
 
-  it('gives no record outside homily, discourse-address and angelus a place', () => {
-    expect(placed.filter((d) => d.genre !== 'homily' && d.genre !== 'discourse-address' && d.genre !== 'angelus').map((d) => d.id)).toEqual([]);
+  it('gives no record outside homily, discourse-address and angelus a place from the index, and only a common declaration one from its text', () => {
+    expect(placed.filter((d) => d.place!.source === 'aas-index' && d.genre !== 'homily' && d.genre !== 'discourse-address' && d.genre !== 'angelus').map((d) => d.id)).toEqual([]);
+    expect(placed.filter((d) => d.place!.source === 'acta-text' && d.genre !== 'common-declaration').map((d) => d.id)).toEqual([]);
   });
 });

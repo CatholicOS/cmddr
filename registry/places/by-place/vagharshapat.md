@@ -7,13 +7,15 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q183394](https://www.wikidata.org/wiki/Q183394)
 - Country: [Armenia](../by-country/AM.md) (`AM`)
-- Printed in the AAS index as: *Etchmiadzin*
+- Printed in the AAS index as: *Etchmiadzin*, *Holy Etchmiadzin*
 
-2 documents.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/common-declaration-2001-09-27` † | Declaratio coniuncta Ioannis Pauli II et Karekin II (with Karekin II) | common-declaration | `rp:ioannes-paulus-ii` | 2001-09-27 | *Common declaration at [Etchmiadzin](vagharshapat.md), 27 September 2001* | *Holy Etchmiadzin* | AAS 93 (2001) 837 |
 | `mag:franciscus-i/discourse-address-2016-06-24-1` † | Iter Apostolicum in Armeniam. Dum Summus Pontifex salutat fideles adstantes precantesque apud Apostolicam Armeniam Cathedralem in urbe sancta Etchmiadzin | discourse-address | `rp:franciscus-i` | 2016-06-24 | *Address at [Etchmiadzin](vagharshapat.md), 24 June 2016* | *Etchmiadzin* | AAS 108 (2016) 773 |
+| `mag:franciscus-i/common-declaration-2016-06-26` † | Declaratio communis Karekin II, qui Catholicos appellatur, Summoque Pontifice Francisco communem Declarationem subscribentibus (with Karekin II) | common-declaration | `rp:franciscus-i` | 2016-06-26 | *Common declaration at [Etchmiadzin](vagharshapat.md), 26 June 2016* | *Holy Etchmiadzin* | AAS 108 (2016) 789 |
 | `mag:franciscus-i/homily-2016-06-26` † | Iter Apostolicum in Armeniam. Dum Summus Pontifex Episcopos Armenios Catholicos invisit atque Divinam Liturgiam celebrat, in urbe sancta Etchmiadzin | homily | `rp:franciscus-i` | 2016-06-26 | *Homily at [Etchmiadzin](vagharshapat.md), 26 June 2016* | *Etchmiadzin* | AAS 108 (2016) 787 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

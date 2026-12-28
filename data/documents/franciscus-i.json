@@ -6674,7 +6674,12 @@
         "body": "Ecumenical Patriarchate of Constantinople",
         "wikidata": "Q44501"
       }
-    ]
+    ],
+    "place": {
+      "id": "istanbul",
+      "printed": "Phanar",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:franciscus-i/world-day-of-the-sick-2015",
@@ -11877,7 +11882,12 @@
         "body": "Russian Orthodox Church",
         "wikidata": "Q44187"
       }
-    ]
+    ],
+    "place": {
+      "id": "havana",
+      "printed": "L'Avana",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:franciscus-i/discourse-address-2016-02-13-1",
@@ -12673,7 +12683,12 @@
         "body": "Church of Greece",
         "wikidata": "Q442703"
       }
-    ]
+    ],
+    "place": {
+      "id": "lesbos",
+      "printed": "Lesvos",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:franciscus-i/discourse-address-2016-04-16-1",
@@ -13908,7 +13923,12 @@
         "body": "Armenian Apostolic Church",
         "wikidata": "Q270978"
       }
-    ]
+    ],
+    "place": {
+      "id": "vagharshapat",
+      "printed": "Holy Etchmiadzin",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:franciscus-i/homily-2016-06-26",
@@ -15599,7 +15619,13 @@
         "body": "Lutheran World Federation",
         "wikidata": "Q968737"
       }
-    ]
+    ],
+    "place": {
+      "id": "lund",
+      "printed": "Lund",
+      "source": "acta-text",
+      "venue": "in the Cathedral"
+    }
   },
   {
     "id": "mag:franciscus-i/discourse-address-2016-10-31",
@@ -17769,7 +17795,12 @@
         "body": "Coptic Orthodox Church",
         "wikidata": "Q11823"
       }
-    ]
+    ],
+    "place": {
+      "id": "cairo",
+      "printed": "Cairo",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:franciscus-i/discourse-address-2017-04-28-1",
@@ -25995,6 +26026,41 @@
     }
   },
   {
+    "id": "mag:franciscus-i/common-declaration-2019-02-04",
+    "title": "Documentum « De Humana Fraternitate pro Pace Mundiali et communi convictu » subsignatum a Summo Pontifice Francisco et Magno Imam al-Azhar Ahamad al-Tayyib (Abu Dabi)",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-02-04",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Documentum",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 349
+    },
+    "coSignatories": [
+      {
+        "name": "AHMAD AL-TAYYIB",
+        "label": "Ahmad al-Tayyeb",
+        "office": "Grand Imam of Al-Azhar",
+        "body": "Al-Azhar",
+        "wikidata": "Q338708"
+      }
+    ],
+    "place": {
+      "id": "abu-dhabi",
+      "printed": "Abu Dhabi",
+      "source": "acta-text"
+    }
+  },
+  {
     "id": "mag:franciscus-i/homily-2019-02-05",
     "title": "In Missa apud « Zayed Sports City » Abu Dabi",
     "idStatus": "provisional",
@@ -26666,6 +26732,41 @@
       "volume": 111,
       "year": 2019,
       "page": 539
+    }
+  },
+  {
+    "id": "mag:franciscus-i/common-declaration-2019-03-30",
+    "title": "Adhortatio Regiae Maiestatis Mahometi VI et Summi Pontificis Francisci de Ierusalem / Al Quods Urbe Sancta et loco occursus",
+    "idStatus": "provisional",
+    "genre": "common-declaration",
+    "issuerId": "rp:franciscus-i",
+    "issuerType": "pope",
+    "date": "2019-03-30",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Adhortatio",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 587
+    },
+    "coSignatories": [
+      {
+        "name": "S.M. il Re Mohammed VI",
+        "label": "Mohammed VI",
+        "office": "King of Morocco",
+        "body": "Kingdom of Morocco",
+        "wikidata": "Q57553"
+      }
+    ],
+    "place": {
+      "id": "rabat-morocco",
+      "printed": "Rabat",
+      "source": "acta-text"
     }
   },
   {
@@ -49390,7 +49491,12 @@
         "body": "Istiqlal Mosque, Jakarta",
         "wikidata": "Q6966619"
       }
-    ]
+    ],
+    "place": {
+      "id": "jakarta",
+      "printed": "Jakarta",
+      "source": "acta-text"
+    }
   },
   {
     "id": "mag:franciscus-i/discourse-address-2024-09-05-1",

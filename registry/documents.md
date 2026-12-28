@@ -7,7 +7,7 @@ for a document in an annual series (`series.id` and `series.year`; the occasion 
 signed). The issuer segment is always the local part of `issuerId`, so conciliar documents namespace under
 their council and record the promulgating pope separately. See the design specs for the minting rules.
 
-**16071 documents**, of which 7518 carry a provisional identifier — the source prints no incipit for them, so their id is genre-and-date based and may be re-minted.
+**16073 documents**, of which 7520 carry a provisional identifier — the source prints no incipit for them, so their id is genre-and-date based and may be re-minted.
 
 Every document appears in both views below; neither is a subset of the other.
 
@@ -32,7 +32,7 @@ Every document appears in both views below; neither is a subset of the other.
 | [`syn:synodus-nederlandiae-1980`](documents/by-issuer/synodus-nederlandiae-1980.md) | 1 | 1980-01-31 – 1980-01-31 | — (synod); AAS index 1980–1980 (1 AAS-only) |
 | [`rp:benedictus-xvi`](documents/by-issuer/benedictus-xvi.md) | 1161 | 2005-04-20 – 2013-02-28 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/urbi; AAS index 2005–2021 (860 AAS-only) |
 | [`syn:synodus-episcoporum-2005`](documents/by-issuer/synodus-episcoporum-2005.md) | 2 | 2005-10-22 – 2005-10-22 | — (synod); AAS index 2005–2005 (2 AAS-only) |
-| [`rp:franciscus-i`](documents/by-issuer/franciscus-i.md) | 2197 | 2013-03-13 – 2025-04-20 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/poveri, messages/nonni, messages/bambini, messages/cura-creato, messages/urbi; AAS index 2013–2024 (1831 AAS-only) |
+| [`rp:franciscus-i`](documents/by-issuer/franciscus-i.md) | 2199 | 2013-03-13 – 2025-04-20 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/poveri, messages/nonni, messages/bambini, messages/cura-creato, messages/urbi; AAS index 2013–2024 (1833 AAS-only) |
 | [`syn:synodus-episcoporum-2014`](documents/by-issuer/synodus-episcoporum-2014.md) | 1 | 2014-10-18 – 2014-10-18 | — (synod); AAS index 2014–2014 (1 AAS-only) |
 | [`syn:synodus-episcoporum-2015`](documents/by-issuer/synodus-episcoporum-2015.md) | 1 | 2015-10-24 – 2015-10-24 | — (synod); AAS index 2015–2015 (1 AAS-only) |
 | [`syn:synodus-episcoporum-2018`](documents/by-issuer/synodus-episcoporum-2018.md) | 1 | 2018-10-27 – 2018-10-27 | — (synod); AAS index 2018–2018 (1 AAS-only) |
@@ -47,7 +47,7 @@ Every document appears in both views below; neither is a subset of the other.
 | [`angelus`](documents/by-genre/angelus.md) (kind of `prayer`) | 11 | 1962-10-28 – 2023-08-06 |
 | [`apostolic-exhortation`](documents/by-genre/apostolic-exhortation.md) | 57 | 1908-08-04 – 2025-10-04 |
 | [`apostolic-letter`](documents/by-genre/apostolic-letter.md) | 3923 | 1741-05-30 – 2026-08-29 |
-| [`common-declaration`](documents/by-genre/common-declaration.md) | 31 | 1965-12-07 – 2024-09-05 |
+| [`common-declaration`](documents/by-genre/common-declaration.md) | 33 | 1965-12-07 – 2024-09-05 |
 | [`constitution`](documents/by-genre/constitution.md) | 6 | 1870-04-24 – 1965-12-07 |
 | [`declaration`](documents/by-genre/declaration.md) | 3 | 1965-10-28 – 1965-12-07 |
 | [`decree`](documents/by-genre/decree.md) | 9 | 1963-12-04 – 1965-12-07 |
@@ -75,7 +75,7 @@ A keyword is a descriptive subject tag and carries no claim about authority.
 
 ## By country
 
-The homilies and addresses whose line in the AAS index prints where they were given: 1026 documents,
+The homilies and addresses whose line in the AAS index prints where they were given: 1054 documents,
 each with a `place` mapped to `data/gazetteer.json`. A country's page lists its places, each linking to the
 page of the place, and the acts at a site appear under the country of the place it lies within (St Peter's
 Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). Jerusalem lies in no single country and is counted under each of `IL` and `PS`.
@@ -85,7 +85,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Albania](places/by-country/AL.md) (`AL`) | 2 | 2 |
 | [Angola](places/by-country/AO.md) (`AO`) | 6 | 2 |
 | [Argentina](places/by-country/AR.md) (`AR`) | 8 | 5 |
-| [Armenia](places/by-country/AM.md) (`AM`) | 3 | 2 |
+| [Armenia](places/by-country/AM.md) (`AM`) | 5 | 2 |
 | [Australia](places/by-country/AU.md) (`AU`) | 13 | 5 |
 | [Austria](places/by-country/AT.md) (`AT`) | 11 | 2 |
 | [Azerbaijan](places/by-country/AZ.md) (`AZ`) | 3 | 1 |
@@ -108,13 +108,14 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Colombia](places/by-country/CO.md) (`CO`) | 19 | 6 |
 | [Costa Rica](places/by-country/CR.md) (`CR`) | 3 | 1 |
 | [Croatia](places/by-country/HR.md) (`HR`) | 1 | 1 |
-| [Cuba](places/by-country/CU.md) (`CU`) | 1 | 1 |
+| [Cuba](places/by-country/CU.md) (`CU`) | 2 | 1 |
 | [Cyprus](places/by-country/CY.md) (`CY`) | 1 | 1 |
 | [Czech Republic](places/by-country/CZ.md) (`CZ`) | 4 | 3 |
 | [Democratic Republic of the Congo](places/by-country/CD.md) (`CD`) | 4 | 2 |
 | [Denmark](places/by-country/DK.md) (`DK`) | 2 | 2 |
 | [Dominican Republic](places/by-country/DO.md) (`DO`) | 4 | 1 |
 | [Ecuador](places/by-country/EC.md) (`EC`) | 4 | 3 |
+| [Egypt](places/by-country/EG.md) (`EG`) | 1 | 1 |
 | [El Salvador](places/by-country/SV.md) (`SV`) | 1 | 1 |
 | [Equatorial Guinea](places/by-country/GQ.md) (`GQ`) | 1 | 1 |
 | [Fiji](places/by-country/FJ.md) (`FJ`) | 1 | 1 |
@@ -124,7 +125,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Gambia](places/by-country/GM.md) (`GM`) | 1 | 1 |
 | [Germany](places/by-country/DE.md) (`DE`) | 22 | 11 |
 | [Ghana](places/by-country/GH.md) (`GH`) | 5 | 2 |
-| [Greece](places/by-country/GR.md) (`GR`) | 1 | 1 |
+| [Greece](places/by-country/GR.md) (`GR`) | 3 | 2 |
 | [Guam](places/by-country/GU.md) (`GU`) | 1 | 1 |
 | [Guatemala](places/by-country/GT.md) (`GT`) | 3 | 2 |
 | [Guinea](places/by-country/GN.md) (`GN`) | 2 | 1 |
@@ -132,9 +133,9 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Honduras](places/by-country/HN.md) (`HN`) | 2 | 2 |
 | [Hungary](places/by-country/HU.md) (`HU`) | 6 | 2 |
 | [India](places/by-country/IN.md) (`IN`) | 9 | 4 |
-| [Indonesia](places/by-country/ID.md) (`ID`) | 3 | 2 |
+| [Indonesia](places/by-country/ID.md) (`ID`) | 4 | 2 |
 | [Israel](places/by-country/IL.md) (`IL`) | 1 | 1 |
-| [Italy](places/by-country/IT.md) (`IT`) | 174 | 69 |
+| [Italy](places/by-country/IT.md) (`IT`) | 176 | 69 |
 | [Ivory Coast](places/by-country/CI.md) (`CI`) | 3 | 2 |
 | [Japan](places/by-country/JP.md) (`JP`) | 6 | 2 |
 | [Jordan](places/by-country/JO.md) (`JO`) | 2 | 2 |
@@ -152,7 +153,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Mauritius](places/by-country/MU.md) (`MU`) | 3 | 1 |
 | [Mexico](places/by-country/MX.md) (`MX`) | 11 | 8 |
 | [Mongolia](places/by-country/MN.md) (`MN`) | 1 | 1 |
-| [Morocco](places/by-country/MA.md) (`MA`) | 1 | 1 |
+| [Morocco](places/by-country/MA.md) (`MA`) | 2 | 1 |
 | [Mozambique](places/by-country/MZ.md) (`MZ`) | 5 | 1 |
 | [Netherlands](places/by-country/NL.md) (`NL`) | 2 | 2 |
 | [New Zealand](places/by-country/NZ.md) (`NZ`) | 1 | 1 |
@@ -184,19 +185,20 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Spain](places/by-country/ES.md) (`ES`) | 18 | 9 |
 | [Sri Lanka](places/by-country/LK.md) (`LK`) | 3 | 1 |
 | [Sudan](places/by-country/SD.md) (`SD`) | 2 | 1 |
-| [Sweden](places/by-country/SE.md) (`SE`) | 1 | 1 |
+| [Sweden](places/by-country/SE.md) (`SE`) | 2 | 2 |
 | [Switzerland](places/by-country/CH.md) (`CH`) | 11 | 6 |
 | [Tanzania](places/by-country/TZ.md) (`TZ`) | 1 | 1 |
 | [Thailand](places/by-country/TH.md) (`TH`) | 7 | 1 |
 | [Timor-Leste](places/by-country/TL.md) (`TL`) | 1 | 1 |
 | [Togo](places/by-country/TG.md) (`TG`) | 1 | 1 |
 | [Tunisia](places/by-country/TN.md) (`TN`) | 1 | 1 |
-| [Turkey](places/by-country/TR.md) (`TR`) | 4 | 4 |
+| [Turkey](places/by-country/TR.md) (`TR`) | 7 | 4 |
 | [Uganda](places/by-country/UG.md) (`UG`) | 3 | 1 |
-| [United Kingdom](places/by-country/GB.md) (`GB`) | 10 | 6 |
+| [United Arab Emirates](places/by-country/AE.md) (`AE`) | 1 | 1 |
+| [United Kingdom](places/by-country/GB.md) (`GB`) | 11 | 6 |
 | [United States](places/by-country/US.md) (`US`) | 8 | 7 |
 | [Uruguay](places/by-country/UY.md) (`UY`) | 1 | 1 |
-| [Vatican City](places/by-country/VA.md) (`VA`) | 354 | 6 |
+| [Vatican City](places/by-country/VA.md) (`VA`) | 366 | 6 |
 | [Venezuela](places/by-country/VE.md) (`VE`) | 3 | 1 |
 | [Zambia](places/by-country/ZM.md) (`ZM`) | 1 | 1 |
 | [Zimbabwe](places/by-country/ZW.md) (`ZW`) | 1 | 1 |
@@ -210,7 +212,7 @@ can evidence them. Deliberately absent:
   homilies, general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly 99% of the
   archive by volume, and those shelves are not harvested. The homilies and addresses the *Acta* print
   are in the registry nonetheless, wherever the creator can evidence them: 6547 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
-  that prints no incipit taking a provisional genre-and-date id; 1026 homilies and addresses carry the `place` their
+  that prints no incipit taking a provisional genre-and-date id; 1054 homilies and addresses carry the `place` their
   index line prints (By country above); an entry the creator holds is listed in the join reports. The acts of those shelves the *Acta* do not print remain absent.
 - **Occasional messages** — the year-partitioned `pont-messages` / `pont_messages` shelf under
   *Messaggi*, and John Paul I's three messages, which sit directly on his *Messaggi* landing page.
@@ -218,8 +220,8 @@ can evidence them. Deliberately absent:
   harvested; the occasional residue is not yet.
 - **Year-partitioned `letters` shelves** — John XXIII, Benedict XV, and Paul VI onward. The
   `letters` shelf is harvested only where the aggregate index carries its items.
-- **The shelves are selections, and the *Acta Apostolicae Sedis* fill what they lack.** 10889 documents are created from the annual *Acta Apostolicae Sedis* index (1909–2024) for acts the
-  harvested shelves lack — 5286 `discourse-address`, 1614 `apostolic-letter`, 1320 `letter`, 1301 `papal-bull`, 1221 `homily`, 87 `message`, 31 `common-declaration`, 11 `angelus`, 9 `synodal-document`, 5 `prayer`, 3 `apostolic-exhortation`, 1 `note`; `source.shelf` is
+- **The shelves are selections, and the *Acta Apostolicae Sedis* fill what they lack.** 10891 documents are created from the annual *Acta Apostolicae Sedis* index (1909–2024) for acts the
+  harvested shelves lack — 5286 `discourse-address`, 1614 `apostolic-letter`, 1320 `letter`, 1301 `papal-bull`, 1221 `homily`, 87 `message`, 33 `common-declaration`, 11 `angelus`, 9 `synodal-document`, 5 `prayer`, 3 `apostolic-exhortation`, 1 `note`; `source.shelf` is
   `aas/{year}`, the AAS column is their source as well as their citation, and their titles are the index's
   Latin entries. An entry the creator cannot evidence (an act a shelf may already hold, a line it cannot date or
   name) is held, not created; the join reports list every entry held and why.

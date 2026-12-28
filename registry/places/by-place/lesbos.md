@@ -8,12 +8,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Wikidata: [Q128087](https://www.wikidata.org/wiki/Q128087)
 - Country: [Greece](../by-country/GR.md) (`GR`)
 - Level: region (the line names only the region; places and journeys spec §7a)
-- Printed in the AAS index as: *Lesbo*
+- Printed in the AAS index as: *Lesbo*, *Lesvos*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:franciscus-i/common-declaration-2016-04-16` † | Declaratio communis Francisci Summi Pontificis, Bartholomaei Patriarchae Constantinopolitani et Hieronymi, Archiepiscopi Athenarum totiusque Graeciae de profugis in Europa accipiendis et curandis (with Bartholomew I and Ieronymos II) | common-declaration | `rp:franciscus-i` | 2016-04-16 | *Common declaration in [Lesvos](lesbos.md), 16 April 2016* | *Lesvos* | AAS 108 (2016) 531 |
 | `mag:franciscus-i/discourse-address-2016-04-16-1` † | Ad profugos apud campum receptorium vulgo Maria refugee camp in insula Lesbo | discourse-address | `rp:franciscus-i` | 2016-04-16 | *Address in [Lesvos](lesbos.md), 16 April 2016* | *Lesbo* | AAS 108 (2016) 551 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.
