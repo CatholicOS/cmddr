@@ -77,6 +77,8 @@ const cat = (e: ActaEntry): ActaCategory | null => categoryForHeading(e.category
 const catId = (e: ActaEntry) => cat(e)?.id ?? e.category;
 /** An entry of the address categories the homilies and addresses spec creates (create.ts ADDRESS_CATEGORIES); the readings below predate it. */
 const isAddressEntry = (e: ActaEntry) => ADDRESS_CATEGORIES.has(catId(e));
+/** A created record of the address rule: a synod's own act, created under the synod from a synod heading of ADDRESS_CATEGORIES, is no address (PR #88's review). */
+const isAddressCreated = (c: { entry: ActaEntry; record: { issuerType: string } }): boolean => isAddressEntry(c.entry) && c.record.issuerType !== 'synod';
 // An unregistered heading is 'unknown', never silently 'no': matchActa skips such an entry,
 // and the report must say so rather than count it among the categories not harvested.
 const harvestedness = (e: ActaEntry): 'yes' | 'partly' | 'no' | 'unknown' => cat(e)?.harvested ?? 'unknown';
@@ -306,7 +308,7 @@ p('   **shelf gap** of this kind, or since #72 a letter or message of a shelf no
     : ` all but ${sec6MonthOnly.length} a full date (${sec6MonthOnly.map((u) => `${label(u.entry)}, ${cite(u.entry)}, the month only`).join('; ')}):`));
 {
   // The address categories are not §6's (the join classes none of their entries), but the creator reads them: counted apart.
-  const addrCreated = creation.created.filter((c) => isAddressEntry(c.entry)).length;
+  const addrCreated = creation.created.filter(isAddressCreated).length;
   const addrHeld = creation.held.filter((h) => isAddressEntry(h.entry)).length;
   p('   the creator made ' + (creation.created.length - addrCreated) + ' of them documents (§8) and held ' + (creation.held.length - addrHeld) + ' with a reason (§9)'
     + (addrCreated + addrHeld > 0 ? `; of the address categories, which the homilies and addresses spec brings to the creator unmatched, it made ${addrCreated} and held ${addrHeld}.` : '.'));
@@ -355,7 +357,7 @@ p('   (a page split `76 4`, ditto marks read `? ?`, a page glued to a footnote d
   const guard = creation.held.filter((h) => ['class-mismatch', 'possible-identity', 'near-miss', 'same-incipit-elsewhere'].includes(h.reason)).length;
   const collisions = creation.held.filter((h) => h.reason === 'id-collision').length;
   p(`8. **The shelves\' gaps are now documents, and the guard held ${guard}** (the four guard reasons of §9; ${collisions} more by the id-collision rule)**.** ${born.length} AAS-only documents (§8): `
-    + [...byClass].sort().map(([k, n]) => `${n} ${k}`).join(', ') + `; ${provisional} provisional (an act the index names without an incipit${born.some((c) => isAddressEntry(c.entry) && c.record.idStatus === 'provisional') ? ', or a homily or address whose head no `ACTA_ADDRESS_INCIPITS` row names an incipit, the owner\'s ruling 1' : ''}:`);
+    + [...byClass].sort().map(([k, n]) => `${n} ${k}`).join(', ') + `; ${provisional} provisional (an act the index names without an incipit${born.some((c) => isAddressCreated(c) && c.record.idStatus === 'provisional') ? ', or a homily or address whose head no `ACTA_ADDRESS_INCIPITS` row names an incipit, the owner\'s ruling 1' : ''}:`);
   p(`   ${[...provisionalByClass].sort().map(([k, n]) => `${n} ${k}`).join(', ')}),`);
   p('   and the rest minted from the index\'s incipit exactly as a shelf incipit mints. None carries `incipitLang`:');
   p(`   the index wraps the beatification letters\' Latin incipits in guillemets as it does vernacular ones (${quoted} of the ${minted} minted`);
@@ -399,7 +401,7 @@ if (unseenHeadings.size === 0) {
   p(`Unseen category headings: **${unseenHeadings.size}**, whose entries \`matchActa\` skipped and which count under no harvestedness above — `);
   p([...unseenHeadings].sort().map(([h, n]) => `*${md(h)}* (${n})`).join(', ') + '. Each needs a row of `categories.ts`. Parts skipped per');
 }
-p('year (dicasteries, synod, *Diarium*): ' + years.map((y) => `${y}: ${parsed.get(y)!.skippedParts.length}`).join('; ') + '.');
+p('year (dicasteries, commissions, institutes, *Diarium*; the synod\'s part is read under the pope since PR #88, not skipped): ' + years.map((y) => `${y}: ${parsed.get(y)!.skippedParts.length}`).join('; ') + '.');
 p();
 
 // Parser defects

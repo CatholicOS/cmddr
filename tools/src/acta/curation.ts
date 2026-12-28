@@ -1846,7 +1846,7 @@ export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
     entry: '2024-11-24|ACTA SYNODI EPISCOPORUM||Nota comitatus Documenti finalis XVI Coetus Generalis Ordina',
     reason: "The Pope's own note, not the synod's: the page is headed 'Acta Francisci Pp. 1683 / NOTA' and speaks in his person ('Nei diversi momenti del cammino del Sinodo da me avviato', "
       + "AAS 116 (2024) 1683, acta-dicembre2024.pdf, read 2026-12-28), and the index enters it in the Pope's part under 'XVII – NOTA' at the same date and page (aas-indice-2024.txt ll. 822-824): "
-      + "one act listed twice, its entry there kept.",
+      + "one act listed twice. The *Nota* heading is not harvested (categories.ts), so that entry is skipped too and the note stays outside the registry (PR #88's review).",
   },
   // Phase 2b-ii-a: the vernacular text of an encyclical the volume prints beside the
   // Latin, which the index enters as a second act under the same date (four in 1933 and
