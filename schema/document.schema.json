@@ -202,6 +202,11 @@
       "then": { "required": ["sourceGenreLabel"] }
     },
     {
+      "description": "'with-angelus' marks an address or a homily given with the Angelus or the Regina Caeli: only those genres may bear it, and never a null genre (data/genres.json allowedCharacteristics; invariant 22)",
+      "if": { "properties": { "characteristics": { "type": "array", "contains": { "const": "with-angelus" } } }, "required": ["characteristics"] },
+      "then": { "required": ["genre"], "properties": { "genre": { "enum": ["discourse-address", "homily"] } } }
+    },
+    {
       "description": "a minted id is issuer/incipit-slug-year (or issuer/series-id-year), optionally extended to the full date to resolve an incipit collision",
       "if": { "properties": { "idStatus": { "const": "minted" } }, "required": ["idStatus"] },
       "then": {

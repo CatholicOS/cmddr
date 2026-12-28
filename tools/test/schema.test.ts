@@ -258,13 +258,29 @@ describe('document.schema.json', () => {
   });
 
   it('accepts the five characteristics and rejects any other', () => {
-    // The vocabulary is flat; which genre may bear which is invariant 22, not the schema.
-    for (const c of ['apostolic-constitution', 'dogmatic-definition', 'in-forma-brevis', 'motu-proprio', 'with-angelus']) {
+    // The vocabulary is flat; which genre may bear which is invariant 22, save `with-angelus`, which the schema too
+    // binds to its genres (below).
+    for (const c of ['apostolic-constitution', 'dogmatic-definition', 'in-forma-brevis', 'motu-proprio']) {
       expect(validate({ ...baseDoc, characteristics: [c] }), c).toBe(true);
     }
+    expect(validate({ ...baseDoc, genre: 'homily', characteristics: ['with-angelus'] })).toBe(true);
     expect(validate({ ...baseDoc, characteristics: ['encyclical'] })).toBe(false);
     expect(validate({ ...baseDoc, characteristics: ['brief'] })).toBe(false);
     expect(validate({ ...baseDoc, characteristics: ['motu-proprio', 'motu-proprio'] })).toBe(false);
+  });
+
+  it('accepts with-angelus on an address or a homily only, never another genre or a null one (review, PR #87 round 3)', () => {
+    expect(validate({ ...baseDoc, genre: 'discourse-address', characteristics: ['with-angelus'] })).toBe(true);
+    expect(validate({ ...baseDoc, genre: 'homily', characteristics: ['motu-proprio', 'with-angelus'] })).toBe(true);
+    expect(validate({ ...baseDoc, characteristics: ['with-angelus'] })).toBe(false);
+    expect(validate({ ...baseDoc, genre: 'angelus', characteristics: ['with-angelus'] })).toBe(false);
+    expect(validate({ ...baseDoc, genre: null, sourceGenreLabel: 'Allocutio', characteristics: ['with-angelus'] })).toBe(false);
+    // A record without the marker is not held to the two genres.
+    expect(validate({ ...baseDoc, genre: null, sourceGenreLabel: 'Allocutio' })).toBe(true);
+  });
+
+  it('rejects a characteristics field that is not an array (the malformed field invariant 22 leaves to the schema)', () => {
+    expect(validate({ ...baseDoc, characteristics: {} })).toBe(false);
   });
 });
 
