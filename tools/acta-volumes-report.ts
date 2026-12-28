@@ -1953,7 +1953,8 @@ p();
 p('## 8. Created from the Acta');
 p();
 {
-  // The id, the place and the `with-angelus` characteristic are set aside: the passes after creation write them.
+  // The id, the place and, on the records whose reference WITH_ANGELUS names, the `with-angelus` characteristic are set
+  // aside: the passes after creation write them. A marker on any other record stays a field difference.
   const normalised = (d: DocumentRecord, enriched = false): string => { const { id: _id, place: _place, ...rest } = enriched ? d : withoutPostCreationEnrichment(d); return JSON.stringify(rest, Object.keys(rest).sort()); };
   const fromCreator = new Map(creation.created.map((c) => [bornKey(c.record), c.record]));
   const onlyData = bornInData.filter((d) => !fromCreator.has(bornKey(d))).map((d) => d.id);

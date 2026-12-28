@@ -24,6 +24,7 @@ describe('applyWithAngelus', () => {
     expect(() => applyWithAngelus([], { 'AAS:108:1105': row })).toThrow(/no record/);
     expect(() => applyWithAngelus([doc()], { 'AAS:108:1106': row })).toThrow(/cites AAS:108:1105/);
     expect(() => applyWithAngelus([doc({ genre: 'angelus' })], { 'AAS:108:1105': row })).toThrow(/genre angelus/);
+    expect(() => applyWithAngelus([doc({ characteristics: {} as unknown as string[] })], { 'AAS:108:1105': row })).toThrow(/not an array/);
   });
 });
 
@@ -32,15 +33,34 @@ describe('withoutPostCreationEnrichment', () => {
     const created = doc();
     const harvested = doc();
     applyWithAngelus([harvested], { 'AAS:108:1105': row });
-    expect(withoutPostCreationEnrichment(harvested)).toEqual(created);
+    expect(withoutPostCreationEnrichment(harvested, { 'AAS:108:1105': row })).toEqual(created);
     expect(harvested.characteristics).toEqual(['with-angelus']);   // the record itself is not touched
   });
 
   it('keeps the other characteristics, and returns a record without the marker unchanged', () => {
     const d = doc({ characteristics: ['other', 'with-angelus'] });
-    expect(withoutPostCreationEnrichment(d).characteristics).toEqual(['other']);
+    expect(withoutPostCreationEnrichment(d, { 'AAS:108:1105': row }).characteristics).toEqual(['other']);
     const plain = doc();
-    expect(withoutPostCreationEnrichment(plain)).toBe(plain);
+    expect(withoutPostCreationEnrichment(plain, { 'AAS:108:1105': row })).toBe(plain);
+  });
+
+  it('strips the marker only where the table names the record\'s reference: elsewhere it stays a field difference (review, PR #87 round 3)', () => {
+    const stray = doc({ characteristics: ['with-angelus'] });
+    expect(withoutPostCreationEnrichment(stray, { 'AAS:108:1106': row })).toBe(stray);
+    expect(withoutPostCreationEnrichment(doc({ acta: undefined, characteristics: ['with-angelus'] }), { 'AAS:108:1105': row }).characteristics).toEqual(['with-angelus']);
+    // The real table: a record at a reference WITH_ANGELUS does not name keeps its marker.
+    const elsewhere = doc({ acta: { series: 'AAS', volume: 108, year: 2016, page: 9999 }, characteristics: ['with-angelus'] });
+    expect(Object.hasOwn(WITH_ANGELUS, 'AAS:108:9999')).toBe(false);
+    expect(withoutPostCreationEnrichment(elsewhere)).toBe(elsewhere);
+    const [key, r] = Object.entries(WITH_ANGELUS)[0]!;
+    const [, vol, pg] = key.split(':');
+    const listed = doc({ id: r.documentId, acta: { series: 'AAS', volume: Number(vol), year: 1963, page: Number(pg) }, characteristics: ['with-angelus'] });
+    expect(withoutPostCreationEnrichment(listed).characteristics).toBeUndefined();
+  });
+
+  it('leaves a characteristics field that is not an array as it is', () => {
+    const bad = doc({ characteristics: {} as unknown as string[] });
+    expect(withoutPostCreationEnrichment(bad, { 'AAS:108:1105': row })).toBe(bad);
   });
 });
 

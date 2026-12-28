@@ -529,7 +529,8 @@ p();
 const bornKey = (d: DocumentRecord) => `${d.issuerId}|${d.date}|${d.acta!.year}:${d.acta!.page}`;
 const bornByKey = new Map(bornInData.map((d) => [bornKey(d), d]));
 const dataIdOf = (d: DocumentRecord): string => bornByKey.get(bornKey(d))?.id ?? d.id;
-// The `with-angelus` characteristic is set aside too: the harvest adds it after creation (applyWithAngelus),
+// The `with-angelus` characteristic is set aside too, on the records whose reference WITH_ANGELUS names: the harvest
+// adds it there after creation (applyWithAngelus); on any other record it stays a field difference,
 // and a record differing only by it is listed as expected enrichment.
 const normalised = (d: DocumentRecord, enriched = false): string => {
   const { id: _id, place: _place, ...rest } = enriched ? d : withoutPostCreationEnrichment(d);

@@ -23,6 +23,7 @@ export function applyWithAngelus(docs: DocumentRecord[], table: Readonly<Record<
     if (d === undefined) throw new Error(`stale WITH_ANGELUS row ${key}: no record ${row.documentId}`);
     if (refOf(d) !== key) throw new Error(`WITH_ANGELUS ${key}: ${d.id} cites ${refOf(d) ?? 'no reference'}`);
     if (d.genre === null || !MARKED_GENRES.has(d.genre)) throw new Error(`WITH_ANGELUS ${key}: ${d.id} is of genre ${d.genre}`);
+    if (d.characteristics !== undefined && !Array.isArray(d.characteristics)) throw new Error(`WITH_ANGELUS ${key}: ${d.id} has characteristics that are not an array`);
     setCharacteristics(d, [...new Set([...(d.characteristics ?? []), 'with-angelus'])].sort());
     out.push(d.id);
   }
@@ -31,13 +32,16 @@ export function applyWithAngelus(docs: DocumentRecord[], table: Readonly<Record<
 
 /**
  * A copy of the record without the enrichment the harvest writes after creation (`applyWithAngelus`): the
- * `with-angelus` characteristic taken off, and the characteristics with it where none is left. The reports
- * that compare the creator's output with the data read both through it, so the marker is reported as expected
- * enrichment and not as a creator mismatch.
+ * `with-angelus` characteristic taken off, and the characteristics with it where none is left -- only on a record
+ * whose reference the table names, since only there does the harvest add it. The reports that compare the
+ * creator's output with the data read both through it, so the marker the harvest adds is reported as expected
+ * enrichment and not as a creator mismatch, and a marker on any other record stays a field difference.
  */
-export function withoutPostCreationEnrichment(d: DocumentRecord): DocumentRecord {
-  if (!(d.characteristics ?? []).includes('with-angelus')) return d;
+export function withoutPostCreationEnrichment(d: DocumentRecord, table: Readonly<Record<string, WithAngelusRow>> = WITH_ANGELUS): DocumentRecord {
+  if (!Array.isArray(d.characteristics) || !d.characteristics.includes('with-angelus')) return d;
+  const ref = refOf(d);
+  if (ref === undefined || !Object.hasOwn(table, ref)) return d;
   const { characteristics, ...rest } = d;
-  const kept = characteristics!.filter((c) => c !== 'with-angelus');
+  const kept = characteristics.filter((c) => c !== 'with-angelus');
   return (kept.length === 0 ? rest : { ...rest, characteristics: kept }) as DocumentRecord;
 }
