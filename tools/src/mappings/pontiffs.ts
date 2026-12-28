@@ -1,9 +1,12 @@
 import pontiffs from '../../../vendor/crpdr-pontiffs.json' with { type: 'json' };
 import councils from '../../../vendor/coecdr-councils.json' with { type: 'json' };
+import synods from '../../../data/synods.json' with { type: 'json' };
 import { COUNCILS } from './councils.js';
 
 export const KNOWN_PONTIFF_IDS = new Set<string>(pontiffs as string[]);
 export const KNOWN_COUNCIL_IDS = new Set<string>(councils as string[]);
+/** The synods of data/synods.json (`syn:`), the registry's own vocabulary: no vendored list carries them (the owner's ruling of 2026-12-28). */
+export const KNOWN_SYNOD_IDS = new Set<string>((synods as { id: string }[]).map((s) => s.id));
 
 export interface PopeSource {
   /** The vatican.va URL slug, e.g. 'benedictus-xiv'. Not the CRPDR id. */

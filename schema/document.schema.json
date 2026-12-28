@@ -19,11 +19,11 @@
     },
     "issuerId": {
       "type": "string",
-      "pattern": "^(rp|oec):[a-z0-9-]+$",
-      "description": "Prefixed registry id of the concrete issuer, e.g. 'rp:ioannes-paulus-ii', 'oec:vatican-ii'."
+      "pattern": "^(rp|oec|syn):[a-z0-9-]+$",
+      "description": "Prefixed registry id of the concrete issuer, e.g. 'rp:ioannes-paulus-ii', 'oec:vatican-ii', 'syn:synodus-episcoporum-2005' (data/synods.json)."
     },
     "issuerType": {
-      "enum": ["ecumenical-council", "pope", "bishop"],
+      "enum": ["ecumenical-council", "pope", "bishop", "synod"],
       "description": "Role/capacity of the issuer. Drives the computed-infallibility rule; must be one of the genre's issuerTypes."
     },
     "promulgatedBy": {

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { acceptedPlaceIds, checkDocuments, checkAssessments, checkGenres, type AssessmentLike, type GenreLike } from './invariants.js';
+import { acceptedPlaceIds, checkDocuments, checkAssessments, checkGenres, checkSynods, type AssessmentLike, type GenreLike, type SynodLike } from './invariants.js';
 import type { DocumentRecord } from '../types.js';
 
 const documentSchema = JSON.parse(readFileSync('schema/document.schema.json', 'utf8'));
@@ -15,9 +15,18 @@ const placeIds = acceptedPlaceIds(JSON.parse(readFileSync('data/gazetteer.json',
 const ajv = new Ajv2020({ strict: false });
 addFormats(ajv);
 const validateDoc = ajv.compile<DocumentRecord>(documentSchema);
+// The synod vocabulary (data/synods.json, the owner's ruling of 2026-12-28): each row against its schema.
+const validateSynod = ajv.compile(JSON.parse(readFileSync('schema/synod.schema.json', 'utf8')));
 
 const docs: DocumentRecord[] = [];
 let failures = 0;
+const synods = JSON.parse(readFileSync('data/synods.json', 'utf8')) as SynodLike[];
+for (const r of synods) {
+  if (!validateSynod(r as unknown)) {
+    failures++;
+    console.error(`schema  data/synods.json ${(r as SynodLike).id}: ${ajv.errorsText(validateSynod.errors)}`);
+  }
+}
 
 const docFiles = existsSync('data/documents')
   ? readdirSync('data/documents').filter((f) => f.endsWith('.json'))
@@ -48,7 +57,7 @@ for (const f of readdirSync('examples').filter((f) => f.endsWith('.json'))) {
   if (Array.isArray(bundle.assessments)) assessments.push(...bundle.assessments);
 }
 
-for (const v of [...checkGenres(genres), ...checkDocuments(docs, genres, keywords, series, placeIds), ...checkAssessments(assessments, documentIds)]) {
+for (const v of [...checkGenres(genres), ...checkSynods(synods), ...checkDocuments(docs, genres, keywords, series, placeIds), ...checkAssessments(assessments, documentIds)]) {
   failures++;
   console.error(`rule ${v.rule}  ${v.id}: ${v.message}`);
 }

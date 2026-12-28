@@ -7,8 +7,8 @@ export const PROVISIONAL_ID_RE =
   /^mag:[a-z0-9-]+\/[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-\d{2}-\d{2}(?:-\d+)?$/;
 
 export function issuerLocalPart(issuerId: string): string {
-  const m = issuerId.match(/^(rp|oec):([a-z0-9-]+)$/);
-  if (!m) throw new Error(`issuerId must carry an 'rp:' or 'oec:' prefix, got: ${issuerId}`);
+  const m = issuerId.match(/^(rp|oec|syn):([a-z0-9-]+)$/);
+  if (!m) throw new Error(`issuerId must carry an 'rp:', 'oec:' or 'syn:' prefix, got: ${issuerId}`);
   return m[2]!;
 }
 

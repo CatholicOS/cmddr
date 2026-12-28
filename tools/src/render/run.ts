@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs';
-import { renderIssuerMd } from './issuerMd.js';
+import { renderIssuerMd, type SynodRow } from './issuerMd.js';
 import { renderGenreMd, narrowerGenres, type GenreRow } from './genreMd.js';
 import { renderKeywordMd } from './keywordMd.js';
 import { renderIndexMd, genreFile } from './indexMd.js';
@@ -11,6 +11,8 @@ import type { DocumentRecord } from '../types.js';
 const g = loadGazetteer();
 // The genre rows, for the views' broader and narrower genres (`broader`, invariant 27).
 const genres = JSON.parse(readFileSync('data/genres.json', 'utf8')) as GenreRow[];
+// The synods (data/synods.json), whose rows head their issuer views.
+const synods = JSON.parse(readFileSync('data/synods.json', 'utf8')) as SynodRow[];
 const docs: DocumentRecord[] = readdirSync('data/documents')
   .filter((f) => f.endsWith('.json'))
   .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
@@ -35,7 +37,7 @@ for (const d of docs) {
 }
 
 for (const [issuer, ds] of byIssuer) {
-  writeFileSync(`registry/documents/by-issuer/${issuer}.md`, renderIssuerMd(issuer, ds, g));
+  writeFileSync(`registry/documents/by-issuer/${issuer}.md`, renderIssuerMd(issuer, ds, g, synods));
 }
 // A broader genre with documents only in its narrower genres still gets its view, which lists them.
 for (const r of genres) {

@@ -17,24 +17,26 @@ describe('data/genres.json', () => {
     }
   });
 
-  it('transcribes all seventeen rows of README Table 1', () => {
+  it('transcribes all eighteen rows of README Table 1', () => {
     // #10: motu proprio is a characteristic of apostolic-letter, not a row; #15 adds
     // urbi-et-orbi; #4 adds message, placed after audience-catechesis and before urbi-et-orbi.
     // The brief, likewise, is a characteristic of apostolic-letter (in-forma-brevis), not a row.
     // The owner's ruling of 2026-12-27 adds angelus, a kind of prayer, after prayer.
-    expect(genres).toHaveLength(17);
+    // The owner's ruling of 2026-12-28 on synod issuers adds synodal-document, before the bishop's rows.
+    expect(genres).toHaveLength(18);
     expect(genres.map((g) => g.id)).toEqual([
       'constitution', 'decree', 'declaration', 'papal-bull', 'encyclical',
       'apostolic-exhortation', 'apostolic-letter', 'letter',
       'discourse-address', 'homily', 'prayer', 'angelus', 'audience-catechesis', 'message', 'urbi-et-orbi',
-      'episcopal-pastoral-letter', 'episcopal-homily',
+      'synodal-document', 'episcopal-pastoral-letter', 'episcopal-homily',
     ]);
   });
 
   it('caps the message at authentic-ordinary: one row for every occasion, not one per sub-shelf (#4)', () => {
     const row = genres.find((g) => g.id === 'message')!;
     expect(row).toBeDefined();
-    expect(row.issuerTypes).toEqual(['pope']);
+    // A synod's message to the People of God is a message too (the owner's ruling of 2026-12-28 on synod issuers).
+    expect(row.issuerTypes).toEqual(['pope', 'synod']);
     expect(row.defaultScope).toBe('universal');
     expect(row.defaultRegister).toBe('authentic-ordinary');
     expect(row.ceiling).toBe('authentic-ordinary');

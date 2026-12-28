@@ -1,6 +1,6 @@
 import { slugify } from '../slug.js';
 import { MINTED_ID_RE, PROVISIONAL_ID_RE, parseId, issuerLocalPart } from '../ids.js';
-import { KNOWN_PONTIFF_IDS, KNOWN_COUNCIL_IDS } from '../mappings/index.js';
+import { KNOWN_PONTIFF_IDS, KNOWN_COUNCIL_IDS, KNOWN_SYNOD_IDS } from '../mappings/index.js';
 import { ACTA_SHARED_PAGES } from '../acta/curation.js';
 import { PLACE_GENRES, type DocumentRecord } from '../types.js';
 
@@ -50,6 +50,25 @@ export function checkGenres(genres: readonly GenreLike[]): Violation[] {
         out.push({ rule: 27, id: g.id, message: `issuerType '${t}' not among ${broader.id}'s issuerTypes (${(broader.issuerTypes ?? []).join(', ')})` });
       }
     }
+  }
+  return out;
+}
+
+/** The synod rows this module needs from `data/synods.json`. */
+export interface SynodLike { id: string; convokedBy: string }
+
+/**
+ * Invariant 13 on data/synods.json (the owner's ruling of 2026-12-28): a synod's `convokedBy`
+ * resolves against the vendored CRPDR list, as a document's `promulgatedBy` does, and no two rows
+ * share an id. The schema checks the rest of the row's form.
+ */
+export function checkSynods(synods: readonly SynodLike[]): Violation[] {
+  const out: Violation[] = [];
+  const seen = new Set<string>();
+  for (const r of synods) {
+    if (seen.has(r.id)) out.push({ rule: 13, id: r.id, message: 'synod id is not unique in data/synods.json' });
+    seen.add(r.id);
+    if (!KNOWN_PONTIFF_IDS.has(r.convokedBy)) out.push({ rule: 13, id: r.id, message: `convokedBy not in CRPDR: ${r.convokedBy}` });
   }
   return out;
 }
@@ -223,11 +242,12 @@ export function checkDocuments(
 
     if (local !== null) {
       // `local` is non-null here, so d.issuerId is already known to carry a registered
-      // prefix (oec: or rp:) - this checks it resolves to a *known* issuer of that kind,
+      // prefix (oec:, syn: or rp:) - this checks it resolves to a *known* issuer of that kind,
       // not merely that it is prefixed (an unprefixed issuerId was already reported above).
-      const known = d.issuerId.startsWith('oec:') ? KNOWN_COUNCIL_IDS : KNOWN_PONTIFF_IDS;
+      // A synod resolves against the registry's own vocabulary, data/synods.json (no vendored list carries one).
+      const known = d.issuerId.startsWith('oec:') ? KNOWN_COUNCIL_IDS : d.issuerId.startsWith('syn:') ? KNOWN_SYNOD_IDS : KNOWN_PONTIFF_IDS;
       if (!known.has(d.issuerId)) {
-        out.push({ rule: 13, id: d.id, message: `issuerId not in the vendored registry: ${d.issuerId}` });
+        out.push({ rule: 13, id: d.id, message: d.issuerId.startsWith('syn:') ? `issuerId not in data/synods.json: ${d.issuerId}` : `issuerId not in the vendored registry: ${d.issuerId}` });
       }
     }
     if (d.promulgatedBy && !KNOWN_PONTIFF_IDS.has(d.promulgatedBy)) {
@@ -247,6 +267,14 @@ export function checkDocuments(
       out.push({
         rule: 16, id: d.id,
         message: `issuerId '${d.issuerId}' and issuerType '${d.issuerType}' disagree on ecumenical-council`,
+      });
+    }
+    // The synod's half of rule 16 (the owner's ruling of 2026-12-28): `syn:` iff issuerType synod.
+    const isSynodIssuer = d.issuerId.startsWith('syn:');
+    if (isSynodIssuer !== (d.issuerType === 'synod')) {
+      out.push({
+        rule: 16, id: d.id,
+        message: `issuerId '${d.issuerId}' and issuerType '${d.issuerType}' disagree on synod`,
       });
     }
 
