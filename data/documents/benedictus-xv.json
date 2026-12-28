@@ -7402,6 +7402,31 @@
     }
   },
   {
+    "id": "mag:benedictus-xv/suprema-quam-gerimus-1921",
+    "title": "Suprema, quam gerimus. Dismembrationis et erectionis novae dioeceseos Altensis et vicariatus apostolici de Verapaz et Petén in Guatimala",
+    "idStatus": "minted",
+    "genre": "papal-bull",
+    "issuerId": "rp:benedictus-xv",
+    "issuerType": "pope",
+    "date": "1921-07-21",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-20-1928-ocr.pdf",
+      "shelf": "aas/1928",
+      "retrieved": "2026-09-18"
+    },
+    "incipit": "Suprema, quam gerimus",
+    "characteristics": [
+      "apostolic-constitution"
+    ],
+    "sourceGenreLabel": "Constitutiones Apostolicae",
+    "acta": {
+      "series": "AAS",
+      "volume": 20,
+      "year": 1928,
+      "page": 297
+    }
+  },
+  {
     "id": "mag:benedictus-xv/ecclesiae-universae-1921",
     "title": "Ecclesiae universae. Dismembrato territorio ex archidioecesi Coloniensi, creatur dioecesis Eupensis et Malmediensis, ac aeque principaliter unitur dioecesi Leodiensi",
     "idStatus": "minted",

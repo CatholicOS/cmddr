@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mag:synodus-episcoporum-2005/letter-2005-10-22",
+    "title": "Ad Episcopos Sinenses, delegatos ad XI Coetum Generalem Ordinarium, absentes tamen ab Aula Synodi: Exc.mum R.P. Antonium Li Duan, Xı¨’an, Exc.mum R.P. Lucam Li Jingfeng, Fengsiang, Exc.mum R.P. Aloisium Jim Luxian, S.I., Shanghai, Exc.mum R.P. Iosephum Wei Jingyi,Qiqihar",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "syn:synodus-episcoporum-2005",
+    "issuerType": "synod",
+    "date": "2005-10-22",
+    "source": {
+      "url": null,
+      "shelf": "aas/2005",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 97,
+      "year": 2005,
+      "page": 998
+    }
+  },
+  {
+    "id": "mag:synodus-episcoporum-2005/message-2005-10-22",
+    "title": "Nuntius datus ab XI Coetu Generali Ordinario Synodi Episcoporum",
+    "idStatus": "provisional",
+    "genre": "message",
+    "issuerId": "syn:synodus-episcoporum-2005",
+    "issuerType": "synod",
+    "date": "2005-10-22",
+    "source": {
+      "url": null,
+      "shelf": "aas/2005",
+      "retrieved": "2026-09-21"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 97,
+      "year": 2005,
+      "page": 988
+    }
+  }
+]

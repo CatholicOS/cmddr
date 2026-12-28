@@ -1,0 +1,46 @@
+[
+  {
+    "id": "mag:synodus-episcoporum-1971/synodal-document-1971-11-30-1",
+    "title": "De Sacerdotio ministeriali",
+    "idStatus": "provisional",
+    "genre": "synodal-document",
+    "issuerId": "syn:synodus-episcoporum-1971",
+    "issuerType": "synod",
+    "date": "1971-11-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 898
+    },
+    "promulgatedBy": "rp:paulus-vi"
+  },
+  {
+    "id": "mag:synodus-episcoporum-1971/synodal-document-1971-11-30-2",
+    "title": "De Iustitia in mundo",
+    "idStatus": "provisional",
+    "genre": "synodal-document",
+    "issuerId": "syn:synodus-episcoporum-1971",
+    "issuerType": "synod",
+    "date": "1971-11-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 923
+    },
+    "promulgatedBy": "rp:paulus-vi"
+  }
+]

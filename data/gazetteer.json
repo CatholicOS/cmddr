@@ -8,6 +8,16 @@
     ],
     "status": "reviewed"
   },
+  "accra": {
+    "wikidata": "Q3761",
+    "label": "Accra",
+    "country": "GH",
+    "forms": [
+      "Accrae",
+      "Accrae in Gana"
+    ],
+    "status": "reviewed"
+  },
   "adelaide": {
     "wikidata": "Q5112",
     "label": "Adelaide",
@@ -302,6 +312,15 @@
     "status": "auto",
     "note": "the evidence bar: the one settlement or country whose Latin name is that of *Beryti* (Wikidata: capital and largest city of Lebanon)"
   },
+  "belem": {
+    "wikidata": "Q12829733",
+    "label": "Belém",
+    "country": "BR",
+    "forms": [
+      "Bethléem"
+    ],
+    "status": "reviewed"
+  },
   "belize-city": {
     "wikidata": "Q108223",
     "label": "Belize City",
@@ -398,6 +417,15 @@
     ],
     "status": "auto",
     "note": "the evidence bar: the one settlement or country whose Latin name is that of *Posonii in Slovakia* (Wikidata: capital city of Slovakia)"
+  },
+  "brazzaville": {
+    "wikidata": "Q3844",
+    "label": "Brazzaville",
+    "country": "CG",
+    "forms": [
+      "Brazapolitana"
+    ],
+    "status": "reviewed"
   },
   "brescia": {
     "wikidata": "Q6221",
@@ -785,6 +813,16 @@
     ],
     "status": "reviewed"
   },
+  "curitiba": {
+    "wikidata": "Q4361",
+    "label": "Curitiba",
+    "country": "BR",
+    "forms": [
+      "Curitibae"
+    ],
+    "status": "auto",
+    "note": "the evidence bar: the one settlement or country whose Latin name is that of *Curitibae* (Wikidata: municipality of Paraná state, Brazil)"
+  },
   "cusco": {
     "wikidata": "Q5582862",
     "label": "Cuzco",
@@ -1056,6 +1094,15 @@
     ],
     "status": "auto",
     "note": "the evidence bar: the one settlement or country whose Latin name is that of *Florianopoli* (Wikidata: municipality of Santa Catarina state, Brazil)"
+  },
+  "fortaleza": {
+    "wikidata": "Q43463",
+    "label": "Fortaleza",
+    "country": "BR",
+    "forms": [
+      "Fortalexiensi"
+    ],
+    "status": "reviewed"
   },
   "freiburg-im-breisgau": {
     "wikidata": "Q2833",
@@ -1445,6 +1492,15 @@
     ],
     "status": "reviewed"
   },
+  "kisangani": {
+    "wikidata": "Q146723",
+    "label": "Kisangani",
+    "country": "CD",
+    "forms": [
+      "Kisanganiae"
+    ],
+    "status": "reviewed"
+  },
   "kolkata": {
     "wikidata": "Q1348",
     "label": "Calcutta",
@@ -1485,6 +1541,16 @@
     "country": "PL",
     "forms": [
       "Krosno"
+    ],
+    "status": "reviewed"
+  },
+  "kumasi": {
+    "wikidata": "Q182059",
+    "label": "Kumasi",
+    "country": "GH",
+    "forms": [
+      "Cumasiae",
+      "Cumasiae in Gana"
     ],
     "status": "reviewed"
   },
@@ -1820,6 +1886,15 @@
     "country": "NI",
     "forms": [
       "Managuae"
+    ],
+    "status": "reviewed"
+  },
+  "manaus": {
+    "wikidata": "Q40236",
+    "label": "Manaus",
+    "country": "BR",
+    "forms": [
+      "Manausii"
     ],
     "status": "reviewed"
   },
@@ -2420,6 +2495,15 @@
     ],
     "status": "reviewed"
   },
+  "porto-alegre": {
+    "wikidata": "Q40269",
+    "label": "Porto Alegre",
+    "country": "BR",
+    "forms": [
+      "Portalegrensi"
+    ],
+    "status": "reviewed"
+  },
   "potenza": {
     "wikidata": "Q3543",
     "label": "Potenza",
@@ -2656,7 +2740,8 @@
     "label": "Salvador",
     "country": "BR",
     "forms": [
-      "Salvatore in Brasilia"
+      "Salvatore in Brasilia",
+      "Soteropoli"
     ],
     "status": "reviewed"
   },

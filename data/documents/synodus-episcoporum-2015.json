@@ -1,0 +1,23 @@
+[
+  {
+    "id": "mag:synodus-episcoporum-2015/synodal-document-2015-10-24",
+    "title": "Coetus generalis XIV, Relatio finalis",
+    "idStatus": "provisional",
+    "genre": "synodal-document",
+    "issuerId": "syn:synodus-episcoporum-2015",
+    "issuerType": "synod",
+    "date": "2015-10-24",
+    "source": {
+      "url": null,
+      "shelf": "aas/2015",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 107,
+      "year": 2015,
+      "page": 1161
+    }
+  }
+]

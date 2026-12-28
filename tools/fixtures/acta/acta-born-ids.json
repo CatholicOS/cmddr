@@ -2872,6 +2872,17 @@
   }
  },
  {
+  "id": "mag:benedictus-xv/suprema-quam-gerimus-1921",
+  "idStatus": "minted",
+  "incipit": "Suprema, quam gerimus",
+  "acta": {
+   "series": "AAS",
+   "volume": 20,
+   "year": 1928,
+   "page": 297
+  }
+ },
+ {
   "id": "mag:benedictus-xv/suspensum-occupatumque-1919",
   "idStatus": "minted",
   "incipit": "Suspensum occupatumque",
@@ -31833,6 +31844,146 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 421
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-03-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 430
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-03-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 440
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-03-3",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 445
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-04-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 454
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-04-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 460
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 467
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-06",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 481
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-07-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 493
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-07-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 500
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-08",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 502
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-09-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 513
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-09-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 520
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 530
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-14",
   "idStatus": "provisional",
   "acta": {
@@ -31900,6 +32051,46 @@
    "volume": 72,
    "year": 1980,
    "page": 410
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-30-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 687
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-30-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 695
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 702
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-01",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 723
   }
  },
  {
@@ -32010,6 +32201,26 @@
    "volume": 72,
    "year": 1980,
    "page": 644
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 829
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-10",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 944
   }
  },
  {
@@ -51541,6 +51752,16 @@
   }
  },
  {
+  "id": "mag:ioannes-paulus-ii/homily-1980-05-05",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 469
+  }
+ },
+ {
   "id": "mag:ioannes-paulus-ii/homily-1980-06-15",
   "idStatus": "provisional",
   "acta": {
@@ -51568,6 +51789,16 @@
    "volume": 72,
    "year": 1980,
    "page": 602
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/homily-1980-07-02",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 873
   }
  },
  {
@@ -74441,6 +74672,16 @@
   }
  },
  {
+  "id": "mag:paulus-vi/discourse-address-1977-09-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 629
+  }
+ },
+ {
   "id": "mag:paulus-vi/discourse-address-1977-10-07",
   "idStatus": "provisional",
   "acta": {
@@ -74508,6 +74749,16 @@
    "volume": 69,
    "year": 1977,
    "page": 712
+  }
+ },
+ {
+  "id": "mag:paulus-vi/discourse-address-1977-10-29",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 631
   }
  },
  {
@@ -76060,6 +76311,16 @@
    "volume": 69,
    "year": 1977,
    "page": 647
+  }
+ },
+ {
+  "id": "mag:paulus-vi/homily-1977-09-30",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 69,
+   "year": 1977,
+   "page": 625
   }
  },
  {
@@ -112106,6 +112367,126 @@
    "volume": 40,
    "year": 1948,
    "page": 243
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-1971/synodal-document-1971-11-30-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 898
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-1971/synodal-document-1971-11-30-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 923
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-2005/letter-2005-10-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 97,
+   "year": 2005,
+   "page": 998
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-2005/message-2005-10-22",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 97,
+   "year": 2005,
+   "page": 988
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-2014/synodal-document-2014-10-18",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 106,
+   "year": 2014,
+   "page": 887
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-2015/synodal-document-2015-10-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 107,
+   "year": 2015,
+   "page": 1161
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-2018/synodal-document-2018-10-27",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 110,
+   "year": 2018,
+   "page": 1583
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-2019/synodal-document-2019-10-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 111,
+   "year": 2019,
+   "page": 1740
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-2023/letter-2023-10-25",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 1254
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-2023/synodal-document-2023-10-28",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 115,
+   "year": 2023,
+   "page": 1258
+  }
+ },
+ {
+  "id": "mag:synodus-episcoporum-2023/synodal-document-2024-10-26",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 116,
+   "year": 2024,
+   "page": 1487
+  }
+ },
+ {
+  "id": "mag:synodus-nederlandiae-1980/synodal-document-1980-01-31",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 72,
+   "year": 1980,
+   "page": 215
   }
  }
 ]

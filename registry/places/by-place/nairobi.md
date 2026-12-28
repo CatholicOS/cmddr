@@ -9,10 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Kenya](../by-country/KE.md) (`KE`)
 - Printed in the AAS index as: *Nairobiae*
 
-1 document.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/discourse-address-1980-05-06` † | Nairobiae, ad exterarum civitatum Legatos in aedibus Apostolicae nuntiaturae coram admissos, habita : ex insita Af ris dignitate nova iura, nostra aetate exercenda, oriuntur | discourse-address | `rp:ioannes-paulus-ii` | 1980-05-06 | *Address at [Nairobi](nairobi.md), 6 May 1980* | *Nairobiae* | AAS 72 (1980) 481 |
+| `mag:ioannes-paulus-ii/discourse-address-1980-05-07-2` † | Nairobiae, ad Christianos fratres a Sede Apostolica seiunctos, habita: divisionis scandalum omnibus licitis mediis amovendum | discourse-address | `rp:ioannes-paulus-ii` | 1980-05-07 | *Address at [Nairobi](nairobi.md), 7 May 1980* | *Nairobiae* | AAS 72 (1980) 500 |
 | `mag:ioannes-paulus-ii/homily-1985-08-18` † | Nairobiae, exeunte XLIII Eucharistico ab omnibus nationibus conventu | homily | `rp:ioannes-paulus-ii` | 1985-08-18 | *Homily at [Nairobi](nairobi.md), 18 August 1985* | *Nairobiae* | AAS 78 (1986) 83 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.
