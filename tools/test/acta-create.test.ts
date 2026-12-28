@@ -1335,6 +1335,18 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
       ['not-created-category', `${ADDRESSES_OFF_NOTE}: Sollemnes canonizationes was not created from the Acta`],
     ]);
   });
+
+  it('holds a synod act its ACTA_SYNOD_ACTS row would create, with withoutAddresses (PR #88, second review)', () => {
+    const synodAct = entry({
+      volume: 97, year: 2005, page: 988, pope: 'Benedictus XVI', category: 'SYNODUS EPISCOPORUM', date: '2005-10-22',
+      incipit: null, description: 'Nuntius datus ab XI Coetu Generali Ordinario Synodi Episcoporum',
+      raw: '2005 Oct. 22 Nuntius datus ab XI Coetu Generali Ordinario Synodi Episcoporum............... 988',
+    });
+    expect(create([synodAct]).created.map((c) => c.record.issuerId)).toEqual(['syn:synodus-episcoporum-2005']);
+    const r = create([synodAct], [], { withoutAddresses: true });
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => [h.reason, h.note])).toEqual([['not-created-category', `${ADDRESSES_OFF_NOTE}: Synodus Episcoporum was not created from the Acta`]]);
+  });
 });
 
 describe('createFromActa: the owner\'s rulings A and D on the address measurement (homilies and addresses spec §5.7)', () => {

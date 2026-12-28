@@ -925,6 +925,12 @@ export function createFromActa(
     const createAs = createAsRow(entry);
     // A journeys line's class is its own words' (itineraClass), the heading naming two; a synod
     // line's too, where it names the Pope as the act's author (synodClass).
+    // The comparison run before the homilies and addresses spec holds every entry of the address
+    // categories, the synod's among them, before any branch creates one (PR #88's second review).
+    if (options.withoutAddresses && (ADDRESS_CATEGORIES.has(category.id) || createAs !== undefined)) {
+      hold(entry, 'not-created-category', `${ADDRESSES_OFF_NOTE}: ${category.id} was not created from the Acta`, u.sameDate);
+      continue;
+    }
     const synod = !ass && category.id === SYNOD ? synodClass(entry) : undefined;
     if (synod !== undefined && 'synodIssued' in synod && createAs === undefined) {
       // An act of the synod's (the owner's ruling of 2026-12-28 on synod issuers): created under the
@@ -959,10 +965,6 @@ export function createFromActa(
       : headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
         ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
         : headingClass;
-    if (options.withoutAddresses && (ADDRESS_CATEGORIES.has(category.id) || createAs !== undefined)) {
-      hold(entry, 'not-created-category', `${ADDRESSES_OFF_NOTE}: ${category.id} was not created from the Acta`, u.sameDate);
-      continue;
-    }
     // An ACTA_CREATE_AS journeys line skips the journeys' checks, listed-twice among them: its row
     // decides it (acta-create.test.ts, 'does not hold an ACTA_CREATE_AS journeys line as listed-twice').
     if (journey !== undefined && createAs === undefined) {
