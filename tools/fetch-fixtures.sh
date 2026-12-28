@@ -11,13 +11,19 @@
 #
 # Usage: tools/fetch-fixtures.sh                 # every fixture
 #        tools/fetch-fixtures.sh pius-x          # one pope's fixtures
+#        tools/fetch-fixtures.sh homilies paul-vi  # one pope's *homilies* shelf
+#        tools/fetch-fixtures.sh homilies          # every homilies shelf
+#
+# The homilies shelves are read only by the cross-match (tools/src/crossmatch/shelf.ts),
+# never by the harvest, so "every fixture" above does not include them: they are fetched by
+# the `homilies` mode alone, and their retrieval date is HOMILIES_RETRIEVED in that module.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p tools/fixtures
 
 get() { # get <output-basename> <url>
   echo "  $1"
-  curl -fsSL --retry 3 --max-time 60 "$2" -o "tools/fixtures/$1.html"
+  curl -fsSL -A 'cmddr-gazetteer/1.0' --retry 3 --max-time 60 "$2" -o "tools/fixtures/$1.html"
 }
 
 flat() { get "$1" "https://www.vatican.va/content/$1/it.html"; }
@@ -49,6 +55,30 @@ messages() {
     get "$pope-messages-$s" "https://www.vatican.va/content/$pope/it/messages/$s.index.html"
   done
 }
+
+# homilies <pageSlug> -- the homilies landing page and, unless it carries the shelf's items
+# itself (see resolveShelfPages), every year page it links. The pause keeps a run of a few
+# hundred pages polite.
+homilies() {
+  local landing="tools/fixtures/$1-homilies.html" y
+  shelf "$1" homilies
+  sleep 1
+  if grep -qE 'class="([^"]* )?item( [^"]*)?"' "$landing"; then return; fi
+  for y in $(grep -oE "/content/$1/it/homilies/[0-9]{4}\.index\.html" "$landing" \
+             | grep -oE '[0-9]{4}\.index' | cut -d. -f1 | sort -u); do
+    year "$1" homilies "$y"
+    sleep 1
+  done
+}
+
+# Keep in step with HOMILY_SHELVES in tools/src/crossmatch/shelf.ts.
+HOMILY_POPES="benedict-xv pius-xi pius-xii john-xxiii paul-vi john-paul-i john-paul-ii \
+              benedict-xvi francesco leo-xiv"
+
+if [ "${1:-}" = homilies ]; then
+  for p in ${2:-$HOMILY_POPES}; do homilies "$p"; done
+  exit 0
+fi
 
 # council <pageSlug> -- the archive-era council index. Note this is NOT under /content/,
 # unlike every pope page, and its filename is index_it.htm rather than it.html.
