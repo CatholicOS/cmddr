@@ -55,7 +55,8 @@ export function renderIndexMd(docs: DocumentRecord[], g?: Places, genres: readon
 
   const shelvesOf = (issuerId: string): string => {
     const pope = POPES.find((p) => p.issuerId === issuerId);
-    if (!pope) return '— (conciliar)';
+    // A synod (data/synods.json) has no shelves either, but is no council (PR #88's review).
+    if (!pope) return issuerId.startsWith('syn:') ? '— (synod)' : '— (conciliar)';
     return pope.era === 'flat' ? 'whole-pontificate index' : pope.shelves.join(', ');
   };
   // The second source, read off the documents themselves: an issuer with documents created

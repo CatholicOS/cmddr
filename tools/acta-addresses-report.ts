@@ -491,11 +491,11 @@ p(`- Flags on pinned records: ${now.creation.flagged.length} by the plain run ($
 const createAsCreated = now.creation.created.filter((c) => createAsRow(c.entry) !== undefined);
 p(`- ACTA_CREATE_AS rows: ${Object.keys(ACTA_CREATE_AS).length}; created by the plain run: ${createAsCreated.length} (§10).`);
 p();
-p('### 1.1 New records per pope and category');
+p('### 1.1 New records per issuer and category');
 p();
 const popes = [...new Set(fresh.map((c) => c.record.issuerId))].sort(byPope);
 const freshCats = [...new Set(fresh.map((c) => catId(c.entry)))].sort();
-p(`| Pope | ${freshCats.map(md).join(' | ')} | Minted | Provisional | New records |`);
+p(`| Issuer | ${freshCats.map(md).join(' | ')} | Minted | Provisional | New records |`);
 p(`|---|${freshCats.map(() => '---:').join('|')}|---:|---:|---:|`);
 let tableTotal = 0;
 for (const pope of popes) {
@@ -504,15 +504,19 @@ for (const pope of popes) {
   p(`| ${code(pope)} | ${freshCats.map((k) => of.filter((c) => catId(c.entry) === k).length).join(' | ')} | ${of.filter((c) => c.record.idStatus === 'minted').length} | ${of.filter((c) => c.record.idStatus !== 'minted').length} | ${of.length} |`);
 }
 p(`| **Total** | ${freshCats.map((k) => fresh.filter((c) => catId(c.entry) === k).length).join(' | ')} | ${freshMinted} | ${freshProvisional} | ${fresh.length} |`);
-if (tableTotal !== fresh.length) throw new Error(`the per-pope table totals ${tableTotal}, not the ${fresh.length} new records`);
+if (tableTotal !== fresh.length) throw new Error(`the per-issuer table totals ${tableTotal}, not the ${fresh.length} new records`);
 p();
-p(`The per-pope rows total ${tableTotal}, the new count (the generator throws where they differ).`);
+{
+  // A synod's own acts (issuerType `synod`, ACTA_SYNOD_ACTS) are rows of their own: issued by the synod, not the pope (PR #88's second review).
+  const synodFresh = fresh.filter((c) => c.record.issuerType === 'synod');
+  p(`The per-issuer rows total ${tableTotal}, the new count (the generator throws where they differ)${synodFresh.length ? `: ${tableTotal - synodFresh.length} of the popes and ${synodFresh.length} of ${new Set(synodFresh.map((c) => c.record.issuerId)).size} synods (\`syn:\`, the synods' own acts of their sections, created by ACTA_SYNOD_ACTS rows)` : ''}.`);
+}
 p();
 p(`### 1.2 Every entry of ${CATS}, by outcome`);
 p();
-p('Every row reconciles: matched + new + re-created + held = index entries (the generator throws on a row that does not).');
+p('Every row reconciles: matched + new + re-created + held = index entries (the generator throws on a row that does not). A row is the pope\'s part of the index the entries are printed in: a synod section is read under the volume\'s pope, and its *New* count includes the synod\'s own acts, created under the synod (§1.1).');
 p();
-p('| Category | Pope | Index entries | Matched | New | Re-created | Held |');
+p('| Category | Pope\'s part | Index entries | Matched | New | Re-created | Held |');
 p('|---|---|---:|---:|---:|---:|---:|');
 {
   const matched = new Set(now.acta.result.matches.map((m) => lineKey(m.entry)));
@@ -793,7 +797,8 @@ p();
   // §5.2 -- the cross-volume case rule A lets through: one pope, one date, one category, created in more than one volume or part.
   const vol = (e: ActaEntry) => `${e.series} ${e.volume}${e.part ? `-${e.part}` : ''}`;
   const groups = new Map<string, ActaCreated[]>();
-  for (const c of now.creation.created.filter((x) => isAddressEntry(x.entry))) {
+  // A synod's own act is no pope's address (PR #88's second review): outside the groups.
+  for (const c of now.creation.created.filter((x) => isAddressEntry(x.entry) && x.record.issuerType !== 'synod')) {
     const k = `${c.record.issuerId}|${c.record.date}|${catId(c.entry)}`;
     groups.set(k, [...(groups.get(k) ?? []), c]);
   }

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "mag:synodus-nederlandiae-1980/synodal-document-1980-01-31",
+    "title": "Synodi particularis Episcoporum Nederlandiae enuntiata ultima, lingua gallica et nederlandica perscripta, quae Summus Pontifex rata habuit et publici iuris fieri iussit",
+    "idStatus": "provisional",
+    "genre": "synodal-document",
+    "issuerId": "syn:synodus-nederlandiae-1980",
+    "issuerType": "synod",
+    "date": "1980-01-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 215
+    },
+    "promulgatedBy": "rp:ioannes-paulus-ii",
+    "scope": "local"
+  }
+]

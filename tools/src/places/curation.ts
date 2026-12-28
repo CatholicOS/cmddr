@@ -38,6 +38,60 @@ export interface PlaceRow {
 const RULING_2 = 'ruling 2 (spec §7.2)';
 
 export const PLACE_ROWS: readonly PlaceRow[] = [
+  // ——— The journeys of AAS 72 (1980), read since the lost-sections fix (docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md) ———
+  // Africa (May 1980) and Brazil (June-July 1980): curated, the evidence bar finding no candidate for the Latin forms, and taking
+  // *Bethléem* for a hamlet of Quebec. Each item read on Wikidata 2026-12-28.
+  {
+    id: 'brazzaville', wikidata: 'Q3844', label: 'Brazzaville', country: 'CG',
+    forms: {
+      'Brazapolitana': 'AAS 72 (1980) 469: In urbe Brazapolitana, sacris ob pacem et iustitiam instaurandas Summo Pontifice litante, habita',
+    },
+  },
+  {
+    id: 'kisangani', wikidata: 'Q146723', label: 'Kisangani', country: 'CD',
+    forms: {
+      'Kisanganiae': 'AAS 72 (1980) 475: Kisanganiae, ante cathedrale templum B.M.V, a Rosario dicatum, habita',
+    },
+  },
+  {
+    id: 'accra', wikidata: 'Q3761', label: 'Accra', country: 'GH',
+    forms: {
+      'Accrae': 'AAS 72 (1980) 502: Ad Exc.mum Virum Hilla Limann, Ganae Praesidem, Accrae habita',
+      'Accrae in Gana': 'AAS 72 (1980) 506: Accrae in Gana, habita precatio ad Beatam Virginem Mariam',
+    },
+  },
+  {
+    id: 'kumasi', wikidata: 'Q182059', label: 'Kumasi', country: 'GH',
+    forms: {
+      'Cumasiae': 'AAS 72 (1980) 513: Ad Ganeanos episcopos Cumasiae habita',
+      'Cumasiae in Gana': 'AAS 72 (1980) 508: Ad Christianae doctrinae institutores Cumasiae in Gana habita',
+    },
+  },
+  {
+    id: 'porto-alegre', wikidata: 'Q40269', label: 'Porto Alegre', country: 'BR',
+    forms: {
+      'Portalegrensi': 'AAS 72 (1980) 901: Ad sacrorum alumnos in urbe Portalegrensi habita: Seminaria ad sacerdotalem institutionem necessaria sunt',
+    },
+  },
+  {
+    id: 'belem', wikidata: 'Q12829733', label: 'Belém', country: 'BR',
+    forms: {
+      // Belém do Pará, on 8 July 1980 between Recife (7 July) and Fortaleza (9-10 July): not Bethlehem, nor the Quebec hamlet the evidence bar took.
+      'Bethléem': 'AAS 72 (1980) 932: In urbe Bethléem habita: grata in populum pietas, praesertim erga Beatam Virginem Mariam, fovenda',
+    },
+  },
+  {
+    id: 'fortaleza', wikidata: 'Q43463', label: 'Fortaleza', country: 'BR',
+    forms: {
+      'Fortalexiensi': 'AAS 72 (1980) 944: Ad Brasilienses sacros Praesules in urbe Fortalexiensi habita',
+    },
+  },
+  {
+    id: 'manaus', wikidata: 'Q40236', label: 'Manaus', country: 'BR',
+    forms: {
+      'Manausii': 'AAS 72 (1980) 960: Ad autochthonos homines, Indios quos vocant, Manausii habita',
+    },
+  },
   // ——— Rome and the Vatican (ruling 2) ———
   {
     id: 'vatican-city', wikidata: 'Q237', label: 'Vatican City', country: 'VA',
@@ -1189,6 +1243,8 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     id: 'salvador', wikidata: 'Q36947', label: 'Salvador', country: 'BR',
     forms: {
       'Salvatore in Brasilia': 'AAS 84 (1992) 634: Salvatore in Brasilia ad pueros habita',
+      // Soteropolis, the city of the Saviour, Salvador's Latin name: the 1980 Brazil journey, between Curitiba (909) and Recife.
+      'Soteropoli': 'AAS 72 (1980) 916: Soteropoli habita: in societate hominum nova locum Christi Ecclesiae servandum',
     },
   },
   {

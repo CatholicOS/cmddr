@@ -16,7 +16,7 @@
     "issuerTypes": {
       "type": "array",
       "minItems": 1,
-      "items": { "enum": ["ecumenical-council", "pope", "bishop"] },
+      "items": { "enum": ["ecumenical-council", "pope", "bishop", "synod"] },
       "description": "Roles that can issue this genre. A document's issuerType must be one of these."
     },
     "defaultScope": { "enum": ["universal", "local"] },

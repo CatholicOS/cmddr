@@ -1198,7 +1198,8 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
     createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, new Map(), options);
 
   it('creates the three categories, the two sibling headings (owner 2026-12-26, ruling D) and the journeys (ruling 4 of the deferred addresses), and no other new one', () => {
-    expect([...ADDRESS_CATEGORIES].sort()).toEqual(['Allocutiones', 'Concilium Vaticanum II (ritus)', 'Homiliae', 'Itinera Apostolica', 'Sermones', 'Sollemnes canonizationes']);
+    // The synod's sections join them (the owner's ruling 1 of 2026-12-28): the Pope's acts there, read as the journeys are.
+    expect([...ADDRESS_CATEGORIES].sort()).toEqual(['Allocutiones', 'Concilium Vaticanum II (ritus)', 'Homiliae', 'Itinera Apostolica', 'Sermones', 'Sollemnes canonizationes', 'Synodus Episcoporum']);
     expect(CREATED_CATEGORIES['Homiliae']!.shelves).toEqual(['homilies']);
     expect(CREATED_CATEGORIES['Sermones']!.shelves).toEqual(['speeches']);
     expect(CREATED_CATEGORIES['Allocutiones']!.shelves).toEqual(['speeches']);
@@ -1333,6 +1334,18 @@ describe('createFromActa: homilies, sermons and allocutions (homilies and addres
       ['not-created-category', `${ADDRESSES_OFF_NOTE}: Hortationes was not created from the Acta`],
       ['not-created-category', `${ADDRESSES_OFF_NOTE}: Sollemnes canonizationes was not created from the Acta`],
     ]);
+  });
+
+  it('holds a synod act its ACTA_SYNOD_ACTS row would create, with withoutAddresses (PR #88, second review)', () => {
+    const synodAct = entry({
+      volume: 97, year: 2005, page: 988, pope: 'Benedictus XVI', category: 'SYNODUS EPISCOPORUM', date: '2005-10-22',
+      incipit: null, description: 'Nuntius datus ab XI Coetu Generali Ordinario Synodi Episcoporum',
+      raw: '2005 Oct. 22 Nuntius datus ab XI Coetu Generali Ordinario Synodi Episcoporum............... 988',
+    });
+    expect(create([synodAct]).created.map((c) => c.record.issuerId)).toEqual(['syn:synodus-episcoporum-2005']);
+    const r = create([synodAct], [], { withoutAddresses: true });
+    expect(r.created).toEqual([]);
+    expect(r.held.map((h) => [h.reason, h.note])).toEqual([['not-created-category', `${ADDRESSES_OFF_NOTE}: Synodus Episcoporum was not created from the Acta`]]);
   });
 });
 
@@ -1682,8 +1695,8 @@ describe('the created-category table', () => {
     for (const id of Object.keys(CREATED_CATEGORIES)) {
       const c = ACTA_CATEGORIES.find((x) => x.id === id);
       expect(c, id).toBeDefined();
-      // The journeys name two classes, each line's read from its own words (address.ts, itineraClass).
-      expect(c!.classes, id).toHaveLength(id === 'Itinera Apostolica' ? 2 : 1);
+      // The journeys and the synod's sections name two classes, each line's read from its own words (address.ts, itineraClass, synodClass).
+      expect(c!.classes, id).toHaveLength(id === 'Itinera Apostolica' || id === 'Synodus Episcoporum' ? 2 : 1);
       // Harvested, or a create-only category (categories.ts: the homilies, sermons and allocutions).
       expect(c!.harvested !== 'no' || c!.createOnly === true, id).toBe(true);
     }
@@ -1825,6 +1838,38 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     ]) expect(itineraClass(journey(d)), d).toEqual({ unread: 'other-kind' });
   });
 
+  it('holds a synod act the index cites at two pages until ACTA_REPRINTS names the citation of record (PR #88 review)', () => {
+    // 2005:988, an ACTA_SYNOD_ACTS row: the row names the issuer, never which printing is cited.
+    const synodAct = entry({
+      volume: 97, year: 2005, page: 988, pope: 'Benedictus XVI', category: 'SYNODUS EPISCOPORUM', date: '2005-10-22',
+      incipit: null, description: 'Nuntius datus ab XI Coetu Generali Ordinario Synodi Episcoporum',
+      raw: '2005 Oct. 22 Nuntius datus ab XI Coetu Generali Ordinario Synodi Episcoporum............... 988',
+    });
+    const once = run([synodAct], []);
+    expect(once.created.map((c) => [c.record.issuerId, c.record.issuerType, c.record.acta?.page])).toEqual([['syn:synodus-episcoporum-2005', 'synod', 988]]);
+    const twice = run([{ ...synodAct, alsoPages: [1010] }], []);
+    expect(twice.created).toEqual([]);
+    expect(twice.held.map((h) => [h.reason, h.note])).toEqual([['reprint', 'the index cites the act at pages 988, 1010; the citation of record needs an ACTA_REPRINTS row']]);
+  });
+
+  it('reads the Nuncio\'s residence as the place of an address, not as a message (AAS 72 (1980) 834; PR #88 review)', () => {
+    expect(itineraClass(journey('Ad exterarum nationum Legatos in aedibus Apostolici Nuntii'))).toEqual({ genre: 'discourse-address' });
+    // A message is still held: the nominative, the accusative, and the genitive without *Apostolici*.
+    for (const d of ['Nuntius ad iuvenes', 'Per Apostolicum Nuntium universo Clero', 'Textus Nuntii ad christifideles']) {
+      expect(itineraClass(journey(d)), d).toEqual({ unread: 'other-kind' });
+    }
+  });
+
+  it('reads no letter in *litterarum studio* or *compendiariis litteris* (AAS 72 (1980) 533, 735; PR #88 review)', () => {
+    // Both lines stay held, now for what they do name: a crowd, and no act.
+    expect(itineraClass(journey('Ad iuventam litterarum studio deditam, in urbe v. d. Yamoussoukro congregatam, habita'))).toEqual({ unread: 'crowd' });
+    expect(itineraClass(journey('Lutetiae Parisiorum ad eos qui conventui Consilii internationalis organismi compendiariis litteris UNESCO nuncupati affuere'))).toEqual({ unread: 'no-act' });
+    // A letter is still held.
+    for (const d of ['Litterae ad Episcopos', 'Epistula ad iuvenes', 'Per litteras salutat']) {
+      expect(itineraClass(journey(d)), d).toEqual({ unread: 'other-kind' });
+    }
+  });
+
   it('holds AAS 73 (1981) 64 by its curated row, the summary after *habita* naming the addressee the class rule reads', () => {
     const osnabrueck = journey('Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad benevolentiam in spe unitatis erga Christianos fratres a Sede Apostolica seiunctos omnes Summus Pontifex hortatur', { volume: 73, year: 1981, date: '1980-11-16', page: 64 });
     expect(itineraClass(osnabrueck)).toEqual({ genre: 'discourse-address' });
@@ -1894,6 +1939,8 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       '2016:228': 'angelus', '2017:1082': 'angelus', '2023:904': 'angelus',
       // The owner's second rulings (PR #86): the act's own text shows the Angelus, whatever the shelf.
       '2017:1102': 'angelus', '2019:558': 'angelus', '2022:1423': 'angelus',
+      // The lost sections (2026-12-28): Paul VI's homily opening the 1977 synod, and the Rio ordination of 1980 (ruling 4).
+      '1977:625': 'homily', '1980:873': 'homily',
     };
     expect(Object.fromEntries(Object.entries(ACTA_CREATE_AS).map(([k, r]) => [k, r.genre]))).toEqual(PINNED);
     const created: (string | null)[] = [];
@@ -1908,7 +1955,7 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       created.push(...r.created.map((c) => c.record.genre));
     }
     // Counted from the created records, not the literal: 45 homilies, 4 addresses, 11 Angelus addresses.
-    expect(created.filter((g) => g === 'homily')).toHaveLength(45);
+    expect(created.filter((g) => g === 'homily')).toHaveLength(47);
     expect(created.filter((g) => g === 'discourse-address')).toHaveLength(4);
     expect(created.filter((g) => g === 'angelus')).toHaveLength(11);
   });

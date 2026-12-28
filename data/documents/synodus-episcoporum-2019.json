@@ -1,0 +1,23 @@
+[
+  {
+    "id": "mag:synodus-episcoporum-2019/synodal-document-2019-10-26",
+    "title": "Documentum Finale",
+    "idStatus": "provisional",
+    "genre": "synodal-document",
+    "issuerId": "syn:synodus-episcoporum-2019",
+    "issuerType": "synod",
+    "date": "2019-10-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2019",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 111,
+      "year": 2019,
+      "page": 1740
+    }
+  }
+]

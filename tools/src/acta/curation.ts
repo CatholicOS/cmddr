@@ -43,6 +43,17 @@ export interface IndexCorrection {
  * and neither needs a row here.
  */
 export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> = {
+  // The synod's final document of 2018 (the owner's ruling of 2026-12-28 on synod issuers; docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md):
+  // the index prints ` 7 Oct.`, the day's first digit lost.
+  '2018:1583': {
+    printed: '2018-10-07',
+    date: '2018-10-27',
+    indexLine: ' 7 Oct. 2018 Documentum Finale .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 1583',
+    evidence: "aas-indice-2018.txt l. 742, under l. 740 'II. – ACTA SYNODI EPISCOPORUM' / l. 741 'COETUS GENERALIS XV'. The act (acta-novembre2018.pdf, p. 1583, read 2026-12-28) "
+      + "prints no dating formula on its first page ('SYNODUS EPISCOPORUM / COETUS GENERALIS XV / DOCUMENTUM FINALE * / INTRODUZIONE'); the assembly sat 3-28 October 2018, so 7 October "
+      + "falls three weeks before its last vote, and vatican.va dates the document 'Documento final - XV Asamblea General Ordinaria del Sínodo de los obispos ... (27 de octubre de 2018)' "
+      + "(https://www.vatican.va/roman_curia/synod/documents/rc_synod_doc_20181027_doc-final-instrumentum-xvassemblea-giovani_it.html, read 2026-12-28): 27 October 2018.",
+  },
   '2016:602': {
     printed: '2016-03-31',
     date: '2016-05-31',
@@ -1792,6 +1803,51 @@ export interface ActaHold {
  * where there is none (join.ts, applyCuratedEntries).
  */
 export const ACTA_HOLDS: Readonly<Record<string, ActaHold>> = {
+  // The synod sections (the owner's ruling of 2026-12-28 on synod issuers; docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md): lines that are no
+  // act of the synod's, read on their pages.
+  '1971:897': {
+    indexLine: '1971 Nov. 30 Rescriptum ex Audientia 897',
+    reason: "The rescript ex audientia that publishes the synod's two documents of 1971, signed by the Secretariat of State: 'Beatissimus Pater ... decernit, ut praedicta documenta publici iuris fiant. / "
+      + "Sanctitas Sua iam nunc probat atque confirmat omnes conclusiones, quae in praedictis documentis cum vigentibus normis congruunt' ... 'I. Cardinalis VILLOT / a publicis Ecclesiae negotiis' "
+      + "(AAS 63 (1971) 897). An act of the Secretariat of State, as the dicasteries' parts are, not created; its approval is recorded as promulgatedBy rp:paulus-vi on the two documents.",
+  },
+  '1980:674': {
+    indexLine: '1980 Mart. 24 Acta Synodi extraordinariae hierarchiae ecclesiae catholicae / Ucrainorum ad indicandos candidatos relate ad nomina\u00ad / tionem coadiutoris cum iure successionis Em.mi P. D. Io\u00ad / sephi S.R.E. Cardinalis Slipyj Archiepiscopi Maioris Leopo\u00ad / litani Ucrainorum a Summo Pontifice convocatae diebus a / quarto et vicesimo ad septimum et vicesimum mensis martii / anni MCMLXXX 674',
+    reason: "The dossier of the Ukrainian bishops' extraordinary synod (AAS 72 (1980) 674-686) prints no act of the synod's: its five pieces are the Pope's -- 'I / Epistula qua Synodus "
+      + "Extraordinaria convocatur' (p. 674, 'IOANNES PAULUS PP. II', dated 1 March 1980), 'II / Homilia a Summo Pontifice lingua ucraina in Xystino sacello habita' (p. 675), 'III / Allocutio "
+      + "lingua ucraina a Summo Pontifice ... ineunte synodali sessione' (p. 680), 'IV / Allocutio lingua ucraina a Summo Pontifice habita, exeunte Synodo Extraordinaria' (p. 684), 'V / Litterae "
+      + "Apostolicae sub plumbo datae quibus Exc.mus Coadiutor nominatur' (p. 685, 'IOANNES PAULUS EPISCOPUS / SERVUS SERVORUM DEI'). vatican.va files the first as 'Letter of notification to attend "
+      + "the Extraordinary Synod of the Ukrainian Bishops (March 1, 1980)'. Not a synod act; the five papal acts, which the index enters nowhere else, await the owner's ruling.",
+  },
+  '2001:804': {
+    indexLine: '2001 Sept. 30 - Oct. 27 Coetus generalis ordinarius 804',
+    reason: "No act: p. 804 is the Diarium Romanae Curiae, whose notice reads 'Dal 30 settembre al 27 ottobre 2001 il Santo Padre ha presieduto la X Assemblea generale ordinaria del "
+      + "Sinodo dei Vescovi.' (AAS 93 (2001) 804, AAS-93-2001-ocr.pdf, extracted 2026-12-27), between the audiences and the Secretariat of State's nominations.",
+  },
+  '2018:1659': {
+    indexLine: ' » » » Votazioni del Documentum Finale   .  .  .  .  .  .  .  .  .  .  .  1659',
+    reason: "The tally of the votes on the final document ('Votazioni del Documento finale / AVENTI DIRITTO = 268 / VOTAZIONE I e II parte - PRESENTI = 249', AAS 110 (2018) 1659): "
+      + "a record of the vote, not an act; the document is created at 1583.",
+  },
+  '2019:1786': {
+    indexLine: ' » » » Votación del Documento Final  .  .  .  .  .  .  .  .  .  .  .   1786',
+    reason: "The tally of the votes on the final document (AAS 111 (2019) 1786), as in 2018 (p. 1659): a record of the vote, not an act; the document is created at 1740.",
+  },
+  '2023:1315': {
+    indexLine: '  » » » Votazioni del Documento di Sintesi .  .  .  .  .  .  .  .  .  .  . 1315',
+    reason: "The tally of the votes on the synthesis report (AAS 115 (2023) 1315), as in 2018 (p. 1659): a record of the vote, not an act; the report is created at 1258.",
+  },
+  '2024:1553': {
+    indexLine: '  »  »  » Votazioni del Documento Finale  .  .  .  .  .  .  .  .  .  .  .  .   1553',
+    reason: "The tally of the votes on the final document (AAS 116 (2024) 1553), as in 2018 (p. 1659): a record of the vote, not an act; the document is created at 1487.",
+  },
+  '2024:1683': {
+    indexLine: '24 Nov.  » Nota comitatus Documenti finalis XVI Coetus Generalis Ordi- / narii Synodi Episcoporum   .  .  .  .  .  .  .  .  .  .  .  .   1683',
+    entry: '2024-11-24|ACTA SYNODI EPISCOPORUM||Nota comitatus Documenti finalis XVI Coetus Generalis Ordina',
+    reason: "The Pope's own note, not the synod's: the page is headed 'Acta Francisci Pp. 1683 / NOTA' and speaks in his person ('Nei diversi momenti del cammino del Sinodo da me avviato', "
+      + "AAS 116 (2024) 1683, acta-dicembre2024.pdf, read 2026-12-28), and the index enters it in the Pope's part under 'XVII – NOTA' at the same date and page (aas-indice-2024.txt ll. 822-824): "
+      + "one act listed twice. The *Nota* heading is not harvested (categories.ts), so that entry is skipped too and the note stays outside the registry (PR #88's review).",
+  },
   // Phase 2b-ii-a: the vernacular text of an encyclical the volume prints beside the
   // Latin, which the index enters as a second act under the same date (four in 1933 and
   // 1937). Not an act of its own: never created, and never the citation (the Latin
@@ -2438,6 +2494,25 @@ export interface IndexSplit {
  * journeys' class rule before the fused-entry check could see them).
  */
 export const ACTA_INDEX_SPLITS: Readonly<Record<string, IndexSplit>> = {
+  // AAS 63 (1971): the synod's two documents and the rescript publishing them, read as one entry, their
+  // date column printed once (the owner's ruling of 2026-12-28 on synod issuers; docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md). The first cut
+  // takes the rescript off; the second, keyed on what is left, divides the two documents.
+  '1971|1971-11-30|DOCUMENTA SYNODI EPISCOPORUM||Rescriptum ex Audientia 897 I. De Sacerdotio ministeriali 89': {
+    indexLines: '1971 Nov. 30 Rescriptum ex Audientia 897 / I. De Sacerdotio ministeriali 898 / II. De Iustitia in mundo 923 (aas-63-1971.txt ll. 791-793)',
+    at: '897 ',
+    firstPage: 897,
+    // The page its first act opens (898): the second row cuts the third act off at 923.
+    entry: { incipit: null, description: 'I. De Sacerdotio ministeriali 898 II. De Iustitia in mundo', date: '1971-11-30', page: 898 },
+    evidence: "The volume (AAS-63-1971-ocr.pdf, pp. 897-898, extracted 2026-12-27) prints p. 897 'DOCUMENTA SYNODI EPISCOPORUM / RESCRIPTUM EX AUDIENTIA / Die 30 novembris 1971', "
+      + "signed 'I. Cardinalis VILLOT / a publicis Ecclesiae negotiis', and opens p. 898 'I / DE SACERDOTIO MINISTERIALI / PROOEMIUM': three acts at three pages, the date printed once for all.",
+  },
+  '1971|1971-11-30|DOCUMENTA SYNODI EPISCOPORUM||I. De Sacerdotio ministeriali 898 II. De Iustitia in mundo': {
+    indexLines: 'I. De Sacerdotio ministeriali 898 / II. De Iustitia in mundo 923 (aas-63-1971.txt ll. 792-793)',
+    at: '898 ',
+    firstPage: 898,
+    entry: { incipit: null, description: 'II. De Iustitia in mundo', date: '1971-11-30', page: 923 },
+    evidence: "The volume (AAS-63-1971-ocr.pdf, p. 923, extracted 2026-12-27) opens p. 923 'II / DE IUSTITIA IN MUNDO / PROOEMIUM / Convenientes ex universo mundo': the second document, at its own page.",
+  },
   // AAS 9-I (1917): the day column of the *Il 27 aprile* letter (5 May 1917) is lost and its `Il`
   // OCR'd `H`, so the parser ran it on as the continuation of *Habet hoc virtus* (30 April 1917).
   '1917-I|1917-04-30|EPISTOLAE|Habet hoc virtus|Ad R. P. D. Ioannem Cavanaugh, e Congregatione Sanctae Cruci': {
@@ -2657,6 +2732,36 @@ export interface CuratedEntry {
  * the decree (the deferred addresses' ruling 5).
  */
 export const ACTA_CURATED_ENTRIES: Readonly<Record<string, CuratedEntry>> = {
+  // The owner's ruling of 2026-12-28 on synod issuers (docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md): two synod documents whose lines the parser reads no entry from.
+  '1980:215': {
+    file: 'tools/fixtures/acta/aas-72-1980.txt',
+    lines: [579, 581],
+    indexLine: '1980 Ian. 31 Synodi particularis Episcoporum Nederlandiae enuntiata ultima, / lingua gallica et nederlandica perscripta, quae Summus / Pontifex rata habuit et publici iuris fieri iussit .... 215',
+    category: 'DOCUMENTA SYNODI EPISCOPORUM',
+    pope: 'Ioannes Paulus II',
+    date: '1980-01-31',
+    page: 215,
+    description: 'Synodi particularis Episcoporum Nederlandiae enuntiata ultima, lingua gallica et nederlandica perscripta, quae Summus Pontifex rata habuit et publici iuris fieri iussit',
+    evidence: "aas-72-1980.txt l. 577 'XIII - DOCUMENTA SYNODI EPISCOPORUM', ll. 579-581: the parser opens the entry at l. 579 and reads ll. 580-581 as lines outside it ('entry without a page "
+      + "number', 'line outside any entry: Pontifex rata habuit et publici iuris fieri iussit .... 215'), so no entry carries the page. The line names the act, its date and its page; "
+      + "vatican.va's synod shelf files it as 'Concluding document of the Particular Synod of Bishops of the Netherlands (January 31, 1980)' "
+      + "(https://www.vatican.va/roman_curia/synod/index.htm, read 2026-12-28). Created under syn:synodus-nederlandiae-1980 by its ACTA_SYNOD_ACTS row.",
+  },
+  '2015:1161': {
+    file: 'tools/fixtures/acta/aas-indice-2015.txt',
+    lines: [753, 753],
+    indexLine: '2015 Coetus generalis XIV, Relatio finalis . . . . . . . . . . . . . . 1161',
+    category: 'ACTA SYNODI EPISCOPORUM',
+    pope: 'Franciscus',
+    date: '2015-10-24',
+    page: 1161,
+    description: 'Coetus generalis XIV, Relatio finalis',
+    evidence: "aas-indice-2015.txt l. 753, under the part heading 'II – ACTA SYNODI EPISCOPORUM': the index prints the year alone, no month or day, so the parser opens no entry "
+      + "('line outside any entry'). The act (acta-novembre2015.pdf, p. 1161, read 2026-12-28) opens 'ACTA SYNODI EPISCOPORUM / SYNODUS EPISCOPORUM / COETUS GENERALIS XIV / "
+      + "RELATIO FINALIS* / INTRODUZIONE / 1. Noi Padri, riuniti in Sinodo intorno a Papa Francesco' and prints no date on its first page. vatican.va dates it: 'RELAZIONE FINALE DEL "
+      + "SINODO DEI VESCOVI AL SANTO PADRE FRANCESCO / Città del Vaticano 24 ottobre 2015' (https://www.vatican.va/roman_curia/synod/documents/rc_synod_doc_20151026_relazione-finale-xiv-assemblea_it.html, "
+      + "read 2026-12-28). Dated 24 October 2015 as vatican.va dates it; created under syn:synodus-episcoporum-2015 by its ACTA_SYNOD_ACTS row.",
+  },
   // The owner's ruling of 2026-12-26 (PR #80): the Lenten address of 1945, dated from vatican.va.
   '1945:33': {
     file: 'tools/fixtures/acta/aas-37-1945.txt',
@@ -3773,6 +3878,112 @@ const ANGELUS_RULING = "The owner's rulings of 2026-12-27: 'Yes let's create an 
   + "it is `angelus`, whatever the vatican.va shelf; the shelf, where it agrees, corroborates.";
 
 /** An entry created under another class than its heading's. */
+/** One act a synod issued, created under its `syn:` issuer (ACTA_SYNOD_ACTS). */
+export interface SynodActRow {
+  /** The index line, quoted as extracted (its words joined by single spaces); the entry's own line must carry it. */
+  indexLine: string;
+  /** The synod, a row of data/synods.json. */
+  issuerId: `syn:${string}`;
+  /** The genre the act is, a genre of data/genres.json whose issuerTypes name `synod`. */
+  genre: 'synodal-document' | 'message' | 'letter';
+  /** The pope who approved the act and ordered it published, where the volume says so (as for a conciliar document). */
+  promulgatedBy?: `rp:${string}`;
+  /** The title, where the line's own words carry a numeral or a prefix the act's heading does not print. */
+  title?: string;
+  /** `local`, where the synod is a particular synod of one Church's bishops. */
+  scope?: 'local';
+  /** The act's heading, its issuer's name, and any approval, quoted with where they were read. */
+  evidence: string;
+}
+
+/**
+ * The acts a synod issued in its own name, created under the synod (issuerType `synod`, data/synods.json)
+ * -- the owner's ruling of 2026-12-28: "Yes add a synod issuer type and create those four acts under it"
+ * (docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md). Keyed by curationKey. A synod line that names the Pope as its act's author is read by the
+ * synod's class rule (address.ts, synodClass) and created under the Pope; every other line of a synod
+ * section is an act of the synod's, created by a row here, or no act, held by an ACTA_HOLDS row (a vote
+ * tally, the Diarium's notice, a dossier of papal acts). A line with neither is held `synod-issued`, so a
+ * new volume's synod section cannot be created or dropped silently.
+ */
+export const ACTA_SYNOD_ACTS: Readonly<Record<string, SynodActRow>> = {
+  '1971:898': {
+    indexLine: 'I. De Sacerdotio ministeriali 898',
+    issuerId: 'syn:synodus-episcoporum-1971', genre: 'synodal-document', promulgatedBy: 'rp:paulus-vi', title: 'De Sacerdotio ministeriali',
+    evidence: "aas-63-1971.txt l. 792, under l. 789 'IV - DOCUMENTA SYNODI EPISCOPORUM'; the volume opens p. 898 'I / DE SACERDOTIO MINISTERIALI / PROOEMIUM'. The rescript before it "
+      + "(p. 897) names the synod's assembly as the author ('duos textus complectentes vota prolata ab altero Generali Coetu Synodi Episcoporum') and Paul VI's approval: 'Summus Pontifex "
+      + "decernit, ut praedicta documenta publici iuris fiant. Sanctitas Sua iam nunc probat atque confirmat omnes conclusiones, quae in praedictis documentis cum vigentibus normis congruunt'.",
+  },
+  '1971:923': {
+    indexLine: 'II. De Iustitia in mundo 923',
+    issuerId: 'syn:synodus-episcoporum-1971', genre: 'synodal-document', promulgatedBy: 'rp:paulus-vi', title: 'De Iustitia in mundo',
+    evidence: "aas-63-1971.txt l. 793; the volume opens p. 923 'II / DE IUSTITIA IN MUNDO / PROOEMIUM / Convenientes ex universo mundo', the bishops speaking in their own name. "
+      + "The rescript of p. 897, as at 1971:898. vatican.va's synod shelf lists it as 'Justice in the World (November 30, 1971)'.",
+  },
+  '1980:215': {
+    indexLine: '1980 Ian. 31 Synodi particularis Episcoporum Nederlandiae enuntiata ultima, / lingua gallica et nederlandica perscripta, quae Summus / Pontifex rata habuit et publici iuris fieri iussit .... 215',
+    issuerId: 'syn:synodus-nederlandiae-1980', genre: 'synodal-document', promulgatedBy: 'rp:ioannes-paulus-ii', scope: 'local',
+    evidence: "aas-72-1980.txt ll. 579-581 (the ACTA_CURATED_ENTRIES row): the particular synod's concluding statements, 'quae Summus Pontifex rata habuit et publici iuris fieri iussit' -- "
+      + "John Paul II's approval and order to publish, recorded as promulgatedBy. A particular synod of one Church's bishops: scope local.",
+  },
+  '2005:988': {
+    indexLine: '2005 Oct. 22 Nuntius datus ab XI Coetu Generali Ordinario Synodi / Episcoporum............... 988',
+    issuerId: 'syn:synodus-episcoporum-2005', genre: 'message',
+    evidence: "aas-indice-2005.txt ll. 501-502, under l. 499 'VIII – SYNODUS EPISCOPORUM': 'Nuntius datus ab XI Coetu Generali Ordinario Synodi Episcoporum', the assembly named as the "
+      + "author. vatican.va's synod shelf: 'Message of the Synod of Bishops to the People of God, at the conclusion of the XI Ordinary General Assembly of the Synod of Bishops (October 22, 2005)'. "
+      + "The store lacks the November 2005 fascicle, so the page was not read.",
+  },
+  '2005:998': {
+    indexLine: '» » » Ad Episcopos Sinenses, delegatos ad XI Coetum Generalem / Ordinarium, absentes tamen ab Aula Synodi: Exc.mum / R.P. Antonium Li Duan, Xı¨’an, Exc.mum R.P. Lucam / Li Jingfeng, Fengsiang, Exc.mum R.P. Aloisium Jim / Luxian, S.I., Shanghai, Exc.mum R.P. Iosephum Wei / Jingyi,Qiqihar............... 998',
+    issuerId: 'syn:synodus-episcoporum-2005', genre: 'letter',
+    evidence: "aas-indice-2005.txt ll. 503-508: a letter to the four Chinese bishops named delegates to the assembly and absent from it, under the synod's heading and after its message of "
+      + "the same day (the ditto date, 22 October 2005), the line naming no act of the Pope's. The store lacks the November 2005 fascicle, so the page was not read.",
+  },
+  '2014:887': {
+    indexLine: '2014 Oct. 18 Relatio Synodi, III Conventus Generalis Extraodinarii Epis - / coporum Synodi: « Provocationes pastorales aetatis nos- / trae de re familiari in Evangelizationis conexu »  .  .  .  . 887',
+    issuerId: 'syn:synodus-episcoporum-2014', genre: 'synodal-document',
+    evidence: "aas-indice-2014.txt ll. 657-659, under l. 655 'II – ACTA SYNODI EPISCOPORUM' / l. 656 'SECRETARIA GENERALIS'. The act (acta-novembre2014.pdf, p. 887, read 2026-12-28): "
+      + "'ACTA SYNODI EPISCOPORUM / SECRETARIA GENERALIS / « Relatio Synodi » III Conventus Generalis Extraodinarii Episcoporum Synodi', opening 'Il Sinodo dei Vescovi riunito intorno al "
+      + "Papa rivolge il suo pensiero a tutte le famiglie del mondo'.",
+  },
+  '2015:1161': {
+    indexLine: '2015 Coetus generalis XIV, Relatio finalis    .  .  .  .  .  .  .  .  .  .  .  .  .  .   1161',
+    issuerId: 'syn:synodus-episcoporum-2015', genre: 'synodal-document',
+    evidence: "The ACTA_CURATED_ENTRIES row 2015:1161: 'SYNODUS EPISCOPORUM / COETUS GENERALIS XIV / RELATIO FINALIS', opening 'Noi Padri, riuniti in Sinodo intorno a Papa Francesco, Lo "
+      + "ringraziamo per averci convocato ... A Lui offriamo il frutto del nostro lavoro' -- the assembly's report to the Pope, in its own name.",
+  },
+  '2018:1583': {
+    indexLine: '7 Oct. 2018 Documentum Finale . . . . . . . . . . . . . . . . . 1583',
+    issuerId: 'syn:synodus-episcoporum-2018', genre: 'synodal-document',
+    evidence: "aas-indice-2018.txt l. 742, under ll. 740-741 'II. – ACTA SYNODI EPISCOPORUM' / 'COETUS GENERALIS XV'. The act (acta-novembre2018.pdf, p. 1583, read 2026-12-28): 'SYNODUS "
+      + "EPISCOPORUM / COETUS GENERALIS XV / DOCUMENTUM FINALE', opening 'L'evento sinodale che abbiamo vissuto'. Dated 27 October 2018 by its ACTA_INDEX_CORRECTIONS row.",
+  },
+  '2019:1740': {
+    indexLine: '26 Oct. 2019 Documentum Finale . . . . . . . . . . . . . . . . . 1740',
+    issuerId: 'syn:synodus-episcoporum-2019', genre: 'synodal-document',
+    evidence: "aas-indice-2019.txt l. 1070, under ll. 1068-1069 'II – ACTA SYNODI EPISCOPORUM' / 'COETUS SPECIALIS PRO REGIONE AMAZONICA'. The act (acta-novembre2019.pdf, p. 1740, read "
+      + "2026-12-28): 'SYNODUS EPISCOPORUM / COETUS SPECIALIS PRO REGIONE AMAZONICA / DOCUMENTUM FINALE'. vatican.va: 'Final Document of the Synod of Bishops (26 October 2019)'.",
+  },
+  '2023:1254': {
+    indexLine: '» » » Litterae XVI Coetus Generalis Ordinarii Synodi Episcoporum / ad populum Dei . . . . . . . . . . . . . . . . . 1254',
+    issuerId: 'syn:synodus-episcoporum-2023', genre: 'letter',
+    evidence: "aas-indice-2023.txt ll. 883-884. The act (acta-novembre2023.pdf, p. 1254, read 2026-12-28): 'SYNODUS EPISCOPORUM / LITTERAE / Litterae XVI Coetus Generalis Ordinarii "
+      + "Synodi Episcoporum ad populum Dei. / Care sorelle, cari fratelli, / mentre si avviano alla conclusione i lavori della prima sessione ... vogliamo, con tutti voi, rendere grazie'.",
+  },
+  '2023:1258': {
+    indexLine: '28 » » Breviarium Primae Sessionis XVI Coetus Generalis Ordinarii / Synodi Episcoporum (4-29 Octobris 2023) . . . . . . 1258',
+    issuerId: 'syn:synodus-episcoporum-2023', genre: 'synodal-document',
+    evidence: "aas-indice-2023.txt ll. 885-886. The act (acta-novembre2023.pdf, p. 1258, read 2026-12-28): 'XVI COETUS GENERALIS ORDINARIUS SYNODI EPISCOPORUM / Prima Sessio (4-29 Octobris "
+      + "2023 ) / Breviarium / UNA CHIESA SINODALE IN MISSIONE', the assembly's synthesis report ('abbiamo fatto in questa Prima Sessione dell'Assemblea sinodale').",
+  },
+  '2024:1487': {
+    indexLine: '» » » Documentum finale II Sessionis Coetus Generalis Ordinarii / Synodi Episcoporum (2-27 Octobris 2024) . . . . . . 1487',
+    issuerId: 'syn:synodus-episcoporum-2023', genre: 'synodal-document', promulgatedBy: 'rp:franciscus-i',
+    evidence: "aas-indice-2024.txt ll. 992-993. The act (acta-novembre2024.pdf, p. 1487, read 2026-12-28): 'XVI COETUS GENERALIS ORDINARIUS SYNODI EPISCOPORUM / Secunda Sessio (2-27 Octobris "
+      + "2024) / Documentum Finale'. Francis's note of 24 November 2024 (AAS 116 (2024) 1683) records his approval and order to publish: 'il Documento finale che il 26 ottobre scorso è stato "
+      + "votato e approvato dall'Assemblea in tutte le sue parti. Anch'io l'ho approvato e, firmandolo, ne ho disposto la pubblicazione'.",
+  },
+};
+
 export interface CreateAsRow {
   /** The index line, quoted as extracted (whitespace run together). */
   indexLine: string;
@@ -3822,6 +4033,25 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
     indexLine: '1949 Martii 23 182',
     genre: 'discourse-address',
     evidence: "aas-41-1949.txt l. 475 'XII - HORTATIO', l. 477, the curated entry ACTA_CURATED_ENTRIES '1949:182' (owner, 2026-12-26 (spec §5.7, second rulings)). " + LENTEN_EVIDENCE,
+  },
+  // The owner's ruling 4 of 2026-12-28 (the lost-sections spec, docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md):
+  // the Rio ordination of 2 July 1980, which the journeys' rule reads as an address (`Presbyteralis`), "file it as a
+  // homily by a curated row, considering it is an ordination Mass".
+  '1980:873': {
+    indexLine: 'In collatione sacri ordinis Presbyteralis habita: ex divina institutione laici pro clericis in muneribus ipsorum propriis substitui nequeunt 873',
+    genre: 'homily',
+    evidence: "aas-72-1980.txt ll. 739-741, under 'EX HABITIS DUM SUMMUS PONTIFEX IN BRASILIAM / PERAGRAT DELECTAE ALLOCUTIONES' (the journeys of AAS 72 (1980), read since the lost-sections fix): "
+      + "'» » » In collatione sacri ordinis Presbyteralis habita: ex divina / institutione laici pro clericis in muneribus ipsorum propriis / substitui nequeunt 873'. "
+      + "The volume (AAS-72-1980-ocr.pdf, extracted 2026-12-27) prints at p. 873, after the heading: 'Venerávels irmãos e caríssimos filhos / 1. Ë solene esta hora. … Ë em nome / d'Eie que estamos reunidos para a Ordenação Presbiteral destes jovens / que estão aqui, diante do altar': the homily of an ordination Mass (the owner, 2026-12-28).",
+  },
+  // The owner's ruling 1 of 2026-12-28 (the same spec): Paul VI's act at the Mass opening the 1977 synod, which the
+  // line names an allocution at the Mass (`allocutio, in sacra aede Xystina Missam celebrantis`) and the synod's rule
+  // therefore holds as naming both kinds; the volume names it a homily.
+  '1977:625': {
+    indexLine: '.1977 Sept. 30 Ineunte V Synodo Episcoporum, Summi Pontificis allocutio, in sacra aede Xystina Missam celebrantis 625',
+    genre: 'homily',
+    evidence: "aas-69-1977.txt ll. 492-493, under l. 488 'II - SYNODUS EPISCOPORUM': '.1977 Sept. 30 Ineunte V Synodo Episcoporum, Summi Pontificis allocutio, in / sacra aede Xystina Missam celebrantis 625'. "
+      + "The volume (AAS-69-1977-ocr.pdf, extracted 2026-12-27) prints at p. 625: 'Ineunte V Synodo Episcoporum, die 30 m. Septembris a. 1977, Summus / Pontifex banc [hanc] habuit Patribus Synodalibus, una cum eo in sacra Xystina / aede Missam celebrantibus, homiliam.'",
   },
   // PR #83's review (2026-12-26): Benedict XV's homily at the canonisation of 13 May 1920, read under *Allocutiones*,
   // whose line and page print *Homilia*: created as a homily, as the canonisation homilies are (the 1964:903 precedent).

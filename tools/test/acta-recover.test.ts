@@ -527,7 +527,7 @@ describe('applyPageRows', () => {
   // category-grouped entries, which the category-by-category reports and create.ts depend on.
   const withPage = (e: PagelessEntry, page: number): ActaEntry => ({ ...e, page }) as ActaEntry;
   const buildResult = (entries: ActaEntry[], pageless: PagelessEntry[]): ActaParseResult => ({
-    volume: 13, year: 1921, entries, pageless, unseenHeadings: [], unmappedPopes: [], popeHeadings: [], skippedParts: [], defects: [],
+    volume: 13, year: 1921, entries, pageless, unseenHeadings: [], unmappedPopes: [], popeHeadings: [], skippedParts: [], synodParts: [], defects: [],
     stats: { lines: 0, pageLines: 0, harvestedPageLines: 0, harvestedEntries: 0, dateLines: 0, entries: entries.length, monthOnly: 0, withoutPage: pageless.length, subItems: 0, translations: 0, consumed: 0, recovered: 0 },
   });
   it('inserts a recovered entry into its own category group, before the first later-dated entry of that group, leaving other groups and pre-existing order untouched', () => {

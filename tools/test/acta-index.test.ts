@@ -905,6 +905,22 @@ PAG. 19Ö4 Oet. 7 Ad Sinarum gentem. - Ad Venerabiles Fratres 5
     expect(r.entries[0]!.description).toBe('Ecclesiae S. Agathae et S. Mariae Novae in Urbe ad honorem et praerogativas ecclesiarum stationalium evehuntur');
   });
 
+  it('gives a date deferred at the end of one part to nothing in the synod part after it (PR #88 review)', () => {
+    // The `» Apr. 4` of the last entry before the part heading would otherwise date the synod part's blank-dated first entry.
+    const r = parseActaIndex(volume(`                                   IV - LITTERAE APOSTOLICAE
+1934 Martii 5                   E religiosae pietatis. - Ecclesiae S. Agathae et S. Mariae
+                                      Novae in Urbe ad honorem et praerogativas ecclesia­
+   » Apr. 4                          rum stationalium evehuntur . 363
+                                   II — SYNODUS EPISCOPORUM
+                                Paterna caritas. - Sancta Teresia a Puero Iesu. Virgo, Pa­
+                                     trona principalis constituuntur dioecesis Floridensis 40`), { year: 1934, volume: 26, columnar: true });
+    expect(r.synodParts).toEqual(['II — SYNODUS EPISCOPORUM']);
+    // The em dash's numeral is no part of the category (PR #88 review): the heading resolves.
+    expect(r.unseenHeadings).toEqual([]);
+    expect(r.entries.map((e) => [e.category, e.date, e.page])).toEqual([['LITTERAE APOSTOLICAE', '1934-03-05', 363]]);
+    expect(r.entries.some((e) => e.date === '1934-04-04')).toBe(false);
+  });
+
   it('closes an entry whose page follows one space when a blank-dated entry comes next, and reads a hanging-indent entry', () => {
     // AAS 24 (1932) 420: *Sub anulo* and *Cum, aucto pastorum* print no date column; AAS 33 (1941) 533: the dated entries'
     // text sits right after the date while *Tui in S. C.* keeps the page's hanging indent, two columns short of the
@@ -1038,13 +1054,15 @@ describe('parseActaIndex on the volumes of 1959-1977 (acta volumes spec §9, pha
     expect(j.entries.map((e) => [e.pope, e.page])).toEqual([['Pius XII', 405], ['Ioannes XXIII', 617]]);
     expect(j.popeHeadings).toEqual(['I - ACTA PII PP. XII', 'II - ACTA I0A1OTS PP. XXIII']);
     expect(j.unmappedPopes).toEqual([]);
-    // AAS 69 (1977) numbers the synod's part without the word: `II - SYNODUS EPISCOPORUM` ends the pope's part.
+    // AAS 69 (1977) numbers the synod's part without the word: `II - SYNODUS EPISCOPORUM` opens a part, read under
+    // the volume's pope (the owner's ruling 1 of 2026-12-28), its acts the Pope's or the synod's (address.ts, synodClass).
     const k = parseActaIndex(volume(`                                    XII - NUNTII TELEGRAPHICI
 1977 Mart. 23 Ad Georgium Singha, Episcoporum Congi Decanum 204
                                   II - SYNODUS EPISCOPORUM
 1977 Sept. 30 Ineunte V Synodo Episcoporum, Summi Pontificis allocutio 625`, 'I - ACTA PAULI PP. VI'), { year: 1977, volume: 69, ...columnar });
-    expect(k.entries).toHaveLength(1);
-    expect(k.skippedParts).toEqual(['II - SYNODUS EPISCOPORUM']);
+    expect(k.entries.map((e) => [e.category, e.pope, e.page])).toEqual([['NUNTII TELEGRAPHICI', 'Paulus VI', 204], ['SYNODUS EPISCOPORUM', 'Paulus VI', 625]]);
+    expect(k.skippedParts).toEqual([]);
+    expect(k.synodParts).toEqual(['II - SYNODUS EPISCOPORUM']);
   });
 
   it('reads a flat (default-mode) page: the title after the entries is skipped, a capitalised continuation is not an entry', () => {
@@ -1536,7 +1554,8 @@ describe('parseActaIndex on the early volumes whose OCR kept the page column (ac
       const r = parseActaIndex(readFileSync(`tools/fixtures/acta/aas-${String(vol).padStart(2, '0')}-${year}.txt`, 'utf8'), { year, volume: vol, ...columnar });
       expect(r.unseenHeadings, String(year)).toEqual([]);
       expect(r.unmappedPopes, String(year)).toEqual([]);
-      expect(r.popeHeadings.length, String(year)).toBe(1);
+      // AAS 20 (1928) prints a second pope part, Benedict XV's acts of 1921 (`I. - ACTA BENEDICTI XV. P. M.`, p. 297).
+      expect(r.popeHeadings.length, String(year)).toBe(year === 1928 ? 2 : 1);
       expect(harvestedParseRate(r.stats)!, String(year)).toBeGreaterThanOrEqual(0.95);
       // The page column survived in these five (spec §10.1): few entries open without a page.
       expect(r.stats.withoutPage / r.stats.dateLines, String(year)).toBeLessThan(0.1);
@@ -1700,8 +1719,11 @@ IX – SECRETARIA STATUS
 II – SYNODUS EPISCOPORUM
 2005 Oct. 22 Nuntius datus ab XI Coetu Generali Ordinario Synodi
 Episcoporum ............... 988`, '(An. 2005 et Vol. XCVII)'), { year: 2005 });
-    expect(asPart.skippedParts).toEqual(['II – SYNODUS EPISCOPORUM']);
-    expect(asPart.entries.map((e) => e.category)).toEqual(['NUNTII']);
+    // A synod part is read under the volume's pope (the owner's ruling 1 of 2026-12-28): its acts are
+    // the Pope's or the synod's, sorted by the creator (address.ts, synodClass), never skipped.
+    expect(asPart.skippedParts).toEqual([]);
+    expect(asPart.synodParts).toEqual(['II – SYNODUS EPISCOPORUM']);
+    expect(asPart.entries.map((e) => [e.category, e.pope])).toEqual([['NUNTII', 'Franciscus'], ['SYNODUS EPISCOPORUM', 'Franciscus']]);
   });
 
   it('reads the numeral of a dot-only heading too (AAS 90 (1998) 457, AAS 91 (1999) 5: `I. LITTERAE …` with no dash), so a SYNODUS EPISCOPORUM numbered next after one is a category', () => {

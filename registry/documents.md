@@ -7,7 +7,7 @@ for a document in an annual series (`series.id` and `series.year`; the occasion 
 signed). The issuer segment is always the local part of `issuerId`, so conciliar documents namespace under
 their council and record the promulgating pope separately. See the design specs for the minting rules.
 
-**15779 documents**, of which 7229 carry a provisional identifier — the source prints no incipit for them, so their id is genre-and-date based and may be re-minted.
+**15818 documents**, of which 7267 carry a provisional identifier — the source prints no incipit for them, so their id is genre-and-date based and may be re-minted.
 
 Every document appears in both views below; neither is a subset of the other.
 
@@ -20,16 +20,24 @@ Every document appears in both views below; neither is a subset of the other.
 | [`oec:vatican-i`](documents/by-issuer/vatican-i.md) | 2 | 1870-04-24 – 1870-07-18 | — (conciliar) |
 | [`rp:leo-xiii`](documents/by-issuer/leo-xiii.md) | 354 | 1878-03-28 – 1903-07-01 | apost_constitutions, apost_letters, briefs, bulls, encyclicals, letters, motu_proprio, speeches; ASS volumes 1878–1903 (91 ASS-only) |
 | [`rp:pius-x`](documents/by-issuer/pius-x.md) | 535 | 1903-08-09 – 1914-05-27 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, letters, motu_proprio; AAS index 1909–1914 (165 AAS-only); ASS volumes 1903–1908 (64 ASS-only) |
-| [`rp:benedictus-xv`](documents/by-issuer/benedictus-xv.md) | 339 | 1914-09-08 – 1921-12-15 | apost-constitutions, apost_exhortations, apost_letters, briefs, bulls, encyclicals, motu_proprio; AAS index 1914–1922 (276 AAS-only) |
+| [`rp:benedictus-xv`](documents/by-issuer/benedictus-xv.md) | 340 | 1914-09-08 – 1921-12-15 | apost-constitutions, apost_exhortations, apost_letters, briefs, bulls, encyclicals, motu_proprio; AAS index 1914–1928 (277 AAS-only) |
 | [`rp:pius-xi`](documents/by-issuer/pius-xi.md) | 1174 | 1922-03-01 – 1939-01-18 | apost_constitutions, apost_letters, briefs, bulls, encyclicals, letters, motu_proprio; AAS index 1922–1939 (1016 AAS-only) |
 | [`rp:pius-xii`](documents/by-issuer/pius-xii.md) | 1923 | 1939-03-14 – 1958-10-19 | apost_constitutions, apost_exhortations, apost_letters, briefs, bulls, encyclicals, letters, motu_proprio, messages/urbi; AAS index 1939–1960 (1663 AAS-only) |
 | [`rp:ioannes-xxiii`](documents/by-issuer/ioannes-xxiii.md) | 810 | 1958-11-07 – 1963-05-20 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, motu_proprio, messages/urbi_et_orbi; AAS index 1959–1964 (617 AAS-only) |
-| [`rp:paulus-vi`](documents/by-issuer/paulus-vi.md) | 2483 | 1963-06-24 – 1978-08-05 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/urbi_et_orbi; AAS index 1963–1978 (1706 AAS-only) |
+| [`rp:paulus-vi`](documents/by-issuer/paulus-vi.md) | 2486 | 1963-06-24 – 1978-08-05 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/urbi_et_orbi; AAS index 1963–1978 (1709 AAS-only) |
 | [`oec:vatican-ii`](documents/by-issuer/vatican-ii.md) | 16 | 1963-12-04 – 1965-12-07 | — (conciliar) |
+| [`syn:synodus-episcoporum-1971`](documents/by-issuer/synodus-episcoporum-1971.md) | 2 | 1971-11-30 – 1971-11-30 | — (synod); AAS index 1971–1971 (2 AAS-only) |
 | [`rp:ioannes-paulus-i`](documents/by-issuer/ioannes-paulus-i.md) | 17 | 1978-08-27 – 1978-09-28 | apost_letters, letters; AAS index 1978–1978 (10 AAS-only) |
-| [`rp:ioannes-paulus-ii`](documents/by-issuer/ioannes-paulus-ii.md) | 4570 | 1978-10-17 – 2005-04-01 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/tourism, messages/literacy, messages/urbi; AAS index 1978–2006 (2465 AAS-only) |
+| [`rp:ioannes-paulus-ii`](documents/by-issuer/ioannes-paulus-ii.md) | 4593 | 1978-10-17 – 2005-04-01 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/tourism, messages/literacy, messages/urbi; AAS index 1978–2006 (2488 AAS-only) |
+| [`syn:synodus-nederlandiae-1980`](documents/by-issuer/synodus-nederlandiae-1980.md) | 1 | 1980-01-31 – 1980-01-31 | — (synod); AAS index 1980–1980 (1 AAS-only) |
 | [`rp:benedictus-xvi`](documents/by-issuer/benedictus-xvi.md) | 1157 | 2005-04-20 – 2013-02-28 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/urbi; AAS index 2005–2021 (856 AAS-only) |
+| [`syn:synodus-episcoporum-2005`](documents/by-issuer/synodus-episcoporum-2005.md) | 2 | 2005-10-22 – 2005-10-22 | — (synod); AAS index 2005–2005 (2 AAS-only) |
 | [`rp:franciscus-i`](documents/by-issuer/franciscus-i.md) | 2189 | 2013-03-13 – 2025-04-20 | apost_constitutions, apost_exhortations, apost_letters, bulls, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/missions, messages/sick, messages/vocations, messages/youth, messages/food, messages/consecrated_life, messages/poveri, messages/nonni, messages/bambini, messages/cura-creato, messages/urbi; AAS index 2013–2024 (1823 AAS-only) |
+| [`syn:synodus-episcoporum-2014`](documents/by-issuer/synodus-episcoporum-2014.md) | 1 | 2014-10-18 – 2014-10-18 | — (synod); AAS index 2014–2014 (1 AAS-only) |
+| [`syn:synodus-episcoporum-2015`](documents/by-issuer/synodus-episcoporum-2015.md) | 1 | 2015-10-24 – 2015-10-24 | — (synod); AAS index 2015–2015 (1 AAS-only) |
+| [`syn:synodus-episcoporum-2018`](documents/by-issuer/synodus-episcoporum-2018.md) | 1 | 2018-10-27 – 2018-10-27 | — (synod); AAS index 2018–2018 (1 AAS-only) |
+| [`syn:synodus-episcoporum-2019`](documents/by-issuer/synodus-episcoporum-2019.md) | 1 | 2019-10-26 – 2019-10-26 | — (synod); AAS index 2019–2019 (1 AAS-only) |
+| [`syn:synodus-episcoporum-2023`](documents/by-issuer/synodus-episcoporum-2023.md) | 3 | 2023-10-25 – 2024-10-26 | — (synod); AAS index 2023–2024 (3 AAS-only) |
 | [`rp:leo-xiv`](documents/by-issuer/leo-xiv.md) | 40 | 2025-05-08 – 2026-08-29 | apost_constitutions, apost_exhortations, apost_letters, encyclicals, motu_proprio, messages/peace, messages/communications, messages/lent, messages/migration, messages/mission, messages/sick, messages/vocations, messages/youth, messages/poor, messages/grandparents, messages/creation, messages/urbi |
 
 ## By genre
@@ -42,13 +50,14 @@ Every document appears in both views below; neither is a subset of the other.
 | [`constitution`](documents/by-genre/constitution.md) | 6 | 1870-04-24 – 1965-12-07 |
 | [`declaration`](documents/by-genre/declaration.md) | 3 | 1965-10-28 – 1965-12-07 |
 | [`decree`](documents/by-genre/decree.md) | 9 | 1963-12-04 – 1965-12-07 |
-| [`discourse-address`](documents/by-genre/discourse-address.md) | 5220 | 1848-04-29 – 2024-11-28 |
+| [`discourse-address`](documents/by-genre/discourse-address.md) | 5243 | 1848-04-29 – 2024-11-28 |
 | [`encyclical`](documents/by-genre/encyclical.md) | 287 | 1740-12-03 – 2026-05-15 |
-| [`homily`](documents/by-genre/homily.md) | 1129 | 1920-05-13 – 2025-02-01 |
-| [`letter`](documents/by-genre/letter.md) | 1772 | 1863-12-21 – 2024-11-21 |
-| [`message`](documents/by-genre/message.md) | 619 | 1960-12-22 – 2026-08-15 |
-| [`papal-bull`](documents/by-genre/papal-bull.md) | 2592 | 1749-03-15 – 2026-01-08 |
+| [`homily`](documents/by-genre/homily.md) | 1132 | 1920-05-13 – 2025-02-01 |
+| [`letter`](documents/by-genre/letter.md) | 1774 | 1863-12-21 – 2024-11-21 |
+| [`message`](documents/by-genre/message.md) | 620 | 1960-12-22 – 2026-08-15 |
+| [`papal-bull`](documents/by-genre/papal-bull.md) | 2593 | 1749-03-15 – 2026-01-08 |
 | [`prayer`](documents/by-genre/prayer.md) | 1 (12 with narrower genres) | 1961-09-29 – 1961-09-29 |
+| [`synodal-document`](documents/by-genre/synodal-document.md) | 9 | 1971-11-30 – 2024-10-26 |
 | [`unmapped`](documents/by-genre/unmapped.md) | 5 | 1846-07-16 – 1849-02-14 |
 | [`urbi-et-orbi`](documents/by-genre/urbi-et-orbi.md) | 145 | 1952-04-13 – 2026-04-05 |
 
@@ -64,7 +73,7 @@ A keyword is a descriptive subject tag and carries no claim about authority.
 
 ## By country
 
-The homilies and addresses whose line in the AAS index prints where they were given: 843 documents,
+The homilies and addresses whose line in the AAS index prints where they were given: 852 documents,
 each with a `place` mapped to `data/gazetteer.json`. A country's page lists its places, each linking to the
 page of the place, and the acts at a site appear under the country of the place it lies within (St Peter's
 Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). Jerusalem lies in no single country and is counted under each of `IL` and `PS`.
@@ -82,7 +91,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Bangladesh](places/by-country/BD.md) (`BD`) | 1 | 1 |
 | [Belgium](places/by-country/BE.md) (`BE`) | 3 | 2 |
 | [Benin](places/by-country/BJ.md) (`BJ`) | 3 | 1 |
-| [Brazil](places/by-country/BR.md) (`BR`) | 5 | 3 |
+| [Brazil](places/by-country/BR.md) (`BR`) | 6 | 4 |
 | [Bulgaria](places/by-country/BG.md) (`BG`) | 4 | 1 |
 | [Burkina Faso](places/by-country/BF.md) (`BF`) | 1 | 1 |
 | [Burundi](places/by-country/BI.md) (`BI`) | 1 | 1 |
@@ -96,7 +105,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Cuba](places/by-country/CU.md) (`CU`) | 1 | 1 |
 | [Cyprus](places/by-country/CY.md) (`CY`) | 1 | 1 |
 | [Czech Republic](places/by-country/CZ.md) (`CZ`) | 4 | 3 |
-| [Democratic Republic of the Congo](places/by-country/CD.md) (`CD`) | 1 | 1 |
+| [Democratic Republic of the Congo](places/by-country/CD.md) (`CD`) | 2 | 1 |
 | [Denmark](places/by-country/DK.md) (`DK`) | 2 | 2 |
 | [Dominican Republic](places/by-country/DO.md) (`DO`) | 2 | 1 |
 | [Equatorial Guinea](places/by-country/GQ.md) (`GQ`) | 1 | 1 |
@@ -105,6 +114,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Gabon](places/by-country/GA.md) (`GA`) | 1 | 1 |
 | [Gambia](places/by-country/GM.md) (`GM`) | 1 | 1 |
 | [Germany](places/by-country/DE.md) (`DE`) | 15 | 9 |
+| [Ghana](places/by-country/GH.md) (`GH`) | 3 | 2 |
 | [Greece](places/by-country/GR.md) (`GR`) | 1 | 1 |
 | [Guam](places/by-country/GU.md) (`GU`) | 1 | 1 |
 | [Guatemala](places/by-country/GT.md) (`GT`) | 1 | 1 |
@@ -118,7 +128,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Ivory Coast](places/by-country/CI.md) (`CI`) | 1 | 1 |
 | [Japan](places/by-country/JP.md) (`JP`) | 4 | 1 |
 | [Jordan](places/by-country/JO.md) (`JO`) | 2 | 2 |
-| [Kenya](places/by-country/KE.md) (`KE`) | 1 | 1 |
+| [Kenya](places/by-country/KE.md) (`KE`) | 3 | 1 |
 | [Latvia](places/by-country/LV.md) (`LV`) | 1 | 1 |
 | [Lebanon](places/by-country/LB.md) (`LB`) | 1 | 1 |
 | [Lesotho](places/by-country/LS.md) (`LS`) | 1 | 1 |
@@ -145,6 +155,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Philippines](places/by-country/PH.md) (`PH`) | 8 | 3 |
 | [Poland](places/by-country/PL.md) (`PL`) | 27 | 12 |
 | [Portugal](places/by-country/PT.md) (`PT`) | 17 | 3 |
+| [Republic of the Congo](places/by-country/CG.md) (`CG`) | 2 | 1 |
 | [Réunion](places/by-country/RE.md) (`RE`) | 1 | 1 |
 | [Romania](places/by-country/RO.md) (`RO`) | 5 | 2 |
 | [Rwanda](places/by-country/RW.md) (`RW`) | 1 | 1 |
@@ -178,8 +189,8 @@ can evidence them. Deliberately absent:
 - **Occasional acts on vatican.va's own shelves** — speeches (after Leo XIII, whose are genuine Latin allocutions),
   homilies, general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly 99% of the
   archive by volume, and those shelves are not harvested. The homilies and addresses the *Acta* print
-  are in the registry nonetheless, wherever the creator can evidence them: 6308 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
-  that prints no incipit taking a provisional genre-and-date id; 843 homilies and addresses carry the `place` their
+  are in the registry nonetheless, wherever the creator can evidence them: 6334 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
+  that prints no incipit taking a provisional genre-and-date id; 852 homilies and addresses carry the `place` their
   index line prints (By country above); an entry the creator holds is listed in the join reports. The acts of those shelves the *Acta* do not print remain absent.
 - **Occasional messages** — the year-partitioned `pont-messages` / `pont_messages` shelf under
   *Messaggi*, and John Paul I's three messages, which sit directly on his *Messaggi* landing page.
@@ -187,8 +198,8 @@ can evidence them. Deliberately absent:
   harvested; the occasional residue is not yet.
 - **Year-partitioned `letters` shelves** — John XXIII, Benedict XV, and Paul VI onward. The
   `letters` shelf is harvested only where the aggregate index carries its items.
-- **The shelves are selections, and the *Acta Apostolicae Sedis* fill what they lack.** 10597 documents are created from the annual *Acta Apostolicae Sedis* index (1909–2024) for acts the
-  harvested shelves lack — 5150 `discourse-address`, 1614 `apostolic-letter`, 1317 `letter`, 1299 `papal-bull`, 1118 `homily`, 85 `message`, 11 `angelus`, 3 `apostolic-exhortation`; `source.shelf` is
+- **The shelves are selections, and the *Acta Apostolicae Sedis* fill what they lack.** 10636 documents are created from the annual *Acta Apostolicae Sedis* index (1909–2024) for acts the
+  harvested shelves lack — 5173 `discourse-address`, 1614 `apostolic-letter`, 1319 `letter`, 1300 `papal-bull`, 1121 `homily`, 86 `message`, 11 `angelus`, 9 `synodal-document`, 3 `apostolic-exhortation`; `source.shelf` is
   `aas/{year}`, the AAS column is their source as well as their citation, and their titles are the index's
   Latin entries. An entry the creator cannot evidence (an act a shelf may already hold, a line it cannot date or
   name) is held, not created; the join reports list every entry held and why.

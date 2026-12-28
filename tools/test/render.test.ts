@@ -194,6 +194,18 @@ describe('renderIndexMd', () => {
     expect(md).toContain('1885-11-01 – 1891-05-15');
   });
 
+  it('labels a synod as a synod, a council as conciliar (PR #88 review)', () => {
+    const synodal: DocumentRecord = {
+      id: 'mag:synodus-episcopi-test-1971/de-sacerdotio-ministeriali-1971', title: 'De sacerdotio ministeriali',
+      incipit: 'De sacerdotio ministeriali', idStatus: 'minted', genre: 'synodal-document',
+      issuerId: 'syn:synodus-episcopi-test-1971', issuerType: 'synod', date: '1971-11-30',
+    };
+    const withSynod = renderIndexMd([...docs, conciliar, synodal]);
+    expect(withSynod).toMatch(/`syn:synodus-episcopi-test-1971`.*\| — \(synod\) \|/);
+    expect(withSynod).not.toMatch(/`syn:synodus-episcopi-test-1971`.*conciliar/);
+    expect(withSynod).toMatch(/`oec:vatican-i`.*\| — \(conciliar\) \|/);
+  });
+
   it('counts documents per genre and links the view', () => {
     expect(md).toContain('[`encyclical`](documents/by-genre/encyclical.md)');
     expect(md).toContain('[`constitution`](documents/by-genre/constitution.md)');

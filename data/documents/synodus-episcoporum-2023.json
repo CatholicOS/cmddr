@@ -1,0 +1,66 @@
+[
+  {
+    "id": "mag:synodus-episcoporum-2023/letter-2023-10-25",
+    "title": "Litterae XVI Coetus Generalis Ordinarii Synodi Episcoporum ad populum Dei",
+    "idStatus": "provisional",
+    "genre": "letter",
+    "issuerId": "syn:synodus-episcoporum-2023",
+    "issuerType": "synod",
+    "date": "2023-10-25",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 1254
+    }
+  },
+  {
+    "id": "mag:synodus-episcoporum-2023/synodal-document-2023-10-28",
+    "title": "Breviarium Primae Sessionis XVI Coetus Generalis Ordinarii Synodi Episcoporum (4-29 Octobris 2023)",
+    "idStatus": "provisional",
+    "genre": "synodal-document",
+    "issuerId": "syn:synodus-episcoporum-2023",
+    "issuerType": "synod",
+    "date": "2023-10-28",
+    "source": {
+      "url": null,
+      "shelf": "aas/2023",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 115,
+      "year": 2023,
+      "page": 1258
+    }
+  },
+  {
+    "id": "mag:synodus-episcoporum-2023/synodal-document-2024-10-26",
+    "title": "Documentum finale II Sessionis Coetus Generalis Ordinarii Synodi Episcoporum (2-27 Octobris 2024)",
+    "idStatus": "provisional",
+    "genre": "synodal-document",
+    "issuerId": "syn:synodus-episcoporum-2023",
+    "issuerType": "synod",
+    "date": "2024-10-26",
+    "source": {
+      "url": null,
+      "shelf": "aas/2024",
+      "retrieved": "2026-09-12"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 116,
+      "year": 2024,
+      "page": 1487
+    },
+    "promulgatedBy": "rp:franciscus-i"
+  }
+]

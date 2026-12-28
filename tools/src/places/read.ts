@@ -36,7 +36,7 @@
  * carries a lead line's place to its dittos (spec §7a), and the line before's to *eadem in urbe*.
  */
 import { categoryForHeading } from '../acta/categories.js';
-import { addressRuled, ITINERA } from '../acta/address.js';
+import { addressRuled, ITINERA, SYNOD } from '../acta/address.js';
 
 /** The canonisations' heading (categories.ts). */
 const CANONIZATIONES = 'Sollemnes canonizationes';
@@ -436,7 +436,9 @@ export function placesForEntries(entries: readonly ActaEntry[]): Map<string, Pla
   let before: Lead | null = null;
   for (const e of entries) {
     // An entry the address rule does not cover is still a line of the index: its heading stops the carry and *eadem in urbe*.
-    if (!addressRuled(e)) { lead = null; before = null; continue; }
+    // So is a synod line (the lost-sections spec, 2026-12-28): its acts are given in Rome, and the one word the reader
+    // takes from them is the occasion, not a place (AAS 69 (1977) 631, `Exeunte Episcoporum Synodo, Summi Pontificis allocutio`).
+    if (!addressRuled(e) || categoryForHeading(e.category)?.id === SYNOD) { lead = null; before = null; continue; }
     const source = `${e.series}|${e.volume}|${e.part ?? ''}`;
     const t = entryText(e);
     const line = lineWords(e.raw);

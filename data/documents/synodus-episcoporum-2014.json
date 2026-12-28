@@ -1,0 +1,23 @@
+[
+  {
+    "id": "mag:synodus-episcoporum-2014/synodal-document-2014-10-18",
+    "title": "Relatio Synodi, III Conventus Generalis Extraodinarii Episcoporum Synodi. « Provocationes pastorales aetatis nostrae de re familiari in Evangelizationis conexu »",
+    "idStatus": "provisional",
+    "genre": "synodal-document",
+    "issuerId": "syn:synodus-episcoporum-2014",
+    "issuerType": "synod",
+    "date": "2014-10-18",
+    "source": {
+      "url": null,
+      "shelf": "aas/2014",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 106,
+      "year": 2014,
+      "page": 887
+    }
+  }
+]

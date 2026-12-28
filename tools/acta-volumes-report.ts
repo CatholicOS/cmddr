@@ -58,6 +58,8 @@ const nOf = (n: number, one: string, many: string): string => `${n} ${n === 1 ? 
  * were written before that spec and enumerate the other categories; what they say of these entries is generated.
  */
 const isAddressEntry = (e: ActaEntry): boolean => ADDRESS_CATEGORIES.has(catId(e)) || (e.series !== 'ASS' && ACTA_CREATE_AS[curationKey(e)] !== undefined);
+/** A created record of the address rule: a synod's own act, created under the synod from a synod heading of ADDRESS_CATEGORIES, is no address (PR #88's review). */
+const isAddressCreated = (c: { entry: ActaEntry; record: { issuerType: string } }): boolean => isAddressEntry(c.entry) && c.record.issuerType !== 'synod';
 interface CreatedAddress { entry: ActaEntry; provisional: boolean; title: string }
 /** `9 homilies, sermons and allocutions (*Allocutiones* 7, *Sermones* 2)`: the created address entries by category. */
 const addressText = (xs: readonly CreatedAddress[]): string => {
@@ -96,8 +98,10 @@ interface Era {
     formalWithoutEntry: number; formalReadings: Map<NoEntryKind, number>;
     /** The created entries (§8) whose page a curated reading supplied (`page read: ACTA_PAGE_READINGS`), in creation order. */
     createdPageRead: ActaEntry[];
-    /** The created entries of the homilies and addresses spec (isAddressEntry), in creation order. */
+    /** The created entries of the homilies and addresses spec (isAddressCreated: a synod's own act aside), in creation order. */
     createdAddresses: CreatedAddress[];
+    /** The provisional records created under a synod (issuerType `synod`, ACTA_SYNOD_ACTS): neither a see nor an address. */
+    synodProvisional: number;
     /** Created in the era of the category (its ACTA_CATEGORIES id), of one issuer if given. */
     createdIn: (category: string, issuerId?: string) => number;
     /** Held in the era of the category, for one reason and of one issuer if given. */
@@ -507,7 +511,11 @@ ERAS['1959-1977'] = {
       `   \`I - ACTA IOANNIS PP. XXIII\` (1961–1964), \`IV - ACTA PAULI PP. VI\` after *Acta in morte Ioannis PP. XXIII* and *Acta*`,
       `   *Conclavis* (1963), \`II - ACTA PAULI PP. VI\` (1964), \`I - ACTA PAULI PP. VI\` (1965–1977, with AAS 67's full stop). The`,
       `   synod's part of 1977 is numbered without the word (\`II - SYNODUS EPISCOPORUM\`, the pope's three allocutions at the fifth`,
-      `   synod) and is skipped as \`ACTA SYNODI EPISCOPORUM\` is in 2015–2024.`,
+      `   synod) and, like \`IV - DOCUMENTA SYNODI EPISCOPORUM\` (1971) and \`ACTA SYNODI EPISCOPORUM\` (2014–2024), is no longer skipped: since`,
+      `   the lost-sections fix (PR #88) a synod part is read under the volume's pope, its lines reaching the synod's class rule: a line`,
+      `   naming the Pope as the act's author is read as a journeys line is, created under him where its words or a curated row give`,
+      `   the class and held otherwise; the synod's own act is created under its \`syn:\` id only by an ACTA_SYNOD_ACTS row; every other`,
+      `   line is held with a reason.`,
     ];
   },
   reading2: (c) => {
@@ -543,7 +551,7 @@ ERAS['1959-1977'] = {
     `   shelf carries no act of 1973, 1974 or 1976 and two of 1975 against the 40, 15, 2, 18 and 34 the index prints, and its`,
     `   apost_letters shelf one or two a year against 22–30; John XXIII's from 1959–1963, where his year-partitioned shelves`,
     `   carry roughly half of what the index prints. ${c.toponymIncipit} entries print toponym and incipit both, so the provisional ids of the`,
-    `   era are ${c.provisional} (${c.createdAddresses.some((x) => x.provisional) ? `${c.provisional - c.createdAddresses.filter((x) => x.provisional).length} ` : ''}the sees the index names without an incipit${c.createdAddresses.some((x) => x.provisional) ? `, and ${c.createdAddresses.filter((x) => x.provisional).length} homilies and allocutions, below` : ''}). The *Epistulae* (${c.epistulae} entries) and *Litterae*`,
+    `   era are ${c.provisional} (${c.createdAddresses.some((x) => x.provisional) ? `${c.provisional - c.createdAddresses.filter((x) => x.provisional).length - c.synodProvisional} ` : ''}the sees the index names without an incipit${c.synodProvisional ? `, ${c.synodProvisional} synod documents the index names by their title` : ''}${c.createdAddresses.some((x) => x.provisional) ? `, and ${c.createdAddresses.filter((x) => x.provisional).length} homilies and allocutions, below` : ''}). The *Epistulae* (${c.epistulae} entries) and *Litterae*`,
     `   *Decretales* of both popes, whose letters and bulls shelves are not harvested, are created all the same, no shelf gating`,
     `   creation since #72: ${c.createdIn('Epistulae', 'rp:ioannes-xxiii') + c.createdIn('Epistulae', 'rp:paulus-vi')} letters and ${c.createdIn('Litterae Decretales', 'rp:ioannes-xxiii') + c.createdIn('Litterae Decretales', 'rp:paulus-vi')} decretals of theirs, the rest held by the guard and the`,
     `   rules (§9). Pius XII's last ${c.createdOf('rp:pius-xii')} acts (AAS 51 and 52) are created for him. ${c.heldBy.get('curated') === 1 ? 'One curated hold' : `${c.heldBy.get('curated') ?? 0} curated holds`} (§9), among them the`,
@@ -584,7 +592,8 @@ ERAS['1959-1977'] = {
     '(OCR) to *Nuntii*; *Nuntii gratulatomi* and *Nuntii gratulatori i* (OCR) to *Nuntii gratulatorii*; *Sollemnia canonizationis*',
     'and *Sollemnis canonizatio* to *Sollemnes canonizationes*; *Rescriptum ex audientia* (1974, the instruction on the',
     'pontifical secret) to *Rescriptum*; *Declaratio* (1965, on n. 23 of *Pastorale munus*) to a row of its own, no class. The',
-    'synod\'s part of 1977 (`II - SYNODUS EPISCOPORUM`) is a part, not a category, and is skipped. No heading is left `unknown`.',
+    'synod\'s parts of 1971 (`IV - DOCUMENTA SYNODI EPISCOPORUM`) and 1977 (`II - SYNODUS EPISCOPORUM`) are parts, not categories, read',
+    'under the pope since PR #88 as *Synodus Episcoporum*, not skipped. No heading is left `unknown`.',
   ],
   radioProse: (c) => [
     `The era prints ${c.radio} radio and radio-television messages under *Nuntii radiophonici* and its variants -- John XXIII's from`,
@@ -594,7 +603,7 @@ ERAS['1959-1977'] = {
     `(${c.matched.length ? c.matched.map((m) => `\`${m}\``).join(', ') : 'none'}). That is the`,
     'count #27 asks for (`medium: radio`), recorded here and applied nowhere: no AAS-born record carries `medium`.',
   ],
-  partsSkippedNote: 'dicasteries, tribunals, offices, secretariats, commissions, the council, the synod, the death of John XXIII and the conclave of 1963',
+  partsSkippedNote: 'dicasteries, tribunals, offices, secretariats, commissions, the council, the death of John XXIII and the conclave of 1963',
 };
 ERAS['1979-2014'] = {
   title: '# The AAS volumes of 1979–2002 and the index PDFs of 2010–2014 (AAS 71–94, 102, 103, 105, 106): the phase-2b-ii-c report',
@@ -763,7 +772,7 @@ ERAS['1979-2014'] = {
     `(${c.matched.length ? c.matched.map((m) => `\`${m}\``).join(', ') : 'none'}). That is the`,
     'count #27 asks for (`medium: radio`), recorded here and applied nowhere: no AAS-born record carries `medium`.',
   ],
-  partsSkippedNote: 'dicasteries, tribunals, commissions, councils, the synods of 1980 and 2001, the *sede vacante* and conclave of 2013, *Diarium*',
+  partsSkippedNote: 'dicasteries, tribunals, commissions, councils, the *sede vacante* and conclave of 2013, *Diarium*',
 };
 ERAS['1926-1930'] = {
   title: '# The AAS volumes of 1926–1930 (AAS 18–22): the phase-2b-iii-a report',
@@ -854,7 +863,8 @@ ERAS['1926-1930'] = {
     `3. **Seven incipits the OCR damaged are held, not guessed** (§9): \`ACTA, vol\` (a running header where the incipit should be),`,
     `   \`/Sacra aedes\` and \`/Supremi apostolatus\` (a stroke before the word), \`JE a quae ad Christi\`, \`II Santo Padre\` (the Italian *Il*),`,
     `   \`lanuensi in civitate\` (the OCR's *l* for *I*) and *Flagrantissimo illo\\**; each waits for a curated reading.`,
-    `4. **Dated years before the volume** (§7): ${c.epistulae ? '' : ''}four acts of 1923–1926 printed in the volumes of 1927–1928 -- *Cum religio*`,
+    `4. **Dated years before the volume** (§7): ${c.epistulae ? '' : ''}five acts of 1921–1926 printed in the volumes of 1927–1928 -- Benedict XV's constitution`,
+    `   *Suprema, quam gerimus* (21 July 1921, AAS 20 p. 297, under the \`ACTA BENEDICTI XV. P. M.\` heading read since PR #88), *Cum religio*`,
     `   (12 June 1923, AAS 19 p. 397), *Ad sacram Petri Sedem* and *De more Romanorum Pontificum* (1925), *Decimo sexto reparatae* (1926) --`,
     `   all created under their own dates, the volume year being the citation's.`,
     `5. **Documents of the era's pope dated in the volume years without a reference** (§11): twelve, of which four are of the formal`,
@@ -1640,6 +1650,14 @@ p('listed in §6 with a belief); *Created* and *Held* partition them, with the a
 p('creator\'s rules (§8, §9). *Dated > 1 year before the volume* counts the acts a volume publishes late (spec §2: an entry can be');
 p('dated years earlier; 1917 prints letters of 1910 and 1915). *Documents of the popes without an entry* counts the harvested');
 p('shelf documents of the source\'s popes dated in the volume year that carry no `acta` (§11).');
+{
+  // *Popes* names the index's pope parts; *Created* counts every record of the source, a synod's own acts too (PR #88's second review).
+  const synodCreated = SAMPLE.map((s) => [s.key, creation.created.filter((c) => sourceKeyOf(c.entry) === s.key && c.record.issuerType === 'synod').length] as const).filter(([, n]) => n > 0);
+  if (synodCreated.length > 0) {
+    p(`*Popes* names the pope parts the index prints; *Created* also counts the acts created under a synod (\`syn:\`, ACTA_SYNOD_ACTS), not`);
+    p(`a pope's: ${synodCreated.map(([k, n]) => `${k} ${n}`).join(', ')}.`);
+  }
+}
 p();
 {
   const byHow = new Map<string, number>();
@@ -1678,7 +1696,8 @@ p();
       return { formalWithoutEntry: formal.length, formalReadings: byKind };
     })(),
     createdPageRead: created.filter((c) => c.entry.pageSource === 'reading').map((c) => c.entry),
-    createdAddresses: created.filter((c) => isAddressEntry(c.entry)).map((c) => ({ entry: c.entry, provisional: c.record.idStatus === 'provisional', title: c.record.title })),
+    createdAddresses: created.filter(isAddressCreated).map((c) => ({ entry: c.entry, provisional: c.record.idStatus === 'provisional', title: c.record.title })),
+    synodProvisional: created.filter((c) => c.record.issuerType === 'synod' && c.record.idStatus === 'provisional').length,
     createdIn: (category, issuerId) => created.filter((c) => catId(c.entry) === category && (issuerId === undefined || c.record.issuerId === issuerId)).length,
     heldIn: (category, reason, issuerId) => creation.held.filter((h) => catId(h.entry) === category && (reason === undefined || h.reason === reason)
       && (issuerId === undefined || POPE_ISSUERS[h.entry.pope] === issuerId)).length,
@@ -1723,6 +1742,15 @@ for (const c of ACTA_CATEGORIES) {
 p();
 p(`Parts skipped per source (${ERA.partsSkippedNote}): `
   + sampleKeys.map((k) => `${k}: ${parsedAll.get(k)?.skippedParts.map(md).join(', ') || '—'}`).join('; ') + '.');
+{
+  // The synod's own parts are read, not skipped (PR #88): listed apart, so the line above cannot be read as holding them.
+  const synodParts = sampleKeys.filter((k) => (parsedAll.get(k)?.synodParts.length ?? 0) > 0);
+  if (synodParts.length > 0) {
+    p();
+    p('Synod parts read under the volume\'s pope, not skipped (their lines reach the synod\'s class rule, *Synodus Episcoporum*): '
+      + synodParts.map((k) => `${k}: ${parsedAll.get(k)!.synodParts.map(md).join(', ')}`).join('; ') + '.');
+  }
+}
 p();
 p('### Parser defects');
 p();
@@ -2052,7 +2080,9 @@ const HOLD_LABELS: Record<HoldReason, string> = {
   'incipit-suspect': 'An Acta Sanctae Sedis entry whose two-word incipit fails the sanity guard, or is held by name (ASS_INCIPIT_HOLDS): a reading of the store must settle the text',
   'date-suspect': 'An Acta Sanctae Sedis entry whose date falls outside the pontifical year its own dateline names: a reading of the store must settle it',
   'itinera-rule': 'An *Itinera Apostolica* line whose own words name no act of one class (itineraClass): awaits a curated row',
-  'listed-twice': 'An *Itinera Apostolica* line an address category lists at its date and page: the act indexed twice, its entry there kept',
+  'listed-twice': 'An *Itinera Apostolica* or synod line an address category lists at its date and page: the act indexed twice, its entry there kept',
+  'synod-rule': "A synod line naming the Pope as the act's author whose words name no act of one class (synodClass; the owner's ruling 1 of 2026-12-28)",
+  'synod-issued': 'An act the synod issued, not the Pope (synodClass), that no ACTA_SYNOD_ACTS row creates under its synod (the owner\'s ruling of 2026-12-28 on synod issuers)',
 };
 {
   const byReason = new Map<HoldReason, ActaHoldRow[]>();
@@ -2141,6 +2171,12 @@ p('|---|---|---|---|---|');
   p(`| **Popes of the AAS** | **${tb}** | **${ta}** | **${ts}** | **${tb + ta}** |`);
   // The shelf records of every issuer the registry has, so the registry total is the file's.
   p(`| **Registry** | **${docs.length}** | **${bornInDataAll.length}** | **${bornInData.length}** | **${allDocs.length}** |`);
+  // A synod's own acts (issuerType `synod`) are AAS-only records of no pope: in the registry row, not the popes' (PR #88's second review).
+  const synodBorn = bornInDataAll.filter((d) => d.issuerType === 'synod');
+  if (synodBorn.length > 0) {
+    p();
+    p(`The registry row also counts the ${synodBorn.length} AAS-only records of the synods (\`syn:\`, ${new Set(synodBorn.map((d) => d.issuerId)).size} synods), issued by no pope${bornInData.some((d) => d.issuerType === 'synod') ? `, ${bornInData.filter((d) => d.issuerType === 'synod').length} of them from this era` : ''}.`);
+  }
   // The ASS-born documents (ASS-born documents spec §6) are in the file's total, and in no
   // column: no AAS source prints them.
   const assBorn = allDocs.filter((d) => isAssShelf(d.source?.shelf)).length;

@@ -265,6 +265,8 @@ export interface ActaParseResult {
   popeHeadings: string[];
   /** Headings of the parts skipped (dicasteries, synod, conclave, Diarium), in order. */
   skippedParts: string[];
+  /** Headings of the synod's own parts, read under the volume's first pope (SYNOD_HEADING_RE), in order. */
+  synodParts: string[];
   /** Lines and entries the parser could not read, each with the category it was under. */
   defects: { category: string; message: string }[];
   stats: ActaParseStats;
@@ -519,7 +521,17 @@ const COLUMN_HEADER_RE = /^[\s.,'"•»-]*(?:(?:ANNO|MENSE|MUNSE|DIE|DXE|D1E|PA[
  * there drifted from this one (review of PR #61): it knew `ACTA` and `SACRA` and not `EX ACTIBUS`,
  * `SYNODUS EPISCOPORUM`, `CONCLAVE` or `SEDIS VACANTIS ACTA`.
  */
-export const PART_HEADING_RE = /^\s*(?:[A-Za-z0-9]{1,4}\.?\s*r?[–—-]\s*|[IVX]{1,4}\.\s+)?((?:ACTA\.?|EX ACTIBUS)\s+[A-Za-z].*|DIARIUM\s+[A-Z].*|CARDINALIUM COMMISSIO.*|SYNODUS EPISCOPORUM\s*|SEDIS VACANTIS ACTA\s*|CONCLAVE\s*)$/;
+export const PART_HEADING_RE = /^\s*(?:[A-Za-z0-9]{1,4}\.?\s*r?[–—-]\s*|[IVX]{1,4}\.\s+)?((?:ACTA\.?|EX ACTIBUS)\s+[A-Za-z].*|DIARIUM\s+[A-Z].*|CARDINALIUM COMMISSIO.*|SYNODUS EPISCOPORUM\s*|DOCUMENTA SYNODI EPISCOPORUM\s*|SEDIS VACANTIS ACTA\s*|CONCLAVE\s*)$/;
+/**
+ * The synod's headings (categories.ts, the *Synodus Episcoporum* row): `SYNODUS EPISCOPORUM`,
+ * `ACTA SYNODI EPISCOPORUM` (2014-2024), `DOCUMENTA SYNODI EPISCOPORUM` (AAS 63 (1971), 72 (1980))
+ * and `ACTA SYNODALIA` (AAS 72 (1980) 584). Numbered as the open pope part's next category, the
+ * heading is a category of that part; otherwise it is a part of its own, read under the
+ * volume's first pope (the acts it prints are the pope's or the synod's: the owner's ruling 1
+ * of 2026-12-28, "whether acts are attributed to a Pope or to a synod, we should still harvest
+ * them"). Either way its lines reach the creator, which tells the two apart (create.ts, synodClass).
+ */
+export const SYNOD_HEADING_RE = /^(?:SYNODUS EPISCOPORUM|ACTA SYNODI EPISCOPORUM|DOCUMENTA SYNODI EPISCOPORUM|ACTA SYNODALIA)\s*$/;
 /** `ACTA PII PP. X.`, `ACTA IOANNIS PAULI PP. II`, `ACTA BENEDICTI XVI`, `ACTA FRANCISCI PP.`: name words, optional `PP.`, optional numeral. */
 const POPE_PART_RE = /^ACTA\s+([A-Z][A-Z0-9]*(?:\s+[A-Z][A-Z0-9]*)*?)(?:\s+PP\.?)?(?:\s+([IVXL]+))?\.?\s*$/;
 /** The heading repeated after itself, with or without a part numeral between: `X. I. — ACTA PII PP. X.` */
@@ -535,7 +547,9 @@ export const normalisePopeHeading = (heading: string): string => {
   // AAS 3 (1911) 675: the layout mode sets the heading twice on one line, the second with
   // its numeral (`ACTA PII PP. X. I. — ACTA PII PP. X.`) -- the text layer holds it twice
   // and only that page of the fixtures does. Read once, as the printed heading is.
-  const once = heading.replace(/\s+/g, ' ').trim().replace(DOUBLED_HEADING_RE, '$1');
+  // AAS 20 (1928) 1 heads Benedict XV's part `I. - ACTA BENEDICTI XV. P. M.` (*Pontificis
+  // Maximi*, printed after his death): the title is not part of the genitive.
+  const once = heading.replace(/\s+/g, ' ').trim().replace(DOUBLED_HEADING_RE, '$1').replace(/\.?\s+P\.\s?M\.$/, '');
   const words = once.toUpperCase().replace(/^ACTA\.\s/, 'ACTA ').replace(/^EX ACTIBUS\s/, 'ACTA ').split(' ');
   // No pope of the AAS bears a numeral with an L (the highest is XXIII): an L in the
   // last word is the OCR's lower-case l for I.
@@ -1371,9 +1385,11 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
   const stats: ActaParseStats = { lines: 0, pageLines: 0, harvestedPageLines: 0, harvestedEntries: 0, dateLines: 0, entries: 0, monthOnly: 0, withoutPage: 0, subItems: 0, translations: 0, consumed: 0, recovered: 0 };
   const result: ActaParseResult = {
     volume, year, ...(opts.part ? { part: opts.part } : {}),
-    entries: [], pageless: [], unseenHeadings: [], unmappedPopes: [], popeHeadings: [], skippedParts: [], defects: [], stats,
+    entries: [], pageless: [], unseenHeadings: [], unmappedPopes: [], popeHeadings: [], skippedParts: [], synodParts: [], defects: [], stats,
   };
   let pope: string | null = null;
+  // The pope of the volume's first pope part, under whom a synod part is read (SYNOD_HEADING_RE).
+  let firstPope: string | null = null;
   let category: string | null = null;
   // The roman numeral of the last category heading of the open pope part (0 at a part
   // heading): a `SYNODUS EPISCOPORUM` heading numbered as the next category is one.
@@ -1498,10 +1514,31 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
     // SYNODUS EPISCOPORUM` after `VII – ITINERA APOSTOLICA` (the 2005 index PDF): a category
     // of the pope's part, its acts the pope's. `II - SYNODUS EPISCOPORUM` after the pope's
     // twelve categories (AAS 69, 1977) is the part it has always been. Spec §11.2; measured
-    // over every fixture: only 2001, 2005 and 2008 print the heading as a category.
-    const synodCategory = part !== null && pope !== null && /^SYNODUS EPISCOPORUM\s*$/.test(part[1]!) && numeralOf(line) === lastCategoryNumeral + 1;
+    // over every fixture: only 2001, 2005 and 2008 print the heading as a category -- and AAS
+    // 72 (1980), whose `XIII - DOCUMENTA SYNODI EPISCOPORUM` and `XIV - ACTA SYNODALIA` follow `XII -
+    // NUNTII TELEGRAPHICI`: read as a part, `ACTA SYNODALIA` swallowed the next category, `XV - ITINERA
+    // APOSTOLICA`, and its 56 lines, silently (no defect, outside every count).
+    const synodHeading = part !== null && SYNOD_HEADING_RE.test(part[1]!.replace(/\s+/g, ' ').trim());
+    const synodCategory = synodHeading && pope !== null && numeralOf(line) === lastCategoryNumeral + 1;
     if (part && !synodCategory && !CONSISTORY_CATEGORY_RE.test(part[1]!.replace(/\s+/g, ' ').trim())) {
       flushDefect();
+      // The synod as a part of its own (`II - SYNODUS EPISCOPORUM`, AAS 69 (1977); `II – ACTA SYNODI
+      // EPISCOPORUM`, 2014-2024; `IV - DOCUMENTA SYNODI EPISCOPORUM`, AAS 63 (1971)): read under the
+      // volume's first pope, the heading its category (SYNOD_HEADING_RE).
+      if (synodHeading && firstPope !== null) {
+        pope = firstPope;
+        result.synodParts.push(line.replace(/\s+/g, ' ').trim());
+        // The heading without its part numeral, in any of the dashes PART_HEADING_RE accepts
+        // (`II — SYNODUS EPISCOPORUM`; PR #88's review).
+        headingLines = [part[1]!];
+        category = normaliseHeading(part[1]!);
+        lastCategoryNumeral = 0;
+        headingOpen = true;
+        prev = null;
+        // A date deferred from the part before dates nothing in this one (PR #88's review).
+        pending = null;
+        continue;
+      }
       const heading = normalisePopeHeading(part[1]!);
       // The 2006 index PDF (spec §11.2) heads the whole papal part `I — ACTA SUMMI
       // PONTIFICIS` and names the popes by unnumbered sub-headings under it (`ACTA
@@ -1519,6 +1556,7 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       const known = m ? popeForGenitive(`${m[1]} ${m[2] ?? ''}`) : null;
       if (known) {
         pope = known.pope;
+        firstPope ??= known.pope;
         result.popeHeadings.push(line.replace(/\s+/g, ' ').trim());
       } else if (m && /^[A-Z]+$/.test(m[1]!) && m[2] !== undefined) {
         // A pope's part the table does not list (`ACTA LEONIS PP. XIII`): parsed under
@@ -1533,6 +1571,7 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       lastCategoryNumeral = 0;
       headingOpen = false;
       prev = null;
+      pending = null;
       continue;
     }
 

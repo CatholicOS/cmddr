@@ -1,4 +1,5 @@
-export type IssuerType = 'ecumenical-council' | 'pope' | 'bishop';
+/** `synod`: an assembly of the Synod of Bishops or a particular synod, its id `syn:` (data/synods.json); the owner's ruling of 2026-12-28. */
+export type IssuerType = 'ecumenical-council' | 'pope' | 'bishop' | 'synod';
 export type IdStatus = 'minted' | 'provisional';
 
 /** One entry as scraped from an index page, before mapping. */

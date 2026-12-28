@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CatholicOS/cmddr/schema/synod.schema.json",
+  "title": "CMDDR Synod",
+  "description": "One row of data/synods.json: a synod that issues documents in its own name (issuerType 'synod'), one id per synod -- an assembly of the Synod of Bishops, or a particular synod. The vocabulary invariant 13 resolves a 'syn:' issuerId against. Carries no register, ceiling or assent: a synod's documents take their genre's (data/genres.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "label", "kind", "year", "convokedBy", "note"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^syn:synodus-[a-z0-9]+(?:-[a-z0-9]+)*-\\d{4}$",
+      "description": "'syn:synodus-episcoporum-{year}' for an assembly of the Synod of Bishops, the year it opened; 'syn:synodus-{region}-{year}' for a particular synod, the region in the Latin form the Acta print (synodus-nederlandiae). See the lost-sections spec, docs/superpowers/specs/2026-12-28-acta-index-lost-sections-design.md."
+    },
+    "label": { "type": "string", "description": "The synod's name in Latin, as the Acta print it (nominative)." },
+    "kind": { "enum": ["synod-of-bishops", "particular-synod"], "description": "An assembly of the Synod of Bishops (canons 342-348), or a particular synod of one Church's bishops convoked by the Pope." },
+    "assembly": { "enum": ["ordinary", "extraordinary", "special"], "description": "For a synod-of-bishops row: the kind of assembly (canon 345)." },
+    "year": { "type": "integer", "minimum": 1965, "description": "The year the synod opened; the id's year." },
+    "from": { "type": "string", "format": "date", "description": "The first day, where a source evidences it." },
+    "to": { "type": "string", "format": "date", "description": "The last day, where a source evidences it." },
+    "sessions": {
+      "type": "array", "minItems": 2,
+      "items": { "type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": { "from": { "type": "string", "format": "date" }, "to": { "type": "string", "format": "date" } } },
+      "description": "An assembly held in more than one session, each as the Acta print it."
+    },
+    "convokedBy": { "type": "string", "pattern": "^rp:[a-z0-9-]+$", "description": "The pope who convoked the synod (a CRPDR id)." },
+    "note": { "type": "string", "description": "The evidence for the row, quoted with where it was read." }
+  },
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "particular-synod" } } }, "then": { "not": { "required": ["assembly"] } } },
+    { "if": { "properties": { "kind": { "const": "synod-of-bishops" } } }, "then": { "required": ["assembly"] } }
+  ]
+}

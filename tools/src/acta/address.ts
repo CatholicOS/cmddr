@@ -4,7 +4,7 @@
  * creator and the pins (pinFor) read the same rule without importing each other.
  */
 import { categoryForHeading } from './categories.js';
-import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, curationKey, type AddressIncipitRow, type CreateAsRow } from './curation.js';
+import { ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_SYNOD_ACTS, curationKey, type AddressIncipitRow, type CreateAsRow, type SynodActRow } from './curation.js';
 import type { ActaEntry } from './index.js';
 
 /**
@@ -12,7 +12,7 @@ import type { ActaEntry } from './index.js';
  * occasions and addressees, not incipits. With the two sibling headings of the owner's ruling D
  * (spec §5.7).
  */
-export const ADDRESS_CATEGORIES: ReadonlySet<string> = new Set(['Homiliae', 'Sermones', 'Allocutiones', 'Concilium Vaticanum II (ritus)', 'Sollemnes canonizationes', 'Itinera Apostolica']);
+export const ADDRESS_CATEGORIES: ReadonlySet<string> = new Set(['Homiliae', 'Sermones', 'Allocutiones', 'Concilium Vaticanum II (ritus)', 'Sollemnes canonizationes', 'Itinera Apostolica', 'Synodus Episcoporum']);
 
 /**
  * The journeys' heading (categories.ts), created by the owner's ruling 4 of 2026-12-26 (the Acta's
@@ -38,8 +38,14 @@ export const ITINERA_WORDS = {
   addressee: /\b(?:episcop(?:os|is|um|o)|praesul(?:es|ibus|em|i)|cardinal(?:es|ibus)|legat(?:os|is|um|o)|corpus legatorum|cler(?:um|o|icis|icos)|sacerdot(?:es|ibus)|presbyter(?:os|is)|diacon(?:os|is)|religios(?:os|as|is)|auctoritat(?:es|ibus)|praesid(?:em|i)|regem|regi|imperatorem|praefect(?:um|o|os|is)|rector(?:es|ibus|em|i)|magistr(?:um|o)|academic(?:os|is)|professor(?:es|ibus)|iudae(?:os|is)|patriarch(?:am|ae)|lutheran(?:os|is)|(?:fratr|christian)\w*\b[^,;]{0,60}?\b(?:seiunct|separat)\w*|(?:nationum|gentium) oratores|oratores (?:gentium|nationum))\b/iu,
   /** A line summing up several acts (`allocutiones et homiliae habitae`, 1979). */
   summary: /\b(?:[Aa]llocutiones|[Hh]omiliae|[Ss]ermones|Delectae)\b/u,
-  /** An act of another kind: a prayer, a message or telegram, a declaration, a blessing, a letter. */
-  otherKind: /\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ll]itter\w*|[Ee]pistul\w*)\b|(?<![-\w])[Nn]unti(?:us|um|i)\b/u,
+  /**
+   * An act of another kind: a prayer, a message or telegram, a declaration, a blessing, a letter. *Apostolici
+   * Nuntii* is the Nuncio, not a message: the genitive of the place an address is given (AAS 72 (1980) 834, `Ad
+   * exterarum nationum Legatos in aedibus Apostolici Nuntii`; PR #88's review), as *Pro-Nuntii* already is
+   * (AAS 74 (1982), `in Apostolici Pro-Nuntii aedibus`). Nor is every *litterae* a letter: *litterarum studio deditam*
+   * (AAS 72 (1980) 533, students) and *compendiariis litteris* (735, an acronym) name none (PR #88's review).
+   */
+  otherKind: /\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ee]pistul\w*)\b|(?<!compendiariis )\b[Ll]itter\w*\b(?!\s+studi)|(?<![-\w])(?<!Apostolici )[Nn]unti(?:us|um|i)\b/u,
   /**
    * A prayer named as the setting of an address, not as the act: *ante* or *post* (*recitatas*) *preces*
    * (*orationem*, *precationem*), with the prayer's name in guillemets -- AAS 71 (1979) 1028, `allocutio, ante
@@ -92,6 +98,29 @@ export function itineraClass(entry: Pick<ActaEntry, 'category' | 'incipit' | 'de
   return { unread: 'no-act' };
 }
 
+/** The synod's heading (categories.ts): the Pope's acts and the synod's own under one heading (synodClass). */
+export const SYNOD = 'Synodus Episcoporum';
+
+/**
+ * The Pope named as the act's author on a synod line, in the genitive the index gives him there:
+ * `Summi Pontificis allocutio` (AAS 69 (1977) 625-631), `All. S.P.`, `Hom. S.P.` (2023-2024),
+ * `Beatissimi Patris`. A line that names him otherwise names the synod as the act's author: `quae
+ * Summus Pontifex rata habuit` (AAS 72 (1980) 215, the Dutch synod's conclusions), `Nuntius datus ab
+ * XI Coetu Generali` (2005 988), `Documentum Finale`, `Relatio Synodi`.
+ */
+export const SYNOD_POPE_AUTHOR = /\bSummi Pontificis\b|\bS\.\s?P\.(?=\s|$)|\bBeatissimi Patris\b/u;
+
+/**
+ * The class of a synod line (the owner's ruling 1 of 2026-12-28): an act the line names the Pope as
+ * the author of is read as a journeys line is (itineraClass), its class from its own words; any other
+ * act is the synod's, created under its `syn:` id from ACTA_SYNOD_ACTS (synodActRow) or else held `synod-issued`.
+ */
+export function synodClass(entry: Pick<ActaEntry, 'category' | 'incipit' | 'description'>): ReturnType<typeof itineraClass> | { synodIssued: true } {
+  const t = [entry.incipit, entry.description].filter((x): x is string => x !== null && x !== '').join(' ').replace(/\s+/g, ' ');
+  if (!SYNOD_POPE_AUTHOR.test(t)) return { synodIssued: true };
+  return itineraClass({ ...entry, category: SYNOD });
+}
+
 const flatLine = (t: string): string => t.replace(/\s+/g, ' ').trim();
 
 /**
@@ -105,6 +134,17 @@ export const createAsRow = (entry: ActaEntry, table: Readonly<Record<string, Cre
   if (entry.series === 'ASS') return undefined;
   const row = table[curationKey(entry)];
   return row !== undefined && flatLine(entry.raw).includes(flatLine(row.indexLine)) ? row : undefined;
+};
+
+/**
+ * The ACTA_SYNOD_ACTS row a synod act is created by (the owner's ruling of 2026-12-28 on synod
+ * issuers): the row at the entry's curation key whose quoted index line -- its lines joined by ` / `
+ * -- the entry's own line carries, as createAsRow reads its rows.
+ */
+export const synodActRow = (entry: ActaEntry, table: Readonly<Record<string, SynodActRow>> = ACTA_SYNOD_ACTS): SynodActRow | undefined => {
+  if (entry.series === 'ASS') return undefined;
+  const row = table[curationKey(entry)];
+  return row !== undefined && flatLine(entry.raw).includes(flatLine(row.indexLine.replace(/ \/ /g, ' '))) ? row : undefined;
 };
 
 /**

@@ -87,19 +87,33 @@ addressee, and a possible `regional` value are all deferred to [#4](https://gith
 | Encyclical | Pope | universal | Authentic Ordinary | Ordinary Universal | Can invoke the ordinary and universal magisterium (e.g. *Evangelium Vitae*). Formally a letter (*Litterae Encyclicae*, *Epistula Encyclica*), yet a genre of its own rather than a kind of Apostolic Letter (see *The brief and the encyclical* below). |
 | Apostolic Exhortation | Pope | universal | Authentic Ordinary | Authentic Ordinary | Typically post-synodal, hortatory. |
 | Apostolic Letter | Pope | universal | Authentic Ordinary | Ordinary Universal | Formal papal act in the pope’s own name (*Litterae Apostolicae*; vatican.va’s *Lettere Apostoliche* shelf): Latin incipit, entered in the acts, juridical effect. Spans universal teaching (*Ordinatio Sacerdotalis*, *Tertio Millennio Adveniente*) and local governance — erecting dioceses, proclaiming patrons (*Regionis Capitanatae*) — so `document.scope` is expected per document. *Ordinatio Sacerdotalis* is the exception within the genre, not the type. May bear the `in-forma-brevis` and `motu-proprio` *characteristics* listed below the table: the brief is an apostolic letter, not a genre of its own (see *The brief and the encyclical* below). |
-| Letter | Pope | local | Authentic Ordinary | Authentic Ordinary | Ordinary papal correspondence (*Epistula*; vatican.va’s *Lettere* shelf): someone is written to, on an occasion, usually in a vernacular, with no formal instrument behind it; titled by addressee and occasion, never by incipit. What separates it from the Apostolic Letter is form, not audience or weight — the *Letter to Artists* (1999) addresses the whole world and is still a letter. Weight is per statement, not per addressee. |
+| Letter | Pope, Synod | local | Authentic Ordinary | Authentic Ordinary | Ordinary papal correspondence (*Epistula*; vatican.va’s *Lettere* shelf): someone is written to, on an occasion, usually in a vernacular, with no formal instrument behind it; titled by addressee and occasion, never by incipit. What separates it from the Apostolic Letter is form, not audience or weight — the *Letter to Artists* (1999) addresses the whole world and is still a letter. Weight is per statement, not per addressee. A synod’s letter (*Litterae ad populum Dei*, AAS 115 (2023) 1254) is a letter too, issued in the synod’s name. |
 | Discourse / Address | Pope | universal | Authentic Ordinary | Authentic Ordinary | Pastoral vehicle; cannot host a definition. |
 | Homily | Pope | universal | Authentic Ordinary | Authentic Ordinary | |
 | Prayer | Pope | universal | Authentic Ordinary | Authentic Ordinary | |
 | Angelus / Regina Caeli | Pope | universal | Authentic Ordinary | Authentic Ordinary | A kind of Prayer (`broader: prayer`): the papal address given with the *Angelus Domini*, or with the *Regina Caeli* that replaces it in Eastertide, wherever the act’s own text shows it (vatican.va keeps most on its *Angelus* shelf, some among the speeches). The Marian prayer is the act; the address carries what teaching there is, assessed per statement. Views count its documents under Prayer too. |
 | Audience / Catechesis | Pope | universal | Authentic Ordinary | Authentic Ordinary | |
-| Message | Pope | universal | Authentic Ordinary | Authentic Ordinary | Covers both the annual World Day / Lent series and occasional messages to a congress, dicastery or body. Non-defining pastoral vehicle; sits beside Discourse, Homily and Audience. |
+| Message | Pope, Synod | universal | Authentic Ordinary | Authentic Ordinary | Covers both the annual World Day / Lent series and occasional messages to a congress, dicastery or body. Non-defining pastoral vehicle; sits beside Discourse, Homily and Audience. A synod’s message to the People of God (*Nuntius*, AAS 97 (2005) 988) is a message too, issued in the synod’s name. |
 | Urbi et Orbi | Pope | universal | Authentic Ordinary | Authentic Ordinary | A solemn papal **blessing** to the City and the World (vatican.va’s *Urbi et Orbi* shelf under *Messaggi*), with a plenary indulgence attached under the usual conditions — extended by the Apostolic Penitentiary to those who receive it by radio, television or internet. The blessing is the act; only the accompanying address carries teaching, assessed per statement. See *Acts that do not teach* below. |
+| Synodal Document | Synod | universal | Authentic Ordinary | Authentic Ordinary | The text a synod votes and issues in its own name: an assembly’s final document or report (*Documentum finale*, *Relatio Synodi*, *Relatio finalis*, *Breviarium*; *De iustitia in mundo*, 1971), a particular synod’s conclusions (*enuntiata ultima*, 1980). The synod is consultative and exercises no magisterium of its own: the lowest register and ceiling, and never infallible (invariant 5). Where the pope approves it and orders it published, he is recorded in `promulgatedBy`, as for a conciliar document; his approval does not change the issuer. See *The synod as issuer* below. |
 | Episcopal / Pastoral Letter | Bishop | local | Authentic Ordinary | Authentic Ordinary | An individual bishop shares in the ordinary universal magisterium only collegially, not through a local act. |
 | Episcopal Homily | Bishop | local | Authentic Ordinary | Authentic Ordinary | |
 
 Among the conciliar genres, presumptive weight descends **Constitution → Decree → Declaration**, even though the council’s
 *capacity* to define (the ceiling) is the same for each.
+
+#### The synod as issuer
+
+The *Acta* print, beside the Pope's acts, the documents a synod issues in its own name: an assembly of the Synod of Bishops'
+final document or report, its message or letter to the People of God, and the conclusions of a particular synod the Pope
+convoked (the Dutch bishops', 1980). Following the owner's ruling of 2026-12-28, such a document is filed under the synod,
+issuer type `synod`, with one issuer id per synod (`syn:synodus-episcoporum-2023`, `syn:synodus-nederlandiae-1980`), listed
+with its Latin name, kind, dates and convoking pope in [`data/synods.json`](data/synods.json). The synod is consultative: its
+documents rank below the papal acts, which the registry expresses by the lowest register and ceiling (Authentic Ordinary)
+and by never computing them infallible (SCHEMA.md, invariant 5). Where the Pope approved the document and ordered it
+published (*De iustitia in mundo*, 1971; the *Documentum finale* of 2024), he is recorded in `promulgatedBy`, as for a
+conciliar document, and the issuer does not change. A synod may issue a **Synodal Document**, a **Letter** or a **Message**;
+the Pope's own homilies and addresses at a synod remain his, under `rp:`.
 
 #### Constitution descriptive titles
 
@@ -568,7 +582,8 @@ Concrete documents live in [`data/documents/`](data/documents/), rendered as
 `mag:{issuer}/{incipit-slug}-{year}` — or `mag:{issuer}/{series-id}-{occasion-year}` for a document in an annual series (see
 *Numbered annual series* above) — and reference popes and councils by their
 [CRPDR](https://github.com/CatholicOS/crpdr) `rp:` and
-[COECDR](https://github.com/CatholicOS/coecdr) `oec:` identifiers. The registry is generated by
+[COECDR](https://github.com/CatholicOS/coecdr) `oec:` identifiers, and synods by the registry's own `syn:` ids,
+listed in [`data/synods.json`](data/synods.json) (see *The synod as issuer* above). The registry is generated by
 `npm run harvest` and checked by `npm run validate`; see
 [SCHEMA.md](SCHEMA.md#identifier-minting).
 

@@ -56104,6 +56104,48 @@
     }
   },
   {
+    "id": "mag:paulus-vi/discourse-address-1977-09-30",
+    "title": "Summi Pontificis allocutio, in Synodi aula",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-09-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 629
+    }
+  },
+  {
+    "id": "mag:paulus-vi/homily-1977-09-30",
+    "title": "Ineunte V Synodo Episcoporum, Summi Pontificis allocutio, in sacra aede Xystina Missam celebrantis",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-09-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 625
+    }
+  },
+  {
     "id": "mag:paulus-vi/homily-1977-10-03",
     "title": "Die canonizationis beati Sarbelii Makhlouf",
     "idStatus": "provisional",
@@ -56386,6 +56428,27 @@
       "volume": 69,
       "year": 1977,
       "page": 712
+    }
+  },
+  {
+    "id": "mag:paulus-vi/discourse-address-1977-10-29",
+    "title": "Exeunte Episcoporum Synodo, Summi Pontificis allocutio",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1977-10-29",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
+      "shelf": "aas/1977",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Synodus Episcoporum",
+    "acta": {
+      "series": "AAS",
+      "volume": 69,
+      "year": 1977,
+      "page": 631
     }
   },
   {

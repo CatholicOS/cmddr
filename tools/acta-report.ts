@@ -77,6 +77,8 @@ const cat = (e: ActaEntry): ActaCategory | null => categoryForHeading(e.category
 const catId = (e: ActaEntry) => cat(e)?.id ?? e.category;
 /** An entry of the address categories the homilies and addresses spec creates (create.ts ADDRESS_CATEGORIES); the readings below predate it. */
 const isAddressEntry = (e: ActaEntry) => ADDRESS_CATEGORIES.has(catId(e));
+/** A created record of the address rule: a synod's own act, created under the synod from a synod heading of ADDRESS_CATEGORIES, is no address (PR #88's review). */
+const isAddressCreated = (c: { entry: ActaEntry; record: { issuerType: string } }): boolean => isAddressEntry(c.entry) && c.record.issuerType !== 'synod';
 // An unregistered heading is 'unknown', never silently 'no': matchActa skips such an entry,
 // and the report must say so rather than count it among the categories not harvested.
 const harvestedness = (e: ActaEntry): 'yes' | 'partly' | 'no' | 'unknown' => cat(e)?.harvested ?? 'unknown';
@@ -306,10 +308,12 @@ p('   **shelf gap** of this kind, or since #72 a letter or message of a shelf no
     : ` all but ${sec6MonthOnly.length} a full date (${sec6MonthOnly.map((u) => `${label(u.entry)}, ${cite(u.entry)}, the month only`).join('; ')}):`));
 {
   // The address categories are not §6's (the join classes none of their entries), but the creator reads them: counted apart.
-  const addrCreated = creation.created.filter((c) => isAddressEntry(c.entry)).length;
+  // A synod's own act (issuerType `synod`, ACTA_SYNOD_ACTS) is of the create-only synod heading: neither §6's nor an address (PR #88's second review).
+  const synodCreated = creation.created.filter((c) => c.record.issuerType === 'synod').length;
+  const addrCreated = creation.created.filter(isAddressCreated).length;
   const addrHeld = creation.held.filter((h) => isAddressEntry(h.entry)).length;
-  p('   the creator made ' + (creation.created.length - addrCreated) + ' of them documents (§8) and held ' + (creation.held.length - addrHeld) + ' with a reason (§9)'
-    + (addrCreated + addrHeld > 0 ? `; of the address categories, which the homilies and addresses spec brings to the creator unmatched, it made ${addrCreated} and held ${addrHeld}.` : '.'));
+  p('   the creator made ' + (creation.created.length - addrCreated - synodCreated) + ' of them documents (§8) and held ' + (creation.held.length - addrHeld) + ' with a reason (§9)'
+    + (addrCreated + addrHeld + synodCreated > 0 ? `; of the address categories, which the homilies and addresses spec brings to the creator unmatched, it made ${addrCreated} addresses and homilies of the popes${synodCreated ? ` and ${synodCreated} acts of the synods (ACTA_SYNOD_ACTS)` : ''}, and held ${addrHeld}.` : '.'));
 }
 p('3. **The index\'s chronology is not reliable at the ditto mark — and once it was the parser.** Two acts the shelf holds are');
 p('   entered under the wrong month (*Vultum Dei quaerere* reads 29 July for 29 June; *De concordia inter Codices* 31 March for');
@@ -355,7 +359,7 @@ p('   (a page split `76 4`, ditto marks read `? ?`, a page glued to a footnote d
   const guard = creation.held.filter((h) => ['class-mismatch', 'possible-identity', 'near-miss', 'same-incipit-elsewhere'].includes(h.reason)).length;
   const collisions = creation.held.filter((h) => h.reason === 'id-collision').length;
   p(`8. **The shelves\' gaps are now documents, and the guard held ${guard}** (the four guard reasons of §9; ${collisions} more by the id-collision rule)**.** ${born.length} AAS-only documents (§8): `
-    + [...byClass].sort().map(([k, n]) => `${n} ${k}`).join(', ') + `; ${provisional} provisional (an act the index names without an incipit${born.some((c) => isAddressEntry(c.entry) && c.record.idStatus === 'provisional') ? ', or a homily or address whose head no `ACTA_ADDRESS_INCIPITS` row names an incipit, the owner\'s ruling 1' : ''}:`);
+    + [...byClass].sort().map(([k, n]) => `${n} ${k}`).join(', ') + `; ${provisional} provisional (an act the index names without an incipit${born.some((c) => isAddressCreated(c) && c.record.idStatus === 'provisional') ? ', or a homily or address whose head no `ACTA_ADDRESS_INCIPITS` row names an incipit, the owner\'s ruling 1' : ''}:`);
   p(`   ${[...provisionalByClass].sort().map(([k, n]) => `${n} ${k}`).join(', ')}),`);
   p('   and the rest minted from the index\'s incipit exactly as a shelf incipit mints. None carries `incipitLang`:');
   p(`   the index wraps the beatification letters\' Latin incipits in guillemets as it does vernacular ones (${quoted} of the ${minted} minted`);
@@ -399,7 +403,7 @@ if (unseenHeadings.size === 0) {
   p(`Unseen category headings: **${unseenHeadings.size}**, whose entries \`matchActa\` skipped and which count under no harvestedness above — `);
   p([...unseenHeadings].sort().map(([h, n]) => `*${md(h)}* (${n})`).join(', ') + '. Each needs a row of `categories.ts`. Parts skipped per');
 }
-p('year (dicasteries, synod, *Diarium*): ' + years.map((y) => `${y}: ${parsed.get(y)!.skippedParts.length}`).join('; ') + '.');
+p('year (dicasteries, commissions, institutes, *Diarium*; the synod\'s part is read under the pope since PR #88, not skipped): ' + years.map((y) => `${y}: ${parsed.get(y)!.skippedParts.length}`).join('; ') + '.');
 p();
 
 // Parser defects
@@ -679,7 +683,9 @@ const HOLD_LABELS: Record<HoldReason, string> = {
   'incipit-suspect': 'An Acta Sanctae Sedis entry whose two-word incipit fails the sanity guard, or is held by name (ASS_INCIPIT_HOLDS): a reading of the store must settle the text',
   'date-suspect': 'An Acta Sanctae Sedis entry whose date falls outside the pontifical year its own dateline names: a reading of the store must settle it',
   'itinera-rule': 'An *Itinera Apostolica* line whose own words name no act of one class (itineraClass): awaits a curated row',
-  'listed-twice': 'An *Itinera Apostolica* line an address category lists at its date and page: the act indexed twice, its entry there kept',
+  'listed-twice': 'An *Itinera Apostolica* or synod line an address category lists at its date and page: the act indexed twice, its entry there kept',
+  'synod-rule': "A synod line naming the Pope as the act's author whose words name no act of one class (synodClass; the owner's ruling 1 of 2026-12-28)",
+  'synod-issued': 'An act the synod issued, not the Pope (synodClass), that no ACTA_SYNOD_ACTS row creates under its synod (the owner\'s ruling of 2026-12-28 on synod issuers)',
 };
 {
   const byReason = new Map<HoldReason, ActaHoldRow[]>();

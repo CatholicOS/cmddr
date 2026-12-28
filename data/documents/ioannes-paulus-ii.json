@@ -7408,6 +7408,361 @@
     "sourceGenreLabel": "messages/communications"
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-02",
+    "title": "Ad Exc.mum Virum Mobutu Sese Seko, Rei publicae Zairensis Praesidem, habita: populorum libertas cives expeditos, sui muneris conscios, parere debet",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 421
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-03-1",
+    "title": "Ad Zairenses episcopos, Kinsasae congregatos, habita. rectum ordinariae potestatis exercitium artaque cum Ecclesia universa et Apostolica Sede unio, ad munus pastorale explendum pernecessaria",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 430
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-03-2",
+    "title": "Kinsasae ad Carmelitas sanctimoniales aliasque religiosas habita. oblatio suipsius ad Christum Sponsum extollitur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 440
+    },
+    "place": {
+      "id": "kinshasa",
+      "printed": "Kinsasae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-03-3",
+    "title": "Ad Exc.mos Viros Legatos apud Zairensem Rem publicam sedem habentes, in aedibus Apostolicae nuntiaturae coram admissos, habita: de aequis auxiliis ab omnibus civitatibus novis nationibus praestandis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-03",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 445
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-04-1",
+    "title": "Ad academicas auctoritates, professores et alumnos Publicae Zairensis Universitatis Kinsasae habita: doctrinae studium idem ac veritas valet",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 454
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-04-2",
+    "title": "Ad utriusque cleri presbyteros, in ecclesia Sacratissimi Cordis Iesu Kinsasae congregatos, habita: sacerdos mediator inter Deum et homines, Mediatore Christo Domino",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 460
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-05",
+    "title": "Ad Exc.mum Virum Dionysium Sassou-Nguesso, Rei publicae Popularis Congensis Praesidem, in Brazapolitana urbe habita: de mutuis inter Ecclesiam et Statum relationibus fovendis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 467
+    },
+    "place": {
+      "id": "brazzaville",
+      "printed": "Brazapolitana",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-05-05",
+    "title": "In urbe Brazapolitana, sacris ob pacem et iustitiam instaurandas Summo Pontifice litante, habita",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-05",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 469
+    },
+    "place": {
+      "id": "brazzaville",
+      "printed": "Brazapolitana",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-06",
+    "title": "Nairobiae, ad exterarum civitatum Legatos in aedibus Apostolicae nuntiaturae coram admissos, habita : ex insita Af ris dignitate nova iura, nostra aetate exercenda, oriuntur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-06",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 481
+    },
+    "place": {
+      "id": "nairobi",
+      "printed": "Nairobiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-07-1",
+    "title": "Ad Kenianos episcopos, in Apostolicae nuntiaturae sacello congregatos, habita: cura pastoralis erga familiam principem locum obtinere debet",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 493
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-07-2",
+    "title": "Nairobiae, ad Christianos fratres a Sede Apostolica seiunctos, habita: divisionis scandalum omnibus licitis mediis amovendum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-07",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 500
+    },
+    "place": {
+      "id": "nairobi",
+      "printed": "Nairobiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-08",
+    "title": "Ad Exc.mum Virum Hilla Limann, Ganae Praesidem, Accrae habita: cultura Afrorum propria, ad bonum spirituale spectans, accurate tuenda aliisque hominibus offerenda",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-08",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 502
+    },
+    "place": {
+      "id": "accra",
+      "printed": "Accrae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-09-1",
+    "title": "Ad Ganeanos episcopos Cumasiae habita. antiquae Afrorum traditiones, quae cum Christi evangelio componi possint, tuendae atque servandae sunt",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 513
+    },
+    "place": {
+      "id": "kumasi",
+      "printed": "Cumasiae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-09-2",
+    "title": "Accrae ad exterarum nationum Legatos habita adhortatio. inaequalitates inter homines sunt tollendae",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-09",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 520
+    },
+    "place": {
+      "id": "accra",
+      "printed": "Accrae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-10",
+    "title": "Ad Exc.mum Virum Felicem Houphouët-Boigny, Eburnei Litoris Praesidem: cultus atque humanitas aliorum populorum non sunt serviliter imitandi",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 530
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/letter-1980-05-13",
     "title": "Praeposito generali Instituti Fratrum Scholarum Christianarum, tertio ineunte saeculo a Societatis constitutione",
     "idStatus": "provisional",
@@ -7674,6 +8029,48 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-30-1",
+    "title": "Lutetiae Parisiorum ad Exc.mum Virum Valéry Giscard d'Estaing Rei publicae Gallicae Praesidem",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 687
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-30-2",
+    "title": "Ad presbyteros et diaconos in metropolitano Parisiensi templo congregatos habita: ex divina institutione sunt in Ecclesia ministri sacri qui in statu ipsorum proprio constituuntur",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 695
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/hallamensis-1980",
     "title": "Hallamensis",
     "idStatus": "minted",
@@ -7703,6 +8100,48 @@
       "volume": 72,
       "year": 1980,
       "page": 795
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-05-31",
+    "title": "Lutetiae Parisiorum ad Christianos fratres a Sede Apostolica seiunctos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-05-31",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 702
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-01",
+    "title": "Ad Galliae sacros Praesules in sacello Seminarii Parisiensis regionis congregatos: Concilium Vaticanum II in praxim sine glossa deducendum",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-06-01",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 723
     }
   },
   {
@@ -8255,6 +8694,69 @@
     }
   },
   {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-30-1",
+    "title": "Ad Exc.mum Virum Ioannem Baptistam de Figueiredo, Rei publicae Foederatae Brasiliae Praesidem, in aedibus « do Planalto » habita : sine Deo homo vere homo nequit esse",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-06-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 829
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-30-2",
+    "title": "Ad exterarum nationum Legatos in aedibus Apostolici Nuntii coram admissos: aequum virtutis iustitiae exercitium internam civitatum securitatem fovet",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-06-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 834
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/homily-1980-07-02",
+    "title": "In collatione sacri ordinis Presbyteralis habita. ex divina institutione laici pro clericis in muneribus ipsorum propriis substitui nequeunt",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-02",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 873
+    }
+  },
+  {
     "id": "mag:ioannes-paulus-ii/haidudoroghensis-1980",
     "title": "Haidudoroghensis",
     "idStatus": "minted",
@@ -8280,6 +8782,32 @@
       "volume": 72,
       "year": 1980,
       "page": 985
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-07-10",
+    "title": "Ad Brasilienses sacros Praesules in urbe Fortalexiensi habita",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-07-10",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 944
+    },
+    "place": {
+      "id": "fortaleza",
+      "printed": "Fortalexiensi",
+      "source": "aas-index"
     }
   },
   {
