@@ -1,6 +1,6 @@
 # Homilies: the vatican.va cross-match: design
 
-**Status:** for the owner's approval. This is phase 2 of the homilies work, which [the homilies spec](2026-12-26-acta-homilies-and-addresses-design.md) §1.2 deferred.
+**Status:** approved by the owner (2026-12-27: "Homilies cross match design approved"); §8 added 2026-12-28. This is phase 2 of the homilies work, which [the homilies spec](2026-12-26-acta-homilies-and-addresses-design.md) §1.2 deferred.
 
 ## 1. Intent
 
@@ -35,7 +35,8 @@ The owner's rulings (2026-12-27):
 
 ## 3. What exists today
 
-- **The records:** 1,130 `homily` records were created from the AAS index: Benedict XV 1, Pius XI 5, Pius XII 22, John XXIII 13, Paul VI 64, John Paul I 1, John Paul II 284, Benedict XVI 282, Francis 458. Since PR #84 most have a `place`. Eleven of Francis's (the World Day for Consecrated Life) come from the `messages/consecrated_life` shelf, and they are the only homilies with a vatican.va URL.
+- **The records** (main at 2080299, after PRs #85-#90): 1,232 `homily` records, 1,221 of them created from the AAS index: Benedict XV 1, Pius XI 5, Pius XII 22, John XXIII 13, Paul VI 65, John Paul I 1, John Paul II 386, Benedict XVI 282, Francis 456. 407 have a `place`. Eleven of Francis's (the World Day for Consecrated Life) come from the `messages/consecrated_life` shelf, and they are the only homilies with a vatican.va shelf URL.
+- **The homilies shelves' year pages are not the formal shelves' shape.** An item's heading opens with the date, or prints none (`1° luglio 1980, Santa Messa per i giovani a Belo Horizonte`; `Omelia nella Santa Messa all'arrivo a Brasilia`), where `parseShelfIndex` reads a trailing `(date)`. The homilies need their own item reader; the URL's `_YYYYMMDD_` group dates an item whose heading prints none.
 - **The holds:** some *Acta* homily lines are held. They are mostly *Itinera* lines that name only the rite (`itinera-rule`), and some are curated holds (see the join report and the addresses report).
 - **The harvest:** `tools/src/mappings/pontiffs.ts` lists the shelves harvested for each pope (`POPES[].shelves`), and no pope's list has `homilies`. `tools/src/harvest/shelfPages.ts` already resolves year-partitioned shelves (a landing page that links to `/{shelf}/YYYY.index.html`), and `shelf.ts` parses the items of a page. Fixtures are named by `fixtureName(pageSlug, shelf, year)`.
 - **The precedent for joining an *Acta*-born record:** SCHEMA, `source`, says: "When vatican.va later shelves an act the registry created from the *Acta*, the shelf record takes the pinned *Acta*-born id … and files the `aas/` or `ass/` shelf in `alsoShelvedAs`." This phase reverses the direction. The *Acta*-born record stays the record, and the shelf adds its fields to it, because no shelf homily may become a record of its own.
@@ -117,3 +118,14 @@ The report also states the ASS measurement (§2) as a computed count.
 - How a homily is told from a greeting in a shelf title (§5.2, last point). Derive the rule from the titles, with counts, and stop to bring it to the owner if it is unclear.
 - The fixture layout within the existing naming, and whether the fetch is a mode of the existing fetch tool or a new one.
 - The order of the tasks, and measuring before applying as phase 1 did: a measurement report first, then the joins.
+
+## 8. Also in this phase (2026-12-28)
+
+The owner asked for the plan to cover two open items from PR #89 and PR #90 ("Yes" to the plan covering them).
+
+### 8.1 The date conflicts
+- **The page prints another day than the index** (AAS 75-I (1983) 940, the Polish bishops at Jasna Góra: record 18 June, page 19 June; AAS 81 (1989) 218, *Vindobonae Iudaeis*: record 23 June, page and vatican.va 24 June). The act's page decides, as for the six journey acts PR #89 dated by their pages: an `ACTA_INDEX_CORRECTIONS` row each, quoting the page's date note, vatican.va as corroboration. The ids follow the date (drafts).
+- **Only vatican.va gives another day** (AAS 72 (1980) 937, Fortaleza: the page *Die 8 m. Iulii*, vatican.va 9 July; AAS 75-I (1983) 729, San Salvador: *Die 5 m. Martii*, vatican.va 6 March; AAS 78 (1986) 28, Lomé: *Die 9 m. Augusti*, vatican.va 8 August). The *Acta*'s date stands ("Let's stick with what the Acta print, with vatican.va adding links only"). Each is joined by a curated `HOMILY_SHELF_JOINS` row (§5.4, a day off), and the report lists it as a date disagreement settled for the *Acta*.
+
+### 8.2 The five common declarations without a place
+The declarations of 1965-12-07, 1967-10-28, 1995-06-29, 2000-11-09 and 2002-06-10 print no place, or two (PR #90). Their vatican.va pages are read: where a page names exactly one place of signing, the record gains it with `place.source: "vatican.va"` (§5.5), quoted on the `ACTA_COMMON_DECLARATIONS` row; where it names none or two, the record stays unplaced and the row says why. Invariant 26 admits a `vatican.va` place on a homily (§5.5) and on a common declaration.
