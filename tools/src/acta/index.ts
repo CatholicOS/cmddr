@@ -1528,11 +1528,15 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       if (synodHeading && firstPope !== null) {
         pope = firstPope;
         result.synodParts.push(line.replace(/\s+/g, ' ').trim());
-        headingLines = [headingText(line)];
-        category = normaliseHeading(headingText(line));
+        // The heading without its part numeral, in any of the dashes PART_HEADING_RE accepts
+        // (`II — SYNODUS EPISCOPORUM`; PR #88's review).
+        headingLines = [part[1]!];
+        category = normaliseHeading(part[1]!);
         lastCategoryNumeral = 0;
         headingOpen = true;
         prev = null;
+        // A date deferred from the part before dates nothing in this one (PR #88's review).
+        pending = null;
         continue;
       }
       const heading = normalisePopeHeading(part[1]!);
@@ -1567,6 +1571,7 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       lastCategoryNumeral = 0;
       headingOpen = false;
       prev = null;
+      pending = null;
       continue;
     }
 

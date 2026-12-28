@@ -905,6 +905,22 @@ PAG. 19Ö4 Oet. 7 Ad Sinarum gentem. - Ad Venerabiles Fratres 5
     expect(r.entries[0]!.description).toBe('Ecclesiae S. Agathae et S. Mariae Novae in Urbe ad honorem et praerogativas ecclesiarum stationalium evehuntur');
   });
 
+  it('gives a date deferred at the end of one part to nothing in the synod part after it (PR #88 review)', () => {
+    // The `» Apr. 4` of the last entry before the part heading would otherwise date the synod part's blank-dated first entry.
+    const r = parseActaIndex(volume(`                                   IV - LITTERAE APOSTOLICAE
+1934 Martii 5                   E religiosae pietatis. - Ecclesiae S. Agathae et S. Mariae
+                                      Novae in Urbe ad honorem et praerogativas ecclesia­
+   » Apr. 4                          rum stationalium evehuntur . 363
+                                   II — SYNODUS EPISCOPORUM
+                                Paterna caritas. - Sancta Teresia a Puero Iesu. Virgo, Pa­
+                                     trona principalis constituuntur dioecesis Floridensis 40`), { year: 1934, volume: 26, columnar: true });
+    expect(r.synodParts).toEqual(['II — SYNODUS EPISCOPORUM']);
+    // The em dash's numeral is no part of the category (PR #88 review): the heading resolves.
+    expect(r.unseenHeadings).toEqual([]);
+    expect(r.entries.map((e) => [e.category, e.date, e.page])).toEqual([['LITTERAE APOSTOLICAE', '1934-03-05', 363]]);
+    expect(r.entries.some((e) => e.date === '1934-04-04')).toBe(false);
+  });
+
   it('closes an entry whose page follows one space when a blank-dated entry comes next, and reads a hanging-indent entry', () => {
     // AAS 24 (1932) 420: *Sub anulo* and *Cum, aucto pastorum* print no date column; AAS 33 (1941) 533: the dated entries'
     // text sits right after the date while *Tui in S. C.* keeps the page's hanging indent, two columns short of the
