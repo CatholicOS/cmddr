@@ -41,7 +41,7 @@ import {
 } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { ACTA_POPES } from './src/acta/popes.js';
-import { ACTA_CREATE_AS, ACTA_CURATED_REFERENCES, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey } from './src/acta/curation.js';
+import { ACTA_CREATE_AS, ACTA_CURATED_REFERENCES, ACTA_DOSSIER_ACTS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey } from './src/acta/curation.js';
 import { pagelessKey, sidecarPath, type PagesSidecar } from './src/acta/recover.js';
 import { withoutPostCreationEnrichment } from './src/acta/with-angelus.js';
 import { itineraClass } from './src/acta/address.js';
@@ -69,8 +69,14 @@ const addressText = (xs: readonly CreatedAddress[]): string => {
   return `${nOf(xs.length, 'act', 'acts')} of the homily and address categories (${[...by].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, n]) => `*${k}* ${n}`).join(', ')})`;
 };
 /** The sentence closing an era's finding on its creations, for the address entries; '' where the era has none. */
-const addressesSentence = (xs: readonly CreatedAddress[]): string => xs.length === 0 ? ''
-  : ` Since the homilies and addresses spec (the owner's rulings of 2026-12-26) the creator also makes the era's ${addressText(xs)}, ${xs.filter((x) => x.provisional).length} of them provisional: an act takes the provisional id unless \`ACTA_ADDRESS_INCIPITS\` names its incipit (the owner's ruling 1).`;
+const addressesSentence = (xs: readonly CreatedAddress[]): string => {
+  if (xs.length === 0) return '';
+  // A dossier's act is minted from the incipit its ACTA_DOSSIER_ACTS row reads (create.ts toDossierDocument; PR #89's review).
+  const dossierIncipits = [...new Set(xs.map((x) => curationKey(x.entry)))]
+    .flatMap((k) => ACTA_DOSSIER_ACTS[k]?.acts.flatMap((a) => (a.incipit !== undefined ? [`*${a.incipit}*`] : [])) ?? []);
+  const dossier = dossierIncipits.length ? `, or, for an act of a dossier, \`ACTA_DOSSIER_ACTS\` reads one (${dossierIncipits.join(', ')})` : '';
+  return ` Since the homilies and addresses spec (the owner's rulings of 2026-12-26) the creator also makes the era's ${addressText(xs)}, ${xs.filter((x) => x.provisional).length} of them provisional: an act takes the provisional id unless \`ACTA_ADDRESS_INCIPITS\` names its incipit (the owner's ruling 1)${dossier}.`;
+};
 
 // The ASS have their own report (tools/ass-volumes-report.ts); this one reads the AAS.
 const AAS_SOURCES: readonly ActaSource[] = ACTA_SOURCES.filter((s) => s.kind !== 'ass');
