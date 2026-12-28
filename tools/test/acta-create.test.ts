@@ -1860,6 +1860,16 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     }
   });
 
+  it('reads no letter in *litterarum studio* or *compendiariis litteris* (AAS 72 (1980) 533, 735; PR #88 review)', () => {
+    // Both lines stay held, now for what they do name: a crowd, and no act.
+    expect(itineraClass(journey('Ad iuventam litterarum studio deditam, in urbe v. d. Yamoussoukro congregatam, habita'))).toEqual({ unread: 'crowd' });
+    expect(itineraClass(journey('Lutetiae Parisiorum ad eos qui conventui Consilii internationalis organismi compendiariis litteris UNESCO nuncupati affuere'))).toEqual({ unread: 'no-act' });
+    // A letter is still held.
+    for (const d of ['Litterae ad Episcopos', 'Epistula ad iuvenes', 'Per litteras salutat']) {
+      expect(itineraClass(journey(d)), d).toEqual({ unread: 'other-kind' });
+    }
+  });
+
   it('holds AAS 73 (1981) 64 by its curated row, the summary after *habita* naming the addressee the class rule reads', () => {
     const osnabrueck = journey('Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad benevolentiam in spe unitatis erga Christianos fratres a Sede Apostolica seiunctos omnes Summus Pontifex hortatur', { volume: 73, year: 1981, date: '1980-11-16', page: 64 });
     expect(itineraClass(osnabrueck)).toEqual({ genre: 'discourse-address' });

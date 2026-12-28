@@ -42,9 +42,10 @@ export const ITINERA_WORDS = {
    * An act of another kind: a prayer, a message or telegram, a declaration, a blessing, a letter. *Apostolici
    * Nuntii* is the Nuncio, not a message: the genitive of the place an address is given (AAS 72 (1980) 834, `Ad
    * exterarum nationum Legatos in aedibus Apostolici Nuntii`; PR #88's review), as *Pro-Nuntii* already is
-   * (AAS 74 (1982), `in Apostolici Pro-Nuntii aedibus`).
+   * (AAS 74 (1982), `in Apostolici Pro-Nuntii aedibus`). Nor is every *litterae* a letter: *litterarum studio deditam*
+   * (AAS 72 (1980) 533, students) and *compendiariis litteris* (735, an acronym) name none (PR #88's review).
    */
-  otherKind: /\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ll]itter\w*|[Ee]pistul\w*)\b|(?<![-\w])(?<!Apostolici )[Nn]unti(?:us|um|i)\b/u,
+  otherKind: /\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ee]pistul\w*)\b|(?<!compendiariis )\b[Ll]itter\w*\b(?!\s+studi)|(?<![-\w])(?<!Apostolici )[Nn]unti(?:us|um|i)\b/u,
   /**
    * A prayer named as the setting of an address, not as the act: *ante* or *post* (*recitatas*) *preces*
    * (*orationem*, *precationem*), with the prayer's name in guillemets -- AAS 71 (1979) 1028, `allocutio, ante
