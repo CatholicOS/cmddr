@@ -239,6 +239,7 @@ for (const e of entries) {
   if (x !== null) byVenue.push(`- ${sample(e)}: ${code(x.printed)} gives ${code(x.id)}, venue ${code(x.venue!)}`);
   else for (const c of readVenueCity(placeText(e))) venueRefused.push(c.printed);
 }
+const venueRefusedForms = [...new Set(venueRefused)].sort(cmp);
 const status = { auto: 0, reviewed: 0, unresolved: 0 };
 for (const e of g.values()) status[e.status]++;
 p('');
@@ -263,7 +264,7 @@ for (const l of overridden) p(l);
 p();
 p('### 7.2a The venue rule');
 p();
-p(`A line the reader reads no place for, and no override places, is read once more for a city closing a building phrase, \`in <building> (up to four words) <City>\` (*in Platea Maiore Bononiae*; \`readVenueCity\`, read.ts): the place is given only where the gazetteer already knows the form (\`resolveVenue\`, gazetteer.ts), so the rule adds no form to the gazetteer and never sets a reading aside (owner, 2026-12-27; venues-and-angelus-marker spec §2). ${byVenue.length} ${byVenue.length === 1 ? 'entry is' : 'entries are'} placed so; ${venueRefused.length} candidate ${venueRefused.length === 1 ? 'form' : 'forms'} the gazetteer does not know ${venueRefused.length === 1 ? 'is' : 'are'} refused${venueRefused.length === 0 ? '' : ` (${[...new Set(venueRefused)].sort(cmp).map(code).join(', ')})`}.`);
+p(`A line the reader reads no place for, and no override places, is read once more for a city closing a building phrase, \`in <building> (up to four words) <City>\` (*in Platea Maiore Bononiae*; \`readVenueCity\`, read.ts): the place is given only where the gazetteer already knows the form (\`resolveVenue\`, gazetteer.ts), so the rule adds no form to the gazetteer and never sets a reading aside (owner, 2026-12-27; venues-and-angelus-marker spec §2). ${byVenue.length} ${byVenue.length === 1 ? 'entry is' : 'entries are'} placed so; ${venueRefused.length} candidate ${venueRefused.length === 1 ? 'occurrence' : 'occurrences'}, of ${venueRefusedForms.length} distinct ${venueRefusedForms.length === 1 ? 'form' : 'forms'} the gazetteer does not know, ${venueRefused.length === 1 ? 'is' : 'are'} refused${venueRefusedForms.length === 0 ? '' : ` (${venueRefusedForms.map(code).join(', ')})`}.`);
 p();
 for (const l of byVenue) p(l);
 p();

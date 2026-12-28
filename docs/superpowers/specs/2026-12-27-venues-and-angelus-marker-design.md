@@ -50,7 +50,7 @@ Two safeguards apply, both in `resolveVenue` (gazetteer.ts), which `applyPlaces`
 - **11 newly placed, 0 changed, 0 ambiguous.**
 - Of the readings the reader already made, 10 agree with what the rule would read, so there is no collision. *In
   aëroportu urbis Puebla* keeps its reading.
-- 57 candidate forms the gazetteer does not know are refused. The places report §7.2a lists them. About 9 are real cities
+- 56 candidate occurrences, of 42 distinct forms the gazetteer does not know, are refused. The places report §7.2a lists the forms. About 9 are real cities
   the gazetteer lacks: *Modiciae* (Monza), *Daccae* (Dhaka), *Coloniae*, *Tusculi* (Frascati), *Temuci*, *Nagasakii*, ….
   A curated `PLACE_ROWS` form would let the gated rule read them.
 
