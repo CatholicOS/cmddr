@@ -1840,6 +1840,14 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     expect(twice.held.map((h) => [h.reason, h.note])).toEqual([['reprint', 'the index cites the act at pages 988, 1010; the citation of record needs an ACTA_REPRINTS row']]);
   });
 
+  it('reads the Nuncio\'s residence as the place of an address, not as a message (AAS 72 (1980) 834; PR #88 review)', () => {
+    expect(itineraClass(journey('Ad exterarum nationum Legatos in aedibus Apostolici Nuntii'))).toEqual({ genre: 'discourse-address' });
+    // A message is still held: the nominative, the accusative, and the genitive without *Apostolici*.
+    for (const d of ['Nuntius ad iuvenes', 'Per Apostolicum Nuntium universo Clero', 'Textus Nuntii ad christifideles']) {
+      expect(itineraClass(journey(d)), d).toEqual({ unread: 'other-kind' });
+    }
+  });
+
   it('holds AAS 73 (1981) 64 by its curated row, the summary after *habita* naming the addressee the class rule reads', () => {
     const osnabrueck = journey('Osnabrugae, in stadio « Illos-Höhe » ad Christifideles in diaspora Germaniae septemtrionalis et Scandiae commorantes habita ad firmam externamque catholicae Fidei professionem, ad benevolentiam in spe unitatis erga Christianos fratres a Sede Apostolica seiunctos omnes Summus Pontifex hortatur', { volume: 73, year: 1981, date: '1980-11-16', page: 64 });
     expect(itineraClass(osnabrueck)).toEqual({ genre: 'discourse-address' });

@@ -8694,7 +8694,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-30",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-30-1",
     "title": "Ad Exc.mum Virum Ioannem Baptistam de Figueiredo, Rei publicae Foederatae Brasiliae Praesidem, in aedibus « do Planalto » habita : sine Deo homo vere homo nequit esse",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -8712,6 +8712,27 @@
       "volume": 72,
       "year": 1980,
       "page": 829
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1980-06-30-2",
+    "title": "Ad exterarum nationum Legatos in aedibus Apostolici Nuntii coram admissos: aequum virtutis iustitiae exercitium internam civitatum securitatem fovet",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1980-06-30",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
+      "shelf": "aas/1980",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 72,
+      "year": 1980,
+      "page": 834
     }
   },
   {

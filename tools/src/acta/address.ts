@@ -38,8 +38,13 @@ export const ITINERA_WORDS = {
   addressee: /\b(?:episcop(?:os|is|um|o)|praesul(?:es|ibus|em|i)|cardinal(?:es|ibus)|legat(?:os|is|um|o)|corpus legatorum|cler(?:um|o|icis|icos)|sacerdot(?:es|ibus)|presbyter(?:os|is)|diacon(?:os|is)|religios(?:os|as|is)|auctoritat(?:es|ibus)|praesid(?:em|i)|regem|regi|imperatorem|praefect(?:um|o|os|is)|rector(?:es|ibus|em|i)|magistr(?:um|o)|academic(?:os|is)|professor(?:es|ibus)|iudae(?:os|is)|patriarch(?:am|ae)|lutheran(?:os|is)|(?:fratr|christian)\w*\b[^,;]{0,60}?\b(?:seiunct|separat)\w*|(?:nationum|gentium) oratores|oratores (?:gentium|nationum))\b/iu,
   /** A line summing up several acts (`allocutiones et homiliae habitae`, 1979). */
   summary: /\b(?:[Aa]llocutiones|[Hh]omiliae|[Ss]ermones|Delectae)\b/u,
-  /** An act of another kind: a prayer, a message or telegram, a declaration, a blessing, a letter. */
-  otherKind: /\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ll]itter\w*|[Ee]pistul\w*)\b|(?<![-\w])[Nn]unti(?:us|um|i)\b/u,
+  /**
+   * An act of another kind: a prayer, a message or telegram, a declaration, a blessing, a letter. *Apostolici
+   * Nuntii* is the Nuncio, not a message: the genitive of the place an address is given (AAS 72 (1980) 834, `Ad
+   * exterarum nationum Legatos in aedibus Apostolici Nuntii`; PR #88's review), as *Pro-Nuntii* already is
+   * (AAS 74 (1982), `in Apostolici Pro-Nuntii aedibus`).
+   */
+  otherKind: /\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ll]itter\w*|[Ee]pistul\w*)\b|(?<![-\w])(?<!Apostolici )[Nn]unti(?:us|um|i)\b/u,
   /**
    * A prayer named as the setting of an address, not as the act: *ante* or *post* (*recitatas*) *preces*
    * (*orationem*, *precationem*), with the prayer's name in guillemets -- AAS 71 (1979) 1028, `allocutio, ante

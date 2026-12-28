@@ -2456,7 +2456,8 @@ describe('the recovered-incipit shelf', () => {
     // Issue #81 settled (2026-12-27): +3, the Lateran pair of 23 September 1978 and the Warsaw Mass of 26 May 2006.
     // PR #86's rulings: +1, the Bologna Angelus of 1 October 2017 (AAS 109 (2017) 1102, ACTA_CREATE_AS).
     // The lost sections (2026-12-28): +37 provisional, 25 of the Pope (1977, 1980) and 12 of the synods (ACTA_SYNOD_ACTS).
-    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
+    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('keeps the two Leo XIV 2025 letters provisional, which AAS confirms have no incipit', () => {
@@ -3501,7 +3502,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // Its second review: 1979 +1 (AAS 71 (1979) 1028, an allocutio *ante recitatas preces « Angelus Domini »*); 1977 -1 (AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)).
     // Issue #81 settled (2026-12-27): 1978 +2 (the Lateran homily and the greeting at the Capitol, 23 September), 2006 +1 (the Warsaw Mass, 26 May).
     // The lost sections (2026-12-28): 1928 +1 (Benedict XV's part), 1977 +3 (Paul VI at the synod), 1980 +23 (22 journeys' acts
-    // and the Dutch synod), and the synods' own acts: 1971 +2, 2005 +2, 2014 +1, 2015 +1, 2018 +1, 2019 +1, 2023 +2, 2024 +1.
+    // and the Dutch synod; +1 PR #88's review, the Nunciature address of AAS 72 (1980) 834), and the synods' own acts: 1971 +2, 2005 +2, 2014 +1, 2015 +1, 2018 +1, 2019 +1, 2023 +2, 2024 +1.
     const bySource = new Map<string, number>();
     for (const d of born) bySource.set(sourceOf(d), (bySource.get(sourceOf(d)) ?? 0) + 1);
     expect(Object.fromEntries([...bySource].sort())).toEqual({
@@ -3515,7 +3516,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       '1969': 91, '1970': 81, '1971': 111, '1972': 91,
       '1973': 135, '1974': 126, '1975': 133, '1976': 137, '1977': 164,
       '1978': 111,
-      '1979': 153, '1980': 109, '1981': 63, '1982': 160, '1983-I': 127, '1984': 113, '1985': 88, '1986': 147, '1987': 119, '1988': 164, '1989': 150,
+      '1979': 153, '1980': 110, '1981': 63, '1982': 160, '1983-I': 127, '1984': 113, '1985': 88, '1986': 147, '1987': 119, '1988': 164, '1989': 150,
       '1990': 113, '1991': 100, '1992': 90, '1993': 96, '1994': 71, '1995': 56, '1996': 61, '1997': 42, '1998': 59, '1999': 71, '2000': 51, '2001': 67, '2002': 52,
       '2003': 57, '2004': 74, '2005': 74, '2006': 112, '2007': 97, '2008': 126, '2009': 122,
       '2010': 115, '2011': 92, '2012': 90, '2013': 122, '2014': 139,
@@ -3542,7 +3543,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // Issue #81 settled (2026-12-27): +3 (AAS 70 (1978) 746 and 747, 23 September 1978; AAS 98 (2006) 465, 26 May 2006).
     // PR #86's rulings: +1, the Bologna Angelus (AAS 109 (2017) 1102, ACTA_CREATE_AS).
     // The lost sections (2026-12-28): +38, 26 of the Pope (1928, 1977, 1980) and 12 of the synods (ACTA_SYNOD_ACTS).
-    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1  + 3 + 1 + 38); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
+    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1  + 3 + 1 + 38 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
     const byClass = new Map<string, number>();
     for (const d of born) byClass.set(cls(d), (byClass.get(cls(d)) ?? 0) + 1);
     expect(Object.fromEntries([...byClass].sort())).toEqual({
@@ -3586,7 +3588,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #86's rulings re-file 2 more addresses (Loreto 2019, Manama 2022) and create the Bologna Angelus of 2017.
     // The lost sections (2026-12-28): 22 addresses and 3 homilies of the Pope (1977, 1980), *Suprema, quam gerimus* (1928), and
     // the synods' own acts: 2 letters, 1 message, 9 synodal documents.
-      angelus: 11, 'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3, letter: 1317 + 2, message: 85 + 1, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
+    // PR #88's review: 1 address more, to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834).
+      angelus: 11, 'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22 + 1, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3, letter: 1317 + 2, message: 85 + 1, 'papal-bull': 133, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3624,8 +3627,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // Its second review: John Paul II +1 (AAS 71 (1979) 1028, the allocutio before the Angelus); Paul VI -1 (AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)).
     // Issue #81 settled (2026-12-27): John Paul I +2 (the Lateran pair), Benedict XVI +1 (the Warsaw Mass).
     // PR #86's rulings: Francis +1 (the Bologna Angelus, AAS 109 (2017) 1102).
+    // PR #88's review: John Paul II +1 (the Nunciature address, AAS 72 (1980) 834).
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 271 + 5 + 1, 'rp:benedictus-xvi': 841 + 13 + 1 + 1, 'rp:franciscus-i': 1735 + 77 + 10 + 1, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1 + 22, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1 + 3, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
+      'rp:benedictus-xv': 271 + 5 + 1, 'rp:benedictus-xvi': 841 + 13 + 1 + 1, 'rp:franciscus-i': 1735 + 77 + 10 + 1, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1 + 22 + 1, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1 + 3, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
       // The lost sections (2026-12-28): Benedict XV +1 (1928), Paul VI +3 (1977), John Paul II +22 (1980), and the synods' own acts.
       'syn:synodus-episcoporum-1971': 2, 'syn:synodus-episcoporum-2005': 2, 'syn:synodus-episcoporum-2014': 1, 'syn:synodus-episcoporum-2015': 1,
       'syn:synodus-episcoporum-2018': 1, 'syn:synodus-episcoporum-2019': 1, 'syn:synodus-episcoporum-2023': 3, 'syn:synodus-nederlandiae-1980': 1,
@@ -3714,7 +3718,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // its second review +1 (AAS 71 (1979) 1028, the allocutio before the Angelus). Issue #81 settled: +3 (AAS 70 (1978) 746, 747; 98 (2006) 465).
     // PR #86's rulings: +1, the Bologna Angelus (AAS 109 (2017) 1102).
     // The lost sections (2026-12-28): +37 provisional, 25 of the Pope (1977, 1980) and 12 of the synods (ACTA_SYNOD_ACTS).
-    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
+    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('creates the examples the sample report names (acta volumes spec §5)', () => {
@@ -3954,7 +3959,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // +1 the Marmolada allocutio before the Angelus (AAS 71 (1979) 1028; PR #83's second review).
     // +24 the lost sections (2026-12-28): the 22 journeys' acts of 1980 after its ACTA SYNODALIA, the Dutch synod's
     // conclusions (AAS 72 (1980) 215) and the 2014 synod's *Relatio Synodi* (AAS 106 (2014) 887).
-    expect(era).toHaveLength(201 + 2327 + 1 - 5 + 1 + 239 + 1 + 1 + 24);
+    // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
+    expect(era).toHaveLength(201 + 2327 + 1 - 5 + 1 + 239 + 1 + 1 + 24 + 1);
     // Every AAS-born record of a volume cites the whole-volume PDF (1983's part I by the name the index page gives
     // it), every one of an index PDF cites null; every 1983 reference carries part I; the popes are John Paul II and
     // Benedict XVI, and Francis since #72 (two letters and nine *Nuntii televisifici* of the 2013 and 2014 indexes;
