@@ -28,7 +28,7 @@ export interface GazetteerEntry {
   /** Every printed form that names this place. */
   forms: string[];
   /**
-   * The place's Italian and English names (its Wikidata labels, and SHELF_NAME_ROWS), for reading vatican.va's
+   * The place's Italian and English names (its Wikidata labels in `it`, `en` and `mul`, and SHELF_NAME_ROWS), for reading vatican.va's
    * shelf titles. Never read in the *Acta*: resolveForm reads `forms` only.
    */
   shelfNames?: string[];

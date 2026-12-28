@@ -92,6 +92,11 @@ describe('the shelf names (homilies cross-match)', () => {
     for (const [id, e] of g) if (e.shelfNames !== undefined) expect(e.shelfNames, id).toEqual([...new Set(e.shelfNames)].sort());
   });
 
+  it('names a place whose Wikidata name is language-neutral (mul), leaving none without a name', () => {
+    expect(g.get('baguio')!.shelfNames).toContain('Baguio');
+    for (const [id, e] of g) expect(e.shelfNames, id).toBeDefined();
+  });
+
   it('never reads a shelf name in the Acta', () => {
     expect(resolveForm(g, 'Varsavia')).toBeNull();
   });

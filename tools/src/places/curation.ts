@@ -1790,7 +1790,7 @@ export const PLACE_QUALIFIERS: Readonly<Record<string, { country: string; quote:
 export const SHELF_NAME_ROWS: Readonly<Record<string, { names: string[]; evidence: string }>> = {
   'st-peters-basilica': {
     names: ['Basilica Vaticana', 'Basilica di San Pietro'],
-    evidence: "John Paul II homilies 1980: 'Veglia Pasquale nella Basilica Vaticana'; 1985: 'Santa Messa per gli sposi nella Basilica di San Pietro'",
+    evidence: "John Paul II homilies 1980: 'Veglia Pasquale nella Basilica Vaticana'; 1983: 'Santa Messa per gli sposi nella Basilica di San Pietro'",
   },
   'st-peters-square': {
     names: ['Piazza San Pietro'],

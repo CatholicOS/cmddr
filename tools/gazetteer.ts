@@ -181,9 +181,9 @@ async function main(): Promise<void> {
   // An override naming no entry is reported, and fails the gazetteer's test.
   for (const o of PLACE_OVERRIDES) if (!entries.has(o.place)) process.stderr.write(`gazetteer: override ${o.key} names ${o.place}, which no entry has\n`);
 
-  // The names vatican.va's shelf titles may print: each item's Italian and English labels, and the curated rows.
+  // The names vatican.va's shelf titles may print: each item's Italian, English and language-neutral (`mul`) labels, and the curated rows.
   for (const id of Object.keys(SHELF_NAME_ROWS)) if (!entries.has(id)) throw new Error(`${id}: a shelf-name row, no such entry`);
-  const labels = await wd.labelsOf([...entries.values()].map((e) => e.wikidata), ['it', 'en']);
+  const labels = await wd.labelsOf([...entries.values()].map((e) => e.wikidata), ['it', 'en', 'mul']);
   for (const [id, e] of entries) {
     const names = [...new Set([...(labels.get(e.wikidata) ?? []), ...(SHELF_NAME_ROWS[id]?.names ?? [])])].sort();
     if (names.length > 0) e.shelfNames = names;

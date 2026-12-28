@@ -309,7 +309,10 @@
     "forms": [
       "Bacolod"
     ],
-    "status": "reviewed"
+    "status": "reviewed",
+    "shelfNames": [
+      "Bacolod"
+    ]
   },
   "baguio": {
     "wikidata": "Q1822",
@@ -318,7 +321,10 @@
     "forms": [
       "Baguio"
     ],
-    "status": "reviewed"
+    "status": "reviewed",
+    "shelfNames": [
+      "Baguio"
+    ]
   },
   "baku": {
     "wikidata": "Q9248",
@@ -703,7 +709,8 @@
     "status": "reviewed",
     "shelfNames": [
       "Cairo",
-      "Il Cairo"
+      "Il Cairo",
+      "القاهرة"
     ]
   },
   "camerino": {
@@ -778,7 +785,10 @@
     "forms": [
       "Carpii"
     ],
-    "status": "reviewed"
+    "status": "reviewed",
+    "shelfNames": [
+      "Carpi"
+    ]
   },
   "cartagena": {
     "wikidata": "Q657461",
@@ -987,7 +997,8 @@
     ],
     "shelfNames": [
       "Cologne",
-      "Colonia"
+      "Colonia",
+      "Köln"
     ]
   },
   "colombo": {
@@ -1505,6 +1516,7 @@
     ],
     "status": "reviewed",
     "shelfNames": [
+      "Freiburg",
       "Freiburg im Breisgau",
       "Friburgo in Brisgovia"
     ]
@@ -1672,7 +1684,8 @@
     ],
     "status": "reviewed",
     "shelfNames": [
-      "Gwangju"
+      "Gwangju",
+      "광주광역시"
     ]
   },
   "harare": {
@@ -1850,7 +1863,8 @@
     "status": "auto",
     "note": "the evidence bar: the one settlement or country whose Latin name is that of *Constantinopoli* (Wikidata: largest city in Turkey)",
     "shelfNames": [
-      "Istanbul"
+      "Istanbul",
+      "İstanbul"
     ]
   },
   "ivory-coast": {
@@ -2192,7 +2206,10 @@
     "forms": [
       "Legaspiae"
     ],
-    "status": "reviewed"
+    "status": "reviewed",
+    "shelfNames": [
+      "Legazpi"
+    ]
   },
   "leon": {
     "wikidata": "Q208151",
@@ -2287,6 +2304,7 @@
       "Olisipone"
     ],
     "shelfNames": [
+      "Lisboa",
       "Lisbon",
       "Lisbona"
     ]
@@ -2917,6 +2935,7 @@
     "status": "reviewed",
     "shelfNames": [
       "N'Djamena",
+      "Niǧāmīnā",
       "N’Djamena"
     ]
   },
@@ -3301,6 +3320,7 @@
     ],
     "status": "reviewed",
     "shelfNames": [
+      "Popenguine",
       "Senegalese patrol vessel Popenguine"
     ]
   },
@@ -3568,7 +3588,8 @@
     "status": "auto",
     "note": "the evidence bar: the one settlement or country whose Latin name is that of *Rigae* (Wikidata: capital and largest city of Latvia)",
     "shelfNames": [
-      "Riga"
+      "Riga",
+      "Rīga"
     ]
   },
   "rimini": {
@@ -3910,6 +3931,7 @@
     "status": "auto",
     "note": "the evidence bar: the one settlement or country whose Latin name is that of *Hispali* (Wikidata: municipality of Andalusia, Spain)",
     "shelfNames": [
+      "Sevilla",
       "Seville",
       "Siviglia"
     ]
@@ -3939,6 +3961,7 @@
     "note": "the evidence bar: the one settlement or country whose Latin name is that of *Scodrae* (Wikidata: city in northwestern Albania)",
     "shelfNames": [
       "Scutari",
+      "Shkodra",
       "Shkodër"
     ]
   },
@@ -4220,7 +4243,8 @@
     "status": "reviewed",
     "shelfNames": [
       "Teheran",
-      "Tehran"
+      "Tehran",
+      "Tehrān"
     ]
   },
   "temuco": {
