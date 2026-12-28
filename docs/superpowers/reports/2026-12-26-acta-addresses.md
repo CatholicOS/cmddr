@@ -6,8 +6,8 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 
 ## 0. The committed data is reproduced
 
-- *Acta*-born records in the committed `data/documents/`: 11065. Created by the comparison run: 4486; by the plain run: 11065.
-- **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned. Every id the comparison run creates is committed, and the committed ids it does not create are exactly the plain run's new records (the generator throws where neither run reproduces them, or where either of these fails).
+- *Acta*-born records in the committed `data/documents/`, excluding common declarations (both runs read the index without their route, `withoutDeclarations`): 11065. Created by the comparison run: 4486; by the plain run: 11065.
+- **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, excluding common declarations, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned. Every id the comparison run creates is committed, and the committed ids it does not create are exactly the plain run's new records (the generator throws where neither run reproduces them, or where either of these fails).
 - Shelf records read: 4975. Pins: 11098.
 
 ## 1. Totals

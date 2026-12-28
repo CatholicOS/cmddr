@@ -368,7 +368,7 @@ const reproducedBy: 'comparison' | 'plain' | 'pending' | null = sameIds(bornIds,
 if (reproducedBy === null) {
   const bornSet = new Set(bornIds);
   const diff = (ids: string[]) => { const s = new Set(ids); return `${ids.filter((id) => !bornSet.has(id)).slice(0, 10).join(', ') || 'none'} only in the run, ${bornIds.filter((id) => !s.has(id)).slice(0, 10).join(', ') || 'none'} only in data/`; };
-  throw new Error(`neither run reproduces the committed Acta-born records (${bornIds.length} committed): the comparison run creates ${beforeIds.length} (${diff(beforeIds)}); the plain run creates ${nowIds.length} (${diff(nowIds)})`);
+  throw new Error(`neither run reproduces the committed Acta-born records, the common declarations excluded (${bornIds.length} committed): the comparison run creates ${beforeIds.length} (${diff(beforeIds)}); the plain run creates ${nowIds.length} (${diff(nowIds)})`);
 }
 // After the harvest, the comparison run's records are still all committed, and the new records are
 // exactly the committed ones it does not create: the plain run adds, and moves or drops nothing.
@@ -451,9 +451,9 @@ p();
 
 p('## 0. The committed data is reproduced');
 p();
-p(`- *Acta*-born records in the committed \`data/documents/\`: ${bornIds.length}. Created by the comparison run: ${beforeIds.length}; by the plain run: ${nowIds.length}.`);
+p(`- *Acta*-born records in the committed \`data/documents/\`, excluding common declarations (both runs read the index without their route, \`withoutDeclarations\`): ${bornIds.length}. Created by the comparison run: ${beforeIds.length}; by the plain run: ${nowIds.length}.`);
 if (reproducedBy === 'pending') {
-  p(`- **Pending the next harvest:** the code has moved on since the data was harvested (the *Acta*'s deferred addresses spec, 2026-12-26). Every committed *Acta*-born record's act (reference, date and genre) is created by the plain run; the plain run adds **${pending!.added.length} records** the next harvest writes, and renumbers ${pending!.renumbered.length} provisional id${pending!.renumbered.length === 1 ? '' : 's'}, a stem having gained a member (the spec's constraints: listed, never silent): ${pending!.renumbered.map((r) => `${code(r.from)} → ${r.to.map(code).join(' or ')}`).join('; ') || 'none'}. The added records, by category: ${[...count(pending!.added, (c) => catId(c.entry))].sort((a, b) => cmp(a[0], b[0])).map(([k, n]) => `${md(k)} ${n}`).join(', ')}.`);
+  p(`- **Pending the next harvest:** the code has moved on since the data was harvested (the *Acta*'s deferred addresses spec, 2026-12-26). Every committed *Acta*-born record's act (reference, date and genre), the common declarations excluded, is created by the plain run; the plain run adds **${pending!.added.length} records** the next harvest writes, and renumbers ${pending!.renumbered.length} provisional id${pending!.renumbered.length === 1 ? '' : 's'}, a stem having gained a member (the spec's constraints: listed, never silent): ${pending!.renumbered.map((r) => `${code(r.from)} → ${r.to.map(code).join(' or ')}`).join('; ') || 'none'}. The added records, by category: ${[...count(pending!.added, (c) => catId(c.entry))].sort((a, b) => cmp(a[0], b[0])).map(([k, n]) => `${md(k)} ${n}`).join(', ')}.`);
   {
     // The added records an ACTA_CREATE_AS row creates, by id (the deferred addresses, Task 4b): each
     // is listed, as the renumbered ids are, so a row's effect on the data is never silent.
@@ -477,8 +477,8 @@ if (reproducedBy === 'pending') {
 }
 p(reproducedBy === 'pending' ? '- The rest of this report reads the plain run as the next harvest will write it.'
   : reproducedBy === 'comparison'
-  ? '- **Reproduced by the comparison run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest stands as before the spec (the generator throws where neither run reproduces them).'
-  : '- **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned. Every id the comparison run creates is committed, and the committed ids it does not create are exactly the plain run\'s new records (the generator throws where neither run reproduces them, or where either of these fails).');
+  ? '- **Reproduced by the comparison run:** its created ids equal the committed *Acta*-born ids, excluding common declarations, by count and by id: the harvest stands as before the spec (the generator throws where neither run reproduces them).'
+  : '- **Reproduced by the plain run:** its created ids equal the committed *Acta*-born ids, excluding common declarations, by count and by id: the harvest has applied the spec, and the new records below are committed and pinned. Every id the comparison run creates is committed, and the committed ids it does not create are exactly the plain run\'s new records (the generator throws where neither run reproduces them, or where either of these fails).');
 p(`- Shelf records read: ${now.docs.length}. Pins: ${pins.length}.`);
 p();
 
