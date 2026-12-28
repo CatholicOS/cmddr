@@ -512,8 +512,10 @@ ERAS['1959-1977'] = {
       `   *Conclavis* (1963), \`II - ACTA PAULI PP. VI\` (1964), \`I - ACTA PAULI PP. VI\` (1965–1977, with AAS 67's full stop). The`,
       `   synod's part of 1977 is numbered without the word (\`II - SYNODUS EPISCOPORUM\`, the pope's three allocutions at the fifth`,
       `   synod) and, like \`IV - DOCUMENTA SYNODI EPISCOPORUM\` (1971) and \`ACTA SYNODI EPISCOPORUM\` (2014–2024), is no longer skipped: since`,
-      `   the lost-sections fix (PR #88) a synod part is read under the volume's pope, its lines reaching the synod's class rule (the`,
-      `   Pope's acts created under him, the synod's own under its \`syn:\` id, every other line held with a reason).`,
+      `   the lost-sections fix (PR #88) a synod part is read under the volume's pope, its lines reaching the synod's class rule: a line`,
+      `   naming the Pope as the act's author is read as a journeys line is, created under him where its words or a curated row give`,
+      `   the class and held otherwise; the synod's own act is created under its \`syn:\` id only by an ACTA_SYNOD_ACTS row; every other`,
+      `   line is held with a reason.`,
     ];
   },
   reading2: (c) => {
@@ -1648,6 +1650,14 @@ p('listed in §6 with a belief); *Created* and *Held* partition them, with the a
 p('creator\'s rules (§8, §9). *Dated > 1 year before the volume* counts the acts a volume publishes late (spec §2: an entry can be');
 p('dated years earlier; 1917 prints letters of 1910 and 1915). *Documents of the popes without an entry* counts the harvested');
 p('shelf documents of the source\'s popes dated in the volume year that carry no `acta` (§11).');
+{
+  // *Popes* names the index's pope parts; *Created* counts every record of the source, a synod's own acts too (PR #88's second review).
+  const synodCreated = SAMPLE.map((s) => [s.key, creation.created.filter((c) => sourceKeyOf(c.entry) === s.key && c.record.issuerType === 'synod').length] as const).filter(([, n]) => n > 0);
+  if (synodCreated.length > 0) {
+    p(`*Popes* names the pope parts the index prints; *Created* also counts the acts created under a synod (\`syn:\`, ACTA_SYNOD_ACTS), not`);
+    p(`a pope's: ${synodCreated.map(([k, n]) => `${k} ${n}`).join(', ')}.`);
+  }
+}
 p();
 {
   const byHow = new Map<string, number>();
@@ -2161,6 +2171,12 @@ p('|---|---|---|---|---|');
   p(`| **Popes of the AAS** | **${tb}** | **${ta}** | **${ts}** | **${tb + ta}** |`);
   // The shelf records of every issuer the registry has, so the registry total is the file's.
   p(`| **Registry** | **${docs.length}** | **${bornInDataAll.length}** | **${bornInData.length}** | **${allDocs.length}** |`);
+  // A synod's own acts (issuerType `synod`) are AAS-only records of no pope: in the registry row, not the popes' (PR #88's second review).
+  const synodBorn = bornInDataAll.filter((d) => d.issuerType === 'synod');
+  if (synodBorn.length > 0) {
+    p();
+    p(`The registry row also counts the ${synodBorn.length} AAS-only records of the synods (\`syn:\`, ${new Set(synodBorn.map((d) => d.issuerId)).size} synods), issued by no pope${bornInData.some((d) => d.issuerType === 'synod') ? `, ${bornInData.filter((d) => d.issuerType === 'synod').length} of them from this era` : ''}.`);
+  }
   // The ASS-born documents (ASS-born documents spec §6) are in the file's total, and in no
   // column: no AAS source prints them.
   const assBorn = allDocs.filter((d) => isAssShelf(d.source?.shelf)).length;

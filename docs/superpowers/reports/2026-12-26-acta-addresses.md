@@ -18,9 +18,9 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 - Flags on pinned records: 777 by the plain run (50 §4.1, 727 §4.2 of the ungated report's split), 775 by the comparison run; new flags: 2 (§1.4).
 - ACTA_CREATE_AS rows: 62; created by the plain run: 62 (§10).
 
-### 1.1 New records per pope and category
+### 1.1 New records per issuer and category
 
-| Pope | Allocutiones | Concilium Vaticanum II (ritus) | Homiliae | Hortationes | Itinera Apostolica | Sermones | Sollemnes canonizationes | Synodus Episcoporum | Minted | Provisional | New records |
+| Issuer | Allocutiones | Concilium Vaticanum II (ritus) | Homiliae | Hortationes | Itinera Apostolica | Sermones | Sollemnes canonizationes | Synodus Episcoporum | Minted | Provisional | New records |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `rp:pius-ix` | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | 0 | 11 |
 | `rp:leo-xiii` | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 10 |
@@ -44,13 +44,13 @@ The **plain run** is the next harvest: the join (which runs no class rule for th
 | `syn:synodus-nederlandiae-1980` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 1 |
 | **Total** | 5018 | 2 | 1016 | 4 | 253 | 19 | 30 | 15 | 69 | 6288 | 6357 |
 
-The per-pope rows total 6357, the new count (the generator throws where they differ).
+The per-issuer rows total 6357, the new count (the generator throws where they differ): 6345 of the popes and 12 of 8 synods (`syn:`, the synods' own acts of their sections, created by ACTA_SYNOD_ACTS rows).
 
 ### 1.2 Every entry of the seven address categories, by outcome
 
-Every row reconciles: matched + new + re-created + held = index entries (the generator throws on a row that does not).
+Every row reconciles: matched + new + re-created + held = index entries (the generator throws on a row that does not). A row is the pope's part of the index the entries are printed in: a synod section is read under the volume's pope, and its *New* count includes the synod's own acts, created under the synod (§1.1).
 
-| Category | Pope | Index entries | Matched | New | Re-created | Held |
+| Category | Pope's part | Index entries | Matched | New | Re-created | Held |
 |---|---|---:|---:|---:|---:|---:|
 | Allocutiones | Benedictus XV | 11 | 0 | 6 | 0 | 5 |
 | Allocutiones | Benedictus XVI | 411 | 0 | 399 | 0 | 12 |

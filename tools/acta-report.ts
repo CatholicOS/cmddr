@@ -308,10 +308,12 @@ p('   **shelf gap** of this kind, or since #72 a letter or message of a shelf no
     : ` all but ${sec6MonthOnly.length} a full date (${sec6MonthOnly.map((u) => `${label(u.entry)}, ${cite(u.entry)}, the month only`).join('; ')}):`));
 {
   // The address categories are not §6's (the join classes none of their entries), but the creator reads them: counted apart.
+  // A synod's own act (issuerType `synod`, ACTA_SYNOD_ACTS) is of the create-only synod heading: neither §6's nor an address (PR #88's second review).
+  const synodCreated = creation.created.filter((c) => c.record.issuerType === 'synod').length;
   const addrCreated = creation.created.filter(isAddressCreated).length;
   const addrHeld = creation.held.filter((h) => isAddressEntry(h.entry)).length;
-  p('   the creator made ' + (creation.created.length - addrCreated) + ' of them documents (§8) and held ' + (creation.held.length - addrHeld) + ' with a reason (§9)'
-    + (addrCreated + addrHeld > 0 ? `; of the address categories, which the homilies and addresses spec brings to the creator unmatched, it made ${addrCreated} and held ${addrHeld}.` : '.'));
+  p('   the creator made ' + (creation.created.length - addrCreated - synodCreated) + ' of them documents (§8) and held ' + (creation.held.length - addrHeld) + ' with a reason (§9)'
+    + (addrCreated + addrHeld + synodCreated > 0 ? `; of the address categories, which the homilies and addresses spec brings to the creator unmatched, it made ${addrCreated} addresses and homilies of the popes${synodCreated ? ` and ${synodCreated} acts of the synods (ACTA_SYNOD_ACTS)` : ''}, and held ${addrHeld}.` : '.'));
 }
 p('3. **The index\'s chronology is not reliable at the ditto mark — and once it was the parser.** Two acts the shelf holds are');
 p('   entered under the wrong month (*Vultum Dei quaerere* reads 29 July for 29 June; *De concordia inter Codices* 31 March for');
