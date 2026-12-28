@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { ALLOCUTIONES_SUB_HEADING, itineraClass } from '../src/acta/address.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
-import { ACTA_DOSSIER_ACTS, ACTA_HOLDS, ACTA_PAGE_CORRECTIONS } from '../src/acta/curation.js';
+import { ACTA_CREATE_AS, ACTA_DOSSIER_ACTS, ACTA_HOLDS, ACTA_PAGE_CORRECTIONS } from '../src/acta/curation.js';
 import { dossierRow } from '../src/acta/create.js';
 import { categoryForHeading } from '../src/acta/categories.js';
 import type { DocumentRecord } from '../src/types.js';
@@ -48,7 +48,7 @@ describe('the journeys\' sub-heading as the address word (the owner\'s ruling 2 
   });
 
   it('creates the Kumasi seminarians\' address the sub-heading alone names (AAS 72 (1980) 518)', () => {
-    expect(at(72, 518).map((d) => [d.id, d.genre, d.place?.id])).toEqual([['mag:ioannes-paulus-ii/discourse-address-1980-05-09-3', 'discourse-address', 'kumasi']]);
+    expect(at(72, 518).map((d) => [d.id, d.genre, d.place?.id])).toEqual([['mag:ioannes-paulus-ii/discourse-address-1980-05-09-2', 'discourse-address', 'kumasi']]);
   });
 
   it('keeps the Hofburg address at 163 and creates the address to the sick at 160, the index\'s page corrected (AAS 76 (1984))', () => {
@@ -93,5 +93,28 @@ describe('the genre `note` (the owner\'s ruling of 2026-12-28)', () => {
     expect([d.genre, d.issuerId, d.date, d.acta?.page, d.sourceGenreLabel]).toEqual(['note', 'rp:franciscus-i', '2024-11-24', 1683, 'Nota']);
     expect(ACTA_HOLDS['2024:1683']!.reason).toContain('created as a note');
     expect(at(116, 1683)).toHaveLength(1);
+  });
+});
+
+describe('the journeys\' lines cross-checked with the vatican.va shelving (the owner\'s rulings 1 and 2 of 2026-12-28)', () => {
+  const homilyRows = Object.entries(ACTA_CREATE_AS).filter(([, r]) => r.genre === 'homily' && r.evidence.includes('check each text, and cross reference with the vatican.va shelving'));
+
+  it('files Yamoussoukro as a homily, citing the vatican.va homily the owner named', () => {
+    expect(ACTA_CREATE_AS['1980:533']!.evidence).toContain('https://www.vatican.va/content/john-paul-ii/fr/homilies/1980/documents/hf_jp-ii_hom_19800511_students-africa.html');
+    expect(at(72, 533).map((d) => [d.id, d.genre])).toEqual([['mag:ioannes-paulus-ii/homily-1980-05-11', 'homily']]);
+  });
+
+  it('quotes the page and a vatican.va homilies URL in every row the cross-check added', () => {
+    expect(homilyRows).toHaveLength(96);
+    for (const [key, r] of homilyRows) {
+      expect(r.evidence, key).toMatch(/^AAS \d+ \(\d{4}\) p\. \d+ /);
+      expect(r.evidence, key).toMatch(/https:\/\/www\.vatican\.va\/content\/john-paul-ii\/[a-z]{2}\/homilies\/\d{4}\/documents\/hf_jp-ii_hom_\d{8}_[^ ]+\.html/);
+    }
+  });
+
+  it('makes Fortaleza and Belo Horizonte homilies, and keeps Nancy, which vatican.va files among the speeches, an address', () => {
+    expect(at(72, 937).map((d) => d.genre)).toEqual(['homily']);
+    expect(at(72, 836).map((d) => d.genre)).toEqual(['homily']);
+    expect(at(81, 689).map((d) => [d.id, d.genre])).toEqual([['mag:ioannes-paulus-ii/discourse-address-1988-10-10', 'discourse-address']]);
   });
 });

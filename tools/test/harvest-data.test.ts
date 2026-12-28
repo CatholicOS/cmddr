@@ -3600,8 +3600,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #88's review: 1 address more, to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834).
     // the synods' own acts: 2 letters, 1 message, 9 synodal documents. The journeys' sub-heading (2026-12-28): 210 addresses,
     // 4 homilies, 5 prayers, 1 message; the Ukrainian dossier's letter and bull (its homily and two addresses among those);
-    // Francis's Nota, the genre `note`.
-      angelus: 11, 'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22 + 1 + 209, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3 + 4, letter: 1317 + 2 + 1, message: 85 + 1 + 1, note: 1, 'papal-bull': 133 + 1, prayer: 5, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
+    // Francis's Nota, the genre `note`. The vatican.va cross-check (owner's ruling 2, 2026-12-28): 96 of those addresses are homilies.
+      angelus: 11, 'apostolic-exhortation': 3, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22 + 1 + 209 - 96, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3 + 4 + 96, letter: 1317 + 2 + 1, message: 85 + 1 + 1, note: 1, 'papal-bull': 133 + 1, prayer: 5, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
