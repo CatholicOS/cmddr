@@ -92,22 +92,39 @@ function urlDate(url: string): string | null {
   return isoDate(year, Number(g.slice(4, 6)), Number(g.slice(6, 8)));
 }
 
+/**
+ * A shelf item read as no ShelfHomily: a heading that links nowhere (`unlinked`), which has no page
+ * to add to a record, or an item with no `h2` (`no-heading`; `text` is then the item's own text).
+ * Never dropped silently: the cross-match report lists them.
+ */
+export interface SkippedShelfItem {
+  pageSlug: string;
+  year: string;
+  reason: 'unlinked' | 'no-heading';
+  text: string;
+}
+
+/** The items of one shelf page; an item it cannot read goes to `skipped`, when given, else is warned of. */
 export function parseHomilyShelf(
-  html: string, pageSlug: string, issuerId: string, year: string,
+  html: string, pageSlug: string, issuerId: string, year: string, skipped?: SkippedShelfItem[],
 ): ShelfHomily[] {
   const $ = cheerio.load(html);
   const items: ShelfHomily[] = [];
+  const skip = (reason: SkippedShelfItem['reason'], text: string) => {
+    if (skipped) skipped.push({ pageSlug, year, reason, text });
+    else console.warn(`Skipping ${reason === 'unlinked' ? 'unlinked' : 'heading-less'} homily '${text}' (${pageSlug}/homilies)`);
+  };
 
   $('div.item').each((_, el) => {
     const $item = $(el);
     const $h2 = $item.find('h2').first();
-    if ($h2.length === 0) return;
+    if ($h2.length === 0) { skip('no-heading', $item.text().replace(/\s+/g, ' ').trim()); return; }
     const heading = $h2.text().replace(/\s+/g, ' ').trim();
 
     const url = resolveItemUrl($item, $h2);
     if (url === null) {
       // A heading that links nowhere has no page to add to a record.
-      console.warn(`Skipping unlinked homily '${heading}' (${pageSlug}/homilies)`);
+      skip('unlinked', heading);
       return;
     }
 
@@ -135,12 +152,20 @@ export function parseHomilyShelf(
 
 const fixture = (name: string) => readFileSync(`tools/fixtures/${name}.html`, 'utf8');
 
-export function loadHomilyShelves(): ShelfHomily[] {
-  return HOMILY_SHELVES.flatMap(({ pageSlug, issuerId }) => {
+/** Every homilies shelf as the fixtures list it: the items read, and the items skipped (SkippedShelfItem). */
+export function loadHomilyShelfListing(): { items: ShelfHomily[]; skipped: SkippedShelfItem[] } {
+  const skipped: SkippedShelfItem[] = [];
+  const items = HOMILY_SHELVES.flatMap(({ pageSlug, issuerId }) => {
     const landing = fixture(fixtureName(pageSlug, 'homilies'));
     const pages = resolveShelfPages(landing, 'homilies');
-    if (pages.kind === 'aggregate') return parseHomilyShelf(landing, pageSlug, issuerId, '');
+    if (pages.kind === 'aggregate') return parseHomilyShelf(landing, pageSlug, issuerId, '', skipped);
     return pages.years.flatMap((year) => parseHomilyShelf(
-      fixture(fixtureName(pageSlug, 'homilies', year)), pageSlug, issuerId, year));
+      fixture(fixtureName(pageSlug, 'homilies', year)), pageSlug, issuerId, year, skipped));
   });
+  return { items, skipped };
+}
+
+/** The items read; the skipped ones are the cross-match report's to list (loadHomilyShelfListing), so none is warned of here. */
+export function loadHomilyShelves(): ShelfHomily[] {
+  return loadHomilyShelfListing().items;
 }

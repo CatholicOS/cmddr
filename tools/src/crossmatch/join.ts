@@ -43,6 +43,15 @@ export interface HomilyJoin {
   by: 'url' | 'single' | 'place' | 'curated';
   /** The shelf title's place, where it resolves to exactly one gazetteer id (shelfPlaceOf). */
   place?: { id: string; printed: string };
+  /** For a join `by: 'place'`, the day's homily records the title's place chose among (for the report). */
+  candidates?: DocumentRecord[];
+}
+
+/** Step 5: several items reaching one record; `chosen` is the one item `isHomilyTitle` marks, absent where none or several are (all then ambiguous). */
+export interface TitleGroup {
+  record: DocumentRecord;
+  items: ShelfHomily[];
+  chosen?: ShelfHomily;
 }
 
 export interface HomilyJoinResult {
@@ -59,6 +68,8 @@ export interface HomilyJoinResult {
   placeDisagreements: { record: DocumentRecord; shelfPlace: string }[];
   /** An item whose `shelfKey` an earlier item has (one document linked in two languages): decided as that item, never twice. */
   sameDocument: { item: ShelfHomily; as: ShelfHomily }[];
+  /** Every step-5 group, decided or not: the measure of `isHomilyTitle` (for the report). */
+  titleGroups: TitleGroup[];
 }
 
 const CONTENT_URL = /^https?:\/\/[^/]+\/content\/[^/]+\/[^/]+\/(.+)$/;
@@ -216,7 +227,7 @@ export function joinHomilies(
 ): HomilyJoinResult {
   const r: HomilyJoinResult = {
     joins: [], ambiguous: [], dayOff: [], filedOtherwise: [], notHomily: [], undated: [], unmatched: [],
-    releasable: [], placeDisagreements: [], sameDocument: [],
+    releasable: [], placeDisagreements: [], sameDocument: [], titleGroups: [],
   };
   const byId = new Map(docs.map((d) => [d.id, d]));
   const byKey = new Map<string, DocumentRecord[]>();
@@ -226,9 +237,9 @@ export function joinHomilies(
     for (const u of new Set([d.source?.url, shelfUrlOf(d)])) if (u && CONTENT_URL.test(u)) push(byKey, shelfKey(u), d);
     push(byDay, `${d.issuerId}|${d.date}`, d);
   }
-  const join = (item: ShelfHomily, record: DocumentRecord, by: HomilyJoin['by']) => {
+  const join = (item: ShelfHomily, record: DocumentRecord, by: HomilyJoin['by'], candidates?: DocumentRecord[]) => {
     const place = shelfPlaceOf(item.title, g);
-    r.joins.push({ item, record, by, ...(place ? { place } : {}) });
+    r.joins.push({ item, record, by, ...(place ? { place } : {}), ...(by === 'place' && candidates ? { candidates } : {}) });
   };
 
   // One document listed in two languages is one item.
@@ -297,10 +308,11 @@ export function joinHomilies(
   // Step 5: several items reaching one record.
   for (const [id, group] of tentative) {
     const record = byId.get(id)!;
-    if (group.length === 1) { join(group[0]!.item, record, group[0]!.by); continue; }
+    if (group.length === 1) { join(group[0]!.item, record, group[0]!.by, group[0]!.candidates); continue; }
     const marked = group.filter((t) => isHomilyTitle(t.item.title));
+    r.titleGroups.push({ record, items: group.map((t) => t.item), ...(marked.length === 1 ? { chosen: marked[0]!.item } : {}) });
     if (marked.length === 1) {
-      join(marked[0]!.item, record, marked[0]!.by);
+      join(marked[0]!.item, record, marked[0]!.by, marked[0]!.candidates);
       for (const t of group) if (t !== marked[0]) r.notHomily.push(t.item);
     } else for (const t of group) r.ambiguous.push({ item: t.item, candidates: t.candidates });
   }
@@ -374,6 +386,7 @@ export function joinHomilies(
   r.undated.sort(byItem((x) => x));
   r.unmatched.sort(byItem((x) => x));
   r.releasable.sort(byItem((x) => x.item));
+  r.titleGroups.sort(byItem((x) => x.items[0]!));
 
   // Step 7: an Acta place the shelf title's one place does not agree with.
   for (const j of r.joins) {
