@@ -19,6 +19,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_YEARS, applyCuratedReferences, loadActaIndexes } from './src/acta/join.js';
+import { withoutPostCreationEnrichment } from './src/acta/with-angelus.js';
 import { isUnprintedYear, matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
@@ -528,8 +529,11 @@ p();
 const bornKey = (d: DocumentRecord) => `${d.issuerId}|${d.date}|${d.acta!.year}:${d.acta!.page}`;
 const bornByKey = new Map(bornInData.map((d) => [bornKey(d), d]));
 const dataIdOf = (d: DocumentRecord): string => bornByKey.get(bornKey(d))?.id ?? d.id;
-const normalised = (d: DocumentRecord): string => {
-  const { id: _id, place: _place, ...rest } = d;
+// The `with-angelus` characteristic is set aside too, on the records whose reference WITH_ANGELUS names: the harvest
+// adds it there after creation (applyWithAngelus); on any other record it stays a field difference,
+// and a record differing only by it is listed as expected enrichment.
+const normalised = (d: DocumentRecord, enriched = false): string => {
+  const { id: _id, place: _place, ...rest } = enriched ? d : withoutPostCreationEnrichment(d);
   return JSON.stringify(rest, Object.keys(rest).sort());
 };
 {
@@ -540,10 +544,15 @@ const normalised = (d: DocumentRecord): string => {
     const c = fromCreator.get(bornKey(d));
     return c !== undefined && normalised(c) !== normalised(d);
   }).map((d) => d.id);
+  const enriched = bornInData.filter((d) => {
+    const c = fromCreator.get(bornKey(d));
+    return c !== undefined && normalised(c) === normalised(d) && normalised(c, true) !== normalised(d, true);
+  }).map((d) => d.id);
   p(`The data carries **${bornInData.length}** AAS-only records and the creator, re-run here over the shelf records, produces **${creation.created.length}**`
     + (onlyData.length === 0 && onlyCreator.length === 0 && differing.length === 0
-      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign, and places, which the places pass writes after them).'
-      : ` — **not the same**: only in the data ${onlyData.map((id) => `\`${id}\``).join(', ') || '—'}; only from the creator ${onlyCreator.map((id) => `\`${id}\``).join(', ') || '—'}; differing in a field other than the id ${differing.map((id) => `\`${id}\``).join(', ') || '—'}.`));
+      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign, places, which the places pass writes after them, and the `with-angelus` characteristic, which the harvest adds after creation).'
+      : ` — **not the same**: only in the data ${onlyData.map((id) => `\`${id}\``).join(', ') || '—'}; only from the creator ${onlyCreator.map((id) => `\`${id}\``).join(', ') || '—'}; differing in a field other than the id ${differing.map((id) => `\`${id}\``).join(', ') || '—'}.`)
+    + (enriched.length === 0 ? '' : ` Expected enrichment, not a mismatch: ${enriched.length === 1 ? 'one record carries' : `${enriched.length} records carry`} the \`with-angelus\` characteristic the harvest adds after creation (WITH_ANGELUS): ${enriched.map((id) => `\`${id}\``).join(', ')}.`));
 }
 p();
 p('### Per year and category');

@@ -20,6 +20,6 @@ a site taking the country of the place it lies within (places and journeys spec 
 | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1984-05-05` † | Taeguae, in collatione sacri ordinis Presbyteralis habita | homily | `rp:ioannes-paulus-ii` | 1984-05-05 | *Homily at [Daegu](../by-place/daegu.md), 5 May 1984* | AAS 76 (1984) 976 |
 | `mag:ioannes-paulus-ii/homily-1984-05-06` † | Seuli, ob decretos Coreanis martyribus Sanctorum caelitum ho- | homily | `rp:ioannes-paulus-ii` | 1984-05-06 | *Homily at [Seoul](../by-place/seoul.md), 6 May 1984* | AAS 76 (1984) 990 |
-| `mag:ioannes-paulus-ii/homily-1989-10-08` † | Seuli, exeunte XLIV Eucharistico ab omnibus nationibus conventu | homily | `rp:ioannes-paulus-ii` | 1989-10-08 | *Homily at [Seoul](../by-place/seoul.md), 8 October 1989* | AAS 82 (1990) 157 |
+| `mag:ioannes-paulus-ii/homily-1989-10-08` † | Seuli, exeunte XLIV Eucharistico ab omnibus nationibus conventu | homily (with the Angelus) | `rp:ioannes-paulus-ii` | 1989-10-08 | *Homily with the Angelus at [Seoul](../by-place/seoul.md), 8 October 1989* | AAS 82 (1990) 157 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

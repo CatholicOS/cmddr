@@ -9,10 +9,11 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Switzerland](../by-country/CH.md) (`CH`)
 - Printed in the AAS index as: *Genavae*
 
-3 documents.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:paulus-vi/discourse-address-1969-06-10-3` † | In Aedibus Consilii Oecumenici Ecclesiarum Genavae habita | discourse-address | `rp:paulus-vi` | 1969-06-10 | *Address at [Geneva](geneva.md), 10 June 1969*, in Aedibus Consilii Oecumenici Ecclesiarum | *Genavae* | AAS 61 (1969) 503 |
 | `mag:ioannes-paulus-ii/discourse-address-1982-06-15-1` † | Genavae, ad eos qui LXVIII conventui Conferentiae ab omnibus nationibus de humano labore interfuere habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-06-15 | *Address at [Geneva](geneva.md), 15 June 1982* | *Genavae* | AAS 74 (1982) 992 |
 | `mag:ioannes-paulus-ii/discourse-address-1982-06-15-2` † | Genavae, in aedibus Instituti ad nuclei atomici conformationem investigandam, compendiariis litteris CERN nuncupati, habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-06-15 | *Address at [Geneva](geneva.md), 15 June 1982*, in aedibus Instituti | *Genavae* | AAS 74 (1982) 1006 |
 | `mag:ioannes-paulus-ii/discourse-address-1984-06-12` † | Genavae, ad fratres a plena communione Ecclesiae catholicae seiunctos, Consilii ab omnibus nationibus sodales | discourse-address | `rp:ioannes-paulus-ii` | 1984-06-12 | *Address at [Geneva](geneva.md), 12 June 1984* | *Genavae* | AAS 77 (1985) 23 |

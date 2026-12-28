@@ -12,7 +12,9 @@
  *   acts: there only the entry whose title (actaTitle) is the record's speaks for it, and failing one, no
  *   place is given and the record is listed in `sharedPage`, since one act must not take the other's place.
  * - An entry the reader reads no place for takes the place a curated override gives it (`printed: null`,
- *   resolveUnread: the line before's, AAS 63 (1971) 81 at Colombo's airport).
+ *   resolveUnread: the line before's, AAS 63 (1971) 81 at Colombo's airport); failing one, the city closing
+ *   a building phrase, where the gazetteer already knows its form (resolveVenues: *in Platea Maiore Bononiae*); a line
+ *   whose candidates resolve to two different places gives none and is listed in `conflicting`.
  * - One place per act. Its entries naming one place (or one place and a place it lies within, spec §7a:
  *   Fatima against Ourém is no conflict) give it; entries naming two different places, or a place beside a
  *   reading that does not resolve, give none and the record is listed in `conflicting` (plan, Review Focus 4).
@@ -30,7 +32,7 @@ import { ACTA_REPRINTS, ACTA_SHARED_PAGES, overrideKey } from '../acta/curation.
 import type { ActaEntry } from '../acta/index.js';
 import { actaTitle } from '../acta/create.js';
 import { PLACE_GENRES, type DocumentPlace, type DocumentRecord } from '../types.js';
-import { liesWithin, resolveReading, resolveUnread, type GazetteerEntry, type Resolved } from './gazetteer.js';
+import { liesWithin, resolveReading, resolveUnread, resolveVenues, type GazetteerEntry, type Resolved } from './gazetteer.js';
 import { placeKey, placesForEntries } from './read.js';
 
 /** The reference a record or an entry is matched by: `AAS:71:100`, `AAS:9-I:417`. */
@@ -101,9 +103,13 @@ export function applyPlaces(docs: DocumentRecord[], entries: readonly ActaEntry[
   for (const d of docs) {
     if (d.acta === undefined || d.genre === null || !PLACE_GENRES.has(d.genre)) continue;
     const ref = refOf(d.acta);
-    const placeOf = (e: ActaEntry): Resolved | null => {
+    // An entry's resolved readings: its reading, or failing one an override's place, or failing that every place
+    // the venue rule resolves on its line, all of them, so that two different ones reach decide's conflict check.
+    const placesOf = (e: ActaEntry): Resolved[] => {
       const r = readings.get(placeKey(e));
-      return r !== undefined ? resolveReading(gazetteer, r, e) : resolveUnread(gazetteer, e);
+      if (r !== undefined) return [resolveReading(gazetteer, r, e)];
+      const o = resolveUnread(gazetteer, e);
+      return o !== null ? [o] : resolveVenues(gazetteer, e);
     };
     let primary = own.get(ref) ?? [];
     if (primary.length > 1 && primary.some((e) => e.date === d.date)) primary = primary.filter((e) => e.date === d.date);
@@ -114,17 +120,14 @@ export function applyPlaces(docs: DocumentRecord[], entries: readonly ActaEntry[
       const titled = primary.filter((e) => actaTitle(e) === d.title);
       if (titled.length === 1) primary = titled;
       else {
-        if (primary.some((e) => placeOf(e) !== null)) out.sharedPage.push(d.id);
+        if (primary.some((e) => placesOf(e).length > 0)) out.sharedPage.push(d.id);
         continue;
       }
     }
     // In index order, whichever cites the page itself: decide's tie rule takes the earlier of two uncarried readings.
     const cited = [...new Set([...primary, ...(further.get(ref) ?? [])])].sort((a, b) => order.get(a)! - order.get(b)!);
     const resolved: Resolved[] = [];
-    for (const e of cited) {
-      const r = placeOf(e);
-      if (r !== null) resolved.push(r);
-    }
+    for (const e of cited) resolved.push(...placesOf(e));
     const decision = decide(gazetteer, resolved);
     if (decision.kind === 'none') continue;
     if (decision.kind === 'conflicting') { out.conflicting.push(d.id); continue; }

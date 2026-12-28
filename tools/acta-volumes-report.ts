@@ -43,6 +43,7 @@ import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/ac
 import { ACTA_POPES } from './src/acta/popes.js';
 import { ACTA_CREATE_AS, ACTA_CURATED_REFERENCES, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey } from './src/acta/curation.js';
 import { pagelessKey, sidecarPath, type PagesSidecar } from './src/acta/recover.js';
+import { withoutPostCreationEnrichment } from './src/acta/with-angelus.js';
 import { parseRate, harvestedParseRate, normalisePopeHeading, NESTED_TOC_HEADINGS, type ActaEntry, type ActaParseResult } from './src/acta/index.js';
 import { POPES } from './src/mappings/pontiffs.js';
 import { assignProvisionalOrdinals, bareProvisionalId } from './src/harvest/ordinals.js';
@@ -1952,15 +1953,20 @@ p();
 p('## 8. Created from the Acta');
 p();
 {
-  const normalised = (d: DocumentRecord): string => { const { id: _id, place: _place, ...rest } = d; return JSON.stringify(rest, Object.keys(rest).sort()); };
+  // The id, the place and, on the records whose reference WITH_ANGELUS names, the `with-angelus` characteristic are set
+  // aside: the passes after creation write them. A marker on any other record stays a field difference.
+  const normalised = (d: DocumentRecord, enriched = false): string => { const { id: _id, place: _place, ...rest } = enriched ? d : withoutPostCreationEnrichment(d); return JSON.stringify(rest, Object.keys(rest).sort()); };
   const fromCreator = new Map(creation.created.map((c) => [bornKey(c.record), c.record]));
   const onlyData = bornInData.filter((d) => !fromCreator.has(bornKey(d))).map((d) => d.id);
   const onlyCreator = creation.created.filter((c) => !bornByKey.has(bornKey(c.record))).map((c) => c.record.id);
   const differing = bornInData.filter((d) => { const c = fromCreator.get(bornKey(d)); return c !== undefined && normalised(c) !== normalised(d); }).map((d) => d.id);
+  // Expected enrichment: a record that differs from the creator's only by the `with-angelus` the harvest adds after creation.
+  const enriched = bornInData.filter((d) => { const c = fromCreator.get(bornKey(d)); return c !== undefined && normalised(c) === normalised(d) && normalised(c, true) !== normalised(d, true); }).map((d) => d.id);
   p(`The data carries **${bornInData.length}** AAS-only records from the era and the creator, re-run here over the shelf records, produces **${creation.created.length}**`
     + (onlyData.length === 0 && onlyCreator.length === 0 && differing.length === 0
-      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign, and places, which the places pass writes after them).'
-      : ` — **not the same**: only in the data ${onlyData.map((id) => `\`${id}\``).join(', ') || '—'}; only from the creator ${onlyCreator.map((id) => `\`${id}\``).join(', ') || '—'}; differing ${differing.map((id) => `\`${id}\``).join(', ') || '—'}.`));
+      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign, places, which the places pass writes after them, and the `with-angelus` characteristic, which the harvest adds after creation).'
+      : ` — **not the same**: only in the data ${onlyData.map((id) => `\`${id}\``).join(', ') || '—'}; only from the creator ${onlyCreator.map((id) => `\`${id}\``).join(', ') || '—'}; differing ${differing.map((id) => `\`${id}\``).join(', ') || '—'}.`)
+    + (enriched.length === 0 ? '' : ` Expected enrichment, not a mismatch: ${enriched.length === 1 ? 'one record carries' : `${enriched.length} records carry`} the \`with-angelus\` characteristic the harvest adds after creation (WITH_ANGELUS): ${enriched.map((id) => `\`${id}\``).join(', ')}.`));
   p();
   p('Each record carries `source.url` = the whole-volume PDF for a volume source and `null` for an index PDF (spec 2a §4), the');
   p('fixture\'s `retrieved` date, `source.shelf` `aas/{year}`, and `acta.part` for a double volume (`"I"` for 1917).');

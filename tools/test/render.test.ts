@@ -4,7 +4,7 @@ import { renderGenreMd } from '../src/render/genreMd.js';
 import { renderIndexMd } from '../src/render/indexMd.js';
 import { renderKeywordMd } from '../src/render/keywordMd.js';
 import { renderCountryMd, renderPlaceMd, groupByCountry, groupByPlace, countriesOf } from '../src/render/placeMd.js';
-import { placeCitation } from '../src/render/table.js';
+import { genreCell, placeCitation } from '../src/render/table.js';
 import { COUNTRY_NAMES } from '../src/render/countries.js';
 import { Gazetteer, loadGazetteer, type GazetteerEntry } from '../src/places/gazetteer.js';
 import type { DocumentRecord } from '../src/types.js';
@@ -351,6 +351,13 @@ describe('the place views (places and journeys spec §5.4)', () => {
     expect(placeCitation(unplaced, g)).toBeNull();
     // The Angelus genre (2026-12-27): *Angelus at Puebla*.
     expect(placeCitation({ ...puebla, genre: 'angelus' }, g)).toBe('Angelus at Puebla, 28 January 1979');
+  });
+
+  it('names the Angelus an address or a homily was given with (with-angelus, owner 2026-12-27)', () => {
+    const marked = { ...puebla, characteristics: ['with-angelus'] };
+    expect(placeCitation(marked, g)).toBe('Homily with the Angelus at Puebla, 28 January 1979');
+    expect(genreCell(marked)).toBe('homily (with the Angelus)');
+    expect(genreCell(puebla)).toBe('homily');
   });
 
   it('cites an act at a country or a region with *in*, not *at* (*Address in Malta*)', () => {

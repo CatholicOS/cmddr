@@ -27631,6 +27631,12 @@
       "volume": 61,
       "year": 1969,
       "page": 503
+    },
+    "place": {
+      "id": "geneva",
+      "printed": "Genavae",
+      "source": "aas-index",
+      "venue": "in Aedibus Consilii Oecumenici Ecclesiarum"
     }
   },
   {

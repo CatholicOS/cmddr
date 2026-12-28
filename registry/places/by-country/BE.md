@@ -20,6 +20,6 @@ a site taking the country of the place it lies within (places and journeys spec 
 | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1985-05-20` † | Bruxellis, ad Auctoritates Communitatis ab universa Europa | discourse-address | `rp:ioannes-paulus-ii` | 1985-05-20 | *Address at [Brussels](../by-place/brussels.md), 20 May 1985* | AAS 78 (1986) 571 |
 | `mag:ioannes-paulus-ii/discourse-address-1985-05-21` † | Lovanii, ad academicas Auctoritates Universitatis Catholicae | discourse-address | `rp:ioannes-paulus-ii` | 1985-05-21 | *Address at [Leuven](../by-place/leuven.md), 21 May 1985* | AAS 78 (1986) 579 |
-| `mag:franciscus-i/homily-2024-09-29` † | In Sancta Missa in Stadio Re Baldovino (Bruxellis) | homily | `rp:franciscus-i` | 2024-09-29 | *Homily at [Brussels](../by-place/brussels.md), 29 September 2024* | AAS 116 (2024) 1330 |
+| `mag:franciscus-i/homily-2024-09-29` † | In Sancta Missa in Stadio Re Baldovino (Bruxellis) | homily (with the Angelus) | `rp:franciscus-i` | 2024-09-29 | *Homily with the Angelus at [Brussels](../by-place/brussels.md), 29 September 2024* | AAS 116 (2024) 1330 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

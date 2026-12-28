@@ -9,10 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Peru](../by-country/PE.md) (`PE`)
 - Printed in the AAS index as: *Limae*
 
-1 document.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1985-02-02` † | Limae, ad Peruviae episcopos | discourse-address | `rp:ioannes-paulus-ii` | 1985-02-02 | *Address at [Lima](lima.md), 2 February 1985* | *Limae* | AAS 77 (1985) 869 |
+| `mag:franciscus-i/discourse-address-2018-01-19-4` † | Summus Pontifex salutat Auctoritates, cum Societate Civili et cum Corpore Legatorum in Palatio Gubernationis Limae | discourse-address | `rp:franciscus-i` | 2018-01-19 | *Address at [Lima](lima.md), 19 January 2018*, in Palatio Gubernationis | *Limae* | AAS 110 (2018) 311 |
+| `mag:franciscus-i/discourse-address-2018-01-21` † | Summus Pontifex salutat Episcopos in Palatio Archiepiscopali Limae | discourse-address | `rp:franciscus-i` | 2018-01-21 | *Address at [Lima](lima.md), 21 January 2018*, in Palatio Archiepiscopali | *Limae* | AAS 110 (2018) 338 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,7 +9,7 @@
  * found two or more places for resolves to `'ambiguous'` until a curated row names one (Review Focus 3).
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { readPlaceForms, placeText, type PlaceReading } from './read.js';
+import { readPlaceForms, readVenueCity, placeText, type PlaceReading } from './read.js';
 import { PLACE_OVERRIDES, overrideKeyOf } from './curation.js';
 import type { ActaEntry } from '../acta/index.js';
 
@@ -91,7 +91,7 @@ export function liesWithin(g: Map<string, GazetteerEntry>, a: string, b: string)
 
 /** What an entry's reading resolves to. */
 export type Resolved =
-  | { kind: 'place'; id: string; printed: string; venue?: string; carried?: true; near?: true; override?: string; collapsed?: string[] }
+  | { kind: 'place'; id: string; printed: string; venue?: string; carried?: true; near?: true; override?: string; collapsed?: string[]; venueRule?: true }
   | { kind: 'unresolved'; printed: string }
   | { kind: 'ambiguous'; printed: string }
   | { kind: 'two-places'; printed: string[] };
@@ -154,4 +154,30 @@ export function resolveUnread(
   const o = PLACE_OVERRIDES.find((x) => x.key === overrideKeyOf(entry) && x.printed === null);
   if (o === undefined || !g.has(o.place)) return null;
   return { kind: 'place', id: o.place, printed: o.from!, ...(o.venue ? { venue: o.venue } : {}), carried: true, override: o.key };
+}
+
+/** One candidate of the venue rule (readVenueCity) and what the gazetteer makes of its form. */
+export type VenueCandidate = { printed: string; venue: string; resolves: string | null | 'ambiguous' };
+
+/** Every candidate of the venue rule on an entry's line, in line order, each with what its form resolves to (resolveForm). */
+export function venueCandidates(
+  g: Map<string, GazetteerEntry>,
+  entry: Pick<ActaEntry, 'incipit' | 'quoted' | 'description' | 'category' | 'raw'>,
+): VenueCandidate[] {
+  return readVenueCity(placeText(entry)).map((c) => ({ ...c, resolves: resolveForm(g, c.printed) }));
+}
+
+/**
+ * The places of an entry the reader reads none for, by the venue rule (readVenueCity, read.ts): every city
+ * closing a building phrase whose form the gazetteer already resolves to a place, the phrase its venue, in line
+ * order. Empty where no candidate resolves: a form the gazetteer lacks (a non-place genitive, *Praesidis*) or
+ * holds as ambiguous is never placed. All are returned, not the first, so that a line whose candidates name two
+ * different places reaches applyPlaces' conflict check (decide) and is left unplaced.
+ */
+export function resolveVenues(
+  g: Map<string, GazetteerEntry>,
+  entry: Pick<ActaEntry, 'incipit' | 'quoted' | 'description' | 'category' | 'raw'>,
+): Array<Extract<Resolved, { kind: 'place' }>> {
+  return venueCandidates(g, entry).flatMap((c) => c.resolves === null || c.resolves === 'ambiguous'
+    ? [] : [{ kind: 'place' as const, id: c.resolves, printed: c.printed, venue: c.venue, venueRule: true as const }]);
 }

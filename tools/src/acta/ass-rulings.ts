@@ -70,7 +70,7 @@ export function firedLine(entry: AssEntry): string | null {
  * `keywords`, `medium` and `sourceGenreLabel` -- so a record that gains its first one is
  * serialised in the key order of every other record (the harvest's output is checked in).
  */
-function setCharacteristics(d: DocumentRecord, characteristics: string[]): void {
+export function setCharacteristics(d: DocumentRecord, characteristics: string[]): void {
   if (d.characteristics !== undefined) { d.characteristics = characteristics; return; }
   const entries = Object.entries(d);
   const at = entries.findIndex(([k]) => ['descriptiveTitle', 'keywords', 'medium', 'sourceGenreLabel'].includes(k));
