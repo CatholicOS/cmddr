@@ -9,10 +9,11 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Philippines](../by-country/PH.md) (`PH`)
 - Printed in the AAS index as: *Caebuae*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-19` † | Caebuae, ad Presbyteros et sacrorum alumnos habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-19 | *Address at [Cebu City](cebu-city.md), 19 February 1981* | *Caebuae* | AAS 73 (1981) 356 |
+| `mag:ioannes-paulus-ii/homily-1981-02-19-1` † | Caebuae, ad Christianos sponsos habita | homily | `rp:ioannes-paulus-ii` | 1981-02-19 | *Homily at [Cebu City](cebu-city.md), 19 February 1981* | *Caebuae* | AAS 73 (1981) 362 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -7,12 +7,14 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q3718](https://www.wikidata.org/wiki/Q3718)
 - Country: [Senegal](../by-country/SN.md) (`SN`)
-- Printed in the AAS index as: *Dacariae*
+- Printed in the AAS index as: *Dacariae*, *Dacariam*
 
-1 document.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1992-02-21-2` † | Dacariae, ad nationum Legatos | discourse-address | `rp:ioannes-paulus-ii` | 1992-02-21 | *Address at [Dakar](dakar.md), 21 February 1992* | *Dacariae* | AAS 85 (1993) 153 |
+| `mag:ioannes-paulus-ii/discourse-address-1992-02-22-1` † | Apud Dacariam, in Goreana insula habita | discourse-address | `rp:ioannes-paulus-ii` | 1992-02-22 | *Address near [Dakar](dakar.md), 22 February 1992* | *Dacariam* | AAS 85 (1993) 157 |
+| `mag:ioannes-paulus-ii/discourse-address-1992-02-22-2` † | Dacariae, ad Muslimos habita | discourse-address | `rp:ioannes-paulus-ii` | 1992-02-22 | *Address at [Dakar](dakar.md), 22 February 1992* | *Dacariae* | AAS 85 (1993) 161 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

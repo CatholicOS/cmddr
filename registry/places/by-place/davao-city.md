@@ -13,6 +13,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/homily-1981-02-19` † | In aëronavium portu, apud urbem « Davao », a Summo Pontifice sacris pro populo litante habita | homily | `rp:ioannes-paulus-ii` | 1981-02-19 | *Homily near [Davao](davao-city.md), 19 February 1981* | *Davao* | AAS 73 (1981) 368 |
+| `mag:ioannes-paulus-ii/homily-1981-02-19-2` † | In aëronavium portu, apud urbem « Davao », a Summo Pontifice sacris pro populo litante habita | homily | `rp:ioannes-paulus-ii` | 1981-02-19 | *Homily near [Davao](davao-city.md), 19 February 1981* | *Davao* | AAS 73 (1981) 368 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

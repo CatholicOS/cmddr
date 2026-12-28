@@ -18,6 +18,6 @@ a site taking the country of the place it lies within (places and journeys spec 
 | ID | Title | Genre | Issuer | Date | Place | Acta |
 | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1983-03-09` † | In Portu Principis, ad episcopos Consilii episcopalis Latino-Americani sodales | discourse-address | `rp:ioannes-paulus-ii` | 1983-03-09 | *Address at [Port-au-Prince](../by-place/port-au-prince.md), 9 March 1983* | AAS 75/I (1983) 771 |
-| `mag:ioannes-paulus-ii/homily-1983-03-09` † | In Portu Principis, occasione oblata Eucharistici conventus | homily | `rp:ioannes-paulus-ii` | 1983-03-09 | *Homily at [Port-au-Prince](../by-place/port-au-prince.md), 9 March 1983* | AAS 75/I (1983) 765 |
+| `mag:ioannes-paulus-ii/homily-1983-03-09-2` † | In Portu Principis, occasione oblata Eucharistici conventus | homily | `rp:ioannes-paulus-ii` | 1983-03-09 | *Homily at [Port-au-Prince](../by-place/port-au-prince.md), 9 March 1983* | AAS 75/I (1983) 765 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

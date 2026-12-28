@@ -7,12 +7,14 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q3070](https://www.wikidata.org/wiki/Q3070)
 - Country: [Costa Rica](../by-country/CR.md) (`CR`)
-- Printed in the AAS index as: *Iosephopoli in Ora Divite*
+- Printed in the AAS index as: *Iosephopoli*, *Iosephopoli in Ora Divite*
 
-1 document.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1983-03-02` † | Iosephopoli in Ora Divite, ad episcopos Secretariatus episcopalis Americae Centralis et Panamae sodales habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-03-02 | *Address at [San José](san-jose.md), 2 March 1983* | *Iosephopoli in Ora Divite* | AAS 75/I (1983) 695 |
+| `mag:ioannes-paulus-ii/discourse-address-1983-03-03` † | Iosephopoli, ad iuventam habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-03-03 | *Address at [San José](san-jose.md), 3 March 1983* | *Iosephopoli* | AAS 75/I (1983) 707 |
+| `mag:ioannes-paulus-ii/homily-1983-03-03` † | Iosephopoli in Ora Divite, ad Christifideles in magnis hortis «de la Sabana» congregatos | homily | `rp:ioannes-paulus-ii` | 1983-03-03 | *Homily at [San José](san-jose.md), 3 March 1983* | *Iosephopoli in Ora Divite* | AAS 75/I (1983) 703 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

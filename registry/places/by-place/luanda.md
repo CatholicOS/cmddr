@@ -9,11 +9,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Angola](../by-country/AO.md) (`AO`)
 - Printed in the AAS index as: *Luanda*, *Luandae*, *Luandensi*
 
-3 documents.
+5 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1992-06-07` † | Luandae, ad episcopos habita | discourse-address | `rp:ioannes-paulus-ii` | 1992-06-07 | *Address at [Luanda](luanda.md), 7 June 1992* | *Luandae* | AAS 85 (1993) 504 |
+| `mag:ioannes-paulus-ii/homily-1992-06-07` † | Luandae, V expleto saeculo ab Evangelio ibi nuntiato habita | homily | `rp:ioannes-paulus-ii` | 1992-06-07 | *Homily at [Luanda](luanda.md), 7 June 1992* | *Luandae* | AAS 85 (1993) 510 |
+| `mag:ioannes-paulus-ii/discourse-address-1992-06-09-1` † | Luandae, ad sodales Consilii ad parandum specialem coetum Synodi Episcoporum pro Africa habita | discourse-address | `rp:ioannes-paulus-ii` | 1992-06-09 | *Address at [Luanda](luanda.md), 9 June 1992* | *Luandae* | AAS 85 (1993) 521 |
 | `mag:benedictus-xvi/discourse-address-2009-03-20-1` † | In ritu quo Summus Pontifex in aeroportu Luandensi feliciter excipitur | discourse-address | `rp:benedictus-xvi` | 2009-03-20 | *Address at [Luanda](luanda.md), 20 March 2009*, in aeroportu | *Luandensi* | AAS 101 (2009) 316 |
 | `mag:benedictus-xvi/discourse-address-2009-03-20-2` † | Ad politicas et civiles Auctoritates simul cum Corpore Legatorum apud Palatium Praesidis in urbe Luanda | discourse-address | `rp:benedictus-xvi` | 2009-03-20 | *Address at [Luanda](luanda.md), 20 March 2009* | *Luanda* | AAS 101 (2009) 318 |
 

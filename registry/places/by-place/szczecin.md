@@ -9,10 +9,11 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Poland](../by-country/PL.md) (`PL`)
 - Printed in the AAS index as: *Stettini*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1987-06-11` † | Stettini, ad Clerum, Religiosos et Religiosas | discourse-address | `rp:ioannes-paulus-ii` | 1987-06-11 | *Address at [Szczecin](szczecin.md), 11 June 1987* | *Stettini* | AAS 80 (1988) 433 |
+| `mag:ioannes-paulus-ii/homily-1987-06-11-1` † | Stettini, ad christianos coniuges | homily | `rp:ioannes-paulus-ii` | 1987-06-11 | *Homily at [Szczecin](szczecin.md), 11 June 1987* | *Stettini* | AAS 80 (1988) 424 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

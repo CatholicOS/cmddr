@@ -9,10 +9,11 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [France](../by-country/FR.md) (`FR`)
 - Printed in the AAS index as: *Lugduni*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/discourse-address-1986-10-04` † | Lugduni, in romano amphitheatro | discourse-address | `rp:ioannes-paulus-ii` | 1986-10-04 | *Address at [Lyon](lyon.md), 4 October 1986* | *Lugduni* | AAS 79 (1987) 295 |
 | `mag:ioannes-paulus-ii/homily-1986-10-04` † | Lugduni, ob decretos Antonio Chevrier Beatorum honores | homily | `rp:ioannes-paulus-ii` | 1986-10-04 | *Homily at [Lyon](lyon.md), 4 October 1986* | *Lugduni* | AAS 79 (1987) 301 |
 | `mag:ioannes-paulus-ii/discourse-address-1986-10-07` † | Lugduni, ad academicas auctoritates, docentes alumnosque Universitatis catholicae | discourse-address | `rp:ioannes-paulus-ii` | 1986-10-07 | *Address at [Lyon](lyon.md), 7 October 1986* | *Lugduni* | AAS 79 (1987) 334 |
 

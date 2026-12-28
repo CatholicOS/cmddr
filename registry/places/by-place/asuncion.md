@@ -9,10 +9,11 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Paraguay](../by-country/PY.md) (`PY`)
 - Printed in the AAS index as: *Assumptionopoli*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1988-05-16` † | Assumptionopoli, ob decretos Rocho González et sociis Sancto- | homily | `rp:ioannes-paulus-ii` | 1988-05-16 | *Homily at [Asunción](asuncion.md), 16 May 1988* | *Assumptionopoli* | AAS 80 (1988) 1603 |
+| `mag:ioannes-paulus-ii/discourse-address-1988-05-17` † | Assumptionopoli, ad homines cultura excultos, operum conduc- | discourse-address | `rp:ioannes-paulus-ii` | 1988-05-17 | *Address at [Asunción](asuncion.md), 17 May 1988* | *Assumptionopoli* | AAS 80 (1988) 1612 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

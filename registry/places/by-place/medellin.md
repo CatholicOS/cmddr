@@ -9,11 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Colombia](../by-country/CO.md) (`CO`)
 - Printed in the AAS index as: *Medellii*, *Metellini*
 
-5 documents.
+6 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1986-07-05` † | Medellii, ad ecclesiasticas, civiles et academicas auctoritates necnon ad homines cultura excultos Universitatisque alumnos | discourse-address | `rp:ioannes-paulus-ii` | 1986-07-05 | *Address at [Medellín](medellin.md), 5 July 1986* | *Medellii* | AAS 79 (1987) 95 |
+| `mag:ioannes-paulus-ii/discourse-address-1986-07-05-1` † | Medellii, iis qui humanam pauperum fovent dignitatem | discourse-address | `rp:ioannes-paulus-ii` | 1986-07-05 | *Address at [Medellín](medellin.md), 5 July 1986* | *Medellii* | AAS 79 (1987) 87 |
+| `mag:ioannes-paulus-ii/discourse-address-1986-07-05-2` † | Medellii, ad ecclesiasticas, civiles et academicas auctoritates necnon ad homines cultura excultos Universitatisque alumnos | discourse-address | `rp:ioannes-paulus-ii` | 1986-07-05 | *Address at [Medellín](medellin.md), 5 July 1986* | *Medellii* | AAS 79 (1987) 95 |
 | `mag:ioannes-paulus-ii/homily-1986-07-05` † | Medellii, in collatione sacri Ordinis presbyteratus | homily | `rp:ioannes-paulus-ii` | 1986-07-05 | *Homily at [Medellín](medellin.md), 5 July 1986* | *Medellii* | AAS 79 (1987) 80 |
 | `mag:franciscus-i/homily-2017-09-08-2` † | Metellini, Sancta Missa apud Aeroportum « Henrico Olaya Herrera » dicatum | homily | `rp:franciscus-i` | 2017-09-08 | *Homily at [Medellín](medellin.md), 8 September 2017* | *Metellini* | AAS 109 (2017) 1068 |
 | `mag:franciscus-i/discourse-address-2017-09-09-1` † | Metellini, dum occurrit participes apud Domum Sancti Ioseph | discourse-address | `rp:franciscus-i` | 2017-09-09 | *Address at [Medellín](medellin.md), 9 September 2017* | *Metellini* | AAS 109 (2017) 1071 |

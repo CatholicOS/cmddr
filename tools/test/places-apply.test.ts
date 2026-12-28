@@ -266,8 +266,10 @@ describe('the harvested place field', () => {
 
   it('leaves the lines the reader already reads as they were: the venue rule is a fallback only', () => {
     // The ten lines the rule, applied beside the reader, would have turned into two places (venues-and-angelus-marker spec §2).
+    // 73:329 (Manilae, in aedibus publicae Universitatis) and 77:405 (Terrae Novae, in templo sanctuario S. Ioannis Baptistae)
+    // have records only since the sub-heading rule: the reader's Manilae and Terrae Novae, as at Pisa.
     const keep: Array<[number, number, string | undefined]> = [
-      [63, 12, undefined], [71, 250, 'apostolic-palace'], [73, 329, undefined], [74, 1006, 'geneva'], [77, 405, undefined],
+      [63, 12, undefined], [71, 250, 'apostolic-palace'], [73, 329, 'manila'], [74, 1006, 'geneva'], [77, 405, 'newfoundland'],
       [80, 390, 'lublin'], [82, 286, 'pisa'], [109, 1085, 'cartagena'], [109, 633, 'genoa'], [116, 724, 'vatican-gardens'],
     ];
     const all = docs.filter((d) => d.acta?.series === 'AAS');

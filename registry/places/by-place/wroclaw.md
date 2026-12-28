@@ -13,6 +13,6 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/homily-1983-06-21` † | Vratislaviae, a Summo Pontifice in honorem S. Edvigis sacris litante habita | homily | `rp:ioannes-paulus-ii` | 1983-06-21 | *Homily at [Wrocław](wroclaw.md), 21 June 1983* | *Vratislaviae* | AAS 75/I (1983) 967 |
+| `mag:ioannes-paulus-ii/homily-1983-06-21-1` † | Vratislaviae, a Summo Pontifice in honorem S. Edvigis sacris litante habita | homily | `rp:ioannes-paulus-ii` | 1983-06-21 | *Homily at [Wrocław](wroclaw.md), 21 June 1983* | *Vratislaviae* | AAS 75/I (1983) 967 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

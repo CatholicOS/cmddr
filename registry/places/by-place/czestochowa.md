@@ -9,10 +9,14 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Poland](../by-country/PL.md) (`PL`)
 - Printed in the AAS index as: *Cestochoviae*
 
-1 document.
+5 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1983-06-18` † | Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos | discourse-address | `rp:ioannes-paulus-ii` | 1983-06-18 | *Address at [Częstochowa](czestochowa.md), 18 June 1983* | *Cestochoviae* | AAS 75/I (1983) 940 |
+| `mag:ioannes-paulus-ii/discourse-address-1983-06-18-1` † | Cestochoviae, ad opifices peregrinos e dioecesi Sedinensi-Caminensi | discourse-address | `rp:ioannes-paulus-ii` | 1983-06-18 | *Address at [Częstochowa](czestochowa.md), 18 June 1983* | *Cestochoviae* | AAS 75/I (1983) 920 |
+| `mag:ioannes-paulus-ii/discourse-address-1983-06-18-2` † | Cestochoviae, ad iuventam habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-06-18 | *Address at [Częstochowa](czestochowa.md), 18 June 1983* | *Cestochoviae* | AAS 75/I (1983) 923 |
+| `mag:ioannes-paulus-ii/discourse-address-1983-06-18-3` † | Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos | discourse-address | `rp:ioannes-paulus-ii` | 1983-06-18 | *Address at [Częstochowa](czestochowa.md), 18 June 1983* | *Cestochoviae* | AAS 75/I (1983) 940 |
+| `mag:ioannes-paulus-ii/discourse-address-1983-06-19` † | Cestochoviae, occasione oblata coronationis quattuor Imaginum Beatae Mariae Virginis | discourse-address | `rp:ioannes-paulus-ii` | 1983-06-19 | *Address at [Częstochowa](czestochowa.md), 19 June 1983* | *Cestochoviae* | AAS 75/I (1983) 935 |
+| `mag:ioannes-paulus-ii/homily-1983-06-19` † | Cestochoviae, VI expleto saeculo ab insigni mariali sacrario Jasnagorensi condito | homily | `rp:ioannes-paulus-ii` | 1983-06-19 | *Homily at [Częstochowa](czestochowa.md), 19 June 1983* | *Cestochoviae* | AAS 75/I (1983) 928 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

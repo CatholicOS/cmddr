@@ -9,7 +9,7 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Philippines](../by-country/PH.md) (`PH`)
 - Printed in the AAS index as: *Manilae*
 
-6 documents.
+9 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,10 @@ The Printed column gives the place as the line prints it (`place.printed`).
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-17-2` † | Manilae, in cathedrali templo, ad Religiosos habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-17 | *Address at [Manila](manila.md), 17 February 1981*, in cathedrali templo | *Manilae* | AAS 73 (1981) 309 |
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-17-3` † | Manilae, ad Exc.mum Virum Ferdinandum Marcos, Rei publicae Philippinae Praesidem, nec non ad eiusdem rei publicae cives habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-17 | *Address at [Manila](manila.md), 17 February 1981* | *Manilae* | AAS 73 (1981) 314 |
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-17-4` † | Manilae, ad sacros Praesules habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-17 | *Address at [Manila](manila.md), 17 February 1981* | *Manilae* | AAS 73 (1981) 319 |
-| `mag:ioannes-paulus-ii/discourse-address-1981-02-18` † | Manilae, ad nationum Legatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-18 | *Address at [Manila](manila.md), 18 February 1981* | *Manilae* | AAS 73 (1981) 350 |
+| `mag:ioannes-paulus-ii/discourse-address-1981-02-18-1` † | Manilae, ad nomines liberales artes exercentes nec non ad Christianae doctrinae institutores habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-18 | *Address at [Manila](manila.md), 18 February 1981* | *Manilae* | AAS 73 (1981) 325 |
+| `mag:ioannes-paulus-ii/discourse-address-1981-02-18-2` † | Manilae, in aedibus publicae Universitatis, ad studiosam iuventam habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-18 | *Address at [Manila](manila.md), 18 February 1981*, in aedibus publicae Universitatis | *Manilae* | AAS 73 (1981) 329 |
+| `mag:ioannes-paulus-ii/discourse-address-1981-02-18-4` † | Manilae, ad Sinenses habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-18 | *Address at [Manila](manila.md), 18 February 1981* | *Manilae* | AAS 73 (1981) 345 |
+| `mag:ioannes-paulus-ii/discourse-address-1981-02-18-5` † | Manilae, ad nationum Legatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-18 | *Address at [Manila](manila.md), 18 February 1981* | *Manilae* | AAS 73 (1981) 350 |
 | `mag:ioannes-paulus-ii/homily-1981-02-18` † | In sollemnibus Manilae habitis ob decretos Ven. Dei Servis Laurentio Ruiz et Sociis eius beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1981-02-18 | *Homily at [Manila](manila.md), 18 February 1981* | *Manilae* | AAS 73 (1981) 340 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,10 +9,11 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Brazil](../by-country/BR.md) (`BR`)
 - Printed in the AAS index as: *Fortalexiensi*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1980-07-10` † | Ad Brasilienses sacros Praesules in urbe Fortalexiensi habita | discourse-address | `rp:ioannes-paulus-ii` | 1980-07-10 | *Address at [Fortaleza](fortaleza.md), 10 July 1980* | *Fortalexiensi* | AAS 72 (1980) 944 |
+| `mag:ioannes-paulus-ii/homily-1980-07-08-2` † | In urbe Fortalexiensi occasione oblata Eucharistici ex universa natione conventus habita | homily | `rp:ioannes-paulus-ii` | 1980-07-08 | *Homily at [Fortaleza](fortaleza.md), 8 July 1980* | *Fortalexiensi* | AAS 72 (1980) 937 |
+| `mag:ioannes-paulus-ii/discourse-address-1980-07-10-1` † | Ad Brasilienses sacros Praesules in urbe Fortalexiensi habita | discourse-address | `rp:ioannes-paulus-ii` | 1980-07-10 | *Address at [Fortaleza](fortaleza.md), 10 July 1980* | *Fortalexiensi* | AAS 72 (1980) 944 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

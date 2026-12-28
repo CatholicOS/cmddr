@@ -9,11 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Thailand](../by-country/TH.md) (`TH`)
 - Printed in the AAS index as: *Bancokii*
 
-6 documents.
+7 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1984-05-10` † | Bancokii, ad Thailandiae Regem, qui S. P. humaniter recepit | discourse-address | `rp:ioannes-paulus-ii` | 1984-05-10 | *Address at [Bangkok](bangkok.md), 10 May 1984* | *Bancokii* | AAS 76 (1984) 1021 |
+| `mag:ioannes-paulus-ii/homily-1984-05-10` † | Bancokii, ad Christifideles congregatos habita | homily | `rp:ioannes-paulus-ii` | 1984-05-10 | *Homily at [Bangkok](bangkok.md), 10 May 1984* | *Bancokii* | AAS 76 (1984) 1022 |
 | `mag:franciscus-i/discourse-address-2019-11-21-2` † | Occasione visitationis Supremi Patriarchae Buddhistarum in templo v.d. Wat Ratchabophit Sathit Maha Simaram (Bancokii) | discourse-address | `rp:franciscus-i` | 2019-11-21 | *Address at [Bangkok](bangkok.md), 21 November 2019* | *Bancokii* | AAS 111 (2019) 1937 |
 | `mag:franciscus-i/discourse-address-2019-11-21-3` † | Occursus cum corpore medicorum Veletudinarii sancti Aloisii (Bancokii) | discourse-address | `rp:franciscus-i` | 2019-11-21 | *Address at [Bangkok](bangkok.md), 21 November 2019* | *Bancokii* | AAS 111 (2019) 1939 |
 | `mag:franciscus-i/homily-2019-11-21` † | In Missa in Nationali Campo institutionis athleticae v.d. Supachalasai Bancokii | homily | `rp:franciscus-i` | 2019-11-21 | *Homily at [Bangkok](bangkok.md), 21 November 2019*, in Nationali Campo institutionis athleticae v.d Supachalasai | *Bancokii* | AAS 111 (2019) 1942 |

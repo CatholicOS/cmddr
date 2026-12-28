@@ -1922,7 +1922,7 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     const keyOf = (e: ActaEntry) => `${e.year}:${e.page}`;
     // Each row's genre, pinned as a literal (the Task 4b review): a row whose genre changes, or two
     // rows whose genres are swapped, fails here and not only in the created record.
-    const PINNED: Readonly<Record<string, 'discourse-address' | 'homily' | 'angelus'>> = {
+    const PINNED: Readonly<Record<string, 'discourse-address' | 'homily' | 'angelus' | 'prayer' | 'message'>> = {
       '1920:223': 'homily', '1945:33': 'discourse-address', '1946:182': 'discourse-address', '1948:315': 'discourse-address',
       '1949:182': 'discourse-address', '1967:844': 'homily', '1971:32': 'homily', '1971:52': 'homily',
       '1971:63': 'homily', '1971:81': 'homily', '1981:340': 'homily', '1983:300': 'homily', '1983:320': 'homily',
@@ -1941,6 +1941,31 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       '2017:1102': 'angelus', '2019:558': 'angelus', '2022:1423': 'angelus',
       // The lost sections (2026-12-28): Paul VI's homily opening the 1977 synod, and the Rio ordination of 1980 (ruling 4).
       '1977:625': 'homily', '1980:873': 'homily',
+      // The journeys' sub-heading (owner's ruling 2, 2026-12-28): lines whose volume heading names another class than the address.
+      '1980:480': 'prayer', '1980:506': 'prayer', '1983:948': 'prayer', '1984:988': 'prayer', '1982:910': 'prayer',
+      '1986:740': 'homily', '1986:771': 'homily', '1980:533': 'homily',
+      '1993:832': 'message',
+      // The journeys' lines vatican.va files among the homilies, the text silent or speaking within the liturgy (owner's ruling 2 of 2026-12-28, the vatican.va cross-check).
+      '1980:424': 'homily', '1980:448': 'homily', '1980:475': 'homily', '1980:488': 'homily', '1980:508': 'homily',
+      '1980:524': 'homily', '1980:690': 'homily', '1980:706': 'homily', '1980:716': 'homily', '1980:825': 'homily',
+      '1980:836': 'homily', '1980:841': 'homily', '1980:909': 'homily', '1980:924': 'homily', '1980:932': 'homily',
+      '1980:937': 'homily', '1981:42': 'homily', '1981:105': 'homily', '1981:362': 'homily', '1981:384': 'homily',
+      '1981:398': 'homily', '1982:919': 'homily', '1983:287': 'homily', '1983:293': 'homily', '1983:703': 'homily',
+      '1983:718': 'homily', '1983:729': 'homily', '1983:734': 'homily', '1983:750': 'homily', '1983:756': 'homily',
+      '1983:760': 'homily', '1983:891': 'homily', '1983:906': 'homily', '1983:913': 'homily', '1983:928': 'homily',
+      '1983:974': 'homily', '1984:139': 'homily', '1984:167': 'homily', '1984:967': 'homily', '1984:994': 'homily',
+      '1984:1015': 'homily', '1984:1022': 'homily', '1985:16': 'homily', '1985:45': 'homily', '1985:383': 'homily',
+      '1985:411': 'homily', '1985:828': 'homily', '1985:846': 'homily', '1985:874': 'homily', '1986:536': 'homily',
+      '1986:545': 'homily', '1986:562': 'homily', '1986:28': 'homily', '1986:62': 'homily', '1986:77': 'homily',
+      '1987:73': 'homily', '1987:101': 'homily', '1987:310': 'homily', '1987:922': 'homily', '1987:983': 'homily',
+      '1988:134': 'homily', '1988:140': 'homily', '1988:193': 'homily', '1988:178': 'homily', '1988:200': 'homily',
+      '1988:221': 'homily', '1988:305': 'homily', '1988:327': 'homily', '1988:398': 'homily', '1988:424': 'homily',
+      '1988:441': 'homily', '1988:448': 'homily', '1988:456': 'homily', '1988:476': 'homily', '1989:211': 'homily',
+      '1989:222': 'homily', '1989:350': 'homily', '1989:1231': 'homily', '1990:164': 'homily', '1990:181': 'homily',
+      '1990:804': 'homily', '1990:811': 'homily', '1990:1408': 'homily', '1990:1415': 'homily', '1990:1428': 'homily',
+      '1990:1434': 'homily', '1991:230': 'homily', '1992:878': 'homily', '1992:892': 'homily', '1992:897': 'homily',
+      '1992:620': 'homily', '1993:500': 'homily', '1993:510': 'homily', '1993:802': 'homily', '1993:959': 'homily',
+      '1994:270': 'homily',
     };
     expect(Object.fromEntries(Object.entries(ACTA_CREATE_AS).map(([k, r]) => [k, r.genre]))).toEqual(PINNED);
     const created: (string | null)[] = [];
@@ -1954,10 +1979,12 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
         .toEqual([[PINNED[key], at[0]!.page, correctedEntry(at[0]!).date]]);
       created.push(...r.created.map((c) => c.record.genre));
     }
-    // Counted from the created records, not the literal: 45 homilies, 4 addresses, 11 Angelus addresses.
-    expect(created.filter((g) => g === 'homily')).toHaveLength(47);
+    // Counted from the created records, not the literal: 146 homilies (96 of them the journeys' lines vatican.va files among the homilies), 4 addresses (735 needs no row since PR #88's review), 11 Angelus addresses.
+    expect(created.filter((g) => g === 'homily')).toHaveLength(146);
     expect(created.filter((g) => g === 'discourse-address')).toHaveLength(4);
     expect(created.filter((g) => g === 'angelus')).toHaveLength(11);
+    expect(created.filter((g) => g === 'prayer')).toHaveLength(5);
+    expect(created.filter((g) => g === 'message')).toHaveLength(1);
   });
 
   it('creates the line an ACTA_CREATE_AS row quotes, not its journeys twin at the same page (AAS 109 (2017) 1082, the Cartagena Angelus)', () => {

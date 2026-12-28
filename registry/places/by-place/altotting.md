@@ -9,11 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Germany](../by-country/DE.md) (`DE`)
 - Printed in the AAS index as: *Ottinga Vetere*, *Ottingae*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1980-11-18-2` † | Ottingae, in urbis platea, ad Religiosos utriusque sexus habita | discourse-address | `rp:ioannes-paulus-ii` | 1980-11-18 | *Address at [Altötting](altotting.md), 18 November 1980*, in urbis platea | *Ottingae* | AAS 73 (1981) 92 |
+| `mag:ioannes-paulus-ii/discourse-address-1980-11-18-3` † | Ottingae, in coenobio Fratrum Minorum Capuccinorum, ad sacrae theologiae tradendae munere fungentes habita: mutuae rationes inter scientiam theologicam et Sacrum Magisterium explicantur | discourse-address | `rp:ioannes-paulus-ii` | 1980-11-18 | *Address at [Altötting](altotting.md), 18 November 1980*, in coenobio Fratrum Minorum Capuccinorum | *Ottingae* | AAS 73 (1981) 100 |
 | `mag:benedictus-xvi/homily-2006-09-11-2` † | Homilia ad Mariales Vesperas apud Basilicam Sanctae Annae in urbe Ottinga Vetere | homily | `rp:benedictus-xvi` | 2006-09-11 | *Homily at [Altötting](altotting.md), 11 September 2006* | *Ottinga Vetere* | AAS 98 (2006) 719 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,10 +9,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [India](../by-country/IN.md) (`IN`)
 - Printed in the AAS index as: *Delii*
 
-1 document.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1986-02-01` † | Delii, ad Indiae sacros praesules | discourse-address | `rp:ioannes-paulus-ii` | 1986-02-01 | *Address at [Delhi](delhi.md), 1 February 1986* | *Delii* | AAS 78 (1986) 745 |
+| `mag:ioannes-paulus-ii/discourse-address-1986-02-01-1` † | Delii, prope monumentum Gandhi vulgo «Raj Ghat» cognominatami | discourse-address | `rp:ioannes-paulus-ii` | 1986-02-01 | *Address at [Delhi](delhi.md), 1 February 1986* | *Delii* | AAS 78 (1986) 737 |
+| `mag:ioannes-paulus-ii/discourse-address-1986-02-01-2` † | Delii, ad Indiae sacros praesules | discourse-address | `rp:ioannes-paulus-ii` | 1986-02-01 | *Address at [Delhi](delhi.md), 1 February 1986* | *Delii* | AAS 78 (1986) 745 |
+| `mag:ioannes-paulus-ii/homily-1986-02-01` † | Delii, ad Christifideles | homily | `rp:ioannes-paulus-ii` | 1986-02-01 | *Homily at [Delhi](delhi.md), 1 February 1986* | *Delii* | AAS 78 (1986) 740 |
+| `mag:ioannes-paulus-ii/discourse-address-1986-02-02` † | Delii, ad homines cultura excultos atque in re sociali, oeconomica et politica peritos | discourse-address | `rp:ioannes-paulus-ii` | 1986-02-02 | *Address at [Delhi](delhi.md), 2 February 1986* | *Delii* | AAS 78 (1986) 753 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

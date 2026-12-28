@@ -39,13 +39,13 @@ export const ITINERA_WORDS = {
   /** A line summing up several acts (`allocutiones et homiliae habitae`, 1979). */
   summary: /\b(?:[Aa]llocutiones|[Hh]omiliae|[Ss]ermones|Delectae)\b/u,
   /**
-   * An act of another kind: a prayer, a message or telegram, a declaration, a blessing, a letter. *Apostolici
+   * An act of another kind: a prayer (*precatio* in lower case too, the journeys' sub-heading spec), a message or telegram, a declaration, a blessing, a letter. *Apostolici
    * Nuntii* is the Nuncio, not a message: the genitive of the place an address is given (AAS 72 (1980) 834, `Ad
    * exterarum nationum Legatos in aedibus Apostolici Nuntii`; PR #88's review), as *Pro-Nuntii* already is
    * (AAS 74 (1982), `in Apostolici Pro-Nuntii aedibus`). Nor is every *litterae* a letter: *litterarum studio deditam*
    * (AAS 72 (1980) 533, students) and *compendiariis litteris* (735, an acronym) name none (PR #88's review).
    */
-  otherKind: /\b(?:Prec\w*|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ee]pistul\w*)\b|(?<!compendiariis )\b[Ll]itter\w*\b(?!\s+studi)|(?<![-\w])(?<!Apostolici )[Nn]unti(?:us|um|i)\b/u,
+  otherKind: /\b(?:Prec\w*|precati(?:o|one|onem)|[Pp]reces|Oratio|[Oo]ratione|Angelus|Regina [Cc][oa]eli|[Tt]elegramm\w*|[Dd]eclarati\w*|[Bb]enedictio|consecravit|concredidit|[Ee]pistul\w*)\b|(?<!compendiariis )\b[Ll]itter\w*\b(?!\s+studi)|(?<![-\w])(?<!Apostolici )[Nn]unti(?:us|um|i)\b/u,
   /**
    * A prayer named as the setting of an address, not as the act: *ante* or *post* (*recitatas*) *preces*
    * (*orationem*, *precationem*), with the prayer's name in guillemets -- AAS 71 (1979) 1028, `allocutio, ante
@@ -73,14 +73,28 @@ export const ITINERA_UNREAD: Readonly<Record<ItineraUnread, string>> = {
 };
 
 /**
- * The class of an *Itinera Apostolica* line, read from its own words only (the owner's ruling 4 of
+ * A journey's sub-heading naming its acts addresses: `EX HABITIS DUM SUMMUS PONTIFEX IN AFRICAM
+ * PERAGRAT DELECTAE ALLOCUTIONES` (AAS 72 (1980) to 86 (1994); the OCR's `DETECTAE`, AAS 80 (1988),
+ * and `DELECTAS`, 80 and 81). The owner's ruling 2 of 2026-12-28: "let the sub-heading count as the
+ * address word for the lines beneath it". A line under it naming no homily is read as an address; a
+ * line naming a homily stays a homily (the sub-heading names the addresses *selected* from the
+ * journey, and the index names the homilies among them), and a summary or an act of another kind
+ * stays held, as those are read before the address word.
+ */
+export const ALLOCUTIONES_SUB_HEADING = /\bDE[LT]ECTA[ES] ALLOCUTIONES\b/;
+
+/**
+ * The class of an *Itinera Apostolica* line, read from its own words (the owner's ruling 4 of
  * 2026-12-26: "create only where the line names the act"): `homily` where it names a homily or the Mass,
  * `discourse-address` where it names an address or a named addressee (ITINERA_WORDS), and otherwise why
  * not. A line of the journey list, a summary, one naming an act of another kind, one naming both kinds,
- * a rite, or a crowd only is not read: held.
+ * a rite, or a crowd only is not read: held -- except that a line whose words name neither a homily nor an
+ * address is an address where its journey's sub-heading (or the category it continues) names the
+ * addresses, `DELECTAE ALLOCUTIONES` (ALLOCUTIONES_SUB_HEADING; the owner's ruling 2 of 2026-12-28).
  */
-export function itineraClass(entry: Pick<ActaEntry, 'category' | 'incipit' | 'description'>): { genre: 'homily' | 'discourse-address' } | { unread: ItineraUnread } {
+export function itineraClass(entry: Pick<ActaEntry, 'category' | 'incipit' | 'description'> & { subHeading?: string }): { genre: 'homily' | 'discourse-address' } | { unread: ItineraUnread } {
   if (/HAS NATIONES INVISIT/.test(entry.category)) return { unread: 'journey-list' };
+  const allocutiones = ALLOCUTIONES_SUB_HEADING.test(entry.category) || (entry.subHeading !== undefined && ALLOCUTIONES_SUB_HEADING.test(entry.subHeading));
   // The words as printed, a word the line breaks at its hyphen (soft or printed) joined.
   const t = [entry.incipit, entry.description].filter((x): x is string => x !== null && x !== '').join(' ')
     .replace(/\s+/g, ' ').replace(/(\p{L})[\u00ad-]\s+(\p{L})/gu, '$1$2');
@@ -92,7 +106,7 @@ export function itineraClass(entry: Pick<ActaEntry, 'category' | 'incipit' | 'de
   const address = w.address.test(t) || w.addressee.test(t);
   if (homily && address) return { unread: 'both-kinds' };
   if (homily) return { genre: 'homily' };
-  if (address) return { genre: 'discourse-address' };
+  if (address || allocutiones) return { genre: 'discourse-address' };
   if (w.rite.test(t)) return { unread: 'rite-only' };
   if (w.crowd.test(t)) return { unread: 'crowd' };
   return { unread: 'no-act' };

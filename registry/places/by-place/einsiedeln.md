@@ -9,11 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Switzerland](../by-country/CH.md) (`CH`)
 - Printed in the AAS index as: *Eremo S. Mariae*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1984-06-15-1` † | In Eremo S. Mariae ad episcopos habita | discourse-address | `rp:ioannes-paulus-ii` | 1984-06-15 | *Address at [Einsiedeln](einsiedeln.md), 15 June 1984* | *Eremo S. Mariae* | AAS 77 (1985) 51 |
 | `mag:ioannes-paulus-ii/discourse-address-1984-06-15-2` † | In Eremo S. Mariae ad presbyteros habita | discourse-address | `rp:ioannes-paulus-ii` | 1984-06-15 | *Address at [Einsiedeln](einsiedeln.md), 15 June 1984* | *Eremo S. Mariae* | AAS 77 (1985) 60 |
+| `mag:ioannes-paulus-ii/discourse-address-1984-06-15-3` † | In Eremo S. Mariae ad homines in Catholicas associationes adscitos habita | discourse-address | `rp:ioannes-paulus-ii` | 1984-06-15 | *Address at [Einsiedeln](einsiedeln.md), 15 June 1984* | *Eremo S. Mariae* | AAS 77 (1985) 71 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -7,12 +7,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 
 - Wikidata: [Q657461](https://www.wikidata.org/wiki/Q657461)
 - Country: [Colombia](../by-country/CO.md) (`CO`)
-- Printed in the AAS index as: *Carthagine Columbiae*, *Carthagini Columbiae*
+- Printed in the AAS index as: *Carthagenae*, *Carthagine Columbiae*, *Carthagini Columbiae*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/homily-1986-07-06` † | Carthagenae, v expleto saeculo ab Evangelio D. N. I. C. in Columbia nuntiato | homily | `rp:ioannes-paulus-ii` | 1986-07-06 | *Homily at [Cartagena](cartagena.md), 6 July 1986* | *Carthagenae* | AAS 79 (1987) 101 |
 | `mag:franciscus-i/angelus-2017-09-10` † | Carthagine Columbiae, Oratio « Angelus » apud ecclesiam Sancti Petri Claver atque visitatio apud Domum Sanctuarium Sancti Petri Claver | angelus | `rp:franciscus-i` | 2017-09-10 | *Angelus at [Cartagena](cartagena.md), 10 September 2017* | *Carthagine Columbiae* | AAS 109 (2017) 1082 |
 | `mag:franciscus-i/homily-2017-09-10` † | Carthagini Columbiae, Sancta Missa in area portus et valedictio Columbiae | homily | `rp:franciscus-i` | 2017-09-10 | *Homily at [Cartagena](cartagena.md), 10 September 2017* | *Carthagini Columbiae* | AAS 109 (2017) 1085 |
 

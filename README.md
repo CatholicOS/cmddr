@@ -95,6 +95,7 @@ addressee, and a possible `regional` value are all deferred to [#4](https://gith
 | Audience / Catechesis | Pope | universal | Authentic Ordinary | Authentic Ordinary | |
 | Message | Pope, Synod | universal | Authentic Ordinary | Authentic Ordinary | Covers both the annual World Day / Lent series and occasional messages to a congress, dicastery or body. Non-defining pastoral vehicle; sits beside Discourse, Homily and Audience. A synod’s message to the People of God (*Nuntius*, AAS 97 (2005) 988) is a message too, issued in the synod’s name. |
 | Urbi et Orbi | Pope | universal | Authentic Ordinary | Authentic Ordinary | A solemn papal **blessing** to the City and the World (vatican.va’s *Urbi et Orbi* shelf under *Messaggi*), with a plenary indulgence attached under the usual conditions — extended by the Apostolic Penitentiary to those who receive it by radio, television or internet. The blessing is the act; only the accompanying address carries teaching, assessed per statement. See *Acts that do not teach* below. |
+| Note | Pope | universal | Authentic Ordinary | Authentic Ordinary | A brief papal note (*Nota*) that accompanies or qualifies another document and says how the Pope receives it: Francis's *Nota comitatus* to the final document of the 2023–2024 Synod of Bishops (AAS 116 (2024) 1683), which the AAS index enters under its own heading *XVII – NOTA* (the owner's ruling of 2026-12-28). It qualifies and does not define: a pastoral vehicle's register and ceiling, its passages assessed per statement. |
 | Synodal Document | Synod | universal | Authentic Ordinary | Authentic Ordinary | The text a synod votes and issues in its own name: an assembly’s final document or report (*Documentum finale*, *Relatio Synodi*, *Relatio finalis*, *Breviarium*; *De iustitia in mundo*, 1971), a particular synod’s conclusions (*enuntiata ultima*, 1980). The synod is consultative and exercises no magisterium of its own: the lowest register and ceiling, and never infallible (invariant 5). Where the pope approves it and orders it published, he is recorded in `promulgatedBy`, as for a conciliar document; his approval does not change the issuer. See *The synod as issuer* below. |
 | Episcopal / Pastoral Letter | Bishop | local | Authentic Ordinary | Authentic Ordinary | An individual bishop shares in the ordinary universal magisterium only collegially, not through a local act. |
 | Episcopal Homily | Bishop | local | Authentic Ordinary | Authentic Ordinary | |
@@ -410,7 +411,11 @@ journeys (*Itinera Apostolica*) are created only where the line's own words name
 addressee an address; a line that names only the rite (a beatification Mass, an ordination, a dedication, a eucharistic congress)
 is held `itinera-rule` unless a curated `ACTA_CREATE_AS` row, quoting the store page and vatican.va, creates it as the homily it
 is (the owner's ruling of 2026-12-26: "If they are homilies yes"), and a line an entry of the address categories lists at the
-same date and page is held `listed-twice`, the act being indexed twice. A journey's dated line with no words but its page sets
+same date and page is held `listed-twice`, the act being indexed twice. Where the volumes of 1980–1994 head a journey's lines
+with *Ex habitis dum Summus Pontifex … peragrat delectae allocutiones*, that sub-heading is the address word for every line
+beneath it (the owner's ruling of 2026-12-28: "let the sub-heading count as the address word for the lines beneath it"): a
+line under it that names no act is an address, while a homily, a summary, a prayer or another kind it names keeps its own
+reading (`ALLOCUTIONES_SUB_HEADING`). A journey's dated line with no words but its page sets
 the date its dittos inherit (`tools/src/acta/index.ts`). Measured on 2026-09-13, with the 2012 index joined: **265** AAS-only documents created from the ten annual
 indexes (260 of Francis, 5 of Benedict XVI; 150 apostolic letters, 76 constitutions, 39 bulls) — one fewer than on
 2026-09-12, since Benedict XVI's *Ibi vacabimus* is printed in both the 2012 and the 2020 volumes and the id-collision rule

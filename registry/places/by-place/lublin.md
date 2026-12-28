@@ -9,11 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Poland](../by-country/PL.md) (`PL`)
 - Printed in the AAS index as: *Lublini*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1987-06-09` † | Lublini, ad academicas Auctoritates totius Poloniae in aedibus catholicae Universitatis | discourse-address | `rp:ioannes-paulus-ii` | 1987-06-09 | *Address at [Lublin](lublin.md), 9 June 1987* | *Lublini* | AAS 80 (1988) 390 |
-| `mag:ioannes-paulus-ii/homily-1987-06-09` † | Lublini, in collatione Presbyteralis Ordinis | homily | `rp:ioannes-paulus-ii` | 1987-06-09 | *Homily at [Lublin](lublin.md), 9 June 1987* | *Lublini* | AAS 80 (1988) 405 |
+| `mag:ioannes-paulus-ii/homily-1987-06-09-1` † | Lublini, ad docentes alumnosque catholicae Universitatis | homily | `rp:ioannes-paulus-ii` | 1987-06-09 | *Homily at [Lublin](lublin.md), 9 June 1987* | *Lublini* | AAS 80 (1988) 398 |
+| `mag:ioannes-paulus-ii/homily-1987-06-09-2` † | Lublini, in collatione Presbyteralis Ordinis | homily | `rp:ioannes-paulus-ii` | 1987-06-09 | *Homily at [Lublin](lublin.md), 9 June 1987* | *Lublini* | AAS 80 (1988) 405 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,13 +9,17 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Austria](../by-country/AT.md) (`AT`)
 - Printed in the AAS index as: *Vindobonae*
 
-4 documents.
+8 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1983-09-11` † | Vindobonae, in Palatio « Hofburg » ad civiles Auctoritates habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-09-11 | *Address at [Vienna](vienna.md), 11 September 1983*, in Palatio « Hofburg » | *Vindobonae* | AAS 76 (1984) 163 |
+| `mag:ioannes-paulus-ii/homily-1983-09-10` † | Vindobonae, ad Christifideles in foro «Heldenplatz» cognomi- | homily | `rp:ioannes-paulus-ii` | 1983-09-10 | *Homily at [Vienna](vienna.md), 10 September 1983* | *Vindobonae* | AAS 76 (1984) 139 |
+| `mag:ioannes-paulus-ii/discourse-address-1983-09-11-1` † | Vindobonae, ad aegrotos in domo a Misericordia degentes habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-09-11 | *Address at [Vienna](vienna.md), 11 September 1983* | *Vindobonae* | AAS 76 (1984) 160 |
+| `mag:ioannes-paulus-ii/discourse-address-1983-09-11-2` † | Vindobonae, in Palatio « Hofburg » ad civiles Auctoritates habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-09-11 | *Address at [Vienna](vienna.md), 11 September 1983*, in Palatio « Hofburg » | *Vindobonae* | AAS 76 (1984) 163 |
 | `mag:ioannes-paulus-ii/homily-1983-09-11` † | Vindobonae, a Summo Pontifice sacris litante habita, exeunte Christifidelium coetu « Katholikentag » cognominato | homily | `rp:ioannes-paulus-ii` | 1983-09-11 | *Homily at [Vienna](vienna.md), 11 September 1983* | *Vindobonae* | AAS 76 (1984) 152 |
+| `mag:ioannes-paulus-ii/homily-1983-09-12` † | Vindobonae, in Cathedrali templo S. Stephani ad homines in | homily | `rp:ioannes-paulus-ii` | 1983-09-12 | *Homily at [Vienna](vienna.md), 12 September 1983*, in Cathedrali templo S. Stephani | *Vindobonae* | AAS 76 (1984) 167 |
 | `mag:ioannes-paulus-ii/discourse-address-1988-06-23-1` † | Vindobonae, Iudaeis | discourse-address | `rp:ioannes-paulus-ii` | 1988-06-23 | *Address at [Vienna](vienna.md), 23 June 1988* | *Vindobonae* | AAS 81 (1989) 218 |
+| `mag:ioannes-paulus-ii/homily-1988-06-23` † | Vindobonae, christifidelibus | homily | `rp:ioannes-paulus-ii` | 1988-06-23 | *Homily at [Vienna](vienna.md), 23 June 1988* | *Vindobonae* | AAS 81 (1989) 211 |
 | `mag:ioannes-paulus-ii/discourse-address-1998-06-21` † | Vindobonae in foro heroibus dicato habita | discourse-address | `rp:ioannes-paulus-ii` | 1998-06-21 | *Address at [Vienna](vienna.md), 21 June 1998*, in foro heroibus dicato | *Vindobonae* | AAS 91 (1999) 192 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

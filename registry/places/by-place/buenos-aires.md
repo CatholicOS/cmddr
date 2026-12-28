@@ -9,12 +9,13 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Argentina](../by-country/AR.md) (`AR`)
 - Printed in the AAS index as: *Bonaerensi*, *Bonaëropoli*
 
-3 documents.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1982-06-11` † | In aëronavium Bonaerensi portu ad Auctoritates ibi adstantes | discourse-address | `rp:ioannes-paulus-ii` | 1982-06-11 | *Address at [Buenos Aires](buenos-aires.md), 11 June 1982*, in aëronavium portu | *Bonaerensi* | AAS 74 (1982) 1041 |
 | `mag:ioannes-paulus-ii/homily-1982-06-12-2` † | Bonaëropoli, ad Christifideles congregatos a Summo Pontifice sacris litante habita | homily | `rp:ioannes-paulus-ii` | 1982-06-12 | *Homily at [Buenos Aires](buenos-aires.md), 12 June 1982* | *Bonaëropoli* | AAS 74 (1982) 1054 |
+| `mag:ioannes-paulus-ii/discourse-address-1987-04-10` † | Bonaëropoli, ad opifices | discourse-address | `rp:ioannes-paulus-ii` | 1987-04-10 | *Address at [Buenos Aires](buenos-aires.md), 10 April 1987* | *Bonaëropoli* | AAS 80 (1988) 215 |
 | `mag:ioannes-paulus-ii/homily-1987-04-10` † | Bonaëropoli, in collatione Presbyteratus Ordinis | homily | `rp:ioannes-paulus-ii` | 1987-04-10 | *Homily at [Buenos Aires](buenos-aires.md), 10 April 1987* | *Bonaëropoli* | AAS 80 (1988) 206 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

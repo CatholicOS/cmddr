@@ -189,6 +189,13 @@ export interface ActaEntry {
   /** The entry's lines exactly as extracted, joined by newlines, for the report. */
   raw: string;
   /**
+   * A journey's sub-heading the parser consumed under the journeys' heading, its category kept
+   * (`EX HABITIS DUM SUMMUS PONTIFEX IN AFRICAM PERAGRAT DELECTAE ALLOCUTIONES` under `ITINERA
+   * APOSTOLICA`, AAS 72 (1980) 595-600): read by the journeys' class rule (address.ts,
+   * itineraClass; the owner's ruling 2 of 2026-12-28). Absent elsewhere.
+   */
+  subHeading?: string;
+  /**
    * Where the page came from when the index did not print it (phase 2b-iii-b, spec §10.3):
    * `recovered` from the volume body by the sidecar, `reading` from a curated row
    * (ACTA_PAGE_READINGS), `split` from a curated split's store reading (ACTA_INDEX_SPLITS),
@@ -590,6 +597,8 @@ const MIXED_CASE_HEADING_RE = /^\s*(?:[IVXL]+\.?\s*[–—-]\s*)?[A-Z][a-z]+(?: 
  * capitals they are.
  */
 const HEADING_CONTINUATION_RE = /^(?:[Ee]x |[A-Z])[A-Z .,'’():«»-]*\^?$/;
+/** The first line of a journey's sub-heading (`EX HABITIS DUM SUMMUS PONTIFEX …`, `Ex HABITIS SANCTI DOMINICI …`, AAS 72-88). */
+const JOURNEY_SUB_HEADING_RE = /^[Ee][Xx] HABITIS\b/;
 /** The column header glued to a heading's line (`XIV - NUNTII SCRIPTO DATI PAG.`, AAS 51 (1959) 946; AAS 66 (1974) 762, 764). */
 const HEADING_GLUED_PAG_RE = /^(\s*(?:[IVXL]+\s*[–—-]\s*)?[A-Z][A-Z «»]+?)\s+PA[GS]\.?\s*$/;
 /**
@@ -1406,9 +1415,10 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
   };
   let headingLines: string[] = [];     // the raw lines of the current category heading
   let headingOpen = false;             // the previous line was a category heading (continuations attach)
+  let subHeadingLines: string[] = [];  // a journey's sub-heading consumed under an open heading (JOURNEY_SUB_HEADING_RE)
   let prev: DateState | null = null;
   // `date` carries a month-only value for an entry whose day is not printed.
-  let open: { lines: string[]; text: string; date: string; category: string; pope: string; note?: string; state?: DateState; blankDated?: boolean; wordless?: string } | null = null;
+  let open: { lines: string[]; text: string; date: string; category: string; subHeading?: string; pope: string; note?: string; state?: DateState; blankDated?: boolean; wordless?: string } | null = null;
   const unseen = new Set<string>();
   const unmapped = new Set<string>();
 
@@ -1472,6 +1482,7 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       pope: entryPope, category: o.category, date: entryDate, ...(o.note ? { dateNote: o.note } : {}), ...(o.state?.noteRef ? { dateNoteRef: o.state.noteRef } : {}), ...(o.wordless ? { dateFromWordless: o.wordless } : {}),
       ...splitEntryText(entryText, { bareIncipits, constitution: categoryForHeading(o.category)?.classes.some((c) => c.requires === 'apostolic-constitution') ?? false }),
       raw: o.lines.map((l) => l.replace(/\s+$/, '')).join('\n'),
+      ...(o.subHeading ? { subHeading: o.subHeading } : {}),
     } as ActaEntry | PagelessEntry;
     return built;
   };
@@ -1534,6 +1545,7 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
         category = normaliseHeading(part[1]!);
         lastCategoryNumeral = 0;
         headingOpen = true;
+        subHeadingLines = [];
         prev = null;
         // A date deferred from the part before dates nothing in this one (PR #88's review).
         pending = null;
@@ -1570,6 +1582,7 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       category = null;
       lastCategoryNumeral = 0;
       headingOpen = false;
+      subHeadingLines = [];
       prev = null;
       pending = null;
       continue;
@@ -1647,6 +1660,8 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       category = normaliseHeading(headingText(line));
       lastCategoryNumeral = numeralOf(line) ?? lastCategoryNumeral;
       headingOpen = true;
+      // A journey's sub-heading belongs to its journeys' lines, not to the next category's (PR #89's review).
+      subHeadingLines = [];
       continue;
     }
     // An all-capitals line between entries is a heading too: the second line of a
@@ -1664,10 +1679,18 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
           category = joined;
         } else {
           stats.consumed++;
+          // A journey's sub-heading set under the journeys' heading (`XV - ITINERA APOSTOLICA` / `Ex
+          // HABITIS DUM SUMMUS PONTIFEX` / `IN AFRICAM PERAGRAT DELECTAE ALLOCUTIONES`, AAS 72 (1980)
+          // 595-600) is consumed, the heading kept (the curated rows key the entries by it); its
+          // words are kept for the first journey's lines (`subHeading`), as the sub-headings after a
+          // journey's entries are kept as the category -- the owner's ruling 2 of 2026-12-28 reads
+          // them (address.ts, itineraClass).
+          if (subHeadingLines.length > 0 || JOURNEY_SUB_HEADING_RE.test(line.trim())) subHeadingLines = [...subHeadingLines, line];
         }
       } else {
         headingLines = [line];
         category = normaliseHeading(line);
+        subHeadingLines = [];
       }
       headingOpen = true;
       continue;
@@ -1727,7 +1750,7 @@ export function parseActaIndex(text: string, opts: ActaParseOptions = {}): ActaP
       if (dated.note && !blankDated) defect(category, `${dated.note}: ${line.trim()}`);
       stats.dateLines++;
       prev = dated.date;
-      open = { lines: [line], text: dated.text, category, pope, date: isoOf(dated.date), ...(dated.note ? { note: dated.note, state: dated.date } : {}), ...(blankDated ? { blankDated } : {}), ...(dated.date.wordless ? { wordless: dated.date.wordless } : {}) };
+      open = { lines: [line], text: dated.text, category, pope, ...(subHeadingLines.length > 0 ? { subHeading: normaliseHeading(subHeadingLines.join(' ')) } : {}), date: isoOf(dated.date), ...(dated.note ? { note: dated.note, state: dated.date } : {}), ...(blankDated ? { blankDated } : {}), ...(dated.date.wordless ? { wordless: dated.date.wordless } : {}) };
     } else if (open === null) {
       stats.consumed++;
       defect(category, `line outside any entry: ${line.trim()}`);

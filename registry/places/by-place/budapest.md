@@ -9,11 +9,12 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Hungary](../by-country/HU.md) (`HU`)
 - Printed in the AAS index as: *Budapestini*
 
-4 documents.
+5 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1991-08-20` † | Budapestini, ad Hungariae episcopos habita | discourse-address | `rp:ioannes-paulus-ii` | 1991-08-20 | *Address at [Budapest](budapest.md), 20 August 1991* | *Budapestini* | AAS 84 (1992) 903 |
+| `mag:ioannes-paulus-ii/homily-1991-08-20` † | Budapestini, in festo sancti Stephani Hungariae regis, ad Christifideles congregatos habita | homily | `rp:ioannes-paulus-ii` | 1991-08-20 | *Homily at [Budapest](budapest.md), 20 August 1991* | *Budapestini* | AAS 84 (1992) 897 |
 | `mag:franciscus-i/discourse-address-2021-09-12-1` † | Occursus cum Episcopis (apud Musaeum Artium Liberalium, Budapestini) | discourse-address | `rp:franciscus-i` | 2021-09-12 | *Address at [Budapest](budapest.md), 12 September 2021*, apud Musaeum Artium Liberalium | *Budapestini* | AAS 113 (2021) 993 |
 | `mag:franciscus-i/discourse-address-2021-09-12-2` † | Occursus cum legatis Consilii Oecumenici Ecclesiarum et aliquarum communitatum Hebraicarum Hungariae (apud Musaeum Artium Liberalium, Budapestini) | discourse-address | `rp:franciscus-i` | 2021-09-12 | *Address at [Budapest](budapest.md), 12 September 2021*, apud Musaeum Artium Liberalium | *Budapestini* | AAS 113 (2021) 999 |
 | `mag:franciscus-i/homily-2021-09-12` † | Sancta Missa in conclusione LII Congressus Eucharistici Internationalis (apud forum Heroum, Budapestini) | homily | `rp:franciscus-i` | 2021-09-12 | *Homily at [Budapest](budapest.md), 12 September 2021*, apud forum Heroum | *Budapestini* | AAS 113 (2021) 1003 |

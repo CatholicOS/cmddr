@@ -9,14 +9,16 @@ The Printed column gives the place as the line prints it (`place.printed`).
 - Country: [Spain](../by-country/ES.md) (`ES`)
 - Printed in the AAS index as: *Matriti*
 
-7 documents.
+9 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1982-10-31` † | Matriti, ad Hispaniae episcopos habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-10-31 | *Address at [Madrid](madrid.md), 31 October 1982* | *Matriti* | AAS 75/I (1983) 241 |
+| `mag:ioannes-paulus-ii/discourse-address-1982-10-31-1` † | Matriti, in aëronavium portu vulgo Barajas cognominato habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-10-31 | *Address at [Madrid](madrid.md), 31 October 1982*, in aëronavium portu vulgo Barajas cognominato | *Matriti* | AAS 75/I (1983) 238 |
+| `mag:ioannes-paulus-ii/discourse-address-1982-10-31-2` † | Matriti, ad Hispaniae episcopos habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-10-31 | *Address at [Madrid](madrid.md), 31 October 1982* | *Matriti* | AAS 75/I (1983) 241 |
 | `mag:ioannes-paulus-ii/discourse-address-1982-11-02-1` † | Matriti, ad Religiosos et Institutorum Saecularium sodales habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-11-02 | *Address at [Madrid](madrid.md), 2 November 1982* | *Matriti* | AAS 75/I (1983) 271 |
 | `mag:ioannes-paulus-ii/discourse-address-1982-11-02-2` † | Matriti, ad publicae Universitatis professores, ad academicos pervestigatoresque scientiarum habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-11-02 | *Address at [Madrid](madrid.md), 2 November 1982* | *Matriti* | AAS 75/I (1983) 279 |
 | `mag:ioannes-paulus-ii/homily-1982-11-02` † | Matriti, a Summo Pontifice sacris pro christianis coniugibus litante habita | homily | `rp:ioannes-paulus-ii` | 1982-11-02 | *Homily at [Madrid](madrid.md), 2 November 1982* | *Matriti* | AAS 75/I (1983) 265 |
+| `mag:ioannes-paulus-ii/homily-1982-11-03` † | Matriti, in stadio «Bernabéu», ad iuventam habita | homily | `rp:ioannes-paulus-ii` | 1982-11-03 | *Homily at [Madrid](madrid.md), 3 November 1982*, in stadio « Bernabéu » | *Matriti* | AAS 75/I (1983) 287 |
 | `mag:ioannes-paulus-ii/discourse-address-1993-06-15` † | Matriti, ad episcopos congregatos | discourse-address | `rp:ioannes-paulus-ii` | 1993-06-15 | *Address at [Madrid](madrid.md), 15 June 1993* | *Matriti* | AAS 86 (1994) 276 |
 | `mag:ioannes-paulus-ii/homily-1993-06-16` † | Matriti, ob decretos beato Henrico de Osso et Cervello Sanctorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1993-06-16 | *Homily at [Madrid](madrid.md), 16 June 1993* | *Matriti* | AAS 86 (1994) 281 |
 | `mag:benedictus-xvi/homily-2011-06-20-1` † | Iter apostolicum in Hispaniam - Matriti ad iuvenes in Vigiliae celebratione, occasione XXVI Diei Internationalis Iuventutis | homily | `rp:benedictus-xvi` | 2011-06-20 | *Homily at [Madrid](madrid.md), 20 June 2011* | *Matriti* | AAS 103 (2011) 575 |

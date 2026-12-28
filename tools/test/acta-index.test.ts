@@ -30,6 +30,19 @@ describe('parseActaIndex', () => {
     expect(r.entries[0]).toMatchObject({ date: '2015-05-24', incipit: "Laudato si'", page: 847 });
   });
 
+  it('keeps a journey\'s sub-heading on its own lines, and drops it when the next numbered heading opens (PR #89\'s review)', () => {
+    const r = parseActaIndex(index(`XV - ITINERA APOSTOLICA
+Ex HABITIS DUM SUMMUS PONTIFEX
+IN AFRICAM PERAGRAT DELECTAE ALLOCUTIONES
+2015 Maii 2 Cumasiae ad sacrorum alumnos habita  .  .  . 518
+XVI - NUNTII SCRIPTO DATI
+2015 Maii 11 Summi Pontificis verba  .  .  . 520`, '(An. et vol. CvII)'), { year: 2015 });
+    expect(r.entries.map((e) => [e.page, e.category, e.subHeading])).toEqual([
+      [518, 'ITINERA APOSTOLICA', 'EX HABITIS DUM SUMMUS PONTIFEX IN AFRICAM PERAGRAT DELECTAE ALLOCUTIONES'],
+      [520, 'NUNTII SCRIPTO DATI', undefined],
+    ]);
+  });
+
   it('parses a one-line entry with a guillemet incipit, and a bare Latin one', () => {
     const r = parseActaIndex(index(`IV – LITTERAE APOSTOLICAE MOTU PROPRIO DATAE
   5 Dec. 2022 « Chi è fedele ». De personis iuridicis instrumentalibus Curiae
