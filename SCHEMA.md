@@ -166,7 +166,9 @@ These are the rules a linter/CI should enforce so the data can never re-collapse
     invariant that reads `keywords` — the field carries no authority claim, unlike `characteristics`.
 22. **Characteristics allowed by genre.** Every entry of `characteristics`, when `genre` is non-null, is one of that genre's
     `allowedCharacteristics` in `data/genres.json`; a genre row without the field allows none. The characteristic parallel of
-    invariant 17.
+    invariant 17. A null genre has no row to consult, so the other characteristics are not read on it, but `with-angelus`
+    is bound to its genres even there: a record bearing it must be of a genre whose row allows it (`discourse-address` or
+    `homily`, read from `data/genres.json`), and a record whose genre is null is rejected.
 23. **Series reference.** `series.id`, when present, resolves to an id in `data/series.json`.
 24. **Ordinal is consistent with the series' first year.** When `series.ordinal`, `series.year` and the vocabulary row's
     `firstYear` are all present, `ordinal = year − firstYear + 1 + Σ offset` over every `renumberings` entry of the row with

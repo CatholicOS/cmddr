@@ -10,6 +10,13 @@ export interface Violation { rule: number; id: string; message: string }
  * The genre rows this module needs from `data/genres.json`: id plus its allowed issuerTypes,
  * allowed characteristics and the broader genre it is a kind of, if any.
  */
+/**
+ * The characteristics rule 22 holds to their genres' rows even on a record whose genre is null: the record must
+ * bear one of the genres whose `allowedCharacteristics` list the characteristic. The others (`motu-proprio`,
+ * `in-forma-brevis`, `apostolic-constitution`, `dogmatic-definition`) are not read on a null genre.
+ */
+export const GENRE_BOUND_CHARACTERISTICS: readonly string[] = ['with-angelus'];
+
 export interface GenreLike { id: string; issuerTypes?: string[]; allowedCharacteristics?: string[]; broader?: string }
 
 /**
@@ -97,6 +104,10 @@ export function checkDocuments(
     .map((s) => [s.id, s]));
   const issuerTypesByGenre = new Map(genres.map((g) => [g.id, g.issuerTypes]));
   const characteristicsByGenre = new Map(genres.map((g) => [g.id, g.allowedCharacteristics]));
+  // The characteristics bound to their genres even where the genre is null (rule 22): the genres that may
+  // bear each are read from the rows, not written here.
+  const genresAllowing = new Map(GENRE_BOUND_CHARACTERISTICS.map((c) =>
+    [c, genres.filter((g) => g.allowedCharacteristics?.includes(c)).map((g) => g.id)]));
   const out: Violation[] = [];
   const seen = new Map<string, number>();
   const byCollision = new Map<string, DocumentRecord[]>();
@@ -261,6 +272,21 @@ export function checkDocuments(
             rule: 22, id: d.id,
             message: `characteristic '${c}' not among ${d.genre}'s allowedCharacteristics `
               + `(${allowedCharacteristics.length ? allowedCharacteristics.join(', ') : 'none'})`,
+          });
+        }
+      }
+    }
+    // A null genre has no row to consult, so rule 22 reads none -- except for a characteristic bound to its
+    // genres (GENRE_BOUND_CHARACTERISTICS): `with-angelus` marks an address or a homily, and a record whose
+    // genre is null is neither.
+    if (d.genre === null) {
+      for (const c of d.characteristics ?? []) {
+        const allowing = genresAllowing.get(c);
+        if (allowing !== undefined) {
+          out.push({
+            rule: 22, id: d.id,
+            message: `characteristic '${c}' requires one of the genres that allow it `
+              + `(${allowing.length ? allowing.join(', ') : 'none'}); the genre is null`,
           });
         }
       }

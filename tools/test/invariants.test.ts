@@ -312,6 +312,43 @@ describe('invariant 22: characteristics are allowed by the genre', () => {
     });
     expect(rules).not.toContain(22);
   });
+
+  describe('with-angelus, bound to the genres that allow it', () => {
+    const withAngelusGenres: GenreLike[] = [
+      ...GENRES,
+      { id: 'discourse-address', issuerTypes: ['pope'], allowedCharacteristics: ['with-angelus'] },
+      { id: 'homily', issuerTypes: ['pope'], allowedCharacteristics: ['with-angelus'] },
+    ];
+    const rw = (doc: DocumentRecord) => checkDocuments([doc], withAngelusGenres).filter((x) => x.rule === 22);
+
+    it('accepts it on an address and on a homily', () => {
+      expect(rw({ ...d, genre: 'discourse-address', characteristics: ['with-angelus'] })).toEqual([]);
+      expect(rw({ ...d, genre: 'homily', characteristics: ['with-angelus'] })).toEqual([]);
+    });
+
+    it('rejects it on another genre', () => {
+      expect(rw({ ...d, genre: 'encyclical', characteristics: ['with-angelus'] })).toHaveLength(1);
+    });
+
+    it('rejects it on a null genre, naming the genres read from the rows', () => {
+      const v = rw({ ...d, genre: null, sourceGenreLabel: 'Allocutio', characteristics: ['with-angelus'] });
+      expect(v).toHaveLength(1);
+      expect(v[0]!.message).toContain("'with-angelus'");
+      expect(v[0]!.message).toContain('discourse-address, homily');
+      expect(v[0]!.message).toContain('the genre is null');
+    });
+
+    it('reads the allowing genres from the rows, not a fixed list', () => {
+      const only: GenreLike[] = [...GENRES, { id: 'homily', issuerTypes: ['pope'], allowedCharacteristics: ['with-angelus'] }];
+      const v = checkDocuments([{ ...d, genre: null, sourceGenreLabel: 'Allocutio', characteristics: ['with-angelus'] }], only)
+        .filter((x) => x.rule === 22);
+      expect(v.map((x) => x.message)).toEqual(["characteristic 'with-angelus' requires one of the genres that allow it (homily); the genre is null"]);
+    });
+
+    it('still leaves the other characteristics unread on a null genre', () => {
+      expect(rw({ ...d, genre: null, sourceGenreLabel: 'Protesta', characteristics: ['motu-proprio', 'in-forma-brevis'] })).toEqual([]);
+    });
+  });
 });
 
 const series = [
