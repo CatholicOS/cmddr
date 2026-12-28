@@ -27,6 +27,11 @@ export interface GazetteerEntry {
   within?: string;
   /** Every printed form that names this place. */
   forms: string[];
+  /**
+   * The place's Italian and English names (its Wikidata labels, and SHELF_NAME_ROWS), for reading vatican.va's
+   * shelf titles. Never read in the *Acta*: resolveForm reads `forms` only.
+   */
+  shelfNames?: string[];
   /** `auto`: passed the evidence bar; `reviewed`: decided by a curated row; `unresolved`: a person found no place. */
   status: 'auto' | 'reviewed' | 'unresolved';
   /** The forms of a `reviewed` entry that the evidence bar resolved, not a curated row: each its own status `auto` (formStatus). */
