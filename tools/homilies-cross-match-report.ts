@@ -247,7 +247,7 @@ export function render(m: Measurement): string {
     p('| *Acta* | Date | Held line | Its place | Shelf title | Shelf page |');
     p('|---|---|---|---|---|---|');
     for (const { item, hold } of r.releasable) {
-      p(`| ${citeRef(hold.entry)} | ${hold.entry.date} | ${actaLine(hold.entry)} | ${hold.place ? `${hold.place.id} (${md(hold.place.printed)})` : 'none'} | ${md(item.title)} | ${link(item)} |`);
+      p(`| ${citeRef(hold.entry)} | ${hold.entry.date} | ${actaLine(hold.entry)} | ${hold.place ? `${hold.place.id} (${md(hold.place.printed)})` : 'none read'} | ${md(item.title)} | ${link(item)} |`);
     }
     p();
   }
@@ -286,7 +286,7 @@ export function render(m: Measurement): string {
     for (const a of xs) {
       const cs = a.candidates.length > 0
         ? a.candidates.map((d) => `${code(d.id)}, ${placeOf(d)}`).join('<br>')
-        : (a.holds ?? []).map((h) => `held: ${citeRef(h.entry)} ${actaLine(h.entry)}, ${h.place ? h.place.id : 'no place'}`).join('<br>');
+        : (a.holds ?? []).map((h) => `held: ${citeRef(h.entry)} ${actaLine(h.entry)}, ${h.place ? h.place.id : 'no place read'}`).join('<br>');
       p(`| ${itemCell(a.item)} | ${cs} |`);
     }
     p();
@@ -424,8 +424,8 @@ export function render(m: Measurement): string {
   const related = (a: string, b: string) => a === b || liesWithin(g, a, b) || liesWithin(g, b, a);
   const placeless = r.releasable.filter((x) => x.hold.place === undefined);
   qs.push({
-    q: `**The releasable lines (§3, ${r.releasable.length}).** Should each held *Acta* line be released as a homily on the shelf's corroboration? The pairing rests on the day and on places not contradicting: ${placeless.length} of the ${r.releasable.length} held lines name no place, so nothing could contradict them, and two places agreeing does not show the line and the shelf item are one act. Each line beside its shelf title:`,
-    sub: r.releasable.map(({ item, hold }) => `${citeRef(hold.entry)} (${hold.entry.date}): ${actaLine(hold.entry)}, ${hold.place ? `place ${hold.place.id}` : '**no place**'}; shelf: ${md(item.title)}`),
+    q: `**The releasable lines (§3, ${r.releasable.length}).** Should each held *Acta* line be released as a homily on the shelf's corroboration? The pairing rests on the day and on places not contradicting: ${placeless.length} of the ${r.releasable.length} held lines have no place read from them, so nothing could contradict them, and two places agreeing does not show the line and the shelf item are one act. Each line beside its shelf title:`,
+    sub: r.releasable.map(({ item, hold }) => `${citeRef(hold.entry)} (${hold.entry.date}): ${actaLine(hold.entry)}, ${hold.place ? `place ${hold.place.id}` : '**no place read**'}; shelf: ${md(item.title)}`),
   });
   qs.push({ q: `**The ambiguous items (§5, ${r.ambiguous.length}).** Which, if any, should a curated row join, forbid, or mark not a homily?` });
   qs.push({ q: `**A day off (§6, ${r.dayOff.length}).** Where the *Acta* and vatican.va differ by a day, is it the same homily, to be joined by a row?` });
