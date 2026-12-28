@@ -1944,7 +1944,7 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
       // The journeys' sub-heading (owner's ruling 2, 2026-12-28): lines whose volume heading names another class than the address.
       '1980:480': 'prayer', '1980:506': 'prayer', '1983:948': 'prayer', '1984:988': 'prayer', '1982:910': 'prayer',
       '1986:740': 'homily', '1986:771': 'homily', '1980:533': 'homily',
-      '1980:735': 'discourse-address', '1993:832': 'message',
+      '1993:832': 'message',
       // The journeys' lines vatican.va files among the homilies, the text silent or speaking within the liturgy (owner's ruling 2 of 2026-12-28, the vatican.va cross-check).
       '1980:424': 'homily', '1980:448': 'homily', '1980:475': 'homily', '1980:488': 'homily', '1980:508': 'homily',
       '1980:524': 'homily', '1980:690': 'homily', '1980:706': 'homily', '1980:716': 'homily', '1980:825': 'homily',
@@ -1979,9 +1979,9 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
         .toEqual([[PINNED[key], at[0]!.page, correctedEntry(at[0]!).date]]);
       created.push(...r.created.map((c) => c.record.genre));
     }
-    // Counted from the created records, not the literal: 146 homilies (96 of them the journeys' lines vatican.va files among the homilies), 5 addresses, 11 Angelus addresses.
+    // Counted from the created records, not the literal: 146 homilies (96 of them the journeys' lines vatican.va files among the homilies), 4 addresses (735 needs no row since PR #88's review), 11 Angelus addresses.
     expect(created.filter((g) => g === 'homily')).toHaveLength(146);
-    expect(created.filter((g) => g === 'discourse-address')).toHaveLength(5);
+    expect(created.filter((g) => g === 'discourse-address')).toHaveLength(4);
     expect(created.filter((g) => g === 'angelus')).toHaveLength(11);
     expect(created.filter((g) => g === 'prayer')).toHaveLength(5);
     expect(created.filter((g) => g === 'message')).toHaveLength(1);

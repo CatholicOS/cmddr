@@ -4175,19 +4175,15 @@ export const ACTA_CREATE_AS: Readonly<Record<string, CreateAsRow>> = {
     genre: 'homily',
     evidence: "AAS 78 (1986) p. 771 (AAS-78-1986-ocr.pdf, read 2026-12-28): 'Bombaiae, ad Christifideles congregatos a Summo Pontifice sacris litante habita.* / \"I will put my spirit within you\". / Dear Brothers and Sisters, / 1. These words of the Prophet Ezekiel find their fulfilment'.",
   },
-  // Journeys' lines under the sub-heading the other-kind guard holds on a word that names no other act here
-  // (`litterarum studio`, `compendiariis litteris UNESCO`; `in aedibus Apostolici Nuntii`, AAS 72 (1980) 834, is no longer held since PR #88's review and needs no row), and two it holds rightly
+  // Journeys' lines under the sub-heading the other-kind guard would hold, or the reader would not file as their text
+  // shows (`litterarum studio`, AAS 72 (1980) 533, a homily by its Mass; `compendiariis litteris UNESCO`, 735, and
+  // `in aedibus Apostolici Nuntii`, 834, are no longer held since PR #88's review and need no row), and two it holds rightly
   // that the taxonomy has a class for: the act of entrustment at Fatima (a prayer) and the message to the native
   // peoples of America (2026-12-28). The joint declaration at Canterbury (AAS 74 (1982) 924) stays held: no genre fits.
   '1980:533': {
     indexLine: 'Ad iuventam litterarum studio deditam, in urbe v. d. Ya- moussoukro congregatam, habita: Fides, progrediente aeta\u00ad te, perspicienda et pertentanda est 533',
     genre: 'homily',
     evidence: "AAS 72 (1980) p. 533 (AAS-72-1980-ocr.pdf, read 2026-12-28): 'Ad iuventam litterarum studio deditam, in urbe v. d. Yamoussoukro congregatam, habita: Fides, progrediente aetate, perspicienda et pertentanda est.* / Chers étudiants et étudiantes, / Chers jeunes prêtres, qui concélébrez avec moi ce soir': given at a Mass the Pope concelebrated. vatican.va files it among the homilies: '11 May 1980, Apostolic Journey to Africa, Mass for the students' (https://www.vatican.va/content/john-paul-ii/fr/homilies/1980/documents/hf_jp-ii_hom_19800511_students-africa.html, read 2026-12-28). A homily (the owner's ruling 1 of 2026-12-28: \"Yes Yamoussoukro is a homily, as is evident from the vatican.va shelving: https://www.vatican.va/content/john-paul-ii/fr/homilies/1980/documents/hf_jp-ii_hom_19800511_students-africa.html\").",
-  },
-  '1980:735': {
-    indexLine: 'Lutetiae Parisiorum ad eos qui conventui Consilii ab exsecu\u00ad tione internationalis organismi compendiariis litteris UNESCO nuncupati affuere . . .735',
-    genre: 'discourse-address',
-    evidence: "AAS 72 (1980) p. 735 (AAS-72-1980-ocr.pdf, read 2026-12-28): 'Lutetiae Parisiorum ad eos qui conventui Consilii ab exsecutione internationalis organismi compendiariis litteris UNESCO nuncupati affuere.* / Monsieur le Président de la Conférence générale, / Monsieur le Président du Conseil exécutif': an address; `litteris` names the acronym, not a letter.",
   },
 
   '1982:910': {
