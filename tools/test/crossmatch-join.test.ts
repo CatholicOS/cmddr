@@ -159,6 +159,31 @@ describe('joinHomilies', () => {
     expect(r.filedOtherwise.map((f) => f.records.map((d) => d.id))).toEqual([['addr']]);
   });
 
+  it('files otherwise only for an address or a listed-twice line, never another genre (§5.3a)', () => {
+    const i1 = item({ date: '1981-02-17' });
+    const letter = joinHomilies([i1], [rec({ id: 'letter', date: '1981-02-17', genre: 'apostolic-letter' })], [], g, {});
+    expect(letter.filedOtherwise).toEqual([]);
+    expect(letter.unmatched).toEqual([i1]);
+    const bullOff = joinHomilies([i1], [rec({ id: 'bull', date: '1981-02-17', genre: 'papal-bull' }), rec({ id: 'h', date: '1981-02-16' })], [], g, {});
+    expect(bullOff.dayOff.map((d) => d.records.map((x) => x.id))).toEqual([['h']]);
+
+    const twice: PlacedHold = { entry: entry({ description: 'Allocutio ad episcopos' }), reason: 'listed-twice', candidates: [], note: '' };
+    const lt = joinHomilies([i1], [], [twice], g, {});
+    expect(lt.filedOtherwise).toEqual([{ item: i1, records: [], holds: [twice] }]);
+  });
+
+  it('offers the held line before filing otherwise: a rite-only line and an address on one day still release', () => {
+    const i1 = item({ date: '1981-02-17', title: 'Santa Messa a Cracovia' });
+    const h = hold({});
+    const r = joinHomilies([i1], [rec({ id: 'addr', date: '1981-02-17', genre: 'discourse-address' })], [h], g, {});
+    expect(r.releasable).toEqual([{ item: i1, hold: h }]);
+    expect(r.filedOtherwise).toEqual([]);
+    // A contradicting place: not released, and then filed otherwise by the address.
+    const c = joinHomilies([i1], [rec({ id: 'addr', date: '1981-02-17', genre: 'discourse-address' })], [hold({}, place('warsaw'))], g, {});
+    expect(c.releasable).toEqual([]);
+    expect(c.filedOtherwise.map((f) => f.records.map((d) => d.id))).toEqual([['addr']]);
+  });
+
   it('joins one document listed twice once (Review Focus 2)', () => {
     const it1 = item({ date: '1981-02-17' });
     const pt = { ...it1, url: it1.url.replace('/it/', '/pt/'), languages: ['PT'] };

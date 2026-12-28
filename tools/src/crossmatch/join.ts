@@ -10,9 +10,10 @@
  * 2. a record whose `source.url` or `source.shelfUrl` is the item's page (by `shelfKey`) joins `by: 'url'`;
  * 3. the same pope's `homily` records on the item's date are its candidates: one joins (`single`);
  *    several are decided by the shelf title's place (`place`), or the item is `ambiguous`;
- * 4. with none: another genre's record that day (`filedOtherwise`, §5.3a), a homily one day either
- *    side (`dayOff`, never joined automatically), a held homily-shaped line that day (the release,
- *    step 6), or `unmatched`;
+ * 4. with none: a held homily-shaped line that day (the release, step 6) first; then, unreleased,
+ *    a same-day `discourse-address` record or held `listed-twice` line (`filedOtherwise`, §5.3a; no
+ *    other genre captures an item, the controller's ruling of 2026-12-28), a homily one day either
+ *    side (`dayOff`, never joined automatically), or `unmatched`;
  * 5. several items reaching one record: the one `isHomilyTitle` marks joins, the rest are `notHomily`;
  *    none or several marked, all are `ambiguous`;
  * 6. the release (§5.3): one unjoined item and one held homily-shaped line on the pope's day, their
@@ -49,7 +50,8 @@ export interface HomilyJoinResult {
   /** `holds`: the held lines of the day the place could not pair (the release, step 6); absent for a record ambiguity. */
   ambiguous: { item: ShelfHomily; candidates: DocumentRecord[]; holds?: PlacedHold[] }[];
   dayOff: { item: ShelfHomily; records: DocumentRecord[] }[];
-  filedOtherwise: { item: ShelfHomily; records: DocumentRecord[] }[];
+  /** §5.3a: a same-day `discourse-address` record, or a same-day held `listed-twice` line (`holds`). */
+  filedOtherwise: { item: ShelfHomily; records: DocumentRecord[]; holds?: PlacedHold[] }[];
   notHomily: ShelfHomily[];
   undated: ShelfHomily[];
   unmatched: ShelfHomily[];
@@ -262,14 +264,15 @@ export function joinHomilies(
     rest.push({ item, date, forbidden });
   }
 
-  // Steps 3-4: the candidates of the day.
+  // Step 3: the candidates of the day.
   const open = (item: ShelfHomily, date: string, forbidden: ReadonlySet<string>) =>
     (byDay.get(`${item.issuerId}|${date}`) ?? []).filter((d) => !forbidden.has(d.id) && !claimed.has(d.id));
+  type Pending = (typeof rest)[number];
   const tentative = new Map<string, { item: ShelfHomily; by: 'single' | 'place'; candidates: DocumentRecord[] }[]>();
-  const toRelease = new Map<string, ShelfHomily[]>();
-  for (const { item, date, forbidden } of rest) {
-    const sameDay = open(item, date, forbidden);
-    const homilies = sameDay.filter((d) => d.genre === 'homily');
+  const noCandidate = new Map<string, Pending[]>();
+  for (const p of rest) {
+    const { item, date, forbidden } = p;
+    const homilies = open(item, date, forbidden).filter((d) => d.genre === 'homily');
     if (homilies.length === 1) { push(tentative, homilies[0]!.id, { item, by: 'single', candidates: homilies }); continue; }
     if (homilies.length > 1) {
       const ids = specificPlaces(item.title, g).map((m) => m.id);
@@ -278,11 +281,7 @@ export function joinHomilies(
       else r.ambiguous.push({ item, candidates: homilies });
       continue;
     }
-    const others = sameDay.filter((d) => d.genre !== 'homily');
-    if (others.length > 0) { r.filedOtherwise.push({ item, records: others }); continue; }
-    const near = [-1, 1].flatMap((n) => open(item, addDays(date, n), forbidden)).filter((d) => d.genre === 'homily');
-    if (near.length > 0) { r.dayOff.push({ item, records: near }); continue; }
-    push(toRelease, `${item.issuerId}|${date}`, item);
+    push(noCandidate, `${item.issuerId}|${date}`, p);
   }
 
   // Step 5: several items reaching one record.
@@ -296,34 +295,57 @@ export function joinHomilies(
     } else for (const t of group) r.ambiguous.push({ item: t.item, candidates: t.candidates });
   }
 
-  // Step 6: the release of a held line (§5.3).
+  // Steps 4 and 6: an item with no candidate is first offered to the held homily-shaped lines of
+  // its day (the release, §5.3); what is not released falls through to filedOtherwise, dayOff, unmatched.
   const holdsByDay = new Map<string, PlacedHold[]>();
+  const listedTwiceByDay = new Map<string, PlacedHold[]>();
   for (const h of held) {
     const issuer = popeForLabel(h.entry.pope)?.issuerId;
-    if (issuer !== undefined && homilyShaped(h)) push(holdsByDay, `${issuer}|${h.entry.date}`, h);
+    if (issuer === undefined) continue;
+    if (homilyShaped(h)) push(holdsByDay, `${issuer}|${h.entry.date}`, h);
+    if (h.reason === 'listed-twice') push(listedTwiceByDay, `${issuer}|${h.entry.date}`, h);
   }
-  for (const [day, dayItems] of toRelease) {
+  /**
+   * After the release: an address of the day, or a listed-twice line, files it otherwise (§5.3a: only
+   * those, the controller's ruling; a letter or bull of a canonisation day does not); then a homily
+   * one day either side; then unmatched.
+   */
+  const fallThrough = ({ item, date, forbidden }: Pending) => {
+    const addresses = open(item, date, forbidden).filter((d) => d.genre === 'discourse-address');
+    const twice = listedTwiceByDay.get(`${item.issuerId}|${date}`) ?? [];
+    if (addresses.length > 0 || twice.length > 0) {
+      r.filedOtherwise.push({ item, records: addresses, ...(twice.length > 0 ? { holds: twice } : {}) });
+      return;
+    }
+    const near = [-1, 1].flatMap((n) => open(item, addDays(date, n), forbidden)).filter((d) => d.genre === 'homily');
+    if (near.length > 0) r.dayOff.push({ item, records: near });
+    else r.unmatched.push(item);
+  };
+  for (const [day, pending] of noCandidate) {
     const holds = holdsByDay.get(day) ?? [];
-    if (holds.length === 0) { r.unmatched.push(...dayItems); continue; }
-    const placesOf = new Map(dayItems.map((i) => [i, specificPlaces(i.title, g).map((m) => m.id)]));
-    if (dayItems.length === 1 && holds.length === 1) {
-      const [item, h] = [dayItems[0]!, holds[0]!];
-      const ids = placesOf.get(item)!;
+    if (holds.length === 0) { pending.forEach(fallThrough); continue; }
+    const placesOf = new Map(pending.map((p) => [p.item, specificPlaces(p.item.title, g).map((m) => m.id)]));
+    if (pending.length === 1 && holds.length === 1) {
+      const [p, h] = [pending[0]!, holds[0]!];
+      const ids = placesOf.get(p.item)!;
       // A missing place on either side does not stop it; a contradiction does.
-      if (ids.length === 0 || h.place === undefined || ids.some((p) => related(g, p, h.place!.id))) r.releasable.push({ item, hold: h });
-      else r.unmatched.push(item);
+      if (ids.length === 0 || h.place === undefined || ids.some((x) => related(g, x, h.place!.id))) r.releasable.push({ item: p.item, hold: h });
+      else fallThrough(p);
       continue;
     }
-    const agrees = (i: ShelfHomily, h: PlacedHold) => h.place !== undefined && placesOf.get(i)!.some((p) => related(g, p, h.place!.id));
+    const agrees = (i: ShelfHomily, h: PlacedHold) => h.place !== undefined && placesOf.get(i)!.some((x) => related(g, x, h.place!.id));
     const paired = new Set<PlacedHold>();
-    const released: { item: ShelfHomily; hold: PlacedHold }[] = [];
-    for (const item of dayItems) {
+    const released = new Set<ShelfHomily>();
+    for (const { item } of pending) {
       const hs = holds.filter((h) => agrees(item, h));
-      if (hs.length === 1 && dayItems.filter((i) => agrees(i, hs[0]!)).length === 1) { released.push({ item, hold: hs[0]! }); paired.add(hs[0]!); }
+      if (hs.length === 1 && pending.filter((q) => agrees(q.item, hs[0]!)).length === 1) {
+        r.releasable.push({ item, hold: hs[0]! });
+        paired.add(hs[0]!);
+        released.add(item);
+      }
     }
-    r.releasable.push(...released);
     const left = holds.filter((h) => !paired.has(h));
-    for (const item of dayItems) if (!released.some((x) => x.item === item)) r.ambiguous.push({ item, candidates: [], holds: left });
+    for (const { item } of pending) if (!released.has(item)) r.ambiguous.push({ item, candidates: [], holds: left });
   }
 
   // Every list in the shelves' own order.
