@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { applyWithAngelus } from '../src/acta/with-angelus.js';
+import { applyWithAngelus, withoutPostCreationEnrichment } from '../src/acta/with-angelus.js';
 import { WITH_ANGELUS, type WithAngelusRow } from '../src/acta/curation.js';
 import type { DocumentRecord } from '../src/types.js';
 
@@ -24,6 +24,23 @@ describe('applyWithAngelus', () => {
     expect(() => applyWithAngelus([], { 'AAS:108:1105': row })).toThrow(/no record/);
     expect(() => applyWithAngelus([doc()], { 'AAS:108:1106': row })).toThrow(/cites AAS:108:1105/);
     expect(() => applyWithAngelus([doc({ genre: 'angelus' })], { 'AAS:108:1105': row })).toThrow(/genre angelus/);
+  });
+});
+
+describe('withoutPostCreationEnrichment', () => {
+  it('gives back the record as the creator made it: the marker off, and the field with it where none is left', () => {
+    const created = doc();
+    const harvested = doc();
+    applyWithAngelus([harvested], { 'AAS:108:1105': row });
+    expect(withoutPostCreationEnrichment(harvested)).toEqual(created);
+    expect(harvested.characteristics).toEqual(['with-angelus']);   // the record itself is not touched
+  });
+
+  it('keeps the other characteristics, and returns a record without the marker unchanged', () => {
+    const d = doc({ characteristics: ['other', 'with-angelus'] });
+    expect(withoutPostCreationEnrichment(d).characteristics).toEqual(['other']);
+    const plain = doc();
+    expect(withoutPostCreationEnrichment(plain)).toBe(plain);
   });
 });
 

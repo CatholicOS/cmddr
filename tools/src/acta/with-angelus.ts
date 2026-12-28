@@ -28,3 +28,16 @@ export function applyWithAngelus(docs: DocumentRecord[], table: Readonly<Record<
   }
   return out;
 }
+
+/**
+ * A copy of the record without the enrichment the harvest writes after creation (`applyWithAngelus`): the
+ * `with-angelus` characteristic taken off, and the characteristics with it where none is left. The reports
+ * that compare the creator's output with the data read both through it, so the marker is reported as expected
+ * enrichment and not as a creator mismatch.
+ */
+export function withoutPostCreationEnrichment(d: DocumentRecord): DocumentRecord {
+  if (!(d.characteristics ?? []).includes('with-angelus')) return d;
+  const { characteristics, ...rest } = d;
+  const kept = characteristics!.filter((c) => c !== 'with-angelus');
+  return (kept.length === 0 ? rest : { ...rest, characteristics: kept }) as DocumentRecord;
+}
