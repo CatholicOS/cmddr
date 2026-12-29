@@ -329,18 +329,24 @@ const LEGACY_NOT_CREATED: ReadonlySet<string> = new Set(['Epistulae Apostolicae'
  * For comparison only (`withoutAddresses`, the addresses report its only caller): the note of
  * every hold that run makes of the address categories and the ACTA_CREATE_AS entries.
  */
+export const ADDRESSES_OFF_NOTE = 'before the homilies and addresses spec';
 /**
  * The opening of the note a released line's record carries (ActaCreated.notes; spec §5.3, plan Task 5):
  * an *Itinera* line the journeys' class rule held, created as a homily because vatican.va's homilies
  * shelf lists the homily of the day (joinHomilies' `releasable`). The note names the shelf page.
  */
 export const CORROBORATED_NOTE = "released as a homily: vatican.va's homilies shelf corroborates the line";
-export const ADDRESSES_OFF_NOTE = 'before the homilies and addresses spec';
 /**
  * The opening of the note the in-run guard's possible-identity rule writes (another entry of the
  * run on the date, one of the two printing no incipit): the addresses report tells its holds by it.
  */
 export const IN_RUN_DATE_NOTE = 'another entry of the run bears the date on another reference, and one of the two prints no incipit';
+/**
+ * Whether two entries are one line of the index: the same object, or the same reference, date, heading and
+ * raw line (a corroborated row's entry against the run's, the release's two runs reading one match result).
+ */
+const sameEntry = (a: ActaEntry, b: ActaEntry): boolean => a === b
+  || (a.series === b.series && a.volume === b.volume && a.part === b.part && a.page === b.page && a.date === b.date && a.category === b.category && a.raw === b.raw);
 /** The internal options of createFromActa: never passed by the harvest. */
 export interface ActaCreateOptions {
   /** Restore the shelf gate #72 removed, for tools/aas-ungated-report.ts's comparison. */
@@ -358,10 +364,11 @@ export interface ActaCreateOptions {
   /**
    * The held *Itinera* lines vatican.va's homilies shelf corroborates (joinHomilies' `releasable`, spec
    * §5.3), by curationKey, with the shelf item's page and title: each is created as a `homily` where the
-   * journeys' class rule would hold it (`itinera-rule`), every other guard still running. A key that
-   * ACTA_CURATED_ENTRIES or ACTA_SHARED_PAGES names is never released (Review Focus 4; pinFor).
+   * journeys' class rule would hold it (`itinera-rule`), every other guard still running. Only the row's
+   * own `entry` is released (sameEntry), never another line of the page. A key that ACTA_CURATED_ENTRIES
+   * or ACTA_SHARED_PAGES names is never released (Review Focus 4; pinFor).
    */
-  corroborated?: ReadonlyMap<string, { url: string; title: string }>;
+  corroborated?: ReadonlyMap<string, { url: string; title: string; entry: ActaEntry }>;
 }
 
 /** The Acta reference of an Acta-born record (`AAS:56:903`), carried by its candidates; none for a shelf record. */
@@ -1067,7 +1074,7 @@ export function createFromActa(
     // would hold, not a synod's, nor one an ACTA_CREATE_AS row decides, nor one on a page a curated row governs.
     const corroboratedBy = journey !== undefined && 'unread' in journey && synod === undefined && createAs === undefined
       && ACTA_CURATED_ENTRIES[key] === undefined && !(pageKey(entry) in ACTA_SHARED_PAGES)
-      ? options.corroborated?.get(key) : undefined;
+      ? [options.corroborated?.get(key)].find((c) => c !== undefined && sameEntry(c.entry, entry)) : undefined;
     const headingClass = corroboratedBy !== undefined ? { genre: 'homily' as const }
       : journey !== undefined ? ('genre' in journey ? { genre: journey.genre } : null) : classOf(category);
     const cls: GenreClass | null = createAs !== undefined ? { genre: createAs.genre }

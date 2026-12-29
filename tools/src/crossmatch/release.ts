@@ -48,10 +48,15 @@ export function releaseCorroborated(
   applyPlaces(records, entries, g);
   const join = joinHomilies(items, records, placedHolds(first.held, entries, g), g);
   if (join.releasable.length === 0) return { creation: first, released: [] };
-  const corroborated = new Map(join.releasable.map((x) => [curationKey(x.hold.entry), { url: x.item.url, title: x.item.title }]));
+  const corroborated = new Map<string, { url: string; title: string; entry: ActaEntry }>();
+  for (const x of join.releasable) {
+    const key = curationKey(x.hold.entry);
+    // One page, two releasable lines: the creator's map takes one line a page, so it is a ruling, never a silent choice.
+    if (corroborated.has(key)) throw new Error(`releaseCorroborated: two releasable lines at ${key}; rule on the page before the harvest releases either`);
+    corroborated.set(key, { url: x.item.url, title: x.item.title, entry: x.hold.entry });
+  }
   const creation = createFromActa(result, docs, retrieved, undefined, pins, { ...options, corroborated });
-  const released = creation.created.filter((c) => c.entry.series !== 'ASS' && corroborated.has(curationKey(c.entry))
-    && first.held.some((h) => h.entry === c.entry))
-    .map((c) => ({ key: curationKey(c.entry), ...corroborated.get(curationKey(c.entry))!, created: c }));
+  const released = creation.created.filter((c) => c.entry.series !== 'ASS' && corroborated.get(curationKey(c.entry))?.entry === c.entry)
+    .map((c) => { const { url, title } = corroborated.get(curationKey(c.entry))!; return { key: curationKey(c.entry), url, title, created: c }; });
   return { creation, released };
 }

@@ -224,6 +224,8 @@ Ruling 1 gives an AAS entry of the seven address categories a provisional id; a 
 
 The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2443, of which 2442 of the seven address categories or ACTA_CREATE_AS and **1 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 494.
 
+The release of the lines vatican.va's homilies shelf corroborates moves the count by 4: the 2 released lines (AAS 59 (1967) 593, AAS 63 (1971) 78), which the run without the rule holds, and 2 same-day partners the in-run guard would hold beside them there (AAS 59 (1967) 597, AAS 63 (1971) 81).
+
 The released entries of other categories, with the holds the run without the rule made:
 
 | Reference | Category | Id | Index line | Held without rule A | Candidates |

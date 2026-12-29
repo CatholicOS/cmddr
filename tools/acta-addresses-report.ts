@@ -26,7 +26,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, applyActa, citeRef, type ActaJoin } from './src/acta/join.js';
 import { ACTA_PINS_PATH, applyPins, indexPins, loadActaPins, pinKey, pinSuccessor, type ActaPin } from './src/acta/pins.js';
 import {
-  actaTitle, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, candidateKey, IN_RUN_DATE_NOTE, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isActaShelf, isReviewFirstFlag, PONTIFICATE_BEGAN,
+  actaRefOf, actaTitle, CORROBORATED_NOTE, ADDRESS_CATEGORIES, ADDRESSES_OFF_NOTE, candidateKey, IN_RUN_DATE_NOTE, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isActaShelf, isReviewFirstFlag, PONTIFICATE_BEGAN,
   type ActaCreated, type ActaCreation, type ActaFlag, type ActaHoldRow,
 } from './src/acta/create.js';
 import { categoryForHeading, PRINTED_HEADING_LINES } from './src/acta/categories.js';
@@ -628,6 +628,18 @@ if (otherNewlyHeld.length) {
   p(`### 1.7 What rule A releases (${released.length})`);
   p();
   p(`The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; \`withoutRuleA\`, for this measure only). Entries the rule releases: ${released.length}, of which ${released.length - releasedOther.length} of ${CATS} or ACTA_CREATE_AS and **${releasedOther.length} of other categories**. Entries the run without the rule creates and the plain run does not: ${lost.length}. Flags the rule removes from pinned records: ${unflagged.length}.`);
+  // The homilies cross-match's release (tools/src/crossmatch/release.ts) moves this count: a released line the run
+  // without the rule holds, and each same-day partner the in-run guard holds there beside it (a hold whose candidate is
+  // the released line's reference).
+  const corroborated = released.filter((c) => c.notes.some((n) => n.startsWith(CORROBORATED_NOTE)));
+  const corroboratedRefs = new Set(corroborated.map((c) => actaRefOf(c.record)).filter((r): r is string => r !== undefined));
+  const partners = released.filter((c) => !corroborated.includes(c)
+    && (heldBy.get(runKey(c.entry)) ?? []).some((h) => h.candidates.some((x) => x.actaRef !== undefined && corroboratedRefs.has(x.actaRef))));
+  const nOf = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+  if (corroborated.length) {
+    p();
+    p(`The release of the lines vatican.va's homilies shelf corroborates moves the count by ${corroborated.length + partners.length}: the ${nOf(corroborated.length, 'released line')} (${corroborated.map((c) => citeRef(c.entry)).join(', ')}), which the run without the rule holds, and ${nOf(partners.length, 'same-day partner')} the in-run guard would hold beside ${corroborated.length === 1 ? 'it' : 'them'} there (${partners.map((c) => citeRef(c.entry)).join(', ') || 'none'}).`);
+  }
   p();
   if (releasedOther.length) {
     p('The released entries of other categories, with the holds the run without the rule made:');

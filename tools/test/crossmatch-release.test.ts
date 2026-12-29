@@ -16,16 +16,16 @@ const journey = (description: string, over: Partial<ActaEntry> = {}): ActaEntry 
   series: 'AAS', volume: 74, year: 1982, page: 611, pope: 'Ioannes Paulus II', category: 'ITINERA APOSTOLICA',
   date: '1982-02-15', incipit: null, quoted: false, toponym: null, description, raw: `» » 15 ${description} 611`, ...over,
 });
-const create = (entries: ActaEntry[], docs: DocumentRecord[] = [], corroborated?: Map<string, { url: string; title: string }>, pins = new Map<string, ActaPin[]>()) =>
+const create = (entries: ActaEntry[], docs: DocumentRecord[] = [], corroborated?: Map<string, { url: string; title: string; entry: ActaEntry }>, pins = new Map<string, ActaPin[]>()) =>
   createFromActa(matchActa(entries, docs), docs, '2026-09-12', ASS_DISTINCT, pins, corroborated ? { corroborated } : {});
-const shelf = (key: string) => new Map([[key, { url: URL, title: 'Santa Messa' }]]);
+const shelf = (key: string, entry: ActaEntry) => new Map([[key, { url: URL, title: 'Santa Messa', entry }]]);
 const URL = 'https://www.vatican.va/content/john-paul-ii/it/homilies/1982/documents/hf_jp-ii_hom_19820215_lugduni.html';
 
 describe('the release of a corroborated held line (spec §5.3)', () => {
   it('creates a corroborated line as a homily, through the guards', () => {
     const line = journey('Lugduni, ob decretos Antonio Chevrier Beatorum honores');
     expect(create([line]).held.map((h) => h.reason)).toEqual(['itinera-rule']);
-    const r = create([line], [], shelf('1982:611'));
+    const r = create([line], [], shelf('1982:611', line));
     expect(r.held).toEqual([]);
     expect(r.created).toHaveLength(1);
     expect(r.created[0]!.record.genre).toBe('homily');
@@ -33,12 +33,25 @@ describe('the release of a corroborated held line (spec §5.3)', () => {
     // The duplicate guard still runs: a same-date homily record printing no incipit holds it.
     const standing: DocumentRecord = { id: 'mag:ioannes-paulus-ii/homily-1982-02-15', title: 'Omelia', idStatus: 'provisional', genre: 'homily',
       issuerId: 'rp:ioannes-paulus-ii', issuerType: 'pope', date: '1982-02-15' };
-    const g = create([line], [standing], shelf('1982:611'));
+    const g = create([line], [standing], shelf('1982:611', line));
     expect(g.created).toEqual([]);
     expect(g.held.map((h) => h.reason)).toEqual(['possible-identity']);
     // … and the date: a month-only line is never created.
-    const m = create([journey('Lugduni, ob decretos Antonio Chevrier Beatorum honores', { date: '1982-02' })], [], shelf('1982:611'));
+    const monthOnly = journey('Lugduni, ob decretos Antonio Chevrier Beatorum honores', { date: '1982-02' });
+    const m = create([monthOnly], [], shelf('1982:611', monthOnly));
     expect(m.created).toEqual([]);
+  });
+
+  it('releases only the hold\'s own line, never a sibling journeys line of the page', () => {
+    const line = journey('Lugduni, ob decretos Antonio Chevrier Beatorum honores');
+    const sibling = journey('Bruxellis, ad artium cultores', { raw: '» » 15 Bruxellis, ad artium cultores 611' });
+    expect(create([line, sibling]).held.map((h) => h.reason)).toEqual(['itinera-rule', 'itinera-rule']);
+    const r = create([line, sibling], [], shelf('1982:611', line));
+    expect(r.created.map((c) => c.entry)).toEqual([line]);
+    expect(r.held.map((h) => [h.entry, h.reason])).toEqual([[sibling, 'itinera-rule']]);
+    // The row's entry alone: corroborating the sibling's key with the other line releases neither.
+    const other = create([sibling], [], shelf('1982:611', line));
+    expect(other.created).toEqual([]);
   });
 
   it('never releases a curated or shared page (Review Focus 4)', () => {
@@ -46,7 +59,7 @@ describe('the release of a corroborated held line (spec §5.3)', () => {
     const [ck] = Object.keys(ACTA_CURATED_ENTRIES).filter((k) => /^\d+:\d+$/.test(k));
     const [cy, cp] = ck!.split(':').map(Number) as [number, number];
     const atCurated = journey('Lugduni, ob decretos Antonio Chevrier Beatorum honores', { year: cy, page: cp, volume: cy - 1908, date: `${cy}-02-15` });
-    const r = create([atCurated], [], shelf(ck!));
+    const r = create([atCurated], [], shelf(ck!, atCurated));
     expect(r.created).toEqual([]);
     expect(r.held.map((h) => h.reason)).toEqual(['itinera-rule']);
     const withIncipit = { ...atCurated, incipit: 'Gaudete in Domino' };
@@ -58,7 +71,7 @@ describe('the release of a corroborated held line (spec §5.3)', () => {
     const [, sv, sp] = sk!.split(':').map(Number) as [number, number, number];
     const sy = sv + 1908;
     const atShared = journey('Lugduni, ob decretos Antonio Chevrier Beatorum honores', { volume: sv, year: sy, page: sp, date: `${sy}-02-15` });
-    const s = create([atShared], [], shelf(`${sy}:${sp}`));
+    const s = create([atShared], [], shelf(`${sy}:${sp}`, atShared));
     expect(s.created).toEqual([]);
     expect(s.held.map((h) => h.reason)).toEqual(['itinera-rule']);
   });

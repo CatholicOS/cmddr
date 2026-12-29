@@ -40,7 +40,7 @@ import { ACTA_SOURCES, actaSource, applyCuratedReferences, citeKey, citeRef, loa
 import { matchActa, correctedEntries, POPE_ISSUERS, isMonthOnly, isUnprintedYear, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
-  ADDRESS_CATEGORIES, addressIncipit, candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
+  CORROBORATED_NOTE, ADDRESS_CATEGORIES, addressIncipit, candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
 } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { ACTA_POPES } from './src/acta/popes.js';
@@ -419,10 +419,13 @@ function journeyOutcomes(): string {
   const cite1 = (e: ActaEntry) => `AAS ${e.volume} (${e.year}) ${e.page}`;
   const fused = held.filter((h) => h.reason === 'fused-entry');
   // A line the journey's ALLOCUTIONES sub-heading names, its own words naming no act (address.ts itineraClass; PR #89's review).
-  const bySubHeading = created.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)] === undefined
+  // A line the release creates as a homily, vatican.va's homilies shelf corroborating it (tools/src/crossmatch/release.ts): counted apart.
+  const released = created.filter((c) => c.notes.some((n) => n.startsWith(CORROBORATED_NOTE)));
+  const bySubHeading = created.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)] === undefined && !released.includes(c)
     && !('genre' in itineraClass({ ...c.entry, category: 'ITINERA APOSTOLICA', subHeading: undefined })));
-  return `the creator makes ${created.length - curatedRows.length - bySubHeading.length} records where the line names its act`
+  return `the creator makes ${created.length - curatedRows.length - bySubHeading.length - released.length} records where the line names its act`
     + (bySubHeading.length ? `, ${bySubHeading.length} where the journey's sub-heading names the address the line's words do not (the owner's ruling 2 of 2026-12-28; as ${cite1(bySubHeading[0]!.entry)})` : '')
+    + (released.length ? `, ${released.length} released as homilies, vatican.va's homilies shelf corroborating the line (as ${cite1(released[0]!.entry)})` : '')
     + (curatedRows.length ? ` and ${curatedRows.length} where a curated \`ACTA_CREATE_AS\` row gives the class the line's words do not, as for the homilies whose line names only the rite (${curatedHomilies.slice(0, 2).map((c) => cite1(c.entry)).join(', ')}${curatedHomilies.length > 2 ? ', among others' : ''})` : '')
     + `, and holds ${held.length} (${[...byReason].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${n} \`${r}\``).join(', ')}${fused.length ? `; the \`fused-entry\` holds are lines that combine two entries, as ${cite1(fused[0]!.entry)}` : ''})`
     + (declarations.length ? `; ${nOf(declarations.length, 'common declaration is', 'common declarations are')} created from ${declarations.length === 1 ? 'its' : 'their'} \`ACTA_COMMON_DECLARATIONS\` row${declarations.length === 1 ? '' : 's'} (${declarations.map((c) => cite1(c.entry)).join(', ')})` : '')
