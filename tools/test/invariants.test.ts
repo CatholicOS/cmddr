@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { acceptedPlaceIds, checkDocuments, checkAssessments, checkGenres, expectedOrdinal, type GenreLike } from '../src/validate/invariants.js';
+import { acceptedPlaceIds, checkDocuments, checkAssessments, checkGenres, expectedOrdinal, type AssessmentLike, type GenreLike } from '../src/validate/invariants.js';
+import { COHERENT, COMBINATIONS } from './assessment-combinations.js';
 import type { DocumentRecord } from '../src/types.js';
 
 const GENRES: GenreLike[] = [
@@ -203,7 +204,9 @@ describe('checkAssessments', () => {
     id: 'mag:ioannes-paulus-ii/evangelium-vitae-1995#62',
     document: 'mag:ioannes-paulus-ii/evangelium-vitae-1995',
     section: '62',
+    register: 'ordinary-universal', intent: 'definitive', object: 'revealed', assent: 'fides-divina-et-catholica',
   };
+  const nonDefinitive = { register: 'authentic-ordinary', intent: 'non-definitive', assent: 'religiosum-obsequium' };
 
   it('passes a well-formed locus', () => {
     expect(checkAssessments([ok], DOCS)).toEqual([]);
@@ -212,7 +215,7 @@ describe('checkAssessments', () => {
   it('passes a document-wide locus', () => {
     expect(checkAssessments([{
       id: 'mag:ioannes-paulus-ii/evangelium-vitae-1995#*',
-      document: 'mag:ioannes-paulus-ii/evangelium-vitae-1995', section: '*',
+      document: 'mag:ioannes-paulus-ii/evangelium-vitae-1995', section: '*', ...nonDefinitive,
     }], DOCS)).toEqual([]);
   });
 
@@ -231,8 +234,51 @@ describe('checkAssessments', () => {
 
   it('14: flags a reference to a document that does not exist', () => {
     expect(checkAssessments([{
-      id: 'mag:pius-ix/nemo-1849#1', document: 'mag:pius-ix/nemo-1849', section: '1',
+      id: 'mag:pius-ix/nemo-1849#1', document: 'mag:pius-ix/nemo-1849', section: '1', ...nonDefinitive,
     }], DOCS).map((v) => v.rule)).toContain(14);
+  });
+
+  const locus = { id: ok.id, document: ok.document, section: ok.section };
+  /** The rules broken by the fields given; the fields come as JSON would bring them, of any type or missing. */
+  const rules = (fields: object) => checkAssessments([{ ...locus, ...fields } as AssessmentLike], DOCS).map((v) => v.rule);
+  const definitive = { register: 'ordinary-universal', intent: 'definitive', object: 'revealed', assent: 'fides-divina-et-catholica' };
+  const solemn = { ...definitive, register: 'extraordinary', provenance: { status: 'settled', note: 'n' } };
+
+  it('4: flags the assent that belongs to the other object', () => {
+    expect(rules({ ...definitive, assent: 'fides-ecclesiastica' })).toEqual([4]);
+    expect(rules({ ...definitive, object: 'secondary' })).toEqual([4]);
+  });
+
+  it('6: flags an intent the register does not fix', () => {
+    expect(rules({ ...definitive, register: 'authentic-ordinary' })).toEqual([6]);
+    expect(rules({ ...nonDefinitive, register: 'ordinary-universal' })).toEqual([6]);
+  });
+
+  it('6: flags an extraordinary assessment that is a draft, or has no note', () => {
+    expect(rules(solemn)).toEqual([]);
+    expect(rules({ ...solemn, provenance: { status: 'contested', note: 'n' } })).toEqual([]);
+    expect(rules({ ...solemn, provenance: { status: 'draft', note: 'n' } })).toEqual([6]);
+    expect(rules({ ...solemn, provenance: { status: 'settled' } })).toEqual([6]);
+    expect(rules({ ...solemn, provenance: { status: 'settled', note: '' } })).toEqual([6]);
+    expect(rules({ ...solemn, provenance: undefined })).toEqual([6, 6]);
+  });
+
+  it('3, 4, 6: flags a field that is missing, unknown or of another type', () => {
+    expect(rules({ assent: 'prudential' })).toEqual([6]);
+    expect(rules({ register: 'authentic-ordinary', assent: 'prudential' })).toEqual([6]);
+    expect(rules({ ...definitive, object: 'typo', assent: "(unknown object 'typo')" })).toEqual([4, 4]);
+    expect(rules({ ...definitive, object: ['revealed'] })).toEqual([4]);
+    expect(rules({ ...solemn, register: ['extraordinary'] })).toEqual([6]);
+    expect(rules({ ...definitive, register: { toString: null } })).toEqual([6]);
+    expect(rules({ ...definitive, register: 'toString' })).toEqual([6]);
+    const deep: unknown = JSON.parse('{"a":'.repeat(100_000) + '1' + '}'.repeat(100_000));
+    expect(rules({ ...definitive, register: deep })).toEqual([6]);
+  });
+
+  it('3, 4, 6: of the 72 combinations only the 6 of the definitions pass', () => {
+    const passing = COMBINATIONS.filter((c) => rules({ provenance: solemn.provenance, ...c }).length === 0);
+    expect(COMBINATIONS).toHaveLength(72);
+    expect(passing).toEqual(COHERENT);
   });
 });
 
