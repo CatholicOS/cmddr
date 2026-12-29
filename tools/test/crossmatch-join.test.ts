@@ -319,6 +319,14 @@ describe('joinHomilies', () => {
     expect(two.ambiguous.map((x) => x.item.url)).toEqual([b.url]);
   });
 
+  it('joins a curated row only to a record of the item\'s pope within one day of its date', () => {
+    const a = item({ date: '1981-02-17' });
+    const row = { [shelfKey(a.url)]: { action: 'join' as const, recordId: 'r', evidence: 'x' } };
+    expect(joinHomilies([a], [rec({ id: 'r', date: '1981-02-18' })], [], g, row).joins.map((j) => j.by)).toEqual(['curated']);
+    expect(() => joinHomilies([a], [rec({ id: 'r', date: '1981-02-19' })], [], g, row)).toThrow(/within one day/);
+    expect(() => joinHomilies([a], [rec({ id: 'r', date: '1981-02-17', issuerId: 'rp:paulus-vi' })], [], g, row)).toThrow(/another pope/);
+  });
+
   it('joins a curated row to a homily record only', () => {
     const a = item({ date: '1981-02-17' });
     expect(() => joinHomilies([a], [rec({ id: 'addr', date: '1981-02-17', genre: 'discourse-address' })], [], g,
@@ -422,6 +430,24 @@ describe("joinHomilies: the owner's rulings of 2026-12-29", () => {
     expect(u.joins).toEqual([]);
     expect(u.ambiguous.map((a) => a.item)).toEqual([lodzA, culture]);
     expect(u.unmatched).toEqual([czest]);
+  });
+
+  it('joins a released record to the item that released it, past the record its place contradicts (the final review)', () => {
+    // The release pass: R is placed at Warsaw; Cracovia contradicts it, falls through, and releases the placeless line.
+    const varsavia = item({ date: '1981-02-17', title: 'Santa Messa a Varsavia' });
+    const cracovia = item({ date: '1981-02-17', title: 'Santa Messa a Cracovia' });
+    const r = rec({ id: 'r', date: '1981-02-17', place: place('warsaw', 'Varsaviae') });
+    const h = hold({});
+    const first = joinHomilies([varsavia, cracovia], [r], [h], g, {});
+    expect(first.joins.map((j) => [j.item, j.record.id])).toEqual([[varsavia, 'r']]);
+    expect(first.releasable).toEqual([{ item: cracovia, hold: h }]);
+    // The final pass: the released record q, placeless, stands beside R; the release names its item.
+    const q = rec({ id: 'q', date: '1981-02-17' });
+    const final = joinHomilies([varsavia, cracovia], [r, q], [], g, {}, new Map([[shelfKey(cracovia.url), 'q']]));
+    expect(final.joins.map((j) => [j.item, j.record.id])).toEqual([[varsavia, 'r'], [cracovia, 'q']]);
+    expect(final.ambiguous).toEqual([]);
+    // A release naming no record of the run is an error, never a silent miss.
+    expect(() => joinHomilies([cracovia], [r], [], g, {}, new Map([[shelfKey(cracovia.url), 'q']]))).toThrow(/names no record/);
   });
 
   it("lets the record's place choose among a day's items before the title rule", () => {

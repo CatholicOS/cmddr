@@ -112,14 +112,14 @@ export function acceptedPlaceIds(gazetteer: Readonly<Record<string, { status: st
   return new Set(Object.entries(gazetteer).filter(([, e]) => e.status !== 'unresolved').map(([id]) => id));
 }
 
-/**
- * Invariants 8-13, 15-26 and 28 of the design specs. (14 lives in the assessment checker.) `places`,
- * the accepted ids of data/gazetteer.json (acceptedPlaceIds), is what invariant 26 resolves
- * `place.id` against; without it only the genre half of 26 is checked.
- */
 /** The homilies-shelf page of a joined record (rule 29): all four or none. */
 const SHELF_PAGE_FIELDS = ['shelfUrl', 'shelfLanguages', 'shelfTitle', 'shelfRetrieved'] as const;
 
+/**
+ * Invariants 8-13, 15-26, 28 and 29 of the design specs. (14 lives in the assessment checker.) `places`,
+ * the accepted ids of data/gazetteer.json (acceptedPlaceIds), is what invariant 26 resolves
+ * `place.id` against; without it only the genre half of 26 is checked.
+ */
 export function checkDocuments(
   docs: DocumentRecord[], genres: GenreLike[], keywords: KeywordLike[] = [],
   series: SeriesLike[] = [], places?: ReadonlySet<string>,

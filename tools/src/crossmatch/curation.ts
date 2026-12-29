@@ -32,7 +32,7 @@ export const HOMILY_SHELF_JOINS: Readonly<Record<string, ShelfJoinRow>> = {
       + "of AAS-72-1980-ocr.pdf, read 2026-12-29, pdftotext: after '* * *', that heading, the text 'Senhor Cardeal Aloisio "
       + "Lorscheider, Arcebispo de Fortaleza', and its note '* Die 8 m. Iulii a. 1980.' -- 8 July 1980, the record's date. The "
       + "place agrees (Fortalexiensi, Fortaleza: the Eucharistic Congress Mass); the day does not (vatican.va 9 July). The "
-      + "record's date stays the Acta's (spec §8.1).",
+      + "record's date stays the Acta's (spec §8.1). The page: https://www.vatican.va/content/john-paul-ii/it/homilies/1980/documents/hf_jp-ii_hom_19800709_fortaleza-brazil.html.",
   },
   'homilies/1983/documents/hf_jp-ii_hom_19830306_san-salvador.html': {
     action: 'join',
@@ -43,7 +43,7 @@ export const HOMILY_SHELF_JOINS: Readonly<Record<string, ShelfJoinRow>> = {
       + "para celebrar la Eucaristía del día del Señor, en el tercer domingo de cuaresma', and its note '* Die 5 m. Martii a. "
       + "1983.' -- 5 March 1983, the record's date. The place and the venue agree (Salvatoriae, San Salvador; the Metro Centro); "
       + "the day does not (vatican.va 6 March, the Sunday the text names). The record's date stays the Acta's (spec §8.1). "
-      + "Without this row the day's one homily record joined the Panama Mass of 5 March by date alone, the place disagreeing.",
+      + "Without this row the day's one homily record joined the Panama Mass of 5 March by date alone, the place disagreeing. The page: https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830306_san-salvador.html.",
   },
   'homilies/1985/documents/hf_jp-ii_hom_19850808_lome-togo.html': {
     action: 'join',
@@ -53,6 +53,6 @@ export const HOMILY_SHELF_JOINS: Readonly<Record<string, ShelfJoinRow>> = {
       + "28, PDF page 28 of AAS-78-1986-ocr.pdf, read 2026-12-29, pdftotext: that heading, the text '« Nous sommes le peuple que "
       + "le Seigneur conduit de sa main »', and its note '* Die 9 m. Augusti a. 1985.' -- 9 August 1985, the record's date. The "
       + "place agrees (Lomensi, Lomé); the day does not (vatican.va 8 August). The record's date stays the Acta's (spec §8.1). "
-      + "Without this row the day's one homily record joined the Kara ordination Mass of 9 August by date alone.",
+      + "Without this row the day's one homily record joined the Kara ordination Mass of 9 August by date alone. The page: https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850808_lome-togo.html.",
   },
 };

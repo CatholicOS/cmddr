@@ -20,7 +20,7 @@ import type { DocumentRecord } from '../types.js';
 import { assignProvisionalOrdinals } from '../harvest/ordinals.js';
 import { resolveIncipitCollisions } from '../harvest/collisions.js';
 import { HOMILY_SHELF_JOINS } from './curation.js';
-import { joinHomilies, shelfKey, type PlacedHold } from './join.js';
+import { joinHomilies, shelfKey, type HomilyJoin, type PlacedHold } from './join.js';
 import type { ShelfHomily } from './shelf.js';
 
 /** Each held line with the place applyPlaces reads for it on a throwaway `homily` record, as the harvest reads a homily's. */
@@ -75,4 +75,24 @@ export function releaseCorroborated(
   const released = creation.created.filter((c) => c.entry.series !== 'ASS' && corroborated.get(curationKey(c.entry))?.entry === c.entry)
     .map((c) => { const { url, title } = corroborated.get(curationKey(c.entry))!; return { key: curationKey(c.entry), url, title, created: c }; });
   return { creation, released };
+}
+
+/**
+ * The released records by the shelfKey of the item that released each, ids read now: the harvest's final join is
+ * given them (joinHomilies' `released`), after the collision and ordinal passes, so each id is the record's final one.
+ */
+export function releasedByItem(released: readonly Release[]): Map<string, string> {
+  return new Map(released.map((r) => [shelfKey(r.url), r.created.record.id]));
+}
+
+/**
+ * The harvest's guard after its final join: every record the release created has its shelf join. A released record
+ * left unjoined would carry no `shelfUrl`, and nothing else would say so (the join's `releasable` is empty by then).
+ */
+export function assertReleasesJoined(released: readonly Release[], joins: readonly HomilyJoin[]): void {
+  const joined = new Set(joins.map((j) => j.record.id));
+  const missing = released.filter((r) => !joined.has(r.created.record.id));
+  if (missing.length > 0) {
+    throw new Error(`Homilies cross-match: ${missing.length} released record(s) with no shelf join: ${missing.map((r) => `${r.created.record.id} (${r.url})`).join(', ')}`);
+  }
 }

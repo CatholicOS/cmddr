@@ -5,7 +5,8 @@
  * a release of a held line, or the report category the item belongs to. It writes nothing.
  *
  * The order, per item:
- * 1. a curated row (HOMILY_SHELF_JOINS) decides first: `not-homily`, `join` (even a day off), or
+ * 1. a curated row (HOMILY_SHELF_JOINS) decides first: `not-homily`, `join` (even a day off, never more: a
+ *    `join` row naming a record of another pope or more than a day from the item's dates is a curation error), or
  *    `forbid`, which takes a record out of the item's candidates;
  * 1a. an item whose heading date and URL date are both present and differ (`dateConflict`; the owner's
  *    ruling R2 of 2026-12-29) is joined by nothing else: only a curated `join` row joins it. A heading date
@@ -28,7 +29,12 @@
  *    paired by place where the place pairs them one to one;
  * 7. `placeDisagreements`: a join whose record's *Acta* place and the title's one place are unrelated.
  *
- * Records joined by a curated row or by URL (steps 1-2) are taken before step 3 and are no
+ * The harvest's final join is given `released` (the release pass's records, by the shelfKey of the item that
+ * released each): such an item joins its record first, with the curated rows, `by: 'single'` (the record was made
+ * for it alone: its one record). Without it, the item could meet its released record and a record of the day whose
+ * place it contradicts (the step-5 fall-through that released it) and be ambiguous, the released record left unjoined.
+ *
+ * Records joined by a curated row, a release or by URL (steps 1-2) are taken before step 3 and are no
  * other item's candidate (the implementer's call: those joins are decisive, so a second item of
  * the day does not compete for the record).
  */
@@ -350,14 +356,13 @@ function addDays(iso: string, n: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-const shelfUrlOf = (d: DocumentRecord): string | undefined => (d.source as { shelfUrl?: string } | undefined)?.shelfUrl;
-
 export function joinHomilies(
   items: readonly ShelfHomily[],
   docs: readonly DocumentRecord[],
   held: readonly PlacedHold[],
   g: Map<string, GazetteerEntry>,
   rows: Readonly<Record<string, ShelfJoinRow>> = HOMILY_SHELF_JOINS,
+  released: ReadonlyMap<string, string> = new Map(),
 ): HomilyJoinResult {
   const r: HomilyJoinResult = {
     joins: [], ambiguous: [], dayOff: [], filedOtherwise: [], notHomily: [], undated: [], unmatched: [],
@@ -369,8 +374,8 @@ export function joinHomilies(
   const byDay = new Map<string, DocumentRecord[]>();
   const push = <T>(m: Map<string, T[]>, k: string, v: T) => { const a = m.get(k); if (a) a.push(v); else m.set(k, [v]); };
   for (const d of docs) {
-    for (const u of new Set([d.source?.url, shelfUrlOf(d)])) if (u && CONTENT_URL.test(u)) push(byKey, shelfKey(u), d);
-    for (const k of new Set([d.source?.url, shelfUrlOf(d)].map((u) => (u ? documentKey(u) : null)))) if (k !== null) push(byFile, k, d);
+    for (const u of new Set([d.source?.url, d.source?.shelfUrl])) if (u && CONTENT_URL.test(u)) push(byKey, shelfKey(u), d);
+    for (const k of new Set([d.source?.url, d.source?.shelfUrl].map((u) => (u ? documentKey(u) : null)))) if (k !== null) push(byFile, k, d);
     push(byDay, `${d.issuerId}|${d.date}`, d);
   }
   const join = (item: ShelfHomily, record: DocumentRecord, by: HomilyJoin['by'], candidates?: DocumentRecord[]) => {
@@ -403,7 +408,21 @@ export function joinHomilies(
       if (!record) throw new Error(`HOMILY_SHELF_JOINS '${key}' names no record: ${row.recordId}`);
       if (record.genre !== 'homily') throw new Error(`HOMILY_SHELF_JOINS '${key}' joins ${row.recordId}, a ${record.genre ?? 'genre-less'} record: joins are to homily records only`);
       if (claimed.has(record.id)) throw new Error(`HOMILY_SHELF_JOINS '${key}' joins ${row.recordId}, which another row already joins`);
+      if (record.issuerId !== item.issuerId) throw new Error(`HOMILY_SHELF_JOINS '${key}' joins ${row.recordId}, a record of another pope (${record.issuerId}, the item's ${item.issuerId})`);
+      const dates = [joinDate(item), item.headingDate, item.slugDate].filter((x): x is string => x !== null);
+      if (!dates.some((x) => [-1, 0, 1].some((k) => addDays(x, k) === record.date))) {
+        throw new Error(`HOMILY_SHELF_JOINS '${key}' joins ${row.recordId} of ${record.date}, not within one day of the item's ${dates.join(' or ') || 'no date'}`);
+      }
       join(item, record, 'curated');
+      claimed.add(record.id);
+      continue;
+    }
+    const releasedId = released.get(key);
+    if (releasedId !== undefined) {
+      const record = byId.get(releasedId);
+      if (!record) throw new Error(`joinHomilies: the release of '${key}' names no record: ${releasedId}`);
+      if (claimed.has(record.id)) throw new Error(`joinHomilies: the release of '${key}' names ${releasedId}, which a curated row or another release already joins`);
+      join(item, record, 'single');
       claimed.add(record.id);
       continue;
     }

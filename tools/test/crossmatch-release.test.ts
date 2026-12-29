@@ -5,7 +5,9 @@ import { matchActa } from '../src/acta/match.js';
 import { applyActa } from '../src/acta/join.js';
 import { ACTA_CURATED_ENTRIES, ACTA_SHARED_PAGES, ASS_DISTINCT, curationKey } from '../src/acta/curation.js';
 import { applyPins, indexPins, loadActaPins, pinFor, pinKey, pinSuccessor, type ActaPin } from '../src/acta/pins.js';
-import { releaseCorroborated } from '../src/crossmatch/release.js';
+import { assertReleasesJoined, releaseCorroborated, type Release } from '../src/crossmatch/release.js';
+import { shelfKey, type HomilyJoin } from '../src/crossmatch/join.js';
+import type { ShelfHomily } from '../src/crossmatch/shelf.js';
 import { loadHomilyShelves } from '../src/crossmatch/shelf.js';
 import { loadGazetteer } from '../src/places/gazetteer.js';
 import { mintId } from '../src/ids.js';
@@ -76,6 +78,33 @@ describe('the release of a corroborated held line (spec §5.3)', () => {
     expect(s.held.map((h) => h.reason)).toEqual(['itinera-rule']);
   });
 
+  it('stops on two releasable lines at one page: the creator takes one line a page', () => {
+    // Two days, one page: each day's one item and one rite-only line pair, and both lines share the curationKey 1982:611.
+    const a = journey('Beatificationis ritu', { date: '1982-02-15', raw: '» » 15 Beatificationis ritu 611' });
+    const b = journey('Beatificationis ritu', { date: '1982-02-16', raw: '» » 16 Beatificationis ritu 611' });
+    const result = matchActa([a, b], []);
+    const first = createFromActa(result, [], '2026-09-12', ASS_DISTINCT, new Map());
+    expect(first.held.map((h) => h.reason)).toEqual(['itinera-rule', 'itinera-rule']);
+    const shelfItem = (date: string): ShelfHomily => ({
+      pageSlug: 'john-paul-ii', issuerId: 'rp:ioannes-paulus-ii', year: '1982', title: 'Santa Messa', heading: 'Santa Messa',
+      date, headingDate: date, slugDate: date, languages: ['IT'],
+      url: `https://www.vatican.va/content/john-paul-ii/it/homilies/1982/documents/hf_jp-ii_hom_${date.replace(/-/g, '')}_x.html`,
+    });
+    expect(() => releaseCorroborated(result, [], first, [a, b], loadGazetteer(), new Map(), [shelfItem('1982-02-15'), shelfItem('1982-02-16')], '2026-09-12'))
+      .toThrow(/two releasable lines at 1982:611/);
+  });
+
+  it('stops where a released record is left without its shelf join', () => {
+    const shelfItem = { url: 'https://www.vatican.va/content/john-paul-ii/it/homilies/1982/documents/hf_jp-ii_hom_19820215_x.html' } as ShelfHomily;
+    const record = { id: 'mag:ioannes-paulus-ii/homily-1982-02-15' } as DocumentRecord;
+    const released: Release[] = [{ key: '1982:611', url: shelfItem.url, title: 'Santa Messa', created: { entry: journey('x'), record, notes: [] } }];
+    expect(() => assertReleasesJoined(released, [])).toThrow(/no shelf join: mag:ioannes-paulus-ii\/homily-1982-02-15 /);
+    const other = { id: 'mag:ioannes-paulus-ii/homily-1982-02-15-2' } as DocumentRecord;
+    expect(() => assertReleasesJoined(released, [{ item: shelfItem, record: other, by: 'single' }] as HomilyJoin[])).toThrow(/no shelf join/);
+    expect(() => assertReleasesJoined(released, [{ item: shelfItem, record, by: 'single' }] as HomilyJoin[])).not.toThrow();
+    expect(shelfKey(shelfItem.url)).toBe('homilies/1982/documents/hf_jp-ii_hom_19820215_x.html');
+  });
+
   describe('on the registry, the harvest\'s way', () => {
     const committed = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
       .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
@@ -96,7 +125,7 @@ describe('the release of a corroborated held line (spec §5.3)', () => {
       expect([...before].every((x) => after.includes(x))).toBe(true);
     });
 
-    it("never releases by an item a curated join row decides, even where the run holds the row's record (a report's counterfactual run)", () => {
+    it("never releases by an item a curated join row decides, even where the run lacks the row's record (a report's counterfactual run)", () => {
       // tools/acta-addresses-report.ts's run without rule A holds Fortaleza (AAS 72 (1980) 937, possible-identity), which
       // HOMILY_SHELF_JOINS joins to the vatican.va item of 9 July (spec §8.1): the item is left out, and nothing else changes.
       const fortaleza = (c: { entry: ActaEntry }) => c.entry.volume === 72 && c.entry.page === 937;

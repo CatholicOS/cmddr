@@ -23,10 +23,11 @@ import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import { applyPlaces } from '../places/apply.js';
 import { applyWithAngelus } from '../acta/with-angelus.js';
 import { loadGazetteer } from '../places/gazetteer.js';
-import { placedHolds, releaseCorroborated } from '../crossmatch/release.js';
+import { assertReleasesJoined, placedHolds, releaseCorroborated, releasedByItem } from '../crossmatch/release.js';
 import { HOMILIES_RETRIEVED, loadHomilyShelves } from '../crossmatch/shelf.js';
 import { joinHomilies } from '../crossmatch/join.js';
 import { applyHomilyJoins } from '../crossmatch/apply.js';
+import { HOMILY_SHELF_JOINS } from '../crossmatch/curation.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
 
 
@@ -510,7 +511,9 @@ console.log(`With the Angelus: ${applyWithAngelus(allDocs).length} addresses and
   // final records, every id and place now final, and each join written: `homilies` in alsoShelvedAs, the shelf's page
   // where the join is not by the record's own, and a place from the shelf title where the record has none and the
   // reader withheld none (tools/src/crossmatch/apply.ts). The cross-match report lists every outcome.
-  const join = joinHomilies(homilyShelves, allDocs, placedHolds(creation.held, acta.entries, gazetteer), gazetteer);
+  // Each released record joins the item that released it (joinHomilies' `released`), whatever else stands on its day.
+  const join = joinHomilies(homilyShelves, allDocs, placedHolds(creation.held, acta.entries, gazetteer), gazetteer, HOMILY_SHELF_JOINS, releasedByItem(release.released));
+  assertReleasesJoined(release.released, join.joins);
   const applied = applyHomilyJoins(join, HOMILIES_RETRIEVED, p);
   const by = (k: string) => join.joins.filter((j) => j.by === k).length;
   console.log(
