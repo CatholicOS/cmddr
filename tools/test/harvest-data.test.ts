@@ -5125,7 +5125,8 @@ describe('the homilies cross-match, applied (homilies cross-match plan, Task 6)'
     expect(written).toBe(joined);
     expect(everything.filter((d) => d.source?.shelfUrl !== undefined)).toHaveLength(paged!);
     expect(paged! + byUrl!).toBe(joined);
-    expect(everything.filter((d) => d.place?.source === 'vatican.va')).toHaveLength(places!);
+    // The joins' places only: a common declaration's vatican.va place is its row's (spec §8.2).
+    expect(everything.filter((d) => d.place?.source === 'vatican.va' && d.genre !== 'common-declaration')).toHaveLength(places!);
     // Every joined record files the homilies shelf; one record more did before the cross-match (Paul VI's Credo, SHELF_INCIPIT_RULINGS).
     expect(everything.filter((d) => d.source?.alsoShelvedAs?.includes('homilies'))).toHaveLength(joined! + 1);
   });

@@ -789,6 +789,8 @@ export function toCommonDeclarationDocument(entry: ActaEntry, issuerId: string, 
   record.title = row.title;
   record.coSignatories = row.coSignatories.map((c) => ({ ...c }));
   if (row.place !== undefined) record.place = { id: row.place.id, printed: row.place.printed, source: 'acta-text', ...(row.place.venue !== undefined ? { venue: row.place.venue } : {}) };
+  // Where the Acta print no place, the one vatican.va's page names (homilies cross-match spec §8.2): never beside an Acta place.
+  else if (row.shelfPlace !== undefined) record.place = { id: row.shelfPlace.id, printed: row.shelfPlace.printed, source: 'vatican.va' };
   return record;
 }
 

@@ -75,7 +75,7 @@ A keyword is a descriptive subject tag and carries no claim about authority.
 
 ## By country
 
-The homilies and addresses whose line in the AAS index prints where they were given: 1183 documents,
+The homilies and addresses whose line in the AAS index prints where they were given: 1184 documents,
 each with a `place` mapped to `data/gazetteer.json`. A country's page lists its places, each linking to the
 page of the place, and the acts at a site appear under the country of the place it lies within (St Peter's
 Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). Jerusalem lies in no single country and is counted under each of `IL` and `PS`.
@@ -136,7 +136,7 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [India](places/by-country/IN.md) (`IN`) | 9 | 4 |
 | [Indonesia](places/by-country/ID.md) (`ID`) | 4 | 2 |
 | [Israel](places/by-country/IL.md) (`IL`) | 2 | 1 |
-| [Italy](places/by-country/IT.md) (`IT`) | 217 | 69 |
+| [Italy](places/by-country/IT.md) (`IT`) | 218 | 69 |
 | [Ivory Coast](places/by-country/CI.md) (`CI`) | 3 | 2 |
 | [Japan](places/by-country/JP.md) (`JP`) | 7 | 2 |
 | [Jordan](places/by-country/JO.md) (`JO`) | 4 | 2 |
@@ -213,7 +213,7 @@ can evidence them. Deliberately absent:
   homilies, general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly 99% of the
   archive by volume, and those shelves are not harvested. The homilies and addresses the *Acta* print
   are in the registry nonetheless, wherever the creator can evidence them: 6549 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
-  that prints no incipit taking a provisional genre-and-date id; 1183 homilies and addresses carry the `place` their
+  that prints no incipit taking a provisional genre-and-date id; 1184 homilies and addresses carry the `place` their
   index line prints (By country above); an entry the creator holds is listed in the join reports. The acts of those shelves the *Acta* do not print remain absent.
 - **Occasional messages** — the year-partitioned `pont-messages` / `pont_messages` shelf under
   *Messaggi*, and John Paul I's three messages, which sit directly on his *Messaggi* landing page.

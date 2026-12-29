@@ -104929,7 +104929,12 @@
         "body": "Armenian Apostolic Church",
         "wikidata": "Q270978"
       }
-    ]
+    ],
+    "place": {
+      "id": "rome",
+      "printed": "Rome",
+      "source": "vatican.va"
+    }
   },
   {
     "id": "mag:ioannes-paulus-ii/discourse-address-2000-11-09",

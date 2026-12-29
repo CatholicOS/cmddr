@@ -305,15 +305,20 @@ const docs = readdirSync('data/documents').filter((f) => f.endsWith('.json')).so
   .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
 const { applied, drift } = reapplyPlaces(docs, all, g);
 const placedDocs = docs.filter((d) => d.place !== undefined);
-// The places a common declaration's own text gives (place.source `acta-text`): reapplyPlaces carries them as written and the
-// index reader never reads them, so they are verified here against their ACTA_COMMON_DECLARATIONS rows (PR #90's review).
+// The places a common declaration's own text gives (place.source `acta-text`), or its vatican.va page where the Acta print none
+// (`vatican.va`, homilies cross-match spec §8.2): reapplyPlaces carries them as written and the index reader never reads them,
+// so they are verified here against their ACTA_COMMON_DECLARATIONS rows (PR #90's review).
 const textPlaced = placedDocs.filter((d) => d.place!.source === 'acta-text');
+const shelfPlacedDeclarations = placedDocs.filter((d) => d.genre === 'common-declaration' && d.place!.source === 'vatican.va');
 const declarationAt = new Map(docs.filter((d) => d.genre === 'common-declaration' && d.acta?.series === 'AAS')
   .map((d) => [`${d.acta!.volume + 1908}:${d.acta!.page}`, d]));
 const textDrift = Object.entries(ACTA_COMMON_DECLARATIONS).flatMap(([key, row]) => {
   const [year, page] = key.split(':');
   const d = declarationAt.get(`${year}:${row.page ?? page}`);
-  const want = row.place === undefined ? undefined : JSON.stringify({ id: row.place.id, printed: row.place.printed, source: 'acta-text', ...(row.place.venue !== undefined ? { venue: row.place.venue } : {}) });
+  // A row's Acta place (`acta-text`), or, where the Acta print none, the one its vatican.va page names (`vatican.va`, homilies cross-match spec §8.2).
+  const want = row.place !== undefined
+    ? JSON.stringify({ id: row.place.id, printed: row.place.printed, source: 'acta-text', ...(row.place.venue !== undefined ? { venue: row.place.venue } : {}) })
+    : row.shelfPlace !== undefined ? JSON.stringify({ id: row.shelfPlace.id, printed: row.shelfPlace.printed, source: 'vatican.va' }) : undefined;
   const got = d?.place === undefined ? undefined : JSON.stringify({ id: d.place.id, printed: d.place.printed, source: d.place.source, ...(d.place.venue !== undefined ? { venue: d.place.venue } : {}) });
   return d === undefined || want !== got ? [key] : [];
 });
@@ -329,8 +334,8 @@ p(`- Homilies, addresses and Angelus addresses (PLACE_GENRES): ${eligible.length
 p(`- **Placed:** ${placedDocs.length} (${[...placedBy].sort((a, b) => cmp(a[0], b[0])).map(([k, n]) => `${k} ${n}`).join(', ')}); carried: ${placedDocs.filter((d) => d.place!.carried).length}; near (*apud*): ${placedDocs.filter((d) => d.place!.near).length}; with a venue: ${placedDocs.filter((d) => d.place!.venue !== undefined).length}.`);
 p(`- **Withheld:** unresolved ${applied.unresolved.length}, ambiguous ${applied.ambiguous.length}, two places ${applied.twoPlaces.length}, conflicting ${applied.conflicting.length}, on a page another act of the day shares ${applied.sharedPage.length}.`);
 p(`- Drift between the written index places (\`aas-index\`) and applyPlaces: ${drift.length === 0 ? 'none' : drift.join(', ')}.`);
-p(`- The places from vatican.va (\`vatican.va\`; ${placedDocs.filter((d) => d.place!.source === 'vatican.va').length} placed, ${[...new Set(placedDocs.filter((d) => d.place!.source === 'vatican.va').map((d) => d.genre))].sort().join(', ') || 'none'}): the homilies cross-match's (\`tools/src/crossmatch/apply.ts\`, its spec §5.5), added from the shelf title only on a joined record the index gave no place and withheld none for, and listed in its report (\`docs/superpowers/reports/2026-12-27-homilies-cross-match.md\` §9); reapplyPlaces carries them as written. They are counted in *Placed* above and in §1.`);
-p(`- The common declarations' places, read from the act's own text (\`acta-text\`; ${textPlaced.length} placed): not recomputed by applyPlaces, which carries them as written; their drift from the \`ACTA_COMMON_DECLARATIONS\` rows: ${textDrift.length === 0 ? 'none' : textDrift.map(code).join(', ')}.`);
+p(`- The places from vatican.va (\`vatican.va\`; ${placedDocs.filter((d) => d.place!.source === 'vatican.va').length} placed, ${[...new Set(placedDocs.filter((d) => d.place!.source === 'vatican.va').map((d) => d.genre))].sort().join(', ') || 'none'}): the homilies cross-match's (\`tools/src/crossmatch/apply.ts\`, its spec §5.5), added from the shelf title only on a joined homily the index gave no place and withheld none for, and listed in its report (\`docs/superpowers/reports/2026-12-27-homilies-cross-match.md\` §9); reapplyPlaces carries them as written; a common declaration's is its row's (below). They are counted in *Placed* above and in §1.`);
+p(`- The common declarations' places, read from the act's own text (\`acta-text\`; ${textPlaced.length} placed), or, where the Acta print none, from the one place of signing its vatican.va page names (\`vatican.va\`, its row's \`shelfPlace\`; ${shelfPlacedDeclarations.length} placed; homilies cross-match spec §8.2): not recomputed by applyPlaces, which carries them as written; their drift from the \`ACTA_COMMON_DECLARATIONS\` rows: ${textDrift.length === 0 ? 'none' : textDrift.map(code).join(', ')}.`);
 p();
 p('### 8.1 The withheld records');
 p();

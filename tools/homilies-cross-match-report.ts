@@ -62,14 +62,15 @@ export interface Measurement {
   ass: { entries: number; homil: ActaEntry[]; summaLines: { source: string; line: string }[]; popes: string[] };
 }
 
-/** A record as the harvest's join reads it, before the joins are written: the four shelf fields and a vatican.va place taken off. */
+/** A record as the harvest's join reads it, before the joins are written: the four shelf fields and a join's vatican.va place taken off. */
 export function unapplied(d: DocumentRecord): DocumentRecord {
   const c = structuredClone(d);
   if (c.source) {
     const { shelfUrl: _u, shelfLanguages: _l, shelfTitle: _t, shelfRetrieved: _r, ...rest } = c.source;
     c.source = rest;
   }
-  if (c.place?.source === 'vatican.va') delete c.place;
+  // A common declaration's vatican.va place is its ACTA_COMMON_DECLARATIONS row's, written by the creator (spec §8.2), not a join's.
+  if (c.place?.source === 'vatican.va' && c.genre !== 'common-declaration') delete c.place;
   return c;
 }
 

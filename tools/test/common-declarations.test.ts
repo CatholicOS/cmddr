@@ -181,8 +181,10 @@ describe('the place of a common declaration (the owner\'s ruling of 2026-12-28: 
   const placed = declarations.filter((d) => d.place !== undefined);
 
   it('is read from the act\'s own dating line, never from the index, on 28 of the 33', () => {
-    expect(placed).toHaveLength(28);
-    for (const d of placed) expect(d.place!.source, d.id).toBe('acta-text');
+    expect(placed).toHaveLength(29);
+    const fromText = placed.filter((d) => d.place!.source === 'acta-text');
+    expect(fromText).toHaveLength(28);
+    for (const d of placed.filter((x) => !fromText.includes(x))) expect(d.place!.source, d.id).toBe('vatican.va');
     expect(at(109, 508)[0]!.place).toEqual({ id: 'cairo', printed: 'Cairo', source: 'acta-text' });
     expect(at(93, 511)[0]!.place).toEqual({ id: 'athens', printed: 'Athens', source: 'acta-text', venue: 'at the Areopagus' });
   });
@@ -192,7 +194,35 @@ describe('the place of a common declaration (the owner\'s ruling of 2026-12-28: 
   });
 
   it('places none where the text names no place, or two (Rome - Venice, 2002; the 1965 declaration read in Rome and at the Phanar)', () => {
-    expect(declarations.filter((d) => d.place === undefined).map((d) => d.date).sort()).toEqual(['1965-12-07', '1967-10-28', '1995-06-29', '2000-11-09', '2002-06-10']);
+    expect(declarations.filter((d) => d.place === undefined).map((d) => d.date).sort()).toEqual(['1965-12-07', '1967-10-28', '1995-06-29', '2002-06-10']);
+  });
+
+  // Homilies cross-match spec §8.2: the Acta print no place, or two; vatican.va's page is read, and its one place of
+  // signing is added (the owner's ruling: place is additional intelligence, never guessed).
+  it('places from vatican.va the declarations whose page names one place', () => {
+    const fromShelf = declarations.filter((d) => d.place?.source === 'vatican.va');
+    expect(fromShelf.map((d) => [d.date, d.place])).toEqual([['2000-11-09', { id: 'rome', printed: 'Rome', source: 'vatican.va' }]]);
+    const rows = Object.entries(ACTA_COMMON_DECLARATIONS).filter(([, row]) => row.shelfPlace !== undefined);
+    expect(rows.map(([key]) => key)).toEqual(['2001:85']);
+    for (const [key, row] of rows) {
+      expect(row.place, key).toBeUndefined();
+      expect(row.vatican, key).toBeDefined();
+      expect(row.shelfPlace!.evidence, key).toContain(row.shelfPlace!.printed);
+      expect(row.shelfPlace!.evidence, key).toContain(row.vatican!);
+    }
+    expect(ACTA_COMMON_DECLARATIONS['2001:85']!.shelfPlace!.evidence).toContain("'Rome 9 November 2000'");
+  });
+
+  it('leaves unplaced a declaration whose page names none or two, its row saying why', () => {
+    const unplaced = Object.entries(ACTA_COMMON_DECLARATIONS).filter(([, row]) => row.place === undefined && row.shelfPlace === undefined);
+    expect(unplaced.map(([key]) => key)).toEqual(['1966:20', '1967:1054', '1996:240', '2002:656']);
+    for (const [key, row] of unplaced) expect(row.placeNone, key).toBeDefined();
+    for (const [key, row] of Object.entries(ACTA_COMMON_DECLARATIONS)) if (row.place !== undefined || row.shelfPlace !== undefined) expect(row.placeNone, key).toBeUndefined();
+    const why = (key: string) => ACTA_COMMON_DECLARATIONS[key]!.placeNone!;
+    expect(why('1966:20')).toContain('read simultaneously (Dec. 7) at a public meeting of the ecumenical council in Rome and at a special ceremony in Istanbul');
+    expect(why('1967:1054')).toContain('Salut au Patriarche œcuménique Athénagoras I en visite à Rome (28 octobre 1967)');
+    expect(why('1996:240')).toContain('Solennità dei Santi Apostoli Pietro e Paolo - Giovedì, 29 giugno 1995');
+    expect(why('2002:656')).toContain('Rome - Venice, 10 June 2002');
   });
 
   it('places the 1966 declaration at St Paul\'s Outside the Walls, where it was signed, though its index line names Canterbury\'s Archbishop', () => {

@@ -4153,6 +4153,19 @@ export interface CommonDeclarationRow {
    * read at once in Rome and at the Phanar).
    */
   place?: { id: string; printed: string; venue?: string };
+  /**
+   * Where the declaration was signed, read from its vatican.va page (`vatican`) where the Acta print no place, or
+   * two (homilies cross-match spec §8.2): only where the page names exactly one place, never guessed -- the owner's
+   * ruling that place is additional intelligence. Written as `place.source: 'vatican.va'` (invariant 26). `id` a
+   * data/gazetteer.json place, `printed` the place as the page prints it, `evidence` the page's line quoted, with
+   * its URL and the date read. Never beside `place`: an Acta place is never replaced.
+   */
+  shelfPlace?: { id: string; printed: string; evidence: string };
+  /**
+   * Why a declaration stays unplaced (homilies cross-match spec §8.2): neither the Acta nor its vatican.va page name
+   * exactly one place of signing; the page's words quoted, with its URL and the date read.
+   */
+  placeNone?: string;
 }
 
 /**
@@ -4175,6 +4188,7 @@ export const ACTA_COMMON_DECLARATIONS: Readonly<Record<string, CommonDeclaration
       { name: 'Athénagoras Ier', label: 'Athenagoras I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q68359' },
     ],
     evidence: 'AAS 58 (1966) p. 20 (AAS-58-1966-ocr.pdf, read 2026-12-28) prints \'Pauli Papae VI et Áthenagorae Patriarchae Constantinopolitani / Declaratio communis / In ultima Oecumenicae Synodi publica Sessione lecta ab Exc.mo P. D. Ioanne Willebrands, ab actis Secretariatus ad unitatem Christianorum fovendam.\' and the text, \'1. Pénétrés de reconnaissance envers Dieu ... le pape Paul VI et le patriarche Athénagoras Ier ...\', the two declaring \'d\'un commun accord\' (p. 21) the sentences of excommunication of 1054 removed from memory; dated \'7 décembre 1965.\' (p. 21); the volume prints no signatures, the declaration being read at once in Rome and at the Phanar. The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html (read 2026-12-28).',
+    placeNone: 'The Acta print no place (the declaration read at once in Rome and at the Phanar), and vatican.va names two: its page prints the date alone, \'December  7, 1965\', and introduces the text as \'read simultaneously (Dec. 7) at a public meeting of the ecumenical council in Rome and at a special ceremony in Istanbul\': https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html (read 2026-12-29).',
   },
   '1966:286': {
     indexLine: '1966 Mart. 24 Pauli Papae VI et Michaelis Ramsey, Archiepiscopi Cantuariensis, / Communionis Anglicanae personam gerentis 286',
@@ -4193,6 +4207,7 @@ export const ACTA_COMMON_DECLARATIONS: Readonly<Record<string, CommonDeclaration
       { name: 'Athénagoras I', label: 'Athenagoras I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q68359' },
     ],
     evidence: 'AAS 59 (1967) p. 1054 (AAS-59-1967-ocr.pdf, read 2026-12-28) prints \'DECLARATIO COMMUNIS / Pauli Papae VI et Athenagorae I Patriarchae Oecumenici, ab Exc.mo P. D. Ioanne Willebrands, ab actis Secretariatus ad unitatem Christianorum fovendam, publice lecta.*\' and the text, \'Le Pape Paul VI et le Patriarche Oecuménique Athénagoras I rendent grâce dans l\'Esprit Saint à Dieu ...\'; the note \'* Die 28 mensis octobris a. 1967.\'; no signatures printed. The index cites it by no incipit (provisional id). vatican.va shelves no text of the declaration: its speeches shelf has only the farewell greeting of the same day (hf_p-vi_spe_19671028_saluto-athenagoras), which the Acta print before it (p. 1053, its own record) (read 2026-12-28).',
+    placeNone: 'The Acta print no place, and vatican.va has no page of the declaration: the October 1967 speeches shelf lists, of 28 October, only \'Salut au Patriarche œcuménique Athénagoras I en visite à Rome (28 octobre 1967)\', the farewell greeting (https://www.vatican.va/content/paul-vi/fr/speeches/1967/october.index.html, read 2026-12-29).',
   },
   '1970:416': {
     indexLine: '1970 Maii 12 A Summo Pontifice Paulo Pp. VI et Vasken I Catholicos, / Patriarcha Supremo Armeniorum, subscripta . ... 416',
@@ -4292,6 +4307,7 @@ export const ACTA_COMMON_DECLARATIONS: Readonly<Record<string, CommonDeclaration
       { name: 'BARTHOLOMAIOS I', label: 'Bartholomew I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q44501' },
     ],
     evidence: 'AAS 88 (1996) p. 240 (AAS-88-1996-ocr.pdf, read 2026-12-28) prints \'DECLARATIO COMMUNIS / Inter Dominum Apostolicum et Dominum Patriarcham Constantinopolitanum.\' and the text, \'« Benedetto sia Iddio e Padre del Signore Nostro Gesù Cristo ... » 1. Ringraziamo Dio anche per questo nostro fraterno incontro ...\'; dated \'29 giugno 1995.\' and signed \'BARTHOLOMAIOS I / IOANNES PAULUS PP. II\' (p. 242). The index cites it by no incipit (provisional id). vatican.va files it among the speeches (the Italian page): https://www.vatican.va/content/john-paul-ii/it/speeches/1995/june/documents/hf_jp-ii_spe_19950629_dichiaraz-comune.html (read 2026-12-28).',
+    placeNone: 'The Acta print no place (dated \'29 giugno 1995.\'), and neither does vatican.va: its page heads the text \'DICHIARAZIONE COMUNE / FIRMATA DAL SANTO PADRE GIOVANNI PAOLO II / E DA SUA SANTITÀ BARTHOLOMAIOS I / Solennità dei Santi Apostoli Pietro e Paolo - Giovedì, 29 giugno 1995\' and prints no dating line: https://www.vatican.va/content/john-paul-ii/it/speeches/1995/june/documents/hf_jp-ii_spe_19950629_dichiaraz-comune.html (read 2026-12-29).',
   },
   '1997:90': {
     indexLine: '1996 Dec. 13 De modo unionis Verbi incarnati 90',
@@ -4317,6 +4333,7 @@ export const ACTA_COMMON_DECLARATIONS: Readonly<Record<string, CommonDeclaration
       + "confess our faith in the Triune God', the note '* Die 9 Novembris 2000.', and on p. 87 the signatures 'IOANNES PAULUS PP. II / KAREKIN II'. The index cites it by no incipit (provisional id). "
       + "vatican.va files it among the speeches as 'Joint communiqué of Pope John Paul II and Catholicos Karekin II (November 9, 2000)': "
       + "https://www.vatican.va/content/john-paul-ii/en/speeches/2000/oct-dec/documents/hf_jp-ii_spe_20001109_john-paul-ii-karekin-ii.html (read 2026-12-28).",
+    shelfPlace: { id: 'rome', printed: 'Rome', evidence: "The Acta print no place (the note '* Die 9 Novembris 2000.'); vatican.va's page names one, its heading 'JOINT COMMUNIQUE / OF POPE JOHN PAUL II / AND CATHOLICOS KAREKIN II' over the line 'Rome 9 November 2000', and the text no other place of signing: https://www.vatican.va/content/john-paul-ii/en/speeches/2000/oct-dec/documents/hf_jp-ii_spe_20001109_john-paul-ii-karekin-ii.html (read 2026-12-29)." },
   },
   '2001:511': {
     indexLine: '2001 Maii 4 Ioannis Pauli II et Christódoulos . 511',
@@ -4346,6 +4363,7 @@ export const ACTA_COMMON_DECLARATIONS: Readonly<Record<string, CommonDeclaration
       { name: 'BARTHOLOMAIOS I', label: 'Bartholomew I', office: 'Ecumenical Patriarch of Constantinople', body: 'Ecumenical Patriarchate of Constantinople', wikidata: 'Q44501' },
     ],
     evidence: 'AAS 94 (2002) p. 656 (AAS-94-2002-ocr.pdf, read 2026-12-28) prints after the close of a decretal letter, \'DECLARATIO CONIUNCTA / We are gathered here today in the spirit of peace for the good of all human beings and for the care of creation ...\'; dated \'Rome - Venice, 10 June 2002.\' and signed \'IOANNES PAULUS PP. II / BARTHOLOMAIOS I\' (p. 659). The index cites it by no incipit (provisional id). vatican.va files it among the speeches: https://www.vatican.va/content/john-paul-ii/en/speeches/2002/june/documents/hf_jp-ii_spe_20020610_venice-declaration.html (read 2026-12-28).',
+    placeNone: 'The Acta name two places (\'Rome - Venice, 10 June 2002.\'), and so does vatican.va: its page heads the text \'Monday, 10 June 2002\' and closes it \'Rome - Venice, 10 June 2002\': https://www.vatican.va/content/john-paul-ii/en/speeches/2002/june/documents/hf_jp-ii_spe_20020610_venice-declaration.html (read 2026-12-29).',
   },
   '2002:716': {
     indexLine: '»     Oct.         12    A Summo Pontifice et a Teoctisto Patriarcha Romenorum / subsignata                                                                           716',

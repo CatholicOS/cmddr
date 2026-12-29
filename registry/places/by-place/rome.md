@@ -11,7 +11,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Printed in the AAS index as: *Romae*, *Romano*
 - Printed in the act's text as: *Rome*
 
-83 documents.
+84 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -72,6 +72,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/discourse-address-2000-06-22` † | Apud Lateranum, Eucharistico internationali conventu volvente | discourse-address | `rp:ioannes-paulus-ii` | 2000-06-22 | *Address at [Archbasilica of Saint John Lateran](lateran-basilica.md), 22 June 2000* | *Lateranum* | AAS 92 (2000) 724 |
 | `mag:ioannes-paulus-ii/discourse-address-2000-07-09` † | Romae, in carcere « Regina coeli » | discourse-address | `rp:ioannes-paulus-ii` | 2000-07-09 | *Address at [Rome](rome.md), 9 July 2000* | *Romae* | AAS 92 (2000) 734 |
 | `mag:ioannes-paulus-ii/discourse-address-2000-08-20` † | Romae ob diem ad iuventam ex universo mundo dicatum | discourse-address | `rp:ioannes-paulus-ii` | 2000-08-20 | *Address at [Rome](rome.md), 20 August 2000* | *Romae* | AAS 92 (2000) 817 |
+| `mag:ioannes-paulus-ii/common-declaration-2000-11-09` † | Notificatio coniuncta Ioannis Pauli II et Karekin II (with Karekin II) | common-declaration | `rp:ioannes-paulus-ii` | 2000-11-09 | *Common declaration at [Rome](rome.md), 9 November 2000* | *Rome* | AAS 93 (2001) 85 |
 | `mag:ioannes-paulus-ii/discourse-address-2001-01-25` † | In basilica Ostiensi habita | discourse-address | `rp:ioannes-paulus-ii` | 2001-01-25 | *Address at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 25 January 2001* | *basilica Ostiensi* | AAS 93 (2001) 344 |
 | `mag:ioannes-paulus-ii/discourse-address-2002-11-14` † | Romae, in palatio Montis citatorii, ad senatores et deputatos congregatos | discourse-address | `rp:ioannes-paulus-ii` | 2002-11-14 | *Address at [Rome](rome.md), 14 November 2002*, in palatio Montis citatorii | *Romae* | AAS 95 (2003) 248 |
 | `mag:benedictus-xvi/discourse-address-2005-05-07` † | In Basilica Sancti Pauli | discourse-address | `rp:benedictus-xvi` | 2005-05-07 | *Address at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 7 May 2005* | *Basilica Sancti Pauli* | AAS 97 (2005) 744 |
