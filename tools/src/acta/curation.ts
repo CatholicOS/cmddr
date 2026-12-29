@@ -1489,6 +1489,21 @@ export const ACTA_INDEX_CORRECTIONS: Readonly<Record<string, IndexCorrection>> =
     indexLine: "» » » Cestochoviae, sollemnis Summi Pontificis precatio ad Beatam / Virginem Mariam 948",
     evidence: "AAS 75-I (1983) 948, PDF page 948 of AAS-75-1983-I-ocr.pdf, read 2026-12-28, pdftotext: the heading 'Cestochoviae, sollemnis Summi Pontificis precatio ad Beatam Virginem Mariam.*', the text 'W godzinie Apelu Jasnogórskiego pragnę naprzód podziękować', and its note '* Die 19 m. Iunii a. 1983.' -- 19 June 1983. The index prints no day (`» » »`, aas-75-1983-I.txt l. 617), and the line inherits the 18th from Niepokalanów (l. 606, `» » 18`). vatican.va agrees with the page: 'Appeal to Our Lady of Jasna Gora (June 19, 1983)', hf_jp-ii_spe_19830619_appello-jasna-gora (https://www.vatican.va/content/john-paul-ii/it/speeches/1983/june/documents/hf_jp-ii_spe_19830619_appello-jasna-gora.html, read 2026-12-28).",
   },
+  // The homilies cross-match (2026-12-29; spec docs/superpowers/specs/2026-12-27-homilies-cross-match-design.md §8.1): two
+  // addresses of the same chains whose own page dates them otherwise than the index (spec 2026-12-28-journeys-subheadings
+  // §11.6 left them for this phase), each read in the volume, vatican.va as corroboration.
+  "1983:940": {
+    printed: "1983-06-18",
+    date: "1983-06-19",
+    indexLine: "» » » Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio / congregatos 940",
+    evidence: "AAS 75-I (1983) 940, PDF page 940 of AAS-75-1983-I-ocr.pdf, read 2026-12-29, pdftotext: after '* * *', the heading 'Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos.*', the text 'Drodzy moi Bracia w biskupstwie', and its note '* Die 19 m. Iunii a. 1983.' -- 19 June 1983. The index prints no day (`» » »`, aas-75-1983-I.txt l. 615-616), and the line inherits the 18th from Niepokalanów (l. 606, `» » 18`). vatican.va agrees with the page: 'Viaggio Apostolico in Polonia: Incontro con i Vescovi polacchi a Jasna Góra (19 giugno 1983)', hf_jp-ii_spe_19830619_vescovi-polacchi (https://www.vatican.va/content/john-paul-ii/it/speeches/1983/june/documents/hf_jp-ii_spe_19830619_vescovi-polacchi.html, read 2026-12-29).",
+  },
+  "1989:218": {
+    printed: "1988-06-23",
+    date: "1988-06-24",
+    indexLine: "» » » Vindobonae, Iudaeis 218",
+    evidence: "AAS 81 (1989) 218, PDF page 218 of AAS-81-1989-ocr.pdf, read 2026-12-29, pdftotext: the heading 'Vindobonae, ad Iudaeos habita.*', the text 'Sehr geehrter Herr Präsident der Israelitischen Kultusgemeinden', and its note '* Die 24 m. Iunii a. 1988.' -- 24 June 1988. The index prints no day (`» » »`, aas-81-1989.txt l. 511), and the line inherits the 23rd from `1988 Iun. 23 Vindobonae, christifidelibus 211` (l. 510). vatican.va agrees with the page: 'Incontro con i rappresentanti della comunità ebraica nella Nunziatura Apostolica a Vienna(24 giugno 1988)', hf_jp-ii_spe_19880624_comunita-ebraica (https://www.vatican.va/content/john-paul-ii/it/speeches/1988/june/documents/hf_jp-ii_spe_19880624_comunita-ebraica.html, read 2026-12-29).",
+  },
 };
 
 export interface MatchOverride {

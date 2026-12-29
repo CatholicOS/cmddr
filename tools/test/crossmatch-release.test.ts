@@ -96,6 +96,16 @@ describe('the release of a corroborated held line (spec §5.3)', () => {
       expect([...before].every((x) => after.includes(x))).toBe(true);
     });
 
+    it("never releases by an item a curated join row decides, even where the run holds the row's record (a report's counterfactual run)", () => {
+      // tools/acta-addresses-report.ts's run without rule A holds Fortaleza (AAS 72 (1980) 937, possible-identity), which
+      // HOMILY_SHELF_JOINS joins to the vatican.va item of 9 July (spec §8.1): the item is left out, and nothing else changes.
+      const fortaleza = (c: { entry: ActaEntry }) => c.entry.volume === 72 && c.entry.page === 937;
+      expect(first.created.filter(fortaleza)).toHaveLength(1);
+      const without = { ...first, created: first.created.filter((c) => !fortaleza(c)) };
+      const r = releaseCorroborated(acta.result, shelfDocs, without, acta.entries, loadGazetteer(), pinIndex, loadHomilyShelves());
+      expect(r.released.map((x) => x.key).sort()).toEqual(['1967:593', '1971:78']);
+    });
+
     it('pins every released record', () => {
       const released = release.creation.created.filter((c) => c.record.genre === 'homily' && c.notes.some((n) => n.startsWith(CORROBORATED_NOTE)));
       expect(released).toHaveLength(2);

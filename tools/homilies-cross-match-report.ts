@@ -163,6 +163,7 @@ const md = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' / ');
 const code = (s: string) => `\`${s.replace(/`/g, "'")}\``;
 const cut = (s: string, n = 200) => (s.length > n ? `${s.slice(0, n)}…` : s);
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
 const popeName = (issuerId: string): string => ACTA_POPES.find((p) => p.issuerId === issuerId)?.pope
   ?? issuerId.replace(/^rp:/, '').split('-').map((w) => (/^[ivxl]+$/.test(w) ? w.toUpperCase() : w[0]!.toUpperCase() + w.slice(1))).join(' ');
 const shelfUrlOf = (d: DocumentRecord): string | undefined => d.source?.shelfUrl;
@@ -351,6 +352,19 @@ export function render(m: Measurement): string {
     p('| Shelf date | Shelf title | Shelf page | Homilies a day off |');
     p('|---|---|---|---|');
     for (const d of xs) p(`| ${itemCell(d.item)} | ${d.records.map((x) => `${code(x.id)} (${x.date}), ${placeOf(x)}`).join('<br>')} |`);
+    p();
+  }
+  // Spec §8.1: the day-off items a curated row joins, each a date disagreement settled for the *Acta*.
+  const curatedOff = r.joins.filter((j) => j.by === 'curated' && joinDate(j.item) !== null && joinDate(j.item) !== j.record.date)
+    .sort((a, b) => cmp(a.record.date, b.record.date) || cmp(a.record.id, b.record.id));
+  p('### Joined a day off by a curated row');
+  p();
+  p(`${plural(curatedOff.length, 'item')} ${curatedOff.length === 1 ? 'is' : 'are'} joined by a \`HOMILY_SHELF_JOINS\` row to a record of another date: a date disagreement settled for the *Acta*, whose date the record keeps (spec §8.1).`);
+  p();
+  if (curatedOff.length > 0) {
+    p('| Shelf date | Shelf title | Shelf page | Record (the *Acta*\'s date) |');
+    p('|---|---|---|---|');
+    for (const j of curatedOff) p(`| ${itemCell(j.item)} | ${code(j.record.id)} (${j.record.date}), ${placeOf(j.record)} |`);
     p();
   }
 

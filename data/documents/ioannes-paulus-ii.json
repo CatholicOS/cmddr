@@ -10394,7 +10394,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-72-1980-ocr.pdf",
       "shelf": "aas/1980",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-paul-ii/it/homilies/1980/documents/hf_jp-ii_hom_19800709_fortaleza-brazil.html",
+      "shelfLanguages": [
+        "ES",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "9 luglio 1980, Santa Messa a Fortaleza",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -24476,13 +24487,13 @@
       "alsoShelvedAs": [
         "homilies"
       ],
-      "shelfUrl": "https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830305_panama.html",
+      "shelfUrl": "https://www.vatican.va/content/john-paul-ii/it/homilies/1983/documents/hf_jp-ii_hom_19830306_san-salvador.html",
       "shelfLanguages": [
         "ES",
         "IT",
         "PT"
       ],
-      "shelfTitle": "5 marzo 1983, Celebrazione dell'Eucaristia con le famiglie cristiane di Panama",
+      "shelfTitle": "6 marzo 1983, Santa Messa al «Metro Centro» di San Salvador",
       "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
@@ -26406,33 +26417,6 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-18-3",
-    "title": "Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1983-06-18",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
-      "shelf": "aas/1983",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Itinera Apostolica",
-    "acta": {
-      "series": "AAS",
-      "volume": 75,
-      "year": 1983,
-      "part": "I",
-      "page": 940
-    },
-    "place": {
-      "id": "czestochowa",
-      "printed": "Cestochoviae",
-      "source": "aas-index"
-    }
-  },
-  {
     "id": "mag:ioannes-paulus-ii/homily-1983-06-18",
     "title": "In oppido Immaculatae Conceptionis, seu « Niepokalanow » a S. Maximiliano Kolbe condito",
     "idStatus": "provisional",
@@ -26470,7 +26454,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-19",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-19-1",
     "title": "Cestochoviae, occasione oblata coronationis quattuor Imaginum Beatae Mariae Virginis",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -26489,6 +26473,33 @@
       "year": 1983,
       "part": "I",
       "page": 935
+    },
+    "place": {
+      "id": "czestochowa",
+      "printed": "Cestochoviae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-19-2",
+    "title": "Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1983-06-19",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-75-1983-I-ocr.pdf",
+      "shelf": "aas/1983",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 75,
+      "year": 1983,
+      "part": "I",
+      "page": 940
     },
     "place": {
       "id": "czestochowa",
@@ -36747,12 +36758,12 @@
       "alsoShelvedAs": [
         "homilies"
       ],
-      "shelfUrl": "https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850809_ordinazione-kara.html",
+      "shelfUrl": "https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850808_lome-togo.html",
       "shelfLanguages": [
         "FR",
         "IT"
       ],
-      "shelfTitle": "9 agosto 1985, Santa Messa a Kara per l'Ordinazione di 11 Presbiteri (Togo)",
+      "shelfTitle": "8 agosto 1985, Celebrazione Eucaristica nella Piazza «2 febbraio» di Lomé (Togo)",
       "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
@@ -53862,33 +53873,7 @@
     }
   },
   {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1988-06-23-1",
-    "title": "Vindobonae, Iudaeis",
-    "idStatus": "provisional",
-    "genre": "discourse-address",
-    "issuerId": "rp:ioannes-paulus-ii",
-    "issuerType": "pope",
-    "date": "1988-06-23",
-    "source": {
-      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
-      "shelf": "aas/1989",
-      "retrieved": "2026-09-13"
-    },
-    "sourceGenreLabel": "Itinera Apostolica",
-    "acta": {
-      "series": "AAS",
-      "volume": 81,
-      "year": 1989,
-      "page": 218
-    },
-    "place": {
-      "id": "vienna",
-      "printed": "Vindobonae",
-      "source": "aas-index"
-    }
-  },
-  {
-    "id": "mag:ioannes-paulus-ii/discourse-address-1988-06-23-2",
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-06-23",
     "title": "Salisburgi, Austriae episcopis",
     "idStatus": "provisional",
     "genre": "discourse-address",
@@ -53942,6 +53927,32 @@
       "volume": 81,
       "year": 1989,
       "page": 211
+    },
+    "place": {
+      "id": "vienna",
+      "printed": "Vindobonae",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:ioannes-paulus-ii/discourse-address-1988-06-24",
+    "title": "Vindobonae, Iudaeis",
+    "idStatus": "provisional",
+    "genre": "discourse-address",
+    "issuerId": "rp:ioannes-paulus-ii",
+    "issuerType": "pope",
+    "date": "1988-06-24",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-81-1989-ocr.pdf",
+      "shelf": "aas/1989",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 81,
+      "year": 1989,
+      "page": 218
     },
     "place": {
       "id": "vienna",

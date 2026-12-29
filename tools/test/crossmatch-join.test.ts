@@ -458,3 +458,22 @@ describe('HOMILY_SHELF_JOINS', () => {
     expect(joined.filter((id, i) => joined.indexOf(id) !== i), 'join rows naming one record twice').toEqual([]);
   });
 });
+
+describe('HOMILY_SHELF_JOINS: the date conflicts only vatican.va raises (spec §8.1)', () => {
+  it("joins Fortaleza, San Salvador and Lomé a day off and keeps the Acta's dates", () => {
+    const byId = new Map(readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+      .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]).map((d) => [d.id, d]));
+    const expected: [string, string, string][] = [
+      ['mag:ioannes-paulus-ii/homily-1980-07-08-2', '1980-07-08', 'homilies/1980/documents/hf_jp-ii_hom_19800709_fortaleza-brazil.html'],
+      ['mag:ioannes-paulus-ii/homily-1983-03-05', '1983-03-05', 'homilies/1983/documents/hf_jp-ii_hom_19830306_san-salvador.html'],
+      ['mag:ioannes-paulus-ii/homily-1985-08-09', '1985-08-09', 'homilies/1985/documents/hf_jp-ii_hom_19850808_lome-togo.html'],
+    ];
+    for (const [id, date, key] of expected) {
+      expect(HOMILY_SHELF_JOINS[key], key).toMatchObject({ action: 'join', recordId: id });
+      const r = byId.get(id);
+      expect(r?.date, id).toBe(date);
+      const url = r?.source?.shelfUrl;
+      expect(url && shelfKey(url), id).toBe(key);
+    }
+  });
+});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { measure, CATEGORIES } from '../homilies-cross-match-report.js';
+import { measure, render, CATEGORIES } from '../homilies-cross-match-report.js';
 import { HOMILY_SHELVES, loadHomilyShelves } from '../src/crossmatch/shelf.js';
 import { curationKey } from '../src/acta/curation.js';
 
@@ -25,6 +25,18 @@ describe('the homilies cross-match report', () => {
     const joined = (url: string) => m.result.joins.find((j) => j.item.url === url)?.record.id;
     expect(joined('https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19670513.html')).toBe('mag:paulus-vi/homily-1967-05-13');
     expect(joined('https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701204_hong-kong.html')).toBe('mag:paulus-vi/homily-1970-12-04-1');
+  });
+
+  it("lists the curated joins a day off in §6 as date disagreements settled for the Acta (spec §8.1)", () => {
+    const out = render(m);
+    const day = out.slice(out.indexOf('## 6. A day off'), out.indexOf('## 7.'));
+    expect(day).toContain('### Joined a day off by a curated row');
+    const settled = day.slice(day.indexOf('### Joined a day off by a curated row'));
+    for (const [shelfDate, id, actaDate] of [
+      ['1980-07-09', 'mag:ioannes-paulus-ii/homily-1980-07-08-2', '1980-07-08'],
+      ['1983-03-06', 'mag:ioannes-paulus-ii/homily-1983-03-05', '1983-03-05'],
+      ['1985-08-08', 'mag:ioannes-paulus-ii/homily-1985-08-09', '1985-08-09'],
+    ]) expect(settled, id).toMatch(new RegExp(`\\| ${shelfDate} \\|[^\\n]*\\| \`${id}\` \\(${actaDate}\\)`));
   });
 
   it('joins by URL exactly the ten Consecrated Life homilies the homilies shelf files under the same file name (Review Focus 3)', () => {

@@ -125,7 +125,7 @@ describe('the dates and the page the journeys\' own pages correct (spec §11.6)'
     ['1988:178', 80, 178, 'mag:ioannes-paulus-ii/homily-1987-04-05'],
     ['1989:222', 81, 222, 'mag:ioannes-paulus-ii/homily-1988-06-24'],
     ['1983:928', 75, 928, 'mag:ioannes-paulus-ii/homily-1983-06-19'],
-    ['1983:935', 75, 935, 'mag:ioannes-paulus-ii/discourse-address-1983-06-19'],
+    ['1983:935', 75, 935, 'mag:ioannes-paulus-ii/discourse-address-1983-06-19-1'],
     ['1983:948', 75, 948, 'mag:ioannes-paulus-ii/prayer-1983-06-19'],
   ];
 

@@ -220,9 +220,9 @@ Ruling 1 gives an AAS entry of the seven address categories a provisional id; a 
 | AAS 72 (1980) 674 | `mag:ioannes-paulus-ii/probe-nostis-1980` | Synodus Episcoporum | `1980 Mart. 24 Acta Synodi extraordinariae hierarchiae ecclesiae catholicae Ucrainorum ad indicandos candidatos relate ad nomina­ tionem coadiutoris cum iure successionis Em.mi P. D. Io­ sephi S.R.E. Cardinalis Slipyj Archiepiscopi Maioris L…` |
 | AAS 72 (1980) 685 | `mag:ioannes-paulus-ii/cum-synodus-1980` | Synodus Episcoporum | `1980 Mart. 24 Acta Synodi extraordinariae hierarchiae ecclesiae catholicae Ucrainorum ad indicandos candidatos relate ad nomina­ tionem coadiutoris cum iure successionis Em.mi P. D. Io­ sephi S.R.E. Cardinalis Slipyj Archiepiscopi Maioris L…` |
 
-### 1.7 What rule A releases (2443)
+### 1.7 What rule A releases (2444)
 
-The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2443, of which 2442 of the seven address categories or ACTA_CREATE_AS and **1 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 494.
+The plain run against the same run with the possible-identity rules as they stood before the owner's rule A (spec §5.7; `withoutRuleA`, for this measure only). Entries the rule releases: 2444, of which 2443 of the seven address categories or ACTA_CREATE_AS and **1 of other categories**. Entries the run without the rule creates and the plain run does not: 0. Flags the rule removes from pinned records: 494.
 
 The release of the lines vatican.va's homilies shelf corroborates moves the count by 4: the 2 released lines (AAS 59 (1967) 593, AAS 63 (1971) 78), which the run without the rule holds, and 2 same-day partners the in-run guard would hold beside them there (AAS 59 (1967) 597, AAS 63 (1971) 81).
 
@@ -803,7 +803,7 @@ A report filter, not a rule: an entry of the seven address categories is listed 
 
 ## 5. Ordinals (ruling 3)
 
-Same-day groups of the seven address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 921 groups, 2134 entries, the largest of 10. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1988 are created and 146 held (0 of them `possible-identity` by the in-run guard). Of the groups, 822 are created whole, 9 held whole, and 90 created in part. Page-ordered ordinals number the members of a stem that are created.
+Same-day groups of the seven address categories and ACTA_CREATE_AS (one pope, one date, two or more entries reaching the creator): 922 groups, 2135 entries, the largest of 10. By the owner's rule A (spec §5.7) two such entries on different pages are distinct acts, and the in-run guard holds neither against the other. Of these entries, 1989 are created and 146 held (0 of them `possible-identity` by the in-run guard). Of the groups, 823 are created whole, 9 held whole, and 90 created in part. Page-ordered ordinals number the members of a stem that are created.
 
 Provisional stems (genre and date) with more than one record and at least one new: 683. The 20 largest, every member in ordinal order (*Acta*-born records by page, then shelf records by title: ordinals.ts `actaOrder`):
 
@@ -1338,7 +1338,7 @@ No entry of *Allocutiones*, *Homiliae*, *Sermones*, *Synodus Episcoporum* shares
 | 1983 | AAS 75-I (1983) 923 | 1983-06-18 | Ioannes Paulus II | `» » » Cestochoviae, ad iuventam habita 923` |
 | 1983 | AAS 75-I (1983) 928 | 1983-06-19 | Ioannes Paulus II | `» » » Cestochoviae, VI expleto saeculo ab insigni mariali sacrario Jasnagorensi condito 928` |
 | 1983 | AAS 75-I (1983) 935 | 1983-06-19 | Ioannes Paulus II | `» » » Cestochoviae, occasione oblata coronationis quattuor Imagi­ num Beatae Mariae Virginis 935` |
-| 1983 | AAS 75-I (1983) 940 | 1983-06-18 | Ioannes Paulus II | `» » » Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos 940` |
+| 1983 | AAS 75-I (1983) 940 | 1983-06-19 | Ioannes Paulus II | `» » » Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos 940` |
 | 1983 | AAS 75-I (1983) 948 | 1983-06-19 | Ioannes Paulus II | `» » » Cestochoviae, sollemnis Summi Pontificis precatio ad Beatam Virginem Mariam 948` |
 | 1983 | AAS 75-I (1983) 953 | 1983-06-20 | Ioannes Paulus II | `1983 Ian. 20 Posnaniae, ob decretos Servae Dei Ursulae Ledóchowska Bea­ torum caelitum honores 953` |
 | 1983 | AAS 75-I (1983) 959 | 1983-06-20 | Ioannes Paulus II | `» » » Catovieiae, occasione oblata vespertini marialis cultus ante Imaginem B.M.V. «Piekary» cognominatala 959` |
@@ -1497,7 +1497,7 @@ No entry of *Allocutiones*, *Homiliae*, *Sermones*, *Synodus Episcoporum* shares
 | 1988 | AAS 80 (1988) 1603 | 1988-05-16 | Ioannes Paulus II | `» » 16 Assumptionopoli, ob decretos Rocho González et sociis Sancto- 1603` |
 | 1988 | AAS 80 (1988) 1612 | 1988-05-17 | Ioannes Paulus II | `» » 17 Assumptionopoli, ad homines cultura excultos, operum conduc- 1612` |
 | 1989 | AAS 81 (1989) 211 | 1988-06-23 | Ioannes Paulus II | `1988 Iun. 23 Vindobonae, christifidelibus 211` |
-| 1989 | AAS 81 (1989) 218 | 1988-06-23 | Ioannes Paulus II | `» » » Vindobonae, Iudaeis 218` |
+| 1989 | AAS 81 (1989) 218 | 1988-06-24 | Ioannes Paulus II | `» » » Vindobonae, Iudaeis 218` |
 | 1989 | AAS 81 (1989) 222 | 1988-06-24 | Ioannes Paulus II | `» » » In aëronavium portu Trausford, christifidelibus ex Austria, Hungaria et Croatia 222` |
 | 1989 | AAS 81 (1989) 231 | 1988-06-23 | Ioannes Paulus II | `» » » Salisburgi, Austriae episcopis 231` |
 | 1989 | AAS 81 (1989) 240 | 1988-06-26 | Ioannes Paulus II | `» » 26 Salisburgi, ad homines cultura excultos, diurnarios, artium cultores 240` |
@@ -1855,8 +1855,8 @@ Every entry, with its class and outcome:
 | AAS 75-I (1983) 920 | 1983-06-18 | Ioannes Paulus II | discourse-address | `» » » Cestochoviae, ad opifices peregrinos e dioecesi Sedinensi-Ca- minensi 920` | created `mag:ioannes-paulus-ii/discourse-address-1983-06-18-1` |
 | AAS 75-I (1983) 923 | 1983-06-18 | Ioannes Paulus II | discourse-address | `» » » Cestochoviae, ad iuventam habita 923` | created `mag:ioannes-paulus-ii/discourse-address-1983-06-18-2` |
 | AAS 75-I (1983) 928 | 1983-06-19 | Ioannes Paulus II | discourse-address | `» » » Cestochoviae, VI expleto saeculo ab insigni mariali sacrario Jasnagorensi condito 928` | created `mag:ioannes-paulus-ii/homily-1983-06-19` |
-| AAS 75-I (1983) 935 | 1983-06-19 | Ioannes Paulus II | discourse-address | `» » » Cestochoviae, occasione oblata coronationis quattuor Imagi­ num Beatae Mariae Virginis 935` | created `mag:ioannes-paulus-ii/discourse-address-1983-06-19` |
-| AAS 75-I (1983) 940 | 1983-06-18 | Ioannes Paulus II | discourse-address | `» » » Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos 940` | created `mag:ioannes-paulus-ii/discourse-address-1983-06-18-3` |
+| AAS 75-I (1983) 935 | 1983-06-19 | Ioannes Paulus II | discourse-address | `» » » Cestochoviae, occasione oblata coronationis quattuor Imagi­ num Beatae Mariae Virginis 935` | created `mag:ioannes-paulus-ii/discourse-address-1983-06-19-1` |
+| AAS 75-I (1983) 940 | 1983-06-19 | Ioannes Paulus II | discourse-address | `» » » Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos 940` | created `mag:ioannes-paulus-ii/discourse-address-1983-06-19-2` |
 | AAS 75-I (1983) 948 | 1983-06-19 | Ioannes Paulus II | other-kind | `» » » Cestochoviae, sollemnis Summi Pontificis precatio ad Beatam Virginem Mariam 948` | created `mag:ioannes-paulus-ii/prayer-1983-06-19` |
 | AAS 75-I (1983) 953 | 1983-06-20 | Ioannes Paulus II | discourse-address | `1983 Ian. 20 Posnaniae, ob decretos Servae Dei Ursulae Ledóchowska Bea­ torum caelitum honores 953` | created `mag:ioannes-paulus-ii/homily-1983-06-20-1` |
 | AAS 75-I (1983) 959 | 1983-06-20 | Ioannes Paulus II | discourse-address | `» » » Catovieiae, occasione oblata vespertini marialis cultus ante Imaginem B.M.V. «Piekary» cognominatala 959` | created `mag:ioannes-paulus-ii/homily-1983-06-20-2` |
@@ -2015,9 +2015,9 @@ Every entry, with its class and outcome:
 | AAS 80 (1988) 1603 | 1988-05-16 | Ioannes Paulus II | discourse-address | `» » 16 Assumptionopoli, ob decretos Rocho González et sociis Sancto- 1603` | created `mag:ioannes-paulus-ii/homily-1988-05-16` |
 | AAS 80 (1988) 1612 | 1988-05-17 | Ioannes Paulus II | discourse-address | `» » 17 Assumptionopoli, ad homines cultura excultos, operum conduc- 1612` | created `mag:ioannes-paulus-ii/discourse-address-1988-05-17` |
 | AAS 81 (1989) 211 | 1988-06-23 | Ioannes Paulus II | discourse-address | `1988 Iun. 23 Vindobonae, christifidelibus 211` | created `mag:ioannes-paulus-ii/homily-1988-06-23` |
-| AAS 81 (1989) 218 | 1988-06-23 | Ioannes Paulus II | discourse-address | `» » » Vindobonae, Iudaeis 218` | created `mag:ioannes-paulus-ii/discourse-address-1988-06-23-1` |
+| AAS 81 (1989) 218 | 1988-06-24 | Ioannes Paulus II | discourse-address | `» » » Vindobonae, Iudaeis 218` | created `mag:ioannes-paulus-ii/discourse-address-1988-06-24` |
 | AAS 81 (1989) 222 | 1988-06-24 | Ioannes Paulus II | discourse-address | `» » » In aëronavium portu Trausford, christifidelibus ex Austria, Hungaria et Croatia 222` | created `mag:ioannes-paulus-ii/homily-1988-06-24` |
-| AAS 81 (1989) 231 | 1988-06-23 | Ioannes Paulus II | discourse-address | `» » » Salisburgi, Austriae episcopis 231` | created `mag:ioannes-paulus-ii/discourse-address-1988-06-23-2` |
+| AAS 81 (1989) 231 | 1988-06-23 | Ioannes Paulus II | discourse-address | `» » » Salisburgi, Austriae episcopis 231` | created `mag:ioannes-paulus-ii/discourse-address-1988-06-23` |
 | AAS 81 (1989) 240 | 1988-06-26 | Ioannes Paulus II | discourse-address | `» » 26 Salisburgi, ad homines cultura excultos, diurnarios, artium cultores 240` | created `mag:ioannes-paulus-ii/discourse-address-1988-06-26` |
 | AAS 81 (1989) 246 | 1988-06-27 | Ioannes Paulus II | discourse-address | `» » 27 Salisburgi, christianis fratribus seiunctis 246` | created `mag:ioannes-paulus-ii/discourse-address-1988-06-27` |
 | AAS 81 (1989) 322 | 1988-09-02 | Ioannes Paulus II | discourse-address | `1988 Sept. 2 Hararae, in Zimbabua, ad episcopos Africae Merid 322` | created `mag:ioannes-paulus-ii/discourse-address-1988-09-02-2` |
