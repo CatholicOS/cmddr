@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Philippines](../by-country/PH.md) (`PH`)
 - Printed in the AAS index as: *Manilae*
 
-9 documents.
+11 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:paulus-vi/homily-1970-11-29` † | Christifidelibus quam plurimis, praesertim iuvenibus, qui Sacrificio Eucharistico adfuerunt a Summo Pontifice celebrato in foro v.d; «Quezon Circle» | homily | `rp:paulus-vi` | 1970-11-29 | *Homily at [Manila](manila.md), 29 November 1970* | *Manila* | AAS 63 (1971) 32 |
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-17-1` † | Manilae, in templo sanctuario Beatae Mariae Virginis a Perpetuo Succursu, ad Religiosas habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-17 | *Address at [Manila](manila.md), 17 February 1981*, in templo sanctuario Beatae Mariae Virginis a Perpetuo Succursu | *Manilae* | AAS 73 (1981) 304 |
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-17-2` † | Manilae, in cathedrali templo, ad Religiosos habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-17 | *Address at [Manila](manila.md), 17 February 1981*, in cathedrali templo | *Manilae* | AAS 73 (1981) 309 |
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-17-3` † | Manilae, ad Exc.mum Virum Ferdinandum Marcos, Rei publicae Philippinae Praesidem, nec non ad eiusdem rei publicae cives habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-17 | *Address at [Manila](manila.md), 17 February 1981* | *Manilae* | AAS 73 (1981) 314 |
@@ -22,5 +23,6 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-18-4` † | Manilae, ad Sinenses habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-18 | *Address at [Manila](manila.md), 18 February 1981* | *Manilae* | AAS 73 (1981) 345 |
 | `mag:ioannes-paulus-ii/discourse-address-1981-02-18-5` † | Manilae, ad nationum Legatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1981-02-18 | *Address at [Manila](manila.md), 18 February 1981* | *Manilae* | AAS 73 (1981) 350 |
 | `mag:ioannes-paulus-ii/homily-1981-02-18` † | In sollemnibus Manilae habitis ob decretos Ven. Dei Servis Laurentio Ruiz et Sociis eius beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1981-02-18 | *Homily at [Manila](manila.md), 18 February 1981* | *Manilae* | AAS 73 (1981) 340 |
+| `mag:franciscus-i/homily-2015-01-18` † | Iter Apostolicum in Srilankam et Philippinas. Dum Summus Pontifex Eucharistiam apud hortos vulgo Rizal Park Manilae celebrat | homily | `rp:franciscus-i` | 2015-01-18 | *Homily at [Manila](manila.md), 18 January 2015* | *Manila* | AAS 107 (2015) 146 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

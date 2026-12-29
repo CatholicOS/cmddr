@@ -326,7 +326,20 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
       "shelf": "aas/1978",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-paul-i/it/homilies/documents/hf_jp-i_hom_23091978.html",
+      "shelfLanguages": [
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "Cappella papale per la presa di possesso della Cathedra romana (23 settembre 1978)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {

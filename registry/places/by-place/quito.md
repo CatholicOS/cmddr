@@ -9,11 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Ecuador](../by-country/EC.md) (`EC`)
 - Printed in the AAS index as: *Quiti*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1985-01-30` † | Quiti, ad homines doctrina excultos | discourse-address | `rp:ioannes-paulus-ii` | 1985-01-30 | *Address at [Quito](quito.md), 30 January 1985* | *Quiti* | AAS 77 (1985) 851 |
 | `mag:ioannes-paulus-ii/homily-1985-01-30` † | Quiti, quarto expleto cum dimidio saeculo ab Evangelio nuntiato | homily | `rp:ioannes-paulus-ii` | 1985-01-30 | *Homily at [Quito](quito.md), 30 January 1985* | *Quiti* | AAS 77 (1985) 846 |
+| `mag:franciscus-i/homily-2015-07-07` † | Occasione Eucharisticae Celebrationis apud hortos vulgo Parque del Bicentenario , Quiti (in Aequatoria) | homily | `rp:franciscus-i` | 2015-07-07 | *Homily at [Quito](quito.md), 7 July 2015* | *Quito* | AAS 107 (2015) 751 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Bolivia](../by-country/BO.md) (`BO`)
 - Printed in the AAS index as: *Stauropoli in Bolivia*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1988-05-13` † | Stauropoli in Bolivia, ad christianae doctrinae institutores et | discourse-address | `rp:ioannes-paulus-ii` | 1988-05-13 | *Address at [Santa Cruz de la Sierra](santa-cruz-de-la-sierra.md), 13 May 1988* | *Stauropoli in Bolivia* | AAS 80 (1988) 1580 |
+| `mag:franciscus-i/homily-2015-07-09` † | Occasione Eucharisticae Celebrationis, Nationali Congressu Eucharistico ineunte in urbe Sancta Cruce de Serra (in Bolivia) | homily | `rp:franciscus-i` | 2015-07-09 | *Homily at [Santa Cruz de la Sierra](santa-cruz-de-la-sierra.md), 9 July 2015* | *Santa Cruz de la Sierra* | AAS 107 (2015) 756 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -10,11 +10,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Printed in the AAS index as: *Constantinopoli*
 - Printed in the act's text as: *Phanar*
 
-4 documents.
+5 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1979-11-29-2` † | Constantinopoli, in templo S. Georgii ad Demetrium I, Patriarcham Orthodoxum salutationis verba | discourse-address | `rp:ioannes-paulus-ii` | 1979-11-29 | *Address at [Istanbul](istanbul.md), 29 November 1979*, in templo S. Georgii | *Constantinopoli* | AAS 71 (1979) 1589 |
+| `mag:ioannes-paulus-ii/homily-1979-11-29` † | In templo Sancti Spiritus habita homilia | homily | `rp:ioannes-paulus-ii` | 1979-11-29 | *Homily at [Istanbul](istanbul.md), 29 November 1979* | *Istanbul* | AAS 71 (1979) 1593 |
 | `mag:ioannes-paulus-ii/common-declaration-1979-11-30` † | Declaratio communis in aedibus Patriarchatus Oecumenici signata et publici iuris facta (with Demetrios I) | common-declaration | `rp:ioannes-paulus-ii` | 1979-11-30 | *Common declaration at [Istanbul](istanbul.md), 30 November 1979* | *Phanar* | AAS 71 (1979) 1603 |
 | `mag:benedictus-xvi/common-declaration-2006-11-30` † | Declaratio communis inter Beatissimum Patrem Benedictum XVI et Patriarcham Bartholomaeum I (with Bartholomew I) | common-declaration | `rp:benedictus-xvi` | 2006-11-30 | *Common declaration at [Istanbul](istanbul.md), 30 November 2006* | *Phanar* | AAS 98 (2006) 921 |
 | `mag:franciscus-i/common-declaration-2014-11-30` † | Declaratio communis Francisci Papae et Bartholomaei I Patriarchae Oecumenici apud Sedem Patriarchatus in Constantinopolitana urbe (with Bartholomew I) | common-declaration | `rp:franciscus-i` | 2014-11-30 | *Common declaration at [Istanbul](istanbul.md), 30 November 2014* | *Phanar* | AAS 106 (2014) 967 |

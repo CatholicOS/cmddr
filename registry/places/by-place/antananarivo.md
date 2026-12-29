@@ -9,11 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Madagascar](../by-country/MG.md) (`MG`)
 - Printed in the AAS index as: *Antananarivi*, *Tananarivi*
 
-8 documents.
+9 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1989-04-29` † | Tananarivi, ad Nationum legatos | discourse-address | `rp:ioannes-paulus-ii` | 1989-04-29 | *Address at [Antananarivo](antananarivo.md), 29 April 1989* | *Tananarivi* | AAS 81 (1989) 1226 |
+| `mag:ioannes-paulus-ii/homily-1989-04-30` † | Ob decretos Victoriae Rosoamanarivo Beatorum honores | homily | `rp:ioannes-paulus-ii` | 1989-04-30 | *Homily at [Antananarivo](antananarivo.md), 30 April 1989* | *Antananarivo* | AAS 81 (1989) 1231 |
 | `mag:franciscus-i/discourse-address-2019-09-07-1` † | Occursus cum Auctoritatibus, Societate Civili et Corpore Legatorum in Ceremony Building (Antananarivi) | discourse-address | `rp:franciscus-i` | 2019-09-07 | *Address at [Antananarivo](antananarivo.md), 7 September 2019* | *Antananarivi* | AAS 111 (2019) 1583 |
 | `mag:franciscus-i/discourse-address-2019-09-07-2` † | Occursus cum Episcopis Madagascariae in Cathedrali templo in loco v.d. Andohalo (Antananarivi) | discourse-address | `rp:franciscus-i` | 2019-09-07 | *Address at [Antananarivo](antananarivo.md), 7 September 2019* | *Antananarivi* | AAS 111 (2019) 1594 |
 | `mag:franciscus-i/homily-2019-09-07-1` † | Recitatio Horae Mediae in Monasterio Carmelitanarum Discalceatarum Antananarivi | homily | `rp:franciscus-i` | 2019-09-07 | *Homily at [Antananarivo](antananarivo.md), 7 September 2019*, in Monasterio Carmelitanarum Discalceatarum | *Antananarivi* | AAS 111 (2019) 1587 |

@@ -9,7 +9,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Poland](../by-country/PL.md) (`PL`)
 - Printed in the AAS index as: *Varsaviae*, *Varsaviani*, *Varsaviensi*
 
-15 documents.
+16 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,5 +28,6 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/discourse-address-1991-06-08-2` † | Varsaviae, ad nationum Legatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1991-06-08 | *Address at [Warsaw](warsaw.md), 8 June 1991* | *Varsaviae* | AAS 84 (1992) 371 |
 | `mag:ioannes-paulus-ii/homily-1991-06-09` † | Varsaviae, ob decretos Dei servo Raphaeli Chylinski Beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1991-06-09 | *Homily at [Warsaw](warsaw.md), 9 June 1991* | *Varsaviae* | AAS 84 (1992) 376 |
 | `mag:ioannes-paulus-ii/discourse-address-1999-06-13` † | Varsaviae, in beatificatione s. Dei Reginae Protmann et Edmundi Bojanowski | discourse-address | `rp:ioannes-paulus-ii` | 1999-06-13 | *Address at [Warsaw](warsaw.md), 13 June 1999* | *Varsaviae* | AAS 91 (1999) 1051 |
+| `mag:benedictus-xvi/homily-2006-05-26` † | In eucaristica celebratione apud Varsaviensem aream vulgo Pilsudski | homily | `rp:benedictus-xvi` | 2006-05-26 | *Homily at [Warsaw](warsaw.md), 26 May 2006* | *Varsavia* | AAS 98 (2006) 465 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

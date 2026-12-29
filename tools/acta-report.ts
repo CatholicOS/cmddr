@@ -20,6 +20,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { ACTA_YEARS, applyCuratedReferences, loadActaIndexes } from './src/acta/join.js';
 import { withoutPostCreationEnrichment } from './src/acta/with-angelus.js';
+import { withoutHomilyJoin } from './src/crossmatch/apply.js';
 import { isUnprintedYear, matchActa, type ActaMatch, type ActaUnmatched, type ActaCandidate } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
@@ -537,7 +538,7 @@ const dataIdOf = (d: DocumentRecord): string => bornByKey.get(bornKey(d))?.id ??
 // adds it there after creation (applyWithAngelus); on any other record it stays a field difference,
 // and a record differing only by it is listed as expected enrichment.
 const normalised = (d: DocumentRecord, enriched = false): string => {
-  const { id: _id, place: _place, ...rest } = enriched ? d : withoutPostCreationEnrichment(d);
+  const { id: _id, place: _place, ...rest } = withoutHomilyJoin(enriched ? d : withoutPostCreationEnrichment(d));
   return JSON.stringify(rest, Object.keys(rest).sort());
 };
 {
@@ -554,7 +555,7 @@ const normalised = (d: DocumentRecord, enriched = false): string => {
   }).map((d) => d.id);
   p(`The data carries **${bornInData.length}** AAS-only records and the creator, re-run here over the shelf records, produces **${creation.created.length}**`
     + (onlyData.length === 0 && onlyCreator.length === 0 && differing.length === 0
-      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign, places, which the places pass writes after them, and the `with-angelus` characteristic, which the harvest adds after creation).'
+      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign, places, which the places pass writes after them, the shelf page the homilies cross-match writes (`source.shelfUrl`, `shelfLanguages`, `shelfTitle`, `shelfRetrieved` and `homilies` in `alsoShelvedAs`) after them, and the `with-angelus` characteristic, which the harvest adds after creation).'
       : ` — **not the same**: only in the data ${onlyData.map((id) => `\`${id}\``).join(', ') || '—'}; only from the creator ${onlyCreator.map((id) => `\`${id}\``).join(', ') || '—'}; differing in a field other than the id ${differing.map((id) => `\`${id}\``).join(', ') || '—'}.`)
     + (enriched.length === 0 ? '' : ` Expected enrichment, not a mismatch: ${enriched.length === 1 ? 'one record carries' : `${enriched.length} records carry`} the \`with-angelus\` characteristic the harvest adds after creation (WITH_ANGELUS): ${enriched.map((id) => `\`${id}\``).join(', ')}.`));
 }

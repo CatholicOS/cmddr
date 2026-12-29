@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Neapoli*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1990-11-10` † | Neapoli, ad rei publicae regionis, municipiorum aliorumque officiorum administratores | discourse-address | `rp:ioannes-paulus-ii` | 1990-11-10 | *Address at [Naples](naples.md), 10 November 1990* | *Neapoli* | AAS 83 (1991) 649 |
+| `mag:franciscus-i/homily-2015-03-21` † | Summo Pontifice apud aream Neapolitanam vulgo Plebiscito Eucharistiam celebrante | homily | `rp:franciscus-i` | 2015-03-21 | *Homily at [Naples](naples.md), 21 March 2015* | *Napoli* | AAS 107 (2015) 346 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

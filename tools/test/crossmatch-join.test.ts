@@ -32,7 +32,7 @@ const item = (over: Partial<ShelfHomily> & { date: string }): ShelfHomily => {
   n += 1;
   const slug = over.date.replace(/-/g, '');
   return {
-    pageSlug: 'john-paul-ii', issuerId: JP2, year: over.date.slice(0, 4), title: 'Santa Messa',
+    pageSlug: 'john-paul-ii', issuerId: JP2, year: over.date.slice(0, 4), title: 'Santa Messa', heading: over.title ?? 'Santa Messa',
     headingDate: over.date, slugDate: over.date,
     url: `${BASE}/it/homilies/${over.date.slice(0, 4)}/documents/hf_jp-ii_hom_${slug}_item-${n}.html`,
     languages: ['IT'], ...over,
@@ -236,6 +236,23 @@ describe('joinHomilies', () => {
     const r = joinHomilies([i1], [shelfRec, rec({ id: 'other', date: '1981-02-17' })], [], g, {});
     expect(r.joins.map((j) => [j.record.id, j.by])).toEqual([['shelf', 'url']]);
     expect(r.joins[0]!.record.source!.url).toBe(i1.url);
+  });
+
+  it("joins a shelf record filed on another of the pope's shelves by its page's file name (Review Focus 3: the Consecrated Life homilies)", () => {
+    // vatican.va files Francis's Consecrated Life homilies twice: messages/consecrated_life/documents/{file} (the
+    // record's url) and homilies/{year}/documents/{file} (the homilies shelf), the same file name in both.
+    const FR = 'https://www.vatican.va/content/francesco';
+    const file = 'papa-francesco_20140202_omelia-vita-consacrata.html';
+    const i1 = item({ date: '2014-02-02', pageSlug: 'francesco', url: `${FR}/it/homilies/2014/documents/${file}` });
+    const cl = rec({ id: 'cl', date: '2014-02-02', source: { url: `${FR}/it/messages/consecrated_life/documents/${file}`, shelf: 'messages/consecrated_life', retrieved: '2026-09-12', languages: ['IT'] } });
+    const r = joinHomilies([i1], [cl, rec({ id: 'other', date: '2014-02-03' })], [], g, {});
+    expect(r.joins.map((j) => [j.record.id, j.by])).toEqual([['cl', 'url']]);
+    // Another pope's page of the same file name is not the item's.
+    const elsewhere = rec({ id: 'cl', date: '2014-02-02', source: { url: `https://www.vatican.va/content/benedict-xvi/it/messages/consecrated_life/documents/${file}`, shelf: 'messages/consecrated_life', retrieved: '2026-09-12' } });
+    expect(joinHomilies([i1], [elsewhere], [], g, {}).joins.map((j) => j.by)).toEqual(['single']);
+    // The item's own page decides first: a record carrying it is the one joined, not the file name's.
+    const own = rec({ id: 'own', date: '2014-02-05', source: { url: i1.url, shelf: 'homilies', retrieved: '2026-09-12' } });
+    expect(joinHomilies([i1], [cl, own], [], g, {}).joins.map((j) => [j.record.id, j.by])).toEqual([['own', 'url']]);
   });
 
   it('releases a held line only on one-to-one corroboration', () => {

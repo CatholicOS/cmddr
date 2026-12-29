@@ -234,10 +234,12 @@ describe('the harvested place field', () => {
     .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
   const placed = docs.filter((d) => d.place !== undefined);
 
-  it('stands only on homilies, addresses and Angelus addresses from the index, and on common declarations from their text, each naming a gazetteer place', () => {
+  it('stands only on homilies, addresses and Angelus addresses from the index, on common declarations from their text, and on homilies from vatican.va, each naming a gazetteer place', () => {
     expect(placed.length).toBeGreaterThan(0);
     for (const d of placed) {
       if (d.genre === 'common-declaration') expect(d.place!.source, d.id).toBe('acta-text');
+      // The homilies cross-match's place from the shelf title (spec §5.5), on a homily the index gave none.
+      else if (d.place!.source === 'vatican.va') expect(d.genre, d.id).toBe('homily');
       else {
         expect(['homily', 'discourse-address', 'angelus'], d.id).toContain(d.genre);
         expect(d.place!.source, d.id).toBe('aas-index');

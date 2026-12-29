@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Sweden](../by-country/SE.md) (`SE`)
 - Printed in the act's text as: *Lund*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:franciscus-i/common-declaration-2016-10-31` † | Declaratio una simul acta Catholica-Lutherana occasione Commemorationis Reformationis (with Munib Younan) | common-declaration | `rp:franciscus-i` | 2016-10-31 | *Common declaration at [Lund](lund.md), 31 October 2016*, in the Cathedral | *Lund* | AAS 108 (2016) 1260 |
+| `mag:franciscus-i/homily-2016-10-31` † | Iter Apostolicum in Suetiam. Occasione Precationis Oecumenicae Communis apud Templum Cathedralem Lutheranum Lundense | homily | `rp:franciscus-i` | 2016-10-31 | *Homily at [Lund](lund.md), 31 October 2016* | *Lund* | AAS 108 (2016) 1251 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

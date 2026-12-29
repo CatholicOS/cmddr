@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Germany](../by-country/DE.md) (`DE`)
 - Printed in the AAS index as: *Berolini*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1996-06-23` † | Berolini habita, occasione oblata beatificationis martyrum Bernardi Lichtenberg et Caroli Leisner | homily | `rp:ioannes-paulus-ii` | 1996-06-23 | *Homily at [Berlin](berlin.md), 23 June 1996* | *Berolini* | AAS 88 (1996) 922 |
+| `mag:benedictus-xvi/homily-2011-09-22` † | Iter apostolicum in Germaniam - In celebratione Eucharistica apud stadium Olympicum Berolinense | homily | `rp:benedictus-xvi` | 2011-09-22 | *Homily at [Berlin](berlin.md), 22 September 2011* | *Berlin* | AAS 103 (2011) 636 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

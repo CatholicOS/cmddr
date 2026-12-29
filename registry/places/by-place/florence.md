@@ -9,11 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Florentiae*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:paulus-vi/discourse-address-1966-12-24-1` † | Ad Civitatis Magistrum et Administratorum Coetum Florentiae habita, cum Beatissimus Pater nocte Nativitatis Domini ad illam se contulit urbem, immani ac dira aquarum alluvie vexatam | discourse-address | `rp:paulus-vi` | 1966-12-24 | *Address at [Florence](florence.md), 24 December 1966* | *Florentiae* | AAS 59 (1967) 59 |
 | `mag:ioannes-paulus-ii/homily-1986-10-19` † | Florentiae, ob decretos Teresiae M. a Cruce Manetto Beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1986-10-19 | *Homily at [Florence](florence.md), 19 October 1986* | *Florentiae* | AAS 79 (1987) 834 |
+| `mag:franciscus-i/homily-2015-11-10` † | Dum Summus Pontifex Eucharistiam apud Stadium Artemio Franchi Florentiae celebrat, occasione V Conventus Nationalis Ecclesiae Italicae | homily | `rp:franciscus-i` | 2015-11-10 | *Homily at [Florence](florence.md), 10 November 2015* | *Firenze* | AAS 107 (2015) 1268 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

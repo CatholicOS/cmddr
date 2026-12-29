@@ -9,12 +9,13 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Benin](../by-country/BJ.md) (`BJ`)
 - Printed in the AAS index as: *Cotonuae*
 
-3 documents.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1982-02-17-2` † | Cotonuae, ad Exc.mum Virum Matthaeum Kerekou, Benini Praesidem, quem Summus Pontifex in eiusdem palatio invisit | discourse-address | `rp:ioannes-paulus-ii` | 1982-02-17 | *Address at [Cotonou](cotonou.md), 17 February 1982* | *Cotonuae* | AAS 74 (1982) 624 |
 | `mag:ioannes-paulus-ii/discourse-address-1982-02-17-3` † | Cotonuae, ad Beninenses episcopos coram admissos | discourse-address | `rp:ioannes-paulus-ii` | 1982-02-17 | *Address at [Cotonou](cotonou.md), 17 February 1982* | *Cotonuae* | AAS 74 (1982) 626 |
 | `mag:ioannes-paulus-ii/discourse-address-1993-02-03` † | Cotonuae, ad episcopos habita | discourse-address | `rp:ioannes-paulus-ii` | 1993-02-03 | *Address at [Cotonou](cotonou.md), 3 February 1993* | *Cotonuae* | AAS 85 (1993) 937 |
+| `mag:benedictus-xvi/homily-2011-11-20` † | Iter apostolicum in Beninum - Dum traditur Adhortatio Apostolica « Africae munus » | homily | `rp:benedictus-xvi` | 2011-11-20 | *Homily at [Cotonou](cotonou.md), 20 November 2011* | *Cotonou* | AAS 103 (2011) 808 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

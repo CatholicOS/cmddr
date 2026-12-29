@@ -9,10 +9,13 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Panama](../by-country/PA.md) (`PA`)
 - Printed in the AAS index as: *Panama*
 
-1 document.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:franciscus-i/discourse-address-2019-01-24-2` † | Summus Pontifex convenit Episcopos Americae Mediae in sacra aede Sancti Francisci Assisiensis in urbe Panama | discourse-address | `rp:franciscus-i` | 2019-01-24 | *Address at [Panama City](panama-city.md), 24 January 2019* | *Panama* | AAS 111 (2019) 172 |
+| `mag:franciscus-i/homily-2019-01-25` † | Liturgia paenitentialis cum iuvenibus qui in custodia tenentur in districtu Pacora | homily | `rp:franciscus-i` | 2019-01-25 | *Homily at [Panama City](panama-city.md), 25 January 2019* | *Panama* | AAS 111 (2019) 190 |
+| `mag:franciscus-i/homily-2019-01-26` † | Sancta Missa cum Presbyteris, Viris Mulieribusque Consecratis et Motibus in ecclesia cathedrali Basilica Sanctae Mariae Antiquae | homily | `rp:franciscus-i` | 2019-01-26 | *Homily at [Panama City](panama-city.md), 26 January 2019* | *Panama* | AAS 111 (2019) 196 |
+| `mag:franciscus-i/homily-2019-01-27` † | Sancta Missa pro Die Mundiali Iuventutis in Campo Sancti Ioannis Pauli II | homily | `rp:franciscus-i` | 2019-01-27 | *Homily at [Panama City](panama-city.md), 27 January 2019* | *Panama* | AAS 111 (2019) 208 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

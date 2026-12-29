@@ -9,10 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Malta](../by-country/MT.md) (`MT`)
 - Printed in the AAS index as: *Florianae*
 
-1 document.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-paulus-ii/homily-2001-05-09` † | Melitae in beatificatione trium servorum Dei | homily | `rp:ioannes-paulus-ii` | 2001-05-09 | *Homily at [Floriana](floriana.md), 9 May 2001* | *Floriana* | AAS 93 (2001) 593 |
 | `mag:benedictus-xvi/homily-2010-04-18` † | Iter Apostolicam in Insulam Melitensem:In eucharistica celebratione Florianae habita | homily | `rp:benedictus-xvi` | 2010-04-18 | *Homily at [Floriana](floriana.md), 18 April 2010* | *Florianae* | AAS 102 (2010) 281 |
+| `mag:franciscus-i/homily-2022-04-03` † | In Sancta Missa (in foro Horreorum, Florianae) | homily (with the Angelus) | `rp:franciscus-i` | 2022-04-03 | *Homily with the Angelus at [Floriana](floriana.md), 3 April 2022* | *Floriana* | AAS 114 (2022) 645 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

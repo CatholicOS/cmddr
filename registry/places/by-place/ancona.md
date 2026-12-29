@@ -9,11 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Anconae*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:benedictus-xvi/discourse-address-2011-09-11-1` † | Anconae ad coniuges et sacerdotes | discourse-address | `rp:benedictus-xvi` | 2011-09-11 | *Address at [Ancona](ancona.md), 11 September 2011* | *Anconae* | AAS 103 (2011) 649 |
 | `mag:benedictus-xvi/discourse-address-2011-09-11-2` † | Anconae ad iuvenes sponsos | discourse-address | `rp:benedictus-xvi` | 2011-09-11 | *Address at [Ancona](ancona.md), 11 September 2011* | *Anconae* | AAS 103 (2011) 652 |
+| `mag:benedictus-xvi/homily-2011-09-11` † | Anconae in conclusione XXV conventus Eucharistici Nationalis | homily | `rp:benedictus-xvi` | 2011-09-11 | *Homily at [Ancona](ancona.md), 11 September 2011* | *Ancona* | AAS 103 (2011) 631 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

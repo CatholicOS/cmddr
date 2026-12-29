@@ -9,10 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Cyprus](../by-country/CY.md) (`CY`)
 - Printed in the AAS index as: *Nicosiae*
 
-1 document.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:benedictus-xvi/discourse-address-2010-06-05-1` † | Iter Apostolicum in Cyprum:Nicosiae apud Palatium Praesidis ad Publicas Auctoritates et Legatos Nationum | discourse-address | `rp:benedictus-xvi` | 2010-06-05 | *Address at [Nicosia](nicosia.md), 5 June 2010* | *Nicosiae* | AAS 102 (2010) 391 |
+| `mag:benedictus-xvi/homily-2010-06-05` † | Iter Apostolicum in Cyprum:In eucharistica celebratione cum presbyteris, diaconis, viris mulieribusque consecratis, catechistis necnon membris motuum ecclesialium catholicorum Cypri | homily | `rp:benedictus-xvi` | 2010-06-05 | *Homily at [Nicosia](nicosia.md), 5 June 2010* | *Nicosia* | AAS 102 (2010) 369 |
+| `mag:benedictus-xvi/homily-2010-06-06` † | Iter Apostolicum in Cyprum:In celebratione eucharistica qua publici iuris factum est « Instrumentum laboris » Coetus Specialis pro Medio Oriente Synodi Episcopor u m | homily | `rp:benedictus-xvi` | 2010-06-06 | *Homily at [Nicosia](nicosia.md), 6 June 2010* | *Nicosia* | AAS 102 (2010) 373 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

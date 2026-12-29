@@ -10,10 +10,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Level: country (the line names only the country; places and journeys spec §7a)
 - Printed in the AAS index as: *Singapurae*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1986-11-20` † | Singapurae, ad christifideles | homily | `rp:ioannes-paulus-ii` | 1986-11-20 | *Homily in [Singapore](singapore.md), 20 November 1986* | *Singapurae* | AAS 79 (1987) 922 |
+| `mag:franciscus-i/homily-2024-09-12` † | In Sancta Missa in Stadio Nationali apud Singapore Sports Hub | homily | `rp:franciscus-i` | 2024-09-12 | *Homily in [Singapore](singapore.md), 12 September 2024* | *Singapore* | AAS 116 (2024) 1296 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,12 +9,14 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Costa Rica](../by-country/CR.md) (`CR`)
 - Printed in the AAS index as: *Iosephopoli*, *Iosephopoli in Ora Divite*
 
-3 documents.
+5 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1983-03-02` † | Iosephopoli in Ora Divite, ad episcopos Secretariatus episcopalis Americae Centralis et Panamae sodales habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-03-02 | *Address at [San José](san-jose.md), 2 March 1983* | *Iosephopoli in Ora Divite* | AAS 75/I (1983) 695 |
 | `mag:ioannes-paulus-ii/discourse-address-1983-03-03` † | Iosephopoli, ad iuventam habita | discourse-address | `rp:ioannes-paulus-ii` | 1983-03-03 | *Address at [San José](san-jose.md), 3 March 1983* | *Iosephopoli* | AAS 75/I (1983) 707 |
 | `mag:ioannes-paulus-ii/homily-1983-03-03` † | Iosephopoli in Ora Divite, ad Christifideles in magnis hortis «de la Sabana» congregatos | homily | `rp:ioannes-paulus-ii` | 1983-03-03 | *Homily at [San José](san-jose.md), 3 March 1983* | *Iosephopoli in Ora Divite* | AAS 75/I (1983) 703 |
+| `mag:ioannes-paulus-ii/homily-2001-11-25` † | In sollemnitate canonizationis quattuor Beatorum | homily | `rp:ioannes-paulus-ii` | 2001-11-25 | *Homily at [San José](san-jose.md), 25 November 2001* | *San José* | AAS 94 (2002) 269 |
+| `mag:franciscus-i/homily-2014-04-24` † | Dum apud templum divo Ignatio de Loyola Romae Eucharistiam celebrat | homily | `rp:franciscus-i` | 2014-04-24 | *Homily at [San José](san-jose.md), 24 April 2014* | *San José* | AAS 106 (2014) 357 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

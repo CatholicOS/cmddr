@@ -10,7 +10,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Within: [Vatican City](vatican-city.md)
 - Printed in the AAS index as: *Basilica Petriana*, *basilica Petriana*, *Basilica Sancti Petri*, *basilica Sancti Petri*, *Basilica Vaticana*, *basilica Vaticana*, *Basilicam Petrianam*, *Patriarchali Basilica Vaticana*, *patriarchali Basilica Vaticana*, *Petriana Basilica*, *Petriana basilica*, *Petriano templo*, *Vaticana Basilica*, *Vaticana basilica*
 
-217 documents.
+220 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -214,6 +214,9 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/homily-1988-12-11` † | In Petriana basilica, ob decretos Mariae Rosae Molas y Vallvé Sanctorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1988-12-11 | *Homily at [St. Peter's Basilica](st-peters-basilica.md), 11 December 1988* | *Petriana basilica* | AAS 81 (1989) 736 |
 | `mag:ioannes-paulus-ii/homily-1989-04-09` † | In Petriana basilica, ob decretos Cleliae Barbieri Sanctorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1989-04-09 | *Homily at [St. Peter's Basilica](st-peters-basilica.md), 9 April 1989* | *Petriana basilica* | AAS 81 (1989) 1091 |
 | `mag:ioannes-paulus-ii/homily-1989-06-18` † | In Petriana basilica, ob decretos Antonio Lucci et Elisabethae Renzi Beatorum honores | homily | `rp:ioannes-paulus-ii` | 1989-06-18 | *Homily at [St. Peter's Basilica](st-peters-basilica.md), 18 June 1989* | *Petriana basilica* | AAS 81 (1989) 1200 |
+| `mag:ioannes-paulus-ii/homily-1989-10-22` † | Ob decretos Philippo Siphong eiusque sociabus, Timotheo Giaccardo et Mariae a Iesu Beatorum honores | homily | `rp:ioannes-paulus-ii` | 1989-10-22 | *Homily at [St. Peter's Basilica](st-peters-basilica.md), 22 October 1989* | *Basilica Vaticana* | AAS 82 (1990) 326 |
+| `mag:ioannes-paulus-ii/homily-1989-11-12` † | Ob decretos Agneti de Bohemia et Alberto Chmielowski Sanctorum honores | homily | `rp:ioannes-paulus-ii` | 1989-11-12 | *Homily at [St. Peter's Basilica](st-peters-basilica.md), 12 November 1989* | *Basilica Vaticana* | AAS 82 (1990) 427 |
+| `mag:ioannes-paulus-ii/homily-1990-12-09` † | Ob decretos Margaritae d'Youville Sanctorum honores | homily | `rp:ioannes-paulus-ii` | 1990-12-09 | *Homily at [St. Peter's Basilica](st-peters-basilica.md), 9 December 1990* | *Basilica Vaticana* | AAS 83 (1991) 715 |
 | `mag:ioannes-paulus-ii/homily-1991-11-17` † | In Vaticana basilica habita, ob decretos Dei Servo Raphaeli Kalinowski Beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1991-11-17 | *Homily at [St. Peter's Basilica](st-peters-basilica.md), 17 November 1991* | *Vaticana basilica* | AAS 84 (1992) 951 |
 | `mag:ioannes-paulus-ii/homily-1992-05-31` † | In Petriana basilica habita ob decretos beato Claudio La Colombière Sanctorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1992-05-31 | *Homily at [St. Peter's Basilica](st-peters-basilica.md), 31 May 1992* | *Petriana basilica* | AAS 85 (1993) 318 |
 | `mag:ioannes-paulus-ii/homily-1993-05-16` † | In Vaticana basilica habita ob decretos Dei servis Mauritio Tornay, Mariae Aloisiae a Iesu Trichet, Columbae Ioannae Gabriel et Floridae Cevoli Beatorum caelitum honores | homily | `rp:ioannes-paulus-ii` | 1993-05-16 | *Homily at [St. Peter's Basilica](st-peters-basilica.md), 16 May 1993* | *Vaticana basilica* | AAS 86 (1994) 314 |

@@ -9,11 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Mexico](../by-country/MX.md) (`MX`)
 - Printed in the AAS index as: *Mexicopoli*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1990-05-06` † | Mexicopoli, ob decretos nonnullis Servis Dei Beatorum honores | homily | `rp:ioannes-paulus-ii` | 1990-05-06 | *Homily at [Mexico City](mexico-city.md), 6 May 1990* | *Mexicopoli* | AAS 82 (1990) 1401 |
 | `mag:ioannes-paulus-ii/discourse-address-1990-05-12` † | Mexicopoli, ad episcopos | discourse-address | `rp:ioannes-paulus-ii` | 1990-05-12 | *Address at [Mexico City](mexico-city.md), 12 May 1990* | *Mexicopoli* | AAS 82 (1990) 1440 |
+| `mag:franciscus-i/homily-2016-02-13` † | Iter Apostolicum in Mexicum. Dum Summus Pontifex apud Basilicam Guadalupanam Mexicopolis Eucharistiam celebrat | homily | `rp:franciscus-i` | 2016-02-13 | *Homily at [Mexico City](mexico-city.md), 13 February 2016* | *Città del Messico* | AAS 108 (2016) 222 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

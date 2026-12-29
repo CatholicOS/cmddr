@@ -75,7 +75,7 @@ A keyword is a descriptive subject tag and carries no claim about authority.
 
 ## By country
 
-The homilies and addresses whose line in the AAS index prints where they were given: 1056 documents,
+The homilies and addresses whose line in the AAS index prints where they were given: 1183 documents,
 each with a `place` mapped to `data/gazetteer.json`. A country's page lists its places, each linking to the
 page of the place, and the acts at a site appear under the country of the place it lies within (St Peter's
 Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). Jerusalem lies in no single country and is counted under each of `IL` and `PS`.
@@ -83,49 +83,49 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | Country | Documents | Places |
 | --- | --- | --- |
 | [Albania](places/by-country/AL.md) (`AL`) | 2 | 2 |
-| [Angola](places/by-country/AO.md) (`AO`) | 6 | 2 |
-| [Argentina](places/by-country/AR.md) (`AR`) | 8 | 5 |
+| [Angola](places/by-country/AO.md) (`AO`) | 7 | 2 |
+| [Argentina](places/by-country/AR.md) (`AR`) | 9 | 5 |
 | [Armenia](places/by-country/AM.md) (`AM`) | 5 | 2 |
-| [Australia](places/by-country/AU.md) (`AU`) | 13 | 5 |
+| [Australia](places/by-country/AU.md) (`AU`) | 15 | 5 |
 | [Austria](places/by-country/AT.md) (`AT`) | 11 | 2 |
 | [Azerbaijan](places/by-country/AZ.md) (`AZ`) | 3 | 1 |
 | [Bahamas](places/by-country/BS.md) (`BS`) | 1 | 1 |
-| [Bangladesh](places/by-country/BD.md) (`BD`) | 1 | 1 |
+| [Bangladesh](places/by-country/BD.md) (`BD`) | 2 | 2 |
 | [Belgium](places/by-country/BE.md) (`BE`) | 5 | 3 |
 | [Belize](places/by-country/BZ.md) (`BZ`) | 1 | 1 |
-| [Benin](places/by-country/BJ.md) (`BJ`) | 3 | 1 |
-| [Bolivia](places/by-country/BO.md) (`BO`) | 2 | 2 |
-| [Brazil](places/by-country/BR.md) (`BR`) | 21 | 12 |
+| [Benin](places/by-country/BJ.md) (`BJ`) | 4 | 1 |
+| [Bolivia](places/by-country/BO.md) (`BO`) | 3 | 2 |
+| [Brazil](places/by-country/BR.md) (`BR`) | 36 | 12 |
 | [Bulgaria](places/by-country/BG.md) (`BG`) | 4 | 1 |
 | [Burkina Faso](places/by-country/BF.md) (`BF`) | 1 | 1 |
 | [Burundi](places/by-country/BI.md) (`BI`) | 1 | 1 |
-| [Cameroon](places/by-country/CM.md) (`CM`) | 3 | 1 |
+| [Cameroon](places/by-country/CM.md) (`CM`) | 4 | 1 |
 | [Canada](places/by-country/CA.md) (`CA`) | 10 | 8 |
 | [Cape Verde](places/by-country/CV.md) (`CV`) | 1 | 1 |
-| [Central African Republic](places/by-country/CF.md) (`CF`) | 1 | 1 |
+| [Central African Republic](places/by-country/CF.md) (`CF`) | 2 | 1 |
 | [Chad](places/by-country/TD.md) (`TD`) | 1 | 1 |
-| [Chile](places/by-country/CL.md) (`CL`) | 7 | 3 |
+| [Chile](places/by-country/CL.md) (`CL`) | 10 | 3 |
 | [Colombia](places/by-country/CO.md) (`CO`) | 19 | 6 |
-| [Costa Rica](places/by-country/CR.md) (`CR`) | 3 | 1 |
+| [Costa Rica](places/by-country/CR.md) (`CR`) | 5 | 1 |
 | [Croatia](places/by-country/HR.md) (`HR`) | 1 | 1 |
 | [Cuba](places/by-country/CU.md) (`CU`) | 2 | 1 |
-| [Cyprus](places/by-country/CY.md) (`CY`) | 1 | 1 |
+| [Cyprus](places/by-country/CY.md) (`CY`) | 3 | 1 |
 | [Czech Republic](places/by-country/CZ.md) (`CZ`) | 4 | 3 |
-| [Democratic Republic of the Congo](places/by-country/CD.md) (`CD`) | 4 | 2 |
+| [Democratic Republic of the Congo](places/by-country/CD.md) (`CD`) | 5 | 2 |
 | [Denmark](places/by-country/DK.md) (`DK`) | 2 | 2 |
 | [Dominican Republic](places/by-country/DO.md) (`DO`) | 4 | 1 |
-| [Ecuador](places/by-country/EC.md) (`EC`) | 4 | 3 |
+| [Ecuador](places/by-country/EC.md) (`EC`) | 5 | 3 |
 | [Egypt](places/by-country/EG.md) (`EG`) | 1 | 1 |
 | [El Salvador](places/by-country/SV.md) (`SV`) | 1 | 1 |
 | [Equatorial Guinea](places/by-country/GQ.md) (`GQ`) | 1 | 1 |
 | [Fiji](places/by-country/FJ.md) (`FJ`) | 1 | 1 |
 | [Finland](places/by-country/FI.md) (`FI`) | 1 | 1 |
-| [France](places/by-country/FR.md) (`FR`) | 12 | 7 |
+| [France](places/by-country/FR.md) (`FR`) | 15 | 7 |
 | [Gabon](places/by-country/GA.md) (`GA`) | 1 | 1 |
 | [Gambia](places/by-country/GM.md) (`GM`) | 1 | 1 |
-| [Germany](places/by-country/DE.md) (`DE`) | 22 | 11 |
+| [Germany](places/by-country/DE.md) (`DE`) | 26 | 11 |
 | [Ghana](places/by-country/GH.md) (`GH`) | 5 | 2 |
-| [Greece](places/by-country/GR.md) (`GR`) | 3 | 2 |
+| [Greece](places/by-country/GR.md) (`GR`) | 4 | 2 |
 | [Guam](places/by-country/GU.md) (`GU`) | 1 | 1 |
 | [Guatemala](places/by-country/GT.md) (`GT`) | 3 | 2 |
 | [Guinea](places/by-country/GN.md) (`GN`) | 2 | 1 |
@@ -135,11 +135,11 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Hungary](places/by-country/HU.md) (`HU`) | 6 | 2 |
 | [India](places/by-country/IN.md) (`IN`) | 9 | 4 |
 | [Indonesia](places/by-country/ID.md) (`ID`) | 4 | 2 |
-| [Israel](places/by-country/IL.md) (`IL`) | 1 | 1 |
-| [Italy](places/by-country/IT.md) (`IT`) | 176 | 69 |
+| [Israel](places/by-country/IL.md) (`IL`) | 2 | 1 |
+| [Italy](places/by-country/IT.md) (`IT`) | 217 | 69 |
 | [Ivory Coast](places/by-country/CI.md) (`CI`) | 3 | 2 |
-| [Japan](places/by-country/JP.md) (`JP`) | 6 | 2 |
-| [Jordan](places/by-country/JO.md) (`JO`) | 2 | 2 |
+| [Japan](places/by-country/JP.md) (`JP`) | 7 | 2 |
+| [Jordan](places/by-country/JO.md) (`JO`) | 4 | 2 |
 | [Kenya](places/by-country/KE.md) (`KE`) | 6 | 1 |
 | [Latvia](places/by-country/LV.md) (`LV`) | 1 | 1 |
 | [Lebanon](places/by-country/LB.md) (`LB`) | 1 | 1 |
@@ -147,29 +147,29 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [Liechtenstein](places/by-country/LI.md) (`LI`) | 1 | 1 |
 | [Lithuania](places/by-country/LT.md) (`LT`) | 2 | 1 |
 | [Luxembourg](places/by-country/LU.md) (`LU`) | 2 | 1 |
-| [Madagascar](places/by-country/MG.md) (`MG`) | 8 | 1 |
+| [Madagascar](places/by-country/MG.md) (`MG`) | 9 | 1 |
 | [Malawi](places/by-country/MW.md) (`MW`) | 1 | 1 |
 | [Mali](places/by-country/ML.md) (`ML`) | 1 | 1 |
-| [Malta](places/by-country/MT.md) (`MT`) | 4 | 3 |
+| [Malta](places/by-country/MT.md) (`MT`) | 7 | 4 |
 | [Mauritius](places/by-country/MU.md) (`MU`) | 3 | 1 |
-| [Mexico](places/by-country/MX.md) (`MX`) | 11 | 8 |
-| [Mongolia](places/by-country/MN.md) (`MN`) | 1 | 1 |
+| [Mexico](places/by-country/MX.md) (`MX`) | 13 | 8 |
+| [Mongolia](places/by-country/MN.md) (`MN`) | 2 | 1 |
 | [Morocco](places/by-country/MA.md) (`MA`) | 2 | 1 |
-| [Mozambique](places/by-country/MZ.md) (`MZ`) | 5 | 1 |
+| [Mozambique](places/by-country/MZ.md) (`MZ`) | 6 | 1 |
 | [Netherlands](places/by-country/NL.md) (`NL`) | 2 | 2 |
 | [New Zealand](places/by-country/NZ.md) (`NZ`) | 1 | 1 |
 | [Nicaragua](places/by-country/NI.md) (`NI`) | 2 | 2 |
 | [Nigeria](places/by-country/NG.md) (`NG`) | 3 | 2 |
 | [North Macedonia](places/by-country/MK.md) (`MK`) | 4 | 1 |
 | [Norway](places/by-country/NO.md) (`NO`) | 1 | 1 |
-| [Palestine](places/by-country/PS.md) (`PS`) | 1 | 1 |
-| [Panama](places/by-country/PA.md) (`PA`) | 2 | 2 |
-| [Papua New Guinea](places/by-country/PG.md) (`PG`) | 3 | 2 |
+| [Palestine](places/by-country/PS.md) (`PS`) | 2 | 1 |
+| [Panama](places/by-country/PA.md) (`PA`) | 5 | 2 |
+| [Papua New Guinea](places/by-country/PG.md) (`PG`) | 4 | 2 |
 | [Paraguay](places/by-country/PY.md) (`PY`) | 3 | 2 |
 | [Peru](places/by-country/PE.md) (`PE`) | 7 | 4 |
-| [Philippines](places/by-country/PH.md) (`PH`) | 16 | 7 |
-| [Poland](places/by-country/PL.md) (`PL`) | 44 | 16 |
-| [Portugal](places/by-country/PT.md) (`PT`) | 18 | 4 |
+| [Philippines](places/by-country/PH.md) (`PH`) | 19 | 8 |
+| [Poland](places/by-country/PL.md) (`PL`) | 48 | 16 |
+| [Portugal](places/by-country/PT.md) (`PT`) | 21 | 4 |
 | [Republic of the Congo](places/by-country/CG.md) (`CG`) | 2 | 1 |
 | [Réunion](places/by-country/RE.md) (`RE`) | 1 | 1 |
 | [Romania](places/by-country/RO.md) (`RO`) | 5 | 2 |
@@ -177,29 +177,29 @@ Basilica in Vatican City, the Lateran in Rome; places and journeys spec §7.2). 
 | [São Tomé and Príncipe](places/by-country/ST.md) (`ST`) | 1 | 1 |
 | [Senegal](places/by-country/SN.md) (`SN`) | 4 | 2 |
 | [Seychelles](places/by-country/SC.md) (`SC`) | 1 | 1 |
-| [Singapore](places/by-country/SG.md) (`SG`) | 1 | 1 |
+| [Singapore](places/by-country/SG.md) (`SG`) | 2 | 1 |
 | [Slovakia](places/by-country/SK.md) (`SK`) | 4 | 3 |
 | [Slovenia](places/by-country/SI.md) (`SI`) | 1 | 1 |
 | [Solomon Islands](places/by-country/SB.md) (`SB`) | 1 | 1 |
-| [South Korea](places/by-country/KR.md) (`KR`) | 6 | 3 |
+| [South Korea](places/by-country/KR.md) (`KR`) | 8 | 3 |
 | [South Sudan](places/by-country/SS.md) (`SS`) | 1 | 1 |
-| [Spain](places/by-country/ES.md) (`ES`) | 18 | 9 |
+| [Spain](places/by-country/ES.md) (`ES`) | 20 | 9 |
 | [Sri Lanka](places/by-country/LK.md) (`LK`) | 3 | 1 |
 | [Sudan](places/by-country/SD.md) (`SD`) | 2 | 1 |
-| [Sweden](places/by-country/SE.md) (`SE`) | 2 | 2 |
+| [Sweden](places/by-country/SE.md) (`SE`) | 3 | 2 |
 | [Switzerland](places/by-country/CH.md) (`CH`) | 11 | 6 |
 | [Tanzania](places/by-country/TZ.md) (`TZ`) | 1 | 1 |
-| [Thailand](places/by-country/TH.md) (`TH`) | 7 | 1 |
-| [Timor-Leste](places/by-country/TL.md) (`TL`) | 1 | 1 |
+| [Thailand](places/by-country/TH.md) (`TH`) | 8 | 1 |
+| [Timor-Leste](places/by-country/TL.md) (`TL`) | 2 | 1 |
 | [Togo](places/by-country/TG.md) (`TG`) | 1 | 1 |
 | [Tunisia](places/by-country/TN.md) (`TN`) | 1 | 1 |
-| [Turkey](places/by-country/TR.md) (`TR`) | 7 | 4 |
+| [Turkey](places/by-country/TR.md) (`TR`) | 9 | 4 |
 | [Uganda](places/by-country/UG.md) (`UG`) | 3 | 1 |
 | [United Arab Emirates](places/by-country/AE.md) (`AE`) | 1 | 1 |
-| [United Kingdom](places/by-country/GB.md) (`GB`) | 11 | 6 |
-| [United States](places/by-country/US.md) (`US`) | 8 | 7 |
+| [United Kingdom](places/by-country/GB.md) (`GB`) | 12 | 6 |
+| [United States](places/by-country/US.md) (`US`) | 10 | 8 |
 | [Uruguay](places/by-country/UY.md) (`UY`) | 1 | 1 |
-| [Vatican City](places/by-country/VA.md) (`VA`) | 366 | 6 |
+| [Vatican City](places/by-country/VA.md) (`VA`) | 372 | 6 |
 | [Venezuela](places/by-country/VE.md) (`VE`) | 3 | 1 |
 | [Zambia](places/by-country/ZM.md) (`ZM`) | 1 | 1 |
 | [Zimbabwe](places/by-country/ZW.md) (`ZW`) | 1 | 1 |
@@ -213,7 +213,7 @@ can evidence them. Deliberately absent:
   homilies, general audiences, Angelus addresses, prayers, travels and *cotidie*. They are roughly 99% of the
   archive by volume, and those shelves are not harvested. The homilies and addresses the *Acta* print
   are in the registry nonetheless, wherever the creator can evidence them: 6549 are created from the AAS index and the ASS volumes, 1866-10-29 – 2024-11-28, a heading
-  that prints no incipit taking a provisional genre-and-date id; 1056 homilies and addresses carry the `place` their
+  that prints no incipit taking a provisional genre-and-date id; 1183 homilies and addresses carry the `place` their
   index line prints (By country above); an entry the creator holds is listed in the join reports. The acts of those shelves the *Acta* do not print remain absent.
 - **Occasional messages** — the year-partitioned `pont-messages` / `pont_messages` shelf under
   *Messaggi*, and John Paul I's three messages, which sit directly on his *Messaggi* landing page.

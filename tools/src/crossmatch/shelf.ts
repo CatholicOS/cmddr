@@ -24,6 +24,8 @@ export interface ShelfHomily {
   year: string;
   /** The heading without its leading date; a date printed elsewhere stays in it. */
   title: string;
+  /** The heading as the shelf prints it, its leading date included (whitespace collapsed): a joined record's `source.shelfTitle`. */
+  heading: string;
   /** `headingDate ?? slugDate`. */
   date: string | null;
   headingDate: string | null;
@@ -139,6 +141,7 @@ export function parseHomilyShelf(
       issuerId,
       year,
       title: leading ? heading.slice(leading[0].length) : heading,
+      heading,
       date: headingDate ?? slugDate,
       headingDate,
       slugDate,

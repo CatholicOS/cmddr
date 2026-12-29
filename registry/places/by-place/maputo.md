@@ -9,11 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Mozambique](../by-country/MZ.md) (`MZ`)
 - Printed in the AAS index as: *Maputi*
 
-5 documents.
+6 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1988-09-16` † | Maputi, ad Mozambici praesidem et civiles auctoritates | discourse-address | `rp:ioannes-paulus-ii` | 1988-09-16 | *Address at [Maputo](maputo.md), 16 September 1988* | *Maputi* | AAS 81 (1989) 345 |
+| `mag:ioannes-paulus-ii/homily-1988-09-18` † | Ad christifideles | homily | `rp:ioannes-paulus-ii` | 1988-09-18 | *Homily at [Maputo](maputo.md), 18 September 1988* | *Maputo* | AAS 81 (1989) 350 |
 | `mag:franciscus-i/discourse-address-2019-09-05-1` † | Occursus cum Auctoritatibus, Societate Civili et cum Coetu Legatorum in Palatio Praesidiali Maputi | discourse-address | `rp:franciscus-i` | 2019-09-05 | *Address at [Maputo](maputo.md), 5 September 2019*, in Palatio Praesidiali | *Maputi* | AAS 111 (2019) 1416 |
 | `mag:franciscus-i/discourse-address-2019-09-05-2` † | Occursus cum Episcopis, presbyteris, viris et mulieribus religiosis, cum consecratis, catechistis necnon animatoribus in cathedrali Templo Immaculatae Conceptionis BMV (Maputi) | discourse-address | `rp:franciscus-i` | 2019-09-05 | *Address at [Maputo](maputo.md), 5 September 2019* | *Maputi* | AAS 111 (2019) 1426 |
 | `mag:franciscus-i/discourse-address-2019-09-06` † | Visitatio Valetudinarii v.d. Zimpeto (Maputi) | discourse-address | `rp:franciscus-i` | 2019-09-06 | *Address at [Maputo](maputo.md), 6 September 2019* | *Maputi* | AAS 111 (2019) 1433 |

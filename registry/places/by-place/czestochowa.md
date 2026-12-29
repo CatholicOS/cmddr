@@ -9,7 +9,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Poland](../by-country/PL.md) (`PL`)
 - Printed in the AAS index as: *Cestochoviae*
 
-5 documents.
+7 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -18,5 +18,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/discourse-address-1983-06-18-3` † | Cestochoviae, ad Polonos episcopos in Jasnagorensi coenobio congregatos | discourse-address | `rp:ioannes-paulus-ii` | 1983-06-18 | *Address at [Częstochowa](czestochowa.md), 18 June 1983* | *Cestochoviae* | AAS 75/I (1983) 940 |
 | `mag:ioannes-paulus-ii/discourse-address-1983-06-19` † | Cestochoviae, occasione oblata coronationis quattuor Imaginum Beatae Mariae Virginis | discourse-address | `rp:ioannes-paulus-ii` | 1983-06-19 | *Address at [Częstochowa](czestochowa.md), 19 June 1983* | *Cestochoviae* | AAS 75/I (1983) 935 |
 | `mag:ioannes-paulus-ii/homily-1983-06-19` † | Cestochoviae, VI expleto saeculo ab insigni mariali sacrario Jasnagorensi condito | homily | `rp:ioannes-paulus-ii` | 1983-06-19 | *Homily at [Częstochowa](czestochowa.md), 19 June 1983* | *Cestochoviae* | AAS 75/I (1983) 928 |
+| `mag:ioannes-paulus-ii/homily-1991-08-15` † | In area templi sanctuarii Beatae Mariae Virginis Claromontanae ad iuventam ex omnibus nationibus congregatami habita | homily | `rp:ioannes-paulus-ii` | 1991-08-15 | *Homily at [Częstochowa](czestochowa.md), 15 August 1991* | *Czestochowa* | AAS 84 (1992) 878 |
+| `mag:franciscus-i/homily-2016-07-28` † | Iter Apostolicum in Poloniam. Dum Summus Pontifex Eucharistiam celebrat apud Sanctuarium vulgo Jasna Góra Tzenstochoviae, occasione ML anniversariae memoriae a fide christiana in Polonia inita | homily | `rp:franciscus-i` | 2016-07-28 | *Homily at [Częstochowa](czestochowa.md), 28 July 2016* | *Częstochowa* | AAS 108 (2016) 897 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

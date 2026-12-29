@@ -9,11 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Papua New Guinea](../by-country/PG.md) (`PG`)
 - Printed in the AAS index as: *Portu Moresbiensi*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1984-05-07` † | In Portu Moresbiensi, ad vocationes ecclesiasticas et religiosas | discourse-address | `rp:ioannes-paulus-ii` | 1984-05-07 | *Address at [Port Moresby](port-moresby.md), 7 May 1984* | *Portu Moresbiensi* | AAS 76 (1984) 1003 |
 | `mag:ioannes-paulus-ii/discourse-address-1995-01-17` † | Portu Moresbiensi, occasione oblata beatificationis Petri To Rot .... ' • | discourse-address | `rp:ioannes-paulus-ii` | 1995-01-17 | *Address at [Port Moresby](port-moresby.md), 17 January 1995* | *Portu Moresbiensi* | AAS 87 (1995) 990 |
+| `mag:franciscus-i/homily-2024-09-08` † | In Sancta Missa in Stadio Sir John Guise (Portu Moresbiensi, Papua Nova Guinea) | homily (with the Angelus) | `rp:franciscus-i` | 2024-09-08 | *Homily with the Angelus at [Port Moresby](port-moresby.md), 8 September 2024* | *Port Moresby* | AAS 116 (2024) 1261 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

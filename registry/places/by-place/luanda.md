@@ -9,7 +9,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Angola](../by-country/AO.md) (`AO`)
 - Printed in the AAS index as: *Luanda*, *Luandae*, *Luandensi*
 
-5 documents.
+6 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -18,5 +18,6 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/discourse-address-1992-06-09-1` † | Luandae, ad sodales Consilii ad parandum specialem coetum Synodi Episcoporum pro Africa habita | discourse-address | `rp:ioannes-paulus-ii` | 1992-06-09 | *Address at [Luanda](luanda.md), 9 June 1992* | *Luandae* | AAS 85 (1993) 521 |
 | `mag:benedictus-xvi/discourse-address-2009-03-20-1` † | In ritu quo Summus Pontifex in aeroportu Luandensi feliciter excipitur | discourse-address | `rp:benedictus-xvi` | 2009-03-20 | *Address at [Luanda](luanda.md), 20 March 2009*, in aeroportu | *Luandensi* | AAS 101 (2009) 316 |
 | `mag:benedictus-xvi/discourse-address-2009-03-20-2` † | Ad politicas et civiles Auctoritates simul cum Corpore Legatorum apud Palatium Praesidis in urbe Luanda | discourse-address | `rp:benedictus-xvi` | 2009-03-20 | *Address at [Luanda](luanda.md), 20 March 2009* | *Luanda* | AAS 101 (2009) 318 |
+| `mag:benedictus-xvi/homily-2009-03-22` † | Ad Episcopos participes Congressus Interregionalis Episcoporum Africae Australis, in area Luandensis loci v. Cimangola congregatos | homily | `rp:benedictus-xvi` | 2009-03-22 | *Homily at [Luanda](luanda.md), 22 March 2009* | *Luanda* | AAS 101 (2009) 281 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

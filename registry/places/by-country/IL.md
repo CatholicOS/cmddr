@@ -7,18 +7,19 @@ a site taking the country of the place it lies within (places and journeys spec 
 
 Jerusalem lies in no single country: its acts are listed on the page of each of [Israel](IL.md) and [Palestine](PS.md) (places and journeys spec §7a).
 
-1 document at 1 place. A place's count includes the acts at the sites within it.
+2 documents at 1 place. A place's count includes the acts at the sites within it.
 
 ## Places
 
 | Place | Documents |
 | --- | --- |
-| [Jerusalem](../by-place/jerusalem.md) | 1 |
+| [Jerusalem](../by-place/jerusalem.md) | 2 |
 
 ## Documents
 
 | ID | Title | Genre | Issuer | Date | Place | Acta |
 | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-2000-03-26` † | Hierosolymae, ad Sancti Sepulcri | discourse-address | `rp:ioannes-paulus-ii` | 2000-03-26 | *Address at [Jerusalem](../by-place/jerusalem.md), 26 March 2000* | AAS 92 (2000) 625 |
+| `mag:benedictus-xvi/homily-2009-05-12` † | In Eucharistica celebratione apud Vallem Iosaphat | homily | `rp:benedictus-xvi` | 2009-05-12 | *Homily at [Jerusalem](../by-place/jerusalem.md), 12 May 2009* | AAS 101 (2009) 472 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

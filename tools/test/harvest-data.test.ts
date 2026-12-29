@@ -23,6 +23,7 @@ import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
 import { indexPins, loadActaPins, pinKey, pinSuccessor } from '../src/acta/pins.js';
 import { reapplyPlaces } from '../src/places/apply.js';
+import { withoutHomilyJoin } from '../src/crossmatch/apply.js';
 import { loadGazetteer } from '../src/places/gazetteer.js';
 import type { DocumentRecord } from '../src/types.js';
 
@@ -2815,9 +2816,11 @@ describe('the Messaggi shelves (messages spec)', () => {
   });
 
   it('merges no message with a formal-shelf record: no alsoShelvedAs crosses into messages/*', () => {
+    // `homilies` is no harvested shelf: the homilies cross-match files it on the Consecrated Life homilies vatican.va
+    // also lists there (homilies cross-match spec §5.6), merging nothing.
     const crossed = everything.filter((d) =>
       d.source?.alsoShelvedAs?.some((s) => isMessagesShelf(s))
-      || (isMessagesShelf(d.source?.shelf ?? null) && d.source?.alsoShelvedAs?.length));
+      || (isMessagesShelf(d.source?.shelf ?? null) && d.source?.alsoShelvedAs?.some((s) => s !== 'homilies')));
     expect(crossed.map((d) => d.id)).toEqual([]);
   });
 
@@ -3680,7 +3683,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       // index PDF (2003-2014, 2015-2024); retrieved is the fixture's date (acta volumes spec §3).
       const src = sources.get(sourceOf(d))!;
       expect(src, d.id).toBeDefined();
-      expect(d.source, d.id).toEqual({ url: src.url, shelf: `aas/${d.acta!.year}`, retrieved: src.retrieved });
+      // The homilies cross-match's shelf page (spec §5.5) is the one addition, written after creation (withoutHomilyJoin).
+      expect(withoutHomilyJoin(d).source, d.id).toEqual({ url: src.url, shelf: `aas/${d.acta!.year}`, retrieved: src.retrieved });
+      if (d.source!.shelfUrl !== undefined) expect(d.source!.alsoShelvedAs, d.id).toEqual(['homilies']);
       if (d.acta!.year <= 2002) {
         // The double volumes name their parts differently on the index page: 1917 before the year, 1983 after it.
         expect(d.source!.url, d.id).toBe(d.acta!.year === 1983
@@ -5104,5 +5109,36 @@ describe('the place field (places phase 1 plan, Task 4)', () => {
   it('gives no record outside homily, discourse-address and angelus a place from the index, and only a common declaration one from its text', () => {
     expect(placed.filter((d) => d.place!.source === 'aas-index' && d.genre !== 'homily' && d.genre !== 'discourse-address' && d.genre !== 'angelus').map((d) => d.id)).toEqual([]);
     expect(placed.filter((d) => d.place!.source === 'acta-text' && d.genre !== 'common-declaration').map((d) => d.id)).toEqual([]);
+    expect(placed.filter((d) => d.place!.source === 'vatican.va' && d.genre !== 'homily' && d.genre !== 'common-declaration').map((d) => d.id)).toEqual([]);
+  });
+});
+
+describe('the homilies cross-match, applied (homilies cross-match plan, Task 6)', () => {
+  const everything = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+    .flatMap((f) => loadAll(f.replace(/\.json$/, '')));
+  const report = readFileSync('docs/superpowers/reports/2026-12-27-homilies-cross-match.md', 'utf8');
+
+  it('writes as many records and places as the cross-match report counts', () => {
+    const m = /join (\d+) records \((\d+) by URL, .*?Applied, the joins write (\d+) records \((\d+) gaining the shelf page, \d+ by URL only `homilies` in `alsoShelvedAs`\) and add (\d+) places from vatican\.va/u.exec(report);
+    expect(m).not.toBeNull();
+    const [, joined, byUrl, written, paged, places] = m!.map(Number);
+    expect(written).toBe(joined);
+    expect(everything.filter((d) => d.source?.shelfUrl !== undefined)).toHaveLength(paged!);
+    expect(paged! + byUrl!).toBe(joined);
+    expect(everything.filter((d) => d.place?.source === 'vatican.va')).toHaveLength(places!);
+    // Every joined record files the homilies shelf; one record more did before the cross-match (Paul VI's Credo, SHELF_INCIPIT_RULINGS).
+    expect(everything.filter((d) => d.source?.alsoShelvedAs?.includes('homilies'))).toHaveLength(joined! + 1);
+  });
+
+  it('satisfies invariants 26 and 29', () => {
+    expect(checkDocuments(everything, genres, keywords, series).filter((v) => v.rule === 26 || v.rule === 29)).toEqual([]);
+  });
+
+  it('keeps every shelf page on the homilies shelf of the record\'s own pope, and the record\'s own source as it was', () => {
+    for (const d of everything.filter((x) => x.source?.shelfUrl !== undefined)) {
+      expect(d.source!.shelfUrl, d.id).toMatch(/^https:\/\/www\.vatican\.va\/content\/[a-z-]+\/[a-z]{2}\/homilies\//);
+      expect(d.source!.shelfRetrieved, d.id).toBe('2026-12-28');
+      expect(d.source!.url ?? '', d.id).not.toContain('/homilies/');
+    }
   });
 });

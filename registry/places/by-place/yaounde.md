@@ -9,12 +9,13 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Cameroon](../by-country/CM.md) (`CM`)
 - Printed in the AAS index as: *Iaundensi*, *Yaundensi*
 
-3 documents.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1985-08-12` † | In urbe Iaundensi, ad Camaruniae praesidem nationumque legatos | discourse-address | `rp:ioannes-paulus-ii` | 1985-08-12 | *Address at [Yaoundé](yaounde.md), 12 August 1985* | *Iaundensi* | AAS 78 (1986) 43 |
 | `mag:ioannes-paulus-ii/discourse-address-1985-08-13` † | In urbe Iaundensi ad homines cultura excultos Universitatis alumnosque | discourse-address | `rp:ioannes-paulus-ii` | 1985-08-13 | *Address at [Yaoundé](yaounde.md), 13 August 1985* | *Iaundensi* | AAS 78 (1986) 52 |
 | `mag:benedictus-xvi/discourse-address-2009-03-19` † | Yaundensi in urbe ad sodales Coetus Specialis pro Africa Synodi Episcoporum | discourse-address | `rp:benedictus-xvi` | 2009-03-19 | *Address at [Yaoundé](yaounde.md), 19 March 2009* | *Yaundensi* | AAS 101 (2009) 309 |
+| `mag:benedictus-xvi/homily-2009-03-19` † | In eucharistica celebratione, apud Yaundense Stadium v. « Amadou Ahidjo », qua occasione vulgatum est Instrumentum laboris II Coetus Specialis pro Africa Synodi Episcoporum | homily | `rp:benedictus-xvi` | 2009-03-19 | *Homily at [Yaoundé](yaounde.md), 19 March 2009* | *Yaoundé* | AAS 101 (2009) 276 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

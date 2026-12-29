@@ -1,10 +1,16 @@
 /**
- * The homilies cross-match, measured before it is applied (spec 2026-12-27-homilies-cross-match-design.md
- * §6; plan Task 4). NEVER run by the harvest. It reads the homilies shelves' fixtures
+ * The homilies cross-match, measured and applied (spec 2026-12-27-homilies-cross-match-design.md
+ * §6; plan Tasks 4 and 6). NEVER run by the harvest, which applies the joins itself (run.ts, applyHomilyJoins). It reads the homilies shelves' fixtures
  * (loadHomilyShelfListing), the committed records of data/documents/, the gazetteer, and the held *Acta*
  * lines of a creator run as the harvest makes one (tools/src/harvest/run.ts: applyActa, applyPins,
  * createFromActa over the shelf records, then releaseCorroborated), each held line's place read by applyPlaces on a throwaway
  * `homily` record (toActaDocument). It runs joinHomilies once and reports what it decides, per pope.
+ *
+ * The committed records carry the applied joins (tools/src/crossmatch/apply.ts), which the join itself would read (a
+ * `shelfUrl` joins by URL; a `vatican.va` place decides among a day's records). So the join reads them as the harvest
+ * does, before the joins are written: `source.shelfUrl`, `shelfLanguages`, `shelfTitle`, `shelfRetrieved` and every
+ * `vatican.va` place taken off (`unapplied`). The joins are then applied again on a copy, with applyPlaces' withheld
+ * lists as reapplyPlaces gives them, and the copy must be the committed records exactly: measure() throws where it is not.
  *
  * Every number is computed; the output is sorted and carries no date of generation. It never writes
  * data/. `measure()` is exported for the test, and throws where a shelf item has two outcomes or none,
@@ -17,6 +23,8 @@ import { pathToFileURL } from 'node:url';
 import { ACTA_SOURCES, applyActa, citeRef } from './src/acta/join.js';
 import { applyPins, indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import { createFromActa, isActaShelf } from './src/acta/create.js';
+import { reapplyPlaces } from './src/places/apply.js';
+import { applyHomilyJoins } from './src/crossmatch/apply.js';
 import { ACTA_POPES, popeForLabel } from './src/acta/popes.js';
 import type { ActaEntry } from './src/acta/index.js';
 import { loadGazetteer, type Gazetteer } from './src/places/gazetteer.js';
@@ -45,11 +53,24 @@ export interface Measurement {
   held: PlacedHold[];
   g: Gazetteer;
   result: HomilyJoinResult;
+  /** What applying the joins writes (applyHomilyJoins): checked against the committed records. */
+  applied: { written: number; placesAdded: number };
   /** Each item's one outcome. */
   outcome: Map<ShelfHomily, Category>;
   perPope: Map<string, PopeRow>;
   /** The ASS index entries (the parsed ones, as the join reads them) and their number matching /homil/i. */
   ass: { entries: number; homil: ActaEntry[]; summaLines: { source: string; line: string }[]; popes: string[] };
+}
+
+/** A record as the harvest's join reads it, before the joins are written: the four shelf fields and a vatican.va place taken off. */
+export function unapplied(d: DocumentRecord): DocumentRecord {
+  const c = structuredClone(d);
+  if (c.source) {
+    const { shelfUrl: _u, shelfLanguages: _l, shelfTitle: _t, shelfRetrieved: _r, ...rest } = c.source;
+    c.source = rest;
+  }
+  if (c.place?.source === 'vatican.va') delete c.place;
+  return c;
 }
 
 const loadAll = (): DocumentRecord[] => readdirSync('data/documents').filter((f) => f.endsWith('.json'))
@@ -71,8 +92,22 @@ export function measure(): Measurement {
   // Each held line's place, read as the harvest reads a homily's: on a throwaway record (placedHolds).
   const held: PlacedHold[] = placedHolds(creation.held, acta.entries, g);
 
-  const docs = loadAll();
+  const committed = loadAll();
+  const docs = committed.map(unapplied);
   const result = joinHomilies(items, docs, held, g);
+
+  // The joins applied again on a copy, as the harvest applies them, must give the committed records.
+  // The join reads no `alsoShelvedAs`, so `unapplied` keeps it; on the copy, a joined record's `homilies` comes off
+  // first, as the harvest's records have none before the join (save a ruling's, SHELF_INCIPIT_RULINGS, on no joined record).
+  const copy = structuredClone(docs);
+  const onCopy = joinHomilies(items, copy, held, g);
+  for (const { record: { source: src } } of onCopy.joins) {
+    const kept = (src?.alsoShelvedAs ?? []).filter((x) => x !== 'homilies');
+    if (src !== undefined) { if (kept.length > 0) src.alsoShelvedAs = kept; else delete src.alsoShelvedAs; }
+  }
+  const applied = applyHomilyJoins(onCopy, HOMILIES_RETRIEVED, reapplyPlaces(copy, acta.entries, g).applied);
+  const stale = copy.filter((d, i) => JSON.stringify(d) !== JSON.stringify(committed[i])).map((d) => d.id);
+  if (stale.length > 0) throw new Error(`the committed records are not the joins applied (${stale.length}, e.g. ${stale.slice(0, 3).join(', ')}): run npm run harvest`);
 
   const outcome = new Map<ShelfHomily, Category>();
   const set = (item: ShelfHomily, c: Category) => {
@@ -118,7 +153,7 @@ export function measure(): Measurement {
     summaLines,
     popes: [...new Set(assEntries.map((e) => popeForLabel(e.pope)?.issuerId ?? e.pope))].sort(),
   };
-  return { items, skipped, docs, held, g, result, outcome, perPope, ass };
+  return { items, skipped, docs, held, g, result, applied, outcome, perPope, ass };
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -130,6 +165,7 @@ const cut = (s: string, n = 200) => (s.length > n ? `${s.slice(0, n)}…` : s);
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const popeName = (issuerId: string): string => ACTA_POPES.find((p) => p.issuerId === issuerId)?.pope
   ?? issuerId.replace(/^rp:/, '').split('-').map((w) => (/^[ivxl]+$/.test(w) ? w.toUpperCase() : w[0]!.toUpperCase() + w.slice(1))).join(' ');
+const shelfUrlOf = (d: DocumentRecord): string | undefined => d.source?.shelfUrl;
 const link = (i: ShelfHomily) => `[${shelfKey(i.url)}](${i.url})`;
 const itemCell = (i: ShelfHomily) => `${i.date ?? '—'} | ${md(i.title)} | ${link(i)}`;
 const placeOf = (d: DocumentRecord) => (d.place ? `${d.place.id} (${md(d.place.printed)})` : 'none');
@@ -151,9 +187,9 @@ export function render(m: Measurement): string {
   const byPope = <T>(xs: readonly T[], item: (x: T) => ShelfHomily) =>
     HOMILY_SHELVES.map(({ issuerId }) => ({ issuerId, xs: xs.filter((x) => item(x).issuerId === issuerId) })).filter((x) => x.xs.length > 0);
 
-  p('# The homilies cross-match, measured before it is applied');
+  p('# The homilies cross-match');
   p();
-  p(`Generated by \`tools/homilies-cross-match-report.ts\` (spec \`docs/superpowers/specs/2026-12-27-homilies-cross-match-design.md\` §6). It reads the vatican.va *homilies* shelves of ${HOMILY_SHELVES.length} popes, as the fixtures fetched on ${HOMILIES_RETRIEVED} list them; the committed records of \`data/documents/\`; the gazetteer; and the *Acta* lines the creator holds in a run made as the harvest makes one (\`applyActa\`, \`applyPins\`, \`createFromActa\` over the shelf records, then the release of the lines the shelf corroborates, \`releaseCorroborated\`), each held line's place read as a homily's would be. It runs the join (\`joinHomilies\`, \`tools/src/crossmatch/join.ts\`) with the curated table as it stands (${plural(Object.keys(HOMILY_SHELF_JOINS).length, 'row')}) and reports what the join decides. Nothing here is applied: no record gains a URL, and \`data/\` is not written. The harvest releases the lines the join finds releasable (\`tools/src/crossmatch/release.ts\`); once released, a line is a record, and its shelf item joins it.`);
+  p(`Generated by \`tools/homilies-cross-match-report.ts\` (spec \`docs/superpowers/specs/2026-12-27-homilies-cross-match-design.md\` §6). It reads the vatican.va *homilies* shelves of ${HOMILY_SHELVES.length} popes, as the fixtures fetched on ${HOMILIES_RETRIEVED} list them; the committed records of \`data/documents/\`; the gazetteer; and the *Acta* lines the creator holds in a run made as the harvest makes one (\`applyActa\`, \`applyPins\`, \`createFromActa\` over the shelf records, then the release of the lines the shelf corroborates, \`releaseCorroborated\`), each held line's place read as a homily's would be. It runs the join (\`joinHomilies\`, \`tools/src/crossmatch/join.ts\`) with the curated table as it stands (${plural(Object.keys(HOMILY_SHELF_JOINS).length, 'row')}) and reports what the join decides. The records are read as the harvest's join reads them, before the joins are written (the shelf fields and the places from vatican.va taken off). The harvest releases the lines the join finds releasable (\`tools/src/crossmatch/release.ts\`); once released, a line is a record, and its shelf item joins it. The harvest then writes each join (\`tools/src/crossmatch/apply.ts\`, spec §5.5): \`homilies\` in the record's \`alsoShelvedAs\`; where the join is not by the record's own page, the shelf page as \`shelfUrl\`, with \`shelfLanguages\`, \`shelfTitle\` and \`shelfRetrieved\`; and a place from the shelf title where the record has none and the *Acta*'s reader withheld none. This generator applies them again on a copy and checks the copy against \`data/documents/\`.`);
   p();
   p(`Every shelf item has exactly one outcome. **By URL**: a record already carries the item's page. **Single**: the pope has exactly one homily record on the item's date. **By place**: he has several, and the place the shelf title names agrees with exactly one. **Curated**: a row of \`HOMILY_SHELF_JOINS\` decides. **Releasable**: no record, but exactly one held *Acta* line of the day naming the Mass (its rite, or *Sacrum*) that the shelf item corroborates (spec §5.3; the owner's ruling of 2026-12-29). **Ambiguous**: the join cannot choose. **Date conflict**: the item's heading and URL print two dates; only a curated row joins it (the owner's ruling of 2026-12-29). **Day off**: no homily that day, but one a day before or after (never joined automatically). **Filed otherwise**: no homily that day, but an address record of the day, or an *Acta* line held as listed twice (spec §5.3a). **Not a homily**: a curated row says so, or another item of the day took the record (its title's place agreeing with the record's, or, the place not deciding, its title naming the Mass). **Undated**: no date in the heading or the URL. **Unmatched**: none of these. **Same document**: the item's page is another item's in another language.`);
   p();
@@ -166,7 +202,7 @@ export function render(m: Measurement): string {
   for (const [issuerId, row] of perPope) p(`| ${popeName(issuerId)} | ${row.read} | ${CATEGORIES.map((c) => row[c]).join(' | ')} |`);
   p(`| **All** | ${items.length} | ${CATEGORIES.map((c) => total(c)).join(' | ')} |`);
   p();
-  p(`The ${items.length} items read join ${joined} records (${total('url')} by URL, ${total('single')} single, ${total('place')} by place, ${total('curated')} curated), and corroborate ${plural(total('releasable'), 'held line')} for release. Every item has exactly one outcome (the generator stops on an item with two or none), so each pope's outcomes sum to the items read.`);
+  p(`The ${items.length} items read join ${joined} records (${total('url')} by URL, ${total('single')} single, ${total('place')} by place, ${total('curated')} curated), and corroborate ${plural(total('releasable'), 'held line')} for release. Applied, the joins write ${plural(m.applied.written, 'record')} (${r.joins.filter((j) => j.by !== 'url').length} gaining the shelf page, ${total('url')} by URL only \`homilies\` in \`alsoShelvedAs\`) and add ${plural(m.applied.placesAdded, 'place')} from vatican.va (§9). Every item has exactly one outcome (the generator stops on an item with two or none), so each pope's outcomes sum to the items read.`);
   p();
   p(`### 1.1 Listed on the shelf without a link`);
   p();
@@ -196,7 +232,8 @@ export function render(m: Measurement): string {
   }
   const urlJoins = r.joins.filter((j) => j.by === 'url');
   const urlNotHomily = urlJoins.filter((j) => j.record.genre !== 'homily');
-  p(`**The URL.** A join by URL does not check the record's genre. Of the ${plural(urlJoins.length, 'join')} by URL, ${urlNotHomily.length} ${urlNotHomily.length === 1 ? 'is' : 'are'} to a record that is not a \`homily\`${urlNotHomily.length > 0 ? `: ${urlNotHomily.map((j) => `${code(j.record.id)} (${j.record.genre ?? 'no genre'})`).join(', ')}` : ''}.`);
+  const byFileName = urlJoins.filter((j) => shelfKey(j.record.source?.url ?? '') !== shelfKey(j.item.url) && shelfKey(shelfUrlOf(j.record) ?? '') !== shelfKey(j.item.url));
+  p(`**The URL.** An item joins by URL a record carrying its page or, failing one, the same pope's file of the same name on another shelf (\`documentKey\`): ${byFileName.length} of the ${plural(urlJoins.length, 'join')} by URL are by the file name${byFileName.length > 0 ? `, to records of ${[...new Set(byFileName.map((j) => code(String(j.record.source?.shelf))))].join(', ')}` : ''}. A join by URL does not check the record's genre. Of the ${plural(urlJoins.length, 'join')} by URL, ${urlNotHomily.length} ${urlNotHomily.length === 1 ? 'is' : 'are'} to a record that is not a \`homily\`${urlNotHomily.length > 0 ? `: ${urlNotHomily.map((j) => `${code(j.record.id)} (${j.record.genre ?? 'no genre'})`).join(', ')}` : ''}.`);
   p();
 
   // isHomilyTitle
@@ -354,13 +391,13 @@ export function render(m: Measurement): string {
   p('## 9. Places');
   p();
   const adds = r.joins.filter((j) => j.record.place === undefined && j.place !== undefined);
-  p(`Of the ${joined} joins, ${r.joins.filter((j) => j.place !== undefined).length} carry one place read from the shelf title. ${plural(adds.length, 'joined record')} ${adds.length === 1 ? 'has' : 'have'} no place of ${adds.length === 1 ? 'its' : 'their'} own, and would gain the shelf's (spec §5.5: added where the record has none, never replacing the *Acta*'s).`);
+  p(`Of the ${joined} joins, ${r.joins.filter((j) => j.place !== undefined).length} carry one place read from the shelf title. ${plural(adds.length, 'joined record')} ${adds.length === 1 ? 'has' : 'have'} no place of ${adds.length === 1 ? 'its' : 'their'} own (spec §5.5: added where the record has none, never replacing the *Acta*'s): ${m.applied.placesAdded} gain it, with \`place.source: "vatican.va"\`, and ${adds.length - m.applied.placesAdded} ${adds.length - m.applied.placesAdded === 1 ? 'is a record' : 'are records'} the *Acta*'s reader withheld a place for (unresolved, ambiguous, two places, conflicting or a shared page), left unplaced.`);
   p();
-  p('| Pope | Places that would be added |');
+  p('| Pope | Joined records without a place whose shelf title names one |');
   p('|---|---:|');
   for (const { issuerId, xs } of byPope(adds, (j) => j.item)) p(`| ${popeName(issuerId)} | ${xs.length} |`);
   p();
-  p('<details><summary>The places that would be added</summary>');
+  p('<details><summary>The joined records without a place whose shelf title names one</summary>');
   p();
   p('| Record | Place | As the title prints it | Shelf title |');
   p('|---|---|---|---|');

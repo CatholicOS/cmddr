@@ -103,7 +103,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20050424_inizio-pontificato.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "LA",
+        "PT"
+      ],
+      "shelfTitle": "24 aprile 2005: Santa Messa per l'inizio del Ministero del Sommo Pontefice Benedetto XVI",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -171,7 +186,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20050507_san-giovanni-laterano.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "7 maggio 2005: Celebrazione Eucaristica e Insediamento sulla \"Cathedra Romana\" del Vescovo di Roma Benedetto XVI",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -179,6 +208,11 @@
       "volume": 97,
       "year": 2005,
       "page": 748
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Roma",
+      "source": "vatican.va"
     }
   },
   {
@@ -235,7 +269,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20050515_priestly-ordination.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 maggio 2005: Solennità di Pentecoste - Santa Messa con Ordinazioni Presbiteriali",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -335,7 +383,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20050526_corpus-domini.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "26 maggio 2005: Solennità del Santissimo Corpo e Sangue di Cristo - Santa Messa e Processione Eucaristica",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -356,7 +418,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20050529_bari.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 maggio 2005: Visita Pastorale a Bari per la conclusione del XXIV Congresso Eucaristico Nazionale",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -736,7 +812,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20050629_sts-peter-paul.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 giugno 2005: Solennità dei Santi Apostoli Pietro e Paolo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -895,7 +985,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20050815_assunzione-maria.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 agosto 2005: Solennità dell'Assunzione della Beata Vergine Maria",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -1105,7 +1209,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20050821_20th-world-youth-day.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "21 agosto 2005: Viaggio Apostolico a Colonia in occasione della XX Giornata Mondiale della Gioventù - Santa Messa nella Spianata di Marienfeld",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -1113,6 +1231,11 @@
       "volume": 97,
       "year": 2005,
       "page": 887
+    },
+    "place": {
+      "id": "cologne",
+      "printed": "Colonia",
+      "source": "vatican.va"
     }
   },
   {
@@ -1357,7 +1480,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20051002_opening-synod-bishops.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "2 ottobre 2005: Apertura della XI Assemblea Generale Ordinaria del Sinodo dei Vescovi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -1592,7 +1729,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20051023_canonizations.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "23 ottobre 2005: Conclusione dell’XI Assemblea Generale Ordinaria del Sinodo dei Vescovi e dell’Anno dell’Eucaristia e Canonizzazione di cinque Beati",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -1801,7 +1952,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2005",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20051111_messa-suffragio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "11 novembre 2005: Cappella Papale in suffragio dei Cardinali e dei Vescovi defunti nel corso dell'anno",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -2126,7 +2291,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20051208_anniv-vat-council.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "8 dicembre 2005: Cappella Papale in occasione del 40° anniversario della conclusione del Concilio Ecumenico Vaticano II",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -2390,7 +2569,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20051218_santa-maria-consolatrice.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "18 dicembre 2005: Visita pastorale alla parrocchia romana di Santa Maria Consolatrice a Casal Bertone",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -2432,7 +2625,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2005/documents/hf_ben-xvi_hom_20051224_christmas.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "24 dicembre 2005: Natale - Santa Messa di Mezzanotte",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -2542,7 +2750,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060101_world-day-peace.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "1° gennaio 2006: Solennità di Maria SS.ma Madre di Dio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -2563,7 +2785,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060106_epifania.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "6 gennaio 2006: Solennità dell'Epifania del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -2584,7 +2820,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060108_battesimo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "8 gennaio 2006: Festa del Battesimo del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -2736,7 +2986,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060125_conversion-st-paul.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 gennaio 2006: Primi Vespri a conclusione della Settimana di Preghiera per l'Unità dei Cristiani",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -2851,7 +3115,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060202_presentation-lord.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "2 febbraio 2006: Festa della Presentazione del Signore - Giornata della Vita Consacrata",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -3231,7 +3509,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060319_lavoratori.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "19 marzo 2006: Santa Messa per i lavoratori",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -3305,7 +3597,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060324_consistory.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "24 marzo 2006: Concistoro Ordinario Pubblico per la creazione di nuovi Cardinali",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -3326,7 +3632,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060325_anello-cardinalizio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT",
+        "ZH"
+      ],
+      "shelfTitle": "25 marzo 2006: Messa con i nuovi Cardinali e consegna dell’Anello cardinalizio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -3389,7 +3710,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060403_anniv-death-jp-ii.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "3 aprile 2006: Primo anniversario della morte del Sommo Pontefice Giovanni Paolo II",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -3531,7 +3866,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060409_palm-sunday.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "9 aprile 2006: Domenica delle Palme - XXI Giornata Mondiale della Gioventù",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -3594,7 +3943,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060415_veglia-pasquale.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT",
+        "ZH"
+      ],
+      "shelfTitle": "15 aprile 2006: Veglia Pasquale nella Notte Santa",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -3744,7 +4108,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060506_swiss-guard.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "6 maggio 2006: V centenario della fondazione del Corpo della Guardia Svizzera Pontificia",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -3765,7 +4143,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060507_priestly-ordination.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "7 maggio 2006: Santa Messa per l’Ordinazione presbiterale a 15 diaconi della Diocesi di Roma",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -3773,6 +4165,11 @@
       "volume": 98,
       "year": 2006,
       "page": 441
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Roma",
+      "source": "vatican.va"
     }
   },
   {
@@ -3986,7 +4383,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060526_varsavia.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "26 maggio 2006: Celebrazione eucaristica in Piazza Piłsudski (Varsavia)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -3994,6 +4406,11 @@
       "volume": 98,
       "year": 2006,
       "page": 465
+    },
+    "place": {
+      "id": "warsaw",
+      "printed": "Varsavia",
+      "source": "vatican.va"
     }
   },
   {
@@ -4031,7 +4448,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060528_krakow.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "28 maggio 2006: Santa Messa nel Parco di Błonie a Kraków",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -4057,7 +4489,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060603_veglia-pentecoste.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "3 giugno 2006: Veglia di Pentecoste - Celebrazione dei Primi Vespri con la partecipazione dei membri dei Movimenti Ecclesiali e delle Nuove Comunità",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -4078,7 +4524,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060604_pentecoste.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "4 giugno 2006: Solennità di Pentecoste",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -4099,7 +4559,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060615_corpus-christi.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 giugno 2006: Solennità del Santissimo Corpo e Sangue di Cristo - Santa Messa e Processione Eucaristica",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -4205,7 +4679,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060629_sts-peter-paul.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 giugno 2006: Solennità dei Santi Apostoli Pietro e Paolo - Santa Messa e imposizione del Pallio ai Metropoliti",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -4247,7 +4735,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060709_valencia.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "9 luglio 2006: Santa Messa a Valencia in occasione del V Incontro Mondiale delle Famiglie",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -4255,6 +4757,11 @@
       "volume": 98,
       "year": 2006,
       "page": 585
+    },
+    "place": {
+      "id": "valencia",
+      "printed": "Valencia",
+      "source": "vatican.va"
     }
   },
   {
@@ -4294,7 +4801,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20060815_assunzione-maria.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 agosto 2006: Solennità dell'Assunzione della Beata Vergine Maria - Santa Messa nella Parrocchia Pontificia di San Tommaso da Villanova a Castel Gandolfo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -4302,6 +4823,11 @@
       "volume": 98,
       "year": 2006,
       "page": 665
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Castel Gandolfo",
+      "source": "vatican.va"
     }
   },
   {
@@ -4690,7 +5216,23 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20061006_commissione-teologica.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "HU",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "6 ottobre 2006: Concelebrazione Eucaristica con i Membri della Commissione Teologica Internazionale",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -4990,7 +5532,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20061019_verona.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "19 ottobre 2006: Concelebrazione Eucaristica nello Stadio Comunale di Verona",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -5155,7 +5711,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20061101_all-saints.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "1° novembre 2006: Solennità di Tutti i Santi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -5490,7 +6060,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2006",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20061129_ephesus.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT",
+        "TR"
+      ],
+      "shelfTitle": "29 novembre 2006: Celebrazione Eucaristica presso il Santuario Mariano nazionale di Meryen Aria Evì ad Efeso",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -5498,6 +6083,11 @@
       "volume": 98,
       "year": 2006,
       "page": 909
+    },
+    "place": {
+      "id": "ephesus",
+      "printed": "Efeso",
+      "source": "vatican.va"
     }
   },
   {
@@ -5821,7 +6411,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20061224_christmas.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT",
+        "ZH"
+      ],
+      "shelfTitle": "24 dicembre 2006: Solennità del Natale del Signore - Santa Messa di Mezzanotte",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -5877,7 +6482,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2006/documents/hf_ben-xvi_hom_20061231_te-deum.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "31 dicembre 2006: Vespri e Te Deum",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -5898,7 +6517,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070101_world-day-peace.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "1° gennaio 2007: Solennità di Maria SS.ma Madre di Dio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -5919,7 +6552,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070106_epifania.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "6 gennaio 2007: Solennità dell'Epifania del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -5940,7 +6587,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070107_battesimo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "7 gennaio 2007: Festa del Battesimo del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6060,7 +6721,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070125_conversion-st-paul.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 gennaio 2007: Primi Vespri a conclusione della Settimana di Preghiera per l'Unità dei Cristiani",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6371,7 +7046,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070221_ash-wednesday.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "21 febbraio 2007: Benedizione e imposizione delle Ceneri nella Basilica di Santa Sabina all'Aventino",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6491,7 +7180,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070318_istituto-penitenziario.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "18 marzo 2007: Visita all’Istituto Penale per Minori \"Casal del Marmo\" di Roma",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6499,6 +7202,11 @@
       "volume": 99,
       "year": 2007,
       "page": 213
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Roma",
+      "source": "vatican.va"
     }
   },
   {
@@ -6554,7 +7262,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070329_penance-youth.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 marzo 2007: Celebrazione della Penitenza con i giovani della Diocesi di Roma in preparazione alla XXII Giornata Mondiale della Gioventù",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6562,6 +7284,11 @@
       "volume": 99,
       "year": 2007,
       "page": 217
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Roma",
+      "source": "vatican.va"
     }
   },
   {
@@ -6575,7 +7302,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070401_palm-sunday.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "1° aprile 2007: Domenica delle Palme - XXII Giornata Mondiale della Gioventù",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6596,7 +7337,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070402_john-paul-ii.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "2 aprile 2007: Santa Messa in suffragio del defunto Sommo Pontefice Giovanni Paolo II",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6659,7 +7414,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070407_veglia-pasquale.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "7 aprile 2007: Veglia Pasquale nella Notte Santa",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6761,7 +7530,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070415_80-genetliaco.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 aprile 2007: Celebrazione Eucaristica in occasione dell' 80° genetliaco del Santo Padre",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6804,7 +7587,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070421_vigevano.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "21 aprile 2007: Concelebrazione Eucaristica con i Vescovi della Lombardia e i Sacerdoti della Diocesi di Vigevano",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6851,7 +7648,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070422_pavia.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "22 aprile 2007: Concelebrazione Eucaristica con i Vescovi della Lombardia, i Sacerdoti della Diocesi e una rappresentanza dei Padri Agostiniani a Pavia",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6877,7 +7688,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070429_priestly-ordination.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 aprile 2007: Ordinazione presbiterale ai diaconi della Diocesi di Roma",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6885,6 +7710,11 @@
       "volume": 99,
       "year": 2007,
       "page": 348
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Roma",
+      "source": "vatican.va"
     }
   },
   {
@@ -6983,7 +7813,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070511_canonization-brazil.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "11 maggio 2007: Canonizzazione del Beato Frei Galvão nel Campo de Marte a São Paulo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6991,6 +7835,11 @@
       "volume": 99,
       "year": 2007,
       "page": 425
+    },
+    "place": {
+      "id": "sao-paulo",
+      "printed": "São Paulo",
+      "source": "vatican.va"
     }
   },
   {
@@ -7066,7 +7915,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070513_conference-brazil.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "13 maggio 2007: Inaugurazione della V Conferenza Generale dell’Episcopato Latinoamericano e dei Caraibi nel piazzale di fronte al Santuario dell’Aparecida",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -7183,7 +8046,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070603_canonizations.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "3 giugno 2007: Canonizzazione dei Beati: Giorgio Preca, Szymon di Lipnica, Karel van Sint Andries Houben e Marie Eugénie de Jésus Milleret",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -7796,7 +8673,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070628_vespri.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "28 giugno 2007: Primi Vespri della Solennità dei Santi Apostoli Pietro e Paolo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -7817,7 +8708,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070629_pallio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 giugno 2007: Cappella Papale nella Solennità dei Santi Apostoli Pietro e Paolo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -8042,7 +8947,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070815_castel-gandolfo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 agosto 2007: Solennità dell'Assunzione della Beata Vergine Maria - Santa Messa nella Parrocchia di San Tommaso da Villanova a Castel Gandolfo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -8050,6 +8969,11 @@
       "volume": 99,
       "year": 2007,
       "page": 799
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Castel Gandolfo",
+      "source": "vatican.va"
     }
   },
   {
@@ -8084,7 +9008,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070902_loreto.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "2 settembre 2007: Concelebrazione Eucaristica in occasione dell’Agorà dei giovani italiani tenutasi a Loreto",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -8092,6 +9030,11 @@
       "volume": 99,
       "year": 2007,
       "page": 810
+    },
+    "place": {
+      "id": "loreto",
+      "printed": "Loreto",
+      "source": "vatican.va"
     }
   },
   {
@@ -8189,7 +9132,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070909_wien.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "9 settembre 2007: Santa Messa nel Duomo di Santo Stefano a Wien (Austria)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -8318,7 +9275,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20070929_episc-ordinations.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 settembre 2007: Cappella Papale per l'Ordinazione Episcopale di sei nuovi Vescovi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9124,7 +10095,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20071124_consistory.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "24 novembre 2007: Concistoro Ordinario Pubblico per la creazione di 23 nuovi Cardinali",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9145,7 +10130,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20071125_anello-cardinalizio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 novembre 2007: Messa con i nuovi Cardinali e consegna dell’Anello cardinalizio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9226,7 +10225,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2007",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20071201_vespri-avvento.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "1° dicembre 2007: Celebrazione dei Primi Vespri della Domenica I di Avvento",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9448,7 +10461,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20071224_christmas.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "24 dicembre 2007: Santa Messa della Notte nella Solennità della Natività del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9536,7 +10563,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2007/documents/hf_ben-xvi_hom_20071231_te-deum.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "31 dicembre 2007: Celebrazione dei Vespri e Te Deum di ringraziamento per l'anno trascorso",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9557,7 +10598,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080106_epifania.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "6 gennaio 2008: Solennità dell'Epifania del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9634,7 +10689,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080113_battesimo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "13 gennaio 2008: Festa del Battesimo del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9732,7 +10801,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080125_week-prayer.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 gennaio 2008: Primi Vespri a conclusione della Settimana di Preghiera per l'Unità dei Cristiani",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9885,7 +10968,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080206_ash-wednesday.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "6 febbraio 2008: Statio e processione penitenziale dalla Basilica di Sant'Anselmo alla Basilica di Santa Sabina - Santa Messa, benedizione e imposizione delle Ceneri",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -10166,7 +11263,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080313_penance-youth.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "13 marzo 2008: Celebrazione della Penitenza con i giovani della Diocesi di Roma in preparazione alla XXIII Giornata Mondiale della Gioventù",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -10174,6 +11285,11 @@
       "volume": 100,
       "year": 2008,
       "page": 218
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Roma",
+      "source": "vatican.va"
     }
   },
   {
@@ -10187,7 +11303,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080316_palm-sunday.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "16 marzo 2008: Domenica delle Palme - XXIII Giornata Mondiale della Gioventù",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -10208,7 +11338,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080317_messa-suffragio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "17 marzo 2008: Santa Messa in suffragio di S.E. Mons. Paulos Faraj Rahho, Arcivescovo di Mossul dei Caldei in Iraq",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -10271,7 +11415,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080322_veglia-pasquale.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "22 marzo 2008: Veglia Pasquale nella Notte Santa",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -10420,7 +11578,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080402_anniv-morte-gpii.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "HR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "2 aprile 2008: Cappella Papale nel III anniversario della morte del Servo di Dio Giovanni Paolo II",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -10688,7 +11861,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080419_st-patrick-ny.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "19 aprile 2008: Messa votiva per la Chiesa Universale celebrata con i sacerdoti, i religiosi e le religiose nella Cattedrale di St. Patrick di New York",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -10709,7 +11896,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080420_yankee-stadium-ny.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "20 aprile 2008: Santa Messa nel Yankee Stadium di New York",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -10921,7 +12122,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080511_pentecoste.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "11 maggio 2008: Cappella Papale nella Solennità di Pentecoste",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11017,7 +12232,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080517_savona.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "17 maggio 2008: Concelebrazione Eucaristica in Piazza del Popolo a Savona",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11043,7 +12272,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080518_genova.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "18 maggio 2008: Concelebrazione Eucaristica in Piazza della Vittoria a Genova",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11069,7 +12312,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080523_card-gantin.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "23 maggio 2008: Celebrazione Eucaristica in suffragio del defunto Cardinale Bernardin Gantin",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11203,7 +12460,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080614_sm-leuca.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "14 giugno 2008: Celebrazione Eucaristica sul piazzale del Santuario di Santa Maria di Leuca",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11224,7 +12495,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080615_brindisi.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 giugno 2008: Celebrazione Eucaristica alla Banchina di Sant'Apollinare nel Porto di Brindisi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11232,6 +12517,11 @@
       "volume": 100,
       "year": 2008,
       "page": 449
+    },
+    "place": {
+      "id": "porto",
+      "printed": "Porto",
+      "source": "vatican.va"
     }
   },
   {
@@ -11486,7 +12776,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080628_vespri.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "28 giugno 2008: Celebrazione dei Primi Vespri della Solennità dei Santi Apostoli Pietro e Paolo, in occasione dell'apertura dell'Anno Paolino (Basilica di San Paolo Fuori le Mura)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11494,6 +12798,11 @@
       "volume": 100,
       "year": 2008,
       "page": 454
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "Basilica di San Paolo Fuori le Mura",
+      "source": "vatican.va"
     }
   },
   {
@@ -11507,7 +12816,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080629_pallio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 giugno 2008: Cappella Papale nella Solennità dei Santi Apostoli Pietro e Paolo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11711,7 +13034,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080719_cathedral.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "19 luglio 2008: Santa Messa e consacrazione del nuovo altare con i Vescovi Australiani, i seminaristi, i novizi e le novizie nella St. Mary's Cathedral (Sydney)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11737,7 +13075,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080720_xxiii-wyd.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "20 luglio 2008: Santa Messa per la XXIII Giornata Mondiale della Gioventù nell'Ippodromo di Randwick (Sydney)",
+      "shelfRetrieved": "2026-12-28"
     },
     "characteristics": [
       "with-angelus"
@@ -11748,6 +13101,11 @@
       "volume": 100,
       "year": 2008,
       "page": 544
+    },
+    "place": {
+      "id": "sydney",
+      "printed": "Sydney",
+      "source": "vatican.va"
     }
   },
   {
@@ -11810,7 +13168,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080815_assunzione.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 agosto 2008: Solennità dell'Assunzione della Beata Vergine Maria - Santa Messa nella Parrocchia di San Tommaso da Villanova a Castel Gandolfo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11818,6 +13190,11 @@
       "volume": 100,
       "year": 2008,
       "page": 622
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Castel Gandolfo",
+      "source": "vatican.va"
     }
   },
   {
@@ -11914,7 +13291,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080907_cagliari.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "7 settembre 2008, Celebrazione Eucaristica sul Sagrato del Santuario di Nostra Signora di Bonaria, Cagliari",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11922,6 +13313,11 @@
       "volume": 100,
       "year": 2008,
       "page": 684
+    },
+    "place": {
+      "id": "cagliari",
+      "printed": "Cagliari",
+      "source": "vatican.va"
     }
   },
   {
@@ -11956,7 +13352,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080912_parigi-vespri.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "12 settembre 2008: Celebrazione dei Vespri con i sacerdoti, i religiosi, le religiose, i seminaristi e i diaconi nella Cattedrale di Notre-Dame (Parigi)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11998,7 +13409,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080913_parigi-esplanade.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "13 settembre 2008: Santa Messa all'Esplanade des Invalides (Parigi)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -12019,7 +13445,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080914_lourdes-apparizioni.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "14 settembre 2008: Santa Messa per il 150° anniversario delle apparizioni nella Prairie (Lourdes)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -12066,7 +13507,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20080915_lourdes-malati.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "15 settembre 2008: Santa Messa con i malati nella Basilica Notre-Dame du Rosaire (Lourdes)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -12221,7 +13677,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20081005_apertura-sinodo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "5 ottobre 2008: Cappella Papale per l'apertura della XII Assemblea Generale Ordinaria del Sinodo dei Vescovi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -12366,7 +13836,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20081012_canonizzazioni.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "12 ottobre 2008: Cappella Papale per la Canonizzazione di Gaetano Errico, Maria Bernarda Bütler, Alfonsa dell’Immacolata Concezione e Narcisa di Gesù Martillo Morán",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -12522,7 +14006,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20081019_pompei.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "19 ottobre 2008: Santa Messa nella Piazza del Pontificio Santuario di Pompei",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -12530,6 +14028,11 @@
       "volume": 100,
       "year": 2008,
       "page": 772
+    },
+    "place": {
+      "id": "pompei",
+      "printed": "Pompei",
+      "source": "vatican.va"
     }
   },
   {
@@ -12543,7 +14046,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2008",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20081026_conclusione-sinodo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "26 ottobre 2008: Cappella Papale per la conclusione della XII Assemblea Generale Ordinaria del Sinodo dei Vescovi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -13102,7 +14619,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2008/documents/hf_ben-xvi_hom_20081224_christmas.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "24 dicembre 2008: Santa Messa della Notte nella Solennità della Natività del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -13153,7 +14685,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090101_world-day-peace.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "1° gennaio 2009: Solennità di Maria SS.ma Madre di Dio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -13195,7 +14741,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090111_battesimo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "11 gennaio 2009: Festa del Battesimo del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -13389,7 +14949,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090125_week-prayer.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 gennaio 2009: Celebrazione dei Secondi Vespri a conclusione della Settimana di Preghiera per l'Unità dei Cristiani",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -13841,7 +15415,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090319_instrlabor-africa.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "19 marzo 2009: Celebrazione Eucaristica in occasione della pubblicazione dell'Instrumentum Laboris nello Stadio A. Ahidjo (Yaoundé)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -13849,6 +15437,11 @@
       "volume": 101,
       "year": 2009,
       "page": 276
+    },
+    "place": {
+      "id": "yaounde",
+      "printed": "Yaoundé",
+      "source": "vatican.va"
     }
   },
   {
@@ -13968,7 +15561,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090322_imbisa.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "22 marzo 2009: Celebrazione Eucaristica con i Vescovi dell’I.M.B.I.S.A. (Interregional Meeting of Bishops of Southern Africa) nella Spianata di Cimangola a Luanda",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -13976,6 +15583,11 @@
       "volume": 101,
       "year": 2009,
       "page": 281
+    },
+    "place": {
+      "id": "luanda",
+      "printed": "Luanda",
+      "source": "vatican.va"
     }
   },
   {
@@ -14017,7 +15629,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090405_palm-sunday.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "5 aprile 2009: Domenica delle Palme - XXIV Giornata Mondiale della Gioventù",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -14080,7 +15706,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090411_veglia-pasquale.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "11 aprile 2009: Veglia Pasquale nella Notte Santa",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -14101,7 +15741,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090412_pasqua.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "12 aprile 2009: Domenica di Pasqua nella Risurrezione del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -14313,7 +15967,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090426_canonizzazioni.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "26 aprile 2009: Cappella Papale per la Canonizzazione di Arcangelo Tadini, Bernardo Tolomei, Nuno de Santa Maria Alvares Pereira, Gertrude Comensoli e Caterina Volpicelli",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -14554,7 +16222,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090510_intern-stadium.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "10 maggio 2009: Santa Messa nell’International Stadium di Amman",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -14562,6 +16244,11 @@
       "volume": 101,
       "year": 2009,
       "page": 469
+    },
+    "place": {
+      "id": "amman",
+      "printed": "Amman",
+      "source": "vatican.va"
     }
   },
   {
@@ -14680,7 +16367,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090512_josafat-valley.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "12 maggio 2009: Santa Messa nella Josafat Valley di Gerusalemme",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -14688,6 +16389,11 @@
       "volume": 101,
       "year": 2009,
       "page": 472
+    },
+    "place": {
+      "id": "jerusalem",
+      "printed": "Gerusalemme",
+      "source": "vatican.va"
     }
   },
   {
@@ -14722,7 +16428,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090513_mangiatoia.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "13 maggio 2009: Santa Messa nella Piazza della Mangiatoia, Betlemme",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -14890,7 +16610,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090531_pentecoste.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "31 maggio 2009: Cappella Papale nella Solennità di Pentecoste",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -14943,7 +16677,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090611_corpus-domini.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "11 giugno 2009: Solennità del Santissimo Corpo e Sangue di Cristo - Santa Messa e Processione Eucaristica",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -15017,7 +16765,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090619_anno-sac.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "19 giugno 2009: Solennità del Sacratissimo Cuore di Gesù: Secondi Vespri - Apertura dell'Anno Sacerdotale",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -15038,7 +16800,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090621_san-giovanni-rotondo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "21 giugno 2009: Concelebrazione Eucaristica sul Sagrato della Chiesa di San Pio da Pietrelcina",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -15085,7 +16861,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090628_chius-anno-paolino.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "28 giugno 2009: Primi Vespri della Solennità dei Santi Pietro e Paolo in occasione della chiusura dell'Anno Paolino (Basilica di San Paolo Fuori le Mura)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -15093,6 +16883,11 @@
       "volume": 101,
       "year": 2009,
       "page": 591
+    },
+    "place": {
+      "id": "st-pauls-outside-the-walls",
+      "printed": "Basilica di San Paolo Fuori le Mura",
+      "source": "vatican.va"
     }
   },
   {
@@ -15145,7 +16940,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090629_pallio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 giugno 2009: Cappella Papale nella Solennità dei Santi Apostoli Pietro e Paolo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -15266,7 +17075,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090704_cappella-paolina.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "4 luglio 2009: Celebrazione dei Vespri in occasione della riapertura della Cappella Paolina del Palazzo Apostolico Vaticano",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -15274,6 +17097,11 @@
       "volume": 101,
       "year": 2009,
       "page": 731
+    },
+    "place": {
+      "id": "apostolic-palace",
+      "printed": "Palazzo Apostolico",
+      "source": "vatican.va"
     }
   },
   {
@@ -15348,7 +17176,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090815_assunzione.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 agosto 2009: Solennità dell'Assunzione della Beata Vergine Maria - Santa Messa nella Parrocchia di San Tommaso da Villanova a Castel Gandolfo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -15356,6 +17198,11 @@
       "volume": 101,
       "year": 2009,
       "page": 773
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Castel Gandolfo",
+      "source": "vatican.va"
     }
   },
   {
@@ -15521,7 +17368,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090927_brno.html",
+      "shelfLanguages": [
+        "CS",
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "27 settembre 2009: Santa Messa nell’Aeroporto Tuřany di Brno",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -15542,7 +17404,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20090928_san-venceslao.html",
+      "shelfLanguages": [
+        "CS",
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "28 settembre 2009: Santa Messa nella Ricorrenza Liturgica di San Venceslao, Patrono della Nazione (Spianata sulla Via di Melnik a Stará Boleslav)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -15606,7 +17483,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20091004_sinodo-africa.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "4 ottobre 2009: Cappella Papale per l'Apertura della II Assemblea Speciale per l'Africa del Sinodo dei Vescovi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -15863,7 +17754,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20091025_chiusura-sinodo-africa.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 ottobre 2009: Cappella Papale per la conclusione della II Assemblea Speciale per l'Africa del Sinodo dei Vescovi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -16102,7 +18007,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20091108_brescia.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "8 novembre 2009: Concelebrazione Eucaristica in Piazza Paolo VI a Brescia",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -16338,7 +18257,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2009",
-      "retrieved": "2026-09-21"
+      "retrieved": "2026-09-21",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20091201_cti.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "HU",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "1° dicembre 2009: Santa Messa con i Membri della Commissione Teologica Internazionale",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -16573,7 +18507,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20091224_christmas.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "24 dicembre 2009: Santa Messa della Notte nella Solennità della Natività del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -16630,7 +18579,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2009/documents/hf_ben-xvi_hom_20091231_te-deum.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "31 dicembre 2009: Celebrazione dei Vespri e Te Deum di ringraziamento per l'anno trascorso",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -16651,7 +18614,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100101_world-day-peace.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "1° gennaio 2010: Solennità di Maria SS.ma Madre di Dio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -16672,7 +18649,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100106_epifania.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "6 gennaio 2010: Solennità dell'Epifania del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -16714,7 +18705,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100110_battesimo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "10 gennaio 2010: Festa del Battesimo del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -16913,7 +18918,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100125_week-prayer.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 gennaio 2010: Festa della Conversione di San Paolo Apostolo - Celebrazione dei Vespri",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -16921,6 +18940,11 @@
       "volume": 102,
       "year": 2010,
       "page": 81
+    },
+    "place": {
+      "id": "sao-paulo",
+      "printed": "San Paolo",
+      "source": "vatican.va"
     }
   },
   {
@@ -17032,7 +19056,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100202_vita-consacrata.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "2 febbraio 2010: Celebrazione dei Vespri nella Festa della Presentazione del Signore, in occasione della XIV Giornata della Vita Consacrata",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -17107,7 +19145,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100211_giornata-malato.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "11 febbraio 2010: Memoria della Beata Maria Vergine di Lourdes - XVIII Giornata Mondiale del Malato",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -17115,6 +19167,11 @@
       "volume": 102,
       "year": 2010,
       "page": 143
+    },
+    "place": {
+      "id": "lourdes",
+      "printed": "Lourdes",
+      "source": "vatican.va"
     }
   },
   {
@@ -17170,7 +19227,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100217_ceneri.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "17 febbraio 2010: Statio e Processione Penitenziale - Santa Messa, benedizione e imposizione delle Ceneri",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -17442,7 +19513,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100328_palm-sunday.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "28 marzo 2010: Domenica delle Palme - XXV Giornata Mondiale della Gioventù",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -17463,7 +19548,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100329_anniv-morte-gpii.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 marzo 2010: Santa Messa nell’Anniversario della morte del Servo di Dio il Sommo Pontefice Giovanni Paolo II",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -17526,7 +19625,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100403_veglia-pasquale.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "3 aprile 2010: Veglia Pasquale nella Notte Santa",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -17671,7 +19784,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100418_floriana.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "18 aprile 2010: Viaggio Apostolico a Malta - Santa Messa sul Piazzale dei Granai a Floriana",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18031,7 +20158,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100513_fatima.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "13 maggio 2010: Viaggio Apostolico in Portogallo nel 10° anniversario della beatificazione di Giacinta e Francesco, pastorelli di Fátima - Santa Messa sulla Spianata del Santuario di N.S. di Fátima",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18039,6 +20180,11 @@
       "volume": 102,
       "year": 2010,
       "page": 324
+    },
+    "place": {
+      "id": "fatima",
+      "printed": "Fátima",
+      "source": "vatican.va"
     }
   },
   {
@@ -18052,7 +20198,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100514_porto.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "14 maggio 2010: Viaggio Apostolico in Portogallo nel 10° anniversario della beatificazione di Giacinta e Francesco, pastorelli di Fátima - Santa Messa nel Grande Piazzale di Avenida dos Aliados (Porto)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18273,7 +20433,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100603_corpus-domini.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "3 giugno 2010: Solennità del Santissimo Corpo e Sangue di Cristo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18341,7 +20515,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100605_religiosi-cipro.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "5 giugno 2010: Viaggio Apostolico a Cipro - Santa Messa con Sacerdoti, Religiosi, Religiose, Diaconi, Catechisti ed Esponenti di Movimenti ecclesiali di Cipro nella Chiesa parrocchiale latina della Santa Croce (Nicosia)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18349,6 +20537,11 @@
       "volume": 102,
       "year": 2010,
       "page": 369
+    },
+    "place": {
+      "id": "nicosia",
+      "printed": "Nicosia",
+      "source": "vatican.va"
     }
   },
   {
@@ -18383,7 +20576,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100606_instr-laboris.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "6 giugno 2010: Viaggio Apostolico a Cipro - Santa Messa in occasione della pubblicazione dell’Instrumentum Laboris dell’Assemblea Speciale per il Medio Oriente del Sinodo dei Vescovi nel Palazzo dello Sport Elefteria (Nicosia)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18391,6 +20598,11 @@
       "volume": 102,
       "year": 2010,
       "page": 373
+    },
+    "place": {
+      "id": "nicosia",
+      "printed": "Nicosia",
+      "source": "vatican.va"
     }
   },
   {
@@ -18426,7 +20638,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100611_concl-anno-sac.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "11 giugno 2010: Santa Messa in occasione della conclusione dell'Anno Sacerdotale",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18543,7 +20769,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100620_ordinazioni.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "20 giugno 2010: Ordinazione presbiterale dei Diaconi della diocesi di Roma",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18551,6 +20791,11 @@
       "volume": 102,
       "year": 2010,
       "page": 383
+    },
+    "place": {
+      "id": "rome",
+      "printed": "Roma",
+      "source": "vatican.va"
     }
   },
   {
@@ -18651,7 +20896,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100629_pallio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 giugno 2010: Solennità dei Santi Apostoli Pietro e Paolo - Santa Messa e imposizione del Pallio ai Metropoliti",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18672,7 +20931,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100704_sulmona.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "4 luglio 2010: Visita Pastorale a Sulmona - Concelebrazione Eucaristica in Piazza Garibaldi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18801,7 +21074,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100815_assunzione.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 agosto 2010: Solennità dell'Assunzione della Beata Vergine Maria - Santa Messa nella Parrocchia di San Tommaso da Villanova a Castel Gandolfo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18809,6 +21096,11 @@
       "volume": 102,
       "year": 2010,
       "page": 532
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Castel Gandolfo",
+      "source": "vatican.va"
     }
   },
   {
@@ -18886,7 +21178,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100916_glasgow.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "16 settembre 2010: Viaggio Apostolico nel Regno Unito - Santa Messa nel Bellahouston Park, Glasgow",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18894,6 +21200,11 @@
       "volume": 102,
       "year": 2010,
       "page": 612
+    },
+    "place": {
+      "id": "glasgow",
+      "printed": "Glasgow",
+      "source": "vatican.va"
     }
   },
   {
@@ -19028,7 +21339,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100918_westminster.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "18 settembre 2010: Viaggio Apostolico nel Regno Unito - Santa Messa nella Cattedrale del Preziosissimo Sangue di Nostro Signore Gesù Cristo, City of Westminster",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -19077,7 +21402,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20100919_beatif-newman.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "19 settembre 2010: Viaggio Apostolico nel Regno Unito - Santa Messa con Beatificazione del Venerabile Cardinale John Henry Newman nel Cofton Park di Rednal, Birmingham",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -19248,7 +21587,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20101003_palermo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "3 ottobre 2010: Visita Pastorale a Palermo - Celebrazione della Santa Messa",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -19468,7 +21821,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20101017_canonizations.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "17 ottobre 2010: Canonizzazioni dei Beati Stanisław Sołtys (Kazimierczyk), André (Alfred) Bessette, Cándida María de Jesús Cipitria y Barriola, Mary of the Cross (Mary Helen) MacKillop, Giulia Salzano, Battista (Camilla) Varano",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -19734,7 +22101,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20101106_compostela.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "6 novembre 2010: Viaggio Apostolico a Santiago de Compostela e Barcelona - Santa Messa in occasione dell'Anno Santo Compostelano nella Plaza del Obradoiro (Santiago de Compostela)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -19777,7 +22158,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20101107_barcelona.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "7 novembre 2010: Viaggio Apostolico a Santiago de Compostela e Barcelona - Santa Messa con dedicazione della Chiesa della Sagrada Familia e dell’altare a Barcelona",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -19891,7 +22286,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20101120_concistoro.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "20 novembre 2010: Concistoro Ordinario Pubblico per la creazione di 24 nuovi Cardinali",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -19931,7 +22340,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20101121_anello-cardinalizio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "21 novembre 2010: Messa con i nuovi Cardinali e consegna dell’Anello cardinalizio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20037,7 +22460,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2010",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20101127_vespri-avvento.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "27 novembre 2010: Celebrazione dei Vespri per l'inizio del tempo di Avvento",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20168,7 +22605,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20101224_christmas.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "24 dicembre 2010: Santa Messa della Notte nella Solennità della Natività del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20255,7 +22706,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2010/documents/hf_ben-xvi_hom_20101231_te-deum.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "31 dicembre 2010: Celebrazione dei Vespri e Te Deum di ringraziamento per l'anno trascorso",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20276,7 +22741,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110101_world-day-peace.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "1° gennaio 2011: Solennità di Maria SS.ma Madre di Dio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20297,7 +22776,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110106_epifania.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "6 gennaio 2011: Solennità dell'Epifania del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20351,7 +22844,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110109_battesimo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "9 gennaio 2011: Festa del Battesimo del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20486,7 +22993,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110125_week-prayer.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 gennaio 2011: Festa della Conversione di San Paolo Apostolo - Celebrazione dei Vespri",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20494,6 +23015,11 @@
       "volume": 103,
       "year": 2011,
       "page": 92
+    },
+    "place": {
+      "id": "sao-paulo",
+      "printed": "San Paolo",
+      "source": "vatican.va"
     }
   },
   {
@@ -20556,7 +23082,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110202_vita-consacrata.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "2 febbraio 2011: Festa della Presentazione del Signore - Giornata della Vita Consacrata",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20598,7 +23138,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110205_ordinazioni.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "5 febbraio 2011: Santa Messa e Rito di Ordinazione Episcopale",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20746,7 +23300,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110309_ceneri.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "9 marzo 2011: Statio e Processione Penitenziale - Santa Messa, benedizione e imposizione delle Ceneri",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -20820,7 +23388,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110320_san-corbiniano.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "20 marzo 2011: Santa Messa e Rito di Dedicazione della nuova Parrocchia romana di San Corbiniano all'Infernetto",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -21062,7 +23644,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110417_palm-sunday.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "17 aprile 2011: Domenica delle Palme - XXVI Giornata Mondiale della Gioventù",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -21125,7 +23721,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110423_veglia-pasquale.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "23 aprile 2011: Veglia Pasquale nella Notte Santa",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -21226,7 +23836,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110501_beatificazione-gpii.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "1° maggio 2011: Beatificazione del Servo di Dio Giovanni Paolo II",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -21384,7 +24009,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110508_mestre.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "8 maggio 2011: Santa Messa nel Parco San Giuliano di Mestre",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -21719,7 +24358,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110612_pentecoste.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "12 giugno 2011: Cappella Papale nella Solennità di Pentecoste",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -21811,7 +24464,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110619_san-marino.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "19 giugno 2011: Concelebrazione Eucaristica nello Stadio di Serravalle (Repubblica di San Marino)",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -21922,7 +24589,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110623_corpus-domini.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "23 giugno 2011: Solennità del Santissimo Corpo e Sangue di Cristo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -22030,7 +24711,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110629_pallio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 giugno 2011: Solennità dei Santi Apostoli Pietro e Paolo - Santa Messa e imposizione del Pallio ai Metropoliti",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -22228,7 +24923,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110815_assunzione.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 agosto 2011: Solennità dell'Assunzione della Beata Vergine Maria - Santa Messa nella Parrocchia di San Tommaso da Villanova a Castel Gandolfo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -22236,6 +24945,11 @@
       "volume": 103,
       "year": 2011,
       "page": 573
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Castel Gandolfo",
+      "source": "vatican.va"
     }
   },
   {
@@ -22398,7 +25112,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110911_ancona.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "11 settembre 2011: Concelebrazione Eucaristica a conclusione del XXV Congresso Eucaristico Nazionale Italiano nel Cantiere Navale di Ancona",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -22406,6 +25134,11 @@
       "volume": 103,
       "year": 2011,
       "page": 631
+    },
+    "place": {
+      "id": "ancona",
+      "printed": "Ancona",
+      "source": "vatican.va"
     }
   },
   {
@@ -22534,7 +25267,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110922_olympiastadion-berlin.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "22 settembre 2011: Santa Messa nell’Olympiastadion di Berlin",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -22542,6 +25290,11 @@
       "volume": 103,
       "year": 2011,
       "page": 636
+    },
+    "place": {
+      "id": "berlin",
+      "printed": "Berlin",
+      "source": "vatican.va"
     }
   },
   {
@@ -22598,7 +25351,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110924_domplatz-erfurt.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "Santa Messa nella Domplatz di Erfurt, 24 settembre 2011",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -22645,7 +25413,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20110925_freiburg.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "25 settembre 2011: Santa Messa nell’Aeroporto turistico di Freiburg im Breisgau",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -22653,6 +25436,11 @@
       "volume": 103,
       "year": 2011,
       "page": 644
+    },
+    "place": {
+      "id": "freiburg-im-breisgau",
+      "printed": "Freiburg im Breisgau",
+      "source": "vatican.va"
     }
   },
   {
@@ -22710,7 +25498,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20111009_lamezia-terme.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "9 ottobre 2011: Celebrazione della Santa Messa nella Zona ex-Sir, alla periferia industriale di Lamezia Terme",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -22937,7 +25739,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20111023_canonizzazioni.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "23 ottobre 2011: Canonizzazione dei Beati Guido Maria Conforti, Luigi Guanella, Bonifacia Rodríguez De Castro",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -23278,7 +26094,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2011",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20111120_benin-es-apost.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "20 novembre 2011, Santa Messa nello \"Stade de l’amitié\" di Cotonou",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -23286,6 +26117,11 @@
       "volume": 103,
       "year": 2011,
       "page": 808
+    },
+    "place": {
+      "id": "cotonou",
+      "printed": "Cotonou",
+      "source": "vatican.va"
     }
   },
   {
@@ -23545,7 +26381,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20111212_america-latina.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "12 dicembre 2011: Santa Messa per l'America Latina",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -23651,7 +26501,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20111224_christmas.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "24 dicembre 2011: Santa Messa di Mezzanotte",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -23739,7 +26604,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20111231_te-deum.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "31 dicembre 2011: Celebrazione dei Vespri e Te Deum di ringraziamento per l'anno trascorso",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -23760,7 +26640,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120101_world-day-peace.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "1° gennaio 2012: Solennità di Maria SS.ma Madre di Dio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -23802,7 +26697,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120106_epifania.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "6 gennaio 2012: Solennità dell'Epifania del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -23851,7 +26761,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120108_battesimo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "8 gennaio 2012: Festa del Battesimo del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -24046,7 +26971,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120202_vita-consacrata.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "2 febbraio 2012: Celebrazione dei Vespri nella Festa della Presentazione del Signore, in occasione della XVI Giornata della Vita Consacrata",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -24230,7 +27169,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120219_nuovi-cardinali.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "19 febbraio 2012: Santa Messa con i nuovi Cardinali",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -24251,7 +27205,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120222_ceneri.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "22 febbraio 2012: Statio e Processione Penitenziale - Santa Messa, benedizione e imposizione delle Ceneri",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -24502,7 +27471,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120328_la-habana.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "28 marzo 2012: Santa Messa nella Plaza de la Revolución, La Habana",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -24523,7 +27507,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120401_palm-sunday.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "1° aprile 2012: Domenica delle Palme - XXVII Giornata Mondiale della Gioventù",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -24607,7 +27606,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120407_veglia-pasquale.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "7 aprile 2012: Veglia Pasquale nella Notte Santa",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -24664,7 +27678,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120416_85-bxvi.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "16 aprile 2012: Santa Messa in occasione dell'85° genetliaco del Santo Padre",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -24773,7 +27801,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120429_ordinazioni.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "29 aprile 2012: Santa Messa con Ordinazioni sacerdotali",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -24911,7 +27953,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120527_pentecoste.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "27 maggio 2012: Cappella Papale nella Solennità di Pentecoste",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -25001,7 +28058,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120603_milano.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "3 giugno 2012: Celebrazione Eucaristica nel Parco di Bresso",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -25044,7 +28116,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120607_corpus-domini.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "7 giugno 2012: Solennità del Santissimo Corpo e Sangue di Cristo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -25108,7 +28195,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120629_pallio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "29 giugno 2012: Solennità dei Santi Apostoli Pietro e Paolo - Santa Messa e imposizione del Pallio ai nuovi Metropoliti",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -25161,7 +28263,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120715_frascati.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 luglio 2012: Visita Pastorale a Frascati",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -25270,7 +28386,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120815_assunzione.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "15 agosto 2012: Solennità dell'Assunzione della Beata Vergine Maria - Santa Messa nella Parrocchia di San Tommaso da Villanova a Castel Gandolfo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -25278,6 +28408,11 @@
       "volume": 104,
       "year": 2012,
       "page": 704
+    },
+    "place": {
+      "id": "castel-gandolfo",
+      "printed": "Castel Gandolfo",
+      "source": "vatican.va"
     }
   },
   {
@@ -25472,7 +28607,23 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20120916_libano.html",
+      "shelfLanguages": [
+        "AR",
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "16 settembre 2012: Santa Messa e consegna dell’Esortazione Apostolica Post-sinodale per il Medio Oriente al Beirut City Center Waterfront",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -25585,7 +28736,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121004_loreto.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "4 ottobre 2012: Celebrazione della Santa Messa nella Piazza della Madonna di Loreto",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -25693,7 +28859,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121007_apertura-sinodo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "7 ottobre 2012: Santa Messa per l'apertura del Sinodo dei Vescovi e proclamazione a \"Dottore della Chiesa\" di San Giovanni D'Avila e di Santa Ildegarda di Bingen",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -25735,7 +28916,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121011_anno-fede.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "11 ottobre 2012: Santa Messa per l'apertura dell'Anno della Fede",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -26047,7 +29243,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121021_canonizzazioni.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "21 ottobre 2012: Santa Messa e Canonizzazione dei Beati Giacomo Berthieu, Pedro Calungsod, Giovanni Battista Piamarta, Maria del Monte Carmelo Sallés y Barangueras, Marianna Cope, Caterina Tekakwitha, Anna Schäffer",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -26089,7 +29300,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121028_conclusione-sinodo.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "28 ottobre 2012: Santa Messa per la conclusione del Sinodo dei Vescovi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -26131,7 +29357,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121103_suffragio.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "3 novembre 2012: Santa Messa in suffragio dei Cardinali e Vescovi defunti nel corso dell'anno",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -26395,7 +29635,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_spe_20121124_concistoro.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "24 novembre 2012: Concistoro Ordinario Pubblico per la creazione di nuovi Cardinali",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -26416,7 +29670,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2012",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121125_nuovi-cardinali.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "25 novembre 2012: Santa Messa con i nuovi Cardinali",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -26623,7 +29892,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2013",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121224_christmas.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "24 dicembre 2012: Santa Messa della Notte nella Solennità del Natale del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -26752,7 +30036,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2013",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2012/documents/hf_ben-xvi_hom_20121231_te-deum.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "31 dicembre 2012: Celebrazione dei Vespri e Te Deum di ringraziamento per l'anno trascorso",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -26773,7 +30071,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2013",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2013/documents/hf_ben-xvi_hom_20130101_world-day-peace.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "1° gennaio 2013: Solennità di Maria SS.ma Madre di Dio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -26823,7 +30136,22 @@
     "source": {
       "url": null,
       "shelf": "aas/2013",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2013/documents/hf_ben-xvi_hom_20130106_epifania.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "6 gennaio 2013: Solennità dell'Epifania del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -27037,7 +30365,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2013",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2013/documents/hf_ben-xvi_hom_20130125_vespri.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 gennaio 2013: Festa della Conversione di San Paolo Apostolo - Celebrazione dei Vespri",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -27045,6 +30387,11 @@
       "volume": 105,
       "year": 2013,
       "page": 154
+    },
+    "place": {
+      "id": "sao-paulo",
+      "printed": "San Paolo",
+      "source": "vatican.va"
     }
   },
   {
@@ -27079,7 +30426,21 @@
     "source": {
       "url": null,
       "shelf": "aas/2013",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2013/documents/hf_ben-xvi_hom_20130202_vita-consacrata.html",
+      "shelfLanguages": [
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "2 febbraio 2013: Festa della Presentazione del Signore - XVII Giornata della Vita Consacrata",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -27174,7 +30535,23 @@
     "source": {
       "url": null,
       "shelf": "aas/2013",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/benedict-xvi/it/homilies/2013/documents/hf_ben-xvi_hom_20130213_ceneri.html",
+      "shelfLanguages": [
+        "AR",
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "IT",
+        "PL",
+        "PT"
+      ],
+      "shelfTitle": "13 febbraio 2013: Processione Penitenziale - Santa Messa, benedizione e imposizione delle Ceneri",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {

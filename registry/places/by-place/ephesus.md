@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Turkey](../by-country/TR.md) (`TR`)
 - Printed in the AAS index as: *Ephesi*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1979-11-30` † | Ephesi, ad domum B.M.V, habita inter Missarum sollemnia homilia | homily | `rp:ioannes-paulus-ii` | 1979-11-30 | *Homily at [Ephesus](ephesus.md), 30 November 1979* | *Ephesi* | AAS 71 (1979) 1608 |
+| `mag:benedictus-xvi/homily-2006-11-29` † | Eucharistica celebratio apud Ephesinum Sanctuarium vulgo « Meryem Ana Evı`» | homily | `rp:benedictus-xvi` | 2006-11-29 | *Homily at [Ephesus](ephesus.md), 29 November 2006* | *Efeso* | AAS 98 (2006) 909 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Pompeii*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1979-10-21` † | Pompeii, ante templum B.M.V, a SS. Rosario | homily | `rp:ioannes-paulus-ii` | 1979-10-21 | *Homily at [Pompei](pompei.md), 21 October 1979* | *Pompeii* | AAS 71 (1979) 1395 |
+| `mag:benedictus-xvi/homily-2008-10-19` † | Pompeiis in eucharistica celebratione apud aream Sanctuarii Beatae Mariae Virginis a Rosario | homily | `rp:benedictus-xvi` | 2008-10-19 | *Homily at [Pompei](pompei.md), 19 October 2008* | *Pompei* | AAS 100 (2008) 772 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

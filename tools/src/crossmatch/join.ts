@@ -10,7 +10,9 @@
  * 1a. an item whose heading date and URL date are both present and differ (`dateConflict`; the owner's
  *    ruling R2 of 2026-12-29) is joined by nothing else: only a curated `join` row joins it. A heading date
  *    after the shelves' retrieval is an impossible one and gives way to the URL's (joinDate): no conflict;
- * 2. a record whose `source.url` or `source.shelfUrl` is the item's page (by `shelfKey`) joins `by: 'url'`;
+ * 2. a record whose `source.url` or `source.shelfUrl` is the item's page (by `shelfKey`) joins `by: 'url'`; failing
+ *    one, a record whose page is the same pope's file of the same name on another shelf (by `documentKey`: vatican.va
+ *    files Francis's Consecrated Life homilies under messages/consecrated_life/documents/ and homilies/{year}/documents/);
  * 3. the same pope's `homily` records on the item's date are its candidates: one joins (`single`);
  *    several are decided by the shelf title's place (`place`), or the item is `ambiguous`;
  * 4. with none: a held homily-shaped line that day (the release, step 6) first; then, unreleased,
@@ -102,6 +104,19 @@ const CONTENT_URL = /^https?:\/\/[^/]+\/content\/[^/]+\/[^/]+\/(.+)$/;
  */
 export function shelfKey(url: string): string {
   return url.match(CONTENT_URL)?.[1] ?? url;
+}
+
+const DOCUMENT_FILE = /^https?:\/\/[^/]+\/content\/([^/]+)\/[^/]+\/.*\/documents\/([^/]+\.html)$/;
+
+/**
+ * The key of a page's file whatever shelf files it: `{pageSlug}/{file name}` for a vatican.va page under a
+ * `documents/` folder, or null. One pope's file of one name is one document on every shelf that lists it: measured on
+ * the homilies shelves' items and data/documents/ (2026-12-29), no two records share a key, and the only items whose
+ * key reaches a record their shelfKey does not are the ten Consecrated Life homilies of Francis the shelf files twice.
+ */
+export function documentKey(url: string): string | null {
+  const m = url.match(DOCUMENT_FILE);
+  return m ? `${m[1]}/${m[2]}` : null;
 }
 
 /**
@@ -350,10 +365,12 @@ export function joinHomilies(
   };
   const byId = new Map(docs.map((d) => [d.id, d]));
   const byKey = new Map<string, DocumentRecord[]>();
+  const byFile = new Map<string, DocumentRecord[]>();
   const byDay = new Map<string, DocumentRecord[]>();
   const push = <T>(m: Map<string, T[]>, k: string, v: T) => { const a = m.get(k); if (a) a.push(v); else m.set(k, [v]); };
   for (const d of docs) {
     for (const u of new Set([d.source?.url, shelfUrlOf(d)])) if (u && CONTENT_URL.test(u)) push(byKey, shelfKey(u), d);
+    for (const k of new Set([d.source?.url, shelfUrlOf(d)].map((u) => (u ? documentKey(u) : null)))) if (k !== null) push(byFile, k, d);
     push(byDay, `${d.issuerId}|${d.date}`, d);
   }
   const join = (item: ShelfHomily, record: DocumentRecord, by: HomilyJoin['by'], candidates?: DocumentRecord[]) => {
@@ -403,7 +420,9 @@ export function joinHomilies(
     const key = shelfKey(item.url);
     const row = rows[key];
     const forbidden = new Set(row?.action === 'forbid' ? [row.recordId] : []);
-    const byUrl = (byKey.get(key) ?? []).filter((d) => !forbidden.has(d.id));
+    const fileKey = documentKey(item.url);
+    let byUrl = (byKey.get(key) ?? []).filter((d) => !forbidden.has(d.id));
+    if (byUrl.length === 0 && fileKey !== null) byUrl = (byFile.get(fileKey) ?? []).filter((d) => !forbidden.has(d.id));
     if (byUrl.length === 1 && !claimed.has(byUrl[0]!.id)) { join(item, byUrl[0]!, 'url'); claimed.add(byUrl[0]!.id); continue; }
     if (byUrl.length > 0) { r.ambiguous.push({ item, candidates: byUrl }); continue; }
     const date = joinDate(item);

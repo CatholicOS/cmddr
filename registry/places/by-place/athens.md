@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Greece](../by-country/GR.md) (`GR`)
 - Printed in the act's text as: *Athens*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/common-declaration-2001-05-04` † | Declaratio coniuncta Ioannis Pauli II et Christódoulos (with Christodoulos) | common-declaration | `rp:ioannes-paulus-ii` | 2001-05-04 | *Common declaration at [Athens](athens.md), 4 May 2001*, at the Areopagus | *Athens* | AAS 93 (2001) 511 |
+| `mag:franciscus-i/homily-2021-12-05` † | In Sancta Missa (in aula v.d. Megaron Concert Hall, Athenis) | homily | `rp:franciscus-i` | 2021-12-05 | *Homily at [Athens](athens.md), 5 December 2021* | *Atene* | AAS 114 (2022) 101 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

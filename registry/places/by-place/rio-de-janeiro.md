@@ -9,13 +9,14 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Brazil](../by-country/BR.md) (`BR`)
 - Printed in the AAS index as: *Flumenianuariensi*, *Sumaré*
 
-5 documents.
+6 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1980-07-01` † | In urbe Flumenianuariensi ad homines doctrina excultos habita. libertas culturam auget | discourse-address | `rp:ioannes-paulus-ii` | 1980-07-01 | *Address at [Rio de Janeiro](rio-de-janeiro.md), 1 July 1980* | *Flumenianuariensi* | AAS 72 (1980) 847 |
 | `mag:ioannes-paulus-ii/homily-1980-07-01-2` † | In urbe Flumenianuariensi ad Christianos sponsos habita. familiae tuitio legum quoque civilium ope obtinenda | homily | `rp:ioannes-paulus-ii` | 1980-07-01 | *Homily at [Rio de Janeiro](rio-de-janeiro.md), 1 July 1980* | *Flumenianuariensi* | AAS 72 (1980) 841 |
 | `mag:ioannes-paulus-ii/discourse-address-1980-07-02-2` † | In urbe Flumenianuariensi ad Consilium episcopale Latinum americanum habita | discourse-address | `rp:ioannes-paulus-ii` | 1980-07-02 | *Address at [Rio de Janeiro](rio-de-janeiro.md), 2 July 1980* | *Flumenianuariensi* | AAS 72 (1980) 858 |
+| `mag:ioannes-paulus-ii/homily-1980-07-02` † | In collatione sacri ordinis Presbyteralis habita. ex divina institutione laici pro clericis in muneribus ipsorum propriis substitui nequeunt | homily | `rp:ioannes-paulus-ii` | 1980-07-02 | *Homily at [Rio de Janeiro](rio-de-janeiro.md), 2 July 1980* | *Rio de Janeiro* | AAS 72 (1980) 873 |
 | `mag:franciscus-i/discourse-address-2013-07-28-1` † | Ad comitatum coordinationis Coetus Episcoporum Americae Latinae (C.E.L.AM) apud studiorum sedem in urbe Sumaré | discourse-address | `rp:franciscus-i` | 2013-07-28 | *Address at [Rio de Janeiro](rio-de-janeiro.md), 28 July 2013* | *Sumaré* | AAS 105 (2013) 697 |
 | `mag:franciscus-i/discourse-address-2014-04-07` † | Ad Sodales Comitatus Moderatoris Diei Mundialis Iuventutis in urbe Flumenianuariensi | discourse-address | `rp:franciscus-i` | 2014-04-07 | *Address at [Rio de Janeiro](rio-de-janeiro.md), 7 April 2014* | *Flumenianuariensi* | AAS 106 (2014) 370 |
 

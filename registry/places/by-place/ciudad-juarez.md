@@ -9,11 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Mexico](../by-country/MX.md) (`MX`)
 - Printed in the AAS index as: *Ciudad Juárez*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:franciscus-i/discourse-address-2016-02-17-1` † | Iter Apostolicum in Mexicum. Ad Residentes Centri Reeducationis Socialis [CeReSo n. 3] in urbe Ciudad Juárez | discourse-address | `rp:franciscus-i` | 2016-02-17 | *Address at [Ciudad Juárez](ciudad-juarez.md), 17 February 2016* | *Ciudad Juárez* | AAS 108 (2016) 274 |
 | `mag:franciscus-i/discourse-address-2016-02-17-2` † | Iter Apostolicum in Mexicum. Ad operarios in urbe Ciudad Juárez | discourse-address | `rp:franciscus-i` | 2016-02-17 | *Address at [Ciudad Juárez](ciudad-juarez.md), 17 February 2016* | *Ciudad Juárez* | AAS 108 (2016) 278 |
+| `mag:franciscus-i/homily-2016-02-17` † | Iter Apostolicum in Mexicum. Dum Summus Pontifex apud forum nundinarium urbis Ciudad Juárez Eucharistiam celebrat | homily | `rp:franciscus-i` | 2016-02-17 | *Homily at [Ciudad Juárez](ciudad-juarez.md), 17 February 2016* | *Ciudad Juárez* | AAS 108 (2016) 236 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

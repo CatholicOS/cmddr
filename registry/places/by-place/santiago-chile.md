@@ -9,7 +9,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Chile](../by-country/CL.md) (`CL`)
 - Printed in the AAS index as: *Iacabapoli*, *Iacobopoli*, *Iacobopoli Chiliae*
 
-5 documents.
+7 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -18,5 +18,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/discourse-address-1987-04-03-1` † | Iacobopoli, ad homines cultura excultos | discourse-address | `rp:ioannes-paulus-ii` | 1987-04-03 | *Address at [Santiago](santiago-chile.md), 3 April 1987* | *Iacobopoli* | AAS 80 (1988) 157 |
 | `mag:ioannes-paulus-ii/discourse-address-1987-04-03-2` † | Iacabapoli, ad sodales oeconomici coetus pro America Latina et Insulis Caraibicis | discourse-address | `rp:ioannes-paulus-ii` | 1987-04-03 | *Address at [Santiago](santiago-chile.md), 3 April 1987* | *Iacabapoli* | AAS 80 (1988) 172 |
 | `mag:ioannes-paulus-ii/homily-1987-04-03` † | Iacobopoli, ob decretos Teresiae de los Andes Beatorum honores | homily | `rp:ioannes-paulus-ii` | 1987-04-03 | *Homily at [Santiago](santiago-chile.md), 3 April 1987* | *Iacobopoli* | AAS 80 (1988) 163 |
+| `mag:franciscus-i/homily-2015-09-22` † | Dum Summus Pontifex apud Sanctuarium v. Virgen de la Caridad del Cobre in urbe Sancti Iacobi in Cuba Eucharistiam celebrat | homily | `rp:franciscus-i` | 2015-09-22 | *Homily at [Santiago](santiago-chile.md), 22 September 2015* | *Santiago* | AAS 107 (2015) 1003 |
+| `mag:franciscus-i/homily-2018-01-16` † | In Sancta Missa in Hortis vulgo O’Higgins Iacobopoli Chiliae | homily | `rp:franciscus-i` | 2018-01-16 | *Homily at [Santiago](santiago-chile.md), 16 January 2018* | *Santiago del Cile* | AAS 110 (2018) 259 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

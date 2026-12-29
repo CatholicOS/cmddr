@@ -9,7 +9,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Arce Gandulfi*, *Arcem Gandulfi*
 
-17 documents.
+24 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,13 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/discourse-address-1981-10-17` † | Ad S. B. Tekle Haimanot, Ecclesiae Orthodoxae Aethiopicae Patriarcham, in Arce Gandulfi coram admissum | discourse-address | `rp:ioannes-paulus-ii` | 1981-10-17 | *Address at [Castel Gandolfo](castel-gandolfo.md), 17 October 1981* | *Arce Gandulfi* | AAS 73 (1981) 716 |
 | `mag:ioannes-paulus-ii/discourse-address-1987-09-03-2` † | Ad palestritas ex omnibus nationibus, apud Arcem Gandulfi | discourse-address | `rp:ioannes-paulus-ii` | 1987-09-03 | *Address at [Castel Gandolfo](castel-gandolfo.md), 3 September 1987* | *Arcem Gandulfi* | AAS 80 (1988) 125 |
 | `mag:ioannes-paulus-ii/discourse-address-1997-09-08` † | In Arce Gandulfi, dum editio typica latina Catechismi foras datur | discourse-address | `rp:ioannes-paulus-ii` | 1997-09-08 | *Address at [Castel Gandolfo](castel-gandolfo.md), 8 September 1997* | *Arce Gandulfi* | AAS 90 (1998) 514 |
+| `mag:benedictus-xvi/homily-2006-08-15` † | In sollemnitate Assumptionis Beatae Mariae Virginis | homily | `rp:benedictus-xvi` | 2006-08-15 | *Homily at [Castel Gandolfo](castel-gandolfo.md), 15 August 2006* | *Castel Gandolfo* | AAS 98 (2006) 665 |
+| `mag:benedictus-xvi/homily-2007-08-15` † | In sollemnitate Assumptionis Beatae Mariae Virginis | homily | `rp:benedictus-xvi` | 2007-08-15 | *Homily at [Castel Gandolfo](castel-gandolfo.md), 15 August 2007* | *Castel Gandolfo* | AAS 99 (2007) 799 |
+| `mag:benedictus-xvi/homily-2008-08-15` † | In sollemnitate Assumptionis Beatae Mariae Virginis | homily | `rp:benedictus-xvi` | 2008-08-15 | *Homily at [Castel Gandolfo](castel-gandolfo.md), 15 August 2008* | *Castel Gandolfo* | AAS 100 (2008) 622 |
+| `mag:benedictus-xvi/homily-2009-08-15` † | In Sollemnitate Assumptionis Beatae Mariae Virginis | homily | `rp:benedictus-xvi` | 2009-08-15 | *Homily at [Castel Gandolfo](castel-gandolfo.md), 15 August 2009* | *Castel Gandolfo* | AAS 101 (2009) 773 |
+| `mag:benedictus-xvi/homily-2010-08-15` † | In Sollemnitate Assumptionis Beatae Mariae Virginis | homily | `rp:benedictus-xvi` | 2010-08-15 | *Homily at [Castel Gandolfo](castel-gandolfo.md), 15 August 2010* | *Castel Gandolfo* | AAS 102 (2010) 532 |
+| `mag:benedictus-xvi/homily-2011-08-15` † | In Sollemnitate Assumptionis Beatae Mariae Virginis | homily | `rp:benedictus-xvi` | 2011-08-15 | *Homily at [Castel Gandolfo](castel-gandolfo.md), 15 August 2011* | *Castel Gandolfo* | AAS 103 (2011) 573 |
+| `mag:benedictus-xvi/homily-2012-08-15` † | In Assumptione Beatae Mariae Virginis | homily | `rp:benedictus-xvi` | 2012-08-15 | *Homily at [Castel Gandolfo](castel-gandolfo.md), 15 August 2012* | *Castel Gandolfo* | AAS 104 (2012) 704 |
 | `mag:franciscus-i/homily-2013-08-15` † | In Sollemnitate Assumptionis Beatae Mariae Virginis, in Arce Gandulfi | homily | `rp:franciscus-i` | 2013-08-15 | *Homily at [Castel Gandolfo](castel-gandolfo.md), 15 August 2013* | *Arce Gandulfi* | AAS 105 (2013) 818 |
 | `mag:franciscus-i/discourse-address-2016-06-11-1` † | Ad participantes Aestivam Scholam Astronomiae apud Speculam Vaticanam in Arce Gandulfi | discourse-address | `rp:franciscus-i` | 2016-06-11 | *Address at [Castel Gandolfo](castel-gandolfo.md), 11 June 2016* | *Arce Gandulfi* | AAS 108 (2016) 730 |
 

@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [United Kingdom](../by-country/GB.md) (`GB`)
 - Printed in the AAS index as: *Glasguam*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1982-06-01` † | In magnis hortis vulgo « Bellahouston » cognominatis, apud Glasguam, a Summo Pontefice sacris litante habita | homily | `rp:ioannes-paulus-ii` | 1982-06-01 | *Homily near [Glasgow](glasgow.md), 1 June 1982* | *Glasguam* | AAS 74 (1982) 932 |
+| `mag:benedictus-xvi/homily-2010-09-16` † | Iter Apostolicum Summi Pontificis in Regnum Unitum:In eucharistica celebratione apud Glasguensem aream vulgo « Bellahouston Park » | homily | `rp:benedictus-xvi` | 2010-09-16 | *Homily at [Glasgow](glasgow.md), 16 September 2010* | *Glasgow* | AAS 102 (2010) 612 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Camerini*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1991-03-19` † | Camerini, ad academicas auctoritates, docentes alumnosque Universitatis | discourse-address | `rp:ioannes-paulus-ii` | 1991-03-19 | *Address at [Camerino](camerino.md), 19 March 1991* | *Camerini* | AAS 83 (1991) 1047 |
+| `mag:franciscus-i/homily-2019-06-16` † | In Missa in Foro Caburri Camerini celebrata occasione visitationis locorum motu terrae affectorum in Archidioecesi Camerinensi-Sancti Severini in Piceno | homily | `rp:franciscus-i` | 2019-06-16 | *Homily at [Camerino](camerino.md), 16 June 2019* | *Camerino* | AAS 111 (2019) 1061 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

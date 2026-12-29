@@ -26,4 +26,12 @@ describe('the homilies cross-match report', () => {
     expect(joined('https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19670513.html')).toBe('mag:paulus-vi/homily-1967-05-13');
     expect(joined('https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701204_hong-kong.html')).toBe('mag:paulus-vi/homily-1970-12-04-1');
   });
+
+  it('joins by URL exactly the ten Consecrated Life homilies the homilies shelf files under the same file name (Review Focus 3)', () => {
+    const byUrl = m.result.joins.filter((j) => j.by === 'url').map((j) => j.record.id).sort();
+    expect(byUrl).toEqual([2014, 2015, 2016, 2017, 2018, 2020, 2021, 2022, 2024, 2025].map((y) => `mag:franciscus-i/world-day-for-consecrated-life-${y}`));
+    // 2019: the homilies shelf's file is another name; the day's one homily joins it.
+    expect(m.result.joins.find((j) => j.record.id === 'mag:franciscus-i/world-day-for-consecrated-life-2019')?.by).toBe('single');
+    expect(m.applied).toEqual({ written: m.result.joins.length, placesAdded: 127 });
+  });
 });

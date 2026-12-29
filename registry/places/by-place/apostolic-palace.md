@@ -11,7 +11,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Sites within it: [Sistine Chapel](sistine-chapel.md)
 - Printed in the AAS index as: *Aedes Vaticanas*, *Aedibus Vaticanis*, *aedibus Vaticanis*, *Aula Clementina*, *Aula Regia*, *Palatio Apostolico*
 
-57 documents.
+58 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -70,6 +70,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/discourse-address-1980-12-12-2` † | Ad Exc.mos Viros negotiis exteris Argentinae et Chiliae praefectos in aedibus Vaticanis coram admissos | discourse-address | `rp:ioannes-paulus-ii` | 1980-12-12 | *Address at [Apostolic Palace](apostolic-palace.md), 12 December 1980* | *aedibus Vaticanis* | AAS 73 (1981) 24 |
 | `mag:ioannes-paulus-ii/discourse-address-1986-10-28` † | In Aula Regia palatii Vaticani, x. expleto saeculo a Pont. Academia Scientiarum condita | discourse-address | `rp:ioannes-paulus-ii` | 1986-10-28 | *Address at [Apostolic Palace](apostolic-palace.md), 28 October 1986* | *Aula Regia* | AAS 79 (1987) 871 |
 | `mag:benedictus-xvi/discourse-address-2005-04-22` † | Sermo ad S.R.E. Cardinales in Aula Clementina | discourse-address | `rp:benedictus-xvi` | 2005-04-22 | *Address at [Apostolic Palace](apostolic-palace.md), 22 April 2005* | *Aula Clementina* | AAS 97 (2005) 701 |
+| `mag:benedictus-xvi/homily-2009-07-04` † | In Vesperarum celebratione, recurrente instauratione Sacelli Paulini | homily | `rp:benedictus-xvi` | 2009-07-04 | *Homily at [Apostolic Palace](apostolic-palace.md), 4 July 2009* | *Palazzo Apostolico* | AAS 101 (2009) 731 |
 | `mag:benedictus-xvi/discourse-address-2009-11-21` † | Dum Summus Pontifex apud Sacellum Sixtinum Artifices alloquitur | discourse-address | `rp:benedictus-xvi` | 2009-11-21 | *Address at [Sistine Chapel](sistine-chapel.md), 21 November 2009* | *Sacellum Sixtinum* | AAS 101 (2009) 1051 |
 | `mag:benedictus-xvi/homily-2011-01-09` † | Apud Sacellum Sixtinum in Eucharistica celebratione et administratione Sacramenti Baptismi | homily | `rp:benedictus-xvi` | 2011-01-09 | *Homily at [Sistine Chapel](sistine-chapel.md), 9 January 2011* | *Sacellum Sixtinum* | AAS 103 (2011) 89 |
 

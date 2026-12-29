@@ -10,13 +10,15 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Sites within it: [Cova da Iria](cova-da-iria.md)
 - Printed in the AAS index as: *Fatimae*
 
-6 documents.
+8 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:paulus-vi/homily-1967-05-13` † | In Convalle Iriensi habita, cum Sacrum Beatissimus Pater perageret | homily | `rp:paulus-vi` | 1967-05-13 | *Homily at [Cova da Iria](cova-da-iria.md), 13 May 1967* | *Convalle Iriensi* | AAS 59 (1967) 593 |
+| `mag:ioannes-paulus-ii/homily-1982-05-13` † | In area Templi Sanctuarii Fatimensis a Summo Pontifice sacris litante habita | homily | `rp:ioannes-paulus-ii` | 1982-05-13 | *Homily at [Fátima](fatima.md), 13 May 1982* | *Fatima* | AAS 74 (1982) 900 |
 | `mag:benedictus-xvi/homily-2010-05-12` † | Iter Apostolicum in Lusitaniam:Fatimae in Vesperarum celebratione apud ecclesiam Sanctissimae Trinitatis | homily | `rp:benedictus-xvi` | 2010-05-12 | *Homily at [Fátima](fatima.md), 12 May 2010* | *Fatimae* | AAS 102 (2010) 321 |
 | `mag:benedictus-xvi/discourse-address-2010-05-13` † | Iter Apostolicum in Lusitaniam:Fatimae ad Episcopos Lusitaniae in domo «Nossa Senhora do Carmo» | discourse-address | `rp:benedictus-xvi` | 2010-05-13 | *Address at [Fátima](fatima.md), 13 May 2010* | *Fatimae* | AAS 102 (2010) 344 |
+| `mag:benedictus-xvi/homily-2010-05-13` † | Iter Apostolicum in Lusitaniam:Dum eucharistica celebratio habetur in area Sanctuarii Dominae Nostrae Fatimensis | homily | `rp:benedictus-xvi` | 2010-05-13 | *Homily at [Fátima](fatima.md), 13 May 2010* | *Fátima* | AAS 102 (2010) 324 |
 | `mag:franciscus-i/homily-2017-05-12` † | Fatima, Benedictio candelarum in sacello Apparitionum | homily | `rp:franciscus-i` | 2017-05-12 | *Homily at [Fátima](fatima.md), 12 May 2017* | *Fatimae* | AAS 109 (2017) 605 |
 | `mag:franciscus-i/homily-2017-05-13` † | Fatima, Sancta Missa et Canonizatio beatorum Francisci et Hyacinthae Marto | homily | `rp:franciscus-i` | 2017-05-13 | *Homily at [Fátima](fatima.md), 13 May 2017* | *Fatimae* | AAS 109 (2017) 607 |
 | `mag:franciscus-i/discourse-address-2023-08-05-1` † | Prex Rosarii cum Iuvenibus aegrotis (apud Sacellum Apparitionum Sanctuarii Dominae Nostrae de Fatima, Fatimae) | discourse-address | `rp:franciscus-i` | 2023-08-05 | *Address at [Fátima](fatima.md), 5 August 2023*, apud Sacellum Apparitionum Sanctuarii Dominae Nostrae de Fatima | *Fatimae* | AAS 115 (2023) 896 |

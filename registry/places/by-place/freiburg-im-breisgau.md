@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Germany](../by-country/DE.md) (`DE`)
 - Printed in the AAS index as: *Friburgo Brisgavorum*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:benedictus-xvi/discourse-address-2011-09-25` † | Iter apostolicum in Germaniam - In urbe Friburgo Brisgavorum ad catholicos christifideles rem pastoralem curantes | discourse-address | `rp:benedictus-xvi` | 2011-09-25 | *Address at [Freiburg im Breisgau](freiburg-im-breisgau.md), 25 September 2011* | *Friburgo Brisgavorum* | AAS 103 (2011) 674 |
+| `mag:benedictus-xvi/homily-2011-09-25` † | Iter apostolicum in Germaniam - Friburgi Brisgavorum in Eucharistica celebration | homily | `rp:benedictus-xvi` | 2011-09-25 | *Homily at [Freiburg im Breisgau](freiburg-im-breisgau.md), 25 September 2011* | *Freiburg im Breisgau* | AAS 103 (2011) 644 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

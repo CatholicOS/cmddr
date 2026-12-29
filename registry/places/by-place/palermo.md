@@ -9,11 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Panormi*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1982-11-20-2` † | Panormi, ad Auctoritates et congregatos cives, habita | discourse-address | `rp:ioannes-paulus-ii` | 1982-11-20 | *Address at [Palermo](palermo.md), 20 November 1982* | *Panormi* | AAS 75/I (1983) 130 |
 | `mag:benedictus-xvi/homily-2010-10-03` † | Panormi in eucharistica celebratione apud Forum Italicum | homily | `rp:benedictus-xvi` | 2010-10-03 | *Homily at [Palermo](palermo.md), 3 October 2010* | *Panormi* | AAS 102 (2010) 799 |
+| `mag:franciscus-i/homily-2018-09-15` † | Occasione Celebrationis Eucharisticae in memoria liturgica beati Pini Puglisi Panormi in Visitatione Pastorali in Dioecesibus Platiensi et Panormitana ob XXV anniversariam memoriam obitus beati Pini Puglisi | homily | `rp:franciscus-i` | 2018-09-15 | *Homily at [Palermo](palermo.md), 15 September 2018* | *Palermo* | AAS 110 (2018) 1392 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

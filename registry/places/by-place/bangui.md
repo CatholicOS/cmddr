@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Central African Republic](../by-country/CF.md) (`CF`)
 - Printed in the AAS index as: *Banguiae*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1985-08-14` † | Banguiae, ad Christifideles | homily | `rp:ioannes-paulus-ii` | 1985-08-14 | *Homily at [Bangui](bangui.md), 14 August 1985* | *Banguiae* | AAS 78 (1986) 62 |
+| `mag:franciscus-i/homily-2015-11-30` † | Dum Summus Pontifex Eucharistiam apud Stadium vulgo Barthélémy Boganda Banguiae celebrat | homily | `rp:franciscus-i` | 2015-11-30 | *Homily at [Bangui](bangui.md), 30 November 2015* | *Bangui* | AAS 107 (2015) 1281 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

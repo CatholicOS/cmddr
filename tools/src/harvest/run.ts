@@ -23,8 +23,10 @@ import { applyAssBriefForm } from '../acta/ass-rulings.js';
 import { applyPlaces } from '../places/apply.js';
 import { applyWithAngelus } from '../acta/with-angelus.js';
 import { loadGazetteer } from '../places/gazetteer.js';
-import { releaseCorroborated } from '../crossmatch/release.js';
-import { loadHomilyShelves } from '../crossmatch/shelf.js';
+import { placedHolds, releaseCorroborated } from '../crossmatch/release.js';
+import { HOMILIES_RETRIEVED, loadHomilyShelves } from '../crossmatch/shelf.js';
+import { joinHomilies } from '../crossmatch/join.js';
+import { applyHomilyJoins } from '../crossmatch/apply.js';
 import type { DocumentRecord, HarvestItem } from '../types.js';
 
 
@@ -418,8 +420,9 @@ for (const j of pinJoins) {
 // homily is (on clones), and the lines the join finds releasable created by a second run as homilies,
 // every other guard of the creator running again (tools/src/crossmatch/release.ts).
 const gazetteer = loadGazetteer();
+const homilyShelves = loadHomilyShelves();
 const release = releaseCorroborated(acta.result, allDocs, createFromActa(acta.result, allDocs, undefined, undefined, pinIndex),
-  acta.entries, gazetteer, pinIndex, loadHomilyShelves());
+  acta.entries, gazetteer, pinIndex, homilyShelves);
 const creation = release.creation;
 {
   const byReason = new Map<string, number>();
@@ -502,6 +505,20 @@ console.log(`With the Angelus: ${applyWithAngelus(allDocs).length} addresses and
     `Places: ${p.placed} homilies and addresses placed (${p.carried} carried, ${p.near} near); withheld: `
     + `${p.unresolved.length} unresolved, ${p.ambiguous.length} ambiguous, ${p.twoPlaces.length} two places, ${p.conflicting.length} conflicting, ${p.sharedPage.length} on a shared page`,
   );
+
+  // The homilies cross-match (spec 2026-12-27-homilies-cross-match-design.md §5.5, §5.6): the shelf items joined to the
+  // final records, every id and place now final, and each join written: `homilies` in alsoShelvedAs, the shelf's page
+  // where the join is not by the record's own, and a place from the shelf title where the record has none and the
+  // reader withheld none (tools/src/crossmatch/apply.ts). The cross-match report lists every outcome.
+  const join = joinHomilies(homilyShelves, allDocs, placedHolds(creation.held, acta.entries, gazetteer), gazetteer);
+  const applied = applyHomilyJoins(join, HOMILIES_RETRIEVED, p);
+  const by = (k: string) => join.joins.filter((j) => j.by === k).length;
+  console.log(
+    `Homilies cross-match: ${join.joins.length} joins (${by('url')} by url, ${by('single')} single, ${by('place')} by place, ${by('curated')} curated), `
+    + `${applied.written} records written, ${applied.placesAdded} places added from vatican.va, ${join.placeDisagreements.length} Acta places the shelf title disagrees with (kept)`,
+  );
+  // A line the join would still release is one the release pass did not create: a finding for review, never silent.
+  for (const x of join.releasable) console.warn(`Homilies cross-match: a held line still releasable at ${citeRef(x.hold.entry)} (${x.item.url})`);
 }
 
 // Regenerate from scratch so a stale file from a removed reassignment cannot linger

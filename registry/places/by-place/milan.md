@@ -9,12 +9,13 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Mediolani*
 
-3 documents.
+4 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1983-05-20` † | Mediolani, in area Cathedralis basilicae habita, occasione oblata Populi ex universa Italica natione conventus ad Christi Corpus adorandum | discourse-address | `rp:ioannes-paulus-ii` | 1983-05-20 | *Address at [Milan](milan.md), 20 May 1983*, in area Cathedralis basilicae | *Mediolani* | AAS 75/I (1983) 824 |
 | `mag:ioannes-paulus-ii/discourse-address-1983-05-22` † | Mediolani habita a Summo Pontifice sacris litante occasione oblata XX Eucharistici ex universa Italica natione conventus | discourse-address | `rp:ioannes-paulus-ii` | 1983-05-22 | *Address at [Milan](milan.md), 22 May 1983* | *Mediolani* | AAS 75/I (1983) 827 |
 | `mag:benedictus-xvi/discourse-address-2012-06-01-1` † | Mediolani, dum Beatissimus Pater cives in Cathedrali area convenit | discourse-address | `rp:benedictus-xvi` | 2012-06-01 | *Address at [Milan](milan.md), 1 June 2012* | *Mediolani* | AAS 104 (2012) 555 |
+| `mag:franciscus-i/homily-2017-03-25` † | In visitatione pastorali in Archidioecesi Mediolanensi. In Missa in Hortis Modiciae | homily | `rp:franciscus-i` | 2017-03-25 | *Homily at [Milan](milan.md), 25 March 2017* | *Milano* | AAS 109 (2017) 351 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

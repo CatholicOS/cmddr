@@ -9,7 +9,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Asisii*, *Assisii*
 
-4 documents.
+5 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -17,5 +17,6 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:benedictus-xvi/homily-2007-06-07-2` † | Assisii habita in celebratione VIII Centenarii a conversione Sancti Francisci Assisiensis | homily | `rp:benedictus-xvi` | 2007-06-07 | *Homily at [Assisi](assisi.md), 7 June 2007* | *Assisii* | AAS 99 (2007) 661 |
 | `mag:franciscus-i/discourse-address-2013-10-04-1` † | Iter pastorale in Asisium. Asisii, ad pauperes in aula Episcopii vulgo « della Spoliazione » | discourse-address | `rp:franciscus-i` | 2013-10-04 | *Address at [Assisi](assisi.md), 4 October 2013* | *Asisii* | AAS 105 (2013) 916 |
 | `mag:franciscus-i/discourse-address-2013-10-04-2` † | Asisii, dum iuvenes apud Basilicam S. Mariae Angelorum convenit | discourse-address | `rp:franciscus-i` | 2013-10-04 | *Address at [Assisi](assisi.md), 4 October 2013* | *Asisii* | AAS 105 (2013) 920 |
+| `mag:franciscus-i/homily-2013-10-04` † | Iter pastorale in Asisium. Dum Sacra Synaxis apud Plateam vulgo « S. Francesco » celebratur | homily | `rp:franciscus-i` | 2013-10-04 | *Homily at [Assisi](assisi.md), 4 October 2013* | *Assisi* | AAS 105 (2013) 883 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

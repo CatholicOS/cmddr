@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [France](../by-country/FR.md) (`FR`)
 - Printed in the AAS index as: *Massiliae*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:franciscus-i/discourse-address-2023-09-22` † | Temporis momentum meditationis cum Moderatoribus Religionum apud Memorialem nautis et profugis in mari dispersis dicatum (Massiliae) | discourse-address | `rp:franciscus-i` | 2023-09-22 | *Address at [Marseille](marseille.md), 22 September 2023* | *Massiliae* | AAS 115 (2023) 1134 |
+| `mag:franciscus-i/homily-2023-09-23` † | Sancta Missa (in campo institutionis athleticae v.d. Vélodrome, Massiliae) | homily | `rp:franciscus-i` | 2023-09-23 | *Homily at [Marseille](marseille.md), 23 September 2023* | *Marsiglia* | AAS 115 (2023) 1147 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

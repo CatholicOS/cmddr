@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Portugal](../by-country/PT.md) (`PT`)
 - Printed in the AAS index as: *Portu Cale*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:benedictus-xvi/homily-2008-06-15` † | In eucharistica celebratione apud Portum Brundisinum | homily | `rp:benedictus-xvi` | 2008-06-15 | *Homily at [Porto](porto.md), 15 June 2008* | *Porto* | AAS 100 (2008) 449 |
 | `mag:benedictus-xvi/homily-2010-05-14` † | Iter Apostolicum in Lusitaniam:In Portu Cale dum peragitur celebratio eucharistica in area apud latam viam vulgo « dos Aliados » | homily | `rp:benedictus-xvi` | 2010-05-14 | *Homily at [Porto](porto.md), 14 May 2010* | *Portu Cale* | AAS 102 (2010) 328 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

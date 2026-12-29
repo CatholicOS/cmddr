@@ -9,7 +9,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Thailand](../by-country/TH.md) (`TH`)
 - Printed in the AAS index as: *Bancokii*
 
-7 documents.
+8 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -20,5 +20,6 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:franciscus-i/homily-2019-11-21` † | In Missa in Nationali Campo institutionis athleticae v.d. Supachalasai Bancokii | homily | `rp:franciscus-i` | 2019-11-21 | *Homily at [Bangkok](bangkok.md), 21 November 2019*, in Nationali Campo institutionis athleticae v.d Supachalasai | *Bancokii* | AAS 111 (2019) 1942 |
 | `mag:franciscus-i/discourse-address-2019-11-22-1` † | Occursus cum Presbyteris, Viris et Mulieribus Religiosis, cum Seminarii Tironibus et Catechistis in paroecia Sancti Petri (Bancokii) | discourse-address | `rp:franciscus-i` | 2019-11-22 | *Address at [Bangkok](bangkok.md), 22 November 2019* | *Bancokii* | AAS 111 (2019) 1945 |
 | `mag:franciscus-i/discourse-address-2019-11-22-2` † | Occursus cum Episcopis Thailandiae et FABC in Sanctuarii Templo Beati Nicolai Bunkerd Kitbamrung (Bancokii) | discourse-address | `rp:franciscus-i` | 2019-11-22 | *Address at [Bangkok](bangkok.md), 22 November 2019* | *Bancokii* | AAS 111 (2019) 1950 |
+| `mag:franciscus-i/homily-2019-11-22` † | In Missa cum Iuvenibus in cathedrali Templo Assumptionis BMV Bancokii | homily | `rp:franciscus-i` | 2019-11-22 | *Homily at [Bangkok](bangkok.md), 22 November 2019* | *Bangkok* | AAS 111 (2019) 1960 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

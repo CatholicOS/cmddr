@@ -11,7 +11,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Printed in the AAS index as: *Basilica Ostiensi*, *basilica Ostiensi*, *Basilica Patriarchali S. Pauli*, *Basilica S. Pauli*, *Basilica Sancti Pauli*, *Patriarchali Basilica Ostiensi*
 - Printed in the act's text as: *Rome, from Saint Paul Without the Walls*
 
-15 documents.
+17 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -30,5 +30,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/discourse-address-2001-01-25` † | In basilica Ostiensi habita | discourse-address | `rp:ioannes-paulus-ii` | 2001-01-25 | *Address at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 25 January 2001* | *basilica Ostiensi* | AAS 93 (2001) 344 |
 | `mag:benedictus-xvi/discourse-address-2005-05-07` † | In Basilica Sancti Pauli | discourse-address | `rp:benedictus-xvi` | 2005-05-07 | *Address at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 7 May 2005* | *Basilica Sancti Pauli* | AAS 97 (2005) 744 |
 | `mag:benedictus-xvi/homily-2007-01-25` † | In festo Conversionis Sancti Pauli, in Basilica Ostiensi | homily | `rp:benedictus-xvi` | 2007-01-25 | *Homily at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 25 January 2007* | *Basilica Ostiensi* | AAS 99 (2007) 68 |
+| `mag:benedictus-xvi/homily-2008-06-28` † | In inauguratione Anni Paulini apud Basilicam Sancti Pauli extra Moenia | homily | `rp:benedictus-xvi` | 2008-06-28 | *Homily at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 28 June 2008* | *Basilica di San Paolo Fuori le Mura* | AAS 100 (2008) 454 |
+| `mag:benedictus-xvi/homily-2009-06-28` † | In primis Vesperis Sollemnitatis Sanctorum Petri et Pauli Apostolorum | homily | `rp:benedictus-xvi` | 2009-06-28 | *Homily at [St. Paul Outside the Walls](st-pauls-outside-the-walls.md), 28 June 2009* | *Basilica di San Paolo Fuori le Mura* | AAS 101 (2009) 591 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

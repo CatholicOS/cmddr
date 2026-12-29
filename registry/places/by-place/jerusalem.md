@@ -11,10 +11,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 
 Jerusalem lies in no single country: its acts are listed on the page of each of [Israel](../by-country/IL.md) and [Palestine](../by-country/PS.md) (places and journeys spec §7a).
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-2000-03-26` † | Hierosolymae, ad Sancti Sepulcri | discourse-address | `rp:ioannes-paulus-ii` | 2000-03-26 | *Address at [Jerusalem](jerusalem.md), 26 March 2000* | *Hierosolymae* | AAS 92 (2000) 625 |
+| `mag:benedictus-xvi/homily-2009-05-12` † | In Eucharistica celebratione apud Vallem Iosaphat | homily | `rp:benedictus-xvi` | 2009-05-12 | *Homily at [Jerusalem](jerusalem.md), 12 May 2009* | *Gerusalemme* | AAS 101 (2009) 472 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

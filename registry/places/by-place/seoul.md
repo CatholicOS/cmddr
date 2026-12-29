@@ -9,7 +9,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [South Korea](../by-country/KR.md) (`KR`)
 - Printed in the AAS index as: *Seuli*
 
-4 documents.
+6 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -17,5 +17,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 | `mag:ioannes-paulus-ii/homily-1984-05-06-1` † | Seuli, ob decretos Coreanis martyribus Sanctorum caelitum ho- | homily | `rp:ioannes-paulus-ii` | 1984-05-06 | *Homily at [Seoul](seoul.md), 6 May 1984* | *Seuli* | AAS 76 (1984) 990 |
 | `mag:ioannes-paulus-ii/homily-1984-05-06-2` † | Seuli, ad eos qui conventui pastorali ex universa Corea inter- | homily | `rp:ioannes-paulus-ii` | 1984-05-06 | *Homily at [Seoul](seoul.md), 6 May 1984* | *Seuli* | AAS 76 (1984) 994 |
 | `mag:ioannes-paulus-ii/homily-1989-10-08` † | Seuli, exeunte XLIV Eucharistico ab omnibus nationibus conventu | homily (with the Angelus) | `rp:ioannes-paulus-ii` | 1989-10-08 | *Homily with the Angelus at [Seoul](seoul.md), 8 October 1989* | *Seuli* | AAS 82 (1990) 157 |
+| `mag:franciscus-i/homily-2014-08-16` † | Occasione Beatificationis CXXIV Martyrum Coreanorum apud Portam vulgo Gwanghwamun Seuli | homily | `rp:franciscus-i` | 2014-08-16 | *Homily at [Seoul](seoul.md), 16 August 2014* | *Seoul* | AAS 106 (2014) 683 |
+| `mag:franciscus-i/homily-2014-08-18` † | Apud Cathedralem ecclesiam vici Myeongong Seuli Eucharistiam pro pace et concordiae reconciliatione in Corea celebratio | homily | `rp:franciscus-i` | 2014-08-18 | *Homily at [Seoul](seoul.md), 18 August 2014* | *Seoul* | AAS 106 (2014) 689 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,13 +9,15 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [France](../by-country/FR.md) (`FR`)
 - Printed in the AAS index as: *Lapurdi*, *Lapurdi, in Gallia*
 
-4 documents.
+6 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1983-08-14` † | Lapurdi, in Gallia, in area templi Sanctuarii Immaculatae V. M. | discourse-address | `rp:ioannes-paulus-ii` | 1983-08-14 | *Address at [Lourdes](lourdes.md), 14 August 1983*, in area templi Sanctuarii Immaculatae V. M. | *Lapurdi, in Gallia* | AAS 76 (1984) 32 |
 | `mag:ioannes-paulus-ii/discourse-address-1983-08-15` † | Lapurdi, in Gallia, in Sollemnitate Assumptionis B. Virginis Mariae | discourse-address | `rp:ioannes-paulus-ii` | 1983-08-15 | *Address at [Lourdes](lourdes.md), 15 August 1983* | *Lapurdi, in Gallia* | AAS 76 (1984) 38 |
+| `mag:ioannes-paulus-ii/homily-2004-08-15` † | Homilia Lapurdi habita | homily | `rp:ioannes-paulus-ii` | 2004-08-15 | *Homily at [Lourdes](lourdes.md), 15 August 2004* | *Lourdes* | AAS 96 (2004) 932 |
 | `mag:benedictus-xvi/homily-2008-09-14-1` † | Lapurdi in eucharistica celebratione occasione CL anniversariae memoriae ab Apparitionibus Beatae Mariae Virginis | homily | `rp:benedictus-xvi` | 2008-09-14 | *Homily at [Lourdes](lourdes.md), 14 September 2008* | *Lapurdi* | AAS 100 (2008) 700 |
 | `mag:benedictus-xvi/homily-2008-09-15` † | Lapurdi in celebratione apud forum Basilicae habita | homily | `rp:benedictus-xvi` | 2008-09-15 | *Homily at [Lourdes](lourdes.md), 15 September 2008* | *Lapurdi* | AAS 100 (2008) 710 |
+| `mag:benedictus-xvi/homily-2010-02-11` † | Recurrente XVIII Internationali Die Infirmis dicato | homily | `rp:benedictus-xvi` | 2010-02-11 | *Homily at [Lourdes](lourdes.md), 11 February 2010* | *Lourdes* | AAS 102 (2010) 143 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

@@ -9,11 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Barii*
 
-2 documents.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1984-02-26` † | Barii ad Christifideles congregatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1984-02-26 | *Address at [Bari](bari.md), 26 February 1984* | *Barii* | AAS 76 (1984) 661 |
 | `mag:benedictus-xvi/homily-2005-05-29` † | Barii habita in conclusione XXIV Conventus Eucharistici Italicae Nationis, die 29 mensis Maii | homily | `rp:benedictus-xvi` | 2005-05-29 | *Homily at [Bari](bari.md), 29 May 2005* | *Barii* | AAS 97 (2005) 785 |
+| `mag:franciscus-i/homily-2020-02-23` † | In celebratione Eucharistica occasione visitationis urbis Barii in Occursu meditationis et spiritualitatis « Mediterraneum veluti pacis confinium » | homily | `rp:franciscus-i` | 2020-02-23 | *Homily at [Bari](bari.md), 23 February 2020* | *Bari* | AAS 112 (2020) 278 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

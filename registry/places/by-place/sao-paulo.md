@@ -9,12 +9,26 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Brazil](../by-country/BR.md) (`BR`)
 - Printed in the AAS index as: *Paulopoli*
 
-3 documents.
+17 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:ioannes-xxiii/homily-1959-01-25` † | Habita inter Missarum sollemnia in festo conversionis S. Pauli Apostoli, cum primum ad Patriarchalem Basilicam Ostiensem Summus Pontifex se contulit | homily | `rp:ioannes-xxiii` | 1959-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 1959* | *San Paolo* | AAS 51 (1959) 70 |
 | `mag:ioannes-paulus-ii/discourse-address-1980-07-03` † | Ad Religiosarum instituta Paulopoli habita | discourse-address | `rp:ioannes-paulus-ii` | 1980-07-03 | *Address at [São Paulo](sao-paulo.md), 3 July 1980* | *Paulopoli* | AAS 72 (1980) 881 |
 | `mag:ioannes-paulus-ii/discourse-address-1980-07-04-1` † | Ad opifices Paulopoli habita | discourse-address | `rp:ioannes-paulus-ii` | 1980-07-04 | *Address at [São Paulo](sao-paulo.md), 4 July 1980* | *Paulopoli* | AAS 72 (1980) 887 |
 | `mag:ioannes-paulus-ii/discourse-address-1980-07-04-2` † | Ad Religiosorum instituta Paulopoli habita. vita regularis utique renovanda non autem relaxanda | discourse-address | `rp:ioannes-paulus-ii` | 1980-07-04 | *Address at [São Paulo](sao-paulo.md), 4 July 1980* | *Paulopoli* | AAS 72 (1980) 896 |
+| `mag:benedictus-xvi/homily-2007-05-11` † | Conventus Paulopoli habitus cum Brasiliae Episcopis apud Cathedralem ecclesiam | homily | `rp:benedictus-xvi` | 2007-05-11 | *Homily at [São Paulo](sao-paulo.md), 11 May 2007* | *São Paulo* | AAS 99 (2007) 425 |
+| `mag:benedictus-xvi/homily-2010-01-25` † | In celebratione Vesperarum occurrente Festo Conversionis Sancti Pauli Apostoli | homily | `rp:benedictus-xvi` | 2010-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2010* | *San Paolo* | AAS 102 (2010) 81 |
+| `mag:benedictus-xvi/homily-2011-01-25` † | In Vesperarum celebratione occurrente Festo Conversionis Sancti Pauli Apostoli | homily | `rp:benedictus-xvi` | 2011-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2011* | *San Paolo* | AAS 103 (2011) 92 |
+| `mag:benedictus-xvi/homily-2013-01-25` † | Ad Vesperas in Sollemnitate Conversionis Sancti Pauli Apostoli, hebdomada precationis pro Christianorum Unitate expleta | homily | `rp:benedictus-xvi` | 2013-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2013* | *San Paolo* | AAS 105 (2013) 154 |
+| `mag:franciscus-i/homily-2014-01-25` † | Exeunte Hebdomada Precationis pro Unitate Christianorum | homily | `rp:franciscus-i` | 2014-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2014* | *San Paolo* | AAS 106 (2014) 69 |
+| `mag:franciscus-i/homily-2015-01-25` † | Ad secundas Vesperas in Sollemnitate conversionis Sancti Pauli Apostoli | homily | `rp:franciscus-i` | 2015-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2015* | *San Paolo* | AAS 107 (2015) 149 |
+| `mag:franciscus-i/homily-2016-01-25` † | Occasione celebrationis II Vesperarum in Festo Conversionis Sancti Pauli Apostoli, Hebdomada Orationis pro Unitate Christianorum exeunte | homily | `rp:franciscus-i` | 2016-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2016* | *San Paolo* | AAS 108 (2016) 110 |
+| `mag:franciscus-i/homily-2017-01-25` † | In celebratione secundarum Vesperarum, occurrente Sollemnitate Conversionis Sancti Pauli Apostoli, in conclusione Hebdomadae Orationum pro Christianorum Unitate | homily | `rp:franciscus-i` | 2017-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2017* | *San Paolo* | AAS 109 (2017) 122 |
+| `mag:franciscus-i/homily-2020-01-25` † | Occasione celebrationis secundarum Vesperarum in festo Conversionis S. Pauli Apostoli in conclusione LIII Hebdomadae precum pro Unitate Christianorum | homily | `rp:franciscus-i` | 2020-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2020* | *San Paolo* | AAS 112 (2020) 138 |
+| `mag:franciscus-i/homily-2021-01-25` † | Occasione celebrationis secundarum Vesperarum in festo Conversionis S. Pauli Apostoli in conclusione LIV Hebdomadae precum pro Unitate Christianorum | homily | `rp:franciscus-i` | 2021-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2021* | *San Paolo* | AAS 113 (2021) 190 |
+| `mag:franciscus-i/homily-2022-01-25` † | In celebratione secundarum Vesperarum in festo Conversionis S. Pauli Apostoli, exeunte LV Hebdomada precum pro Unitate Christianorum | homily | `rp:franciscus-i` | 2022-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2022* | *San Paolo* | AAS 114 (2022) 222 |
+| `mag:franciscus-i/homily-2023-01-25` † | In celebratione secundarum Vesperarum in festo Conversionis S. Pauli Apostoli, exeunte LVI Hebdomada precum pro Unitate Christianorum | homily | `rp:franciscus-i` | 2023-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2023* | *San Paolo* | AAS 115 (2023) 145 |
+| `mag:franciscus-i/homily-2024-01-25` † | In celebratione secundarum Vesperarum in festo Conversionis S. Pauli Apostoli, exeunte LVII Hebdomada precum pro Unitate Christianorum | homily | `rp:franciscus-i` | 2024-01-25 | *Homily at [São Paulo](sao-paulo.md), 25 January 2024* | *San Paolo* | AAS 116 (2024) 203 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

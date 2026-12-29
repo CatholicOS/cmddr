@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Mongolia](../by-country/MN.md) (`MN`)
 - Printed in the AAS index as: *Ulanbatoriae*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `mag:franciscus-i/homily-2023-09-03` † | Sancta Missa (in campo institutionis athleticae v.d. Steppe Arena, Ulanbatoriae) | homily | `rp:franciscus-i` | 2023-09-03 | *Homily at [Ulaanbaatar](ulaanbaatar.md), 3 September 2023* | *Ulaanbaatar* | AAS 115 (2023) 1121 |
 | `mag:franciscus-i/discourse-address-2023-09-04` † | Occursus cum Operatoribus Caritatis et Inauguratio Domus Misericordiarum (Ulanbatoriae) | discourse-address | `rp:franciscus-i` | 2023-09-04 | *Address at [Ulaanbaatar](ulaanbaatar.md), 4 September 2023* | *Ulanbatoriae* | AAS 115 (2023) 1126 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

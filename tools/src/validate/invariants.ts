@@ -2,7 +2,7 @@ import { slugify } from '../slug.js';
 import { MINTED_ID_RE, PROVISIONAL_ID_RE, parseId, issuerLocalPart } from '../ids.js';
 import { KNOWN_PONTIFF_IDS, KNOWN_COUNCIL_IDS, KNOWN_SYNOD_IDS } from '../mappings/index.js';
 import { ACTA_SHARED_PAGES } from '../acta/curation.js';
-import { PLACE_GENRES, TEXT_PLACE_GENRES, type DocumentRecord } from '../types.js';
+import { PLACE_GENRES, TEXT_PLACE_GENRES, VATICAN_PLACE_GENRES, type DocumentRecord } from '../types.js';
 
 export interface Violation { rule: number; id: string; message: string }
 
@@ -117,6 +117,9 @@ export function acceptedPlaceIds(gazetteer: Readonly<Record<string, { status: st
  * the accepted ids of data/gazetteer.json (acceptedPlaceIds), is what invariant 26 resolves
  * `place.id` against; without it only the genre half of 26 is checked.
  */
+/** The homilies-shelf page of a joined record (rule 29): all four or none. */
+const SHELF_PAGE_FIELDS = ['shelfUrl', 'shelfLanguages', 'shelfTitle', 'shelfRetrieved'] as const;
+
 export function checkDocuments(
   docs: DocumentRecord[], genres: GenreLike[], keywords: KeywordLike[] = [],
   series: SeriesLike[] = [], places?: ReadonlySet<string>,
@@ -355,15 +358,35 @@ export function checkDocuments(
     // null is malformed: the schema reports it, and the record's other checks go on.
     if (d.place !== undefined && d.place !== null) {
       // A common declaration's place is read from its own text (TEXT_PLACE_GENRES, source `acta-text`), the
-      // others' from the index (`aas-index`): each source on its own genres only.
-      const fromText = d.place.source === 'acta-text';
-      if (d.genre === null || !(fromText ? TEXT_PLACE_GENRES : PLACE_GENRES).has(d.genre)) {
-        out.push({ rule: 26, id: d.id, message: fromText
+      // others' from the index (`aas-index`); a place from a vatican.va page's title (`vatican.va`, homilies
+      // cross-match spec §5.5, §8.2) stands on a homily or a common declaration (VATICAN_PLACE_GENRES): each
+      // source on its own genres only.
+      const src = d.place.source;
+      const allowed = src === 'acta-text' ? TEXT_PLACE_GENRES : src === 'vatican.va' ? VATICAN_PLACE_GENRES : PLACE_GENRES;
+      if (d.genre === null || !allowed.has(d.genre)) {
+        out.push({ rule: 26, id: d.id, message: src === 'acta-text'
           ? `place read from the act's text on genre ${d.genre ?? 'null'}: only common-declaration takes one`
-          : `place on genre ${d.genre ?? 'null'}: only homily, discourse-address and angelus take one from the index` });
+          : src === 'vatican.va'
+            ? `place from vatican.va on genre ${d.genre ?? 'null'}: only homily and common-declaration take one`
+            : `place on genre ${d.genre ?? 'null'}: only homily, discourse-address and angelus take one from the index` });
       }
       if (places !== undefined && !places.has(d.place.id)) {
         out.push({ rule: 26, id: d.id, message: `place.id '${d.place.id}' is not a resolved place of data/gazetteer.json` });
+      }
+    }
+
+    // Rule 29 (homilies cross-match spec §5.5): a joined record's homilies-shelf page. `shelfUrl`, `shelfLanguages`,
+    // `shelfTitle` and `shelfRetrieved` are written together by applyHomilyJoins, and only with `homilies` in
+    // `alsoShelvedAs`; `homilies` there needs none of them (a join by the record's own page writes none). The only
+    // invariant that reads the four, which bear on nothing but where vatican.va also files the act.
+    {
+      const s = d.source as Record<string, unknown> | undefined;
+      const present = SHELF_PAGE_FIELDS.filter((f) => s?.[f] !== undefined);
+      if (present.length > 0 && present.length < SHELF_PAGE_FIELDS.length) {
+        out.push({ rule: 29, id: d.id, message: `source carries ${present.join(', ')} without ${SHELF_PAGE_FIELDS.filter((f) => !present.includes(f)).join(', ')}: the four stand together` });
+      }
+      if (present.length > 0 && !(Array.isArray(s?.alsoShelvedAs) && (s!.alsoShelvedAs as unknown[]).includes('homilies'))) {
+        out.push({ rule: 29, id: d.id, message: `source carries ${present.join(', ')} without 'homilies' in alsoShelvedAs` });
       }
     }
 

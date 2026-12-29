@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Sancti Ioannis Rotundi*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:benedictus-xvi/homily-2009-06-21` † | In Eucharistica celebratione apud Sanctuarium Sancti Pii a Pietrelcina, in urbe Sancti Ioannis Rotundi | homily | `rp:benedictus-xvi` | 2009-06-21 | *Homily at [San Giovanni Rotondo](san-giovanni-rotondo.md), 21 June 2009* | *Sancti Ioannis Rotundi* | AAS 101 (2009) 587 |
+| `mag:franciscus-i/homily-2018-03-17` † | In Sancta Missa celebrata in platea ante ecclesiam sancti Pii in Oppido S. Ioannis Rotundo, in Visitatione Pastorali ob C anniversariam memoriam apparitionis stigmatum permanentium et L obitus s. Pii de Pietrelcina | homily | `rp:franciscus-i` | 2018-03-17 | *Homily at [San Giovanni Rotondo](san-giovanni-rotondo.md), 17 March 2018* | *San Giovanni Rotondo* | AAS 110 (2018) 481 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

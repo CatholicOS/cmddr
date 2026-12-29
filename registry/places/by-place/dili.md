@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Timor-Leste](../by-country/TL.md) (`TL`)
 - Printed in the AAS index as: *Dilii*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1989-10-12` † | Dilii, infra Missam | homily | `rp:ioannes-paulus-ii` | 1989-10-12 | *Homily at [Dili](dili.md), 12 October 1989* | *Dilii* | AAS 82 (1990) 169 |
+| `mag:franciscus-i/homily-2024-09-10` † | In Sancta Missa in planitia loci v.d. Taci Tolu (Dilii, Timoria Orientalis) | homily | `rp:franciscus-i` | 2024-09-10 | *Homily at [Dili](dili.md), 10 September 2024* | *Dili* | AAS 116 (2024) 1284 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

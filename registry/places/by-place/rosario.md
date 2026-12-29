@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Argentina](../by-country/AR.md) (`AR`)
 - Printed in the AAS index as: *Rosarii*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1987-04-11` † | Rosarii, christifidelibus | homily | `rp:ioannes-paulus-ii` | 1987-04-11 | *Homily at [Rosario](rosario.md), 11 April 1987* | *Rosarii* | AAS 80 (1988) 221 |
+| `mag:franciscus-i/homily-2016-10-16` † | Occasione Canonizationis septem Beatorum | homily | `rp:franciscus-i` | 2016-10-16 | *Homily at [Rosario](rosario.md), 16 October 2016* | *Rosario* | AAS 108 (2016) 1209 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

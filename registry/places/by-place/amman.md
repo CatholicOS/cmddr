@@ -9,10 +9,12 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Jordan](../by-country/JO.md) (`JO`)
 - Printed in the AAS index as: *Ammana*
 
-1 document.
+3 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:benedictus-xvi/discourse-address-2009-05-08-3` † | Dum invisit Centrum « Regina Pacis » in urbe Ammana | discourse-address | `rp:benedictus-xvi` | 2009-05-08 | *Address at [Amman](amman.md), 8 May 2009* | *Ammana* | AAS 101 (2009) 504 |
+| `mag:benedictus-xvi/homily-2009-05-10` † | In Eucharistica celebratione apud internationale Stadium urbis Ammanae | homily | `rp:benedictus-xvi` | 2009-05-10 | *Homily at [Amman](amman.md), 10 May 2009* | *Amman* | AAS 101 (2009) 469 |
+| `mag:franciscus-i/homily-2014-05-24` † | Iter Apostolicum in Loca Sancta. Hom. S.P. dum Sacram Synaxim apud Internationale Stadium Philadelphiae Iordaniae celebrat | homily | `rp:franciscus-i` | 2014-05-24 | *Homily at [Amman](amman.md), 24 May 2014* | *Amman* | AAS 106 (2014) 458 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

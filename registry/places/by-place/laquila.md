@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Aquilae in Italia*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1980-08-30` † | Aquilae in Italia habita, sexto expleto saeculo a nativitate S. Bernardini Senensis, presbyteri | homily | `rp:ioannes-paulus-ii` | 1980-08-30 | *Homily at [L'Aquila](laquila.md), 30 August 1980* | *Aquilae in Italia* | AAS 72 (1980) 989 |
+| `mag:franciscus-i/homily-2022-08-28` † | In Sancta Missa occasione Visitationis Pastoralis Aquilae | homily | `rp:franciscus-i` | 2022-08-28 | *Homily at [L'Aquila](laquila.md), 28 August 2022* | *L’Aquila* | AAS 114 (2022) 1122 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

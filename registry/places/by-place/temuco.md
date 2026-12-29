@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Chile](../by-country/CL.md) (`CL`)
 - Printed in the AAS index as: *Temuci, in Chilia*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1987-04-05` † | Temuci, in Chilia, autocthonibus et agricolis | homily | `rp:ioannes-paulus-ii` | 1987-04-05 | *Homily at [Temuco](temuco.md), 5 April 1987* | *Temuci, in Chilia* | AAS 80 (1988) 178 |
+| `mag:franciscus-i/homily-2018-01-17` † | In celebratione eucharistica in Aëroportu vulgo « Maquehue » Temuci | homily | `rp:franciscus-i` | 2018-01-17 | *Homily at [Temuco](temuco.md), 17 January 2018* | *Temuco* | AAS 110 (2018) 277 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

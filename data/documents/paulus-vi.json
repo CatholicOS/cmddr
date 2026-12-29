@@ -4190,7 +4190,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
       "shelf": "aas/1964",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1964/documents/hf_p-vi_hom_19640326_in-coena-domini.html",
+      "shelfLanguages": [
+        "ES",
+        "IT"
+      ],
+      "shelfTitle": "26 marzo 1964: Santa Messa «in Coena Domini»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -4749,7 +4759,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
       "shelf": "aas/1964",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1964/documents/hf_p-vi_hom_19640517_pentecoste.html",
+      "shelfLanguages": [
+        "ES",
+        "IT"
+      ],
+      "shelfTitle": "17 maggio 1964: Festività di Pentecoste",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6416,7 +6436,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-56-1964-ocr.pdf",
       "shelf": "aas/1964",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/es/homilies/1964/documents/hf_p-vi_hom_19641018_martiri-uganda.html",
+      "shelfLanguages": [
+        "ES",
+        "LA"
+      ],
+      "shelfTitle": "18 ottobre 1964: In onore dei martiri dell'Uganda",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -9166,7 +9196,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
       "shelf": "aas/1965",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1965/documents/hf_p-vi_hom_19650415.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "15 aprile 1965: In Coena Domini",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9740,7 +9779,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
       "shelf": "aas/1965",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1965/documents/hf_p-vi_hom_19650606_pentecoste.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "6 giugno 1965: Pentecoste",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -9766,7 +9814,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
       "shelf": "aas/1965",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1965/documents/hf_p-vi_hom_19650610_pisa.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "10 giugno 1965: XVII Congresso Eucaristico Nazionale d' Italia",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11318,7 +11375,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-57-1965-ocr.pdf",
       "shelf": "aas/1965",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1965/documents/hf_p-vi_hom_19651028_documenti-conciliari.html",
+      "shelfLanguages": [
+        "IT",
+        "LA",
+        "PT"
+      ],
+      "shelfTitle": "28 ottobre 1965: Promulgazione di cinque documenti conciliari del Vaticano II",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -13905,7 +13973,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-58-1966-ocr.pdf",
       "shelf": "aas/1966",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1966/documents/hf_p-vi_hom_19660407.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "7 aprile 1966: Santa Messa «in Coena Domini» nell'Arcibasilica Lateranense",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -18271,7 +18348,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
       "shelf": "aas/1967",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19670323.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "23 marzo 1967: «Missa in Coena Domini» nell'Arcibasilica Lateranense",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -19347,7 +19433,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
       "shelf": "aas/1967",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19670513.html",
+      "shelfLanguages": [
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "13 maggio 1967:Pellegrinaggio al Santuario di Nostra Signora di Fátima - Santa Messa nella Basilica di Fátima",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -20711,7 +20807,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
       "shelf": "aas/1967",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19670726.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "26 luglio 1967:Viaggio Apostolico ad Istanbul, Efeso e Smirne - Santa Messa nella Chiesa di Sant'Antonio ad Istanbul",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -23070,7 +23175,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-60-1968-ocr.pdf",
       "shelf": "aas/1968",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1968/documents/hf_p-vi_hom_19680411.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "11 aprile 1968: «Missa in Coena Domini» nell'Arcibasilica Lateranense",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -26684,7 +26798,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-61-1969-ocr.pdf",
       "shelf": "aas/1969",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1969/documents/hf_p-vi_hom_03041969.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "3 aprile 1969: Santa Messa in «Cena Domini»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -29788,7 +29911,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
       "shelf": "aas/1970",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19700125.html",
+      "shelfLanguages": [
+        "ES",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 gennaio 1970: Santa Messa di Canonizzazione di Maria Soledad Torres Acosta",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -30399,7 +30533,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
       "shelf": "aas/1970",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19700326.html",
+      "shelfLanguages": [
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "26 marzo 1970: Santa Messa nella Cena del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -30861,7 +31005,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
       "shelf": "aas/1970",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19700503.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "3 maggio 1970: Santa Messa di Canonizzazione di don Leonardo Murialdo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -30998,7 +31151,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
       "shelf": "aas/1970",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19700510.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "10 maggio 1970: Santa Messa di Canonizzazione della Beata Maria Vittoria Teresa Courdec",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -31278,7 +31440,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
       "shelf": "aas/1970",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19700531.html",
+      "shelfLanguages": [
+        "ES",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "31 maggio 1970: Santa Messa di Canonizzazione del Beato Giovanni d'Avila",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -31562,7 +31735,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
       "shelf": "aas/1970",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19700621.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "21 giugno 1970: Santa Messa di Canonizzazione di quattro martiri",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -32144,7 +32326,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
       "shelf": "aas/1970",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19700927.html",
+      "shelfLanguages": [
+        "ES",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "27 settembre 1970: Proclamazione di Santa Teresa d'Avila Dottore della Chiesa",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -32397,7 +32590,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-62-1970-ocr.pdf",
       "shelf": "aas/1970",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701025.html",
+      "shelfLanguages": [
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "25 ottobre 1970: Canonizzazione di quaranta martiri dell'Inghilterra e del Galles",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -32860,7 +33063,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
       "shelf": "aas/1971",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701129.html",
+      "shelfLanguages": [
+        "EN",
+        "IT"
+      ],
+      "shelfTitle": "29 novembre 1970: Santa Messa al «Quezon circle» di Manila",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -32868,6 +33081,11 @@
       "volume": 63,
       "year": 1971,
       "page": 32
+    },
+    "place": {
+      "id": "manila",
+      "printed": "Manila",
+      "source": "vatican.va"
     }
   },
   {
@@ -32935,7 +33153,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
       "shelf": "aas/1971",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701130_australia.html",
+      "shelfLanguages": [
+        "EN",
+        "IT"
+      ],
+      "shelfTitle": "30 novembre 1970: Santa Messa nella Cattedrale di Santa Maria a Sydney, in Australia",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -33005,7 +33233,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
       "shelf": "aas/1971",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701202.html",
+      "shelfLanguages": [
+        "EN",
+        "IT"
+      ],
+      "shelfTitle": "2 dicembre 1970: Santa Messa ai giovani dell'Australia, Sydney",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -33013,6 +33251,11 @@
       "volume": 63,
       "year": 1971,
       "page": 63
+    },
+    "place": {
+      "id": "sydney",
+      "printed": "Sydney",
+      "source": "vatican.va"
     }
   },
   {
@@ -33026,7 +33269,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
       "shelf": "aas/1971",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701204_hong-kong.html",
+      "shelfLanguages": [
+        "EN",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "4 dicembre 1970: Santa Messa nella «Valle Felice» di Hong Kong",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -33052,7 +33306,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
       "shelf": "aas/1971",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701204_colombo.html",
+      "shelfLanguages": [
+        "EN",
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "4 dicembre 1970: Santa Messa all'Aeroporto di Colombo, capitale di Ceylon",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
@@ -34231,7 +34496,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
       "shelf": "aas/1971",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1971/documents/hf_p-vi_hom_19710408.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "8 aprile 1971: Santa Messa in «Cena Domini»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -34694,7 +34968,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
       "shelf": "aas/1971",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1971/documents/hf_p-vi_hom_19710516.html",
+      "shelfLanguages": [
+        "IT",
+        "PT"
+      ],
+      "shelfTitle": "16 maggio 1971: 80° Anniversario della «Rerum Novarum»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -37549,7 +37833,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-64-1972-ocr.pdf",
       "shelf": "aas/1972",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1972/documents/hf_p-vi_hom_19720330.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "30 marzo 1972: Sacro rito in «Cena Domini»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -41161,7 +41454,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-65-1973-ocr.pdf",
       "shelf": "aas/1973",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1973/documents/hf_p-vi_hom_19730419.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "19 aprile 1973: Sacro rito eucaristico in «Cena Domini»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -44389,7 +44691,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-66-1974-ocr.pdf",
       "shelf": "aas/1974",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1974/documents/hf_p-vi_hom_19740411.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "11 aprile 1974: Santa Messa in «Cena Domini»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -50085,7 +50396,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
       "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1975/documents/hf_p-vi_hom_19751225.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "25 Dicembre 1975: Natale del Signore e rito di chiusura dell'Anno Santo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -51131,7 +51451,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
       "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1976/documents/hf_p-vi_hom_19760502.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "2 maggio 1976: Solenne Beatificazione di Padre Leopoldo da Castelnovo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -51350,7 +51679,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
       "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1976/documents/hf_p-vi_hom_19760527.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "27 maggio 1976: Solennità dell'Ascensione di Nostro Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -51632,7 +51970,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
       "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1976/documents/hf_p-vi_hom_19760629.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "29 giugno 1976: Solenne celebrazione per il XIII anniversario dell'Incoronazione di Paolo VI nella festa dei Santi Apostoli Pietro e Paolo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -51894,7 +52241,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
       "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1976/documents/hf_p-vi_hom_19760808.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "8 agosto 1976:Chiusura del 41° Congresso Eucaristico Internazionale di Filadelfia",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -51902,6 +52258,11 @@
       "volume": 68,
       "year": 1976,
       "page": 558
+    },
+    "place": {
+      "id": "philadelphia",
+      "printed": "Filadelfia",
+      "source": "vatican.va"
     }
   },
   {
@@ -52181,7 +52542,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
       "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1976/documents/hf_p-vi_hom_19761003.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "3 ottobre 1976: Solenne rito di Canonizzazione di Beatrice da Silva Meneses",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -52383,7 +52753,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
       "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1976/documents/hf_p-vi_hom_19761017.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "17 ottobre 1976: Solenne Canonizzazione del Beato Giovanni Ogilvie",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -52627,7 +53006,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
       "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1976/documents/hf_p-vi_hom_19761031.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "31 ottobre 1976: Solenne Concelebrazione in occasione del Convegno Ecclesiale «Evangelizzazione e promozione umana»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -52760,7 +53148,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-68-1976-ocr.pdf",
       "shelf": "aas/1976",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1976/documents/hf_p-vi_hom_19761114.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "14 novembre 1976: Solenne Beatificazione di Maria di Gesù Lopez de Rivas",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -53411,7 +53808,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1976/documents/hf_p-vi_hom_19761225.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "25 dicembre 1976: Solennità del Santo Natale di Nostro Signore Gesù Cristo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -53489,7 +53895,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1977/documents/hf_p-vi_hom_19770101.html",
+      "shelfLanguages": [
+        "DE",
+        "IT"
+      ],
+      "shelfTitle": "1° gennaio 1977: Solennità della Madre di Dio",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -54605,7 +55021,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1977/documents/hf_p-vi_hom_19770403.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "3 aprile 1977: Domenica delle Palme",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -54674,7 +55099,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1977/documents/hf_p-vi_hom_19770407.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "7 aprile 1977: Santa Messa in «Cena Domini»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -55219,7 +55653,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/es/homilies/1977/documents/hf_p-vi_hom_19770508.html",
+      "shelfLanguages": [
+        "ES"
+      ],
+      "shelfTitle": "8 maggio 1977: Beatificazione di María Rosa Molas y Vallvé",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -55609,7 +56052,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1977/documents/hf_p-vi_hom_19770612.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "12 giugno 1977: Solennità del «Corpus Domini»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -55759,7 +56211,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/en/homilies/1977/documents/hf_p-vi_hom_19770619.html",
+      "shelfLanguages": [
+        "EN"
+      ],
+      "shelfTitle": "19 giugno 1977: Canonizzazione di Giovanni Nepomuceno Neumann",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -56253,7 +56714,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1977/documents/hf_p-vi_hom_19770917.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "17 settembre 1977: XIX Congresso Eucaristico Nazionale di Pescara",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -56422,7 +56892,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1977/documents/hf_p-vi_hom_19770930.html",
+      "shelfLanguages": [
+        "IT",
+        "LA"
+      ],
+      "shelfTitle": "30 settembre 1977: Apertura del V Sinodo dei Vescovi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Synodus Episcoporum",
     "acta": {
@@ -56588,7 +57068,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1977/documents/hf_p-vi_hom_19771016.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "16 ottobre 1977: Santa Messa per l'80° compleanno del Santo Padre",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -56799,7 +57288,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-69-1977-ocr.pdf",
       "shelf": "aas/1977",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1977/documents/hf_p-vi_hom_19771030.html",
+      "shelfLanguages": [
+        "ES",
+        "FR",
+        "IT"
+      ],
+      "shelfTitle": "30 ottobre 1977: Beatificazione dei Servi di Dio Mutien-Marie Wiaux e Miguel Febres Cordero",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -57788,7 +58288,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
       "shelf": "aas/1978",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1978/documents/hf_p-vi_hom_19780101.html",
+      "shelfLanguages": [
+        "ES",
+        "FR",
+        "IT"
+      ],
+      "shelfTitle": "1° gennaio 1978: Celebrazione della Messa della Pace nella Basilica di Santa Maria Maggiore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -57796,6 +58307,11 @@
       "volume": 70,
       "year": 1978,
       "page": 89
+    },
+    "place": {
+      "id": "st-mary-major",
+      "printed": "Basilica di Santa Maria Maggiore",
+      "source": "vatican.va"
     }
   },
   {
@@ -58169,7 +58685,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
       "shelf": "aas/1978",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1978/documents/hf_p-vi_hom_19780129.html",
+      "shelfLanguages": [
+        "ES",
+        "FR",
+        "IT"
+      ],
+      "shelfTitle": "29 gennaio 1978: Celebrazione della XXV Giornata Mondiale per i lebbrosi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -58429,7 +58956,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
       "shelf": "aas/1978",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1978/documents/hf_p-vi_hom_19780305.html",
+      "shelfLanguages": [
+        "ES",
+        "FR",
+        "IT"
+      ],
+      "shelfTitle": "5 marzo 1978: Celebrazione del 1° centenario della morte di Pio IX",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -58664,7 +59202,19 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
       "shelf": "aas/1978",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1978/documents/hf_p-vi_hom_19780416.html",
+      "shelfLanguages": [
+        "DE",
+        "ES",
+        "FR",
+        "IT"
+      ],
+      "shelfTitle": "16 aprile 1978: Beatificazione di Maria Caterina Kasper",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -58852,7 +59402,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
       "shelf": "aas/1978",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1978/documents/hf_p-vi_hom_19780507.html",
+      "shelfLanguages": [
+        "ES",
+        "FR",
+        "IT"
+      ],
+      "shelfTitle": "7 maggio 1978: Beatificazione di Maria Enrica Dominici",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -59068,7 +59629,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
       "shelf": "aas/1978",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1978/documents/hf_p-vi_hom_19780528.html",
+      "shelfLanguages": [
+        "ES",
+        "FR",
+        "IT"
+      ],
+      "shelfTitle": "28 maggio 1978: Solennità del «Corpus Domini»",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -59345,7 +59917,18 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-70-1978-ocr.pdf",
       "shelf": "aas/1978",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/paul-vi/it/homilies/1978/documents/hf_p-vi_hom_19780629.html",
+      "shelfLanguages": [
+        "ES",
+        "FR",
+        "IT"
+      ],
+      "shelfTitle": "29 giugno 1978: XV anniversario dell'incoronazione del Santo Padre nella festa dei SS. Apostoli Pietro e Paolo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {

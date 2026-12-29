@@ -101,6 +101,16 @@ export interface DocumentRecord {
     /** The shelf's own incipit, where the record took a pinned *Acta*-born id and incipit of another slug (pins.ts `applyPins`). */
     shelfIncipit?: string;
     languages?: string[]; retrieved: string;
+    /**
+     * A joined record's page on vatican.va's homilies shelf (homilies cross-match spec §5.5): the page, its languages,
+     * its heading as the shelf prints it (its leading date included) and the shelf fixtures' date. Written by
+     * applyHomilyJoins (tools/src/crossmatch/apply.ts) on a join not made by the record's own url; the four stand
+     * together, and only with `homilies` in `alsoShelvedAs` (invariant 29).
+     */
+    shelfUrl?: string;
+    shelfLanguages?: string[];
+    shelfTitle?: string;
+    shelfRetrieved?: string;
   };
 }
 
@@ -119,14 +129,24 @@ export const PLACE_GENRES: ReadonlySet<string> = new Set(['homily', 'discourse-a
  */
 export const TEXT_PLACE_GENRES: ReadonlySet<string> = new Set(['common-declaration']);
 
+/**
+ * The genres a place from vatican.va may stand on (invariant 26; homilies cross-match spec §5.5, §8.2): a homily the
+ * homilies shelf's title places, and a common declaration whose page names its one place of signing. Only where the
+ * record has no place: an *Acta* place is never replaced.
+ */
+export const VATICAN_PLACE_GENRES: ReadonlySet<string> = new Set(['homily', 'common-declaration']);
+
 /** The place of an act (places and journeys spec §5.2, §7a). */
 export interface DocumentPlace {
   /** A data/gazetteer.json place id. */
   id: string;
   /** The place as the source prints it (`Puebla`, `Mexicopoli`). */
   printed: string;
-  /** `aas-index`, the index line (PLACE_GENRES); `acta-text`, the act's own text in the Acta, its dating line (TEXT_PLACE_GENRES). */
-  source: 'aas-index' | 'acta-text';
+  /**
+   * `aas-index`, the index line (PLACE_GENRES); `acta-text`, the act's own text in the Acta, its dating line (TEXT_PLACE_GENRES);
+   * `vatican.va`, a vatican.va page's title, added where the record has none (VATICAN_PLACE_GENRES; homilies cross-match spec §5.5).
+   */
+  source: 'aas-index' | 'acta-text' | 'vatican.va';
   /** The building or site below the place the line names, as printed (`in aëroportu`). */
   venue?: string;
   /** The line reads the place after *apud*: the act was given near it (the owner's ruling). */

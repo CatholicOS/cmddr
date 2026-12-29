@@ -9,13 +9,15 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Italy](../by-country/IT.md) (`IT`)
 - Printed in the AAS index as: *Laureti*, *Laureti in Piceno*
 
-4 documents.
+6 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1979-09-08` † | Laureti, ante templum B.M.V | homily | `rp:ioannes-paulus-ii` | 1979-09-08 | *Homily at [Loreto](loreto.md), 8 September 1979* | *Laureti* | AAS 71 (1979) 1377 |
 | `mag:ioannes-paulus-ii/discourse-address-1985-04-10` † | Laureti in Piceno, ad Italiae episcopos, quosdamque presbyteros et laicos simul congregatos habita | discourse-address | `rp:ioannes-paulus-ii` | 1985-04-10 | *Address at [Loreto](loreto.md), 10 April 1985* | *Laureti in Piceno* | AAS 77 (1985) 956 |
 | `mag:ioannes-paulus-ii/discourse-address-1995-09-10` † | Laureti in Piceno ad iuventam habita | discourse-address | `rp:ioannes-paulus-ii` | 1995-09-10 | *Address at [Loreto](loreto.md), 10 September 1995* | *Laureti in Piceno* | AAS 88 (1996) 498 |
+| `mag:ioannes-paulus-ii/homily-2004-09-05` † | Homilia Laureti habita ad iuvenes sodales Actionis Catholicae Italiae in beatificatione quorundam servorum Dei | homily | `rp:ioannes-paulus-ii` | 2004-09-05 | *Homily at [Loreto](loreto.md), 5 September 2004* | *Loreto* | AAS 96 (2004) 935 |
+| `mag:benedictus-xvi/homily-2007-09-02` † | In Eucharistica Celebratione apud locum « Piana di Montorso », Laureti | homily | `rp:benedictus-xvi` | 2007-09-02 | *Homily at [Loreto](loreto.md), 2 September 2007* | *Loreto* | AAS 99 (2007) 810 |
 | `mag:benedictus-xvi/homily-2012-10-04` † | Laureti, dum Eucharistia apud forum Sanctuarii celebratur | homily | `rp:benedictus-xvi` | 2012-10-04 | *Homily at [Loreto](loreto.md), 4 October 2012* | *Laureti* | AAS 104 (2012) 800 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.

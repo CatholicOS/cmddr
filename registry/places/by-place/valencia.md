@@ -9,10 +9,11 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 - Country: [Spain](../by-country/ES.md) (`ES`)
 - Printed in the AAS index as: *Valentiae*
 
-1 document.
+2 documents.
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/homily-1982-11-08` † | Valentiae, in collatione sacri ordinis Presbyteralis habita | homily | `rp:ioannes-paulus-ii` | 1982-11-08 | *Homily at [Valencia](valencia.md), 8 November 1982* | *Valentiae* | AAS 75/I (1983) 320 |
+| `mag:benedictus-xvi/homily-2006-07-09` † | In Eucaristica celebratione recurrente V Internationali Familiarum Conventu | homily | `rp:benedictus-xvi` | 2006-07-09 | *Homily at [Valencia](valencia.md), 9 July 2006* | *Valencia* | AAS 98 (2006) 585 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.
