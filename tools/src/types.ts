@@ -145,6 +145,8 @@ export interface DocumentPlace {
   /**
    * `aas-index`, the index line (PLACE_GENRES); `acta-text`, the act's own text in the Acta, its dating line (TEXT_PLACE_GENRES);
    * `vatican.va`, a vatican.va page's title, added where the record has none (VATICAN_PLACE_GENRES; homilies cross-match spec §5.5).
+   * On a common declaration, `vatican.va` is the one place of signing its vatican.va page names, curated on its
+   * ACTA_COMMON_DECLARATIONS row (`shelfPlace`) where the Acta print none (spec §8.2).
    */
   source: 'aas-index' | 'acta-text' | 'vatican.va';
   /** The building or site below the place the line names, as printed (`in aëroportu`). */

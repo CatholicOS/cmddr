@@ -96,7 +96,8 @@ const HOW = 'The place is the `place` the harvest reads from the act\'s line in 
   + '`data/gazetteer.json`; the Place column cites the act with the gazetteer label (*Homily at Puebla, '
   + '28 January 1979*), *near* where the line reads the place after *apud*, *in* for a country or a region (*Address in Malta*), and the venue, where the line prints '
   + 'one, follows it as printed. A common declaration\'s place is read instead from the act\'s own dating line, as its text prints it '
-  + '(`place.source: "acta-text"`): its index line names the signatories, not the place.';
+  + '(`place.source: "acta-text"`): its index line names the signatories, not the place. Where the *Acta* print none, a place may '
+  + 'also come from vatican.va (`place.source: "vatican.va"`): from a joined homily\'s shelf title, or a declaration\'s page.';
 
 /** A country's page: its places, then every homily and address given there, at a place or a site within one. */
 export function renderCountryMd(cc: string, docs: readonly DocumentRecord[], g: Places): string {
