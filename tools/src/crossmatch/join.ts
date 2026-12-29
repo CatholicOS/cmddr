@@ -325,13 +325,22 @@ export function isHomilyTitle(title: string): boolean {
 }
 
 /**
- * The Mass named by *Sacrum* (*Sacro*), capitalised as the index prints it: `cum Sacrum Beatissimus Pater
- * perageret` (AAS 59 (1967) 593, Fátima), `ad omnes qui Sacro a Summo Pontifice peracto intererant` (AAS 63
- * (1971) 78, Hong Kong). The journeys' class rule reads it as no act word (ITINERA_WORDS: it names the
- * setting); the release reads it as naming the rite. Not a capitalised adjective: `Sacrum Cor`, `Sacro
- * Cordi`, `Sacro Collegio`, `Sacro Militari Ordini`. The report's test pins the lines it releases.
+ * The Mass named by *Sacrum* (*Sacro*), capitalised as the index prints it, in a construction naming the rite: a
+ * verb of celebrating within a few words, `cum Sacrum Beatissimus Pater perageret` (AAS 59 (1967) 593, Fátima),
+ * `ad omnes qui Sacro a Summo Pontifice peracto intererant` (AAS 63 (1971) 78, Hong Kong), `Sacrum faciens`; or
+ * the Mass named outright (`Missa`, `Eucharistica celebratio`, `Sacrificium Eucharisticum`). The journeys' class
+ * rule reads it as no act word (ITINERA_WORDS: it names the setting); the release reads it as naming the rite.
+ * Not a capitalised adjective, `Sacrum Cor`, `Sacro Cordi`, `Sacro Collegio`, `Sacro Militari Ordini`, nor a venue
+ * with no verb, `In Sacro Specu Sublacensi` (the review of PR #91). The report's test pins the lines it releases.
  */
-const SACRUM = /\bSacr(?:um|o)\b(?!\s+(?:Cor\b|Cordi|Collegi|Militar))/u;
+const SACRUM_WORD = String.raw`\bSacr(?:um|o)\b(?!\s+(?:Cor\b|Cordi|Collegi|Militar))`;
+const CELEBRATING = String.raw`(?:perag|perac|celebr|litan|litav|litat|operan|operat|faciens|facient|facere|faceret|fecit)\p{L}*`;
+const SACRUM = new RegExp([
+  String.raw`${SACRUM_WORD}(?:\s+[\p{L}.,]+){0,4}?\s+${CELEBRATING}`,
+  String.raw`\b${CELEBRATING}(?:\s+[\p{L}.,]+){0,3}?\s+${SACRUM_WORD}`,
+  String.raw`\bMiss(?:a|ae|am)\b`,
+  String.raw`\bEucharistic\p{L}*\s+(?:[Cc]elebratio|[Ss]acrifici)|\b(?:[Cc]elebratio|[Ss]acrifici)\p{L}*\s+Eucharistic`,
+].join('|'), 'u');
 /** A line opening on its addressee in the dative, before `habita`: `Infirmis habita …, Beatissimo Patre Sacrum ibidem peragente` (AAS 60 (1968) 635, an address to the sick; the owner, 2026-12-26). */
 const ADDRESSEE_FIRST = /^\p{L}+(?:is|ibus)\s+habit/u;
 
@@ -528,11 +537,16 @@ export function joinHomilies(
     if (near.length > 0) r.dayOff.push({ item, records: near });
     else r.unmatched.push(item);
   };
+  // The items of each day already left ambiguous (steps 1-5) are unjoined too (§5.3: exactly one unjoined item of
+  // the pope that day): they are rivals for the day's line, which only the place can then pair (the review of PR #91).
+  const rivalsByDay = new Map<string, ShelfHomily[]>();
+  for (const { item } of r.ambiguous) { const d = joinDate(item); if (d !== null) push(rivalsByDay, `${item.issuerId}|${d}`, item); }
   for (const [day, pending] of noCandidate) {
     const holds = holdsByDay.get(day) ?? [];
     if (holds.length === 0) { pending.forEach(fallThrough); continue; }
-    const placesOf = new Map(pending.map((p) => [p.item, specificPlaces(p.item.title, g).map((m) => m.id)]));
-    if (pending.length === 1 && holds.length === 1) {
+    const rivals = rivalsByDay.get(day) ?? [];
+    const placesOf = new Map([...pending.map((p) => p.item), ...rivals].map((i) => [i, specificPlaces(i.title, g).map((m) => m.id)]));
+    if (pending.length === 1 && holds.length === 1 && rivals.length === 0) {
       const [p, h] = [pending[0]!, holds[0]!];
       const ids = placesOf.get(p.item)!;
       // A missing place on either side does not stop it; a contradiction does.
@@ -545,7 +559,7 @@ export function joinHomilies(
     const released = new Set<ShelfHomily>();
     for (const { item } of pending) {
       const hs = holds.filter((h) => agrees(item, h));
-      if (hs.length === 1 && pending.filter((q) => agrees(q.item, hs[0]!)).length === 1) {
+      if (hs.length === 1 && [...pending.map((q) => q.item), ...rivals].filter((i) => agrees(i, hs[0]!)).length === 1) {
         r.releasable.push({ item, hold: hs[0]! });
         paired.add(hs[0]!);
         released.add(item);

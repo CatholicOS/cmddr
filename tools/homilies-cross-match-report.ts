@@ -53,6 +53,11 @@ export interface Measurement {
   held: PlacedHold[];
   g: Gazetteer;
   result: HomilyJoinResult;
+  /**
+   * The lines the release pass created (releaseCorroborated), each with the shelf item that released it and the
+   * committed record it became (its final id): the joins are given them, as the harvest's final join is (releasedByItem).
+   */
+  released: { entry: ActaEntry; item: ShelfHomily; recordId: string }[];
   /** What applying the joins writes (applyHomilyJoins): checked against the committed records. */
   applied: { written: number; placesAdded: number };
   /** Each item's one outcome. */
@@ -74,6 +79,8 @@ export function unapplied(d: DocumentRecord): DocumentRecord {
   return c;
 }
 
+const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
+
 const loadAll = (): DocumentRecord[] => readdirSync('data/documents').filter((f) => f.endsWith('.json'))
   .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[])
   .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -88,20 +95,33 @@ export function measure(): Measurement {
   const acta = applyActa(shelfDocs, { successor: pinSuccessor(pinIndex) });
   applyPins(acta.result.matches, shelfDocs, pinIndex);
   // With the corroborated lines released, as the harvest releases them (releaseCorroborated).
-  const creation = releaseCorroborated(acta.result, shelfDocs, createFromActa(acta.result, shelfDocs, undefined, undefined, pinIndex),
-    acta.entries, g, pinIndex, items).creation;
+  const release = releaseCorroborated(acta.result, shelfDocs, createFromActa(acta.result, shelfDocs, undefined, undefined, pinIndex),
+    acta.entries, g, pinIndex, items);
+  const { creation } = release;
   // Each held line's place, read as the harvest reads a homily's: on a throwaway record (placedHolds).
   const held: PlacedHold[] = placedHolds(creation.held, acta.entries, g);
 
   const committed = loadAll();
   const docs = committed.map(unapplied);
-  const result = joinHomilies(items, docs, held, g);
+  // Each released record by its final id: the release ran before the harvest's collision and ordinal passes, so its
+  // id may be provisional (Hong Kong's homily-1970-12-04 is homily-1970-12-04-1); the committed record of the same
+  // pope, date and Acta page is the one it became.
+  const released = release.released.map(({ url, created: { entry, record } }) => {
+    const item = items.find((i) => i.url === url);
+    if (item === undefined) throw new Error(`the release of ${citeRef(entry)} names no shelf item: ${url}`);
+    const same = committed.filter((d) => d.genre === 'homily' && d.issuerId === record.issuerId && d.date === record.date
+      && d.acta !== undefined && d.acta.series === record.acta?.series && d.acta.volume === record.acta.volume && d.acta.page === record.acta.page);
+    if (same.length !== 1) throw new Error(`the release of ${citeRef(entry)} is ${same.length} committed records, not one: run npm run harvest`);
+    return { entry, item, recordId: same[0]!.id };
+  }).sort((a, b) => cmp(a.recordId, b.recordId));
+  const byItem = new Map(released.map((x) => [shelfKey(x.item.url), x.recordId]));
+  const result = joinHomilies(items, docs, held, g, HOMILY_SHELF_JOINS, byItem);
 
   // The joins applied again on a copy, as the harvest applies them, must give the committed records.
   // The join reads no `alsoShelvedAs`, so `unapplied` keeps it; on the copy, a joined record's `homilies` comes off
   // first, as the harvest's records have none before the join (save a ruling's, SHELF_INCIPIT_RULINGS, on no joined record).
   const copy = structuredClone(docs);
-  const onCopy = joinHomilies(items, copy, held, g);
+  const onCopy = joinHomilies(items, copy, held, g, HOMILY_SHELF_JOINS, byItem);
   for (const { record: { source: src } } of onCopy.joins) {
     const kept = (src?.alsoShelvedAs ?? []).filter((x) => x !== 'homilies');
     if (src !== undefined) { if (kept.length > 0) src.alsoShelvedAs = kept; else delete src.alsoShelvedAs; }
@@ -154,7 +174,7 @@ export function measure(): Measurement {
     summaLines,
     popes: [...new Set(assEntries.map((e) => popeForLabel(e.pope)?.issuerId ?? e.pope))].sort(),
   };
-  return { items, skipped, docs, held, g, result, applied, outcome, perPope, ass };
+  return { items, skipped, docs, held, g, result, released, applied, outcome, perPope, ass };
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -164,7 +184,6 @@ const md = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' / ');
 const code = (s: string) => `\`${s.replace(/`/g, "'")}\``;
 const cut = (s: string, n = 200) => (s.length > n ? `${s.slice(0, n)}…` : s);
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
 const popeName = (issuerId: string): string => ACTA_POPES.find((p) => p.issuerId === issuerId)?.pope
   ?? issuerId.replace(/^rp:/, '').split('-').map((w) => (/^[ivxl]+$/.test(w) ? w.toUpperCase() : w[0]!.toUpperCase() + w.slice(1))).join(' ');
 const shelfUrlOf = (d: DocumentRecord): string | undefined => d.source?.shelfUrl;
@@ -291,9 +310,23 @@ export function render(m: Measurement): string {
   // §3 Releasable
   p('## 3. Held *Acta* lines the shelf corroborates (releasable)');
   p();
-  p(`The creator holds ${plural(held.length, 'line')} in this run (${held.filter((h) => h.place !== undefined).length} with a place read). Only a held line that names the Mass may be released (the owner's ruling of 2026-12-29): a journeys line of class \`rite-only\`, or one naming no act whose words name the Mass by *Sacrum* (*Sacro*) and no addressee; a line naming a crowd or no act at all (an address to students, an airport arrival) is never released. ${held.filter((h) => releasableLine(h)).length} of the held lines are of that kind. ${plural(r.releasable.length, 'line')} would be released by the shelf's corroboration: one shelf item with no record, and one such held line of the pope's day, their places not contradicting.`);
+  p(`The creator holds ${plural(held.length, 'line')} in this run (${held.filter((h) => h.place !== undefined).length} with a place read). Only a held line that names the Mass may be released (the owner's ruling of 2026-12-29): a journeys line of class \`rite-only\`, or one naming no act whose words name the Mass by *Sacrum* (*Sacro*) and no addressee; a line naming a crowd or no act at all (an address to students, an airport arrival) is never released. ${held.filter((h) => releasableLine(h)).length} of the held lines are of that kind. The harvest released ${plural(m.released.length, 'line')} on the shelf's corroboration (spec §5.3): one shelf item left unjoined on the pope's day, and one such held line of the day, their places not contradicting. Each is now a record, pinned, and its shelf item joins it.`);
+  p();
+  if (m.released.length > 0) {
+    p('### Released by the harvest');
+    p();
+    p('| *Acta* | Date | Line | Record | Shelf title | Shelf page |');
+    p('|---|---|---|---|---|---|');
+    for (const { entry, item, recordId } of m.released) {
+      p(`| ${citeRef(entry)} | ${entry.date} | ${actaLine(entry)} | ${code(recordId)} | ${md(item.title)} | ${link(item)} |`);
+    }
+    p();
+  }
+  p(`${plural(r.releasable.length, 'held line')} would still be released (a line the release pass did not create, a finding for review).`);
   p();
   if (r.releasable.length > 0) {
+    p('### Still awaiting release');
+    p();
     p('| *Acta* | Date | Held line | Its place | Shelf title | Shelf page |');
     p('|---|---|---|---|---|---|');
     for (const { item, hold } of r.releasable) {

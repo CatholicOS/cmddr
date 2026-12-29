@@ -387,10 +387,43 @@ describe("joinHomilies: the owner's rulings of 2026-12-29", () => {
       expect(r.releasable, h.entry.description!).toEqual([]);
       expect(r.unmatched).toEqual([i]);
     }
-    for (const h of [rite, sacrum]) {
+    // A venue named Sacro or Sacrum names no Mass: Subiaco's Sacro Speco (the review of PR #91).
+    const specus = hold({ date: day, description: 'In Sacro Specu Sublacensi' });
+    expect(itineraClass(specus.entry)).toEqual({ unread: 'no-act' });
+    for (const h of [specus, cor]) {
+      const i = lone();
+      expect(joinHomilies([i], [], [h], g, {}).releasable, h.entry.description!).toEqual([]);
+    }
+    // Sacrum in a construction naming the Mass: AAS 63 (1971) 78, Hong Kong, and a verb before it.
+    const hongKong = hold({ date: day, description: 'In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacro a Summo Pontifice peracto intererant' });
+    const faciens = hold({ date: day, description: 'In cathedrali templo, Sacrum faciens' });
+    for (const h of [rite, sacrum, hongKong, faciens]) {
       const i = lone();
       expect(joinHomilies([i], [], [h], g, {}).releasable, h.entry.description!).toEqual([{ item: i, hold: h }]);
     }
+  });
+
+  it('releases no line where another item of the day is left unjoined as ambiguous (§5.3: exactly one unjoined item; the review of PR #91)', () => {
+    const day = '1981-02-17';
+    // A is ambiguous between two records carrying its page; B has none: two unjoined items of the day, one line.
+    const byPage = (i: ShelfHomily) => [1, 2].map((k) => rec({ id: `u${k}-${i.url}`, date: '1981-03-01', source: { url: i.url, shelf: 'aas/1981', retrieved: '2026-12-20' } }));
+    const a = item({ date: day, title: 'Santa Messa' });
+    const b = item({ date: day, title: 'Santa Messa' });
+    const h = hold({});
+    const r = joinHomilies([a, b], byPage(a), [h], g, {});
+    expect(r.releasable).toEqual([]);
+    expect(r.ambiguous.map((x) => x.item)).toEqual([a, b]);
+    // The place pairs the line with B alone (A's title names another place): released.
+    const aw = item({ date: day, title: 'Santa Messa a Varsavia' });
+    const bk = item({ date: day, title: 'Santa Messa a Cracovia' });
+    const hk = hold({}, place('krakow', 'Cracoviae'));
+    const p = joinHomilies([aw, bk], byPage(aw), [hk], g, {});
+    expect(p.releasable).toEqual([{ item: bk, hold: hk }]);
+    expect(p.ambiguous.map((x) => x.item)).toEqual([aw]);
+    // The line's place agreeing with the ambiguous item too: not unique, nothing released.
+    const ak = item({ date: day, title: 'Santa Messa a Cracovia' });
+    const q = joinHomilies([ak, bk], byPage(ak), [hk], g, {});
+    expect(q.releasable).toEqual([]);
   });
 
   it('never joins an item whose heading and URL dates disagree', () => {

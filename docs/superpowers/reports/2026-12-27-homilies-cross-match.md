@@ -12,15 +12,15 @@ Every shelf item has exactly one outcome. **By URL**: a record already carries t
 | Pius XI | 5 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
 | Pius XII | 24 | 0 | 19 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 3 | 0 |
 | Ioannes XXIII | 51 | 0 | 13 | 0 | 0 | 0 | 0 | 1 | 0 | 19 | 0 | 0 | 18 | 0 |
-| Paulus VI | 403 | 0 | 56 | 2 | 0 | 0 | 2 | 5 | 6 | 118 | 1 | 0 | 213 | 0 |
+| Paulus VI | 403 | 0 | 58 | 0 | 0 | 0 | 2 | 5 | 6 | 118 | 1 | 0 | 213 | 0 |
 | Ioannes Paulus I | 2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | Ioannes Paulus II | 2307 | 0 | 329 | 15 | 3 | 0 | 41 | 26 | 125 | 381 | 31 | 1 | 1355 | 0 |
 | Benedictus XVI | 352 | 0 | 219 | 3 | 0 | 0 | 32 | 0 | 16 | 16 | 1 | 0 | 65 | 0 |
 | Franciscus | 580 | 10 | 369 | 2 | 0 | 0 | 38 | 3 | 23 | 20 | 0 | 0 | 115 | 0 |
 | Leo XIV | 133 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 133 | 0 |
-| **All** | 3858 | 10 | 1007 | 22 | 3 | 0 | 113 | 36 | 170 | 555 | 33 | 1 | 1908 | 0 |
+| **All** | 3858 | 10 | 1009 | 20 | 3 | 0 | 113 | 36 | 170 | 555 | 33 | 1 | 1908 | 0 |
 
-The 3858 items read join 1042 records (10 by URL, 1007 single, 22 by place, 3 curated), and corroborate 0 held lines for release. Applied, the joins write 1042 records (1032 gaining the shelf page, 10 by URL only `homilies` in `alsoShelvedAs`) and add 127 places from vatican.va (§9). Every item has exactly one outcome (the generator stops on an item with two or none), so each pope's outcomes sum to the items read.
+The 3858 items read join 1042 records (10 by URL, 1009 single, 20 by place, 3 curated), and corroborate 0 held lines for release. Applied, the joins write 1042 records (1032 gaining the shelf page, 10 by URL only `homilies` in `alsoShelvedAs`) and add 127 places from vatican.va (§9). Every item has exactly one outcome (the generator stops on an item with two or none), so each pope's outcomes sum to the items read.
 
 ### 1.1 Listed on the shelf without a link
 
@@ -36,7 +36,7 @@ The 3858 items read join 1042 records (10 by URL, 1007 single, 22 by place, 3 cu
 
 ## 2. How the join decides, measured
 
-**The place rule.** When the pope has several homily records on the item's date, the join takes the one whose place agrees with the place the shelf title names (the same place, or one lying within the other). A candidate record with no place counts as not agreeing: so where one candidate agrees and the others have no place, the one that agrees is taken. Of the 22 joins decided by place, 7 were chosen over a competing record that has no place.
+**The place rule.** When the pope has several homily records on the item's date, the join takes the one whose place agrees with the place the shelf title names (the same place, or one lying within the other). A candidate record with no place counts as not agreeing: so where one candidate agrees and the others have no place, the one that agrees is taken. Of the 20 joins decided by place, 7 were chosen over a competing record that has no place.
 
 | Date | Shelf title | Joined | Competing records with no place |
 |---|---|---|---|
@@ -140,7 +140,16 @@ Groups not decided:
 
 ## 3. Held *Acta* lines the shelf corroborates (releasable)
 
-The creator holds 2876 lines in this run (51 with a place read). Only a held line that names the Mass may be released (the owner's ruling of 2026-12-29): a journeys line of class `rite-only`, or one naming no act whose words name the Mass by *Sacrum* (*Sacro*) and no addressee; a line naming a crowd or no act at all (an address to students, an airport arrival) is never released. 0 of the held lines are of that kind. 0 lines would be released by the shelf's corroboration: one shelf item with no record, and one such held line of the pope's day, their places not contradicting.
+The creator holds 2876 lines in this run (51 with a place read). Only a held line that names the Mass may be released (the owner's ruling of 2026-12-29): a journeys line of class `rite-only`, or one naming no act whose words name the Mass by *Sacrum* (*Sacro*) and no addressee; a line naming a crowd or no act at all (an address to students, an airport arrival) is never released. 0 of the held lines are of that kind. The harvest released 2 lines on the shelf's corroboration (spec §5.3): one shelf item left unjoined on the pope's day, and one such held line of the day, their places not contradicting. Each is now a record, pinned, and its shelf item joins it.
+
+### Released by the harvest
+
+| *Acta* | Date | Line | Record | Shelf title | Shelf page |
+|---|---|---|---|---|---|
+| AAS 59 (1967) 593 | 1967-05-13 | `1967 Maii 13 In Convalle Iriensi habita, cum Sacrum Beatissimus Pater perageret 593` | `mag:paulus-vi/homily-1967-05-13` | Pellegrinaggio al Santuario di Nostra Signora di Fátima - Santa Messa nella Basilica di Fátima | [homilies/1967/documents/hf_p-vi_hom_19670513.html](https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19670513.html) |
+| AAS 63 (1971) 78 | 1970-12-04 | `» » 4 In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacro a Summo Pontifice peracto intererant 78` | `mag:paulus-vi/homily-1970-12-04-1` | Santa Messa nella «Valle Felice» di Hong Kong | [homilies/1970/documents/hf_p-vi_hom_19701204_hong-kong.html](https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701204_hong-kong.html) |
+
+0 held lines would still be released (a line the release pass did not create, a finding for review).
 
 ## 4. Filed otherwise
 
@@ -306,8 +315,8 @@ The creator holds 2876 lines in this run (51 with a place read). Only a held lin
 |---|---|---|---|
 | 1965-04-16 | «Via Crucis» del Venerdì Santo al Colosseo | [homilies/1965/documents/hf_p-vi_hom_19650416.html](https://www.vatican.va/content/paul-vi/it/homilies/1965/documents/hf_p-vi_hom_19650416.html) | `mag:paulus-vi/homily-1965-04-15` (1965-04-15), lateran-basilica (Patriarchali Arehibasiliea Lateranensi) |
 | 1966-04-08 | «Via Crucis» dal Colosseo al Palatino | [homilies/1966/documents/hf_p-vi_hom_19660408.html](https://www.vatican.va/content/paul-vi/it/homilies/1966/documents/hf_p-vi_hom_19660408.html) | `mag:paulus-vi/homily-1966-04-07` (1966-04-07), lateran-basilica (Patriarchali Archibasilica Lateranensi) |
-| 1970-12-03 | Santa Messa allo «Stadium» di Giakarta, in Indonesia | [homilies/1970/documents/hf_p-vi_hom_19701203_indonesia.html](https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701203_indonesia.html) | `mag:paulus-vi/homily-1970-12-02` (1970-12-02), none<br>`mag:paulus-vi/homily-1970-12-04-1` (1970-12-04), hong-kong (Hong Kong)<br>`mag:paulus-vi/homily-1970-12-04-2` (1970-12-04), colombo (Colombo) |
-| 1970-12-03 | Ordinazione del primo vescovo nato in Nuova Guinea, Sydney | [homilies/1970/documents/hf_p-vi_hom_19701203_sidney.html](https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701203_sidney.html) | `mag:paulus-vi/homily-1970-12-02` (1970-12-02), none<br>`mag:paulus-vi/homily-1970-12-04-1` (1970-12-04), hong-kong (Hong Kong)<br>`mag:paulus-vi/homily-1970-12-04-2` (1970-12-04), colombo (Colombo) |
+| 1970-12-03 | Santa Messa allo «Stadium» di Giakarta, in Indonesia | [homilies/1970/documents/hf_p-vi_hom_19701203_indonesia.html](https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701203_indonesia.html) | `mag:paulus-vi/homily-1970-12-02` (1970-12-02), none<br>`mag:paulus-vi/homily-1970-12-04-2` (1970-12-04), colombo (Colombo) |
+| 1970-12-03 | Ordinazione del primo vescovo nato in Nuova Guinea, Sydney | [homilies/1970/documents/hf_p-vi_hom_19701203_sidney.html](https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701203_sidney.html) | `mag:paulus-vi/homily-1970-12-02` (1970-12-02), none<br>`mag:paulus-vi/homily-1970-12-04-2` (1970-12-04), colombo (Colombo) |
 | 1970-10-03 | Proclamazione di Santa Caterina da Siena Dottore della Chiesa | [homilies/1970/documents/hf_p-vi_hom_19701003.html](https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701003.html) | `mag:paulus-vi/homily-1970-10-04` (1970-10-04), st-peters-basilica (Basilica Vaticana) |
 | 1977-12-24 | Santa Messa di Mezzanotte | [homilies/1977/documents/hf_p-vi_hom_19771224.html](https://www.vatican.va/content/paul-vi/it/homilies/1977/documents/hf_p-vi_hom_19771224.html) | `mag:paulus-vi/homily-1977-12-25` (1977-12-25), st-peters-basilica (Basilica Vaticana) |
 
@@ -2923,7 +2932,7 @@ Ruled on 2026-12-29, and applied above:
 - **The releasable lines.** Only a held line whose own words name the Mass (its rite, or *Sacrum*) is released; a line naming a crowd or no act never is (§3: 0 lines now).
 - **The dates.** An item whose heading and URL print two dates is never joined automatically; only a curated row joins it (§8: 36 date conflicts).
 - **`isHomilyTitle` and place.** Among several items reaching one record, the record's place decides first, and the title rule only where it cannot (§2: 19 groups decided by place, 14 by title).
-- **The place rule.** A candidate record with no place counts as not agreeing, as before: of the 22 joins the title's place decided among several homily records of the day (step 3, *by place*), 7 chose over a placeless record. (The 19 groups of several items for one record that the record's place decided, step 5, are the ruling above.)
+- **The place rule.** A candidate record with no place counts as not agreeing, as before: of the 20 joins the title's place decided among several homily records of the day (step 3, *by place*), 7 chose over a placeless record. (The 19 groups of several items for one record that the record's place decided, step 5, are the ruling above.)
 - **Three title misreadings.** A place name after a saint's epithet (`Santa Teresa d'Avila`), `Rosario per la pace` and `Basilica di San Paolo` are not read as places (§9: 3 disagreements now).
 
 These questions remain. None is answered here; each awaits your ruling, recorded as a `HOMILY_SHELF_JOINS` row or a changed rule, before anything is applied.

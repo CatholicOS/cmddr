@@ -27,6 +27,26 @@ describe('the homilies cross-match report', () => {
     expect(joined('https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701204_hong-kong.html')).toBe('mag:paulus-vi/homily-1970-12-04-1');
   });
 
+  it('lists in §3 each release the harvest made, with its Acta line, shelf title and page (spec §5.3; the review of PR #91)', () => {
+    expect(m.released.map((x) => [curationKey(x.entry), x.recordId])).toEqual([
+      ['1967:593', 'mag:paulus-vi/homily-1967-05-13'], ['1971:78', 'mag:paulus-vi/homily-1970-12-04-1'],
+    ]);
+    const out = render(m);
+    const s3 = out.slice(out.indexOf('## 3.'), out.indexOf('## 4.'));
+    expect(s3).toContain('### Released by the harvest');
+    for (const [ref, line, url] of <[string, string, string][]>[
+      ['AAS 59 (1967) 593', 'cum Sacrum Beatissimus Pater perageret', 'hf_p-vi_hom_19670513.html'],
+      ['AAS 63 (1971) 78', 'qui Sacro a Summo Pontifice peracto intererant', 'hf_p-vi_hom_19701204_hong-kong.html'],
+    ]) expect(s3).toMatch(new RegExp(`\\| ${ref.replace(/[()]/g, '\\$&')} \\|[^\\n]*${line}[^\\n]*${url}`));
+  });
+
+  it('joins with the harvest\'s release mapping, so each released item joins its record as the harvest joins it (single)', () => {
+    for (const x of m.released) {
+      const j = m.result.joins.find((y) => y.item === x.item);
+      expect([j?.record.id, j?.by], x.recordId).toEqual([x.recordId, 'single']);
+    }
+  });
+
   it("lists the curated joins a day off in §6 as date disagreements settled for the Acta (spec §8.1)", () => {
     const out = render(m);
     const day = out.slice(out.indexOf('## 6. A day off'), out.indexOf('## 7.'));
