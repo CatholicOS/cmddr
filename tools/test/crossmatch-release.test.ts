@@ -6,6 +6,7 @@ import { applyActa } from '../src/acta/join.js';
 import { ACTA_CURATED_ENTRIES, ACTA_SHARED_PAGES, ASS_DISTINCT, curationKey } from '../src/acta/curation.js';
 import { applyPins, indexPins, loadActaPins, pinFor, pinKey, pinSuccessor, type ActaPin } from '../src/acta/pins.js';
 import { assertReleasesJoined, releaseCorroborated, type Release } from '../src/crossmatch/release.js';
+import { RELEASE_NAMES_THE_MASS } from '../src/crossmatch/curation.js';
 import { shelfKey, type HomilyJoin } from '../src/crossmatch/join.js';
 import type { ShelfHomily } from '../src/crossmatch/shelf.js';
 import { loadHomilyShelves } from '../src/crossmatch/shelf.js';
@@ -133,6 +134,15 @@ describe('the release of a corroborated held line (spec §5.3)', () => {
       const without = { ...first, created: first.created.filter((c) => !fortaleza(c)) };
       const r = releaseCorroborated(acta.result, shelfDocs, without, acta.entries, loadGazetteer(), pinIndex, loadHomilyShelves());
       expect(r.released.map((x) => x.key).sort()).toEqual(['1967:593', '1971:78']);
+    });
+
+    it('keeps RELEASE_NAMES_THE_MASS live: each key is a line this run holds and then creates, printing the row\'s words', () => {
+      for (const [key, { words }] of Object.entries(RELEASE_NAMES_THE_MASS)) {
+        const held = first.held.filter((h) => h.reason === 'itinera-rule' && curationKey(h.entry) === key);
+        expect(held, key).toHaveLength(1);
+        expect(held[0]!.entry.description!.replace(/\s+/g, ' '), key).toContain(words);
+        expect(release.creation.created.map((c) => c.entry), key).toContain(held[0]!.entry);
+      }
     });
 
     it('pins every released record', () => {

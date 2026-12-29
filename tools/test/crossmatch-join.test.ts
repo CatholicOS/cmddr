@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import {
-  joinHomilies, shelfKey, shelfTitlePlaces, isHomilyTitle, joinDate, type PlacedHold,
+  joinHomilies, shelfKey, releasableLine, shelfTitlePlaces, isHomilyTitle, joinDate, type PlacedHold,
 } from '../src/crossmatch/join.js';
 import { HOMILY_SHELF_JOINS, type ShelfJoinRow } from '../src/crossmatch/curation.js';
 import { loadHomilyShelves, type ShelfHomily } from '../src/crossmatch/shelf.js';
@@ -370,7 +370,7 @@ describe("joinHomilies: the owner's rulings of 2026-12-29", () => {
     const crowd = hold({ date: day, description: 'In aede Studiorum Universitatis, ad iuvenes Athenea frequentantes' });
     const noAct = hold({ date: day, description: 'In Manilensi aëronavium portu' });
     const rite = hold({ date: day, description: 'Ordinationis presbyteralis ritu' });
-    const sacrum = hold({ date: day, description: 'In Convalle Iriensi habita, cum Sacrum Beatissimus Pater perageret' });
+    const sacrum = hold({ date: day, year: 1967, page: 593, description: 'In Convalle Iriensi habita, cum Sacrum Beatissimus Pater perageret' });
     const toTheSick = hold({ date: day, description: 'Infirmis habita in paroeciali ecclesia, Beatissimo Patre Sacrum ibidem peragente' });
     expect(itineraClass(crowd.entry)).toEqual({ unread: 'crowd' });
     expect(itineraClass(noAct.entry)).toEqual({ unread: 'no-act' });
@@ -394,13 +394,23 @@ describe("joinHomilies: the owner's rulings of 2026-12-29", () => {
       const i = lone();
       expect(joinHomilies([i], [], [h], g, {}).releasable, h.entry.description!).toEqual([]);
     }
-    // Sacrum in a construction naming the Mass: AAS 63 (1971) 78, Hong Kong, and a verb before it.
-    const hongKong = hold({ date: day, description: 'In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacro a Summo Pontifice peracto intererant' });
-    const faciens = hold({ date: day, description: 'In cathedrali templo, Sacrum faciens' });
-    for (const h of [rite, sacrum, hongKong, faciens]) {
+    // Sacrum or Sacro by a celebrating verb is not enough: the anniversary is what is celebrated, Sacro names the
+    // venue (the review of PR #91). Only a curated row's own words release such a line (RELEASE_NAMES_THE_MASS).
+    for (const description of ['In Sacro Specu Sublacensi anniversarium celebrantibus', 'Celebrantibus anniversarium in Sacro Specu Sublacensi', 'In cathedrali templo, Sacrum faciens']) {
+      const i = lone();
+      expect(joinHomilies([i], [], [hold({ date: day, description })], g, {}).releasable, description).toEqual([]);
+    }
+    // The curated lines: AAS 59 (1967) 593, Fátima, and AAS 63 (1971) 78, Hong Kong.
+    const hongKong = hold({ date: day, year: 1971, page: 78, description: 'In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacro a Summo Pontifice peracto intererant' });
+    for (const h of [rite, sacrum, hongKong]) {
       const i = lone();
       expect(joinHomilies([i], [], [h], g, {}).releasable, h.entry.description!).toEqual([{ item: i, hold: h }]);
     }
+  });
+
+  it('stops where a curated row of the release quotes words its line does not print', () => {
+    const moved = hold({ year: 1967, page: 593, description: 'In Convalle Iriensi habita' });
+    expect(() => releasableLine(moved)).toThrow(/RELEASE_NAMES_THE_MASS '1967:593'/);
   });
 
   it('releases no line where another item of the day is left unjoined as ambiguous (§5.3: exactly one unjoined item; the review of PR #91)', () => {

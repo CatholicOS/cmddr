@@ -140,7 +140,7 @@ Groups not decided:
 
 ## 3. Held *Acta* lines the shelf corroborates (releasable)
 
-The creator holds 2876 lines in this run (51 with a place read). Only a held line that names the Mass may be released (the owner's ruling of 2026-12-29): a journeys line of class `rite-only`, or one naming no act whose words name the Mass by *Sacrum* (*Sacro*) and no addressee; a line naming a crowd or no act at all (an address to students, an airport arrival) is never released. 0 of the held lines are of that kind. The harvest released 2 lines on the shelf's corroboration (spec §5.3): one shelf item left unjoined on the pope's day, and one such held line of the day, their places not contradicting. Each is now a record, pinned, and its shelf item joins it.
+The creator holds 2876 lines in this run (51 with a place read). Only a held line that names the Mass may be released (the owner's ruling of 2026-12-29): a journeys line of class `rite-only`, or one of the 2 lines a curated row of `RELEASE_NAMES_THE_MASS` (tools/src/crossmatch/curation.ts) names, quoting the line's own words for the Mass; any other line naming a crowd or no act (an address to students, an airport arrival) is never released. 0 of the held lines are of that kind. The harvest released 2 lines on the shelf's corroboration (spec §5.3): one shelf item left unjoined on the pope's day, and one such held line of the day, their places not contradicting. Each is now a record, pinned, and its shelf item joins it.
 
 ### Released by the harvest
 
@@ -2929,7 +2929,7 @@ The ASS entries name 3 popes (Leo XIII, Pius IX, Pius X); none of them has a vat
 
 Ruled on 2026-12-29, and applied above:
 
-- **The releasable lines.** Only a held line whose own words name the Mass (its rite, or *Sacrum*) is released; a line naming a crowd or no act never is (§3: 0 lines now).
+- **The releasable lines.** Only a held line whose own words name the Mass (its rite, class `rite-only`, or the words a curated row of `RELEASE_NAMES_THE_MASS` quotes from it) is released; any other line naming a crowd or no act never is (§3: 0 lines now).
 - **The dates.** An item whose heading and URL print two dates is never joined automatically; only a curated row joins it (§8: 36 date conflicts).
 - **`isHomilyTitle` and place.** Among several items reaching one record, the record's place decides first, and the title rule only where it cannot (§2: 19 groups decided by place, 14 by title).
 - **The place rule.** A candidate record with no place counts as not agreeing, as before: of the 20 joins the title's place decided among several homily records of the day (step 3, *by place*), 7 chose over a placeless record. (The 19 groups of several items for one record that the record's place decided, step 5, are the ruling above.)

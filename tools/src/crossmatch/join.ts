@@ -39,7 +39,8 @@
  * the day does not compete for the record).
  */
 import { HOMILIES_RETRIEVED, type ShelfHomily } from './shelf.js';
-import { HOMILY_SHELF_JOINS, type ShelfJoinRow } from './curation.js';
+import { HOMILY_SHELF_JOINS, RELEASE_NAMES_THE_MASS, type ShelfJoinRow } from './curation.js';
+import { curationKey } from '../acta/curation.js';
 import { liesWithin, type GazetteerEntry } from '../places/gazetteer.js';
 import { itineraClass } from '../acta/address.js';
 import { popeForLabel } from '../acta/popes.js';
@@ -325,38 +326,23 @@ export function isHomilyTitle(title: string): boolean {
 }
 
 /**
- * The Mass named by *Sacrum* (*Sacro*), capitalised as the index prints it, in a construction naming the rite: a
- * verb of celebrating within a few words, `cum Sacrum Beatissimus Pater perageret` (AAS 59 (1967) 593, Fátima),
- * `ad omnes qui Sacro a Summo Pontifice peracto intererant` (AAS 63 (1971) 78, Hong Kong), `Sacrum faciens`; or
- * the Mass named outright (`Missa`, `Eucharistica celebratio`, `Sacrificium Eucharisticum`). The journeys' class
- * rule reads it as no act word (ITINERA_WORDS: it names the setting); the release reads it as naming the rite.
- * Not a capitalised adjective, `Sacrum Cor`, `Sacro Cordi`, `Sacro Collegio`, `Sacro Militari Ordini`, nor a venue
- * with no verb, `In Sacro Specu Sublacensi` (the review of PR #91). The report's test pins the lines it releases.
- */
-const SACRUM_WORD = String.raw`\bSacr(?:um|o)\b(?!\s+(?:Cor\b|Cordi|Collegi|Militar))`;
-const CELEBRATING = String.raw`(?:perag|perac|celebr|litan|litav|litat|operan|operat|faciens|facient|facere|faceret|fecit)\p{L}*`;
-const SACRUM = new RegExp([
-  String.raw`${SACRUM_WORD}(?:\s+[\p{L}.,]+){0,4}?\s+${CELEBRATING}`,
-  String.raw`\b${CELEBRATING}(?:\s+[\p{L}.,]+){0,3}?\s+${SACRUM_WORD}`,
-  String.raw`\bMiss(?:a|ae|am)\b`,
-  String.raw`\bEucharistic\p{L}*\s+(?:[Cc]elebratio|[Ss]acrifici)|\b(?:[Cc]elebratio|[Ss]acrifici)\p{L}*\s+Eucharistic`,
-].join('|'), 'u');
-/** A line opening on its addressee in the dative, before `habita`: `Infirmis habita …, Beatissimo Patre Sacrum ibidem peragente` (AAS 60 (1968) 635, an address to the sick; the owner, 2026-12-26). */
-const ADDRESSEE_FIRST = /^\p{L}+(?:is|ibus)\s+habit/u;
-
-/**
  * The held lines that may be released as a homily (§5.3; the owner's ruling R1 of 2026-12-29: "release
- * only a line that names the Mass"): an *Itinera* line naming the rite (`rite-only`), or one naming no act
- * whose words name the Mass by *Sacrum* and no addressee (SACRUM, ADDRESSEE_FIRST). A line naming a crowd
- * (`crowd`) or no act at all (`no-act`: an airport arrival or departure) is never released.
+ * only a line that names the Mass"): an *Itinera* line naming the rite (`rite-only`), or one the class rule
+ * reads as naming no act that has a curated row quoting its own words for the Mass (RELEASE_NAMES_THE_MASS).
+ * Any other line naming a crowd (`crowd`) or no act (`no-act`) is never released. A row whose words its line
+ * does not print is a curation error.
  */
 export function releasableLine(h: ActaHoldRow): boolean {
   if (h.reason !== 'itinera-rule') return false;
   const c = itineraClass(h.entry);
   if (!('unread' in c)) return false;
   if (c.unread === 'rite-only') return true;
+  const key = curationKey(h.entry);
+  const row = RELEASE_NAMES_THE_MASS[key];
+  if (row === undefined) return false;
   const t = [h.entry.incipit, h.entry.description].filter((x): x is string => x !== null && x !== '').join(' ').replace(/\s+/g, ' ').trim();
-  return c.unread === 'no-act' && SACRUM.test(t) && !ADDRESSEE_FIRST.test(t);
+  if (!t.includes(row.words)) throw new Error(`RELEASE_NAMES_THE_MASS '${key}' quotes words its line does not print: '${row.words}' is not in '${t}'`);
+  return true;
 }
 
 function addDays(iso: string, n: number): string {

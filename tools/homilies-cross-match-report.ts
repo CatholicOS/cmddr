@@ -31,7 +31,7 @@ import { loadGazetteer, type Gazetteer } from './src/places/gazetteer.js';
 import {
   HOMILIES_RETRIEVED, HOMILY_SHELVES, loadHomilyShelfListing, type ShelfHomily, type SkippedShelfItem,
 } from './src/crossmatch/shelf.js';
-import { HOMILY_SHELF_JOINS } from './src/crossmatch/curation.js';
+import { HOMILY_SHELF_JOINS, RELEASE_NAMES_THE_MASS } from './src/crossmatch/curation.js';
 import { placedHolds, releaseCorroborated } from './src/crossmatch/release.js';
 import {
   hasDateConflict, isHomilyTitle, shelfTitlePlaces, joinDate, joinHomilies, releasableLine, shelfKey, type HomilyJoinResult, type PlacedHold,
@@ -310,7 +310,7 @@ export function render(m: Measurement): string {
   // §3 Releasable
   p('## 3. Held *Acta* lines the shelf corroborates (releasable)');
   p();
-  p(`The creator holds ${plural(held.length, 'line')} in this run (${held.filter((h) => h.place !== undefined).length} with a place read). Only a held line that names the Mass may be released (the owner's ruling of 2026-12-29): a journeys line of class \`rite-only\`, or one naming no act whose words name the Mass by *Sacrum* (*Sacro*) and no addressee; a line naming a crowd or no act at all (an address to students, an airport arrival) is never released. ${held.filter((h) => releasableLine(h)).length} of the held lines are of that kind. The harvest released ${plural(m.released.length, 'line')} on the shelf's corroboration (spec §5.3): one shelf item left unjoined on the pope's day, and one such held line of the day, their places not contradicting. Each is now a record, pinned, and its shelf item joins it.`);
+  p(`The creator holds ${plural(held.length, 'line')} in this run (${held.filter((h) => h.place !== undefined).length} with a place read). Only a held line that names the Mass may be released (the owner's ruling of 2026-12-29): a journeys line of class \`rite-only\`, or one of the ${plural(Object.keys(RELEASE_NAMES_THE_MASS).length, 'line')} a curated row of \`RELEASE_NAMES_THE_MASS\` (tools/src/crossmatch/curation.ts) names, quoting the line's own words for the Mass; any other line naming a crowd or no act (an address to students, an airport arrival) is never released. ${held.filter((h) => releasableLine(h)).length} of the held lines are of that kind. The harvest released ${plural(m.released.length, 'line')} on the shelf's corroboration (spec §5.3): one shelf item left unjoined on the pope's day, and one such held line of the day, their places not contradicting. Each is now a record, pinned, and its shelf item joins it.`);
   p();
   if (m.released.length > 0) {
     p('### Released by the harvest');
@@ -520,7 +520,7 @@ export function render(m: Measurement): string {
   p();
   p('Ruled on 2026-12-29, and applied above:');
   p();
-  p(`- **The releasable lines.** Only a held line whose own words name the Mass (its rite, or *Sacrum*) is released; a line naming a crowd or no act never is (§3: ${plural(r.releasable.length, 'line')} now).`);
+  p(`- **The releasable lines.** Only a held line whose own words name the Mass (its rite, class \`rite-only\`, or the words a curated row of \`RELEASE_NAMES_THE_MASS\` quotes from it) is released; any other line naming a crowd or no act never is (§3: ${plural(r.releasable.length, 'line')} now).`);
   p(`- **The dates.** An item whose heading and URL print two dates is never joined automatically; only a curated row joins it (§8: ${plural(dc.length, 'date conflict')}).`);
   p(`- **\`isHomilyTitle\` and place.** Among several items reaching one record, the record's place decides first, and the title rule only where it cannot (§2: ${byPlace.length} groups decided by place, ${byTitle.length} by title).`);
   p(`- **The place rule.** A candidate record with no place counts as not agreeing, as before: of the ${plural(placeJoins.length, 'join')} the title's place decided among several homily records of the day (step 3, *by place*), ${placeNoPlace.length} chose over a placeless record. (The ${byPlace.length} groups of several items for one record that the record's place decided, step 5, are the ruling above.)`);

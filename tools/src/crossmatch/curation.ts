@@ -56,3 +56,24 @@ export const HOMILY_SHELF_JOINS: Readonly<Record<string, ShelfJoinRow>> = {
       + "Without this row the day's one homily record joined the Kara ordination Mass of 9 August by date alone. The page: https://www.vatican.va/content/john-paul-ii/it/homilies/1985/documents/hf_jp-ii_hom_19850808_lome-togo.html.",
   },
 };
+
+/**
+ * The held *Itinera* lines, beyond the `rite-only` ones, whose own words name the Mass, so that the release may take
+ * them (the owner's ruling R1 of 2026-12-29: "release only a line that names the Mass"; join.ts, releasableLine).
+ * Curated by line, never guessed: a pattern on *Sacrum* (*Sacro*) by a verb of celebrating also takes `In Sacro Specu
+ * Sublacensi anniversarium celebrantibus`, where an anniversary is celebrated and *Sacro* names the venue (the review
+ * of PR #91). Keyed by the line's curationKey; `words` are the line's own words naming the Mass, which the line must
+ * print (releasableLine throws otherwise), and `evidence` quotes the line.
+ */
+export const RELEASE_NAMES_THE_MASS: Readonly<Record<string, { words: string; evidence: string }>> = {
+  '1967:593': {
+    words: 'cum Sacrum Beatissimus Pater perageret',
+    evidence: "AAS 59 (1967) 593, Paul VI's journey to Portugal, 13 May 1967 (Fátima): 'In Convalle Iriensi habita, cum "
+      + "Sacrum Beatissimus Pater perageret', the text given while the Pope celebrated the Mass.",
+  },
+  '1971:78': {
+    words: 'qui Sacro a Summo Pontifice peracto intererant',
+    evidence: "AAS 63 (1971) 78, Paul VI's journey to Asia and Oceania, 4 December 1970 (Hong Kong): 'In urbe Hong Kong, in "
+      + "continenti asiatico, ad omnes qui Sacro a Summo Pontifice peracto intererant', to those present at the Mass the Pope celebrated.",
+  },
+};
