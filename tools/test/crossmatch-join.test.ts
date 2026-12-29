@@ -408,6 +408,14 @@ describe("joinHomilies: the owner's rulings of 2026-12-29", () => {
     }
   });
 
+  it('lets a curated row release only a line whose words name no act (no-act), never another unread class', () => {
+    // A crowd line at a curated page, printing the row's words, stays held: the row speaks for a no-act line only.
+    const crowd = hold({ year: 1967, page: 593, description: 'Ad christifideles, cum Sacrum Beatissimus Pater perageret' });
+    const c = itineraClass(crowd.entry);
+    expect('unread' in c && c.unread).not.toBe('no-act');
+    expect(releasableLine(crowd)).toBe(false);
+  });
+
   it('stops where a curated row of the release quotes words its line does not print', () => {
     const moved = hold({ year: 1967, page: 593, description: 'In Convalle Iriensi habita' });
     expect(() => releasableLine(moved)).toThrow(/RELEASE_NAMES_THE_MASS '1967:593'/);

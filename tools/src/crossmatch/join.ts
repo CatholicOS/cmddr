@@ -337,6 +337,8 @@ export function releasableLine(h: ActaHoldRow): boolean {
   const c = itineraClass(h.entry);
   if (!('unread' in c)) return false;
   if (c.unread === 'rite-only') return true;
+  // A curated row speaks for a line whose words name no act (`no-act`), never for another unread class.
+  if (c.unread !== 'no-act') return false;
   const key = curationKey(h.entry);
   const row = RELEASE_NAMES_THE_MASS[key];
   if (row === undefined) return false;

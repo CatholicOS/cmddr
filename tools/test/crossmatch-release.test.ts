@@ -8,6 +8,7 @@ import { applyPins, indexPins, loadActaPins, pinFor, pinKey, pinSuccessor, type 
 import { assertReleasesJoined, releaseCorroborated, type Release } from '../src/crossmatch/release.js';
 import { RELEASE_NAMES_THE_MASS } from '../src/crossmatch/curation.js';
 import { shelfKey, type HomilyJoin } from '../src/crossmatch/join.js';
+import { itineraClass } from '../src/acta/address.js';
 import type { ShelfHomily } from '../src/crossmatch/shelf.js';
 import { loadHomilyShelves } from '../src/crossmatch/shelf.js';
 import { loadGazetteer } from '../src/places/gazetteer.js';
@@ -140,6 +141,7 @@ describe('the release of a corroborated held line (spec §5.3)', () => {
       for (const [key, { words }] of Object.entries(RELEASE_NAMES_THE_MASS)) {
         const held = first.held.filter((h) => h.reason === 'itinera-rule' && curationKey(h.entry) === key);
         expect(held, key).toHaveLength(1);
+        expect(itineraClass(held[0]!.entry), key).toEqual({ unread: 'no-act' });
         expect(held[0]!.entry.description!.replace(/\s+/g, ' '), key).toContain(words);
         expect(release.creation.created.map((c) => c.entry), key).toContain(held[0]!.entry);
       }
