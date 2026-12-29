@@ -19337,6 +19337,32 @@
     }
   },
   {
+    "id": "mag:paulus-vi/homily-1967-05-13",
+    "title": "In Convalle Iriensi habita, cum Sacrum Beatissimus Pater perageret",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1967-05-13",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-59-1967-ocr.pdf",
+      "shelf": "aas/1967",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 59,
+      "year": 1967,
+      "page": 593
+    },
+    "place": {
+      "id": "cova-da-iria",
+      "printed": "Convalle Iriensi",
+      "source": "aas-index"
+    }
+  },
+  {
     "id": "mag:paulus-vi/signum-magnum-1967",
     "title": "Signum Magnum",
     "idStatus": "minted",
@@ -32990,7 +33016,33 @@
     }
   },
   {
-    "id": "mag:paulus-vi/homily-1970-12-04",
+    "id": "mag:paulus-vi/homily-1970-12-04-1",
+    "title": "In urbe Hong Kong, in continenti asiatico, ad omnes qui Sacro a Summo Pontifice peracto intererant",
+    "idStatus": "provisional",
+    "genre": "homily",
+    "issuerId": "rp:paulus-vi",
+    "issuerType": "pope",
+    "date": "1970-12-04",
+    "source": {
+      "url": "https://www.vatican.va/archive/aas/documents/AAS-63-1971-ocr.pdf",
+      "shelf": "aas/1971",
+      "retrieved": "2026-09-13"
+    },
+    "sourceGenreLabel": "Itinera Apostolica",
+    "acta": {
+      "series": "AAS",
+      "volume": 63,
+      "year": 1971,
+      "page": 78
+    },
+    "place": {
+      "id": "hong-kong",
+      "printed": "Hong Kong",
+      "source": "aas-index"
+    }
+  },
+  {
+    "id": "mag:paulus-vi/homily-1970-12-04-2",
     "title": "Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro",
     "idStatus": "provisional",
     "genre": "homily",

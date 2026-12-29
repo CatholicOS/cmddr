@@ -17,7 +17,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 
 | ID | Title | Genre | Issuer | Date | Place | Acta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mag:paulus-vi/homily-1970-12-04` † | Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro | homily | `rp:paulus-vi` | 1970-12-04 | *Homily at [Colombo](../by-place/colombo.md), 4 December 1970*, in aëroportu ‡ | AAS 63 (1971) 81 |
+| `mag:paulus-vi/homily-1970-12-04-2` † | Ad Christifideles quam plurimos, qui in aëroportu intererant Sacro | homily | `rp:paulus-vi` | 1970-12-04 | *Homily at [Colombo](../by-place/colombo.md), 4 December 1970*, in aëroportu ‡ | AAS 63 (1971) 81 |
 | `mag:ioannes-paulus-ii/discourse-address-1995-01-21` † | Columbopoli in Taprobane, occasione oblata beatificationis Iosephi Vaz | discourse-address | `rp:ioannes-paulus-ii` | 1995-01-21 | *Address at [Colombo](../by-place/colombo.md), 21 January 1995* | AAS 87 (1995) 996 |
 | `mag:franciscus-i/discourse-address-2015-01-13-1` † | Iter Apostolicum in Srilankam et Philippinas. Occasione salutationis Pontificis advenientis in aëriportu urbis Columbi | discourse-address | `rp:franciscus-i` | 2015-01-13 | *Address at [Colombo](../by-place/colombo.md), 13 January 2015*, in aëriportu | AAS 107 (2015) 169 |
 

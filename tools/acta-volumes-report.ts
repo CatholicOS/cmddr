@@ -32,6 +32,9 @@
  *        npx tsx tools/acta-volumes-report.ts 1909-1925 > docs/superpowers/reports/2026-09-21-acta-volumes-1909-1925.md
  *        npx tsx tools/acta-volumes-report.ts 2003-2009 > docs/superpowers/reports/2026-09-21-acta-volumes-2003-2009.md
  */
+import { releaseCorroborated } from './src/crossmatch/release.js';
+import { loadHomilyShelves } from './src/crossmatch/shelf.js';
+import { loadGazetteer } from './src/places/gazetteer.js';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, actaSource, applyCuratedReferences, citeKey, citeRef, loadActaIndexes, sourceKeyOf, type ActaSource } from './src/acta/join.js';
 import { matchActa, correctedEntries, POPE_ISSUERS, isMonthOnly, isUnprintedYear, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
@@ -1399,7 +1402,8 @@ const allEntries = [...parsedAll.values()].flatMap((p) => p.entries);
 const resultAll = matchActa(allEntries, docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
 // The curated references, as the harvest applies them (join.ts): a match a row supersedes leaves `matches` before the creator runs.
 applyCuratedReferences(resultAll, docs);
-const creationAll = createFromActa(resultAll, docs);
+// The held lines vatican.va's homilies shelf corroborates are released, as the harvest releases them (tools/src/crossmatch/release.ts).
+const creationAll = releaseCorroborated(resultAll, docs, createFromActa(resultAll, docs), allEntries, loadGazetteer(), indexPins(loadActaPins()), loadHomilyShelves()).creation;
 /** The records the run writes, by candidateKey: a hold's candidate outside them is another entry of the run, held (PR #79). */
 const written = new Set([...docs, ...creationAll.created.map((c) => c.record)].map(candidateKey));
 const inSample = (e: { series?: string; volume?: number; year: number; part?: 'I' | 'II' }): boolean => sampleKeys.includes(sourceKeyOf(e));

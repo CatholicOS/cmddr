@@ -289,7 +289,7 @@ describe('the harvested place field', () => {
 
   it('gives AAS 63 (1971) 81, the Mass at the airport, Colombo, from the line before (PLACE_OVERRIDES)', () => {
     expect(at(63, 81).map((d) => [d.id, d.place])).toEqual([[
-      'mag:paulus-vi/homily-1970-12-04',
+      'mag:paulus-vi/homily-1970-12-04-2',
       { id: 'colombo', printed: 'Colombo', source: 'aas-index', venue: 'in aëroportu', carried: true },
     ]]);
   });

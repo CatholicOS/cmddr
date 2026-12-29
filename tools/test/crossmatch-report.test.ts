@@ -19,7 +19,11 @@ describe('the homilies cross-match report', () => {
     expect(total).toBe(items.length);
   }, 120_000);
 
-  it('releases exactly the held lines the owner has seen (R1: AAS 59 (1967) 593, AAS 63 (1971) 78): a new one surfaces in review', () => {
-    expect(m.result.releasable.map((x) => curationKey(x.hold.entry)).sort()).toEqual(['1967:593', '1971:78']);
+  it('finds no line left to release once the harvest has released AAS 59 (1967) 593 and AAS 63 (1971) 78 (R1; crossmatch-release.test.ts): a new one surfaces in review', () => {
+    expect(m.result.releasable.map((x) => curationKey(x.hold.entry)).sort()).toEqual([]);
+    // The two shelf items that corroborated them now join the records the release created.
+    const joined = (url: string) => m.result.joins.find((j) => j.item.url === url)?.record.id;
+    expect(joined('https://www.vatican.va/content/paul-vi/it/homilies/1967/documents/hf_p-vi_hom_19670513.html')).toBe('mag:paulus-vi/homily-1967-05-13');
+    expect(joined('https://www.vatican.va/content/paul-vi/it/homilies/1970/documents/hf_p-vi_hom_19701204_hong-kong.html')).toBe('mag:paulus-vi/homily-1970-12-04-1');
   });
 });

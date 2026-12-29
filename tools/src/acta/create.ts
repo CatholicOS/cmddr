@@ -32,7 +32,7 @@ import { mintId, mintProvisionalId, parseId } from '../ids.js';
 import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
 import {
-  ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
+  ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
   curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow, type SynodActRow,
   ACTA_DOSSIER_ACTS, ACTA_COMMON_DECLARATIONS, type DossierRow, commonDeclarationRow, type CommonDeclarationRow,
 } from './curation.js';
@@ -329,6 +329,12 @@ const LEGACY_NOT_CREATED: ReadonlySet<string> = new Set(['Epistulae Apostolicae'
  * For comparison only (`withoutAddresses`, the addresses report its only caller): the note of
  * every hold that run makes of the address categories and the ACTA_CREATE_AS entries.
  */
+/**
+ * The opening of the note a released line's record carries (ActaCreated.notes; spec §5.3, plan Task 5):
+ * an *Itinera* line the journeys' class rule held, created as a homily because vatican.va's homilies
+ * shelf lists the homily of the day (joinHomilies' `releasable`). The note names the shelf page.
+ */
+export const CORROBORATED_NOTE = "released as a homily: vatican.va's homilies shelf corroborates the line";
 export const ADDRESSES_OFF_NOTE = 'before the homilies and addresses spec';
 /**
  * The opening of the note the in-run guard's possible-identity rule writes (another entry of the
@@ -349,6 +355,13 @@ export interface ActaCreateOptions {
   withoutRuleA?: boolean;
   /** Read the joint declarations as before the common declarations spec (no ACTA_COMMON_DECLARATIONS route), for the reports that measure an earlier change alone (PR #90's review). */
   withoutDeclarations?: boolean;
+  /**
+   * The held *Itinera* lines vatican.va's homilies shelf corroborates (joinHomilies' `releasable`, spec
+   * §5.3), by curationKey, with the shelf item's page and title: each is created as a `homily` where the
+   * journeys' class rule would hold it (`itinera-rule`), every other guard still running. A key that
+   * ACTA_CURATED_ENTRIES or ACTA_SHARED_PAGES names is never released (Review Focus 4; pinFor).
+   */
+  corroborated?: ReadonlyMap<string, { url: string; title: string }>;
 }
 
 /** The Acta reference of an Acta-born record (`AAS:56:903`), carried by its candidates; none for a shelf record. */
@@ -1050,7 +1063,13 @@ export function createFromActa(
       continue;
     }
     const journey = !ass && category.id === ITINERA ? itineraClass(entry) : synod !== undefined && !('synodIssued' in synod) ? synod : undefined;
-    const headingClass = journey !== undefined ? ('genre' in journey ? { genre: journey.genre } : null) : classOf(category);
+    // A line the homilies shelf corroborates (options.corroborated): a journeys line the class rule
+    // would hold, not a synod's, nor one an ACTA_CREATE_AS row decides, nor one on a page a curated row governs.
+    const corroboratedBy = journey !== undefined && 'unread' in journey && synod === undefined && createAs === undefined
+      && ACTA_CURATED_ENTRIES[key] === undefined && !(pageKey(entry) in ACTA_SHARED_PAGES)
+      ? options.corroborated?.get(key) : undefined;
+    const headingClass = corroboratedBy !== undefined ? { genre: 'homily' as const }
+      : journey !== undefined ? ('genre' in journey ? { genre: journey.genre } : null) : classOf(category);
     const cls: GenreClass | null = createAs !== undefined ? { genre: createAs.genre }
       : headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
         ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
@@ -1069,7 +1088,7 @@ export function createFromActa(
         hold(entry, 'synod-rule', `the synod's class rule creates only where the line names the Pope's act of one class (synodClass, as itineraClass reads a journeys line): ${ITINERA_UNREAD[journey.unread]} (${journey.unread})`, u.sameDate);
         continue;
       }
-      if ('unread' in journey) {
+      if ('unread' in journey && corroboratedBy === undefined) {
         hold(entry, 'itinera-rule', `the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): ${ITINERA_UNREAD[journey.unread]} (${journey.unread})`, u.sameDate);
         continue;
       }
@@ -1261,7 +1280,7 @@ export function createFromActa(
       }
       flagged.push({ entry, record, reason: 'same-incipit-elsewhere', note, candidates: anyGenre.map(candidate), pinnedOnly: false });
     }
-    const notes: string[] = [];
+    const notes: string[] = corroboratedBy === undefined ? [] : [`${CORROBORATED_NOTE}: '${corroboratedBy.title}' (${corroboratedBy.url})`];
     // Reported, never a hold: an incipit-less shelf record of the genre a day off is the
     // ordinary run of a beatification weekend as often as a date discrepancy.
     const provisionalNearby = [-1, 1].flatMap((delta) =>
