@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Gazetteer, formStatus, loadGazetteer, resolveForm, resolveReading, liesWithin, REVIEW_PATH, type GazetteerEntry, type ReviewItem } from '../src/places/gazetteer.js';
-import { PLACE_OVERRIDES, PLACE_QUALIFIERS, PLACE_ROWS, overrideKeyOf } from '../src/places/curation.js';
+import { PLACE_OVERRIDES, PLACE_QUALIFIERS, PLACE_ROWS, SHELF_NAME_ROWS, overrideKeyOf } from '../src/places/curation.js';
 import { decide, nominatives, type Candidate } from '../src/places/wikidata.js';
 import { entryText, placeKey, placesForEntries, placeText, readPlaceForms, type PlaceReading } from '../src/places/read.js';
 import { citeRef, loadActaIndexes } from '../src/acta/join.js';
@@ -81,6 +81,31 @@ describe('data/gazetteer.json', () => {
   it('gives Jerusalem no single country (spec §7a)', () => {
     expect(g.get('jerusalem')!.country).toBeNull();
     expect(g.get('jerusalem')!.countries).toEqual(['IL', 'PS']);
+  });
+});
+
+describe('the shelf names (homilies cross-match)', () => {
+  it('gives each place its Italian and English names for the shelf titles', () => {
+    expect(g.get('warsaw')!.shelfNames).toEqual(expect.arrayContaining(['Varsavia', 'Warsaw']));
+    expect(g.get('st-peters-square')!.shelfNames).toContain('Piazza San Pietro');
+    expect(g.get('st-peters-basilica')!.shelfNames).toEqual(expect.arrayContaining(['Basilica Vaticana', 'Basilica di San Pietro']));
+    for (const [id, e] of g) if (e.shelfNames !== undefined) expect(e.shelfNames, id).toEqual([...new Set(e.shelfNames)].sort());
+  });
+
+  it('names a place whose Wikidata name is language-neutral (mul), leaving none without a name', () => {
+    expect(g.get('baguio')!.shelfNames).toContain('Baguio');
+    for (const [id, e] of g) expect(e.shelfNames, id).toBeDefined();
+  });
+
+  it('never reads a shelf name in the Acta', () => {
+    expect(resolveForm(g, 'Varsavia')).toBeNull();
+  });
+
+  it('adds curated names only to entries the gazetteer has, each quoting its evidence', () => {
+    for (const [id, row] of Object.entries(SHELF_NAME_ROWS)) {
+      expect(g.get(id)?.shelfNames, id).toEqual(expect.arrayContaining(row.names));
+      for (const n of row.names) expect(row.evidence, `${id}: ${n}`).toContain(n);
+    }
   });
 });
 

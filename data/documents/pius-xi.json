@@ -7423,7 +7423,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-18-1926-ocr.pdf",
       "shelf": "aas/1926",
-      "retrieved": "2026-09-18"
+      "retrieved": "2026-09-18",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xi/it/homilies/documents/hf_p-xi_hom_19261028_iam-finis.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "28 ottobre 1926: Celebrazione Eucaristica «Iam Finis» per la consacrazione dei primi sei Vescovi cinesi",
+      "shelfRetrieved": "2026-12-28"
     },
     "incipit": "Iam finis",
     "sourceGenreLabel": "Homiliae",

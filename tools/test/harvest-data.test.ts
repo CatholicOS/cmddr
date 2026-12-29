@@ -23,6 +23,7 @@ import { ACTA_POPES } from '../src/acta/popes.js';
 import { bareProvisionalId } from '../src/harvest/ordinals.js';
 import { indexPins, loadActaPins, pinKey, pinSuccessor } from '../src/acta/pins.js';
 import { reapplyPlaces } from '../src/places/apply.js';
+import { withoutHomilyJoin } from '../src/crossmatch/apply.js';
 import { loadGazetteer } from '../src/places/gazetteer.js';
 import type { DocumentRecord } from '../src/types.js';
 
@@ -2460,7 +2461,8 @@ describe('the recovered-incipit shelf', () => {
     // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: +221 provisional -- 216 journeys' acts of 1980-1994, the Vienna address to the
     // sick, three of the Ukrainian dossier (the letter and the bull are minted) and Francis's Nota.
     // The common declarations (the owner's ruling of 2026-12-28): +31, every one provisional (ACTA_COMMON_DECLARATIONS); +2, the Abu Dhabi Document and the Rabat Appeal.
-    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1 + 220 + 31 + 2); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The homilies cross-match (2026-12-29): +2 provisional homilies, the held journeys lines vatican.va's homilies shelf corroborates (AAS 59 (1967) 593, 63 (1971) 78; tools/src/crossmatch/release.ts).
+    expect(everything.filter((d) => d.idStatus === 'provisional')).toHaveLength(299 + 5 + 8 + 75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1 + 220 + 31 + 2 + 2); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('keeps the two Leo XIV 2025 letters provisional, which AAS confirms have no incipit', () => {
@@ -2814,9 +2816,11 @@ describe('the Messaggi shelves (messages spec)', () => {
   });
 
   it('merges no message with a formal-shelf record: no alsoShelvedAs crosses into messages/*', () => {
+    // `homilies` is no harvested shelf: the homilies cross-match files it on the Consecrated Life homilies vatican.va
+    // also lists there (homilies cross-match spec §5.6), merging nothing.
     const crossed = everything.filter((d) =>
       d.source?.alsoShelvedAs?.some((s) => isMessagesShelf(s))
-      || (isMessagesShelf(d.source?.shelf ?? null) && d.source?.alsoShelvedAs?.length));
+      || (isMessagesShelf(d.source?.shelf ?? null) && d.source?.alsoShelvedAs?.some((s) => s !== 'homilies')));
     expect(crossed.map((d) => d.id)).toEqual([]);
   });
 
@@ -3515,6 +3519,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // dossier (AAS 72 (1980) 674-686) and Francis's Nota (AAS 116 (2024) 1683): 1980 +39, 1981 +18, 1982 +4, 1983-I +25,
     // 1984 +9, 1985 +20, 1986 +21, 1987 +12, 1988 +31, 1989 +11, 1990 +9, 1991 +2, 1992 +7, 1993 +13, 1994 +1, 2024 +1.
     // The common declarations (the owner's ruling of 2026-12-28): +31, 1966 +2, 1967 +1, 1970 +1, 1971 +1, 1973 +1, 1977 +1, 1979 +1, 1982 +1, 1988 +1, 1990 +1, 1995 +1, 1996 +1, 1997 +1, 2001 +3, 2002 +2, 2004 +1, 2006 +2, 2007 +2, 2014 +1, 2016 +4, 2017 +1, 2024 +1; and the owner's second ruling, 2019 +2 (the Abu Dhabi Document and the Rabat Appeal).
+    // The homilies cross-match (2026-12-29): 1967 +1, 1971 +1, the two released journeys lines (tools/src/crossmatch/release.ts).
     expect(Object.fromEntries([...bySource].sort())).toEqual({
       '1909': 2, '1910': 26, '1911': 59, '1912': 43, '1913': 31, '1914': 13, '1915': 31, '1916': 16, '1917-I': 55, '1918': 47, '1919': 36, '1920': 23, '1921': 53, '1922': 39, '1923': 58, '1924': 54, '1925': 45,
       '1926': 61, '1927': 94, '1928': 50, '1929': 22, '1930': 64, '1931': 61,
@@ -3522,8 +3527,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       '1943': 24, '1944': 33, '1945': 48, '1946': 46, '1947': 82, '1948': 73, '1949': 96, '1950': 101, '1951': 120, '1952': 152, '1953': 115,
       '1954': 100, '1955': 120, '1956': 127, '1957': 119,
       '1958': 74,
-      '1959': 112, '1960': 107, '1961': 116, '1962': 149, '1963': 187, '1964': 122, '1965': 116, '1966': 112, '1967': 98, '1968': 85,
-      '1969': 91, '1970': 82, '1971': 112, '1972': 91,
+      '1959': 112, '1960': 107, '1961': 116, '1962': 149, '1963': 187, '1964': 122, '1965': 116, '1966': 112, '1967': 99, '1968': 85,
+      '1969': 91, '1970': 82, '1971': 113, '1972': 91,
       '1973': 136, '1974': 126, '1975': 133, '1976': 137, '1977': 165,
       '1978': 111,
       '1979': 154, '1980': 148, '1981': 81, '1982': 165, '1983-I': 152, '1984': 122, '1985': 108, '1986': 168, '1987': 131, '1988': 196, '1989': 161,
@@ -3556,7 +3561,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #88's review: +1, the address to the diplomatic corps at the Nunciature in Brasília (AAS 72 (1980) 834; *Apostolici Nuntii* no message).
     // The common declarations (the owner's ruling of 2026-12-28): +31 (ACTA_COMMON_DECLARATIONS); +2, the Abu Dhabi Document and the Rabat Appeal.
     // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: +223 -- 217 journeys' acts of 1980-1994 (the Vienna address to the sick among them), the Ukrainian dossier's five, Francis's Nota.
-    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1  + 3 + 1 + 38 + 1 + 222 + 31 + 2); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The homilies cross-match (2026-12-29): +2, the journeys lines vatican.va's homilies shelf corroborates (AAS 59 (1967) 593, 63 (1971) 78; tools/src/crossmatch/release.ts).
+    expect(born).toHaveLength(265 + 136 + 1627 + 649 + 94 + 277 + 458 + 9 + 79 + 724 + 5763 + 80 - 7 + 1 + 435 + 3 + 1 - 1  + 3 + 1 + 38 + 1 + 222 + 31 + 2 + 2); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
     const byClass = new Map<string, number>();
     for (const d of born) byClass.set(cls(d), (byClass.get(cls(d)) ?? 0) + 1);
     expect(Object.fromEntries([...byClass].sort())).toEqual({
@@ -3605,7 +3611,7 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // 4 homilies, 5 prayers, 1 message; the Ukrainian dossier's letter and bull (its homily and two addresses among those);
     // Francis's Nota, the genre `note`. The vatican.va cross-check (owner's ruling 2, 2026-12-28): 96 of those addresses are homilies.
     // The common declarations (the owner's ruling of 2026-12-28): 31, the genre `common-declaration`.
-      angelus: 11, 'apostolic-exhortation': 3, 'common-declaration': 31 + 2, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22 + 1 + 209 - 96, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3 + 4 + 96, letter: 1317 + 2 + 1, message: 85 + 1 + 1, note: 1, 'papal-bull': 133 + 1, prayer: 5, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
+      angelus: 11, 'apostolic-exhortation': 3, 'common-declaration': 31 + 2, 'apostolic-letter': 1567, 'apostolic-letter+motu-proprio': 47, 'discourse-address': 4680 + 63 - 2 + 80 + 336 - 2 + 3 + 1 - 1 + 1 - 7 - 2 + 22 + 1 + 209 - 96, homily: 1083 + 17 - 5 - 79 + 99 + 2 + 2 - 1 + 3 + 4 + 96 + 2, letter: 1317 + 2 + 1, message: 85 + 1 + 1, note: 1, 'papal-bull': 133 + 1, prayer: 5, 'papal-bull+apostolic-constitution': 1166 + 1, 'synodal-document': 9,
     });
     // Francis and Benedict XVI from the ten indexes (five beatification letters of
     // 2010-2011 printed in the 2018, 2020 and 2021 volumes, the sixth held as above), and
@@ -3646,8 +3652,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // PR #88's review: John Paul II +1 (the Nunciature address, AAS 72 (1980) 834).
     // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: John Paul II +222 (217 journeys' acts, the Ukrainian dossier's five), Francis +1 (the Nota).
     // The common declarations (the owner's ruling of 2026-12-28): Paul VI +7, John Paul II +13, Benedict XVI +4, Francis +7, and +2 by the owner's second ruling (the Abu Dhabi Document and the Rabat Appeal).
+    // The homilies cross-match (2026-12-29): Paul VI +2 (AAS 59 (1967) 593, 63 (1971) 78, released; tools/src/crossmatch/release.ts).
     expect(Object.fromEntries([...byIssuer].sort())).toEqual({
-      'rp:benedictus-xv': 271 + 5 + 1, 'rp:benedictus-xvi': 841 + 13 + 1 + 1 + 4, 'rp:franciscus-i': 1735 + 77 + 10 + 1 + 1 + 7 + 2, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1 + 22 + 1 + 221 + 13, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1 + 3 + 7, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
+      'rp:benedictus-xv': 271 + 5 + 1, 'rp:benedictus-xvi': 841 + 13 + 1 + 1 + 4, 'rp:franciscus-i': 1735 + 77 + 10 + 1 + 1 + 7 + 2, 'rp:ioannes-paulus-i': 8 + 2, 'rp:ioannes-paulus-ii': 2228 - 5 + 1 + 239 + 1 + 1 + 22 + 1 + 221 + 13, 'rp:ioannes-xxiii': 594 + 1 - 1 + 23, 'rp:paulus-vi': 1575 - 2 + 133 - 1 + 2 - 1 + 3 + 7 + 2, 'rp:pius-x': 164 + 1, 'rp:pius-xi': 1016, 'rp:pius-xii': 1649 + 2 + 1 + 11,
       // The lost sections (2026-12-28): Benedict XV +1 (1928), Paul VI +3 (1977), John Paul II +22 (1980), and the synods' own acts.
       'syn:synodus-episcoporum-1971': 2, 'syn:synodus-episcoporum-2005': 2, 'syn:synodus-episcoporum-2014': 1, 'syn:synodus-episcoporum-2015': 1,
       'syn:synodus-episcoporum-2018': 1, 'syn:synodus-episcoporum-2019': 1, 'syn:synodus-episcoporum-2023': 3, 'syn:synodus-nederlandiae-1980': 1,
@@ -3676,7 +3683,9 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
       // index PDF (2003-2014, 2015-2024); retrieved is the fixture's date (acta volumes spec §3).
       const src = sources.get(sourceOf(d))!;
       expect(src, d.id).toBeDefined();
-      expect(d.source, d.id).toEqual({ url: src.url, shelf: `aas/${d.acta!.year}`, retrieved: src.retrieved });
+      // The homilies cross-match's shelf page (spec §5.5) is the one addition, written after creation (withoutHomilyJoin).
+      expect(withoutHomilyJoin(d).source, d.id).toEqual({ url: src.url, shelf: `aas/${d.acta!.year}`, retrieved: src.retrieved });
+      if (d.source!.shelfUrl !== undefined) expect(d.source!.alsoShelvedAs, d.id).toEqual(['homilies']);
       if (d.acta!.year <= 2002) {
         // The double volumes name their parts differently on the index page: 1917 before the year, 1983 after it.
         expect(d.source!.url, d.id).toBe(d.acta!.year === 1983
@@ -3742,7 +3751,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The journeys' sub-heading (2026-12-28), beside #88's Nunciature address (AAS 72 (1980) 834), which the sub-heading also reads: +221 provisional -- 216 journeys' acts of 1980-1994, the Vienna address to the
     // sick, three of the Ukrainian dossier (the letter and the bull are minted) and Francis's Nota.
     // The common declarations (the owner's ruling of 2026-12-28): +31, every one provisional; +2, the Abu Dhabi Document and the Rabat Appeal (the owner's second ruling).
-    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1 + 220 + 31 + 2); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
+    // The homilies cross-match (2026-12-29): +2 provisional homilies, the held journeys lines vatican.va's homilies shelf corroborates (AAS 59 (1967) 593, 63 (1971) 78; tools/src/crossmatch/release.ts).
+    expect(born.filter((d) => d.idStatus === 'provisional')).toHaveLength(75 + 4 + 322 + 22 + 5 + 6 + 1 + 2 + 2 + 3 + 225 + 5740 + 79 - 7 + 1 + 430 + 3 + 1 - 1 + 3 + 1 + 37 + 1 + 220 + 31 + 2 + 2); // -1: AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS)
   });
 
   it('creates the examples the sample report names (acta volumes spec §5)', () => {
@@ -3901,7 +3911,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // -1 AAS 69 (1977) 575 held, its title the OCR's (ACTA_HOLDS); PR #83's second review.
     // +5 the lost sections (2026-12-28): the 1971 synod's two documents (898, 923) and Paul VI's three acts at the 1977 synod.
     // +7 the common declarations of Paul VI (ACTA_COMMON_DECLARATIONS; the owner's ruling of 2026-12-28).
-    expect(era).toHaveLength(952 + 1161 + 1 - 3 + 154 - 1 + 2 - 1 + 5 + 7);
+    // The homilies cross-match (2026-12-29): +2 homilies, the held journeys lines vatican.va's homilies shelf corroborates (AAS 59 (1967) 593, 63 (1971) 78; tools/src/crossmatch/release.ts).
+    expect(era).toHaveLength(952 + 1161 + 1 - 3 + 154 - 1 + 2 - 1 + 5 + 7 + 2);
     expect(era.find((d) => d.id === 'mag:paulus-vi/quo-gravius-1975')).toBeUndefined();
     // Every AAS-born record of the era cites the whole-volume PDF of its volume, whose
     // number the year implies, and belongs to Pius XII (his last acts, AAS 51-52), John XXIII or Paul VI.
@@ -3955,7 +3966,8 @@ describe('the AAS-only documents (AAS-only documents spec, phase 2a)', () => {
     // The deferred addresses spec (owner, 2026-12-26) adds 24 of 1967-1970: the shared pages read from the store, the
     // journeys' lines by their own words and the canonisation homilies of 1967 and 1970; +1 the address to Smyrna's
     // prefect and rectors (AAS 59 (1967) 847, PR #83's review); +2 the joint declarations of 1967 and 1970.
-    expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970)).toHaveLength(46 + 283 + 24 + 1 + 2);
+    // +1 the Fátima Mass of 13 May 1967 (AAS 59 (1967) 593), released by the homilies cross-match.
+    expect(era.filter((d) => d.acta!.year >= 1967 && d.acta!.year <= 1970)).toHaveLength(46 + 283 + 24 + 1 + 2 + 1);
     // Three constitutions *Qui divino* of 1977 (Ujjain, Chiquinquirá, Trnava): every id takes the full-date form
     // (invariant 11), and the sample's `mag:paulus-vi/qui-divino-1977` (AAS 70 (1978) 275) is re-minted with it.
     expect(by['mag:paulus-vi/qui-divino-1977']).toBeUndefined();
@@ -5097,5 +5109,37 @@ describe('the place field (places phase 1 plan, Task 4)', () => {
   it('gives no record outside homily, discourse-address and angelus a place from the index, and only a common declaration one from its text', () => {
     expect(placed.filter((d) => d.place!.source === 'aas-index' && d.genre !== 'homily' && d.genre !== 'discourse-address' && d.genre !== 'angelus').map((d) => d.id)).toEqual([]);
     expect(placed.filter((d) => d.place!.source === 'acta-text' && d.genre !== 'common-declaration').map((d) => d.id)).toEqual([]);
+    expect(placed.filter((d) => d.place!.source === 'vatican.va' && d.genre !== 'homily' && d.genre !== 'common-declaration').map((d) => d.id)).toEqual([]);
+  });
+});
+
+describe('the homilies cross-match, applied (homilies cross-match plan, Task 6)', () => {
+  const everything = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+    .flatMap((f) => loadAll(f.replace(/\.json$/, '')));
+  const report = readFileSync('docs/superpowers/reports/2026-12-27-homilies-cross-match.md', 'utf8');
+
+  it('writes as many records and places as the cross-match report counts', () => {
+    const m = /join (\d+) records \((\d+) by URL, .*?Applied, the joins write (\d+) records \((\d+) gaining the shelf page, \d+ by URL only `homilies` in `alsoShelvedAs`\) and add (\d+) places from vatican\.va/u.exec(report);
+    expect(m).not.toBeNull();
+    const [, joined, byUrl, written, paged, places] = m!.map(Number);
+    expect(written).toBe(joined);
+    expect(everything.filter((d) => d.source?.shelfUrl !== undefined)).toHaveLength(paged!);
+    expect(paged! + byUrl!).toBe(joined);
+    // The joins' places only: a common declaration's vatican.va place is its row's (spec §8.2).
+    expect(everything.filter((d) => d.place?.source === 'vatican.va' && d.genre !== 'common-declaration')).toHaveLength(places!);
+    // Every joined record files the homilies shelf; one record more did before the cross-match (Paul VI's Credo, SHELF_INCIPIT_RULINGS).
+    expect(everything.filter((d) => d.source?.alsoShelvedAs?.includes('homilies'))).toHaveLength(joined! + 1);
+  });
+
+  it('satisfies invariants 26 and 29', () => {
+    expect(checkDocuments(everything, genres, keywords, series).filter((v) => v.rule === 26 || v.rule === 29)).toEqual([]);
+  });
+
+  it('keeps every shelf page on the homilies shelf of the record\'s own pope, and the record\'s own source as it was', () => {
+    for (const d of everything.filter((x) => x.source?.shelfUrl !== undefined)) {
+      expect(d.source!.shelfUrl, d.id).toMatch(/^https:\/\/www\.vatican\.va\/content\/[a-z-]+\/[a-z]{2}\/homilies\//);
+      expect(d.source!.shelfRetrieved, d.id).toBe('2026-12-28');
+      expect(d.source!.url ?? '', d.id).not.toContain('/homilies/');
+    }
   });
 });

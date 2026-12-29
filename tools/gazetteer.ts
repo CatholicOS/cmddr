@@ -26,7 +26,7 @@
 import { writeFileSync } from 'node:fs';
 import { citeRef, loadActaIndexes } from './src/acta/join.js';
 import { placeKey, placesForEntries, placeText, readPlaceForms } from './src/places/read.js';
-import { PLACE_OVERRIDES, PLACE_QUALIFIERS, PLACE_ROWS } from './src/places/curation.js';
+import { PLACE_OVERRIDES, PLACE_QUALIFIERS, PLACE_ROWS, SHELF_NAME_ROWS } from './src/places/curation.js';
 import { GAZETTEER_PATH, REVIEW_PATH, type GazetteerEntry, type ReviewItem } from './src/places/gazetteer.js';
 import { decide, fold, FORMER_ROOTS, nominatives, SUGGESTION_LANGS, Wikidata, type Candidate } from './src/places/wikidata.js';
 import { slugify } from './src/slug.js';
@@ -180,6 +180,14 @@ async function main(): Promise<void> {
   }
   // An override naming no entry is reported, and fails the gazetteer's test.
   for (const o of PLACE_OVERRIDES) if (!entries.has(o.place)) process.stderr.write(`gazetteer: override ${o.key} names ${o.place}, which no entry has\n`);
+
+  // The names vatican.va's shelf titles may print: each item's Italian, English and language-neutral (`mul`) labels, and the curated rows.
+  for (const id of Object.keys(SHELF_NAME_ROWS)) if (!entries.has(id)) throw new Error(`${id}: a shelf-name row, no such entry`);
+  const labels = await wd.labelsOf([...entries.values()].map((e) => e.wikidata), ['it', 'en', 'mul']);
+  for (const [id, e] of entries) {
+    const names = [...new Set([...(labels.get(e.wikidata) ?? []), ...(SHELF_NAME_ROWS[id]?.names ?? [])])].sort();
+    if (names.length > 0) e.shelfNames = names;
+  }
 
   const sorted = Object.fromEntries([...entries].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)));
   writeFileSync(GAZETTEER_PATH, `${JSON.stringify(sorted, null, 2)}\n`);

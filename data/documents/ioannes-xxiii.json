@@ -757,7 +757,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
       "shelf": "aas/1959",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/it/homilies/1959/documents/hf_j-xxiii_hom_19590125.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "25 gennaio 1959,Festività della Conversione di San Paolo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -765,6 +774,11 @@
       "volume": 51,
       "year": 1959,
       "page": 70
+    },
+    "place": {
+      "id": "sao-paulo",
+      "printed": "San Paolo",
+      "source": "vatican.va"
     }
   },
   {
@@ -1444,7 +1458,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
       "shelf": "aas/1959",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/it/homilies/1959/documents/hf_j-xxiii_hom_19590329.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "29 marzo 1959, Pasqua di Resurrezione",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -1765,7 +1788,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
       "shelf": "aas/1959",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/la/homilies/1959/documents/hf_j-xxiii_hom_19590412.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "12 aprile 1959, Canonizzazione dei Santi Carlo da Sezze e Gioacchina de Vedruna de Mas",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -4206,7 +4238,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-51-1959-ocr.pdf",
       "shelf": "aas/1959",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/it/homilies/1959/documents/hf_j-xxiii_hom_19591104.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "4 novembre 1959,Cappella Papale per l'anniversario dell'Incoronazione del Sommo Pontefice",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6142,7 +6183,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
       "shelf": "aas/1960",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/it/homilies/1960/documents/hf_j-xxiii_hom_19600410.html",
+      "shelfLanguages": [
+        "ES",
+        "IT"
+      ],
+      "shelfTitle": "10 aprile 1960,Celebrazione della Domenica delle Palme e della Passione del Signore",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -6900,7 +6951,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
       "shelf": "aas/1960",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/it/homilies/1960/documents/hf_j-xxiii_hom_19600526.html",
+      "shelfLanguages": [
+        "ES",
+        "IT"
+      ],
+      "shelfTitle": "26 maggio 1960, Canonizzazione di San Gregorio Barbarigo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -7059,7 +7120,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-52-1960-ocr.pdf",
       "shelf": "aas/1960",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/es/homilies/1960/documents/hf_j-xxiii_hom_19600612.html",
+      "shelfLanguages": [
+        "ES",
+        "LA"
+      ],
+      "shelfTitle": "12 giugno 1960, Canonizzazione di San Juan de Ribera",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -10544,7 +10615,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-53-1961-ocr.pdf",
       "shelf": "aas/1961",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/it/homilies/1961/documents/hf_j-xxiii_hom_19610511_bertilla-boscardin.html",
+      "shelfLanguages": [
+        "ES",
+        "IT"
+      ],
+      "shelfTitle": "11 maggio 1961: Canonizzazione di Suor Maria Bertilla Boscardin",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -14593,7 +14674,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
       "shelf": "aas/1962",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/es/homilies/1962/documents/hf_j-xxiii_hom_19620506_martino-porres.html",
+      "shelfLanguages": [
+        "ES",
+        "LA"
+      ],
+      "shelfTitle": "6 maggio 1962: Canonizzazione di San Martino de Porres",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -15135,7 +15226,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
       "shelf": "aas/1962",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/it/homilies/1962/documents/hf_j-xxiii_hom_19620610_pentecoste.html",
+      "shelfLanguages": [
+        "ES",
+        "IT"
+      ],
+      "shelfTitle": "10 giugno 1962: Celebrazione Eucaristica nella Solennità di Pentecoste",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -16806,7 +16907,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-54-1962-ocr.pdf",
       "shelf": "aas/1962",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/it/homilies/1962/documents/hf_j-xxiii_hom_19621104_anniversario-incoronazione.html",
+      "shelfLanguages": [
+        "ES",
+        "IT"
+      ],
+      "shelfTitle": "4 novembre 1962: Celebrazione Eucaristica in rito ambrosiano in occasione dell'anniversario dell'Incoronazione del Santo Padre",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -17338,7 +17449,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
       "shelf": "aas/1963",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/it/homilies/1962/documents/hf_j-xxiii_hom_19621209_canonizzazione-santi.html",
+      "shelfLanguages": [
+        "ES",
+        "IT"
+      ],
+      "shelfTitle": "9 dicembre 1962: Canonizzazione dei Santi Pietro Giuliano Eymard, Antonio Maria Pucci e Francesco Maria da Camporosso",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -17902,7 +18023,17 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-55-1963-ocr.pdf",
       "shelf": "aas/1963",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/john-xxiii/it/homilies/1963/documents/hf_j-xxiii_hom_19630120_vincenzo-pallotti.html",
+      "shelfLanguages": [
+        "ES",
+        "IT"
+      ],
+      "shelfTitle": "20 gennaio 1963: Solenne Canonizzazione del Beato Vincenzo Pallotti",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {

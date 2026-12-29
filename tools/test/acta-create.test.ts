@@ -2002,3 +2002,16 @@ describe('createFromActa: the journeys, by the line\'s own words (the deferred a
     expect(r.held.map((h) => [h.reason, h.note])).toEqual([['not-created-category', `${ADDRESSES_OFF_NOTE}: Itinera Apostolica was not created from the Acta`]]);
   });
 });
+
+describe('the homilies cross-match: the date conflicts the page decides (spec 2026-12-27-homilies-cross-match-design.md §8.1)', () => {
+  const everything = readdirSync('data/documents').filter((f) => f.endsWith('.json'))
+    .flatMap((f) => JSON.parse(readFileSync(`data/documents/${f}`, 'utf8')) as DocumentRecord[]);
+  const at = (volume: number, page: number, part?: string) => everything.filter((d) => d.acta?.series === 'AAS'
+    && d.acta.volume === volume && d.acta.page === page && (part === undefined || d.acta.part === part));
+
+  it('dates Jasna Góra and Vienna by their pages', () => {
+    // AAS 75-I (1983) 940 '* Die 19 m. Iunii a. 1983.'; AAS 81 (1989) 218 '* Die 24 m. Iunii a. 1988.'
+    expect(at(75, 940, 'I').map((d) => d.date)).toEqual(['1983-06-19']);
+    expect(at(81, 218).map((d) => d.date)).toEqual(['1988-06-24']);
+  });
+});

@@ -188,6 +188,21 @@ export class Wikidata {
     return out;
   }
 
+  /** Each item's labels in these languages, deduplicated and sorted; an item with none is absent. */
+  async labelsOf(qids: readonly string[], langs: readonly string[]): Promise<Map<string, string[]>> {
+    const out = new Map<string, Set<string>>();
+    for (const b of buckets([...new Set(qids)], (q) => q)) {
+      const rows = await this.sparql(
+        `SELECT ?item ?label WHERE { VALUES ?item { ${b.map((q) => `wd:${q}`).join(' ')} } ?item rdfs:label ?label . FILTER(LANG(?label) IN (${langs.map(literal).join(', ')})) }`,
+      );
+      for (const r of rows) {
+        const q = tail(r.item!.value)!;
+        out.set(q, (out.get(q) ?? new Set()).add(r.label!.value));
+      }
+    }
+    return new Map([...out].map(([q, names]) => [q, [...names].sort()]));
+  }
+
   /** Which of these classes are a subclass (or the class) of one of `roots`: by default a human settlement, a country or a sovereign state. */
   async placeTypes(classes: readonly string[], roots: readonly string[] = PLACE_ROOTS): Promise<Set<string>> {
     const out = new Set<string>();

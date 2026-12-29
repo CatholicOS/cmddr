@@ -32,18 +32,22 @@
  *        npx tsx tools/acta-volumes-report.ts 1909-1925 > docs/superpowers/reports/2026-09-21-acta-volumes-1909-1925.md
  *        npx tsx tools/acta-volumes-report.ts 2003-2009 > docs/superpowers/reports/2026-09-21-acta-volumes-2003-2009.md
  */
+import { releaseCorroborated } from './src/crossmatch/release.js';
+import { loadHomilyShelves } from './src/crossmatch/shelf.js';
+import { loadGazetteer } from './src/places/gazetteer.js';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ACTA_SOURCES, actaSource, applyCuratedReferences, citeKey, citeRef, loadActaIndexes, sourceKeyOf, type ActaSource } from './src/acta/join.js';
 import { matchActa, correctedEntries, POPE_ISSUERS, isMonthOnly, isUnprintedYear, type ActaCandidate, type ActaMatch, type ActaUnmatched } from './src/acta/match.js';
 import { indexPins, loadActaPins, pinSuccessor } from './src/acta/pins.js';
 import {
-  ADDRESS_CATEGORIES, addressIncipit, candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
+  CORROBORATED_NOTE, ADDRESS_CATEGORIES, addressIncipit, candidateKey, createFromActa, heldCandidate, HELD_NOT_MINTED_MARK, isAasShelf, isActaShelf, isAssShelf, CREATED_CATEGORIES, NOT_CREATED, type ActaHoldRow, type HoldReason,
 } from './src/acta/create.js';
 import { ACTA_CATEGORIES, categoryForHeading, type ActaCategory } from './src/acta/categories.js';
 import { ACTA_POPES } from './src/acta/popes.js';
 import { ACTA_CREATE_AS, ACTA_CURATED_REFERENCES, ACTA_DOSSIER_ACTS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, curationKey } from './src/acta/curation.js';
 import { pagelessKey, sidecarPath, type PagesSidecar } from './src/acta/recover.js';
 import { withoutPostCreationEnrichment } from './src/acta/with-angelus.js';
+import { withoutHomilyJoin } from './src/crossmatch/apply.js';
 import { itineraClass } from './src/acta/address.js';
 import { parseRate, harvestedParseRate, normalisePopeHeading, NESTED_TOC_HEADINGS, type ActaEntry, type ActaParseResult } from './src/acta/index.js';
 import { POPES } from './src/mappings/pontiffs.js';
@@ -416,10 +420,13 @@ function journeyOutcomes(): string {
   const cite1 = (e: ActaEntry) => `AAS ${e.volume} (${e.year}) ${e.page}`;
   const fused = held.filter((h) => h.reason === 'fused-entry');
   // A line the journey's ALLOCUTIONES sub-heading names, its own words naming no act (address.ts itineraClass; PR #89's review).
-  const bySubHeading = created.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)] === undefined
+  // A line the release creates as a homily, vatican.va's homilies shelf corroborating it (tools/src/crossmatch/release.ts): counted apart.
+  const released = created.filter((c) => c.notes.some((n) => n.startsWith(CORROBORATED_NOTE)));
+  const bySubHeading = created.filter((c) => ACTA_CREATE_AS[curationKey(c.entry)] === undefined && !released.includes(c)
     && !('genre' in itineraClass({ ...c.entry, category: 'ITINERA APOSTOLICA', subHeading: undefined })));
-  return `the creator makes ${created.length - curatedRows.length - bySubHeading.length} records where the line names its act`
+  return `the creator makes ${created.length - curatedRows.length - bySubHeading.length - released.length} records where the line names its act`
     + (bySubHeading.length ? `, ${bySubHeading.length} where the journey's sub-heading names the address the line's words do not (the owner's ruling 2 of 2026-12-28; as ${cite1(bySubHeading[0]!.entry)})` : '')
+    + (released.length ? `, ${released.length} released as homilies, vatican.va's homilies shelf corroborating the line (as ${cite1(released[0]!.entry)})` : '')
     + (curatedRows.length ? ` and ${curatedRows.length} where a curated \`ACTA_CREATE_AS\` row gives the class the line's words do not, as for the homilies whose line names only the rite (${curatedHomilies.slice(0, 2).map((c) => cite1(c.entry)).join(', ')}${curatedHomilies.length > 2 ? ', among others' : ''})` : '')
     + `, and holds ${held.length} (${[...byReason].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${n} \`${r}\``).join(', ')}${fused.length ? `; the \`fused-entry\` holds are lines that combine two entries, as ${cite1(fused[0]!.entry)}` : ''})`
     + (declarations.length ? `; ${nOf(declarations.length, 'common declaration is', 'common declarations are')} created from ${declarations.length === 1 ? 'its' : 'their'} \`ACTA_COMMON_DECLARATIONS\` row${declarations.length === 1 ? '' : 's'} (${declarations.map((c) => cite1(c.entry)).join(', ')})` : '')
@@ -1399,7 +1406,8 @@ const allEntries = [...parsedAll.values()].flatMap((p) => p.entries);
 const resultAll = matchActa(allEntries, docs, { successor: pinSuccessor(indexPins(loadActaPins())) });
 // The curated references, as the harvest applies them (join.ts): a match a row supersedes leaves `matches` before the creator runs.
 applyCuratedReferences(resultAll, docs);
-const creationAll = createFromActa(resultAll, docs);
+// The held lines vatican.va's homilies shelf corroborates are released, as the harvest releases them (tools/src/crossmatch/release.ts).
+const creationAll = releaseCorroborated(resultAll, docs, createFromActa(resultAll, docs), allEntries, loadGazetteer(), indexPins(loadActaPins()), loadHomilyShelves()).creation;
 /** The records the run writes, by candidateKey: a hold's candidate outside them is another entry of the run, held (PR #79). */
 const written = new Set([...docs, ...creationAll.created.map((c) => c.record)].map(candidateKey));
 const inSample = (e: { series?: string; volume?: number; year: number; part?: 'I' | 'II' }): boolean => sampleKeys.includes(sourceKeyOf(e));
@@ -2011,7 +2019,7 @@ p();
 {
   // The id, the place and, on the records whose reference WITH_ANGELUS names, the `with-angelus` characteristic are set
   // aside: the passes after creation write them. A marker on any other record stays a field difference.
-  const normalised = (d: DocumentRecord, enriched = false): string => { const { id: _id, place: _place, ...rest } = enriched ? d : withoutPostCreationEnrichment(d); return sortedJson(rest); };
+  const normalised = (d: DocumentRecord, enriched = false): string => { const { id: _id, place: _place, ...rest } = withoutHomilyJoin(enriched ? d : withoutPostCreationEnrichment(d)); return sortedJson(rest); };
   const fromCreator = new Map(creation.created.map((c) => [bornKey(c.record), c.record]));
   const onlyData = bornInData.filter((d) => !fromCreator.has(bornKey(d))).map((d) => d.id);
   const onlyCreator = creation.created.filter((c) => !bornByKey.has(bornKey(c.record))).map((c) => c.record.id);
@@ -2020,7 +2028,7 @@ p();
   const enriched = bornInData.filter((d) => { const c = fromCreator.get(bornKey(d)); return c !== undefined && normalised(c) === normalised(d) && normalised(c, true) !== normalised(d, true); }).map((d) => d.id);
   p(`The data carries **${bornInData.length}** AAS-only records from the era and the creator, re-run here over the shelf records, produces **${creation.created.length}**`
     + (onlyData.length === 0 && onlyCreator.length === 0 && differing.length === 0
-      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign, places, which the places pass writes after them, and the `with-angelus` characteristic, which the harvest adds after creation).'
+      ? ' — the same set, entry for entry, and the same records field for field (ids aside, which the collision and ordinal passes assign, places, which the places pass writes after them, the shelf page the homilies cross-match writes (`source.shelfUrl`, `shelfLanguages`, `shelfTitle`, `shelfRetrieved` and `homilies` in `alsoShelvedAs`) after them, and the `with-angelus` characteristic, which the harvest adds after creation).'
       : ` — **not the same**: only in the data ${onlyData.map((id) => `\`${id}\``).join(', ') || '—'}; only from the creator ${onlyCreator.map((id) => `\`${id}\``).join(', ') || '—'}; differing ${differing.map((id) => `\`${id}\``).join(', ') || '—'}.`)
     + (enriched.length === 0 ? '' : ` Expected enrichment, not a mismatch: ${enriched.length === 1 ? 'one record carries' : `${enriched.length} records carry`} the \`with-angelus\` characteristic the harvest adds after creation (WITH_ANGELUS): ${enriched.map((id) => `\`${id}\``).join(', ')}.`));
   p();

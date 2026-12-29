@@ -152,7 +152,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-31-1939-ocr.pdf",
       "shelf": "aas/1939",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19390409_pasqua.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "9 aprile 1939, Solennità di Pasqua",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -1218,7 +1227,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-31-1939-ocr.pdf",
       "shelf": "aas/1939",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19391029_consacrazione-vescovi.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "29 ottobre 1939, Consacrazione episcopale di dodici vescovi missionari",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -2973,7 +2991,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-32-1940-ocr.pdf",
       "shelf": "aas/1940",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/it/homilies/documents/hf_p-xii_hom_19401124_scoppio-guerra.html",
+      "shelfLanguages": [
+        "IT"
+      ],
+      "shelfTitle": "24 novembre 1940, Celebrazione eucaristica per invocare la pace nel mondo",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -11025,7 +11052,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-39-1947-ocr.pdf",
       "shelf": "aas/1947",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19470515_beato-nicolao-della-flue.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "15 maggio 1947, Messa per la canonizzazione di San Nicolao della Flüe",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -11394,7 +11430,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-39-1947-ocr.pdf",
       "shelf": "aas/1947",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19470622_beati-de-britto-realino-cafasso.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "22 giugno 1947, Messa per la canonizzazione dei Santi Giovanni de Britto, Bernardino Realino e Giuseppe Cafasso",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -11555,7 +11600,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-39-1947-ocr.pdf",
       "shelf": "aas/1947",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19470706_beati-garicoits-bichier-des-ages.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "6 luglio 1947, Messa per la canonizzazione dei Santi Michele Garicoïts e Giovanna Elisabetta Bichier des Ages",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -11718,7 +11772,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-39-1947-ocr.pdf",
       "shelf": "aas/1947",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19470720_beato-de-montfort.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "20 luglio 1947, Messa per la canonizzazione di San Ludovico M. Grignion de Montfort",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -11809,7 +11872,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-39-1947-ocr.pdf",
       "shelf": "aas/1947",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19470727_beata-caterina-laboure.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "27 luglio 1947, Messa per la canonizzazione di Santa Caterina Labouré",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -15670,7 +15742,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-41-1949-ocr.pdf",
       "shelf": "aas/1949",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19490515_giovanna-de-lestonnac.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "15 maggio 1949, Messa per la canonizzazione di Santa Giovanna de Lestonnac",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -16023,7 +16104,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-41-1949-ocr.pdf",
       "shelf": "aas/1949",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19490612_maria-giuseppa-rossello.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "12 giugno 1949, Messa per la canonizzazione di Santa Maria Giuseppa Rossello",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -17725,7 +17815,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-42-1950-ocr.pdf",
       "shelf": "aas/1950",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19500409_pasqua.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "9 aprile 1950, Pasqua di Resurrezione",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Homiliae",
     "acta": {
@@ -17954,7 +18053,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-42-1950-ocr.pdf",
       "shelf": "aas/1950",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19500423_santa-maria-de-rodat.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "23 aprile 1950, Messa per la canonizzazione di Santa Maria Guglielma Emilia de Rodat",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -18066,7 +18174,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-42-1950-ocr.pdf",
       "shelf": "aas/1950",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19500507_beato-claret.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "7 maggio 1950, Messa per la canonizzazione di Sant'Antonio Maria Claret",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -18284,7 +18401,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-42-1950-ocr.pdf",
       "shelf": "aas/1950",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19500518_sante-capitanio-gerosa.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "18 maggio 1950, Messa per la canonizzazione delle Sante Bartolomea Capitanio e Vincenza Gerosa",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -18464,7 +18590,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-42-1950-ocr.pdf",
       "shelf": "aas/1950",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19500528_beata-giovanna-francia.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "28 maggio 1950, Messa per la canonizzazione di Santa Giovanna di Francia",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -18640,7 +18775,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-42-1950-ocr.pdf",
       "shelf": "aas/1950",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19500611_beato-strambi.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "11 giugno 1950, Messa per la canonizzazione di San Vincenzo Maria Strambi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -18893,7 +19037,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-42-1950-ocr.pdf",
       "shelf": "aas/1950",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19500709_santa-de-paredes.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "9 luglio 1950, Messa per la canonizzazione di Santa Maria Anna di Gesù de Paredes",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -21556,7 +21709,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-43-1951-ocr.pdf",
       "shelf": "aas/1951",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19510624_beate-de-vialar-mazzarello.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "24 giugno 1951, Messa per la canonizzazione di Emilia de Vialar e Maria Domenica Mazzarello",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {
@@ -22602,7 +22764,16 @@
     "source": {
       "url": "https://www.vatican.va/archive/aas/documents/AAS-43-1951-ocr.pdf",
       "shelf": "aas/1951",
-      "retrieved": "2026-09-13"
+      "retrieved": "2026-09-13",
+      "alsoShelvedAs": [
+        "homilies"
+      ],
+      "shelfUrl": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19511021_beati-giannelli-bianchi-laconi.html",
+      "shelfLanguages": [
+        "LA"
+      ],
+      "shelfTitle": "21 ottobre 1951, Messa per la canonizzazione dei Santi Antonio Maria Gianelli, Francesco Saverio Bianchi e Ignazio da Làconi",
+      "shelfRetrieved": "2026-12-28"
     },
     "sourceGenreLabel": "Sollemnes canonizationes",
     "acta": {

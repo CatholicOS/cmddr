@@ -1781,3 +1781,19 @@ export const PLACE_QUALIFIERS: Readonly<Record<string, { country: string; quote:
   'Insulis Fisiensibus': { country: 'FJ', quote: 'Suvae, in Insulis Fisiensibus' },
   'Ora Divite': { country: 'CR', quote: 'Iosephopoli in Ora Divite' },
 };
+
+/**
+ * Names vatican.va's Italian shelf titles give a fixed site that its Wikidata labels do not, by place id,
+ * each quoting a title of the homilies shelves (tools/fixtures) that prints it. tools/gazetteer.ts adds them
+ * to the entry's `shelfNames`; the *Acta* reader never reads them.
+ */
+export const SHELF_NAME_ROWS: Readonly<Record<string, { names: string[]; evidence: string }>> = {
+  'st-peters-basilica': {
+    names: ['Basilica Vaticana', 'Basilica di San Pietro'],
+    evidence: "John Paul II homilies 1980: 'Veglia Pasquale nella Basilica Vaticana'; 1983: 'Santa Messa per gli sposi nella Basilica di San Pietro'",
+  },
+  'st-peters-square': {
+    names: ['Piazza San Pietro'],
+    evidence: "John Paul II homilies 1988: 'Solenne Canonizzazione di Maddalena di Canossa in Piazza San Pietro'",
+  },
+};

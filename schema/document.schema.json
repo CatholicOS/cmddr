@@ -67,6 +67,14 @@
           "description": "Other vatican.va shelves the same document is filed under; the shelves are not disjoint." },
         "shelfIncipit": { "type": "string",
           "description": "The incipit vatican.va gives the act, kept where the record took a pinned Acta-born id and incipit whose slug differs from it (tools/src/acta/pins.ts, applyPins), or where an owner ruling replaced the shelf heading's italic with the act's opening words as the AAS prints them (SHELF_INCIPIT_RULINGS, tools/src/mappings/recovered-incipits.ts); absent otherwise." },
+        "shelfUrl": { "type": "string", "format": "uri",
+          "description": "The joined record's page on vatican.va's homilies shelf (homilies cross-match spec §5.5), where the join was not made by the record's own url: written by applyHomilyJoins (tools/src/crossmatch/apply.ts). url stays the Acta PDF (or null) for an AAS-born record. With shelfLanguages, shelfTitle and shelfRetrieved, all four or none, and only with 'homilies' in alsoShelvedAs (invariant 29); absent otherwise." },
+        "shelfLanguages": { "type": "array", "items": { "type": "string" },
+          "description": "The languages the shelfUrl page offers, as the homilies shelf lists them (invariant 29)." },
+        "shelfTitle": { "type": "string", "minLength": 1,
+          "description": "The homilies shelf's heading for the shelfUrl page as printed, its leading date included ('8 dicembre 1978, Santa Messa nella Solennità dell'Immacolata Concezione'); never the record's title, which stays the AAS's own line (invariant 29)." },
+        "shelfRetrieved": { "type": "string", "format": "date",
+          "description": "The date the homilies shelf fixtures were fetched (HOMILIES_RETRIEVED); retrieved stays the record's own source's date (invariant 29)." },
         "languages": { "type": "array", "items": { "type": "string" },
           "description": "The languages the vatican.va page offers; omitted for a document created from the AAS index, which evidences none." },
         "retrieved": { "type": "string", "format": "date",
@@ -174,8 +182,8 @@
           "description": "The place as the source prints it: 'Puebla', 'Mexicopoli'."
         },
         "source": {
-          "enum": ["aas-index", "acta-text"],
-          "description": "Where the place was read: aas-index, the chronological index of the Acta Apostolicae Sedis (homily, discourse-address, angelus); acta-text, the act's own text in the Acta, a common declaration's dating line, from its curated row (common-declaration)."
+          "enum": ["aas-index", "acta-text", "vatican.va"],
+          "description": "Where the place was read: aas-index, the chronological index of the Acta Apostolicae Sedis (homily, discourse-address, angelus); acta-text, the act's own text in the Acta, a common declaration's dating line, from its curated row (common-declaration); vatican.va, the title of the act's vatican.va page, added only where the record has no place and the index's reader withheld none, never replacing the Acta's (homily, common-declaration; homilies cross-match spec §5.5)."
         },
         "venue": {
           "type": "string",
@@ -191,7 +199,7 @@
           "description": "The place is printed once on a group's lead line and carried to the act's ditto line (places and journeys spec §7a)."
         }
       },
-      "description": "Where the act was given (places and journeys spec §5.2): one place per act, on genre homily, discourse-address and angelus from the index (PLACE_GENRES), and on common-declaration from its own dating line (TEXT_PLACE_GENRES, source acta-text; invariant 26). Written by the harvest from the AAS index line, or a common declaration's curated row, and data/gazetteer.json; an act whose index lines name two places, or a place the gazetteer does not resolve, carries none. Purely additive and never authority-bearing, like acta: the place does not enter the id."
+      "description": "Where the act was given (places and journeys spec §5.2): one place per act, on genre homily, discourse-address and angelus from the index (PLACE_GENRES), on common-declaration from its own dating line (TEXT_PLACE_GENRES, source acta-text), and on homily and common-declaration from a vatican.va page's title where the record has none (VATICAN_PLACE_GENRES, source vatican.va; invariant 26). Written by the harvest from the AAS index line, or a common declaration's curated row, and data/gazetteer.json; an act whose index lines name two places, or a place the gazetteer does not resolve, carries none. Purely additive and never authority-bearing, like acta: the place does not enter the id."
     },
     "descriptiveTitle": {
       "enum": ["dogmatic", "pastoral"],

@@ -32,7 +32,7 @@ import { mintId, mintProvisionalId, parseId } from '../ids.js';
 import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
 import {
-  ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
+  ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
   curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow, type SynodActRow,
   ACTA_DOSSIER_ACTS, ACTA_COMMON_DECLARATIONS, type DossierRow, commonDeclarationRow, type CommonDeclarationRow,
 } from './curation.js';
@@ -331,10 +331,22 @@ const LEGACY_NOT_CREATED: ReadonlySet<string> = new Set(['Epistulae Apostolicae'
  */
 export const ADDRESSES_OFF_NOTE = 'before the homilies and addresses spec';
 /**
+ * The opening of the note a released line's record carries (ActaCreated.notes; spec §5.3, plan Task 5):
+ * an *Itinera* line the journeys' class rule held, created as a homily because vatican.va's homilies
+ * shelf lists the homily of the day (joinHomilies' `releasable`). The note names the shelf page.
+ */
+export const CORROBORATED_NOTE = "released as a homily: vatican.va's homilies shelf corroborates the line";
+/**
  * The opening of the note the in-run guard's possible-identity rule writes (another entry of the
  * run on the date, one of the two printing no incipit): the addresses report tells its holds by it.
  */
 export const IN_RUN_DATE_NOTE = 'another entry of the run bears the date on another reference, and one of the two prints no incipit';
+/**
+ * Whether two entries are one line of the index: the same object, or the same reference, date, heading and
+ * raw line (a corroborated row's entry against the run's, the release's two runs reading one match result).
+ */
+const sameEntry = (a: ActaEntry, b: ActaEntry): boolean => a === b
+  || (a.series === b.series && a.volume === b.volume && a.part === b.part && a.page === b.page && a.date === b.date && a.category === b.category && a.raw === b.raw);
 /** The internal options of createFromActa: never passed by the harvest. */
 export interface ActaCreateOptions {
   /** Restore the shelf gate #72 removed, for tools/aas-ungated-report.ts's comparison. */
@@ -349,6 +361,14 @@ export interface ActaCreateOptions {
   withoutRuleA?: boolean;
   /** Read the joint declarations as before the common declarations spec (no ACTA_COMMON_DECLARATIONS route), for the reports that measure an earlier change alone (PR #90's review). */
   withoutDeclarations?: boolean;
+  /**
+   * The held *Itinera* lines vatican.va's homilies shelf corroborates (joinHomilies' `releasable`, spec
+   * §5.3), by curationKey, with the shelf item's page and title: each is created as a `homily` where the
+   * journeys' class rule would hold it (`itinera-rule`), every other guard still running. Only the row's
+   * own `entry` is released (sameEntry), never another line of the page. A key that ACTA_CURATED_ENTRIES
+   * or ACTA_SHARED_PAGES names is never released (Review Focus 4; pinFor).
+   */
+  corroborated?: ReadonlyMap<string, { url: string; title: string; entry: ActaEntry }>;
 }
 
 /** The Acta reference of an Acta-born record (`AAS:56:903`), carried by its candidates; none for a shelf record. */
@@ -769,6 +789,8 @@ export function toCommonDeclarationDocument(entry: ActaEntry, issuerId: string, 
   record.title = row.title;
   record.coSignatories = row.coSignatories.map((c) => ({ ...c }));
   if (row.place !== undefined) record.place = { id: row.place.id, printed: row.place.printed, source: 'acta-text', ...(row.place.venue !== undefined ? { venue: row.place.venue } : {}) };
+  // Where the Acta print no place, the one vatican.va's page names (homilies cross-match spec §8.2): never beside an Acta place.
+  else if (row.shelfPlace !== undefined) record.place = { id: row.shelfPlace.id, printed: row.shelfPlace.printed, source: 'vatican.va' };
   return record;
 }
 
@@ -1050,7 +1072,13 @@ export function createFromActa(
       continue;
     }
     const journey = !ass && category.id === ITINERA ? itineraClass(entry) : synod !== undefined && !('synodIssued' in synod) ? synod : undefined;
-    const headingClass = journey !== undefined ? ('genre' in journey ? { genre: journey.genre } : null) : classOf(category);
+    // A line the homilies shelf corroborates (options.corroborated): a journeys line the class rule
+    // would hold, not a synod's, nor one an ACTA_CREATE_AS row decides, nor one on a page a curated row governs.
+    const corroboratedBy = journey !== undefined && 'unread' in journey && synod === undefined && createAs === undefined
+      && ACTA_CURATED_ENTRIES[key] === undefined && !(pageKey(entry) in ACTA_SHARED_PAGES)
+      ? [options.corroborated?.get(key)].find((c) => c !== undefined && sameEntry(c.entry, entry)) : undefined;
+    const headingClass = corroboratedBy !== undefined ? { genre: 'homily' as const }
+      : journey !== undefined ? ('genre' in journey ? { genre: journey.genre } : null) : classOf(category);
     const cls: GenreClass | null = createAs !== undefined ? { genre: createAs.genre }
       : headingClass !== null && ass && briefEvidence(entry as AssEntry) !== null
         ? { genre: 'apostolic-letter', requires: 'in-forma-brevis' }
@@ -1069,7 +1097,7 @@ export function createFromActa(
         hold(entry, 'synod-rule', `the synod's class rule creates only where the line names the Pope's act of one class (synodClass, as itineraClass reads a journeys line): ${ITINERA_UNREAD[journey.unread]} (${journey.unread})`, u.sameDate);
         continue;
       }
-      if ('unread' in journey) {
+      if ('unread' in journey && corroboratedBy === undefined) {
         hold(entry, 'itinera-rule', `the journeys' class rule creates only where the line names the act (itineraClass, ruling 4 of the deferred addresses): ${ITINERA_UNREAD[journey.unread]} (${journey.unread})`, u.sameDate);
         continue;
       }
@@ -1261,7 +1289,7 @@ export function createFromActa(
       }
       flagged.push({ entry, record, reason: 'same-incipit-elsewhere', note, candidates: anyGenre.map(candidate), pinnedOnly: false });
     }
-    const notes: string[] = [];
+    const notes: string[] = corroboratedBy === undefined ? [] : [`${CORROBORATED_NOTE}: '${corroboratedBy.title}' (${corroboratedBy.url})`];
     // Reported, never a hold: an incipit-less shelf record of the genre a day off is the
     // ordinary run of a beatification weekend as often as a date discrepancy.
     const provisionalNearby = [-1, 1].flatMap((delta) =>

@@ -35916,18 +35916,7 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-18-3",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 75,
-   "year": 1983,
-   "part": "I",
-   "page": 940
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-19",
+  "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-19-1",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
@@ -35935,6 +35924,17 @@
    "year": 1983,
    "part": "I",
    "page": 935
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1983-06-19-2",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 75,
+   "year": 1983,
+   "part": "I",
+   "page": 940
   }
  },
  {
@@ -41863,23 +41863,23 @@
   }
  },
  {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1988-06-23-1",
-  "idStatus": "provisional",
-  "acta": {
-   "series": "AAS",
-   "volume": 81,
-   "year": 1989,
-   "page": 218
-  }
- },
- {
-  "id": "mag:ioannes-paulus-ii/discourse-address-1988-06-23-2",
+  "id": "mag:ioannes-paulus-ii/discourse-address-1988-06-23",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",
    "volume": 81,
    "year": 1989,
    "page": 231
+  }
+ },
+ {
+  "id": "mag:ioannes-paulus-ii/discourse-address-1988-06-24",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 81,
+   "year": 1989,
+   "page": 218
   }
  },
  {
@@ -78471,6 +78471,16 @@
   }
  },
  {
+  "id": "mag:paulus-vi/homily-1967-05-13",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 59,
+   "year": 1967,
+   "page": 593
+  }
+ },
+ {
   "id": "mag:paulus-vi/homily-1967-07-26",
   "idStatus": "provisional",
   "acta": {
@@ -78631,7 +78641,17 @@
   }
  },
  {
-  "id": "mag:paulus-vi/homily-1970-12-04",
+  "id": "mag:paulus-vi/homily-1970-12-04-1",
+  "idStatus": "provisional",
+  "acta": {
+   "series": "AAS",
+   "volume": 63,
+   "year": 1971,
+   "page": 78
+  }
+ },
+ {
+  "id": "mag:paulus-vi/homily-1970-12-04-2",
   "idStatus": "provisional",
   "acta": {
    "series": "AAS",

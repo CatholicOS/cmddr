@@ -65,6 +65,8 @@ const REPORTS: readonly Report[] = [
   { out: '2026-12-26-acta-addresses.md', generator: 'tools/acta-addresses-report.ts', args: [] },
   // Places phase 1 (places and journeys spec §4.1, §8): the place reader measured over the homilies and addresses and, in §8, the places the harvest wrote on the records (Task 3).
   { out: '2026-12-26-places.md', generator: 'tools/places-report.ts', args: [] },
+  // Homilies cross-match spec §6: the join of the vatican.va homilies shelves, measured before it is applied; reads the fixtures, data/ and the pins.
+  { out: '2026-12-27-homilies-cross-match.md', generator: 'tools/homilies-cross-match-report.ts', args: [] },
 ];
 
 const skipStore = process.argv.includes('--skip-store');
