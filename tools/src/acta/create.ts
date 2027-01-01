@@ -32,8 +32,8 @@ import { mintId, mintProvisionalId, parseId } from '../ids.js';
 import { POPES } from '../mappings/pontiffs.js';
 import { categoryForHeading, type ActaCategory, type GenreClass } from './categories.js';
 import {
-  ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS,
-  curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow, type SynodActRow,
+  ACTA_ADDRESS_INCIPITS, ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_DISTINCT, ACTA_HOLDS, ACTA_INDEX_CORRECTIONS, ACTA_REPRINTS, ACTA_SHARED_PAGES, ASS_DISTINCT, ASS_INCIPIT_HOLDS, ASS_TITLES,
+  curationKey, overrideKey, type ActaDistinctRow, type AddressIncipitRow, type AssDistinctRow, type AssTitleRow, type SynodActRow,
   ACTA_DOSSIER_ACTS, ACTA_COMMON_DECLARATIONS, type DossierRow, commonDeclarationRow, type CommonDeclarationRow,
 } from './curation.js';
 import { assIncipit, openingLanguage } from './ass-incipit.js';
@@ -357,6 +357,8 @@ export interface ActaCreateOptions {
   withoutAddresses?: boolean;
   /** The curated address incipits addressIncipit reads (ACTA_ADDRESS_INCIPITS by default; a test passes its own). */
   addressIncipits?: Readonly<Record<string, AddressIncipitRow>>;
+  /** The curated ASS titles toActaDocument reads (ASS_TITLES by default; a test passes its own). */
+  assTitles?: Readonly<Record<string, AssTitleRow>>;
   /** Read the possible-identity rules as before the owner's rule A (spec §5.7), for tools/acta-addresses-report.ts's measure of what the rule releases. */
   withoutRuleA?: boolean;
   /** Read the joint declarations as before the common declarations spec (no ACTA_COMMON_DECLARATIONS route), for the reports that measure an earlier change alone (PR #90's review). */
@@ -717,6 +719,21 @@ export const assTitle = (title: string): string =>
   title.replace(/\u00ad\s*/g, '').replace(/(?<=\p{Ll})-\s+(?=\p{Ll})/gu, '');
 
 /**
+ * An ASS entry's title: assTitle of its description (its opening where the scan read none), corrected
+ * by its ASS_TITLES row where the OCR damaged it (#75). The creator throws if the row's `printed` is no
+ * longer the title the harvest computes, so a row never corrects a title it was not written for.
+ */
+function assEntryTitle(entry: AssEntry, assTitles: Readonly<Record<string, AssTitleRow>>): string {
+  const computed = assTitle(entry.description.trim() || entry.opening.trim());
+  const row = assTitles[curationKey(entry)];
+  if (row === undefined) return computed;
+  if (computed !== row.printed) {
+    throw new Error(`stale ASS_TITLES row ${curationKey(entry)}: it corrects the title '${row.printed}', and the harvest computes '${computed}'`);
+  }
+  return row.title;
+}
+
+/**
  * The record for an entry that passed every rule (spec §4). `source.url` is the
  * whole-volume PDF for a volume source (1909-2002) and null for an index PDF (the
  * fascicle era), `source.retrieved` the fixture's date, both from the sources table
@@ -725,6 +742,7 @@ export const assTitle = (title: string): string =>
 export function toActaDocument(
   entry: ActaEntry, issuerId: string, cls: GenreClass, category: ActaCategory, retrieved?: string,
   addressIncipits: Readonly<Record<string, AddressIncipitRow>> = ACTA_ADDRESS_INCIPITS,
+  assTitles: Readonly<Record<string, AssTitleRow>> = ASS_TITLES,
 ): DocumentRecord {
   // An ASS entry prints no incipit (ASS-born documents spec §4.1-§4.3): the incipit is the
   // first two words of its opening, run on past a word that cannot end a phrase (assIncipit), the title its description, the shelf `ass/`.
@@ -738,8 +756,8 @@ export function toActaDocument(
       ? mintProvisionalId(issuerId, cls.genre, entry.date)
       : mintId(issuerId, incipit, entry.date),
     // An ASS entry with no description (ASS 8 (1874) 493: the scan read no display heading)
-    // takes its opening as printed, as an AAS entry with none takes its incipit.
-    title: ass ? assTitle(entry.description.trim() || (entry as AssEntry).opening.trim()) : actaTitle(correctedHead(entry, addressIncipits)),
+    // takes its opening as printed, as an AAS entry with none takes its incipit; an ASS_TITLES row corrects the OCR's damage (#75).
+    title: ass ? assEntryTitle(entry as AssEntry, assTitles) : actaTitle(correctedHead(entry, addressIncipits)),
     idStatus: provisional ? 'provisional' : 'minted',
     genre: cls.genre,
     issuerId,
@@ -1232,7 +1250,7 @@ export function createFromActa(
     if (ass) {
       const reason = assHold(entry as AssEntry, issuerId, cls);
       if (reason !== null) { hold(entry, reason.reason, reason.note, reason.candidates); continue; }
-      const record = toActaDocument(entry, issuerId, cls, category, retrieved, options.addressIncipits);
+      const record = toActaDocument(entry, issuerId, cls, category, retrieved, options.addressIncipits, options.assTitles);
       created.push({ entry, record, notes: [] });
       continue;
     }
@@ -1280,7 +1298,7 @@ export function createFromActa(
       }
     }
 
-    const record = toActaDocument(entry, issuerId, cls, category, retrieved, options.addressIncipits);
+    const record = toActaDocument(entry, issuerId, cls, category, retrieved, options.addressIncipits, options.assTitles);
     // The widened guard (#72, to the ASS guard's reach): with no shelf gate, an act the shelf
     // files under another genre in another year must not become a second record (an act the
     // index prints twice, under two headings or in two volumes, is the in-run guard's, after

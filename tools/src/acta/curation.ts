@@ -3742,6 +3742,272 @@ export const ASS_DISTINCT: Readonly<Record<string, AssDistinctRow>> = {
   },
 };
 
+/** The corrected title of an ASS-born document whose printed description the OCR damaged (#75). */
+export interface AssTitleRow {
+  /** The title as the harvest computes it (assTitle of the entry's description): the creator throws if it is no longer this. */
+  printed: string;
+  /** The title with the OCR's damage corrected, and nothing else. */
+  title: string;
+  /** Quoted from the store: the lines the title is read from, and one clause on each correction. */
+  evidence: string;
+}
+
+/**
+ * The titles of the ASS-born documents the OCR damaged (#75), keyed by `curationKey`. An ASS-born
+ * document takes its title from the volume's printed description of the act (toActaDocument), and
+ * assTitle joins the words a line break split; the rest of the OCR's damage is corrected here, one
+ * curated row per title, never a rule (the owner's ruling on #75): misread letters and digits
+ * (`tnaturandae` for *maturandae*, `18G6` for 1866), the footnote markers the OCR left at a title's
+ * end (`(1)`, `(i)`, `(I)`), stray marks (a closing `»` with no opening one, `^`), and a curated
+ * description that began at the heading's second line. A title set in capitals, or that is only a
+ * heading (`HABITA IN CONSISTORIO SECRETO DIE ...`), is left as printed, its OCR letter errors
+ * alone corrected (`XXIL` for XXII); a word the store leaves in doubt is not touched. Every row was
+ * read in the store (2027-01-01); the creator throws on a row whose `printed` the harvest no
+ * longer computes, and the data test holds every row's `title` to its ASS-born record.
+ */
+export const ASS_TITLES: Readonly<Record<string, AssTitleRow>> = {
+  "ASS:2:365": {
+    printed: "Die 13 Aprilis 18G6.",
+    title: "Die 13 Aprilis 1866.",
+    evidence: "ASS 2 (1867) 365, ass-02-1867.txt: p. 365 l. 10 'Die 13 Aprilis 18G6.'. '18G6' for '1866', the OCR's 'G' for 6.",
+  },
+  "ASS:4:10": {
+    printed: "HABITA IN CONSISTORIO SECRETO DIE XXIL JUNII MDCCCLXV1II.",
+    title: "HABITA IN CONSISTORIO SECRETO DIE XXII JUNII MDCCCLXVIII.",
+    evidence: "ASS 4 (1868) 10, ass-04-1868.txt: p. 10 l. 33 'HABITA IN CONSISTORIO SECRETO DIE XXIL JUNII MDCCCLXV1II.'. 'XXIL' for 'XXII', the OCR's 'L' for I; 'MDCCCLXV1II' for 'MDCCCLXVIII', the OCR's '1' for I.",
+  },
+  "ASS:4:118": {
+    printed: "QUIBUS NOMINATISI AC SOLEMNITER EXCO.MMUNICATUR",
+    title: "QUIBUS NOMINATIM AC SOLEMNITER EXCOMMUNICATUR",
+    evidence: "ASS 4 (1868) 118, ass-04-1868.txt: p. 118 l. 14 'QUIBUS NOMINATISI AC SOLEMNITER EXCO.MMUNICATUR'. 'NOMINATISI' for 'NOMINATIM', the OCR's 'SI' for M; 'EXCO.MMUNICATUR' for 'EXCOMMUNICATUR', a stray full stop inside the word.",
+  },
+  "ASS:6:65": {
+    printed: "QTJIBUS AD ALIUD OPPORTUNIUS ET COMMODIUS TEMPUS CONCILIUM TATI CANUM SUSPENDITUR.",
+    title: "QUIBUS AD ALIUD OPPORTUNIUS ET COMMODIUS TEMPUS CONCILIUM VATICANUM SUSPENDITUR.",
+    evidence: "ASS 6 (1870) 65, ass-06-1870.txt: p. 65 ll. 6-7 'QTJIBUS AD ALIUD OPPORTUNIUS ET COMMODIUS TEMPUS / CONCILIUM TATI CANUM SUSPENDITUR.'. 'QTJIBUS' for 'QUIBUS', the OCR's 'TJ' for U; 'TATI CANUM' for 'VATICANUM', the OCR's 'T' for V and a space inside the word (the act opens 'oecumenici Vaticani Concilii', l. 17).",
+  },
+  "ASS:8:687": {
+    printed: "AD EPISCOPUM NERITONENSEft.",
+    title: "AD EPISCOPUM NERITONENSEM.",
+    evidence: "ASS 8 (1874) 687, ass-08-1874.txt: p. 687 l. 5 'AD EPISCOPUM NERITONENSEft.'. 'NERITONENSEft.' for 'NERITONENSEM.', the OCR's 'ft' for M.",
+  },
+  "ASS:9:279": {
+    printed: "dulgentiae recitantibus officium Immaculatae Conceptionis",
+    title: "Sanctissimi D. N. Pii Papae IX Breve, quo variae largiuntur indulgentiae recitantibus officium Immaculatae Conceptionis",
+    evidence: "ASS 9 (1876) 279, ass-09-1876.txt: p. 279 l. 4 'Sanctissimi D. N. Pii Papae IX Breve, quo variae largiuntur in­', p. 279 l. 6 '1.', p. 279 l. 7 'dulgentiae recitantibus officium Immaculatae Conceptionis'. The OCR's stray '1.' (l. 6) between the heading's two lines cut its first line off, so the harvest read only 'dulgentiae ...': the heading is restored from l. 4, and 'in- / dulgentiae' joined.",
+  },
+  "ASS:9:451": {
+    printed: "QUIBUS CUDBERTUS DOWN E Y PROVICARIUS APOSTOLICUS MISSIONIS BENGALAE ORIENTALIS RENUNCIATUR",
+    title: "QUIBUS CUDBERTUS DOWNEY PROVICARIUS APOSTOLICUS MISSIONIS BENGALAE ORIENTALIS RENUNCIATUR",
+    evidence: "ASS 9 (1876) 451, ass-09-1876.txt: p. 451 l. 7 'QUIBUS CUDBERTUS DOWN E Y PROVICARIUS APOSTOLICUS', p. 451 l. 13 'DILECTO FILIO GUDBERTO DOWNEY CONGREGATIONIS BENEDICTINORUM'. 'DOWN E Y' for 'DOWNEY', letters the OCR spaced apart (the address reads 'GUDBERTO DOWNEY', l. 13).",
+  },
+  "ASS:9:511": {
+    printed: "Breye quo Indulgentiae concessae pro una Dioecesi quoad S. Seapulare SS. Cordis Iesu et Purissimi Cordis B. M. V. ad alias extenduntur Dioeceses.",
+    title: "Breve quo Indulgentiae concessae pro una Dioecesi quoad S. Scapulare SS. Cordis Iesu et Purissimi Cordis B. M. V. ad alias extenduntur Dioeceses.",
+    evidence: "ASS 9 (1876) 511, ass-09-1876.txt: p. 511 ll. 6-7 'Breye quo Indulgentiae concessae pro una Dioecesi quoad S. Sea- / pulare SS. Cordis Iesu et Purissimi Cordis B. M. V. ad alias'. 'Breye' for 'Breve', the OCR's 'y' for v; 'Seapulare' for 'Scapulare', the OCR's 'e' for c.",
+  },
+  "ASS:10:161": {
+    printed: "HABITA DII XXII IUNII MDCCCLXXVII AD S. R. E. CARDINALIS",
+    title: "HABITA DIE XXII IUNII MDCCCLXXVII AD S. R. E. CARDINALES",
+    evidence: "ASS 10 (1877) 161, ass-10-1877.txt: p. 161 l. 15 'HABITA DII XXII IUNII MDCCCLXXVII AD S. R. E. CARDINALIS'. 'DII' for 'DIE', the OCR's 'I' for E; 'CARDINALIS' for 'CARDINALES', the OCR's 'I' for E, the accusative after 'AD' (as ASS 8 (1874) 177, 'AD S. R. E. CARDINALES').",
+  },
+  "ASS:10:209": {
+    printed: "AD P. SIRE E CONGREGATIONE S, SULPICII PARISII QUI LITTERAS DOGMATICAS DE IMMACULATA CONCEPTIONE UT IN PRIMARIAS MUNDI LINGUAS VERTERENTUR CURAVIT.",
+    title: "AD P. SIRE E CONGREGATIONE S. SULPICII PARISII QUI LITTERAS DOGMATICAS DE IMMACULATA CONCEPTIONE UT IN PRIMARIAS MUNDI LINGUAS VERTERENTUR CURAVIT.",
+    evidence: "ASS 10 (1877) 209, ass-10-1877.txt: p. 209 l. 6 'AD P. SIRE E CONGREGATIONE S, SULPICII PARISII QUI LITTERAS'. 'S, SULPICII' for 'S. SULPICII', the OCR's comma for the full stop.",
+  },
+  "ASS:10:417": {
+    printed: "HABITA IN CONSISTORIO SECRETO DIE XXVIII DECEMBRIS 1877»",
+    title: "HABITA IN CONSISTORIO SECRETO DIE XXVIII DECEMBRIS 1877",
+    evidence: "ASS 10 (1877) 417, ass-10-1877.txt: p. 417 l. 10 'HABITA IN CONSISTORIO SECRETO DIE XXVIII DECEMBRIS 1877»'. '1877»' for '1877', a closing guillemet with no opening one, dropped.",
+  },
+  "ASS:11:323": {
+    printed: "Ssmi D. N. Leonis Papae XIII ad R P. D. Paulum Melchers, Archiepiscopum Coloniensem.",
+    title: "Ssmi D. N. Leonis Papae XIII ad R. P. D. Paulum Melchers, Archiepiscopum Coloniensem.",
+    evidence: "ASS 11 (1878) 323, ass-11-1878.txt: p. 323 l. 8 'Ssmi D. N. Leonis Papae XIII ad R P. D. Paulum Melchers,'. 'R P. D.' for 'R. P. D.', the full stop the OCR lost after 'R'.",
+  },
+  "ASS:12:481": {
+    printed: "SSmi. D. N. Leonis XIII ad Archiepiscopum Coloniensem; quibus declarat se passurum, concordiae tnaturandae gratia, ut nomina animarum pastorum Borussico Gubernio exhibeantur, ante canonicam institutionem.",
+    title: "SSmi. D. N. Leonis XIII ad Archiepiscopum Coloniensem; quibus declarat se passurum, concordiae maturandae gratia, ut nomina animarum pastorum Borussico Gubernio exhibeantur, ante canonicam institutionem.",
+    evidence: "ASS 12 (1879) 481, ass-12-1879.txt: p. 481 l. 7 'declarat se passurum, concordiae tnaturandae gratia, ut nomina'. 'tnaturandae' for 'maturandae', the OCR's 'tn' for m.",
+  },
+  "ASS:12:588": {
+    printed: "quo Sodalitates ab adoratione perpetua SSmi Sacramenti eto. nuncupatae, plenaria ditantur Indulgentia, v?riis anni diebus luerandâ.",
+    title: "quo Sodalitates ab adoratione perpetua SSmi Sacramenti etc. nuncupatae, plenaria ditantur Indulgentia, variis anni diebus lucrandâ.",
+    evidence: "ASS 12 (1879) 588, ass-12-1879.txt: p. 588 ll. 36-38 'BREVE quo Sodalitates ab adoratione perpetua SSmi Sacramenti eto. / nuncupatae, plenaria ditantur Indulgentia, v?riis anni diebus lu- / erandâ.', p. 653 ll. 7-9 'etc. nuncupatae, plenaria ditan­                                          Appendix III. Decreta authentica / tur Indulgentia, variis anni die­                                              Congregationis, sacrorum Rituum / bus lucranda » 588                                                             ex actis eiusdem collecta. » 193'. 'eto.' for 'etc.', the OCR's 'o' for c; 'v?riis' for 'variis', the OCR's '?' for a; 'luerandâ' for 'lucrandâ', the OCR's 'e' for c. The volume's summary reads the three words whole.",
+  },
+  "ASS:13:248": {
+    printed: "SSmi D. N. Leonis XIII. ad Archiepiscopum Duhlinen. quibus exorat ut iste eiusque collegae in Episcopatu curent, ne gens Hibernorum aequitatis iustitiaeque fines transiliat in praesenti commotione.",
+    title: "SSmi D. N. Leonis XIII. ad Archiepiscopum Dublinen. quibus exorat ut iste eiusque collegae in Episcopatu curent, ne gens Hibernorum aequitatis iustitiaeque fines transiliat in praesenti commotione.",
+    evidence: "ASS 13 (1880) 248, ass-13-1880.txt: p. 248 l. 33 'SSmi D. N. Leonis XIII. ad Archiepiscopum Duhlinen. quibus exorat'. 'Duhlinen.' for 'Dublinen.', the OCR's 'h' for b (the volume prints 'DVBLINENSI', ASS 15 (1882) 97 l. 12).",
+  },
+  "ASS:13:338": {
+    printed: "SSmi D. N. LEONIS XIII ad Revmum Canonicum Lebeurier Aurelianensem, praesidem generalem Consociationis Apostolicae (1).",
+    title: "SSmi D. N. LEONIS XIII ad Revmum Canonicum Lebeurier Aurelianensem, praesidem generalem Consociationis Apostolicae.",
+    evidence: "ASS 13 (1880) 338, ass-13-1880.txt: p. 338 ll. 31-32 'LITTERAE SSmi D. N. LEONIS XIII ad Revmum Canonicum Lebeurier / Aurelianensem, praesidem generalem Consociationis Apostolicae (1).', p. 338 l. 38 '(1) Apostolica Consociatio est presbyterorum ad diversas Dioeceses pertinentium'. ' (1).' for '.', the footnote marker '(1)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:14:481": {
+    printed: "De Ordine s- Basilii M. Ruthenae Nationis in Gallicia reformando.",
+    title: "De Ordine s. Basilii M. Ruthenae Nationis in Gallicia reformando.",
+    evidence: "ASS 14 (1881) 481, ass-14-1881.txt: p. 481 l. 5 'De Ordine s- Basilii M. Ruthenae Nationis in Gallicia'. 's- Basilii' for 's. Basilii', the OCR's hyphen for the full stop.",
+  },
+  "ASS:14:529": {
+    printed: "De Missae Sacrificio in singulos dies festos pro populo ab omnibus / Catholici Orbis Episcopis celebrando",
+    title: "De Missae Sacrificio in singulos dies festos pro populo ab omnibus Catholici Orbis Episcopis celebrando",
+    evidence: "ASS 14 (1881) 529, ass-14-1881.txt: p. 529 ll. 7-8 'De Missae Sacrificio in singulos dies festos pro populo ab omnibus / Catholici Orbis Episcopis celebrando'. 'omnibus / Catholici' for 'omnibus Catholici', the curated description's line mark between the heading's two lines, joined.",
+  },
+  "ASS:15:97": {
+    printed: "quibus R. Pontifex innuit Episcoporum esse incitatos Hibernorum animos temperare, nt ea quae iure petunt, abstinentes ab omni vi et a clandestinis Societatibus, iuste consequi valeant.",
+    title: "quibus R. Pontifex innuit Episcoporum esse incitatos Hibernorum animos temperare, ut ea quae iure petunt, abstinentes ab omni vi et a clandestinis Societatibus, iuste consequi valeant.",
+    evidence: "ASS 15 (1882) 97, ass-15-1882.txt: p. 97 l. 5 'bernorum animos temperare, nt ea quae iure petunt, abstinen­'. ' nt ea' for ' ut ea', the OCR's 'n' for u.",
+  },
+  "ASS:16:353": {
+    printed: "SSmi D. N. Leonis Papae XTIt; qua iterum damnatur et improbatur quidquid Romae actum est et agitur cum iniuria Apostolicae Sedis.",
+    title: "SSmi D. N. Leonis Papae XIII; qua iterum damnatur et improbatur quidquid Romae actum est et agitur cum iniuria Apostolicae Sedis.",
+    evidence: "ASS 16 (1883) 353, ass-16-1883.txt: p. 353 l. 10 'ALLOCUTIO SSmi D. N. Leonis Papae XTIt; qua iterum damnatur et'. 'XTIt' for 'XIII', the OCR's 'TIt' for III.",
+  },
+  "ASS:16:465": {
+    printed: "SSmi D. N. LEONIS XIII ad R. P. Iosephum Pothier, Monachum Congregationis Benedictinae Solesmensis quoad librum Gradualem cantus Gregoriani ab eodem exaratum. (1)",
+    title: "SSmi D. N. LEONIS XIII ad R. P. Iosephum Pothier, Monachum Congregationis Benedictinae Solesmensis quoad librum Gradualem cantus Gregoriani ab eodem exaratum.",
+    evidence: "ASS 16 (1883) 465, ass-16-1883.txt: p. 465 l. 3 'librum Gradualem cantus Gregoriani ab eodem exaratum. (1)', p. 465 l. 35 '(1) Statim ac in lucem prodierunt Patris Pothier laudibus elatum fuisse'. ' (1)' for '', the footnote marker '(1)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:17:262": {
+    printed: "Compostellano latum super identitate corporis s. Iacobi M. Apo- / stoli, et ss. Athanasii et Theodori discipulorum eius.",
+    title: "quibus confirmatur iudicium ab Archiepiscopo Compostellano latum super identitate corporis s. Iacobi M. Apostoli, et ss. Athanasii et Theodori discipulorum eius.",
+    evidence: "ASS 17 (1884) 262, ass-17-1884.txt: p. 262 l. 19 'LITTERAE APOSTOLICAE quibus confirmatur iudicium ab Archiepiscopo', p. 262 l. 20 'Compostellano latum super identitate corporis s. Iacobi M. Apo­', p. 262 l. 21 'stoli, et ss. Athanasii et Theodori discipulorum eius.'. The curated description (ACTA_CURATED_ENTRIES 'ASS:17:262') began at the heading's second line and kept the line mark of 'Apo- / stoli': the heading is read from its first line after the category, as the harvest reads the others, and 'Apo- / stoli' joined.",
+  },
+  "ASS:19:176": {
+    printed: "pali in Indiis orientalibus constituenda",
+    title: "SS. D. N. Leonis XIII de Hierarchia episcopali in Indiis orientalibus instituenda.",
+    evidence: "ASS 19 (1886) 176, ass-19-1886.txt: p. 176 l. 2 'LITTERAE APOSTOLICAE SS. D. N. Leonis XIII de Hierarchia episco­', p. 176 l. 3 'pali in Indiis orientalibus instituenda.'. The curated description (ACTA_CURATED_ENTRIES 'ASS:19:176') began at the heading's second line, 'episco- / pali' split, and misread 'instituenda' as 'constituenda': the heading is read from its first line after the category, 'episcopali' joined, and 'instituenda' as the store prints it.",
+  },
+  "ASS:21:520": {
+    printed: "Sanctissimi D. N. Leonis XIII ad Episcopum Brixiensem (i).",
+    title: "Sanctissimi D. N. Leonis XIII ad Episcopum Brixiensem.",
+    evidence: "ASS 21 (1888) 520, ass-21-1888.txt: p. 520 l. 3 'LITTERAE Sanctissimi D. N. Leonis XIII ad Episcopum Brixiensem (i).'. ' (i).' for '.', the footnote marker '(i)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:26:79": {
+    printed: "SSmi D. N. Leonis Xlii quo declaratur ut nomine beatorum nuncupari possint venerabiles Dei famuli Petrus Martyr Sanz Episcopus Mauricastrensis et Vicarius Apostolicus Provinciae Fo-kiensis in Regno Sinarum, Franciscus Serrano Episcopus electus Tipasitanus et Apostolicus eiusdem provinciae Vicarius, loachimus Royo, Ioannes Alcober et Franciscus Diaz, Sacerdotes Missionarii ex Ordine Praedicatorum.",
+    title: "SSmi D. N. Leonis XIII quo declaratur ut nomine beatorum nuncupari possint venerabiles Dei famuli Petrus Martyr Sanz Episcopus Mauricastrensis et Vicarius Apostolicus Provinciae Fo-kiensis in Regno Sinarum, Franciscus Serrano Episcopus electus Tipasitanus et Apostolicus eiusdem provinciae Vicarius, Ioachimus Royo, Ioannes Alcober et Franciscus Diaz, Sacerdotes Missionarii ex Ordine Praedicatorum.",
+    evidence: "ASS 26 (1893) 79, ass-26-1893.txt: p. 79 l. 3 'BREVE SSmi D. N. Leonis Xlii quo declaratur ut nomine beatorum nuncupari possint', p. 79 ll. 6-7 'scopus electus Tipasitanus et Apostolicus eiusdem provinciae Vicarius, loa- / chimus Royo, Ioannes Alcober et Franciscus Diaz, Sacerdotes Missionarii ex'. 'Xlii' for 'XIII', the OCR's 'lii' for III; 'loachimus' for 'Ioachimus', the OCR's 'l' for I (beside 'Ioannes').",
+  },
+  "ASS:28:312": {
+    printed: "SS. D. N. Leonis Xiii. quo approbantur Constitutiones Congregationis a SS. Sacramento.",
+    title: "SS. D. N. Leonis XIII. quo approbantur Constitutiones Congregationis a SS. Sacramento.",
+    evidence: "ASS 28 (1895) 312, ass-28-1895.txt: p. 312 l. 8 'BREVE SS. D. N. Leonis Xiii. quo approbantur Constitutiones'. 'Xiii.' for 'XIII.', the OCR's 'iii' for III.",
+  },
+  "ASS:29:636": {
+    printed: "quo conceditur indulgentia plenaria occasione exeuntis anni quinti et vigesima quo R. Pontifex Leo XIU adscitus est in tertio ordine s. Francisci.",
+    title: "quo conceditur indulgentia plenaria occasione exeuntis anni quinti et vigesima quo R. Pontifex Leo XIII adscitus est in tertio ordine s. Francisci.",
+    evidence: "ASS 29 (1896) 636, ass-29-1896.txt: p. 636 l. 9 'sima quo R. Pontifex Leo XIU adscitus est in tertio ordine s. Francisci.'. 'XIU' for 'XIII', the OCR's 'U' for II.",
+  },
+  "ASS:33:396": {
+    printed: "SS.mi 0. N. Leonis PP. XIII",
+    title: "SS.mi D. N. Leonis PP. XIII",
+    evidence: "ASS 33 (1900) 396, ass-33-1900.txt: p. 396 l. 19 'ALLOCUTIO SS.mi 0. N. Leonis PP. XIII'. '0. N.' for 'D. N.', the OCR's '0' for D.",
+  },
+  "ASS:34:634": {
+    printed: "CONCESSIONES favore Sacerdotum Piae Associationis S. Bonifaci i.",
+    title: "CONCESSIONES favore Sacerdotum Piae Associationis S. Bonifacii.",
+    evidence: "ASS 34 (1901) 634, ass-34-1901.txt: p. 634 l. 6 'CONCESSIONES favore Sacerdotum Piae Associationis S. Bonifaci i.'. 'Bonifaci i.' for 'Bonifacii.', a space the OCR put inside the word (the act reads 'a Sancto Bonifacio', l. 13).",
+  },
+  "ASS:35:38": {
+    printed: "INDULGENTIAE pro recitatione parvi officii SSmi. Cordis Iesu iam approbatL",
+    title: "INDULGENTIAE pro recitatione parvi officii SSmi. Cordis Iesu iam approbati.",
+    evidence: "ASS 35 (1902) 38, ass-35-1902.txt: p. 38 l. 7 'INDULGENTIAE pro recitatione parvi officii SSmi. Cordis Iesu iam approbatL'. 'approbatL' for 'approbati.', the OCR's 'L' for 'i.', the genitive agreeing with 'officii'.",
+  },
+  "ASS:35:580": {
+    printed: "quo Archiepiscopo Taurinensi committitur facultas solemniter coronandi, nomine ettauctoritate Apostolica, Imaginem Mariae SS. Auxiliatricis.",
+    title: "quo Archiepiscopo Taurinensi committitur facultas solemniter coronandi, nomine et auctoritate Apostolica, Imaginem Mariae SS. Auxiliatricis.",
+    evidence: "ASS 35 (1902) 580, ass-35-1902.txt: p. 580 l. 4 'nomine ettauctoritate Apostolica, Imaginem Mariae SS. Auxiliatricis.'. 'ettauctoritate' for 'et auctoritate', the OCR's 't' for the space.",
+  },
+  "ASS:35:582": {
+    printed: "quo in Templo S loachimi de Urbe Archisodalitas Eucharistici Cordis Iesu canonice erigitur atque peculiaribus privilegiis ditatur.",
+    title: "quo in Templo S. Ioachimi de Urbe Archisodalitas Eucharistici Cordis Iesu canonice erigitur atque peculiaribus privilegiis ditatur.",
+    evidence: "ASS 35 (1902) 582, ass-35-1902.txt: p. 582 l. 3 'BREVE quo in Templo S loachimì de Urbe Archisodalitas Eucharistici Cordis Iesu', p. 582 l. 12 'siae Sancti Ioachimi Almae huius Urbis praeseferunt, sibi et'. 'S loachimi' for 'S. Ioachimi', the OCR's 'l' for I and the full stop it lost after 'S' (the act reads 'Sancti Ioachimi', l. 12).",
+  },
+  "ASS:36:15": {
+    printed: "Deputatur E.mus Card. Kopp in Legatum Apostolicum pro consecrandi^ valvis cathedralis ecclesiae Metensis.",
+    title: "Deputatur E.mus Card. Kopp in Legatum Apostolicum pro consecrandis valvis cathedralis ecclesiae Metensis.",
+    evidence: "ASS 36 (1903) 15, ass-36-1903.txt: p. 15 l. 24 'Deputatur E.mus Card. Kopp in Legatum Apostolicum pro consecrandi^ valvis ca­'. 'consecrandi^' for 'consecrandis', the OCR's '^' for s (the act reads 'valvis consecrandis', p. 16 l. 4).",
+  },
+  "ASS:36:268": {
+    printed: "A Pio PP. X habita ad Pontificium Seminarium Gallicum de Urbe. (1)",
+    title: "A Pio PP. X habita ad Pontificium Seminarium Gallicum de Urbe.",
+    evidence: "ASS 36 (1903) 268, ass-36-1903.txt: p. 268 l. 27 'A Pio PP. X habita ad Pontificium Seminarium Gallicum de Urbe. (1)'. '. (1)' for '.', the footnote marker '(1)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:36:273": {
+    printed: "Pii PP. X ad Societatem S. Hieronymi pro Sanctorum Evangeliorum diffusione. (1)",
+    title: "Pii PP. X ad Societatem S. Hieronymi pro Sanctorum Evangeliorum diffusione.",
+    evidence: "ASS 36 (1903) 273, ass-36-1903.txt: p. 273 l. 3 'Pii PP. X ad Societatem S. Hieronymi pro Sanctorum Evangeliorum diffusione. (1)'. '. (1)' for '.', the footnote marker '(1)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:36:285": {
+    printed: "Pii PP. X ad XIX Conventum Catholicum Italiae (I).",
+    title: "Pii PP. X ad XIX Conventum Catholicum Italiae.",
+    evidence: "ASS 36 (1903) 285, ass-36-1903.txt: p. 285 l. 3 'BREVE Pii PP. X ad XIX Conventum Catholicum Italiae (I).'. ' (I).' for '.', the footnote marker '(I)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:36:321": {
+    printed: "NATALITIA habita a Pio PP. X ad S. Collegium Apostolicum die 23 Decembris 1903 (I).",
+    title: "NATALITIA habita a Pio PP. X ad S. Collegium Apostolicum die 23 Decembris 1903.",
+    evidence: "ASS 36 (1903) 321, ass-36-1903.txt: p. 321 l. 7 'habita a Pio PP. X ad S. Collegium Apostolicum die 23 Decembris 1903 (I).'. ' (I).' for '.', the footnote marker '(I)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:36:399": {
+    printed: "quam Pius X ad Episcopum Tarbien. misit, eius zelum commendans ac pietatem peregrinorum ad Sanctuarium B. M. V. Lapurdense confluentium, (i)",
+    title: "quam Pius X ad Episcopum Tarbien. misit, eius zelum commendans ac pietatem peregrinorum ad Sanctuarium B. M. V. Lapurdense confluentium,",
+    evidence: "ASS 36 (1903) 399, ass-36-1903.txt: p. 399 ll. 3-4 'quam Pius X ad Episcopum Tarbien. misit, eius zelum commendans ac pietatem pe­ / regrinorum ad Sanctuarium B. M. V. Lapurdense confluentium, (i)'. ', (i)' for ',', the footnote marker '(i)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:36:594": {
+    printed: "Pius PP. X approbat et commendat Unionem Apostolicam Sacerdotum saecularium, eiusdem patrocinium sibi ipsi reservat, ac ei plura privilegia et indulgentias concedit. (I)",
+    title: "Pius PP. X approbat et commendat Unionem Apostolicam Sacerdotum saecularium, eiusdem patrocinium sibi ipsi reservat, ac ei plura privilegia et indulgentias concedit.",
+    evidence: "ASS 36 (1903) 594, ass-36-1903.txt: p. 594 ll. 15-17 'Pius PP. X approbat et commendat Unionem Apostolicam Sacerdotum saecularium, / eiusdem patrocinium sibi ipsi reservat, ac ei plura privilegia et indulgentias / concedit. (I)'. '. (I)' for '.', the footnote marker '(I)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:36:711": {
+    printed: "quibus Pius PP. X gratulatur Comitatu i internationali pro monumento operario Leonis XIII.",
+    title: "quibus Pius PP. X gratulatur Comitatui internationali pro monumento operario Leonis XIII.",
+    evidence: "ASS 36 (1903) 711, ass-36-1903.txt: p. 711 l. 27 'quibus Pius PP. X gratulatur Comitatu i internationali pro monumento operario Leo­'. 'Comitatu i internationali' for 'Comitatui internationali', a space the OCR put inside the word.",
+  },
+  "ASS:37:231": {
+    printed: "Quam Pius PP. X habuit ad Commissionem peregrinorum Parisiensium de amore Dei erga Galliam (2).",
+    title: "Quam Pius PP. X habuit ad Commissionem peregrinorum Parisiensium de amore Dei erga Galliam.",
+    evidence: "ASS 37 (1904) 231, ass-37-1904.txt: p. 231 ll. 22-23 'Quam Pius PP. X habuit ad Commissionem peregrinorum / Parisiensium de amore Dei erga Galliam (2).', p. 231 l. 33 '(2) Die 23 septembris 1904 Sanctitas Sua per relatam allocutionem re­'. ' (2).' for '.', the footnote marker '(2)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:37:296": {
+    printed: "Quam Pius PP. X habuit ad catholicam Associationem Iuventutis Gallicae de pietate, scientia et actione (i).",
+    title: "Quam Pius PP. X habuit ad catholicam Associationem Iuventutis Gallicae de pietate, scientia et actione.",
+    evidence: "ASS 37 (1904) 296, ass-37-1904.txt: p. 296 ll. 27-28 'Quam Pius PP. X habuit ad catholicam Associationem / Iuventutis Gallicae de pietate, scientia et actione (i).'. ' (i).' for '.', the footnote marker '(i)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:37:359": {
+    printed: "Qua Pius PP. X commendat studium Associationis Iurisconsultorum Galliae in iuribus Dei, Ecclesiae et Christifidelium defendendis (i).",
+    title: "Qua Pius PP. X commendat studium Associationis Iurisconsultorum Galliae in iuribus Dei, Ecclesiae et Christifidelium defendendis.",
+    evidence: "ASS 37 (1904) 359, ass-37-1904.txt: p. 359 ll. 23-25 'Qua Pius PP. X commendat studium Associationis Iuriscon­ / sultorum Galliae in iuribus Dei, Ecclesiae et Christifidelium / defendendis (i).'. ' (i).' for '.', the footnote marker '(i)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:37:677": {
+    printed: "Quam Pius PP. X occasione XVI Conventus Internationalis Eucharistici habuit circa salutares Eucharistiae effectus (i).",
+    title: "Quam Pius PP. X occasione XVI Conventus Internationalis Eucharistici habuit circa salutares Eucharistiae effectus.",
+    evidence: "ASS 37 (1904) 677, ass-37-1904.txt: p. 677 ll. 4-5 'Quam Pius PP. X occasione XVI Conventus Internationalis / Eucharistici habuit circa salutares Eucharistiae effectus (i).'. ' (i).' for '.', the footnote marker '(i)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:37:768": {
+    printed: "Quam Pius PP. X habuit ad iuvenes catholicos Poloniae (i).",
+    title: "Quam Pius PP. X habuit ad iuvenes catholicos Poloniae.",
+    evidence: "ASS 37 (1904) 768, ass-37-1904.txt: p. 768 l. 4 'Quam Pius PP. X habuit ad iuvenes catholicos Poloniae (i).'. ' (i).' for '.', the footnote marker '(i)' the OCR left at the end, its note at the foot of the page, dropped.",
+  },
+  "ASS:39:145": {
+    printed: "Breve solemnis Beatificationis Venn. Servorum Dei Marci Crisim, Stephani Pongraczii et Melchioris Grodeczii, Sacerdotum e Societate Iesu.",
+    title: "Breve solemnis Beatificationis Venn. Servorum Dei Marci Crisini, Stephani Pongraczii et Melchioris Grodeczii, Sacerdotum e Societate Iesu.",
+    evidence: "ASS 39 (1906) 145, ass-39-1906.txt: p. 145 ll. 6-7 'Breve solemnis Beatificationis Venn. Servorum Dei Marci / Crisim, Stephani Pongraczii et Melchioris Grodeczii, Sacer­', p. 626 l. 14 'Brevia solemnis beatificationis Venn. Marci Crisini, Stephani Pongra-'. 'Crisim' for 'Crisini', the OCR's 'm' for ni (the volume's summary reads 'Marci Crisini', p. 626 l. 14).",
+  },
+  "ASS:40:394": {
+    printed: "iJbva privilegia conceduntur piae Archisodalitati a nocturna SS. Sacramenti adoratione.",
+    title: "Nova privilegia conceduntur piae Archisodalitati a nocturna SS. Sacramenti adoratione.",
+    evidence: "ASS 40 (1907) 394, ass-40-1907.txt: p. 394 l. 18 'iJbva privilegia conceduntur piae Archisodalitati a nocturna'. 'iJbva' for 'Nova', the OCR's 'iJb' for N.",
+  },
+  "ASS:41:21": {
+    printed: "Quam Pius X habuit in Consistorio secreto diei 16 Dec. 1907, de mandaci ac insolenti modernistarum superbia.",
+    title: "Quam Pius X habuit in Consistorio secreto diei 16 Dec. 1907, de mendaci ac insolenti modernistarum superbia.",
+    evidence: "ASS 41 (1908) 21, ass-41-1908.txt: p. 21 ll. 12-13 'Quam Pius X habuit in Consistorio secreto diei 16 Dec. 1907, / de mandaci ac insolenti modernistarum superbia.'. 'mandaci' for 'mendaci', the OCR's 'a' for e.",
+  },
+};
+
 /** Two index entries of one issuer and one incipit, ruled distinct acts, so the in-run guard creates both. */
 export interface ActaDistinctRow {
   /** The references (pinKey, `AAS:{volume}[-{part}]:{page}`) of the other entries or pinned records the entry is not. */
