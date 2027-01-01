@@ -707,6 +707,16 @@ function correctedHead(entry: ActaEntry, addressIncipits: Readonly<Record<string
 }
 
 /**
+ * An ASS title with the words a line break split joined again (#75): a soft hyphen (U+00AD) and the
+ * space after it (`per\u00ad nicies`, 37 titles), and a hyphen between two lower-case letters
+ * (`Hi- bernorum`, 13 titles), measured on every ASS-born title with no false join. A hyphen before a
+ * capital is not joined: `s- Basilii` is the OCR's full stop, and the AAS titles, where a hyphen also
+ * joins compounds (`Interamnensis- Narniensis`), are not touched.
+ */
+export const assTitle = (title: string): string =>
+  title.replace(/\u00ad\s*/g, '').replace(/(?<=\p{Ll})-\s+(?=\p{Ll})/gu, '');
+
+/**
  * The record for an entry that passed every rule (spec §4). `source.url` is the
  * whole-volume PDF for a volume source (1909-2002) and null for an index PDF (the
  * fascicle era), `source.retrieved` the fixture's date, both from the sources table
@@ -729,7 +739,7 @@ export function toActaDocument(
       : mintId(issuerId, incipit, entry.date),
     // An ASS entry with no description (ASS 8 (1874) 493: the scan read no display heading)
     // takes its opening as printed, as an AAS entry with none takes its incipit.
-    title: ass ? entry.description.trim() || (entry as AssEntry).opening.trim() : actaTitle(correctedHead(entry, addressIncipits)),
+    title: ass ? assTitle(entry.description.trim() || (entry as AssEntry).opening.trim()) : actaTitle(correctedHead(entry, addressIncipits)),
     idStatus: provisional ? 'provisional' : 'minted',
     genre: cls.genre,
     issuerId,

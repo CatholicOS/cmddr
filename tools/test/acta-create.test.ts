@@ -944,6 +944,17 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     }]);
   });
 
+  it('joins the words a line break split in an ASS title: a soft hyphen, or a hyphen between two lower-case letters (#75)', () => {
+    const title = (description: string) => run([ass({ description })], []).created[0]!.record.title;
+    // ASS 17 (1885) 417: a soft hyphen (U+00AD) and the space the line break left.
+    expect(title('ne catholicos Missionarios aliqua consequatur per\u00ad nicies ex bellicis')).toBe('ne catholicos Missionarios aliqua consequatur pernicies ex bellicis');
+    expect(title('QUINQUAGESIMO SUI PRESBY\u00ad TERATUS ANNO')).toBe('QUINQUAGESIMO SUI PRESBYTERATUS ANNO');
+    // ASS 15 (1882) 97: a plain hyphen at the line's end.
+    expect(title('incitatos Hi- bernorum animos')).toBe('incitatos Hibernorum animos');
+    // Not a line break: an OCR full stop read as a hyphen before a capital (ASS 14 (1882) 481), left for a curated row.
+    expect(title('De Ordine s- Basilii M.')).toBe('De Ordine s- Basilii M.');
+  });
+
   it('mints Pius X\'s brief *Christiani nominis* of 22 January 1908 from the first two words of its opening', () => {
     const r = run([ass({
       volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-01-22',
