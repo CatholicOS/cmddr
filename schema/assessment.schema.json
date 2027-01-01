@@ -97,6 +97,26 @@
         },
         "required": ["provenance"]
       }
+    },
+    {
+      "description": "a revealed object is owed divine and Catholic faith (invariant 4)",
+      "if": { "properties": { "object": { "const": "revealed" } }, "required": ["object"] },
+      "then": { "properties": { "assent": { "const": "fides-divina-et-catholica" } } }
+    },
+    {
+      "description": "a secondary object is owed ecclesiastical faith (invariant 4)",
+      "if": { "properties": { "object": { "const": "secondary" } }, "required": ["object"] },
+      "then": { "properties": { "assent": { "const": "fides-ecclesiastica" } } }
+    },
+    {
+      "description": "the register fixes the intent: authentic ordinary teaching is non-definitive (invariant 6)",
+      "if": { "properties": { "register": { "const": "authentic-ordinary" } } },
+      "then": { "properties": { "intent": { "const": "non-definitive" } } }
+    },
+    {
+      "description": "the register fixes the intent: ordinary and universal teaching is to be held definitively (invariant 6)",
+      "if": { "properties": { "register": { "const": "ordinary-universal" } } },
+      "then": { "properties": { "intent": { "const": "definitive" } } }
     }
   ]
 }

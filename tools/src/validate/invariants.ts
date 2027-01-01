@@ -485,9 +485,34 @@ export function checkDocuments(
   return out;
 }
 
-export interface AssessmentLike { id: string; document: string; section: string }
+export interface AssessmentLike {
+  id: string; document: string; section: string;
+  register: string; intent: string; object?: string; assent: string;
+  provenance?: { status?: string; note?: string };
+}
 
-/** Invariant 14: a locus is `{document}#{section}` and names an existing document. */
+/** Invariant 6: the intent each register fixes. */
+const INTENT_OF_REGISTER = new Map([
+  ['extraordinary', 'definitive'],
+  ['ordinary-universal', 'definitive'],
+  ['authentic-ordinary', 'non-definitive'],
+]);
+
+/** Invariant 4: the assent owed to a definitive teaching, by its object, and to a non-definitive one. */
+const ASSENT_OF_OBJECT = new Map([
+  ['revealed', 'fides-divina-et-catholica'],
+  ['secondary', 'fides-ecclesiastica'],
+]);
+const NON_DEFINITIVE_ASSENTS = ['religiosum-obsequium', 'prudential'];
+
+/** A value for a message: a string in quotes, anything else by its type alone. */
+const shown = (v: unknown): string => (typeof v === 'string' ? `'${v}'` : `(${v === null ? 'null' : typeof v})`);
+
+/**
+ * Invariants 3, 4, 6 and 14 of the assessments. 14: a locus is `{document}#{section}` and names an
+ * existing document. 3, 4 and 6 are also in schema/assessment.schema.json, but `npm run check` reads the
+ * assessments without that schema: a value here may be missing or of any type, and is then a violation.
+ */
 export function checkAssessments(
   assessments: AssessmentLike[],
   documentIds: Set<string>,
@@ -500,6 +525,39 @@ export function checkAssessments(
     const expected = `${a.document}#${a.section}`;
     if (a.id !== expected) {
       out.push({ rule: 14, id: a.id, message: `locus should be '${expected}'` });
+    }
+
+    const definitive = a.intent === 'definitive';
+    if (definitive !== (a.object !== undefined)) {
+      out.push({ rule: 3, id: a.id, message: definitive ? 'a definitive teaching needs an object' : 'object is set on a teaching that is not definitive' });
+    }
+
+    let assents = NON_DEFINITIVE_ASSENTS;
+    if (definitive) {
+      const owed = a.object === undefined ? undefined : ASSENT_OF_OBJECT.get(a.object);
+      assents = owed === undefined ? [...ASSENT_OF_OBJECT.values()] : [owed];
+      if (a.object !== undefined && owed === undefined) {
+        out.push({ rule: 4, id: a.id, message: `unknown object: ${shown(a.object)}` });
+      }
+    }
+    if (!assents.includes(a.assent)) {
+      out.push({ rule: 4, id: a.id, message: `assent ${shown(a.assent)} should be ${assents.join(' or ')}` });
+    }
+
+    const intent = INTENT_OF_REGISTER.get(a.register);
+    if (intent === undefined) {
+      out.push({ rule: 6, id: a.id, message: `unknown register: ${shown(a.register)}` });
+    } else if (a.intent !== intent) {
+      out.push({ rule: 6, id: a.id, message: `register '${a.register}' fixes intent '${intent}', not ${shown(a.intent)}` });
+    }
+    if (a.register === 'extraordinary') {
+      const { status, note } = a.provenance ?? {};
+      if (typeof note !== 'string' || note === '') {
+        out.push({ rule: 6, id: a.id, message: 'an extraordinary assessment needs a provenance note' });
+      }
+      if (status !== 'settled' && status !== 'contested') {
+        out.push({ rule: 6, id: a.id, message: `an extraordinary assessment is settled or contested, not ${shown(status)}` });
+      }
     }
   }
   return out;

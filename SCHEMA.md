@@ -139,9 +139,11 @@ These are the rules a linter/CI should enforce so the data can never re-collapse
    `issuerType` is the supreme magisterium (`issuerType ∈ {ecumenical-council, pope}` acting for the universal Church).
    Individual-bishop loci (`issuerType = bishop`) are never infallible, and neither are a synod's (`issuerType = synod`):
    the synod advises the Pope and exercises no magisterium of its own, whoever approves its document.
-6. **Extraordinary must be manifest.** An assessment with `register = extraordinary` **must** have `intent = definitive` and carry a
-   non-empty `provenance.note` justifying that the intent to define is manifest (canon-law standard), and **must not** be
-   `status: draft`.
+6. **The register fixes the intent.** `register ∈ {extraordinary, ordinary-universal}` ⇒ `intent = definitive`;
+   `register = authentic-ordinary` ⇒ `intent = non-definitive`. `intent` stays a stored field and must agree with the register, so
+   that an `authentic-ordinary` passage is never computed as infallible by invariant 5. In addition, **extraordinary must be
+   manifest**: an assessment with `register = extraordinary` **must** carry a non-empty `provenance.note` justifying that the
+   intent to define is manifest (canon-law standard), and **must not** be `status: draft`.
 7. **`dogmatic-definition` characteristic must be backed (bundle-level).** If a document has the `dogmatic-definition` characteristic,
    at least one of its assessments must have `register = extraordinary` and `intent = definitive`. (Cross-resource; enforceable where
    a document and its assessments are validated together, e.g. an example bundle.) A conciliar Constitution's `descriptiveTitle` of

@@ -3,6 +3,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import documentSchema from '../../schema/document.schema.json' with { type: 'json' };
 import assessmentSchema from '../../schema/assessment.schema.json' with { type: 'json' };
+import { COHERENT, COMBINATIONS } from './assessment-combinations.js';
 
 function compile(schema: object) {
   const ajv = new Ajv2020({ strict: false });
@@ -310,5 +311,14 @@ describe('assessment.schema.json', () => {
 
   it('rejects the old hyphen locus', () => {
     expect(validate({ ...base, id: 'EV-62', document: 'EV' })).toBe(false);
+  });
+
+  it('accepts, of the 72 combinations, only the 6 of the definitions', () => {
+    const { document, section } = base;
+    const accepted = COMBINATIONS.filter((c) => validate({
+      id: `${document}#${section}`, document, section, provenance: { status: 'settled', note: 'n' }, ...c,
+    }));
+    expect(COMBINATIONS).toHaveLength(72);
+    expect(accepted).toEqual(COHERENT);
   });
 });
