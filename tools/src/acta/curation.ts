@@ -7983,6 +7983,14 @@ export const WITH_ANGELUS: Readonly<Record<string, WithAngelusRow>> = {
     documentId: 'mag:ioannes-xxiii/discourse-address-1962-12-07',
     evidence: "AAS-55-1963-ocr.pdf (pdftotext -layout, read 2026-12-27) p. 33 l. 1309: 'Etenim modo recitata marialis precatio Angelus Domini, quae Nobis / suavissima est, vestras Congregationes Generales conclusit' -- the address to the Council Fathers closing the first series of General Congregations (7 December 1962), given after the Angelus it names." + ' ' + WITH_ANGELUS_RULING,
   },
+  'AAS:72:513': {
+    documentId: 'mag:ioannes-paulus-ii/discourse-address-1980-05-09-1',
+    evidence: "AAS-72-1980-ocr.pdf (pdftotext -layout, read 2027-01-02) p. 518 ll. 25580-25581: 'are strong through her prayers and safe in her care. Regina Caeli laetare, / alleluia !' -- the address to the bishops of Ghana at Kumasi (9 May 1980, Eastertide; the act from p. 513) closes with the Regina Caeli, the next act ('Cumasiae ad sacrorum alumnos habita') following on the same page. The venues-and-angelus-marker spec listed it as markable once its record exists. vatican.va prints the same close: 'Regina Caeli, laetare, alleluia!' (https://www.vatican.va/content/john-paul-ii/en/speeches/1980/may/documents/hf_jp-ii_spe_19800509_bishops-ghana.html, read 2027-01-02)." + ' ' + WITH_ANGELUS_RULING,
+  },
+  'AAS:77:882': {
+    documentId: 'mag:ioannes-paulus-ii/discourse-address-1985-02-03',
+    evidence: "AAS-77-1985-ocr.pdf (pdftotext -layout, read 2027-01-02) p. 888 l. 38250: 'Vamos a orar ahora con Ella recitando el ángelus : Pidámosle que ilu- / mine a los gobernantes' -- the address to the faithful at Ayacucho (3 February 1985, the act from p. 882, 'Aiacutzi, ad Christifideles congregatos habita'), which introduces the Angelus prayed with them (journeys-subheadings spec, 'An address that closes with the Angelus')." + ' ' + WITH_ANGELUS_RULING,
+  },
   'AAS:82:157': {
     documentId: 'mag:ioannes-paulus-ii/homily-1989-10-08',
     evidence: "AAS-82-1990-ocr.pdf (pdftotext -layout, read 2026-12-27) p. 162 l. 6564: 'Post Missam Summus Pontifex, dicta precatione ((Angelus Domini)), / haec verba addidit:' -- the Seoul Mass closing the 44th International Eucharistic Congress (8 October 1989, the homily from p. 157), the words after the Angelus printed with it." + ' ' + WITH_ANGELUS_RULING,

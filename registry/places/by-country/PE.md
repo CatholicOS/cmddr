@@ -21,7 +21,7 @@ a site taking the country of the place it lies within (places and journeys spec 
 | ID | Title | Genre | Issuer | Date | Place | Acta |
 | --- | --- | --- | --- | --- | --- | --- |
 | `mag:ioannes-paulus-ii/discourse-address-1985-02-02` † | Limae, ad Peruviae episcopos | discourse-address | `rp:ioannes-paulus-ii` | 1985-02-02 | *Address at [Lima](../by-place/lima.md), 2 February 1985* | AAS 77 (1985) 869 |
-| `mag:ioannes-paulus-ii/discourse-address-1985-02-03` † | Aiacutzi, ad Christifideles congregatos | discourse-address | `rp:ioannes-paulus-ii` | 1985-02-03 | *Address at [Ayacucho](../by-place/ayacucho.md), 3 February 1985* | AAS 77 (1985) 882 |
+| `mag:ioannes-paulus-ii/discourse-address-1985-02-03` † | Aiacutzi, ad Christifideles congregatos | discourse-address (with the Angelus) | `rp:ioannes-paulus-ii` | 1985-02-03 | *Address with the Angelus at [Ayacucho](../by-place/ayacucho.md), 3 February 1985* | AAS 77 (1985) 882 |
 | `mag:ioannes-paulus-ii/homily-1985-02-03` † | Cusci, ad agrícolas habita | homily | `rp:ioannes-paulus-ii` | 1985-02-03 | *Homily at [Cuzco](../by-place/cusco.md), 3 February 1985* | AAS 77 (1985) 874 |
 | `mag:ioannes-paulus-ii/discourse-address-1985-02-05-1` † | Limae, ad incolas regionis «S. Salvatoris» | discourse-address | `rp:ioannes-paulus-ii` | 1985-02-05 | *Address at [Lima](../by-place/lima.md), 5 February 1985* | AAS 77 (1985) 889 |
 | `mag:ioannes-paulus-ii/discourse-address-1985-02-05-2` † | Iquiti, ad autochthones | discourse-address | `rp:ioannes-paulus-ii` | 1985-02-05 | *Address at [Iquitos](../by-place/iquitos.md), 5 February 1985* | AAS 77 (1985) 895 |

@@ -13,7 +13,7 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1980-05-09-1` † | Ad Ganeanos episcopos Cumasiae habita. antiquae Afrorum traditiones, quae cum Christi evangelio componi possint, tuendae atque servandae sunt | discourse-address | `rp:ioannes-paulus-ii` | 1980-05-09 | *Address at [Kumasi](kumasi.md), 9 May 1980* | *Cumasiae* | AAS 72 (1980) 513 |
+| `mag:ioannes-paulus-ii/discourse-address-1980-05-09-1` † | Ad Ganeanos episcopos Cumasiae habita. antiquae Afrorum traditiones, quae cum Christi evangelio componi possint, tuendae atque servandae sunt | discourse-address (with the Angelus) | `rp:ioannes-paulus-ii` | 1980-05-09 | *Address with the Angelus at [Kumasi](kumasi.md), 9 May 1980* | *Cumasiae* | AAS 72 (1980) 513 |
 | `mag:ioannes-paulus-ii/discourse-address-1980-05-09-2` † | Cumasiae ad sacrorum alumnos habita. adulescentes omnes vitam eorum, qui Christo Domino sese devovent, in exemplum intuentur | discourse-address | `rp:ioannes-paulus-ii` | 1980-05-09 | *Address at [Kumasi](kumasi.md), 9 May 1980* | *Cumasiae* | AAS 72 (1980) 518 |
 | `mag:ioannes-paulus-ii/homily-1980-05-09` † | Ad Christianae doctrinae institutores Cumasiae in Gana habita. eorum munus pressius definitur | homily | `rp:ioannes-paulus-ii` | 1980-05-09 | *Homily at [Kumasi](kumasi.md), 9 May 1980* | *Cumasiae in Gana* | AAS 72 (1980) 508 |
 
