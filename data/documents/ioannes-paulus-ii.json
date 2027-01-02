@@ -8564,6 +8564,9 @@
       "shelf": "aas/1980",
       "retrieved": "2026-09-13"
     },
+    "characteristics": [
+      "with-angelus"
+    ],
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
       "series": "AAS",
@@ -34713,6 +34716,9 @@
       "shelf": "aas/1985",
       "retrieved": "2026-09-13"
     },
+    "characteristics": [
+      "with-angelus"
+    ],
     "sourceGenreLabel": "Itinera Apostolica",
     "acta": {
       "series": "AAS",

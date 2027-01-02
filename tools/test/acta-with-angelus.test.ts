@@ -71,7 +71,7 @@ describe('the harvested with-angelus marker', () => {
 
   it('stands on exactly the records WITH_ANGELUS names, each an address or a homily', () => {
     expect(marked.map((d) => d.id).sort()).toEqual(Object.values(WITH_ANGELUS).map((r) => r.documentId).sort());
-    expect(marked).toHaveLength(19);
+    expect(marked).toHaveLength(21);
     for (const d of marked) expect(['discourse-address', 'homily'], d.id).toContain(d.genre);
   });
 

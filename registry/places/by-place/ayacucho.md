@@ -13,6 +13,6 @@ The Printed column gives the place as its source prints it (`place.printed`): th
 
 | ID | Title | Genre | Issuer | Date | Place | Printed | Acta |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `mag:ioannes-paulus-ii/discourse-address-1985-02-03` † | Aiacutzi, ad Christifideles congregatos | discourse-address | `rp:ioannes-paulus-ii` | 1985-02-03 | *Address at [Ayacucho](ayacucho.md), 3 February 1985* | *Aiacutzi* | AAS 77 (1985) 882 |
+| `mag:ioannes-paulus-ii/discourse-address-1985-02-03` † | Aiacutzi, ad Christifideles congregatos | discourse-address (with the Angelus) | `rp:ioannes-paulus-ii` | 1985-02-03 | *Address with the Angelus at [Ayacucho](ayacucho.md), 3 February 1985* | *Aiacutzi* | AAS 77 (1985) 882 |
 
 † A provisional identifier: the source prints no incipit for this document, so the id is genre-and-date based and may be re-minted if a conventional name is established. See the design spec §3.5.
