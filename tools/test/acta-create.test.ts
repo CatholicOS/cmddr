@@ -8,7 +8,7 @@ import {
 import { matchActa, incipitSlug, POPE_ISSUERS, correctedEntry } from '../src/acta/match.js';
 import { categoryForHeading, ACTA_CATEGORIES } from '../src/acta/categories.js';
 import { createAsRow, itineraClass } from '../src/acta/address.js';
-import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ASS_BRIEF_FORM, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, ASS_READINGS, overrideKey } from '../src/acta/curation.js';
+import { ACTA_CREATE_AS, ACTA_CURATED_ENTRIES, ACTA_INDEX_CORRECTIONS, ACTA_MATCH_OVERRIDES, ACTA_REPRINTS, ASS_BRIEF_FORM, ASS_DISTINCT, ASS_INCIPITS, ASS_INCIPIT_HOLDS, ASS_READINGS, ASS_TITLES, overrideKey } from '../src/acta/curation.js';
 import { assIncipit } from '../src/acta/ass-incipit.js';
 import { briefEvidence } from '../src/acta/ass-rulings.js';
 import { ACTA_SOURCES, loadActaIndexes } from '../src/acta/join.js';
@@ -18,6 +18,7 @@ import { assertPinnedIdsKept, indexPins, isActaBornIn, loadActaPins, pinKey, typ
 import { mintId } from '../src/ids.js';
 import { slugify } from '../src/slug.js';
 import type { AssEntry } from '../src/acta/ass.js';
+import type { AssTitleRow } from '../src/acta/curation.js';
 import type { ActaEntry } from '../src/acta/index.js';
 import type { DocumentRecord } from '../src/types.js';
 
@@ -944,6 +945,29 @@ describe('ASS-born documents (2c-iii spec §6)', () => {
     }]);
   });
 
+  it('joins the words a line break split in an ASS title: a soft hyphen, or a hyphen between two lower-case letters (#75)', () => {
+    const title = (description: string) => run([ass({ description })], []).created[0]!.record.title;
+    // ASS 17 (1885) 417: a soft hyphen (U+00AD) and the space the line break left.
+    expect(title('ne catholicos Missionarios aliqua consequatur per\u00ad nicies ex bellicis')).toBe('ne catholicos Missionarios aliqua consequatur pernicies ex bellicis');
+    expect(title('QUINQUAGESIMO SUI PRESBY\u00ad TERATUS ANNO')).toBe('QUINQUAGESIMO SUI PRESBYTERATUS ANNO');
+    // ASS 15 (1882) 97: a plain hyphen at the line's end.
+    expect(title('incitatos Hi- bernorum animos')).toBe('incitatos Hibernorum animos');
+    // Not a line break: an OCR full stop read as a hyphen before a capital (ASS 14 (1882) 481), left for a curated row.
+    expect(title('De Ordine s- Basilii M.')).toBe('De Ordine s- Basilii M.');
+  });
+
+  it('reads an ASS title from its ASS_TITLES row, and throws on a row whose printed title the harvest no longer computes (#75)', () => {
+    const create = (e: AssEntry, assTitles: Readonly<Record<string, AssTitleRow>>) =>
+      createFromActa(matchActa([e], []), [], '2026-09-12', ASS_DISTINCT, new Map(), { assTitles });
+    const e = ass({ description: 'De Ordine s- Basilii M.' });
+    const rows = { 'ASS:8:100': { printed: 'De Ordine s- Basilii M.', title: 'De Ordine s. Basilii M.', evidence: 'test' } };
+    expect(create(e, rows).created[0]!.record.title).toBe('De Ordine s. Basilii M.');
+    // No row: the title as assTitle computes it.
+    expect(create(e, {}).created[0]!.record.title).toBe('De Ordine s- Basilii M.');
+    // The harvest now computes another title: the row is stale.
+    expect(() => create({ ...e, description: 'De Ordine s. Basilii M.' }, rows)).toThrow(/stale ASS_TITLES row ASS:8:100/);
+  });
+
   it('mints Pius X\'s brief *Christiani nominis* of 22 January 1908 from the first two words of its opening', () => {
     const r = run([ass({
       volume: 41, year: 1908, page: 5, pope: 'Pius X', date: '1908-01-22',
@@ -1510,6 +1534,15 @@ describe('ASS-born documents in the data (2c-iii spec §6.4, Review Focus 3)', (
     for (const p of pairs) {
       const [a, b] = p.split(' ~ ').map((id) => everything.find((d) => d.id === id)!);
       expect(a!.date, p).not.toBe(b!.date);
+    }
+  });
+
+  it('keeps every ASS_TITLES row live: its key is an ASS-born record whose title is the row\'s (#75)', () => {
+    expect(Object.keys(ASS_TITLES).length).toBeGreaterThan(0);
+    for (const [key, row] of Object.entries(ASS_TITLES)) {
+      const records = born.filter((d) => overrideKey(d.acta!) === key);
+      expect(records, key).toHaveLength(1);
+      expect(records[0]!.title, key).toBe(row.title);
     }
   });
 
