@@ -1192,7 +1192,7 @@ export const PLACE_ROWS: readonly PlaceRow[] = [
     },
   },
   {
-    id: 'popenguine', wikidata: 'Q7148115', label: 'Popenguine', country: 'SN',
+    id: 'popenguine', wikidata: 'Q967925', label: 'Popenguine', country: 'SN',
     forms: {
       Poponguine: 'AAS 85 (1993) 148: In oppido v.d Poponguine, intra fines Senegaliae, ad episcopos a…',
     },
